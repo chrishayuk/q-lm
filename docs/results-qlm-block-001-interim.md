@@ -175,3 +175,25 @@ Two explanations remain:
   transformation (S2 and S3), which this does not test.
 
 **Next:** a check of what the states represent, before S2.
+
+## What the roles represent (`v5/hmm_probe.py`; `docs/tables/block-001-hmm-probe.txt`)
+
+| check | 10,000 | 100,000 |
+|---|---|---|
+| states carrying mass (of 257) | 185 | 202 |
+| mean posterior entropy | 0.31 bits | 0.40 bits |
+| noun and verb uses of the same word get different roles (above 3x a split-half sampling baseline) | 1 of 1 testable | 7 of 7, all with different top states |
+| subject number reflected in the predicted verb after "the NOUN" (was/were and is/are) | 7 of 12 pairs | 12 of 12 pairs |
+
+- **At 100,000 sentences the roles carry grammatical information:** part of speech in context,
+  and number.
+- **They are nearly hard.** At 0.4 bits of entropy, each token sits almost entirely in one
+  state. These are mutually exclusive states, not independently active features that can
+  combine.
+- **The information they carry is local** (number two words back), and the n-gram and class
+  components already see it. As a separate predictor the HMM largely repeats them, which is
+  consistent with the small prediction gain and no generation gain.
+- **Next, per the reading above:**
+  - test roles as intermediate features consumed by other operations, not as a predictor;
+  - consider representations where several properties can be active at once;
+  - dissect the working 1-layer transformer to see what a single block computes.

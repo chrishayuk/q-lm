@@ -268,6 +268,26 @@ def bits_per_token(model, sentences):
 
 
 model = Model().to(device)
+ABLATE = os.environ.get("ABLATE", "")  # training-time ablation (llama arm): "attn" (FFN-only blocks) or "mlp" (attention-only blocks)
+if ABLATE:
+    assert ARCH == "llama", "ABLATE is for the llama arm"
+
+    class _ZeroAttn(nn.Module):
+        def forward(self, hidden_states, *a, **k):
+            return torch.zeros_like(hidden_states), None
+
+    class _ZeroMLP(nn.Module):
+        def forward(self, x):
+            return torch.zeros_like(x)
+
+    for layer in model.hf.model.layers:
+        if ABLATE == "attn":
+            layer.self_attn = _ZeroAttn()
+        elif ABLATE == "mlp":
+            layer.mlp = _ZeroMLP()
+        else:
+            raise SystemExit(f"unknown ABLATE {ABLATE!r}")
+    model = model.to(device)
 params = sum(p.numel() for p in model.parameters())
 opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
 start = time.time()
@@ -316,7 +336,7 @@ with torch.no_grad():
             ids.append(nxt)
         samples.append(" ".join(vocab[i] for i in ids[1:]))
 
-name = f"{DIR}/{ARCH}{'' if LAYERS == 4 else f'-L{LAYERS}'}-{N}-s{SEED}"  # non-default depth: its own name
+name = f"{DIR}/{ARCH}{'' if LAYERS == 4 else f'-L{LAYERS}'}{f'-no{ABLATE}' if ABLATE else ''}-{N}-s{SEED}"  # non-default depth: its own name
 if ARCH in ("gpt2", "llama") or ARCH.startswith("mistralw"):
     from tokenizers import Tokenizer, models, pre_tokenizers
     from transformers import PreTrainedTokenizerFast

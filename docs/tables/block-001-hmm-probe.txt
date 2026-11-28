@@ -1,0 +1,44 @@
+data-ts n=10000 hmm-10000-50.npz: K = 257
+1. utilisation: 185 of 257 states carry mean posterior above 1e-3; the 10 heaviest carry 37.7%; mean posterior entropy 0.308 bits (a hard class model would be 0)
+2. contextual ambiguity: role posterior after the word, noun contexts against verb contexts (JS divergence in bits between the two mean posteriors; split-half baseline within contexts)
+   help   noun   12, verb  119: between 0.916, split-half 0.195; top state noun 194, verb 142
+   1 of 1 words: noun and verb roles differ by more than 3x the sampling baseline; 1 of 1 have different top states
+3. agreement: after 'the NOUN', the HMM's log2 P(was)/P(were) and log2 P(is)/P(are) (positive: singular verb preferred)
+   dog/dogs: was/were +3.09 / -13.08; is/are +6.28 / -11.24
+   cat/cats: was/were +2.17 / +3.76; is/are +0.84 / -8.10  (number not reflected)
+   bird/birds: was/were +3.29 / -6.94; is/are +3.17 / -11.93
+   boy/boys: was/were +4.24 / -0.03; is/are -7.33 / -10.45
+   girl/girls: was/were +3.79 / +1.97; is/are -6.88 / +3.56  (number not reflected)
+   friend/friends: was/were +6.98 / +1.82; is/are -3.52 / -1.98  (number not reflected)
+   tree/trees: was/were +4.07 / -1.54; is/are +4.36 / -11.24
+   flower/flowers: was/were +8.23 / -8.00; is/are +7.11 / -11.84
+   toy/toys: was/were +1.70 / +5.32; is/are -6.92 / -4.27  (number not reflected)
+   kid/kids: was/were +1.21 / -0.39; is/are +1.79 / -10.48
+   bunny/bunnies: was/were +3.09 / +1.98; is/are -7.83 / +3.58  (number not reflected)
+   child/children: was/were +3.02 / -13.22; is/are +0.05 / -11.38
+   number reflected (singular prefers was and is more than the plural does) for 7 of 12 pairs
+data-ts n=100000 hmm-100000-50.npz: K = 257
+1. utilisation: 202 of 257 states carry mean posterior above 1e-3; the 10 heaviest carry 38.1%; mean posterior entropy 0.397 bits (a hard class model would be 0)
+2. contextual ambiguity: role posterior after the word, noun contexts against verb contexts (JS divergence in bits between the two mean posteriors; split-half baseline within contexts)
+   walk   noun   49, verb   14: between 0.995, split-half 0.007; top state noun 209, verb 24
+   help   noun   15, verb  187: between 0.928, split-half 0.047; top state noun 137, verb 248
+   hug    noun   32, verb   29: between 1.000, split-half 0.011; top state noun 245, verb 191
+   smile  noun   36, verb   10: between 0.981, split-half 0.187; top state noun 245, verb 184
+   swing  noun   14, verb   10: between 0.552, split-half 0.023; top state noun 159, verb 24
+   rest   noun   15, verb   17: between 1.000, split-half 0.033; top state noun 52, verb 25
+   work   noun   14, verb   17: between 0.996, split-half 0.021; top state noun 137, verb 25
+   7 of 7 words: noun and verb roles differ by more than 3x the sampling baseline; 7 of 7 have different top states
+3. agreement: after 'the NOUN', the HMM's log2 P(was)/P(were) and log2 P(is)/P(are) (positive: singular verb preferred)
+   dog/dogs: was/were +4.75 / -6.15; is/are +3.85 / -5.50
+   cat/cats: was/were +5.63 / -2.51; is/are +3.06 / -5.61
+   bird/birds: was/were +5.33 / -8.72; is/are +2.72 / -10.74
+   boy/boys: was/were +8.69 / +1.16; is/are +5.30 / -1.80
+   girl/girls: was/were +6.59 / +1.88; is/are +3.25 / -1.51
+   friend/friends: was/were +12.25 / -0.40; is/are +10.08 / -3.72
+   tree/trees: was/were +6.51 / -0.93; is/are +4.88 / -1.11
+   flower/flowers: was/were +7.60 / -5.79; is/are +7.87 / -7.49
+   toy/toys: was/were +5.36 / -4.73; is/are +5.67 / -3.09
+   kid/kids: was/were +5.55 / -12.22; is/are +3.48 / -14.38
+   bunny/bunnies: was/were +5.44 / +1.25; is/are +2.21 / -2.08
+   child/children: was/were +3.91 / -0.59; is/are +1.38 / -3.99
+   number reflected (singular prefers was and is more than the plural does) for 12 of 12 pairs
