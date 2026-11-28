@@ -63,6 +63,8 @@ def comps_at(sent):
     return L.astype(np.float32)  # J x (V + 1)
 
 
+RUN = G["g"]["RUN"]  # the run directory (composite.py --run); a null writer without --run
+RUN.status(stage="signed decoder: building fit-split positions")
 t0 = time.time()
 if not DENSE:
     # The native decoder (qlm.Decoder): structured, exact features (v5/descriptors.py), fitted by
@@ -76,12 +78,24 @@ if not DENSE:
         ids = [wid[w] for w in dev[i]] + [END]
         for t, y in enumerate(ids):
             dec.add_position(y, bucket(t), bld.features(ids[:t]))
+        if i % 50 == 49:
+            el = time.time() - t0
+            RUN.status(stage="signed decoder: building fit-split positions", sentences=i + 1, of=1000,
+                       positions=dec.positions, feature_mb=round(dec.bytes / 1e6, 1), eta_seconds=round(el / (i + 1) * (999 - i)))
+            if RUN.cancelled():
+                RUN.finish("cancelled")
+                raise SystemExit("cancelled from outside")
     J = len(bld.features([]))
     print(f"fit split: {dec.positions} positions, {J} features, {dec.bytes / 1e9:.2f} GB of structured features (native); {time.time() - t0:.0f}s")
+    RUN.event("fit positions", positions=dec.positions, features=J, feature_gb=round(dec.bytes / 1e9, 3), seconds=round(time.time() - t0))
     W = np.zeros((NB, J))
     for b in range(NB):
+        RUN.status(stage=f"signed decoder: Newton fit, bucket {b} of {NB - 1}")
+        tb = time.time()
         w, log = dec.fit_bucket(b, [1.0 / J] * J)
         W[b] = w
+        RUN.event("bucket fitted", bucket=b, newton_steps=len(log), seconds=round(time.time() - tb, 1),
+                  fit_bits=round(-log[-1]["ll_per_position"] / math.log(2), 4) if log else None, negative_weights=int((w and sum(x < 0 for x in w)) or 0))
         last = log[-1] if log else {"ll_per_position": float("nan"), "grad_norm": float("nan")}
         print(f"  bucket {b}: {len(log)} Newton steps, fit {-last['ll_per_position'] / math.log(2):.4f} bits; gradient norm {last['grad_norm']:.1e}; "
               f"negative weights {int((W[b] < 0).sum())} of {J} (most negative {W[b].min():+.3f}, largest {W[b].max():+.3f})")
@@ -90,7 +104,14 @@ if not DENSE:
         return np.asarray(dec.distribution(bld.features(prefix), list(W[b])))
 
     tot_ll, n, by = 0.0, 0, {}
+    te = time.time()
     for i in range(1000, 3000):
+        if i % 100 == 99:
+            RUN.status(stage="signed decoder: scoring the select split", sentences=i - 999, of=2000,
+                       bits_so_far=round(tot_ll / max(n, 1), 4), eta_seconds=round((time.time() - te) / (i - 999) * (2999 - i)))
+            if RUN.cancelled():
+                RUN.finish("cancelled")
+                raise SystemExit("cancelled from outside")
         ids = [wid[w] for w in dev[i]] + [END]
         for t, y in enumerate(ids):
             lp = math.log(max(dist_at(ids[:t], bucket(t))[y], 1e-300))
@@ -100,6 +121,7 @@ if not DENSE:
             e[0] += -lp / math.log(2)
             e[1] += 1
             n += 1
+    RUN.event("select split scored", tokens=n, bits=round(tot_ll / n, 4), **{f"bits {k}": round(v[0] / v[1], 4) for k, v in by.items()})
     print(f"select split, {n} tokens: signed log-linear (native) {tot_ll / n:.4f}; "
           + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items())) + f"; {time.time() - t0:.0f}s")
 else:
@@ -201,7 +223,13 @@ if GEN:
         rng = np.random.default_rng(1)
         with open(f"{GEN_OUT}-topp{tp}.txt", "w") as f, open(f"{GEN_OUT}-topp{tp}.meta.jsonl", "w") as mf:
             f.write(f"# signed log-linear decoder{' + block ' + BLOCK if BLOCK else ''}; seed 1; top-p {tp}\n")
+            tg = time.time()
             for k in range(GEN):
+                if k % 50 == 49:
+                    RUN.status(stage=f"generating (top-p {tp})", sequences=k, of=GEN, eta_seconds=round((time.time() - tg) / k * (GEN - k)))
+                    if RUN.cancelled():
+                        RUN.finish("cancelled")
+                        raise SystemExit("cancelled from outside")
                 sent = []
                 while len(sent) < 40:
                     p = dist_at(sent, bucket(len(sent)))  # the same function the select split is scored with
@@ -218,3 +246,6 @@ if GEN:
                 f.write(f"\n## story {k + 1}\n\n" + " ".join(inv[x] for x in sent) + "\n")
                 mf.write(_json.dumps({"story": k + 1, "sentence": 1, "tokens": len(sent), "stopped": "end" if len(sent) < 40 else "cap"}) + "\n")
         print(f"generated {GEN} sequences at top-p {tp}: {GEN_OUT}-topp{tp}.txt")
+        RUN.event("generated", top_p=tp, sequences=GEN, file=f"{GEN_OUT}-topp{tp}.txt")
+RUN.status(stage="done")
+RUN.finish("completed", weights=_wpath)
