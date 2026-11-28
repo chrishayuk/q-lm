@@ -59,7 +59,7 @@ RUN = runlog.Run(a.run, script="composite.py", args=" ".join(sys.argv[1:]), dir=
 core.setup(a.dir, a.n)
 V, END, wid, dev = core.V, core.END, core.wid, core.dev
 classes = []
-for seed in range(1, 5):
+for seed in range(1, 5 + int(os.environ.get("EXTRA_CLASS_MODELS", 0))):  # EXTRA_CLASS_MODELS: BLOCK-001 S1-static, same-capacity static classes
     hard, C, _ = core.learn(np.arange(V), 256, seed)
     classes.append(core.ClassModel(hard, C))
 node = classes[0].hard
