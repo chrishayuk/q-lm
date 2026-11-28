@@ -1,0 +1,22 @@
+n=100000 arm=V buckets split=select | all 4.0236 0-1 5.1317 2-4 3.8936 5+ 3.7936 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7237288 (87 MB at 12 bytes each) | learn 14s | 0.024 ms/token for the added components | gate: worst |sum - 1| 6.6e-14 over 14 prefixes | 52s
+S2.0 (identity): 17439 relevance pairs kept (of 685334 counted on half B), 1002587 decoder conjunction keys
+S2.0 (identity): 6467 relevance pairs kept (of 59939 counted on half B), 1002587 decoder conjunction keys
+S3 counts: 25000 sentences; role.word 66123, role.read 768033, class.read 779704, word.readclass 759389, word.readrole 795442, role.readrole 613415, word.read.band 1111033, readclass.readclass 2809567
+S3 counts: 50000 sentences; role.word 107609, role.read 1382481, class.read 1403703, word.readclass 1352879, word.readrole 1421210, role.readrole 1046903, word.read.band 2101124, readclass.readclass 5025617
+S3 counts: 75000 sentences; role.word 147251, role.read 2016618, class.read 2045554, word.readclass 1957451, word.readrole 2056889, role.readrole 1473640, word.read.band 3149378, readclass.readclass 7258705
+S3 counts: 100000 sentences; role.word 175163, role.read 2464327, class.read 2498753, word.readclass 2377484, word.readrole 2500485, role.readrole 1759965, word.read.band 3927940, readclass.readclass 8733374
+S3 counts done: 100000 sentences, 24437491 (key, next token) entries over 8 rules
+S3 rules: role.word, role.read, class.read, word.readclass, word.readrole, role.readrole, word.read.band, readclass.readclass
+fit split: 14199 positions, 34 features, 4.13 GB of structured features (native); 218s
+  bucket 0: 7 Newton steps, fit 5.5105 bits; gradient norm 9.5e-10; KKT residual 9.5e-10; negative weights 3 of 34 (most negative -2.295, largest +2.411)
+  bucket 1: 6 Newton steps, fit 4.6400 bits; gradient norm 7.2e-09; KKT residual 7.2e-09; negative weights 2 of 34 (most negative -0.454, largest +0.649)
+  bucket 2: 8 Newton steps, fit 3.0673 bits; gradient norm 2.1e-08; KKT residual 2.1e-08; negative weights 5 of 34 (most negative -0.920, largest +2.505)
+  bucket 3: 9 Newton steps, fit 4.0057 bits; gradient norm 2.6e-09; KKT residual 2.6e-09; negative weights 20 of 34 (most negative -0.749, largest +0.691)
+  bucket 4: 6 Newton steps, fit 4.0898 bits; gradient norm 1.6e-09; KKT residual 1.6e-09; negative weights 16 of 34 (most negative -1.515, largest +0.903)
+  bucket 5: 7 Newton steps, fit 3.5676 bits; gradient norm 3.3e-10; KKT residual 3.3e-10; negative weights 16 of 34 (most negative -0.473, largest +0.428)
+  bucket 6: 5 Newton steps, fit 3.8354 bits; gradient norm 5.0e-10; KKT residual 5.0e-10; negative weights 13 of 34 (most negative -0.281, largest +0.576)
+output entropy (mean bits), on the same 4506 positions (development 1000-1299): decoder 3.7777, the components' mixture 4.1173; decoder over all 25865 positions 3.9478
+calibration (top-1, select split): expected calibration error 0.0094; bins: 0.0-0.1: n 2086 conf 0.068 acc 0.074; 0.1-0.2: n 6117 conf 0.139 acc 0.139; 0.2-0.3: n 3689 conf 0.248 acc 0.264; 0.3-0.4: n 2774 conf 0.347 acc 0.348; 0.4-0.5: n 2062 conf 0.447 acc 0.458; 0.5-0.6: n 1867 conf 0.549 acc 0.568; 0.6-0.7: n 1140 conf 0.648 acc 0.673; 0.7-0.8: n 1026 conf 0.748 acc 0.773; 0.8-0.9: n 1321 conf 0.851 acc 0.889; 0.9-1.0: n 3783 conf 0.973 acc 0.974
+select split, 25865 tokens: signed log-linear (native) 3.9500; 0-1: 5.1303; 2-4: 3.8398; 5+: 3.6945; 734s
+weights saved: docs/stories/s3/all8-100k-weights-20261128T225740-80836.npy
+generated 1000 sequences at top-p 1.0: docs/stories/s3/all8-100k-topp1.0.txt

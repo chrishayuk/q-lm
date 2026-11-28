@@ -42,3 +42,22 @@ class and word histories, and S2's read feature is already a word-pair conjuncti
 prediction and generation reliability can disagree: positive-only decoding predicts worse and
 breaks less. An exploratory generation arm with all 8 rules is run, labelled as not passing
 selection.
+
+## Exploratory generation arm: all 8 rules (did not pass selection)
+
+A full native refit on dev 0-999, with per-bucket weights, scored on the select split and with
+1,000 generated sentences.
+
+| arm | bits per token | positions 5+ | novel-context breaks [95%] | novelty | quality proxy |
+|---|---:|---:|---:|---:|---:|
+| S2-multi | 3.9558 | 3.7084 | 20.5% [18.9, 22.1] | 20% | 5.064 |
+| S2-multi + all 8 rules | 3.9500 | 3.6945 | 20.4% [18.7, 22.0] | 20% | 5.059 |
+
+- **Generation is unchanged.**
+- **Prediction gains a little: 0.006 bits overall and 0.014 at positions 5+,** held out. The
+  selection, which fitted one global weight per rule on 10,858 positions, did not detect it.
+  The selection procedure was underpowered for gains of this size (per-bucket and joint
+  weights find them), and that is recorded as a limitation.
+- **Conclusion for S3.0.** Counted conjunctions over identities, classes and roles carry a
+  little prediction information and none that helps generation. The next step moves to the
+  representation itself (`docs/qlm-embed-001-plan.md`).
