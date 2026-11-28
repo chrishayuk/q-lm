@@ -186,8 +186,12 @@ else:
             n += 1
     print(f"select split, {n} tokens: mixture {tot_mix / n:.4f}, signed log-linear {tot_ll / n:.4f} ({tot_ll / n - tot_mix / n:+.4f}); "
           + "; ".join(f"{k}: {v[1] / v[2]:.4f} -> {v[0] / v[2]:.4f}" for k, v in sorted(by.items())) + f"; {time.time() - t0:.0f}s")
-    np.save(os.path.join(os.environ.get("OUT_DIR", "."), f"s4a-weights-{G["g"]["a"].n}.npy"), W)
 
+
+# Fitted weights, per run (concurrent arms must not overwrite each other): next to the outputs.
+_wpath = f"{GEN_OUT}-weights.npy" if GEN_OUT else os.path.join(os.environ.get("OUT_DIR", "."), f"loglinear-{'dense' if DENSE else 'native'}-{BLOCK or ('hmm' if any(hasattr(m, 'full_dist') for m in models) else 's0')}-{G['g']['a'].n}-weights.npy")
+np.save(_wpath, W)
+print(f"weights saved: {_wpath}")
 if GEN:
     import json as _json
     rng = np.random.default_rng(1)
