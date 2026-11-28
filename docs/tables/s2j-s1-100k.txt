@@ -1,0 +1,13 @@
+n=100000 arm=V buckets split=select | all 4.0210 0-1 5.1288 2-4 3.8887 5+ 3.7920 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7714280 (93 MB at 12 bytes each) | learn 40s | 0.438 ms/token for the added components | gate: worst |sum - 1| 1.3e-13 over 14 prefixes | 439s
+fit split: 14199 positions, 24 features, 4.64 GB of structured features (native); 642s
+  bucket 0: 7 Newton steps, fit 5.5240 bits; gradient norm 1.1e-10; negative weights 20 of 24 (most negative -0.165, largest +2.008)
+  bucket 1: 5 Newton steps, fit 4.6481 bits; gradient norm 2.6e-07; negative weights 20 of 24 (most negative -0.035, largest +0.644)
+  bucket 2: 5 Newton steps, fit 3.0764 bits; gradient norm 1.0e-10; negative weights 17 of 24 (most negative -0.359, largest +0.771)
+  bucket 3: 5 Newton steps, fit 4.0119 bits; gradient norm 6.4e-10; negative weights 14 of 24 (most negative -0.042, largest +0.441)
+  bucket 4: 5 Newton steps, fit 4.1009 bits; gradient norm 1.5e-11; negative weights 12 of 24 (most negative -0.077, largest +0.479)
+  bucket 5: 5 Newton steps, fit 3.5777 bits; gradient norm 7.6e-09; negative weights 11 of 24 (most negative -0.136, largest +0.442)
+  bucket 6: 4 Newton steps, fit 3.9036 bits; gradient norm 5.9e-08; negative weights 9 of 24 (most negative -0.230, largest +0.713)
+select split, 25865 tokens: signed log-linear (native) 3.9769; 0-1: 5.1306; 2-4: 3.8178; 5+: 3.7464; 1434s
+weights saved: docs/stories/s2j/s1-100k-weights-20261128T202310-48169.npy
+generated 1000 sequences at top-p 1.0: docs/stories/s2j/s1-100k-topp1.0.txt
+generated 1000 sequences at top-p 0.9: docs/stories/s2j/s1-100k-topp0.9.txt

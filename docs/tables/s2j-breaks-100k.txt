@@ -1,0 +1,11 @@
+Context novelty: whether the 3 words before a token occur as a trigram in the first 100,000 training sentences (decided before the token, so the token cannot affect it).
+A break: a token costing more than T bits under the 4-layer judge. Rates: breaks per token, in novel and in familiar contexts, at each threshold T.
+set | sequences | tokens | novel contexts | T=8: all, novel ctx, familiar ctx | T=10: all, novel ctx, familiar ctx | T=12: all, novel ctx, familiar ctx | T=14: all, novel ctx, familiar ctx
+real held-out sentences (1000) | 1000 | 15092 | 0.18 | 0.134, 0.191, 0.121 | 0.073, 0.109, 0.065 | 0.035, 0.057, 0.031 | 0.015, 0.026, 0.012 | novel-context breaks at 12 bits: 0.057 [95% 0.048, 0.065] (bootstrap over sequences)
+s0-100k-topp1.0.txt | 1000 | 13538 | 0.20 | 0.265, 0.394, 0.233 | 0.172, 0.273, 0.146 | 0.107, 0.188, 0.087 | 0.056, 0.100, 0.044 | novel-context breaks at 12 bits: 0.188 [95% 0.173, 0.203] (bootstrap over sequences)
+s1-100k-topp1.0.txt | 1000 | 13399 | 0.19 | 0.261, 0.394, 0.228 | 0.166, 0.281, 0.139 | 0.101, 0.180, 0.082 | 0.053, 0.112, 0.038 | novel-context breaks at 12 bits: 0.180 [95% 0.166, 0.195] (bootstrap over sequences)
+cur-100k-topp1.0.txt | 1000 | 13386 | 0.20 | 0.256, 0.385, 0.223 | 0.167, 0.279, 0.139 | 0.105, 0.197, 0.082 | 0.060, 0.118, 0.046 | novel-context breaks at 12 bits: 0.197 [95% 0.182, 0.213] (bootstrap over sequences)
+identity-100k-topp1.0.txt | 1000 | 12970 | 0.20 | 0.255, 0.402, 0.218 | 0.168, 0.292, 0.136 | 0.104, 0.207, 0.077 | 0.060, 0.125, 0.043 | novel-context breaks at 12 bits: 0.207 [95% 0.190, 0.224] (bootstrap over sequences)
+class-100k-topp1.0.txt | 1000 | 13080 | 0.20 | 0.251, 0.387, 0.218 | 0.163, 0.279, 0.135 | 0.099, 0.184, 0.078 | 0.056, 0.112, 0.042 | novel-context breaks at 12 bits: 0.184 [95% 0.168, 0.199] (bootstrap over sequences)
+dist4-100k-topp1.0.txt | 1000 | 13423 | 0.19 | 0.249, 0.398, 0.214 | 0.160, 0.292, 0.129 | 0.099, 0.210, 0.073 | 0.056, 0.133, 0.038 | novel-context breaks at 12 bits: 0.210 [95% 0.192, 0.228] (bootstrap over sequences)
+randmass-100k-topp1.0.txt | 1000 | 12853 | 0.19 | 0.250, 0.408, 0.211 | 0.160, 0.294, 0.127 | 0.101, 0.204, 0.076 | 0.058, 0.123, 0.042 | novel-context breaks at 12 bits: 0.204 [95% 0.186, 0.220] (bootstrap over sequences)
