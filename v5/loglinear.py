@@ -37,6 +37,8 @@ BLOCK = _take("--block", "")            # S2-joint: identity, class, dist4 or ra
 GEN = int(_take("--generate", "0"))     # after fitting, sample this many sequences
 GEN_TOPP = [float(x) for x in _take("--gen-top-p", "1.0,0.9").split(",")]
 GEN_OUT = _take("--gen-out", "")
+WEIGHTS = _take("--weights", "")       # score (and generate) with saved weights: no fit positions, no fit
+MIXT = _take("--mixture-temp", "")     # the control: the EM mixture tempered, p^(1/T); "match:H" fits T to mean entropy H
 sys.argv = [os.path.join(here, "..", "v2", "generate.py")] + _a
 src = open(os.path.join(here, "..", "v2", "generate.py")).read()
 cut = src.index("if CHECK:\n    # Parity")
@@ -77,7 +79,7 @@ if not DENSE:
     import descriptors, qlm
     dec = qlm.Decoder(V + 1)
     bld = descriptors.Builder(G, dec, block)
-    for i in range(0, 1000):
+    for i in range(0, 0 if (WEIGHTS or MIXT) else 1000):
         ids = [wid[w] for w in dev[i]] + [END]
         for t, y in enumerate(ids):
             dec.add_position(y, bucket(t), bld.features(ids[:t]))
@@ -91,8 +93,11 @@ if not DENSE:
     J = len(bld.features([]))
     print(f"fit split: {dec.positions} positions, {J} features, {dec.bytes / 1e9:.2f} GB of structured features (native); {time.time() - t0:.0f}s")
     RUN.event("fit positions", positions=dec.positions, features=J, feature_gb=round(dec.bytes / 1e9, 3), seconds=round(time.time() - t0))
-    W = np.zeros((NB, J))
-    for b in range(NB):
+    W = np.load(WEIGHTS) if WEIGHTS else np.zeros((NB, J))
+    if WEIGHTS:
+        assert W.shape == (NB, J), f"saved weights {W.shape} do not match this configuration ({NB}, {J})"
+        print(f"weights loaded: {WEIGHTS}")
+    for b in range(0 if (WEIGHTS or MIXT) else NB):
         RUN.status(stage=f"signed decoder: Newton fit, bucket {b} of {NB - 1}")
         tb = time.time()
         w, log = dec.fit_bucket(b, [1.0 / J] * J, nonneg=NONNEG)
@@ -106,10 +111,41 @@ if not DENSE:
     def dist_at(prefix, b):
         return np.asarray(dec.distribution(bld.features(prefix), list(W[b])))
 
-    tot_ll, n, by = 0.0, 0, {}
-    ent_dec, ent_mix, n_mix, ent_dec_s = 0.0, 0.0, 0, 0.0  # ent_dec_s: the decoder on the mixture's sample positions
     J0 = 1 + len(classes) + len(models)  # the mixture's own components (the block's features are not mixture components)
     Wmix = G["W"]
+
+    def mix_raw(prefix, b):  # the EM mixture, exactly as generate.py samples it
+        cs = [G["kn_dist"](prefix)] + [G["class_dist"](cm, prefix) for cm in classes] + [m.full_dist(prefix) if hasattr(m, "full_dist") else G["key_dist"](m, prefix) for m in models]
+        p = sum(w_ * c for w_, c in zip(Wmix[b], cs))
+        return p / p.sum()
+
+    def temper(p, T):
+        lp = np.log(np.maximum(p, 1e-300)) / T
+        q = np.exp(lp - lp.max())
+        return q / q.sum()
+
+    if MIXT:
+        if MIXT.startswith("match:"):
+            target = float(MIXT.split(":")[1])
+            RUN.status(stage=f"mixture control: fitting the temperature to entropy {target}")
+            cache = [mix_raw(([wid[w] for w in dev[i]] + [END])[:t], bucket(t)).astype(np.float32)
+                     for i in range(1000, 1300) for t in range(len(dev[i]) + 1)]
+            H = lambda T: float(np.mean([-(q * np.log2(np.maximum(q, 1e-300))).sum() for q in (temper(p.astype(np.float64), T) for p in cache)]))
+            lo, hi = 0.2, 1.0
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                lo, hi = (lo, mid) if H(mid) < target else (mid, hi)
+            T_MIX = (lo + hi) / 2
+            del cache
+            print(f"mixture control: temperature {T_MIX:.4f} gives mean entropy {target} on development 1000-1299")
+        else:
+            T_MIX = float(MIXT)
+        RUN.event("mixture temperature", temperature=round(T_MIX, 4))
+        dist_at = lambda prefix, b: temper(mix_raw(prefix, b), T_MIX)  # noqa: E731
+
+    rel = np.zeros((10, 3))  # reliability: per top-1-confidence bin, count, sum of confidence, top-1 correct
+    tot_ll, n, by = 0.0, 0, {}
+    ent_dec, ent_mix, n_mix, ent_dec_s = 0.0, 0.0, 0, 0.0  # ent_dec_s: the decoder on the mixture's sample positions
     te = time.time()
     for i in range(1000, 3000):
         if i % 100 == 99:
@@ -123,6 +159,9 @@ if not DENSE:
             pv = dist_at(ids[:t], bucket(t))
             lp = math.log(max(pv[y], 1e-300))
             h_dec = float(-(pv * np.log2(np.maximum(pv, 1e-300))).sum())
+            top = int(np.argmax(pv))
+            cb = min(int(pv[top] * 10), 9)
+            rel[cb] += (1, pv[top], top == y)
             ent_dec += h_dec
             if i < 1300:
                 ent_dec_s += h_dec  # the mixture's entropy on a sample (300 sentences): each component's own distribution, mixed
@@ -139,6 +178,10 @@ if not DENSE:
     RUN.event("select split scored", tokens=n, bits=round(tot_ll / n, 4), entropy_bits=round(ent_dec / n, 4), **{f"bits {k}": round(v[0] / v[1], 4) for k, v in by.items()})
     print(f"output entropy (mean bits), on the same {n_mix} positions (development 1000-1299): decoder {ent_dec_s / max(n_mix, 1):.4f}, "
           f"the components' mixture {ent_mix / max(n_mix, 1):.4f}; decoder over all {n} positions {ent_dec / n:.4f}")
+    ece = float(np.sum(np.abs(rel[:, 1] - rel[:, 2])) / n)
+    print(f"calibration (top-1, select split): expected calibration error {ece:.4f}; bins: "
+          + "; ".join(f"{k / 10:.1f}-{(k + 1) / 10:.1f}: n {int(r[0])} conf {r[1] / r[0]:.3f} acc {r[2] / r[0]:.3f}" for k, r in enumerate(rel) if r[0]))
+    RUN.event("calibration", ece=round(ece, 4), bins=[[int(r[0]), round(r[1] / max(r[0], 1), 4), round(r[2] / max(r[0], 1), 4)] for r in rel])
     RUN.event("entropy", positions=n_mix, decoder=round(ent_dec_s / max(n_mix, 1), 4), mixture=round(ent_mix / max(n_mix, 1), 4))
     print(f"select split, {n} tokens: signed log-linear (native) {tot_ll / n:.4f}; "
           + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items())) + f"; {time.time() - t0:.0f}s")
@@ -240,7 +283,7 @@ if GEN:
     for tp in GEN_TOPP:
         rng = np.random.default_rng(1)
         with open(f"{GEN_OUT}-topp{tp}.txt", "w") as f, open(f"{GEN_OUT}-topp{tp}.meta.jsonl", "w") as mf:
-            f.write(f"# signed log-linear decoder{' + block ' + BLOCK if BLOCK else ''}; seed 1; top-p {tp}\n")
+            f.write(f"# {'EM mixture, temperature ' + format(T_MIX, '.4f') if MIXT else 'signed log-linear decoder'}{' + block ' + BLOCK if BLOCK else ''}; seed 1; top-p {tp}\n")
             tg = time.time()
             for k in range(GEN):
                 if k % 50 == 49:
