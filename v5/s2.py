@@ -35,12 +35,17 @@ START = -1
 class S2:
     story = False
 
-    def __init__(self, enc, V, mode, cls=None, p_uni=None, wid=None, log=print):
+    def __init__(self, enc, V, mode, cls=None, p_uni=None, wid=None, log=print, address="word"):
         self.V1, self.END, self.mode, self.wid = V + 1, V, mode, wid
         self.cls = cls
         self.p_uni = p_uni
         read = (lambda w: w) if mode in ("identity", "dist", "random", "dist4", "randmass") else (lambda w: int(cls[w]) if w < len(cls) else -1)
         self.read = read
+        # address = "word": relevance over (current word, key word); "class": over (current class, key class)
+        # (S2-multi op 2). The read is the key node's feature either way.
+        self.address_kind = address
+        cl = lambda w: int(cls[w]) if (cls is not None and 0 <= w < len(cls)) else -1
+        self.qkey = (lambda a, k: (a, k)) if address == "word" else (lambda a, k: (cl(a) if a >= 0 else a, cl(k)))
         half = len(enc) // 2
         A, B = enc[:half], enc[half:]
         # 1. decoder counts on A (for the cross-fitted relevance)
@@ -57,8 +62,8 @@ class S2:
                         k = seq[j]
                         b = read(k)
                         pab = (C2a[(a, b)].get(y, 0) + BETA * pa) / (N2a[(a, b)] + BETA)
-                        G[(a, k)] += math.log2(pab / pa)
-                        M[(a, k)] += 1
+                        G[self.qkey(a, k)] += math.log2(pab / pa)
+                        M[self.qkey(a, k)] += 1
         self.R = {key: G[key] / m for key, m in M.items() if m >= MIN_N and G[key] > 0}
         self.mean_r = sum(self.R.values()) / max(len(self.R), 1)  # randmass: the identity arm's mean relevance
         # 3. final decoder counts on all

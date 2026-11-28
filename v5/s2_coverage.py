@@ -33,7 +33,9 @@ for r in toks:
     t = r["t"]
     prefix, y = ids[:t], ids[t]
     a, reads = blk.reads(prefix)
-    if blk.native:
+    if getattr(blk, "multi", False):  # several heads: coverage counts a read from any of them
+        reads = [(w_, b) for r in reads for b, w_ in r]
+    elif blk.native:
         reads = [(w_, b) for b, w_ in reads]
     supported = any(blk.s2.C2[(a, b)].get(y, 0) > 0 for _, b in reads)
     for key in (("novel" if r["novel"] else "familiar"), ("novel, break" if r["novel"] and r["bits"] > 12 else "novel, no break" if r["novel"] else "familiar, " + ("break" if r["bits"] > 12 else "no break"))):

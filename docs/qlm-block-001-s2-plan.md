@@ -219,3 +219,34 @@ as a decoder feature (its log-probability), beside the reads arms.
 current-word feature log P(y | a) with no reads. At positions 0 and 1 there are no earlier nodes,
 yet every reads arm improved there identically, so that part comes from the current-word
 feature. S2J-cur isolates what the reads add.
+
+## Revision 4: feature-level addressing (after the coverage measurement; before any S2-multi result)
+
+**Why.** Coverage at 100,000 (`docs/results-qlm-block-001-s2joint.md`): after a novel context,
+only 31% of tokens have any learned read (mean mass 0.09), and 4% of broken tokens have a
+supportive read. Word-to-word relevance is too sparse. The outcome-table row is "learn
+feature-level rather than exact word-level relevance".
+
+**S2-multi: several addressing operations in one block** (the start of multi-head attention).
+- **Op 1, (w, w, w):** word queries, word keys, reading the word (as S2J-identity).
+- **Op 2, (c, c, w):** class queries, class keys, reading the addressed node's *word*. The word
+  is kept even when a class found it. This backs off *how information is found*, not what is
+  read.
+  - Its relevance R_c(class a, class k) is cross-fitted exactly as R_w: decoder counts on half
+    A, mean gain on half B, at least 5 occurrences and a positive gain.
+  - The decoder counts P(y | a, b) are shared: the read is a word either way.
+- **Each operation writes its own feature type** (p1, p2), and the signed decoder weighs each
+  operation's evidence feature separately.
+- **Later, a role operation** (role, role, w): this needs the engine to accept extra node feature
+  types beyond w, c, ps and ss.
+
+**Arms:**
+- S2M (ops 1 and 2);
+- S2M-class-only (op 2 alone);
+- against S2J-identity, dist4, randmass and cur from revision 3.
+
+**Criteria:**
+- **Coverage first:** the share of tokens after novel contexts with any read must rise
+  substantially (from 31%).
+- **Then the S2 criteria:** the novel-context break rate with intervals, the novelty rate,
+  beating dist4 and randmass, and sentence quality.

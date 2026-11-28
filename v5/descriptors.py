@@ -89,8 +89,10 @@ class Builder:
         b = self.block
         s2, B = b.s2, 1.0
         a, reads = b.reads(prefix)
-        if b.native:
-            reads = [(w, x) for x, w in reads]
+        if getattr(b, "multi", False):  # one read feature per addressing operation (shared decoder counts)
+            heads = [[(w, x) for x, w in r] for r in reads]
+        else:
+            heads = [[(w, x) for x, w in reads] if b.native else reads]
         U = b.U
         n1 = s2.N1[a]
         c1 = s2.C1[a]
@@ -98,18 +100,20 @@ class Builder:
         pa = lambda y: (c1.get(y, 0) + B * U[y]) / (n1 + B)
         cur = (float(lpa_bg), self.block_base, -1, None, None, np.array(sorted(c1), dtype=np.int64),
                np.array([np.log(pa(y)) for y in sorted(c1)]))
-        cst, supp = 0.0, set()
-        for al, x in reads:
-            cst += al * np.log(B / (s2.N2[(a, x)] + B))
-            supp |= set(s2.C2[(a, x)])
-        supp = sorted(supp)
-        vals = []
-        for y in supp:
-            v = 0.0
+        out = [cur]
+        for reads in heads:
+            cst, supp = 0.0, set()
             for al, x in reads:
-                n2 = s2.N2[(a, x)]
-                c = s2.C2[(a, x)].get(y)
-                v += al * (np.log((c + B * pa(y)) / (n2 + B)) - np.log(pa(y)) if c is not None else np.log(B / (n2 + B)))
-            vals.append(v)
-        read = (float(cst), -1, -1, None, None, np.array(supp, dtype=np.int64), np.array(vals))
-        return [cur, read]
+                cst += al * np.log(B / (s2.N2[(a, x)] + B))
+                supp |= set(s2.C2[(a, x)])
+            supp = sorted(supp)
+            vals = []
+            for y in supp:
+                v = 0.0
+                for al, x in reads:
+                    n2 = s2.N2[(a, x)]
+                    c = s2.C2[(a, x)].get(y)
+                    v += al * (np.log((c + B * pa(y)) / (n2 + B)) - np.log(pa(y)) if c is not None else np.log(B / (n2 + B)))
+                vals.append(v)
+            out.append((float(cst), -1, -1, None, None, np.array(supp, dtype=np.int64), np.array(vals)))
+        return out

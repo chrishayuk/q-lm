@@ -31,12 +31,22 @@ class Block:
     def __init__(self, enc, V, arm, cls, p_uni, wid, log=print):
         import qlm
         self.arm, self.V1, self.END = arm, V + 1, V
-        mode = {"identity": "identity", "class": "class", "dist4": "dist4", "randmass": "randmass", "cur": "identity"}[arm]
+        mode = {"identity": "identity", "class": "class", "dist4": "dist4", "randmass": "randmass", "cur": "identity",
+                "multi": "identity", "classaddr": "identity"}[arm]
         self.s2 = _s2.S2(enc, V, mode, cls=cls, p_uni=p_uni, wid=wid, log=log)
         self.U = np.array([p_uni(y) for y in range(self.V1)])
-        self.native = arm in ("identity", "class")
+        self.native = arm in ("identity", "class", "multi", "classaddr")
+        self.multi = arm in ("multi", "classaddr")  # S2-multi (plan revision 4): class-level addressing reading words
         self.no_reads = arm == "cur"  # control: the block's current-word feature only, no reads
-        if self.native:
+        if self.multi:
+            self.s2c = _s2.S2(enc, V, "identity", cls=cls, p_uni=p_uni, wid=wid, log=log, address="class")
+            cls_int = [int(x) for x in cls]
+            lw = qlm.LiftTable({(a, k): 1.0 + r for (a, k), r in self.s2.R.items() if a >= 0})
+            lc = qlm.LiftTable({(a, k): 1.0 + r for (a, k), r in self.s2c.R.items() if a >= 0})
+            ops, lifts = ([["w", "w", "w"], ["c", "c", "w"]], [lw, lc]) if arm == "multi" else ([["c", "c", "w"]], [lc])
+            self.prog = qlm.Program(ops, lifts, cls_int, self.END, True, "final", None, max_addr=BUDGET)
+            self.types = ["p1", "p2"] if arm == "multi" else ["p1"]
+        elif self.native:
             v = "w" if arm == "identity" else "c"
             lift = qlm.LiftTable({(a, k): 1.0 + r for (a, k), r in self.s2.R.items() if a >= 0})
             self.prog = qlm.Program([["w", "w", v]], [lift], [int(x) for x in cls], self.END, True, "final", None, max_addr=BUDGET)
@@ -49,11 +59,13 @@ class Block:
         if not self.native:
             return self.s2._reads(list(prefix))
         if len(prefix) < 2:
-            return a, []
+            return a, ([[] for _ in self.types] if self.multi else [])  # one (empty) read list per head
         g = self.prog.graph()
         for tok in prefix:
             g.add(tok)
         g.run()  # frozen: the current node's reads depend only on the prefix
+        if self.multi:  # one read list per addressing operation
+            return a, [list(g.features(len(prefix) - 1, t).items()) for t in self.types]
         return a, list(g.features(len(prefix) - 1, "p1").items())
 
     def features(self, prefix):
@@ -65,14 +77,18 @@ class Block:
             pa[y] += c
         pa /= s2.N1[a] + _s2.BETA
         lpa = np.log(pa)
-        f_read = np.zeros(self.V1)
-        for al, b in reads if not self.native else [(w, b) for b, w in reads]:
-            v = _s2.BETA * pa.copy()
-            for y, c in s2.C2[(a, b)].items():
-                v[y] += c
-            v /= s2.N2[(a, b)] + _s2.BETA
-            f_read += al * (np.log(v) - lpa)
-        return [lpa, f_read]
+        heads = [[(w, b) for b, w in r] for r in reads] if self.multi else [reads if not self.native else [(w, b) for b, w in reads]]
+        out = [lpa]
+        for hr in heads:  # one evidence feature per addressing operation
+            f_read = np.zeros(self.V1)
+            for al, b in hr:
+                v = _s2.BETA * pa.copy()
+                for y, c in s2.C2[(a, b)].items():
+                    v[y] += c
+                v /= s2.N2[(a, b)] + _s2.BETA
+                f_read += al * (np.log(v) - lpa)
+            out.append(f_read)
+        return out
 
     def check_native(self, sents, log=print):
         """The native reads against v5/s2.py's own rule (identity arm): same nodes, same weights."""
