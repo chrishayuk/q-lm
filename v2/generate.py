@@ -29,11 +29,16 @@ def take(flag, default, cast):
 K = take("--stories", 3, int)
 S = take("--sentences", "learned", str)  # a number, or "learned": stop by the training stories' length hazard
 SEED = take("--seed", 1, int)
-TOP_P = take("--top-p", 1.0, float)
+TOP_PS = [float(x) for x in take("--top-p", "1.0", str).split(",")]  # one or more, comma-separated
+OUT = take("--out", "", str)  # with several top-p values: write each to OUT-toppX.txt
 OPENING = take("--opening", "once upon a time", str)
 CHECK = "--check" in args
 if CHECK:
     args.remove("--check")
+CHECK_THEN_GENERATE = "--check-then-generate" in args  # parity, then generate from the same model build
+if CHECK_THEN_GENERATE:
+    args.remove("--check-then-generate")
+    CHECK = True
 sys.argv = ["composite.py"] + args
 sys.path.insert(0, here)
 g = {"__name__": "generate", "__file__": os.path.join(here, "composite.py")}
@@ -140,7 +145,9 @@ if CHECK:
         print(f"parity {n_}: worst relative difference {v:.1e}")
     bad = {n_: v for n_, v in worst.items() if v > 1e-6}
     print("PARITY OK" if not bad else f"PARITY FAILED: {bad}")
-    sys.exit(0 if not bad else 1)
+    if bad or not CHECK_THEN_GENERATE:
+        sys.exit(0 if not bad else 1)
+    sys.stdout.flush()
 # Learned story termination: after sentence k, stop with the probability a training story
 # of at least k sentences has exactly k (story ids of the n training sentences).
 import collections as _c
@@ -152,35 +159,42 @@ if g["a"].n < len(_all) and _all[g["a"].n] == _ids[-1]:
 _len = _c.Counter(_per.values())
 _ge = lambda k: sum(c for L, c in _len.items() if L >= k)
 HAZARD = {k: _len.get(k, 0) / _ge(k) for k in range(1, max(_len) + 1) if _ge(k)}
-rng = np.random.default_rng(SEED)
-print(f"# Q-LM stories: {' '.join(sys.argv[1:])}; seed {SEED}; top-p {TOP_P}; opening '{OPENING}'")
-for k in range(K):
-    story, ctx = [], []
-    for si in range(40 if S == "learned" else int(S)):
-        opening = OPENING.split("|")[k % len(OPENING.split("|"))]  # several openings, "|"-separated, cycled per story
-        sent = [wid[w] for w in opening.split()] if si == 0 else []
-        while len(sent) < 40:
-            comps = [kn_dist(sent)] + [class_dist(cm, sent) for cm in classes]
-            for m in models:
-                comps.append(story_dist(m, ctx + sent) if getattr(m, "story", False) else key_dist(m, sent))
-            for c in comps:
-                assert abs(c.sum() - 1) < 1e-6, f"a component does not sum to 1 ({c.sum()})"
-            p = sum(w * c for w, c in zip(W[bucket(len(sent))], comps))
-            p = p / p.sum()
-            if TOP_P < 1.0:
-                order = np.argsort(-p)
-                keep = order[: np.searchsorted(np.cumsum(p[order]), TOP_P) + 1]
-                q = np.zeros_like(p)
-                q[keep] = p[keep]
-                p = q / q.sum()
-            w = int(rng.choice(len(p), p=p))
-            if w == END:
-                break
-            sent.append(w)
-        story.append(" ".join(inv[x] for x in sent))
-        ctx = ctx + sent + [END]
-        if S == "learned" and rng.random() < HAZARD.get(si + 1, 1.0):
-            break
-    print(f"\n## story {k + 1}\n")
-    print(" ".join(story))
+import contextlib
+for TOP_P in TOP_PS:
+    out_f = open(f"{OUT}-topp{TOP_P}.txt", "w") if OUT else None
+    with (contextlib.redirect_stdout(out_f) if out_f else contextlib.nullcontext()):
+        rng = np.random.default_rng(SEED)
+        print(f"# Q-LM stories: {' '.join(sys.argv[1:])}; seed {SEED}; top-p {TOP_P}; opening '{OPENING}'")
+        for k in range(K):
+            story, ctx = [], []
+            for si in range(40 if S == "learned" else int(S)):
+                opening = OPENING.split("|")[k % len(OPENING.split("|"))]  # several openings, "|"-separated, cycled per story
+                sent = [wid[w] for w in opening.split()] if si == 0 else []
+                while len(sent) < 40:
+                    comps = [kn_dist(sent)] + [class_dist(cm, sent) for cm in classes]
+                    for m in models:
+                        comps.append(story_dist(m, ctx + sent) if getattr(m, "story", False) else key_dist(m, sent))
+                    for c in comps:
+                        assert abs(c.sum() - 1) < 1e-6, f"a component does not sum to 1 ({c.sum()})"
+                    p = sum(w * c for w, c in zip(W[bucket(len(sent))], comps))
+                    p = p / p.sum()
+                    if TOP_P < 1.0:
+                        order = np.argsort(-p)
+                        keep = order[: np.searchsorted(np.cumsum(p[order]), TOP_P) + 1]
+                        q = np.zeros_like(p)
+                        q[keep] = p[keep]
+                        p = q / q.sum()
+                    w = int(rng.choice(len(p), p=p))
+                    if w == END:
+                        break
+                    sent.append(w)
+                story.append(" ".join(inv[x] for x in sent))
+                ctx = ctx + sent + [END]
+                if S == "learned" and rng.random() < HAZARD.get(si + 1, 1.0):
+                    break
+            print(f"\n## story {k + 1}\n")
+            print(" ".join(story))
+
+    if out_f:
+        out_f.close()
 kn.stdin.close()

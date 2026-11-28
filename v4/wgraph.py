@@ -129,6 +129,8 @@ class Graph:
 
     def dist(self, p_uni):
         """Next-token distribution (sparse explicit part + weight on the unigram) from the final pass."""
+        if not self.nodes:  # an empty prefix (a story's first token): the unigram, as WGComp.probs_ctx
+            return {"__rest__": 1.0}
         addr = self.run()
         if self.predict == "id":  # WORKING-GRAPH-002 R-id: the last pass's write on the current node predicts its own values
             vals = self.nodes[-1]["f"].get(f"p{len(self.ops)}", {})

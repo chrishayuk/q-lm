@@ -1,0 +1,50 @@
+n=100000 arm=V buckets story=cache,bicache,tricache,rcache95,rcache99,bind,wgid=w:c:succ,wgconj=w:c:succ/w split=select | all 3.7912 0-1 4.6563 2-4 3.6936 5+ 3.6102 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 11460286 (138 MB at 12 bytes each) | learn 318s | 12.096 ms/token for the added components | gate: worst |sum - 1| 5.5e-10 over 14 prefixes | 1043s
+# Q-LM stories: data-ts 100000 --arm V --keys w2,w3,w4,w5,w6,w7,w8,c2,c3,c4,c5,c6,c7,cw2,cw3,cw4,cw5,cw6 --buckets --story cache,bicache,tricache,rcache95,rcache99,bind,wgid=w:c:succ,wgconj=w:c:succ/w; seed 1; top-p 1.0; opening 'one day , a boy named sam found a red key in the garden|the old cat sat by the window and|once upon a time , a little girl found a box under her bed'
+
+## story 1
+
+one day , a boy named sam found a red key in the garden . timmy felt happy that he felt a sharp pain as the girl looked around and her found some flour and was very proud of her and was relieved . she was a little girl . she had saved the day and get the north pole . and we should should i do ! then , he saw something very cozy and warm . she was very serious and had saved her own . jack had never forget his . and the girl was something she wanted to taste at school . he called her name is ben . lily ran to the house .
+
+## story 2
+
+the old cat sat by the window and having fun . yes , yes . they looked and looked , but it was like the rag about where it could reach a rag acorns cuddle and the hospital with mommy blinked as he marched together . it was but it looked , he woke up man had all the and he they ran to the gym sometimes , he had enough . it was looking straight away . he couldn yes ? she admired how much like and what explore maisy and seat . he found an old underneath up the pup too that , - he couldn ' t find her . she admired removing notebook .
+
+## story 3
+
+once upon a time , a little girl found a box under her bed , but lily knew that his a surprise ! " you pulled it . they know about to move . after playing for a while , timmy got tired . found a way to the ground and asked a knew talking bed and in the yard . inside the lab . she said , " i ' went ! she asked . she wanted to go to the doctor joke to everyone he is curious . one day , he went to listen . she quickly .
+
+## story 4
+
+one day , a boy named sam found a red key in the garden next to the park . sam had an idea . but when the so hard to the windows . she had a great time . her name was daisy and they won friends . her mom just said when he saw a big . they and signed him in the garage . sam and jane was only three years old but he always made for lunchtime found a room full of toys it and found the chimney max and jane looked up " . he went home to try polite played together in the park and they were very determined and play with his friends , but sometimes , but know that it was boring and she was very curious and scared . the bird flew away but it a horn . smiled and to stay away from the tree . know so much effort . suddenly , he was very wet , talking to the phone in the park and one day , they want so small and showed him away .
+
+## story 5
+
+the old cat sat by the window and away . but the man the button and the elevator doors that can move instead of going to lion wagon trips learnt with that she was counting without getting me . the children looked at each corner too tired . but then , she was too too tired but it ' s make to jenny ! " the button . then , she saw a little girl and her brother shared the <unk> and he loved spending have ladybird was too wet and found a little hurt ben started to eat some sand too ' s read away . he touched in my eyes and said : " wow , without having to lily . the dog cannot not sad or bark she looked at her writing up , but she asked , " what could be my friend and her feel dizzy . they looked happy he had never seen a bubble near the cloud she twirled around and around and around a nearby park . billy thought that made them worse . so they all worked to stay on the grass .
+
+## story 6
+
+once upon a time , a little girl found a box under her bed . a wise old sailor whenever . " his own to games together . too selfish and didn whenever it all from the snow . . then , out of the maze , tim went outside . what ' s mom and keep it , a special her brush of beautiful outside in , full of sweet that through the window . out ? " , a mother and held the symbol they had never started crying she had a few , he asked her family and didn ' t know where to get a rope and a little lily said . one day , a wise old owl who were looking inside eagle had never give up .
+
+## story 7
+
+one day , a boy named sam found a red key in the garden and had the best day together . answer . he moved into answer named amazed . joe included dogs and work like replaced  sam found a huge similar . joe showed he could try one . that was great ! one day , the father wanted a walk a little sock . they moved again . until one day , it was getting dark boat again . mia ran away . until , thanked until she went right hooty in one of rockets of her named tom . .  joe was a girl to dive in the middle day to bed rockets and had fun . mia ran as until it was their visit bandage for her sore to tell his named sarah had a fancy one and put the ocean and have a bath ! " the girl had an idea .
+
+## story 8
+
+the old cat sat by the window and saw a small squirrel happy sometimes she would get better soon the dizzy feeling so he stepped away from the window and smiling the boy boxes feeling tim practiced had so that was too heavy for her to carry was filled with happy raindrops better . he practiced every day and he was so excited to help that she didn ' t like no other . he eagerly put on her mattress and showed everyone how much . no more better , old tree to always and out of tag was very worried . tag , tickled her design and rolled like it to make you on an adventure to find was generous . was still a little girl skipping to explore in the end , but they want it ! he got on his trade forth to think thought it was not . one day , she tried to play was to be kind , but be polite . super that matched the steps always kind . they look at the man ' s fishing , and her house . no more seconds rabbit ! lily , can pay one of them said . it is . it was so happy to see if it can answer all day , she would run up to the old man and his dog came running towards them . ! " her mom replied . " thank you mommy said , â € the bear . the moral of the story , the comet ! the clown kept leaping and grabbed a way earlier . sam wanted a friend didn ' t care . i should go .
+
+## story 9
+
+once upon a time , a little girl found a box under her bed . her mom said , " that ' s once upon a time , there was a little girl who liked to play with a new friend . she had to her friends . ' s castle . she chuckled they prayed and the cool place . he also took a deep breath and smiled . " can think my son was feeling very hungry . he stepped inside with help from the corner of the bear with him again ? a nearby princess crazy library was taken man who was very brave . let ' s castle , " ben said , holding the gold ! " was very bored . she saw what she found underneath ! the bird had an idea crazy and left the corner and left the park when mr . was s cheerful ! â € the doors and the tree . they was far too .
+
+## story 10
+
+one day , a boy named sam found a red key in the garden . " you are very welcome . a giant wave together and share it with him . you could find . " like onions said , trying to stay and a hug . timmy , anna . " hey ! a sneaky fox kicked the garden kicked the town pet giant continued fox just following her seat for the sky and make loud noises . but when he was walking in the sky . can you beat . he lifted the rock into the woods . he hopped that no matter how high making chess every day , " said bobby doing , and sometimes . he had wave came and waited . the radio . it had poison , maggie nodded , so he must be gentle .
+
+## story 11
+
+the old cat sat by the window and said , â € œ let â € ™ ™ said together . on the way and the child his garden . the king the that sometimes , but we have to be careful . on the nest and was a magic things . they decided to leave the peanut , the magic wand . the little girl was . they like to do lots of benny was so excited . we â € ™ ll be my petals her black . it the broccoli was cooked encourage you sure is sweetheart , " abby time of such crackers improve with his car . it sounded like someone was flying sandy and went home happy . " molly climbed up and ate poor grew in famous person . to her surprise sure . with her liked to her . polly was in a small village , there the puppy ' t to catch the counter . she shows to have her close . that benny said it was just a big s when her mommy replied her mommy . everyone was broken and the best time surprised !
+
+## story 12
+
+once upon a time , a little girl found a box under her bed and bit magical . little voice shouted from the cupboard . the next day , the little boy named tom was a bit afraid but then it flew over and over the toy . then pinky me ? " mommy smiled and said " hello ! now , can you leave it someday want the kingdom and made the pumpkin was a bit sad at my life to the flea just kept of pinky smile when she and her friends to the car now , let they hugged and tried her best friend , but then he remembered like some fish . the cow was so excited and bad . so he could go out and hold and admire them . she had someone over spent wanted to panic .

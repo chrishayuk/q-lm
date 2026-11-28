@@ -67,3 +67,33 @@ At 100,000 the 300-lift run's D gains 0.0000 over BC. The other runs are outstan
     and sums to 1 within 4.2e-15 (`tools/check_conj_parity.py`);
   - the leakage check passes with both new components, over 135 component-sentence checks.
 - Not yet confirmed on a fresh set. confirm4 is untouched.
+
+## Generation at 100,000 sentences (P0)
+
+**Setup.** Three models (B3 + D; + identity; + identity + conjunction) generated 12 stories
+each, at top-p 1.0 and 0.9.
+- Seed 1, learned story termination.
+- Three openings that appear nowhere in the training data, cycled per story (in
+  `docs/stories/wg-gen-100k-*`).
+- **Sampler parity: passes for all three.** Every component matches its scorer, with
+  the largest relative difference 3.8e-16 (`*-parity.txt`).
+- The first parity runs crashed on an unguarded empty graph in `wgraph.Graph.dist`
+  (identity read-out), a path that generation itself never takes. Fixed; the parity was
+  rerun.
+
+**Measures** (`tools/story_metrics.py`; a name is a word that follows "named" at least 3
+times in training):
+
+| model | restarts per story (0.9 / 1.0) | early "the end" (of 12) | name persistence (0.9 / 1.0) | names per story (0.9 / 1.0) |
+|---|---:|---:|---:|---:|
+| B3 + D | 1.00 / 0.92 | 3 / 3 | 0.588 / 0.595 | 7.6 / 7.3 |
+| + identity | 1.75 / 0.67 | 1 / 3 | 0.580 / 0.632 | 7.3 / 9.3 |
+| + identity + conjunction | 0.67 / 0.33 | 3 / 1 | 0.613 / 0.521 | 7.8 / 7.3 |
+
+- With 12 stories per cell, these differences are within sampling noise.
+- **Read by eye:** the retrieval models bring the opening's character back (in story 1,
+  "sam" returns 3 and 5 times; B3 + D drops him and restarts by the third sentence).
+- **Sentence grammar stays broken in all three.**
+- The sentence-level Llama baseline trained on the same 100,000 sentences, with the same
+  word vocabulary (`data-ts/llama-100000-s1.samples`), writes grammatical sentences. So the
+  sentence-internal gap is not data size or tokenisation (diagnosis: `tools/sentence_diag.py`).
