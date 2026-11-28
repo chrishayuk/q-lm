@@ -159,7 +159,9 @@ if USE_FFN:
     cnt = np.bincount(hard, minlength=KMEM)
     vals /= (cnt + 5.0)[:, None]  # shrunk toward 0 (no correction)
     dd = ((Uall[samp[:20000], None, :] - keys[None, :, :].astype(np.float32)) ** 2).sum(-1)
-    tau = float(np.median(np.sort(dd, 1)[:, 0]))
+    nearest = np.sort(dd, 1)[:, 0]
+    tau = float(np.median(nearest[nearest > 1e-12])) if np.any(nearest > 1e-12) else 1.0  # guard: never 0
+    tau = max(tau, 1e-6)
     del Uall, Rall
     log(f"memory: {KMEM} keys over {len(hard)} positions, {np.count_nonzero(cnt)} used; tau {tau:.4f}")
 
@@ -271,25 +273,38 @@ def ll_gh(ac_):
 ac = np.array([1.0, 1.0])
 ll, g, H = ll_gh(ac)
 log(f"readout before the scalar fit: {-ll / len(Yf) / math.log(2):.4f} bits on development 0-999")
+conv = "iteration cap"
 for it in range(50):
+    if np.max(np.abs(g)) / len(Yf) < 1e-7:
+        conv = "gradient"
+        break
     step = np.linalg.solve(H - 1e-9 * np.eye(2), -g)
-    al = 1.0
-    while True:  # backtracking: never accept a step that lowers the log-likelihood
+    al, accepted = 1.0, False
+    while al >= 1e-6:  # backtracking: a step is accepted only if it does not lower the log-likelihood
         ll2, g2, H2 = ll_gh(ac + al * step)
-        if ll2 >= ll - 1e-9 or al < 1e-6:
+        if ll2 >= ll - 1e-12:
+            accepted = True
             break
         al /= 2
-    done = ll2 - ll < 1e-7 * len(Yf)
-    ac, ll, g, H = ac + al * step, ll2, g2, H2
-    if done:
+    if not accepted:
+        conv = "stalled (no improving step)"
         break
+    ac, ll, g, H = ac + al * step, ll2, g2, H2
+log(f"readout scalar fit stopped on: {conv}; gradient per position {np.max(np.abs(g)) / len(Yf):.1e}")
 log(f"readout scalars (a, c) = ({ac[0]:.4f}, {ac[1]:.4f}) after {it + 1} Newton steps; fit bits {-ll / len(Yf) / math.log(2):.4f}")
 
 
+def probs(X):
+    """The one function from states to next-token distributions: the select split is scored with it
+    and generation samples from it."""
+    s = logits(X, ac)
+    s = s - s.max(1, keepdims=True)
+    p = np.exp(s)
+    return p / p.sum(1, keepdims=True)
+
+
 def dist(prefix):
-    s = logits(state_incremental(list(prefix))[None, :], ac)[0]
-    p = np.exp(s - s.max())
-    return p / p.sum()
+    return probs(state_incremental(list(prefix))[None, :])[0]
 
 
 if QUALIFY:
@@ -305,13 +320,11 @@ if QUALIFY:
     if not ok:
         sys.exit(1)
 
+t_learn = time.time() - t0  # everything up to here is learning (embeddings excluded: E1)
 Xs, Ys, Ts = dev_positions(1000, 3000)
 tot, ent, by, rel = 0.0, 0.0, {}, np.zeros((10, 3))
 for lo in range(0, len(Ys), 2000):
-    s = logits(Xs[lo:lo + 2000], ac)
-    s -= s.max(1, keepdims=True)
-    p = np.exp(s)
-    p /= p.sum(1, keepdims=True)
+    p = probs(Xs[lo:lo + 2000])
     y, t = Ys[lo:lo + 2000], Ts[lo:lo + 2000]
     b = -np.log2(np.maximum(p[np.arange(len(y)), y], 1e-300))
     tot += b.sum()
@@ -325,6 +338,11 @@ for lo in range(0, len(Ys), 2000):
     for cb, cf, ok_ in zip(np.minimum((conf * 10).astype(int), 9), conf, top == y):
         rel[cb] += (1, cf, ok_)
 nS = len(Ys)
+uni_bits = float(-np.mean(np.log2(((ny + 0.5) / (N + 0.5 * V1))[Ys])))
+params = {"embeddings": Ein.size, "baseline map": A.size, "attention": (M.size + bb.size) if USE_ATT else 0,
+          "memory": (keys.size + vals.size) if USE_FFN else 0, "readout": Uro.size + b0.size + lpi.size + 2}
+log(f"unigram reference on the select split: {uni_bits:.4f} bits; parameters: " + ", ".join(f"{k} {v:,}" for k, v in params.items())
+    + f"; total {sum(params.values()):,} ({sum(params.values()) * 4 / 1e6:.1f} MB as float32); learning time {t_learn:.0f}s")
 ece = float(np.sum(np.abs(rel[:, 1] - rel[:, 2])) / nS)
 log(f"select split, {nS} tokens: FBLOCK {ARM} {tot / nS:.4f} bits; " + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items()))
     + f"; entropy {ent / nS:.4f}; top-1 calibration error {ece:.4f}; {time.time() - t0:.0f}s")
