@@ -57,3 +57,25 @@ Plan: `docs/qlm-linguistic-001-plan.md`.
 **For S2.** The target is content-based generalisation inside the sentence, not distance
 agreement. The primary criterion is the break rate after unseen 4-grams, then sentence
 quality and, once labelled, the valid sentence rate.
+
+### Robustness: novelty from the context alone, several thresholds, a real-text floor
+
+`docs/tables/linguistic-001-gen-breaks-ctx-100k.txt`. Context novelty means the 3 words
+before a token are not a trigram in training, decided before the token. Breaks are judge
+surprisal above T bits.
+
+| at T = 12 | novel contexts | breaks after a novel context | breaks after a familiar context |
+|---|---:|---:|---:|
+| real held-out sentences (1,000) | 18% | 5.7% | 3.1% |
+| Q-LM S0 | 24% | 23.3% | 11.3% |
+| Q-LM S1 | 24% | 22.3% | 11.1% |
+| Llama, attention only | 34% | 12.1% | 9.2% |
+| Llama, 1 layer | 31% | 10.6% | 7.3% |
+| Llama, 4 layers | 32% | 6.9% | 5.5% |
+
+- **The ordering is the same at T = 8, 10, 12 and 14.**
+- **Q-LM makes the fewest novel contexts, yet breaks about twice as often after them.**
+- **Valid rare words alone give the real-text floor** (3–6% at T = 12).
+- **Refinement:** with novelty defined by the context, Q-LM's breaks after familiar contexts
+  are also higher (11% against 7–9%). Both are worse; novel contexts show the larger gap.
+- **Still needed:** blind human labels, to tie judge breaks to actual failures.

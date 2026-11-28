@@ -7,7 +7,7 @@ costing more than BREAK bits is a break.
   sentences: locally seen windows with globally implausible continuations mean stitching;
 - the most frequent break contexts.
 
-    .venv-gpt2/bin/python -E -P tools/gen_breaks.py FILE [FILE ...]
+    .venv-gpt2/bin/python -E -P tools/gen_breaks.py dev:1000 FILE [FILE ...]   (dev:K = K real held-out sentences)
 """
 import collections, json, math, re, sys
 
@@ -23,26 +23,32 @@ judge = LlamaForCausalLM(cfg)
 st = torch.load(f"{d}/llama-100000-s1.pt", map_location="cpu")
 judge.load_state_dict({k[3:] if k.startswith("hf.") else k: v for k, v in st.items()})
 judge.eval()
-grams = set()
+grams, ctx3 = set(), set()
 for l in open(f"{d}/train.txt").read().split("\n")[:100000]:
     w = ["<s>"] * 3 + l.split() + ["END"]
     for i in range(3, len(w)):
         grams.add(tuple(w[i - 3:i + 1]))
+        ctx3.add(tuple(w[i - 3:i]))
+THRESHOLDS = (8.0, 10.0, 12.0, 14.0)
+DEV = "--dev" in sys.argv
 
 
 def seqs(path):
+    if path.startswith("dev:"):
+        k = int(path[4:])
+        return [l.split() for l in open(f"{d}/dev.txt").read().split("\n")[1000:1000 + k]]
     text = open(path).read()
     if "## story" in text:
         return [p.strip().split() for p in re.split(r"\n## story \d+\n", text)[1:] if p.strip()]
     return [l.split() for l in text.split("\n") if l.strip()]
 
 
-print(f"break: a token costing more than {BREAK} bits under the 4-layer judge; seen: the 4-gram ending at the token occurs in the first 100,000 training sentences")
-print("file | sequences | tokens | break rate per token | sequences with a break | 4-grams seen (all tokens) | 4-grams seen (at breaks) | first break position (median)")
-for f in sys.argv[1:]:
+print("Context novelty: whether the 3 words before a token occur as a trigram in the first 100,000 training sentences (decided before the token, so the token cannot affect it).")
+print("A break: a token costing more than T bits under the 4-layer judge. Rates: breaks per token, in novel and in familiar contexts, at each threshold T.")
+print("set | sequences | tokens | novel contexts | " + " | ".join(f"T={t:g}: all, novel ctx, familiar ctx" for t in THRESHOLDS))
+for f in [a for a in sys.argv[1:] if a != "--dev"]:
     ss = seqs(f)
-    ntok = nb = seq_b = seen_all = seen_b = 0
-    firsts, ctx = [], collections.Counter()
+    rows = []  # (bits, context novel)
     for s in ss:
         ids = [1] + [index.get(w, 0) for w in s] + [2]
         if 0 in ids[1:-1]:
@@ -53,20 +59,13 @@ for f in sys.argv[1:]:
             lg[:, 1] = -1e30
             lp = torch.log_softmax(lg, -1)
         words = ["<s>"] * 3 + s + ["END"]
-        first = None
         for t, y in enumerate(ids[1:]):
-            b = -lp[t, y].item() / math.log(2)
-            g = tuple(words[t:t + 4])
-            ntok += 1
-            seen_all += g in grams
-            if b > BREAK:
-                nb += 1
-                seen_b += g in grams
-                ctx[" ".join(words[t + 1:t + 3]) + " >> " + words[t + 3]] += 1
-                first = t if first is None else first
-        if first is not None:
-            seq_b += 1
-            firsts.append(first)
-    firsts.sort()
-    print(f"{f.split('/')[-1]} | {len(ss)} | {ntok} | {nb / ntok:.3f} | {seq_b / len(ss):.2f} | {seen_all / ntok:.2f} | {seen_b / max(nb, 1):.2f} | {firsts[len(firsts) // 2] if firsts else '-'}")
-    print("   most frequent break contexts: " + "; ".join(f"{c} ({n})" for c, n in ctx.most_common(6)))
+            rows.append((-lp[t, y].item() / math.log(2), tuple(words[t:t + 3]) not in ctx3))
+    nov = [b for b, n in rows if n]
+    fam = [b for b, n in rows if not n]
+    cells = []
+    for th in THRESHOLDS:
+        r = lambda xs: sum(x > th for x in xs) / max(len(xs), 1)
+        cells.append(f"{r([b for b, _ in rows]):.3f}, {r(nov):.3f}, {r(fam):.3f}")
+    name = f"real held-out sentences ({f[4:]})" if f.startswith("dev:") else f.split("/")[-1]
+    print(f"{name} | {len(ss)} | {len(rows)} | {len(nov) / len(rows):.2f} | " + " | ".join(cells))
