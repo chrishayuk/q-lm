@@ -37,8 +37,9 @@ MAX_NODES = 4096   # a benchmarking constraint only, not architecture (limit com
 class Graph:
     """The working graph of one story prefix, built token by token."""
 
-    def __init__(self, ops, lifts, cls, frozen=False, predict="final"):
+    def __init__(self, ops, lifts, cls, frozen=False, predict="final", max_addr=None):
         self.ops, self.lifts, self.cls, self.frozen, self.predict = ops, lifts, cls, frozen, predict
+        self.max_addr = MAX_ADDR if max_addr is None else max_addr  # the result budget (BLOCK-001 S2-joint uses 4)
         self.all_addr = {}
         self.nodes = []          # each: {"f": {type: {value: weight}}, "succ": token or None, "disc": {type: mass}}
         self.index = collections.defaultdict(lambda: collections.defaultdict(set))  # type -> value -> {node}
@@ -95,8 +96,8 @@ class Graph:
                         if kw:
                             score[n] += qw * kw * (l - 1.0)
         if TIE == "node":  # deterministic: equal scores broken by node index (the native engine's rule)
-            return dict(sorted(score.items(), key=lambda x: (-x[1], x[0]))[:MAX_ADDR])
-        return dict(sorted(score.items(), key=lambda x: -x[1])[:MAX_ADDR])
+            return dict(sorted(score.items(), key=lambda x: (-x[1], x[0]))[:self.max_addr])
+        return dict(sorted(score.items(), key=lambda x: -x[1])[:self.max_addr])
 
     def run(self):
         """Apply every pass at the current position; return the last pass's addressed nodes."""
@@ -115,7 +116,7 @@ class Graph:
             strength = tot / (tot + 1.0)  # evidence strength of this pass's result, in (0, 1)
             wvals = collections.defaultdict(float)
             for n, s in addr.items():
-                vals = self.nodes[n]["f"]["w"] if v == "w" else {self.nodes[n]["succ"]: 1.0}
+                vals = self.nodes[n]["f"]["w"] if v == "w" else self.nodes[n]["f"]["c"] if v == "c" else {self.nodes[n]["succ"]: 1.0}
                 for x, w in vals.items():
                     wvals[x] += strength * s / tot * w
             self.write(qn, f"p{p}", wvals)

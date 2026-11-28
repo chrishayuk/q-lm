@@ -39,7 +39,7 @@ class S2:
         self.V1, self.END, self.mode, self.wid = V + 1, V, mode, wid
         self.cls = cls
         self.p_uni = p_uni
-        read = (lambda w: w) if mode in ("identity", "dist", "random", "dist4", "randmass") else (lambda w: ("c", int(cls[w]) if w < len(cls) else -1))
+        read = (lambda w: w) if mode in ("identity", "dist", "random", "dist4", "randmass") else (lambda w: int(cls[w]) if w < len(cls) else -1)
         self.read = read
         half = len(enc) // 2
         A, B = enc[:half], enc[half:]
