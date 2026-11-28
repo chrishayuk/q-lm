@@ -55,8 +55,13 @@ R0's own small gain does not rise with data (it is probably fit noise).
 - With identity at 10,000 sentences, pass 2's best candidate is (c, w, succ), gaining
   +0.0007, under the 0.001 rule. It is an independent operation; no candidate that reads
   p1 comes close.
-- At 100,000 sentences, identity's pass 2 is **still running** at this commit
-  (`docs/tables/wg-002-select-identity-100k.txt`, not committed until finished).
+- **At 100,000 sentences,** with identity:
+  - pass 1 keeps (w, c, succ) (3.8779);
+  - pass 2's best is (w, w, succ), 3.8775, gaining +0.0004, under the rule, so
+    selection stops at one pass;
+  - that candidate is again an independent operation; candidates reading p1 do not come
+    near (`docs/tables/wg-002-select-identity-100k.txt`; pass 2 took 3.6 hours in Python).
+- **Composition through the identity graph fails at both sizes.**
 
 ## Full refit on dev (select split), `composite.py`
 

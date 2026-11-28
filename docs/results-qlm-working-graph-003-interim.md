@@ -14,7 +14,7 @@ Gain over A, the identity graph plus R0:
 | run | A | BC best | E best (original features only) | BC − E |
 |---|---:|---:|---:|---:|
 | 10,000 (A = (w, w, succ)) | 4.6061 | (c, p1) +0.0039 | (c, ss) +0.0055 | +0.0017 (fails) |
-| 100,000, 300 lift / 5,685 decoder stories (A = (w, c, succ)) | 3.8779 | (w, p1) +0.0129 | (c, ss) +0.0063 | −0.0065 (passes) |
+| 100,000, 300 lift / 5,685 decoder stories (A = (w, c, succ), the single pass WG-002 selects there) | 3.8779 | (w, p1) +0.0129 | (c, ss) +0.0063 | −0.0065 (passes) |
 | 100,000, 300 lift / 3,485 decoder | 3.8791 | (w, p1) +0.0094 | (w, ss) +0.0053 | −0.0041 |
 | 100,000, 1,000 lift / 3,485 decoder | 3.8775 | (w, p1) +0.0091 | (w, ss) +0.0055 | −0.0036 |
 | 100,000, 2,500 lift / 3,485 decoder | 3.8753 | (w, p1) +0.0094 | (w, ss) +0.0055 | −0.0038 |
