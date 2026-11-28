@@ -801,4 +801,5 @@ if util:
     for tm in templates:
         g, c, u = util[tm]
         print(f"    {tm[0]}{tm[1]}: held-out gain {g:+.4f}, cost {c:.4f}, utility {u:+.4f}")
-RUN.finish("completed")
+if __name__ == "__main__":  # only the top-level script ends the run; generate.py and loglinear.py finish their own
+    RUN.finish("completed")

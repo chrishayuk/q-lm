@@ -203,3 +203,5 @@ for TOP_P in TOP_PS:
         out_f.close()
         meta_f.close()
 kn.stdin.close()
+if "RUN" in g:
+    g["RUN"].finish("completed")
