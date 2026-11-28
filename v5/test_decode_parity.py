@@ -17,6 +17,11 @@ if "--block" in args:
     i = args.index("--block")
     arm = args[i + 1]
     del args[i:i + 2]
+e2c_path = None
+if "--e2c" in args:
+    i = args.index("--e2c")
+    e2c_path = args[i + 1]
+    del args[i:i + 2]
 s3_rules = []
 if "--s3" in args:
     i = args.index("--s3")
@@ -35,6 +40,11 @@ if arm:
     import s2joint
     b0 = G["g"]["Model"](None, G["g"]["enc"])
     block = s2joint.Block(G["g"]["enc"], V, arm, G["classes"][0].hard, b0.p_uni, wid, log=lambda *a: None)
+e2cobj = None
+if e2c_path:
+    sys.path.insert(0, os.path.join(here, "..", "v6"))
+    import e2c as _e2c
+    e2cobj = _e2c.E2C(G["g"]["enc"], V, np.load(e2c_path)["matrix"], block, block.s2.C1, block.s2.N1, block.U, fit_sents=3000, log=lambda *a: None)
 s3obj = None
 if s3_rules:
     import hmm as _hmm, s3 as _s3
@@ -49,11 +59,13 @@ def dense(sent):
     if s3obj is not None:
         st = s3obj.state(list(sent), block.merged_reads(list(sent)))
         L = np.vstack([L] + [s3obj.dense(r, st)[None, :] for r in s3_rules])
+    if e2cobj is not None:
+        L = np.vstack([L] + [f[None, :] for f in e2cobj.dense(list(sent))])
     return L
 
 
 dec = qlm.Decoder(V + 1)
-bld = descriptors.Builder(G, dec, block, s3obj, s3_rules)
+bld = descriptors.Builder(G, dec, block, s3obj, s3_rules, e2cobj)
 rows, ys, buckets, feats = [], [], [], []
 t0 = time.time()
 for i in range(0, 40):

@@ -22,8 +22,9 @@ import numpy as np
 
 
 class Builder:
-    def __init__(self, G, decoder, block=None, s3=None, s3_rules=()):
+    def __init__(self, G, decoder, block=None, s3=None, s3_rules=(), e2c=None):
         self.G, self.dec, self.block = G, decoder, block
+        self.e2c = e2c  # QLM-EMBED-001 E2c: construction-state code features (v6/e2c.py)
         self.s3, self.s3_rules = s3, list(s3_rules)  # S3.0 rule features (v5/s3.py), after the block's
         self.V1 = G["V"] + 1
         self.classes, self.models = G["classes"], G["models"]
@@ -87,6 +88,8 @@ class Builder:
         if self.s3 is not None:
             st = self.s3.state(list(sent), self.block.merged_reads(list(sent)))
             out += [self.s3.descriptor(r, st) for r in self.s3_rules]
+        if self.e2c is not None:
+            out += self.e2c.descriptors(list(sent))
         return out
 
     def block_features(self, prefix):

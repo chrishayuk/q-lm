@@ -38,7 +38,10 @@ S3_SMOOTH = _take("--s3-smooth", "const")
 S3_ADD = "--s3-additive" in _a          # the S3-additive control: each rule's parts as separate features
 if S3_ADD:
     _a.remove("--s3-additive")
-EMBED = _take("--embed", "")           # QLM-EMBED-001: the embedding .npz for the emb arms
+EMBED = _take("--embed", "")
+E2C_PATH = _take("--e2c", "")           # QLM-EMBED-001 E2c: embedding .npz for the embedding-native block
+E2C_CTL = _take("--e2c-ctl", "")        # random | nohist | noread
+E2C_FIT = int(_take("--e2c-fit", "40000"))           # QLM-EMBED-001: the embedding .npz for the emb arms
 BLOCK = _take("--block", "")            # S2-joint: identity, class, dist4 or randmass
 GEN = int(_take("--generate", "0"))     # after fitting, sample this many sequences
 GEN_TOPP = [float(x) for x in _take("--gen-top-p", "1.0,0.9").split(",")]
@@ -90,9 +93,17 @@ def comps_at(sent):
     if s3obj is not None:
         st = s3obj.state(list(sent), block.merged_reads(list(sent)))
         L = np.vstack([L] + [s3obj.dense(r, st)[None, :] for r in S3_RULES])
+    if e2cobj is not None:
+        L = np.vstack([L] + [f[None, :] for f in e2cobj.dense(list(sent))])
     return L.astype(np.float32)  # J x (V + 1)
 
 
+e2cobj = None
+if E2C_PATH:
+    assert BLOCK == "multi", "E2c reads S2-multi's reads"
+    sys.path.insert(0, os.path.join(here, "..", "v6"))
+    import e2c as _e2c
+    e2cobj = _e2c.E2C(G["g"]["enc"], V, np.load(E2C_PATH)["matrix"], block, block.s2.C1, block.s2.N1, block.U, fit_sents=E2C_FIT, ctl=E2C_CTL)
 RUN = G["g"]["RUN"]  # the run directory (composite.py --run); a null writer without --run
 if S3_RULES:
     RUN.event("S3 rules", rules=S3_RULES, additive=S3_ADD)
@@ -105,7 +116,7 @@ if not DENSE:
     sys.path.insert(0, here)
     import descriptors, qlm
     dec = qlm.Decoder(V + 1)
-    bld = descriptors.Builder(G, dec, block, s3obj, S3_RULES)
+    bld = descriptors.Builder(G, dec, block, s3obj, S3_RULES, e2cobj)
     for i in range(0, 0 if (WEIGHTS or MIXT) else 1000):
         ids = [wid[w] for w in dev[i]] + [END]
         for t, y in enumerate(ids):
@@ -312,7 +323,7 @@ if GEN:
     for tp in GEN_TOPP:
         rng = np.random.default_rng(1)
         with open(f"{GEN_OUT}-topp{tp}.txt", "w") as f, open(f"{GEN_OUT}-topp{tp}.meta.jsonl", "w") as mf:
-            f.write(f"# {'EM mixture, temperature ' + format(T_MIX, '.4f') if MIXT else 'signed log-linear decoder'}{' + block ' + BLOCK if BLOCK else ''}{' + S3 ' + ','.join(S3_RULES) + (' (additive)' if S3_ADD else '') if S3_RULES else ''}; seed 1; top-p {tp}\n")
+            f.write(f"# {'EM mixture, temperature ' + format(T_MIX, '.4f') if MIXT else 'signed log-linear decoder'}{' + block ' + BLOCK if BLOCK else ''}{' + S3 ' + ','.join(S3_RULES) + (' (additive)' if S3_ADD else '') if S3_RULES else ''}{' + E2c ' + E2C_PATH + (' ' + E2C_CTL if E2C_CTL else '') if E2C_PATH else ''}; seed 1; top-p {tp}\n")
             tg = time.time()
             for k in range(GEN):
                 if k % 50 == 49:
