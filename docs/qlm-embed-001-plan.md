@@ -92,3 +92,87 @@ Contexts are separate left and right neighbours within a window of 2, so that wo
 | learned transitions | when each feature activates, persists or is removed (construction completion) |
 | joint learning | representations and the operations that consume them, by alternating estimation |
 | controlled compositional tests | generalisation beyond memorised patterns |
+
+## Revision 1 (before any E2a result)
+
+**E2c no longer waits for E2a or E2b.** The three stages test different things, and a
+representation can be useless alone yet valuable to an operation that consumes it.
+
+| stage | embeddings as |
+|---|---|
+| E2a | addresses (finds nodes, then reads words: a control, not the target architecture) |
+| E2b | predictors |
+| E2c | computational state (the experiment that matters most) |
+
+**E2a reporting additions:**
+- precision beside recall. The random control already flags 82% of useful pairs as positive,
+  so recall alone does not show selection;
+- relevance ranking and coverage, all against the matched random-embedding control.
+
+The 10k changes to the relevance target (the positive part of the gain, plus bias terms) are
+exploratory and recorded as such.
+
+**The bottleneck is not assumed.** The weak ranking (rank correlation about 0.13) may come from
+any of:
+- the dimension;
+- the static embeddings;
+- the objective (co-occurrence is not relevance);
+- the bilinear form;
+- the word-decoder-derived targets;
+- noisy per-pair gains.
+
+E2a does not sweep dimensions or estimators.
+
+## E2c: the embedding-native block (v0)
+
+Words appear only at the boundaries: they enter as embeddings and leave through the decoder.
+
+**1. Enter.** Each node's state starts as its word's embedding e(w) (svd-64; nmf-64; a random
+control of the same shape).
+
+**2. Persistent state.** A decayed history of the sentence so far, carried forward node to node:
+
+    h_t = Σ_{j < t-1} γ^(t-1-j) e(w_j), normalised (γ = 0.7)
+
+**3. Attention reads embeddings, not words.**
+- r_t = Σ_b α_b e(b), over S2-multi's reads.
+- These reads cover 51% of nodes after novel contexts; reusing them keeps addressing fixed, so
+  the change is what is *read*.
+
+**4. The contextual state** s_t = [e(w_{t-1}); e(w_{t-2}); h_t; r_t] is written into the node.
+
+**5. Transformation: learned construction states.**
+- **What:** G = 4 codebooks, each a k-means quantiser (K = 1,024, fitted on training positions)
+  over one view of s_t:
+  - (current, previous);
+  - (current, history);
+  - (current, read);
+  - all four together.
+- **Why it is distributed:** each node then carries 4 overlapping learned discrete features,
+  learned abstractions of its contextual embedding.
+- **Writable:** they are graph values that a later operation can address. This is S3.1 in the
+  new substrate.
+
+**6. Decode.**
+- Each codebook's code gives counted evidence, log P(y | code) − log P(y | a), in the
+  structured form.
+- All four enter the signed decoder (both decoders stay selectable).
+- Words reappear only here.
+
+**Controls:**
+- random embeddings (the same shapes, the whole pipeline);
+- no history (h = 0);
+- no read (r = 0);
+- the S2-multi base.
+
+**Criteria:**
+- the S2 generation criteria: the break-rate interval below S2-multi's point estimate of
+  20.5%, with novelty held;
+- beating the random-embedding control;
+- prediction is reported, but no intermediate stage has to improve prediction before the next
+  stage can consume it.
+
+**Deferred and named:**
+- refining the embeddings by downstream utility (alternating estimation: re-fit E so that the
+  codebooks' evidence improves). This is the joint-learning step;
+- deeper blocks that address the codes.
