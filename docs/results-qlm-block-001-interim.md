@@ -197,3 +197,50 @@ Two explanations remain:
   - test roles as intermediate features consumed by other operations, not as a predictor;
   - consider representations where several properties can be active at once;
   - dissect the working 1-layer transformer to see what a single block computes.
+
+## Dissecting the working block: the 1-layer transformer at 100,000 sentences
+
+**Matched sampling (top-p 0.9, 1,000 sequences;
+`docs/tables/block-001-topp-matched-100k.txt`).**
+- The 1-layer Llama scores 3.850 (token-weighted 3.936). Real sentences score 3.538.
+- Q-LM S0 scores 4.559 and S1 4.503.
+- Truncation closes only about a third of the gap seen unrestricted (about 1.0 bits): the rest
+  is not tail mass.
+
+**Training-time ablations** (trained from scratch; `transformer/train.py` with `LAYERS=0`, or
+`ABLATE=attn|mlp`; `docs/tables/block-001-tf-L1-training-ablations.txt`):
+
+| model | parameters | select bits/token | 0–1 | 2–4 | 5+ | generated (proxy, unrestricted, 300) |
+|---|---:|---:|---:|---:|---:|---:|
+| embeddings only | 1.09M | 6.051 | 6.005 | 6.313 | 5.965 | 9.01 |
+| FFN only (no attention) | 1.29M | 4.988 | 5.388 | 5.064 | 4.859 | 6.90 |
+| attention only (no FFN) | 1.16M | 4.184 | 5.209 | 4.081 | 3.965 | 5.04 |
+| full 1-layer block | 1.35M | 3.958 | 5.142 | 3.861 | 3.697 | 4.65 |
+| Q-LM S0 (v2, sentence-level) | | 4.024 | 5.132 | 3.893 | 3.794 | 5.69 |
+
+- **The dissociation:** the attention-only model predicts real text worse than Q-LM S0 (by
+  0.16 bits per token, including at 5 and beyond), yet generates clearly better sentences
+  (5.04 against 5.69).
+- **Q-LM's deficit is not its probabilities on real text. It is following its own output.**
+  Every Q-LM component conditions on a short local window. On real text that predicts well,
+  because the text is coherent anyway. In generation nothing carries the sentence so far,
+  and it drifts. Attention, even without an FFN, reads the whole prefix by content.
+- **Attention is most of the block's value for generation.** Without it the model is close
+  to a bigram and generation collapses (6.90). The FFN adds a further 0.39.
+
+**Inference-time ablations of the trained 1-layer model**
+(`docs/tables/block-001-tf-L1-inference-ablations.txt`):
+- full: 3.958;
+- attention zeroed: 6.890;
+- FFN zeroed: 12.205.
+
+The trained network depends on both. These are far from its training distribution, so the
+training-time ablations above are the cleaner reading.
+
+**Caveat:** the judge is itself a transformer and may favour transformer-like output. A blind
+human reading of Q-LM S0, attention-only and full 1-layer sentences is needed to rule that out.
+
+**Implication for S2:** content-based addressing over the whole sentence prefix, reading
+features (not successors) into a shared state: the role attention-only plays here. The
+working graph has the machinery (address, read, write); until now it was used across
+stories, with successor values.

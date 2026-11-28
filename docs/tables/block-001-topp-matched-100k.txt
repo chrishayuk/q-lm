@@ -1,0 +1,7 @@
+set | sentences | stopped at the cap | unscorable | mean words | proxy bits/token: per-sentence mean, token-weighted, median | distinct sentences, distinct bigrams | by length
+llama-L1-100000-s1-topp0.9.samples | 1000 | 2 (guessed: 40+ tokens; no sidecar) | 0 | 12.9 | 3.850, 3.936, 3.878 | 0.98, 0.46 | 1-5: 3.73 (48); 6-10: 3.78 (324); 11-20: 3.81 (
+llama-100000-s1-topp0.9.samples | 1000 | 1 (guessed: 40+ tokens; no sidecar) | 0 | 12.8 | 3.341, 3.376, 3.407 | 0.99, 0.47 | 1-5: 3.46 (55); 6-10: 3.38 (302); 11-20: 3.25 (561
+block-gen1k-100k-S0-topp0.9.txt | 1000 | 19 | 0 | 12.2 | 4.559, 4.774, 4.647 | 0.99, 0.48 | 1-5: 4.61 (137); 6-10: 4.18 (373); 11-20: 4.65 (372); 21+: 5.44 (118)
+block-gen1k-100k-S1-topp0.9.txt | 1000 | 9 | 0 | 12.2 | 4.503, 4.734, 4.544 | 0.99, 0.47 | 1-5: 4.41 (141); 6-10: 4.26 (387); 11-20: 4.46 (340); 21+: 5.43 (132)
+llama-L1-100000-s1-inf-no-attention.samples | 300 | 235 (guessed: 40+ tokens; no sidecar) | 0 | 157.8 | 11.328, 12.030, 11.848 | 1.00, 0.98 | 1-5: 9.00 (27); 6-10: 8.71 (17); 
+llama-L1-100000-s1-inf-no-ffn.samples | 300 | 300 (guessed: 40+ tokens; no sidecar) | 0 | 199.0 | 12.917, 12.917, 12.749 | 1.00, 0.95 | 21+: 12.92 (300)

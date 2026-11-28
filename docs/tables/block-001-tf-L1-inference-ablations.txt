@@ -1,0 +1,5 @@
+data-ts/llama-L1-100000-s1: inference-time ablations (select split, 1000-2999; 300 samples each)
+variant | bits/token all | by position: 0, 1, 2-4, 5-9, 10+
+full | 3.9583 | 5.130, 5.154, 3.861, 3.881, 3.491 | samples: data-ts/llama-L1-100000-s1-inf-full.samples
+no-attention | 6.8899 | 11.434, 7.551, 6.933, 6.592, 5.801 | samples: data-ts/llama-L1-100000-s1-inf-no-attention.samples
+no-ffn | 12.2047 | 5.289, 10.723, 12.599, 13.058, 13.175 | samples: data-ts/llama-L1-100000-s1-inf-no-ffn.samples

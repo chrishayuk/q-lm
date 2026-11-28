@@ -1,0 +1,11 @@
+set | sentences | stopped at the cap | unscorable | mean words | proxy bits/token: per-sentence mean, token-weighted, median | distinct sent
+llama-L0-100000-s1.samples | 300 | 8 (guessed: 40+ tokens; no sidecar) | 0 | 14.8 | 9.007, 10.096, 9.051 | 0.99, 0.83 | 1-5: 7.73 (80); 6-10
+llama-L1-noattn-100000-s1.samples | 300 | 13 (guessed: 40+ tokens; no sidecar) | 0 | 14.6 | 6.899, 7.499, 7.031 | 0.98, 0.70 | 1-5: 6.12 (74
+llama-L1-nomlp-100000-s1.samples | 300 | 1 (guessed: 40+ tokens; no sidecar) | 0 | 12.3 | 5.044, 5.179, 5.201 | 1.00, 0.70 | 1-5: 4.63 (23);
+llama-L1-100000-s1.samples | 300 | 2 (guessed: 40+ tokens; no sidecar) | 0 | 13.0 | 4.649, 4.762, 4.702 | 1.00, 0.68 | 1-5: 4.37 (19); 6-10:
+select split (1000-2999), the same tokens Q-LM is scored on; models trained with the ablation
+  llama-L0-100000-s1: 6.0513 (0-1 6.005, 2-4 6.313, 5+ 5.965)
+  llama-L1-noattn-100000-s1: 4.9880 (0-1 5.388, 2-4 5.064, 5+ 4.859)
+  llama-L1-nomlp-100000-s1: 4.1843 (0-1 5.209, 2-4 4.081, 5+ 3.965)
+  llama-L1-100000-s1: 3.9583 (0-1 5.142, 2-4 3.861, 5+ 3.697)
+  Q-LM S0 (sentence-level v2) at 100,000, same split: 4.0236 (0-1 5.1317, 2-4 3.8929, 5+ 3.7942)
