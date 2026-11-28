@@ -15,7 +15,23 @@ import math, os, sys, time
 import numpy as np
 
 here = os.path.dirname(os.path.abspath(__file__))
-sys.argv = [os.path.join(here, "..", "v2", "generate.py")] + sys.argv[1:]
+_a = sys.argv[1:]
+
+
+def _take(flag, default):
+    if flag in _a:
+        i = _a.index(flag)
+        v = _a[i + 1]
+        del _a[i:i + 2]
+        return v
+    return default
+
+
+BLOCK = _take("--block", "")            # S2-joint: identity, class, dist4 or randmass
+GEN = int(_take("--generate", "0"))     # after fitting, sample this many sequences
+GEN_TOPP = [float(x) for x in _take("--gen-top-p", "1.0,0.9").split(",")]
+GEN_OUT = _take("--gen-out", "")
+sys.argv = [os.path.join(here, "..", "v2", "generate.py")] + _a
 src = open(os.path.join(here, "..", "v2", "generate.py")).read()
 cut = src.index("if CHECK:\n    # Parity")
 G = {"__name__": "loglinear", "__file__": os.path.join(here, "..", "v2", "generate.py")}
@@ -27,9 +43,21 @@ bucket = G["bucket"]
 NB = 7
 
 
+block = None
+if BLOCK:
+    sys.path.insert(0, here)
+    import s2joint
+    _b0 = G["g"]["Model"](None, G["g"]["enc"])
+    block = s2joint.Block(G["g"]["enc"], V, BLOCK, classes[0].hard, _b0.p_uni, wid)
+    block.check_native([[wid[w] for w in s] for s in dev[1000:1200]])
+
+
 def comps_at(sent):
     cs = [G["kn_dist"](sent)] + [G["class_dist"](cm, sent) for cm in classes] + [m.full_dist(sent) if hasattr(m, "full_dist") else G["key_dist"](m, sent) for m in models]
-    return np.log(np.maximum(np.stack(cs), 1e-300)).astype(np.float32)  # J x (V + 1)
+    L = np.log(np.maximum(np.stack(cs), 1e-300))
+    if block is not None:  # the block's state features: log P(y | a) and the reads' evidence
+        L = np.vstack([L] + [f[None, :] for f in block.features(list(sent))])
+    return L.astype(np.float32)  # J x (V + 1)
 
 
 t0 = time.time()
@@ -111,3 +139,31 @@ for i in range(1000, 3000):
 print(f"select split, {n} tokens: mixture {tot_mix / n:.4f}, signed log-linear {tot_ll / n:.4f} ({tot_ll / n - tot_mix / n:+.4f}); "
       + "; ".join(f"{k}: {v[1] / v[2]:.4f} -> {v[0] / v[2]:.4f}" for k, v in sorted(by.items())) + f"; {time.time() - t0:.0f}s")
 np.save(os.path.join(os.environ.get("OUT_DIR", "."), f"s4a-weights-{G["g"]["a"].n}.npy"), W)
+if GEN:
+    import json as _json
+    rng = np.random.default_rng(1)
+    inv = {i: w for w, i in wid.items()}
+    for tp in GEN_TOPP:
+        rng = np.random.default_rng(1)
+        with open(f"{GEN_OUT}-topp{tp}.txt", "w") as f, open(f"{GEN_OUT}-topp{tp}.meta.jsonl", "w") as mf:
+            f.write(f"# signed log-linear decoder{' + block ' + BLOCK if BLOCK else ''}; seed 1; top-p {tp}\n")
+            for k in range(GEN):
+                sent = []
+                while len(sent) < 40:
+                    Lp = comps_at(sent).astype(np.float64)
+                    sc = W[bucket(len(sent))] @ Lp
+                    p = np.exp(sc - sc.max())
+                    p /= p.sum()
+                    if tp < 1.0:
+                        order = np.argsort(-p)
+                        keep = order[: np.searchsorted(np.cumsum(p[order]), tp) + 1]
+                        q = np.zeros_like(p)
+                        q[keep] = p[keep]
+                        p = q / q.sum()
+                    w = int(rng.choice(len(p), p=p))
+                    if w == END:
+                        break
+                    sent.append(w)
+                f.write(f"\n## story {k + 1}\n\n" + " ".join(inv[x] for x in sent) + "\n")
+                mf.write(_json.dumps({"story": k + 1, "sentence": 1, "tokens": len(sent), "stopped": "end" if len(sent) < 40 else "cap"}) + "\n")
+        print(f"generated {GEN} sequences at top-p {tp}: {GEN_OUT}-topp{tp}.txt")

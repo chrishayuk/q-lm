@@ -1,0 +1,10 @@
+n=10000 arm=V buckets split=select | all 4.9417 0-1 5.5633 2-4 4.9410 5+ 4.7857 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 3245130 (39 MB at 12 bytes each) | learn 9s | 0.455 ms/token for the added components | gate: worst |sum - 1| 3.0e-13 over 14 prefixes | 806s
+fit split: 14199 positions, 24 components, 11.6 GB of log-probabilities; 492s
+  bucket 0: 1000 positions, 7 Newton steps, fit 5.8125 bits; negative weights 21 of 24 (most negative -0.138, largest +1.954)
+  bucket 1: 1000 positions, 5 Newton steps, fit 5.2323 bits; negative weights 20 of 24 (most negative -0.068, largest +0.597)
+  bucket 2: 1000 positions, 4 Newton steps, fit 3.8533 bits; negative weights 17 of 24 (most negative -0.540, largest +0.591)
+  bucket 3: 999 positions, 6 Newton steps, fit 4.9334 bits; negative weights 15 of 24 (most negative -0.566, largest +0.689)
+  bucket 4: 992 positions, 6 Newton steps, fit 5.2934 bits; negative weights 12 of 24 (most negative -0.565, largest +0.601)
+  bucket 5: 989 positions, 6 Newton steps, fit 4.5662 bits; negative weights 12 of 24 (most negative -0.163, largest +0.519)
+  bucket 6: 8219 positions, 5 Newton steps, fit 4.8575 bits; negative weights 9 of 24 (most negative -0.604, largest +0.856)
+select split, 25865 tokens: mixture 4.9417, signed log-linear 4.9169 (-0.0248); 0-1: 5.5633 -> 5.5631; 2-4: 4.9410 -> 4.9036; 5+: 4.7857 -> 4.7594; 1336s

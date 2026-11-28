@@ -205,3 +205,12 @@ each control, the novel-context rate held, sentence quality, and bits per token 
 - a `c` value type (read the addressed node's class);
 - a per-program address budget (4).
 Both are parity-tested against `v4/wgraph.py`, extended the same way.
+
+**Note on the native reads.**
+- At 10,000, the engine's reads match `v5/s2.py`'s rule to 2.2e-16 in weight.
+- 30 of the prefixes in development 1000–1199 read a different set of nodes. **All 30 are
+  explained by the engine's write bound:** a read whose weight α falls below 0.01 is pruned.
+- So the block is S2.0's reads with bounded writes.
+
+**Added arm (after S1+S4a's result at 10,000):** S1+S4a at 100,000. The HMM roles join the state
+as a decoder feature (its log-probability), beside the reads arms.

@@ -107,7 +107,7 @@ class S2:
             sel = [(self.mean_r, k) for k in ks]
         else:
             sc = [(self.R.get((a, k), 0.0), j, k) for j, k in enumerate(earlier)]
-            sc = sorted([x for x in sc if x[0] > 0], key=lambda x: (-x[0], -x[1]))[:TOP]
+            sc = sorted([x for x in sc if x[0] > 0], key=lambda x: (-x[0], x[1]))[:TOP]  # ties by node index (the engine's rule)
             sel = [(r, k) for r, _, k in sc]
         z = sum(r for r, _ in sel) + 1.0
         return a, [(r / z, self.read(k)) for r, k in sel]

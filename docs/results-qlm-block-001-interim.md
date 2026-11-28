@@ -244,3 +244,22 @@ human reading of Q-LM S0, attention-only and full 1-layer sentences is needed to
 features (not successors) into a shared state: the role attention-only plays here. The
 working graph has the machinery (address, read, write); until now it was used across
 stories, with successor values.
+
+## S1+S4a: signed decoding over the roles (10,000)
+
+`docs/tables/block-001-s1-s4a-10k.txt`.
+
+| arm | all | 0–1 | 2–4 | 5+ |
+|---|---:|---:|---:|---:|
+| S0, mixture | 4.9595 | 5.5915 | 4.9559 | 4.8019 |
+| S0+S4a, signed | 4.9630 | 5.6031 | 4.9644 | 4.8014 |
+| S1, mixture | 4.9417 | 5.5633 | 4.9410 | 4.7857 |
+| **S1+S4a, signed** | **4.9169** | 5.5631 | **4.9036** | **4.7594** |
+
+- With the roles present, signed decoding gains 0.025 over S1's mixture and 0.043 over S0,
+  all inside the sentence (0.037 at positions 2–4, 0.026 at 5 and beyond).
+- Without the roles, the same decoder gained nothing.
+- **The gain is the interaction between a richer state and joint, signed decoding:** the
+  shared-state block's premise.
+- **Bits per token only, at 10,000.** Generation and 100,000 are the test (S2-joint, plan
+  revision 3).
