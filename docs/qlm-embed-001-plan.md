@@ -125,7 +125,20 @@ E2a does not sweep dimensions or estimators.
 
 ## E2c: the embedding-native block (v0)
 
-Words appear only at the boundaries: they enter as embeddings and leave through the decoder.
+**What v0 is, precisely: an embedding-based contextual transformation, added alongside the
+lexical model.** It is not yet an embedding-native block:
+- **It is additive.** Its four code features join the existing decoder (the 5-gram, context
+  keys, class models and S2's word reads), which they do not replace.
+- **The history is recomputed,** as a decayed sum of static embeddings, not carried forward as
+  an evolving state.
+- **The codes are not graph state.** They are computed in Python and passed to the decoder;
+  they are not written into graph state, so no later operation consumes them yet.
+
+**Next, if v0 shows value:**
+- **The codes become graph values.** A second attention operation addresses them, and a second
+  transformation consumes them; depth then has a purpose.
+- **Learned state transitions replace the fixed decay,** deciding what persists.
+- **An embedding-only decoder arm** tests the substrate without the lexical features.
 
 **1. Enter.** Each node's state starts as its word's embedding e(w) (svd-64; nmf-64; a random
 control of the same shape).
