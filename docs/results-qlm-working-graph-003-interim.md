@@ -1,8 +1,8 @@
 # QLM-WORKING-GRAPH-003 interim results: conjunctions
 
-Interim. The depth test at 100,000 sentences (D, D-ctrl, D-ctrl-j in four runs) and the
-three-way generation comparison are **still running** at this commit. Their outputs are not
-committed until they finish.
+Interim. The depth test at 100,000 sentences is complete for D; its remaining controls
+were terminated by research decision (below). The three-way generation at 100,000 is
+complete. Full-corpus generation is still running at this commit.
 
 Plan: `docs/qlm-working-graph-003-plan.md`, revisions 1 to 4. Code: `v4/conj.py`,
 `v4/conj_decomp.py`; component `WGConjComp` in `v2/composite.py`.
@@ -49,7 +49,27 @@ BC's gain over A by the next token's relation to the retrieved values (scoring s
 | D-ctrl, through p1 with no conjunction | 0.0000 over A |
 | D-ctrl-j, through p1 with the conjunction decoded | 0.0000 over BC |
 
-At 100,000 the 300-lift run's D gains 0.0000 over BC. The other runs are outstanding.
+**At 100,000 sentences D finished in all four runs before they were stopped:**
+
+| lift stories (decoder stories) | D: a pass through the conjunction, gain over BC | best second pass |
+|---:|---:|---|
+| 300 (5,685; main) | 0.0000 | (j1, ss, succ) |
+| 300 (3,485) | 0.0000 | (j1, ss, succ) |
+| 1,000 (3,485) | +0.0000 | (j1, w, succ) |
+| 2,500 (3,485) | +0.0003 | (j1, w, succ) |
+
+- **D is flat across an eight-fold range of lift data,** so the failure is not starved
+  addressing. Revision 2's reading: the representation.
+- **The lift tables grow without gain:** (j1, p1b) reaches 17.7 million pairs at 2,500
+  lift stories.
+- **Controls.** D-ctrl gains 0.0000 over A where it finished (the 300- and 1,000-lift runs).
+  D-ctrl-j gains 0.0000 over BC in the 300-lift run.
+- **Terminated by research decision, not failed:** the remaining controls (D-ctrl in the
+  main and 2,500 runs; D-ctrl-j in the main, 1,000 and 2,500 runs) were stopped on
+  2026-11-28, when the direction moved to a single sentence-level block. The partial
+  tables are in `docs/tables/wg-003-conj-100k.txt` and `wg-003-lifts-100k-*.txt`.
+- Revision 3's isolated second-pass control (fixed first pass, `LIFT2_STORIES`) was not
+  run.
 
 ## Full refit on dev (select split)
 

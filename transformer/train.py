@@ -44,7 +44,7 @@ DIR, N = sys.argv[1], int(sys.argv[2])
 STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 6000
 SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 BATCH = 64
-D, LAYERS, HEADS = 128, 4, 4
+D, LAYERS, HEADS = 128, int(os.environ.get("LAYERS", 4)), 4  # LAYERS: the depth control (default 4, all results so far)
 MAX_LEN = 256
 SAMPLES = 300
 
@@ -316,7 +316,7 @@ with torch.no_grad():
             ids.append(nxt)
         samples.append(" ".join(vocab[i] for i in ids[1:]))
 
-name = f"{DIR}/{ARCH}-{N}-s{SEED}"
+name = f"{DIR}/{ARCH}{'' if LAYERS == 4 else f'-L{LAYERS}'}-{N}-s{SEED}"  # non-default depth: its own name
 if ARCH in ("gpt2", "llama") or ARCH.startswith("mistralw"):
     from tokenizers import Tokenizer, models, pre_tokenizers
     from transformers import PreTrainedTokenizerFast

@@ -1,0 +1,37 @@
+data-ts-sel n=100000 compose: 300 lift stories, 3485 decoder stories (disjoint), 2000 selection sentences; full model alone 3.8911 bits on 12187 scoring tokens
+WG-003 n=100000 ops [('w', 'c', 'succ')]: 300 lift stories, 3485 decoder stories; full model alone 3.8911
+A (identity graph + R0): 3.8791 (gain +0.0120 over the full model); 352s
+    conjunction w:p1: 3.8697 (gain +0.0094 over A); weights 0.444 0.087 0.001 0.000 0.000 0.002 0.000
+    conjunction w:cp1: 3.8771 (gain +0.0020 over A); weights 0.250 0.019 0.000 0.000 0.000 0.000 0.000
+    conjunction c:p1: 3.8716 (gain +0.0075 over A); weights 0.444 0.028 0.004 0.000 0.000 0.007 0.000
+    conjunction c:cp1: 3.8775 (gain +0.0016 over A); weights 0.250 0.001 0.000 0.000 0.000 0.001 0.000
+    conjunction ps:p1: 3.8783 (gain +0.0008 over A); weights 0.000 0.015 0.000 0.000 0.000 0.000 0.000
+    conjunction ps:cp1: 3.8791 (gain +0.0000 over A); weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    conjunction ss:p1: 3.8791 (gain +0.0001 over A); weights 0.032 0.002 0.000 0.000 0.000 0.000 0.000
+    conjunction ss:cp1: 3.8792 (gain -0.0000 over A); weights 0.005 0.000 0.000 0.000 0.000 0.000 0.000
+    conjunction w:c: 3.8791 (gain -0.0000 over A); weights 0.088 0.010 0.002 0.000 0.000 0.000 0.000
+    conjunction w:ps: 3.8781 (gain +0.0010 over A); weights 0.119 0.189 0.048 0.000 0.000 0.000 0.000
+    conjunction w:ss: 3.8738 (gain +0.0053 over A); weights 0.294 0.125 0.013 0.000 0.000 0.004 0.000
+    conjunction c:ps: 3.8781 (gain +0.0010 over A); weights 0.119 0.080 0.027 0.000 0.000 0.000 0.000
+    conjunction c:ss: 3.8739 (gain +0.0053 over A); weights 0.294 0.065 0.003 0.000 0.000 0.007 0.000
+    conjunction ps:ss: 3.8791 (gain -0.0000 over A); weights 0.000 0.002 0.000 0.000 0.000 0.000 0.000
+BC: w:p1 3.8697 (gain +0.0094 over A); E: w:ss 3.8738 (gain +0.0053 over A); BC - E -0.0041
+    D pass (j:w:p1, w, succ): 3.8698, 633958 lifts, weights 0.093 0.001 0.006 0.006 0.000 0.002 0.005
+    D pass (j:w:p1, c, succ): 3.8698, 541559 lifts, weights 0.101 0.001 0.001 0.003 0.000 0.001 0.003
+    D pass (j:w:p1, ps, succ): 3.8697, 149149 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D pass (j:w:p1, ss, succ): 3.8697, 136458 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D pass (j:w:p1, p1b, succ): 3.8698, 1833679 lifts, weights 0.001 0.000 0.000 0.000 0.000 0.000 0.000
+D: best (j:w:p1, ss, succ) 3.8697 (gain -0.0000 over BC); 4023s
+    D-ctrl pass (p1, w, succ): 3.8792, 104650 lifts, weights 0.002 0.000 0.000 0.000 0.000 0.000 0.001
+    D-ctrl pass (p1, c, succ): 3.8792, 49577 lifts, weights 0.001 0.000 0.000 0.000 0.000 0.000 0.001
+    D-ctrl pass (p1, ps, succ): 3.8791, 3094 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D-ctrl pass (p1, ss, succ): 3.8791, 1982 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D-ctrl pass (p1, p1b, succ): 3.8791, 133565 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+D-ctrl: best (p1, ss, succ) 3.8791 (gain -0.0000 over A); 4699s
+    D-ctrl-j pass (p1, w, succ): 3.8698, 104650 lifts, weights 0.002 0.000 0.000 0.000 0.000 0.000 0.001
+    D-ctrl-j pass (p1, c, succ): 3.8698, 49577 lifts, weights 0.001 0.000 0.000 0.000 0.000 0.000 0.001
+    D-ctrl-j pass (p1, ps, succ): 3.8697, 3094 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D-ctrl-j pass (p1, ss, succ): 3.8697, 1982 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    D-ctrl-j pass (p1, p1b, succ): 3.8698, 133565 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+D-ctrl-j: best (p1, ss, succ) 3.8697 (gain -0.0000 over BC); 2586s
+done; 11684s
