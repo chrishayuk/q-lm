@@ -189,3 +189,58 @@ control of the same shape).
 - refining the embeddings by downstream utility (alternating estimation: re-fit E so that the
   codebooks' evidence improves). This is the joint-learning step;
 - deeper blocks that address the codes.
+
+## Revision 2: QLM-FBLOCK, a fully embedding-native block (E2a and E2c stopped by decision)
+
+E2c v0 stays a hybrid control. FBLOCK is a separate architecture in which words appear only at
+input and output:
+- no n-grams, no class models, no HMM, no context keys and no lexical conjunction counts;
+- no neural networks and no backpropagation;
+- every stage is fitted by closed-form statistical estimation: least squares, clustering, and
+  Gaussian discriminant estimation;
+- each stage is fitted on the outputs of the stages it consumes.
+
+**The stages:**
+
+| stage | how it works | how it is fitted |
+|---|---|---|
+| input | e(w): SVD-64 embeddings, rows normalised; START is a learned mean vector | E1 (co-occurrence) |
+| baseline map | ẑ = A [e_cur; 1], the next token's embedding predicted linearly from the current one | ridge least squares |
+| attention: query, key | relevance s(t, j) = [q_cur; 1]^T M [k_j; 1] + band bias, on the top 16 embedding dimensions; addressing as S2's (top 4 earlier nodes with s > 0, α = s / (Σ s + 1)) | least squares to an embedding-space target: how well node j's embedding aligns with what the current one fails to predict, (e(y) − ẑ) · e(w_j). No word-pair gain table. |
+| attention: value | the read r_t = Σ α_j e(w_j), an embedding, not a word | — |
+| transformation | a key-value memory in embedding space (the FFN as associative memory): keys are k-means centroids (K = 1,024) over the input u; the output Σ_c w_c v_c, softly assigned over the 4 nearest keys | value v_c = the mean residual target (e(y) − ẑ) of the positions assigned to key c |
+| state | x = [e_cur; r; f], blocks of the residual stream kept separate (the decoder's linear map plays the role of each block's output projection) | — |
+| decoder | linear-softmax readout P(y \| x) ∝ exp(a (u_y · x − ½ μ_y^T Σ^-1 μ_y) + c log π_y), with u_y = Σ^-1 μ_y (shared-covariance Gaussian discriminant; class means shrunk toward the global mean) | closed form; then the two scalars a and c by Newton on dev 0-999 |
+
+**Arms** (mirroring the transformer dissection):
+
+| arm | state |
+|---|---|
+| F0 | e_cur only |
+| F1 | + attention: [e_cur; r] |
+| F2 | + transformation: [e_cur; f(e_cur)] |
+| F3 | the full block: [e_cur; r; f([e_cur; r])] |
+| F3-random | F3 with random embeddings of the same shape |
+
+The hybrid (E2c, the lexical model plus codes) is kept as a separate control.
+
+**Qualification at 10k** (correctness, not quality):
+- the batch (training) state equals the incremental (scoring and generation) state for the same
+  prefixes;
+- distributions sum to 1;
+- one function scores and samples.
+
+**Then 100k:**
+- the select split (bits per token, entropy, calibration);
+- 1,000 generated sentences each (breaks after novel contexts with intervals, novelty, quality);
+- compared with the transformer arms at 100k (attention-only, 1-layer, 4-layer) and with the
+  lexical Q-LM.
+
+No intermediate stage has to improve prediction alone before the full block is assembled.
+
+**Not in v0, named:**
+- the engine port;
+- alternating refinement (re-fitting the embeddings and the attention from downstream
+  utility);
+- learned state transitions;
+- several heads and blocks.
