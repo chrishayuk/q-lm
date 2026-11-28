@@ -156,3 +156,52 @@ with parity; the kernel is not assumed to execute it.
 **Intervals.** The final comparison bootstraps the *difference* between S2 and each control over
 sequences, not only each arm's interval. Training-seed variation is not covered; a second seed
 is planned.
+
+## Revision 3: the shared-state block (S2-joint), built now; S2.0 stopped
+
+**Decision (the programme's):** the architectural change is built now, not after S2.0. The six
+S2.0 runs were stopped before any result, and none is reported.
+
+**The block outputs a representation, not a prediction.**
+- **State.** Each sentence is a working graph (the native engine, `qlm-graph`): a node per
+  token.
+- **Address.** One content operation (q, k) = (w, w), relevance as lift 1 + R(a, k) (R
+  cross-fitted, as in S2.0), at most 4 nodes, frozen (no backward writes).
+- **Read and write.** The addressed nodes' features (`w`, their word; or `c`, their class)
+  are written onto the current node as a feature type of its own, with weight α_j =
+  R_j / (ΣR + 1). Several read features coexist in that node's state, beside the current word.
+- **Decode once, from the state.** One normalised, signed, log-linear decoder over the
+  state's evidence features:
+
+      P(y | state) ∝ exp(Σ_f θ_{f,b} f(y))
+
+  with these features:
+  - local-context evidence: log P_j(y) for S0's components (the n-gram, class models and
+    composite keys);
+  - the current word: log P(y | a);
+  - **the reads:** Σ_b α_b [log P(y | a, b) − log P(y | a)].
+
+  The weights θ are fitted per position bucket by Newton's method (S4a's fitter) on the fit
+  split.
+
+**Why this is not a mixture.** In log space, read evidence combines multiplicatively with
+everything else: a token must be supported jointly, and signed weights let evidence suppress.
+In S2.0 each read predicted alone and the predictions were averaged, so any one read could
+vote a token in.
+
+**Honest limit.** The local-context evidence enters as features of the state (S0's
+log-probabilities). The block does not yet construct that evidence itself. Read-read
+interactions (conjunctions of two reads) are S3.
+
+**Arms (100,000 sentences, sentence-level):**
+- S2J-identity and S2J-class;
+- the matched controls dist4 and randmass, inside the same joint decoder;
+- S0+S4a: the same decoder without reads, the baseline for "do the reads add".
+
+Same criteria as revision 1: the novel-context break rate with bootstrap differences against
+each control, the novel-context rate held, sentence quality, and bits per token reported.
+
+**Engine changes:**
+- a `c` value type (read the addressed node's class);
+- a per-program address budget (4).
+Both are parity-tested against `v4/wgraph.py`, extended the same way.
