@@ -49,7 +49,9 @@ print("set | sequences | tokens | novel contexts | " + " | ".join(f"T={t:g}: all
 for f in [a for a in sys.argv[1:] if a != "--dev"]:
     ss = seqs(f)
     rows = []  # (bits, context novel)
+    per_seq = []  # per sequence: (novel tokens, novel breaks at 12 bits) for the bootstrap
     for s in ss:
+        start = len(rows)
         ids = [1] + [index.get(w, 0) for w in s] + [2]
         if 0 in ids[1:-1]:
             continue
@@ -61,6 +63,8 @@ for f in [a for a in sys.argv[1:] if a != "--dev"]:
         words = ["<s>"] * 3 + s + ["END"]
         for t, y in enumerate(ids[1:]):
             rows.append((-lp[t, y].item() / math.log(2), tuple(words[t:t + 3]) not in ctx3))
+        mine = rows[start:]
+        per_seq.append((sum(n for _, n in mine), sum(n and b > 12.0 for b, n in mine)))
     nov = [b for b, n in rows if n]
     fam = [b for b, n in rows if not n]
     cells = []
@@ -68,4 +72,12 @@ for f in [a for a in sys.argv[1:] if a != "--dev"]:
         r = lambda xs: sum(x > th for x in xs) / max(len(xs), 1)
         cells.append(f"{r([b for b, _ in rows]):.3f}, {r(nov):.3f}, {r(fam):.3f}")
     name = f"real held-out sentences ({f[4:]})" if f.startswith("dev:") else f.split("/")[-1]
-    print(f"{name} | {len(ss)} | {len(rows)} | {len(nov) / len(rows):.2f} | " + " | ".join(cells))
+    import random as _r
+    g = _r.Random(1)
+    boots = []
+    for _ in range(1000):
+        smp = [per_seq[g.randrange(len(per_seq))] for _ in per_seq]
+        boots.append(sum(b for _, b in smp) / max(sum(nv for nv, _ in smp), 1))
+    boots.sort()
+    ci = f"novel-context breaks at 12 bits: {sum(b for _, b in per_seq) / max(sum(nv for nv, _ in per_seq), 1):.3f} [95% {boots[25]:.3f}, {boots[974]:.3f}] (bootstrap over sequences)"
+    print(f"{name} | {len(ss)} | {len(rows)} | {len(nov) / len(rows):.2f} | " + " | ".join(cells) + f" | {ci}")
