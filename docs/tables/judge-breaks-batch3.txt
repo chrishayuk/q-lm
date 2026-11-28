@@ -1,0 +1,6 @@
+W1128 21:50:58.238000 68496 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Context novelty: whether the 3 words before a token occur as a trigram in the first 100,000 training sentences (decided before the token, so the token cannot affect it).
+A break: a token costing more than T bits under the 4-layer judge. Rates: breaks per token, in novel and in familiar contexts, at each threshold T.
+set | sequences | tokens | novel contexts | T=8: all, novel ctx, familiar ctx | T=10: all, novel ctx, familiar ctx | T=12: all, novel ctx, familiar ctx | T=14: all, novel ctx, familiar ctx
+s0-pos-100k-topp1.0.txt | 1000 | 13476 | 0.19 | 0.266, 0.384, 0.239 | 0.170, 0.267, 0.147 | 0.102, 0.169, 0.086 | 0.055, 0.092, 0.047 | novel-context breaks at 12 bits: 0.169 [95% 0.155, 0.184] (bootstrap over sequences)
+class-pos-100k-topp1.0.txt | 1000 | 12818 | 0.18 | 0.251, 0.367, 0.226 | 0.159, 0.255, 0.139 | 0.096, 0.168, 0.080 | 0.053, 0.103, 0.042 | novel-context breaks at 12 bits: 0.168 [95% 0.152, 0.183] (bootstrap over sequences)

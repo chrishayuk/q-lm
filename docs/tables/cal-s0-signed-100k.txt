@@ -1,0 +1,7 @@
+n=100000 arm=V buckets split=select | all 4.0236 0-1 5.1317 2-4 3.8936 5+ 3.7936 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7237288 (87 MB at 12 bytes each) | learn 19s | 0.032 ms/token for the added components | gate: worst |sum - 1| 6.6e-14 over 14 prefixes | 67s
+fit split: 0 positions, 23 features, 0.00 GB of structured features (native); 2s
+weights loaded: docs/stories/dec/s0-signed-100k-weights-20261128T212752-82269.npy
+output entropy (mean bits), on the same 4506 positions (development 1000-1299): decoder 3.8434, the components' mixture 4.1173; decoder over all 25865 positions 3.9879
+calibration (top-1, select split): expected calibration error 0.0144; bins: 0.0-0.1: n 1981 conf 0.070 acc 0.070; 0.1-0.2: n 6278 conf 0.139 acc 0.137; 0.2-0.3: n 3874 conf 0.246 acc 0.256; 0.3-0.4: n 2928 conf 0.348 acc 0.360; 0.4-0.5: n 2199 conf 0.449 acc 0.467; 0.5-0.6: n 1677 conf 0.546 acc 0.600; 0.6-0.7: n 1151 conf 0.648 acc 0.678; 0.7-0.8: n 1029 conf 0.749 acc 0.810; 0.8-0.9: n 1201 conf 0.849 acc 0.895; 0.9-1.0: n 3547 conf 0.972 acc 0.973
+select split, 25865 tokens: signed log-linear (native) 3.9832; 0-1: 5.1320; 2-4: 3.8354; 5+: 3.7497; 529s
+weights saved: ./loglinear-native-s0-100000-weights-20261128T215920-68249.npy

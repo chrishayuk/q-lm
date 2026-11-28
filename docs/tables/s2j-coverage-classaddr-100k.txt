@@ -1,0 +1,8 @@
+classaddr-100k-topp1.0.txt (classaddr): addressing coverage by context
+group | tokens | with any read | mean reads | mean attention mass | a read supports the generated token
+novel | 2617 | 40.2% | 0.73 | 0.090 | 18.2%
+familiar | 10431 | 30.3% | 0.62 | 0.087 | 25.1%
+novel, break | 535 | 30.5% | 0.45 | 0.074 | 2.2%
+novel, no break | 2082 | 42.7% | 0.80 | 0.095 | 22.2%
+familiar, break | 827 | 18.1% | 0.26 | 0.045 | 3.9%
+familiar, no break | 9604 | 31.3% | 0.65 | 0.091 | 26.9%

@@ -1,0 +1,5 @@
+W1128 21:48:45.750000 68115 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+set | sentences | stopped at the cap | unscorable | mean words | proxy bits/token: per-sentence mean, token-weighted, median | distinct sentences, distinct bigrams | by length band (per-sentence mean, count)
+s0-signed-100k-topp1.0.txt | 1000 | 12 | 0 | 12.5 | 5.131, 5.378, 5.250 | 0.99, 0.54 | 1-5: 4.90 (142); 6-10: 4.87 (361); 11-20: 5.13 (359); 21+: 6.03 (138)
+multi-100k-topp1.0.txt | 1000 | 13 | 0 | 12.0 | 5.064, 5.250, 5.028 | 0.99, 0.53 | 1-5: 5.11 (133); 6-10: 4.89 (409); 11-20: 4.97 (343); 21+: 5.91 (115)
+classaddr-100k-topp1.0.txt | 1000 | 11 | 0 | 12.0 | 5.112, 5.304, 5.089 | 0.98, 0.54 | 1-5: 5.35 (154); 6-10: 4.81 (363); 11-20: 4.95 (366); 21+: 6.23 (117)

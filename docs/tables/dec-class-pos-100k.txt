@@ -1,0 +1,15 @@
+n=100000 arm=V buckets split=select | all 4.0236 0-1 5.1317 2-4 3.8936 5+ 3.7936 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7237288 (87 MB at 12 bytes each) | learn 21s | 0.030 ms/token for the added components | gate: worst |sum - 1| 6.6e-14 over 14 prefixes | 75s
+S2.0 (class): 17944 relevance pairs kept (of 685334 counted on half B), 467066 decoder conjunction keys
+fit split: 14199 positions, 25 features, 3.82 GB of structured features (native); 264s
+  bucket 0: 16 Newton steps, fit 5.5485 bits; gradient norm 4.6e-02; KKT residual 1.9e-11; negative weights 0 of 25 (most negative +0.000, largest +0.856)
+  bucket 1: 5 Newton steps, fit 4.6592 bits; gradient norm 7.7e-02; KKT residual 1.8e-07; negative weights 0 of 25 (most negative +0.000, largest +0.615)
+  bucket 2: 9 Newton steps, fit 3.1047 bits; gradient norm 9.2e-02; KKT residual 3.8e-11; negative weights 0 of 25 (most negative +0.000, largest +1.009)
+  bucket 3: 7 Newton steps, fit 4.0508 bits; gradient norm 1.5e-01; KKT residual 1.4e-08; negative weights 0 of 25 (most negative +0.000, largest +0.547)
+  bucket 4: 10 Newton steps, fit 4.1866 bits; gradient norm 2.8e-01; KKT residual 7.4e-07; negative weights 0 of 25 (most negative +0.000, largest +0.844)
+  bucket 5: 12 Newton steps, fit 3.6664 bits; gradient norm 1.7e-01; KKT residual 2.9e-09; negative weights 0 of 25 (most negative +0.000, largest +0.630)
+  bucket 6: 13 Newton steps, fit 3.9078 bits; gradient norm 1.9e-01; KKT residual 7.0e-09; negative weights 0 of 25 (most negative +0.000, largest +0.561)
+output entropy (mean bits), on the same 4506 positions (development 1000-1299): decoder 3.8591, the components' mixture 4.1173; decoder over all 25865 positions 4.0128
+select split, 25865 tokens: signed log-linear (native) 3.9994; 0-1: 5.1391; 2-4: 3.8608; 5+: 3.7646; 1012s
+weights saved: docs/stories/dec/class-pos-100k-weights-20261128T214330-32064.npy
+generated 1000 sequences at top-p 1.0: docs/stories/dec/class-pos-100k-topp1.0.txt
+generated 1000 sequences at top-p 0.9: docs/stories/dec/class-pos-100k-topp0.9.txt

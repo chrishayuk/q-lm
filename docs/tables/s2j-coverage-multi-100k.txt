@@ -1,0 +1,8 @@
+multi-100k-topp1.0.txt (multi): addressing coverage by context
+group | tokens | with any read | mean reads | mean attention mass | a read supports the generated token
+novel | 2595 | 50.8% | 1.36 | 0.193 | 29.7%
+familiar | 10376 | 40.5% | 1.32 | 0.205 | 35.2%
+novel, break | 532 | 36.7% | 0.69 | 0.126 | 7.0%
+novel, no break | 2063 | 54.4% | 1.54 | 0.211 | 35.5%
+familiar, break | 832 | 26.9% | 0.44 | 0.102 | 7.5%
+familiar, no break | 9544 | 41.7% | 1.40 | 0.214 | 37.6%

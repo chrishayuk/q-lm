@@ -1,0 +1,16 @@
+n=100000 arm=V buckets split=select | all 4.0236 0-1 5.1317 2-4 3.8936 5+ 3.7936 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7237288 (87 MB at 12 bytes each) | learn 20s | 0.037 ms/token for the added components | gate: worst |sum - 1| 6.6e-14 over 14 prefixes | 71s
+S2.0 (identity): 17439 relevance pairs kept (of 685334 counted on half B), 1002587 decoder conjunction keys
+S2.0 (identity): 6467 relevance pairs kept (of 59939 counted on half B), 1002587 decoder conjunction keys
+fit split: 14199 positions, 25 features, 3.82 GB of structured features (native); 470s
+  bucket 0: 6 Newton steps, fit 5.5231 bits; gradient norm 2.7e-11; KKT residual 2.7e-11; negative weights 21 of 25 (most negative -0.149, largest +1.951)
+  bucket 1: 5 Newton steps, fit 4.6431 bits; gradient norm 3.6e-09; KKT residual 3.6e-09; negative weights 2 of 25 (most negative -0.259, largest +0.689)
+  bucket 2: 8 Newton steps, fit 3.0815 bits; gradient norm 2.2e-12; KKT residual 2.2e-12; negative weights 2 of 25 (most negative -0.444, largest +3.429)
+  bucket 3: 6 Newton steps, fit 4.0214 bits; gradient norm 2.9e-11; KKT residual 2.9e-11; negative weights 15 of 25 (most negative -0.268, largest +0.438)
+  bucket 4: 5 Newton steps, fit 4.1204 bits; gradient norm 3.0e-08; KKT residual 3.0e-08; negative weights 13 of 25 (most negative -0.070, largest +0.493)
+  bucket 5: 6 Newton steps, fit 3.5771 bits; gradient norm 1.6e-08; KKT residual 1.6e-08; negative weights 11 of 25 (most negative -0.142, largest +0.437)
+  bucket 6: 5 Newton steps, fit 3.8725 bits; gradient norm 1.3e-09; KKT residual 1.3e-09; negative weights 9 of 25 (most negative -0.170, largest +0.627)
+output entropy (mean bits), on the same 4506 positions (development 1000-1299): decoder 3.8166, the components' mixture 4.1173; decoder over all 25865 positions 3.9753
+select split, 25865 tokens: signed log-linear (native) 3.9651; 0-1: 5.1272; 2-4: 3.8331; 5+: 3.7222; 1191s
+weights saved: docs/stories/s2j/classaddr-100k-weights-20261128T213312-92843.npy
+generated 1000 sequences at top-p 1.0: docs/stories/s2j/classaddr-100k-topp1.0.txt
+generated 1000 sequences at top-p 0.9: docs/stories/s2j/classaddr-100k-topp0.9.txt
