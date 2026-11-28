@@ -250,3 +250,34 @@ feature-level rather than exact word-level relevance".
   substantially (from 31%).
 - **Then the S2 criteria:** the novel-context break rate with intervals, the novelty rate,
   beating dist4 and randmass, and sentence quality.
+
+**Interpretation rules for S2M, fixed before its results:**
+- **Read budget.** S2M addresses up to 8 nodes (4 per head), against the controls' 4. If S2M
+  improves, a matched-budget control (dist8 and randmass8, 8 untargeted reads) is run before
+  the gain is credited to feature-level relevance.
+- **Constrained decoding.** A negative result from the positive-only decoder counts only if
+  its KKT residuals (reported per bucket) show convergence. Reporting a residual is not
+  enforcing it.
+
+## Roadmap: learned heads (S2L), after S2M
+
+The goal is to supply the primitives and let the model discover the heads: not to assign each
+head a linguistic job.
+
+| stage | what is learned |
+|---|---|
+| S2M | word and class heads, specified by us (running) |
+| S2L.1 | which (query, key, value) type combinations to run, by search over the engine's operation space |
+| S2L.2 | complementary heads selected jointly, not each on its own gain |
+| S2L.3 | when each head runs (contextual activation: learned sparse routing) |
+| S2L.4 | growing, merging and pruning heads |
+| with S3 | heads that address features S3 constructed |
+
+**Rules for S2L:**
+- **Groups, not individuals.** Heads are evaluated in groups and together with S3, because a
+  head can be useless alone and essential in combination (the lesson of WG-001 to 003).
+- **Cost is measured.** Storage, compute and the number of operations are reported beside every
+  gain, so that operations do not grow without control.
+- **Programs, not data.** The model learns operations on the graph: retrieval (heads),
+  transformation (S3) and combination (the decoder). This is the Q-systems idea: learned
+  programs over a graph.
