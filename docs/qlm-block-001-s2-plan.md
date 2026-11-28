@@ -117,3 +117,42 @@ and beats S2-dist by the same margin.**
 **A known compromise.** In S2.0 the decoded block is added to S0's mixture as one component.
 The plan's end state, one block decoded alone, comes after S2.0 shows whether
 content-addressed reads generalise.
+
+## Revision 2 (before any S2.0 result at 100,000)
+
+**Matched controls:**
+- **S2-dist4:** the four nearest earlier nodes, the same read budget as the learned arm.
+- **S2-randmass:** four random nodes, each weighted at the learned arm's mean relevance (the
+  same budget and attention mass).
+- The learned arm must beat both, not only S2-dist (one node) and S2-random (fixed weights).
+
+**Coverage, recorded for every token after a novel context:**
+- whether a learned address was available;
+- the nodes read and the total attention mass;
+- whether the read combination (a, b) was seen in training;
+- whether the token broke.
+
+This separates "cannot find useful information" from "cannot use it".
+
+**The S0 baseline in the relevance objective.** Relevance is measured against a current-word
+decoder, not against S0. Whether the reads supply information S0 lacks is read from the full
+mixture's generation, not assumed.
+
+**A negative S2.0 is not a negative for graph attention.** S2.0 averages independent
+predictions from each read; the reads cannot interact. If it fails, the next test is the
+joint state (S2 with S3), not abandoning content addressing.
+
+| outcome | next step |
+|---|---|
+| learned addressing beats every control | develop shared-state attention further |
+| every addressing arm improves | test whether broader context alone explains it |
+| sparse coverage in novel contexts | learn feature-level rather than exact word-level relevance |
+| coverage high, generation unchanged | joint feature transformation and decoding (S3) |
+| no improvement anywhere | reconsider the learning objective |
+
+**Native execution.** S2.0 runs in Python. If it works, its semantics are ported to the engine
+with parity; the kernel is not assumed to execute it.
+
+**Intervals.** The final comparison bootstraps the *difference* between S2 and each control over
+sequences, not only each arm's interval. Training-seed variation is not covered; a second seed
+is planned.

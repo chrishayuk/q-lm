@@ -17,7 +17,10 @@ all training sentences.
 **Controls:**
 - dist: reads the node DIST words before the current one;
 - random: reads up to TOP earlier nodes at random (seeded by the prefix, so scoring and
-  sampling agree), with R = 1 each.
+  sampling agree), with R = 1 each;
+- dist4: the TOP nearest earlier nodes, R = 1 each (matched read budget);
+- randmass: TOP random earlier nodes, each at the identity arm's mean learned relevance
+  (matched budget and attention mass).
 
 A sentence-level component (story=False) for composite.py, with full_dist for generate.py.
 """
@@ -36,7 +39,7 @@ class S2:
         self.V1, self.END, self.mode, self.wid = V + 1, V, mode, wid
         self.cls = cls
         self.p_uni = p_uni
-        read = (lambda w: w) if mode in ("identity", "dist", "random") else (lambda w: ("c", int(cls[w]) if w < len(cls) else -1))
+        read = (lambda w: w) if mode in ("identity", "dist", "random", "dist4", "randmass") else (lambda w: ("c", int(cls[w]) if w < len(cls) else -1))
         self.read = read
         half = len(enc) // 2
         A, B = enc[:half], enc[half:]
@@ -44,7 +47,7 @@ class S2:
         C1a, N1a, C2a, N2a = self._count(A)
         # 2. relevance from B
         G, M = collections.Counter(), collections.Counter()
-        if mode in ("identity", "class"):
+        if mode in ("identity", "class", "randmass"):
             for s in B:
                 seq = s + [self.END]
                 for t, y in enumerate(seq):
@@ -57,6 +60,7 @@ class S2:
                         G[(a, k)] += math.log2(pab / pa)
                         M[(a, k)] += 1
         self.R = {key: G[key] / m for key, m in M.items() if m >= MIN_N and G[key] > 0}
+        self.mean_r = sum(self.R.values()) / max(len(self.R), 1)  # randmass: the identity arm's mean relevance
         # 3. final decoder counts on all
         self.C1, self.N1, self.C2, self.N2 = self._count(enc)
         self.bindings = len(self.R) + sum(len(c) for c in self.C2.values())
@@ -95,6 +99,12 @@ class S2:
             rng = random.Random(hash(tuple(prefix)) & 0xFFFFFFFF)
             ks = rng.sample(earlier, min(TOP, len(earlier)))
             sel = [(1.0, k) for k in ks]
+        elif self.mode == "dist4":  # matched read budget: the TOP nearest earlier nodes
+            sel = [(1.0, k) for k in earlier[-TOP:]]
+        elif self.mode == "randmass":  # matched read budget and mass: random nodes, each at the learned arm's mean relevance
+            rng = random.Random(hash(tuple(prefix)) & 0xFFFFFFFF)
+            ks = rng.sample(earlier, min(TOP, len(earlier)))
+            sel = [(self.mean_r, k) for k in ks]
         else:
             sc = [(self.R.get((a, k), 0.0), j, k) for j, k in enumerate(earlier)]
             sc = sorted([x for x in sc if x[0] > 0], key=lambda x: (-x[0], -x[1]))[:TOP]
