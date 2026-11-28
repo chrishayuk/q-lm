@@ -167,3 +167,71 @@ confirm4 stays untouched until the final block.
 2. Can graph rewrites construct useful feature interactions? (S3.0)
 3. Can statistical learning consolidate them into reusable abstractions? (S3.1)
 4. Can a second block build on those abstractions? (depth, after one block works)
+
+## Revision 3: the S3.0 implementation (after the decoder and S2-multi results; before any S3 result)
+
+**What S3.0 must add.** S2's read feature, P(y | current word a, read word b), is already a
+conjunction of the current word with a read word. So S3.0's rules are the conjunctions S2 does
+not have:
+- ones that bring in the **contextual role** (the HMM role, K = 257, the argmax of the forward
+  posterior);
+- ones that bring in the **read's class, role or distance**;
+- **pairs of reads.**
+
+**The node state** at the current node (the last word of the prefix):
+- a, class(a) and role(a);
+- the reads of S2-multi (word and class heads, merged, weight α), each with its class, role
+  and distance band (1, 2-3, 4-7, 8+).
+- The distance comes from the most recent occurrence of the read word, because the engine's
+  write keeps no provenance (revision 2). That is an approximation, stated as one.
+
+**Candidate rules** (key, then weight):
+
+| rule | key | weight |
+|---|---|---|
+| role.word | (role(a), a) | 1 |
+| role.read | (role(a), b) | α |
+| class.read | (class(a), b) | α |
+| word.readclass | (a, class(b)) | α |
+| word.readrole | (a, role(b)) | α |
+| role.readrole | (role(a), role(b)) | α |
+| word.read.band | (a, b, band(b)) | α |
+| readclass.readclass | (class(b1), class(b2)), b1 before b2 | α1 α2 |
+
+**Counts.**
+- They come from all training sentences, over every earlier position (as S2 counts P(y | a, b)).
+- They are stored compactly: sorted (key, next token) codes with counts, in numpy.
+
+**The feature.** As S2's read feature, backed off to P(y | a):
+
+    f_rule(y) = Σ_i w_i [log((c_i(y) + β P(y | a)) / (n_i + β)) − log P(y | a)]
+
+It is structured (a constant background plus sparse overrides), so it fits the native
+decoder's descriptors with no new decoder code.
+
+**Utility, on a partition disjoint from everything else:** development 3000-4999. It is not
+training, not the fit split (0-999), not the select split (1000-2999), and not confirm4.
+- **The base** is S2-multi's fitted signed decoder (weights frozen).
+- **Each candidate set's weights** (one θ per rule) are fitted by Newton on 3000-3999.
+- **The gain is held-out bits on 4000-4999.**
+- **The fit is exact and cheap.** Every rule feature is a background plus sparse overrides, so
+  the normaliser of p_base(y) · exp(Σ θ_k f_k(y)) needs p_base only at the union of the
+  supports.
+- **Selection:**
+  - greedy, at most 4 rules, each gaining at least 0.003 bits;
+  - plus a joint arm, which searches pairs of rules together.
+
+**Arms** (a full native refit on dev 0-999, scored on the select split, with 1,000 generated
+sentences):
+- **S3:** S2-multi plus the selected rules, signed;
+- **S3, positive-only:** both decoders stay selectable;
+- **S3-random:** the same number of rules, drawn at random from the candidates;
+- **S3-additive:** each selected rule's parts as separate features, not as the pair. For
+  example, (role(a), b) becomes P(y | role(a)) and P(y | b).
+
+**Criteria:** as the plan's (break rate after novel contexts with intervals, novelty held, the
+margins over S3-random and S3-additive, quality, bits).
+
+**Engine.** S3.0 is built first in Python, as the reference. If S3.0 shows value, the
+rule-application operation (read two types, write their pair) goes into `qlm-graph`, with
+parity against this reference. It is not built before then.
