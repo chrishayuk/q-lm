@@ -85,3 +85,53 @@ block composes: S2's addressing can use a constructed feature as a key in a seco
 - Learned compression of pair values (clustering pairs into new categories). That is the next
   step if pairs prove useful but too sparse: a learned feature, not a lookup.
 - Depth (a second block).
+
+## Revision 1 (approved with qualifications; before any code)
+
+**Constructing features is not learning abstractions.** S3.0 constructs conjunctions. Pairs
+alone can be memorisation: (named, lily), (named, tom) and (called, lucy) are separate pairs
+although they do one job. S3 is staged, and the stages after S3.0 are the research frontier,
+not an optimisation for when pair tables grow:
+
+| stage | mechanism |
+|---|---|
+| S3.0 | construct conjunctions (this plan) |
+| S3.1 | learn equivalence classes of conjunctions: pairs that behave alike in what follows them are merged into one learned feature, by clustering their successor distributions. No label is supplied. |
+| S3.2 | several overlapping abstract features active on one node |
+| S3.3 | learn which features to activate, suppress or rewrite |
+
+**Changes to S3.0:**
+- **Jointly selected rules,** as an arm beside greedy selection. A rule is not dropped only for
+  failing 0.003 bits alone: the arm searches pairs and triples of rules together, by their
+  joint held-out gain.
+- **Relational information kept.** Typed and ordered conjunctions are an arm:
+  (current, read, distance band), and reads ordered by position. Two reads on one node must not
+  lose which came first, or how far back.
+- **Feature growth bounded and reported:** candidate counts, retained conjunctions, activation
+  coverage, memory, and the unseen-pair rate on the scoring stories.
+- **Fitting separated from selection.** Three disjoint partitions of the training sentences:
+  - counts (A);
+  - rule utility (B);
+  - decoder weights (the fit split, as now).
+  Greedy selection then cannot tune itself to the partition it is scored on.
+- **A fixed final confirmation set.** The best S2 arm is chosen on the select split, and S3 is
+  developed against it. **confirm4** stays reserved, untouched, for the final block (S2 plus S3
+  together), read once.
+- **The valid sentence rate is an independent endpoint** (blind human labels). The
+  architecture is not optimised around the transformer judge alone.
+
+**Q-LM's block against the transformer's, as the design aims:**
+
+| transformer | Q-LM block |
+|---|---|
+| dense learned representations | sparse typed graph features |
+| attention projections | learned graph addressing |
+| weighted value aggregation | graph reads and writes |
+| FFN nonlinear transformations | learned graph rewrite rules |
+| distributed feature abstractions | learned equivalence classes and conjunctions |
+| gradient-based optimisation | statistical estimation and discrete structure learning |
+
+**What gives depth a purpose:** learning the feature vocabulary itself. If constructed features
+are consolidated into reusable abstractions (S3.1), a second block can address and transform a
+richer vocabulary than words, classes and roles. Depth would then be more than repeated
+retrieval.
