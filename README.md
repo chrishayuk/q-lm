@@ -109,6 +109,100 @@ A transformer trained with a 5-gram's window splits v2's 0.29-bit gap into
 by held-out gain widen with data and recover about 14% of long context's
 value ([docs/results-qlm-key-001-cde.md](docs/results-qlm-key-001-cde.md)).
 
+## TinyStories (v3 and the working graph)
+
+From v3 on, the work is on TinyStories, with words and punctuation as tokens.
+- **Preprocessing:** `tools/ts_prep.py` reproduces `data-ts` exactly. `tools/story_ids.py`
+  aligns sentences to their stories.
+- **Splits:** fit (development 0 to 999), select (1,000 to 2,999), and confirmation sets
+  read once each (confirm3 used; confirm4 reserved).
+- **Results, in order:**
+  - Learned computation on synthetic worlds: v3.0 to v3.4
+    ([oracle](docs/results-qlm-v3.0-oracle.md),
+    [learned knowledge](docs/results-qlm-v3.1-learned-knowledge.md),
+    [learned computation](docs/results-qlm-v3.2-v3.4-learned-computation.md),
+    [latent conditions](docs/results-qlm-v3-latent-conditions.md),
+    [soft routing](docs/results-qlm-soft-routing-001.md),
+    [state](docs/results-qlm-state-001.md)).
+  - Story memory on TinyStories, B3 (caches) and D (learned binding), confirmed on
+    confirm3: [results-qlm-tinystories-v3-001.md](docs/results-qlm-tinystories-v3-001.md).
+  - The working graph: a node per token, learned addressing, writable features.
+    - [WG-001](docs/results-qlm-working-graph-001-stage1.md): selection against the full
+      model; (w, w) subject retrieval.
+    - [WG-002](docs/results-qlm-working-graph-002.md): values decide what enters the graph;
+      identity decoding.
+    - [WG-003, interim](docs/results-qlm-working-graph-003-interim.md): conjunctions;
+      composition fails; generation.
+    - The architecture as built and as targeted:
+      [qlm-architecture.md](docs/qlm-architecture.md).
+  - **Now:** one graph-native block that builds sentences,
+    [qlm-block-001-plan.md](docs/qlm-block-001-plan.md). It is motivated by the sentence
+    diagnostic ([sentence-diag-100k.txt](docs/tables/sentence-diag-100k.txt)): Q-LM wins on
+    story memory and loses inside sentences, on frequent words, against a same-data
+    transformer.
+
+### Running the TinyStories model
+
+`v2/composite.py DIR N [options]` builds the model on the first N training sentences, fits
+its mixture weights on the fit split, and scores a split.
+
+| option | what |
+|---|---|
+| `--arm V --keys w2,...,cw6 --buckets` | v2: 5-gram, four class models, composite keys, weights per position bucket |
+| `--story cache,bicache,tricache,rcache95,rcache99` | B3: story caches |
+| `--story ...,bind` | D: learned binding |
+| `--story ...,wgid=w:c:succ` | WG-002: the working graph's successor write, decoded by identity |
+| `--story ...,wgconj=w:c:succ/w` | WG-003: the contextual conjunction decoder |
+| `--hmm FILE.npz` | BLOCK-001 S1: contextual roles (an HMM from `v5/hmm.py`) |
+| `--split select\|confirm3\|confirm4` | the split scored (confirmation sets once only) |
+| `--dump FILE` | every scored token's probability (row, position, p) |
+| `--run DIR` | a watchable run directory (below) |
+
+The best model so far, at 100,000 sentences on the select split: B3 + D + `wgid=w:c:succ` +
+`wgconj=w:c:succ/w`, **3.7912** bits per token (B3 + D: 3.8090).
+
+**Generation.** `v2/generate.py DIR N [composite options] --stories K --sentences learned
+--seed S --top-p 1.0,0.9 --opening "A|B" --out PREFIX --check-then-generate` samples from
+exactly the scored model:
+- it runs the composite with the same options;
+- it checks scorer-to-sampler parity first (`--check` alone stops there);
+- it writes one file per top-p value.
+
+**Checks and tools:**
+- `tools/check_story_leak.py`: no story component reads future text.
+- `tools/check_conj_parity.py`: the conjunction component against the experiment.
+- `tools/story_metrics.py`: restarts, early endings, name persistence.
+- `tools/sentence_diag.py`: Q-LM against the same-data Llama, token by token, by position,
+  frequency and repetition.
+- Transformer baselines: `transformer/train.py` (`ARCH=llama`, `LAYERS=1` for the one-block
+  control), run with `.venv-gpt2/bin/python`.
+
+### Watching a run
+
+Any run started with `--run DIR` (composite, generator, the signed decoder) can be watched
+from outside while it is going:
+- `DIR/events.jsonl` holds one record per event, flushed immediately;
+- `DIR/status.json` holds the latest snapshot (stage, progress, estimated time left),
+  replaced atomically.
+
+```sh
+python3 <qlm>/python/bin/qlm_watch.py runs/NAME          # live
+python3 <qlm>/python/bin/qlm_watch.py runs/NAME --once   # one snapshot
+```
+
+The format is the engine's (`qlm-metrics`). `v2/runlog.py` writes it with no dependencies.
+`runs/` is not committed.
+
+### The native engine
+
+`qlm` (a separate repository, `chris-source/qlm`, not yet published) runs the working graph, lift counting and the HMM
+natively, with Python bindings.
+- The working graph is bit-identical to `v4/wgraph.py` (with `TIE = "node"`).
+- The HMM matches `v5/hmm.py` to 1e-12.
+- Parallel runs are 16 to 64 times faster.
+
+`v5/hmm_continue.py` trains the HMM with it.
+
 ## Direction
 
 The long-term target is a learned, executable grammar that models language
@@ -120,7 +214,8 @@ natural-language milestone. In order:
 2. Independently generated grammar families: QLM-005,
    [docs/qlm005-plan.md](docs/qlm005-plan.md).
 3. Facts and compositional relationships in a synthetic language.
-4. TinyStories.
+4. TinyStories: in progress (story memory confirmed; sentence construction is the current
+   gap, QLM-BLOCK-001).
 5. WikiText, then GPT-2 Small and SmolLM2 (135M) for comparison.
 
 **What stands between steps 2 and 4.** The learner as built does not scale
