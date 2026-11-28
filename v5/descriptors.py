@@ -22,8 +22,9 @@ import numpy as np
 
 
 class Builder:
-    def __init__(self, G, decoder, block=None):
+    def __init__(self, G, decoder, block=None, s3=None, s3_rules=()):
         self.G, self.dec, self.block = G, decoder, block
+        self.s3, self.s3_rules = s3, list(s3_rules)  # S3.0 rule features (v5/s3.py), after the block's
         self.V1 = G["V"] + 1
         self.classes, self.models = G["classes"], G["models"]
         self.base_ids, self.class_info = {}, []
@@ -83,6 +84,9 @@ class Builder:
             out.append((float(np.log(r1 * r2)), bid, -1, None, None, np.array(supp, dtype=np.int64), np.array(vals)))
         if self.block is not None:
             out += self.block_features(list(sent))
+        if self.s3 is not None:
+            st = self.s3.state(list(sent), self.block.merged_reads(list(sent)))
+            out += [self.s3.descriptor(r, st) for r in self.s3_rules]
         return out
 
     def block_features(self, prefix):

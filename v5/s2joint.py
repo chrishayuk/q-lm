@@ -51,6 +51,19 @@ class Block:
             lift = qlm.LiftTable({(a, k): 1.0 + r for (a, k), r in self.s2.R.items() if a >= 0})
             self.prog = qlm.Program([["w", "w", v]], [lift], [int(x) for x in cls], self.END, True, "final", None, max_addr=BUDGET)
 
+    def merged_reads(self, prefix):
+        """[(alpha, b)] merged over heads (S3's node state), cached for the last prefix."""
+        key = tuple(prefix)
+        if getattr(self, "_mr_key", None) != key:
+            a, heads = self.reads(list(prefix))
+            heads = heads if self.multi else [heads]
+            m = {}
+            for h in heads:
+                for b, al in h:
+                    m[b] = m.get(b, 0.0) + al
+            self._mr_key, self._mr = key, [(al, b) for b, al in m.items()]
+        return self._mr
+
     def reads(self, prefix):
         """(a, [(alpha, b)]) at the end of a sentence prefix (word ids)."""
         a = prefix[-1] if prefix else _s2.START

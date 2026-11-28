@@ -17,6 +17,11 @@ if "--block" in args:
     i = args.index("--block")
     arm = args[i + 1]
     del args[i:i + 2]
+s3_rules = []
+if "--s3" in args:
+    i = args.index("--s3")
+    s3_rules = args[i + 1].split(",")
+    del args[i:i + 2]
 sys.argv = [os.path.join(here, "..", "v2", "generate.py")] + args
 src = open(os.path.join(here, "..", "v2", "generate.py")).read()
 G = {"__name__": "parity", "__file__": os.path.join(here, "..", "v2", "generate.py")}
@@ -30,6 +35,10 @@ if arm:
     import s2joint
     b0 = G["g"]["Model"](None, G["g"]["enc"])
     block = s2joint.Block(G["g"]["enc"], V, arm, G["classes"][0].hard, b0.p_uni, wid, log=lambda *a: None)
+s3obj = None
+if s3_rules:
+    import hmm as _hmm, s3 as _s3
+    s3obj = _s3.S3(G["g"]["enc"], V, G["classes"][0].hard, _hmm.HMM.load(f"data-ts/hmm-{len(G['g']['enc'])}-50.npz", wid), s3_rules, block.s2.C1, block.s2.N1, block.U, log=lambda *a: None)
 
 
 def dense(sent):
@@ -37,11 +46,14 @@ def dense(sent):
     L = np.log(np.maximum(np.stack(cs), 1e-300))
     if block is not None:
         L = np.vstack([L] + [f[None, :] for f in block.features(list(sent))])
+    if s3obj is not None:
+        st = s3obj.state(list(sent), block.merged_reads(list(sent)))
+        L = np.vstack([L] + [s3obj.dense(r, st)[None, :] for r in s3_rules])
     return L
 
 
 dec = qlm.Decoder(V + 1)
-bld = descriptors.Builder(G, dec, block)
+bld = descriptors.Builder(G, dec, block, s3obj, s3_rules)
 rows, ys, buckets, feats = [], [], [], []
 t0 = time.time()
 for i in range(0, 40):

@@ -33,6 +33,10 @@ if NONNEG:
 DENSE = "--dense" in _a  # the dense Python reference path (materialises positions x features x vocabulary)
 if DENSE:
     _a.remove("--dense")
+S3_ARG = _take("--s3", "")             # S3.0 rules: comma-separated, or random:N:SEED (the S3-random control)
+S3_ADD = "--s3-additive" in _a          # the S3-additive control: each rule's parts as separate features
+if S3_ADD:
+    _a.remove("--s3-additive")
 BLOCK = _take("--block", "")            # S2-joint: identity, class, dist4 or randmass
 GEN = int(_take("--generate", "0"))     # after fitting, sample this many sequences
 GEN_TOPP = [float(x) for x in _take("--gen-top-p", "1.0,0.9").split(",")]
@@ -58,6 +62,20 @@ if BLOCK:
     _b0 = G["g"]["Model"](None, G["g"]["enc"])
     block = s2joint.Block(G["g"]["enc"], V, BLOCK, classes[0].hard, _b0.p_uni, wid)
     block.check_native([[wid[w] for w in s] for s in dev[1000:1200]])
+s3obj, S3_RULES = None, []
+if S3_ARG:
+    import hmm as _hmm, s3 as _s3
+    assert BLOCK == "multi", "S3 reads S2-multi's node state"
+    if S3_ARG.startswith("random:"):
+        _n, _seed = map(int, S3_ARG.split(":")[1:])
+        S3_RULES = list(np.random.default_rng(_seed).choice(_s3.CANDIDATES, _n, replace=False))
+    else:
+        S3_RULES = S3_ARG.split(",")
+    if S3_ADD:
+        S3_RULES = list(dict.fromkeys(p_ for r in S3_RULES for p_ in _s3.RULES[r][1]))
+    _H = _hmm.HMM.load(f"data-ts/hmm-{len(G['g']['enc'])}-50.npz", wid)
+    s3obj = _s3.S3(G["g"]["enc"], V, classes[0].hard, _H, S3_RULES, block.s2.C1, block.s2.N1, block.U)
+    print(f"S3 rules: {', '.join(S3_RULES)}")
 
 
 def comps_at(sent):
@@ -65,10 +83,15 @@ def comps_at(sent):
     L = np.log(np.maximum(np.stack(cs), 1e-300))
     if block is not None:  # the block's state features: log P(y | a) and the reads' evidence
         L = np.vstack([L] + [f[None, :] for f in block.features(list(sent))])
+    if s3obj is not None:
+        st = s3obj.state(list(sent), block.merged_reads(list(sent)))
+        L = np.vstack([L] + [s3obj.dense(r, st)[None, :] for r in S3_RULES])
     return L.astype(np.float32)  # J x (V + 1)
 
 
 RUN = G["g"]["RUN"]  # the run directory (composite.py --run); a null writer without --run
+if S3_RULES:
+    RUN.event("S3 rules", rules=S3_RULES, additive=S3_ADD)
 RUN.status(stage="signed decoder: building fit-split positions")
 t0 = time.time()
 if not DENSE:
@@ -78,7 +101,7 @@ if not DENSE:
     sys.path.insert(0, here)
     import descriptors, qlm
     dec = qlm.Decoder(V + 1)
-    bld = descriptors.Builder(G, dec, block)
+    bld = descriptors.Builder(G, dec, block, s3obj, S3_RULES)
     for i in range(0, 0 if (WEIGHTS or MIXT) else 1000):
         ids = [wid[w] for w in dev[i]] + [END]
         for t, y in enumerate(ids):
@@ -285,7 +308,7 @@ if GEN:
     for tp in GEN_TOPP:
         rng = np.random.default_rng(1)
         with open(f"{GEN_OUT}-topp{tp}.txt", "w") as f, open(f"{GEN_OUT}-topp{tp}.meta.jsonl", "w") as mf:
-            f.write(f"# {'EM mixture, temperature ' + format(T_MIX, '.4f') if MIXT else 'signed log-linear decoder'}{' + block ' + BLOCK if BLOCK else ''}; seed 1; top-p {tp}\n")
+            f.write(f"# {'EM mixture, temperature ' + format(T_MIX, '.4f') if MIXT else 'signed log-linear decoder'}{' + block ' + BLOCK if BLOCK else ''}{' + S3 ' + ','.join(S3_RULES) + (' (additive)' if S3_ADD else '') if S3_RULES else ''}; seed 1; top-p {tp}\n")
             tg = time.time()
             for k in range(GEN):
                 if k % 50 == 49:
