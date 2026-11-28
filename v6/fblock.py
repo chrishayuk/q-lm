@@ -46,6 +46,9 @@ EMB = take("--embed")
 GEN = int(take("--generate", "0"))
 GEN_OUT = take("--gen-out", "")
 FIT_ATT = int(take("--fit-att", "20000"))
+READOUT = take("--readout", "gauss")  # gauss | ml (maximum-likelihood linear softmax, convex, L-BFGS; warm start from gauss)
+ML_SENTS = int(take("--ml-sents", "40000"))
+GAUSS_SENTS = int(take("--gauss-sents", "0")) or None  # fit the Gaussian readout on the first N sentences only (matched comparison)
 RANDOM = "--random" in args
 QUALIFY = "--qualify" in args
 args = [a for a in args if a not in ("--random", "--qualify")]
@@ -217,9 +220,15 @@ def state_incremental(prefix):
 # --- 6. readout ----------------------------------------------------------------------------------
 D = d * (1 + USE_ATT + USE_FFN)
 S1, SXX, ny = np.zeros((V1, D)), np.zeros((D, D)), np.zeros(V1)
-for s in enc:
+MLX, MLY = [], []
+for si, s in enumerate(enc):
     seq = np.array(list(s) + [END])
     x = states_batch(seq)
+    if READOUT == "ml" and si < ML_SENTS:
+        MLX.append(x)
+        MLY.append(seq)
+    if GAUSS_SENTS is not None and si >= GAUSS_SENTS:
+        continue
     np.add.at(S1, seq, x)
     SXX += x.T @ x
     ny += np.bincount(seq, minlength=V1)
@@ -232,7 +241,7 @@ Sw += 1e-3 * np.trace(Sw) / D * np.eye(D)
 Uro = np.linalg.solve(Sw, mu.T)  # D x V1
 b0 = -0.5 * np.sum(mu.T * Uro, axis=0)
 lpi = np.log((ny + 0.5) / (N + 0.5 * V1))
-log(f"readout: D {D}, {int(N)} training positions; {time.time() - t0:.0f}s")
+log(f"readout (gauss): D {D}, {int(N)} training positions{f' (first {GAUSS_SENTS} sentences)' if GAUSS_SENTS else ''}; {time.time() - t0:.0f}s")
 
 
 def logits(x, ac):
@@ -294,10 +303,65 @@ log(f"readout scalar fit stopped on: {conv}; gradient per position {np.max(np.ab
 log(f"readout scalars (a, c) = ({ac[0]:.4f}, {ac[1]:.4f}) after {it + 1} Newton steps; fit bits {-ll / len(Yf) / math.log(2):.4f}")
 
 
+# a lexical bigram reference (interpolated absolute discounting, D 0.75), on the same split
+_bc = {}
+for s_ in enc:
+    q_ = [START] + list(s_) + [END]
+    for a_, y_ in zip(q_[:-1], q_[1:]):
+        _bc.setdefault(a_, {}).setdefault(y_, 0)
+        _bc[a_][y_] += 1
+ny_all = np.bincount(np.concatenate([np.array(list(s_) + [END]) for s_ in enc]), minlength=V1).astype(np.float64)
+_puni = (ny_all + 0.5) / (ny_all.sum() + 0.5 * V1)  # references always use every training sentence
+
+
+def bigram_p(a_, y_):
+    row = _bc.get(a_, {})
+    tot = sum(row.values())
+    if not tot:
+        return _puni[y_]
+    return max(row.get(y_, 0) - 0.75, 0) / tot + 0.75 * len(row) / tot * _puni[y_]
+
+
+W_ml = None
+if READOUT == "ml":
+    from scipy.optimize import minimize
+    Xm, Ym = np.vstack(MLX), np.concatenate(MLY)
+    del MLX, MLY
+    lam = 1e-6
+    W0 = np.vstack([ac[0] * Uro, (ac[0] * b0 + ac[1] * lpi)[None, :]]).astype(np.float64)  # (D + 1) x V1
+
+    def nll(wflat):
+        Wt = wflat.reshape(D + 1, V1)  # float64 throughout (L-BFGS's line search needs a consistent objective)
+        tot_, G = 0.0, np.zeros((D + 1, V1), np.float64)
+        for lo_ in range(0, len(Ym), 5000):  # 5,000 x 8,526 float64 logits: about 340 MB per chunk
+            x_ = Xm[lo_:lo_ + 5000]
+            y_ = Ym[lo_:lo_ + 5000]
+            s_ = x_ @ Wt[:-1] + Wt[-1]
+            s_ -= s_.max(1, keepdims=True)
+            e_ = np.exp(s_)
+            z_ = e_.sum(1, keepdims=True)
+            tot_ -= float(np.sum(s_[np.arange(len(y_)), y_] - np.log(z_[:, 0])))
+            e_ /= z_
+            e_[np.arange(len(y_)), y_] -= 1.0
+            G[:-1] += x_.T @ e_
+            G[-1] += e_.sum(0)
+        nn = len(Ym)
+        w_ = wflat.reshape(D + 1, V1)
+        return tot_ / nn + 0.5 * lam * float(np.sum(w_[:-1] ** 2)), (G / nn + lam * np.vstack([w_[:-1], np.zeros((1, V1))])).ravel()
+
+    tm = time.time()
+    f0 = nll(W0.ravel())[0]
+    res = minimize(nll, W0.ravel(), jac=True, method="L-BFGS-B", options={"maxiter": 150, "maxcor": 20})
+    W_ml = res.x.reshape(D + 1, V1)
+    log(f"ML readout on {len(Ym)} training positions ({ML_SENTS} sentences): training bits {f0 / math.log(2):.4f} (gauss start) -> {res.fun / math.log(2):.4f}; "
+        f"{res.nit} L-BFGS iterations, stopped: {res.message}; gradient max {np.max(np.abs(res.jac)):.1e}; {time.time() - tm:.0f}s")
+    del Xm, Ym
+
+
 def probs(X):
     """The one function from states to next-token distributions: the select split is scored with it
     and generation samples from it."""
-    s = logits(X, ac)
+    s = (X @ W_ml[:-1] + W_ml[-1]) if W_ml is not None else logits(X, ac)
     s = s - s.max(1, keepdims=True)
     p = np.exp(s)
     return p / p.sum(1, keepdims=True)
@@ -338,13 +402,16 @@ for lo in range(0, len(Ys), 2000):
     for cb, cf, ok_ in zip(np.minimum((conf * 10).astype(int), 9), conf, top == y):
         rel[cb] += (1, cf, ok_)
 nS = len(Ys)
-uni_bits = float(-np.mean(np.log2(((ny + 0.5) / (N + 0.5 * V1))[Ys])))
+uni_bits = float(-np.mean(np.log2(_puni[Ys])))
+_cur_s = np.concatenate([np.r_[START, [wid[w] for w in dev[i]]] for i in range(1000, 3000)])
+bigram_bits = float(-np.mean([math.log2(bigram_p(int(a_), int(y_))) for a_, y_ in zip(_cur_s, Ys)]))
+log(f"lexical bigram reference (interpolated absolute discounting) on the select split: {bigram_bits:.4f} bits")
 params = {"embeddings": Ein.size, "baseline map": A.size, "attention": (M.size + bb.size) if USE_ATT else 0,
           "memory": (keys.size + vals.size) if USE_FFN else 0, "readout": Uro.size + b0.size + lpi.size + 2}
 log(f"unigram reference on the select split: {uni_bits:.4f} bits; parameters: " + ", ".join(f"{k} {v:,}" for k, v in params.items())
     + f"; total {sum(params.values()):,} ({sum(params.values()) * 4 / 1e6:.1f} MB as float32); learning time {t_learn:.0f}s")
 ece = float(np.sum(np.abs(rel[:, 1] - rel[:, 2])) / nS)
-log(f"select split, {nS} tokens: FBLOCK {ARM} {tot / nS:.4f} bits; " + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items()))
+log(f"select split, {nS} tokens: FBLOCK {ARM} (readout {READOUT}) {tot / nS:.4f} bits; " + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items()))
     + f"; entropy {ent / nS:.4f}; top-1 calibration error {ece:.4f}; {time.time() - t0:.0f}s")
 
 if GEN:
