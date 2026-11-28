@@ -117,3 +117,29 @@ times in training):
 - The sentence-level Llama baseline trained on the same 100,000 sentences, with the same
   word vocabulary (`data-ts/llama-100000-s1.samples`), writes grammatical sentences. So the
   sentence-internal gap is not data size or tokenisation (diagnosis: `tools/sentence_diag.py`).
+
+## Generation on the full corpus (P1)
+
+**Setup.** B3 + D and B3 + D + identity + conjunction, trained on all 346,098 sentences.
+- The same seeds and the three unseen openings as at 100,000; 12 stories per top-p value.
+- Sampler parity: passes for both (`docs/stories/wg-gen-full-*-parity.txt`).
+
+**Scores on the select split:** B3 + D 3.5065; + identity + conjunction **3.4960** (−0.0105).
+- The gain is again only at sentence starts: the 0–1 bucket goes from 4.6875 to 4.6225,
+  and the 2–4 and 5+ buckets are unchanged.
+- It is smaller than at 100,000 (−0.0178).
+
+| model (top-p 0.9 / 1.0) | restarts per story | early "the end" (of 12) | name persistence | names per story |
+|---|---:|---:|---:|---:|
+| B3 + D, full | 1.00 / 0.92 | 2 / 1 | 0.607 / 0.552 | 7.8 / 9.6 |
+| + identity + conjunction, full | 1.08 / 0.58 | 2 / 1 | 0.574 / 0.570 | 7.0 / 9.0 |
+
+- The story measures are unchanged from 100,000, within noise.
+- **Read by eye:**
+  - longer locally grammatical stretches ("he decided to study the book and learn more about
+    the world"; "lily got out her comb");
+  - sentences still collapse ("she did not want to the beach"; "the car hit");
+  - the stories do not hold together.
+- **More data improves n-gram-level grammar. It does not fix sentence construction or story
+  coherence, and it dilutes the retrieval gain.** This is consistent with the direction
+  taken in QLM-BLOCK-001.
