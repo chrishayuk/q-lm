@@ -1,0 +1,21 @@
+n=100000 arm=V buckets split=select | all 4.0236 0-1 5.1317 2-4 3.8936 5+ 3.7936 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7237288 (87 MB at 12 bytes each) | learn 16s | 0.026 ms/token for the added components | gate: worst |sum - 1| 6.6e-14 over 14 prefixes | 55s
+S3 counts: 25000 sentences; role.word 66123, role.read 768033, class.read 779704, word.readclass 759389, word.readrole 795442, role.readrole 613415, word.read.band 1111033, readclass.readclass 2809567
+S3 counts: 50000 sentences; role.word 107609, role.read 1382481, class.read 1403703, word.readclass 1352879, word.readrole 1421210, role.readrole 1046903, word.read.band 2101124, readclass.readclass 5025617
+S3 counts: 75000 sentences; role.word 147251, role.read 2016618, class.read 2045554, word.readclass 1957451, word.readrole 2056889, role.readrole 1473640, word.read.band 3149378, readclass.readclass 7258705
+S3 counts: 100000 sentences; role.word 175163, role.read 2464327, class.read 2498753, word.readclass 2377484, word.readrole 2500485, role.readrole 1759965, word.read.band 3927940, readclass.readclass 8733374
+S3 counts done: 100000 sentences, 24437491 (key, next token) entries over 8 rules
+setup and counts 65s; base: S2-multi signed decoder docs/stories/s2j/multi-100k-weights-20261128T213323-92842.npy
+positions: fit 10858 (development 3000-3999), score 13135 (4000-4999); 23357511 rows; 376s
+base (S2-multi signed) on the score partition: 4.0831 bits
+single rules: held-out gain (bits per token), fitted weight
+  role.word: +0.0006 (theta +0.137)
+  role.read: -0.0001 (theta +0.129)
+  class.read: -0.0013 (theta +0.118)
+  word.readclass: -0.0006 (theta +0.061)
+  word.readrole: -0.0017 (theta +0.130)
+  role.readrole: -0.0005 (theta +0.142)
+  word.read.band: -0.0010 (theta +0.119)
+  readclass.readclass: -0.0000 (theta -0.064)
+GREEDY SELECTED: (none); +0.0000 bits over the base
+joint pairs (top 5): role.read+word.readclass +0.0008 (alone -0.0001, -0.0006; synergy +0.0016); role.word+readclass.readclass +0.0006 (alone +0.0006, -0.0000; synergy +0.0000); role.word+role.read +0.0004 (alone +0.0006, -0.0001; synergy -0.0001); role.word+word.readclass +0.0004 (alone +0.0006, -0.0006; synergy +0.0005); role.word+role.readrole +0.0001 (alone +0.0006, -0.0005; synergy +0.0000)
+total 486s
