@@ -27,6 +27,9 @@ def _take(flag, default):
     return default
 
 
+NONNEG = "--nonneg" in _a  # positive-only log-linear decoding (every weight >= 0)
+if NONNEG:
+    _a.remove("--nonneg")
 DENSE = "--dense" in _a  # the dense Python reference path (materialises positions x features x vocabulary)
 if DENSE:
     _a.remove("--dense")
@@ -92,7 +95,7 @@ if not DENSE:
     for b in range(NB):
         RUN.status(stage=f"signed decoder: Newton fit, bucket {b} of {NB - 1}")
         tb = time.time()
-        w, log = dec.fit_bucket(b, [1.0 / J] * J)
+        w, log = dec.fit_bucket(b, [1.0 / J] * J, nonneg=NONNEG)
         W[b] = w
         RUN.event("bucket fitted", bucket=b, newton_steps=len(log), seconds=round(time.time() - tb, 1),
                   fit_bits=round(-log[-1]["ll_per_position"] / math.log(2), 4) if log else None, negative_weights=int((w and sum(x < 0 for x in w)) or 0))
@@ -104,6 +107,9 @@ if not DENSE:
         return np.asarray(dec.distribution(bld.features(prefix), list(W[b])))
 
     tot_ll, n, by = 0.0, 0, {}
+    ent_dec, ent_mix, n_mix = 0.0, 0.0, 0
+    J0 = 1 + len(classes) + len(models)  # the mixture's own components (the block's features are not mixture components)
+    Wmix = G["W"]
     te = time.time()
     for i in range(1000, 3000):
         if i % 100 == 99:
@@ -114,14 +120,22 @@ if not DENSE:
                 raise SystemExit("cancelled from outside")
         ids = [wid[w] for w in dev[i]] + [END]
         for t, y in enumerate(ids):
-            lp = math.log(max(dist_at(ids[:t], bucket(t))[y], 1e-300))
+            pv = dist_at(ids[:t], bucket(t))
+            lp = math.log(max(pv[y], 1e-300))
+            ent_dec += float(-(pv * np.log2(np.maximum(pv, 1e-300))).sum())
+            if i < 1300:  # the mixture's entropy on a sample (300 sentences): each component's own distribution, mixed
+                fs = bld.features(ids[:t])
+                pm = sum(Wmix[bucket(t)][j] * np.asarray(dec.distribution(fs, [1.0 if k == j else 0.0 for k in range(J)])) for j in range(J0))
+                ent_mix += float(-(pm * np.log2(np.maximum(pm, 1e-300))).sum())
+                n_mix += 1
             tot_ll += -lp / math.log(2)
             k = "0-1" if t < 2 else "2-4" if t <= 4 else "5+"
             e = by.setdefault(k, [0.0, 0])
             e[0] += -lp / math.log(2)
             e[1] += 1
             n += 1
-    RUN.event("select split scored", tokens=n, bits=round(tot_ll / n, 4), **{f"bits {k}": round(v[0] / v[1], 4) for k, v in by.items()})
+    RUN.event("select split scored", tokens=n, bits=round(tot_ll / n, 4), entropy_bits=round(ent_dec / n, 4), **{f"bits {k}": round(v[0] / v[1], 4) for k, v in by.items()})
+    print(f"output entropy (mean bits): decoder {ent_dec / n:.4f}; the components' mixture {ent_mix / max(n_mix, 1):.4f} (on {n_mix} tokens, development 1000-1299)")
     print(f"select split, {n} tokens: signed log-linear (native) {tot_ll / n:.4f}; "
           + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items())) + f"; {time.time() - t0:.0f}s")
 else:
