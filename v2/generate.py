@@ -146,6 +146,8 @@ if CHECK:
     bad = {n_: v for n_, v in worst.items() if v > 1e-6}
     print("PARITY OK" if not bad else f"PARITY FAILED: {bad}")
     if bad or not CHECK_THEN_GENERATE:
+        if "RUN" in g:
+            g["RUN"].finish("failed" if bad else "completed", parity="failed" if bad else "ok")
         sys.exit(0 if not bad else 1)
     sys.stdout.flush()
 # Learned story termination: after sentence k, stop with the probability a training story
