@@ -34,3 +34,26 @@ Plan: `docs/qlm-linguistic-001-plan.md`.
   at this size, because the well-generating transformers fail it too. It stays in the battery
   as a harder later test. What attention-only fixes in generation must be found from the
   generation errors themselves.
+
+## Where generated sentences break (`tools/gen_breaks.py`; `docs/tables/linguistic-001-gen-breaks-100k.txt`)
+
+**Method.** A break is a generated token costing more than 12 bits under the 4-layer judge.
+"Seen" means the 4-gram ending at the token occurs in the first 100,000 training sentences.
+
+| generated, 100,000 | break rate | sequences with a break | 4-grams seen (all tokens) | 4-grams seen (at breaks) | breaks among unseen 4-grams | breaks among seen 4-grams |
+|---|---:|---:|---:|---:|---:|---:|
+| Q-LM S0 | 0.142 | 72% | 55% | 12% | 28% | 3.1% |
+| Q-LM S1 | 0.137 | 70% | 56% | 13% | 27% | 3.2% |
+| Llama, attention only | 0.102 | 69% | 45% | 5% | 18% | 1.1% |
+| Llama, 1 layer | 0.084 | 61% | 48% | 5% | 15% | 0.9% |
+
+- **Q-LM stays closer to its training n-grams, yet breaks more.**
+- **The gap is largest in new contexts:** about a quarter of Q-LM's tokens after an unseen
+  4-gram are implausible, against 15–18% for the transformers.
+- **This is the generation-side form of the local-generalisation gap found in QLM-KEY-001.**
+  Q-LM's back-off (to shorter n-grams and coarse classes) generalises badly. Attention
+  generalises from the content of the earlier words.
+
+**For S2.** The target is content-based generalisation inside the sentence, not distance
+agreement. The primary criterion is the break rate after unseen 4-grams, then sentence
+quality and, once labelled, the valid sentence rate.

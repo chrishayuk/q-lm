@@ -1,0 +1,10 @@
+break: a token costing more than 12.0 bits under the 4-layer judge; seen: the 4-gram ending at the token occurs in the first 100,000 training sentences
+file | sequences | tokens | break rate per token | sequences with a break | 4-grams seen (all tokens) | 4-grams seen (at breaks) | first break position (median)
+block-gen1k-100k-S0-topp1.0.txt | 1000 | 13862 | 0.142 | 0.72 | 0.55 | 0.12 | 4
+   most frequent break contexts: that ? >> s (2); <s> it >> a (2); said , >> , (2); little girl >> named (2); the doll >> was (2); <s> <s> >> . (2)
+block-gen1k-100k-S1-topp1.0.txt | 1000 | 13972 | 0.137 | 0.70 | 0.56 | 0.13 | 4
+   most frequent break contexts: , " >> said (4); <s> <s> >> will (3); ' s >> mom (3); man said >> . (2); wasn ' >> to (2); ' s >> a (2)
+llama-L1-nomlp-100000-s1.samples | 300 | 3997 | 0.102 | 0.69 | 0.45 | 0.05 | 4
+   most frequent break contexts: little boy >> saw (1); bunny fluttering >> scary (1); very smart >> rabbit (1); missed his >> light (1); looked so >> kinds (1); mom , >> aren (1)
+llama-L1-100000-s1.samples | 300 | 4212 | 0.084 | 0.61 | 0.48 | 0.05 | 5
+   most frequent break contexts: was so >> loves (1); in the >> table (1); <s> he >> listens (1); <s> mom >> really (1); it seemed >> why (1); they were >> it (1)
