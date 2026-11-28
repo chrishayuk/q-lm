@@ -189,7 +189,8 @@ else:
 
 
 # Fitted weights, per run (concurrent arms must not overwrite each other): next to the outputs.
-_wpath = f"{GEN_OUT}-weights.npy" if GEN_OUT else os.path.join(os.environ.get("OUT_DIR", "."), f"loglinear-{'dense' if DENSE else 'native'}-{BLOCK or ('hmm' if any(hasattr(m, 'full_dist') for m in models) else 's0')}-{G['g']['a'].n}-weights.npy")
+_uniq = time.strftime("%Y%m%dT%H%M%S") + f"-{os.getpid()}"  # repeated runs of one configuration never overwrite
+_wpath = f"{GEN_OUT}-weights-{_uniq}.npy" if GEN_OUT else os.path.join(os.environ.get("OUT_DIR", "."), f"loglinear-{'dense' if DENSE else 'native'}-{BLOCK or ('hmm' if any(hasattr(m, 'full_dist') for m in models) else 's0')}-{G['g']['a'].n}-weights-{_uniq}.npy")
 np.save(_wpath, W)
 print(f"weights saved: {_wpath}")
 if GEN:
