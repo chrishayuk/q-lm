@@ -219,3 +219,99 @@ silently raised.
 - **Later, not in this experiment:** context consolidation (older nodes
   summarised into higher-level features without deleting them) and storage
   beyond memory.
+
+## Revision 2 (after stage 1 failed, before any code)
+
+Stage 1 selected its operations against a story bigram cache, not
+against the model they were to join. In the full mixture every
+working-graph arm scored exactly B3 + D
+(`docs/results-qlm-working-graph-001-stage1.md`). An operation's value is
+what it adds to the whole model, so selection now measures that.
+
+**The baseline is the full model, frozen and cached.**
+- At 10,000 sentences: v2 (5-gram, four class models, E's composite keys)
+  plus B3 plus D, trained on the first 10,000 training sentences, with its
+  mixture weights fitted as in the main experiments.
+- Its probability of every token in the selection stories is computed
+  once (`composite.py --dump`) and reused for every candidate.
+
+**Selection stories are training data the model has not seen.**
+- They are whole training stories from sentence 300,000 onward, never in
+  the first n sentences, and so never seen by the 10,000-sentence model
+  or by the lift counts. (The earlier "last 10% of the n sentences" was
+  inside the model's own training data.)
+- They are laid out as `data-ts-sel/dev.txt`, in story order, so
+  `composite.py` treats them as it treats development data:
+  - sentences 0 to 999 fit the full model's own mixture weights, as
+    development 0 to 999 do;
+  - sentences 1,000 to 1,999 fit each candidate's mixture weight;
+  - sentences 2,000 to 2,999 score the candidates;
+  - each block ends at a story boundary.
+- No development, confirm3 or confirm4 data is read during selection.
+
+**A candidate's gain is complementary gain.**
+- The candidate's distribution is mixed with the cached full-model
+  probability, with one weight per position bucket (as the main mixture
+  has), fitted by EM on the fit stories.
+- The gain is the drop in bits on the scoring stories, which are
+  separate from the fit stories.
+- This approximates adding the component to the full mixture and
+  refitting every weight. The selected arms are then scored with the full
+  refit, in `composite.py`.
+
+**Reuse of earlier passes (exact, not approximate).**
+- Every candidate at pass p reads only the original features and the
+  writes of passes 1 to p − 1, and writes types that no earlier pass
+  reads.
+- So all of a pass's candidates run in one walk over each story, with the
+  earlier passes computed once per position and each candidate writing
+  under its own names.
+- Lift counting shares the walk in the same way.
+- This is checked against the one-candidate-at-a-time code on sample
+  stories before use: the bits must agree to 1e-9.
+
+**Greedy and beam.**
+- **Greedy:** as before, but against the full model, with the 0.001-bit
+  stopping rule.
+- **Beam (C-beam):** the 4 best compositions by scoring-story bits are
+  kept at each pass, up to 3 passes, so an operation that gains little
+  alone survives if it enables a later gain. The result is the best
+  composition seen; on a tie the shorter wins.
+- This replaces revision 1's lookahead of 2, which costs a further factor
+  of about 40 for the same purpose.
+
+**Arms, on the select split at 10,000 sentences (full joint refit).**
+
+| arm | what |
+|---|---|
+| A | B3 + D |
+| W | A + (w, w) alone, independent: the stage-1 control's operation, isolated |
+| S | A + (w, ss) alone: the other half of the stage-1 control |
+| B-ctrl | A + (w, ss) and (w, w), independent (the stage-1 control, repeated) |
+| G-full | A + the greedy composition |
+| C-beam | A + the beam composition |
+| C-frozen | the better of G-full and C-beam, with no writes onto earlier nodes |
+| B | the better composition's operations, each as its own component on original features (revision 1's arm B) |
+
+W and S are here because the 0.015 gain of the stage-1 control has not
+been attributed to either operation.
+
+**Criteria.**
+- **Selection finds a complementary operation:** the selected
+  composition's first pass gains at least 0.005 bits on the scoring
+  stories.
+- **The working graph helps:** the better of G-full and C-beam is below A
+  by at least 0.005 on the select split.
+- **Composition helps:** the better of G-full and C-beam is below its own
+  first pass and below B, by at least 0.003.
+- **Revision helps:** C-frozen is worse than the arm it freezes by at
+  least 0.002.
+- **Confirmation, once, on confirm4:** A, W, the best arm and B.
+
+**Not in this revision.**
+- No Rust port and no optimisation beyond the cache and the shared walk.
+- No signed writes, transforms or consolidation (stage 2).
+- **The working graph is still a separate predictor.** The other
+  components do not read it, unlike a transformer's residual stream,
+  through which every layer communicates. Letting the existing predictors
+  read the graph is a larger change, planned after this test.

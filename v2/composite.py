@@ -48,6 +48,7 @@ ap.add_argument("--split", default="select", choices=["select", "confirm", "conf
 ap.add_argument("--lam", type=float, default=1.0)
 ap.add_argument("--buckets", action="store_true", help="mixture weights per position bucket")
 ap.add_argument("--keys", default="", help="for arm R or V: comma-separated templates, e.g. w2,w3,c2")
+ap.add_argument("--dump", default="", help="QLM-WORKING-GRAPH-001 rev 2: write the mixture's probability of every evaluated token (row, position, probability)")
 ap.add_argument("--story", default="", help="QLM-TINYSTORIES-V3-001: comma-separated story-local components: cache, bicache, tricache, rcache95, rcache99")
 a = ap.parse_args()
 t0 = time.time()
@@ -510,6 +511,79 @@ class WGComp(StoryDist):
         return out
 
 
+class WGConjComp(WGComp):
+    """QLM-WORKING-GRAPH-003 BC (v4/conj.py): the contextual conjunction decoder. At each position the
+    addressing pass writes the retrieved successors (p_last); the conjunction (u, p_last) of the current
+    node is decoded by P(y | a, b) counted on the decoder stories, backing off to P(y | b), then the unigram."""
+
+    def __init__(self, base, ops, lifts, cls, u, dec_stories):
+        super().__init__(base, ops, lifts, cls, False, "final")
+        self.u, self.P = u, f"p{len(ops)}"
+        self.Cab, self.Nab = collections.defaultdict(collections.Counter), collections.Counter()
+        self.Cb, self.Nb = collections.defaultdict(collections.Counter), collections.Counter()
+        for story in dec_stories:
+            g = wgraph.Graph(self.ops, self.lifts, self.cls, False)
+            for tok in [t for s_ in story for t in s_ + [END]]:
+                if g.nodes:
+                    g.run()
+                    fb, fab = self._feats(g)
+                    for b, w in fb.items():
+                        self.Cb[b][tok] += w
+                        self.Nb[b] += w
+                    for ab, w in fab.items():
+                        self.Cab[ab][tok] += w
+                        self.Nab[ab] += w
+                g.add(tok, END)
+        self.bindings = sum(len(c) for c in self.Cab.values()) + sum(len(c) for c in self.Cb.values())
+
+    def _feats(self, g):
+        f = g.nodes[-1]["f"]
+        fb = f.get(self.P, {})
+        vals = {(x, y): wx * wy for x, wx in f.get(self.u, {}).items() for y, wy in fb.items()}
+        z = max(1.0, sum(vals.values()))
+        sc = sorted(((v, w / z) for v, w in vals.items()), key=lambda x: -x[1])
+        return fb, {v: w for v, w in sc[: wgraph.MAX_FEAT] if w >= wgraph.PRUNE}  # Graph.write's bounds
+
+    def _dist_now(self, g):
+        """The distribution at the graph's current position (runs its passes once)."""
+        if not g.nodes:
+            return {"__rest__": 1.0}
+        g.run()
+        _, fab = self._feats(g)
+        B, e, rest = self.BETA, collections.defaultdict(float), 1.0 - sum(fab.values())
+        for (a_, b), w in fab.items():
+            za, zb = self.Nab[(a_, b)] + B, self.Nb[b] + B
+            for y, c in self.Cab[(a_, b)].items():
+                e[y] += w * c / za
+            for y, c in self.Cb[b].items():
+                e[y] += w * B * c / (za * zb)
+            rest += w * B * B / (za * zb)
+        return self.finish(e, rest)
+
+    def dist(self, prev):
+        g = wgraph.Graph(self.ops, self.lifts, self.cls, False)
+        for t, tok in enumerate(prev):
+            if t >= 1:
+                g.run()
+            g.add(tok, END)
+        return self._dist_now(g)
+
+    def probs_ctx(self, s, i):
+        ctx = self.context(i)
+        seq = [wid[x] for x in s] + [END]
+        g = wgraph.Graph(self.ops, self.lifts, self.cls, False)
+        for t, tok in enumerate(ctx):
+            if t >= 1:
+                g.run()
+            g.add(tok, END)
+        out = []
+        for t in range(len(seq)):
+            d = self._dist_now(g)
+            out.append(max(d.get(seq[t], d["__rest__"] * self.base.p_uni(seq[t])), 1e-12))
+            g.add(seq[t], END)
+        return out
+
+
 STORY = [int(x) for x in open(f"{a.dir}/dev.txt.story")] if a.story else []
 STORY_TRAIN = [int(x) for x in open(f"{a.dir}/train.txt.story")][: a.n] if a.story else []
 enc = core.enc
@@ -567,21 +641,37 @@ if a.story:
             m = SpanCache(_base, {g_ for g_, c in grams.items() if c >= th})
             m.bindings = len(m.spans)
             models.append(m)
-        elif x.startswith("wg=") or x.startswith("wgfrozen=") or x.startswith("wgall="):
+        elif x.startswith("wg=") or x.startswith("wgfrozen=") or x.startswith("wgall=") or x.startswith("wgself=") or x.startswith("wgid=") or x.startswith("wgconj="):
             # wg=q:k+q:k... the passes (chosen by v4/run_select.py on training stories); lifts counted here
             sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v4"))
             global wgraph
             import wgraph
             frozen = x.startswith("wgfrozen=")
             ops = [tuple(o.split(":")) for o in x.split("=", 1)[1].split("+")]
+            conj_u = None
+            if x.startswith("wgconj="):  # wgconj=q:k:succ/u: the addressing pass, then the conjunction (u, its write)
+                ops = [tuple(o.split(":")) for o in x.split("=", 1)[1].split("/")[0].split("+")]
+                conj_u = x.split("/")[1]
+            if x.startswith("wgid=") and len(ops) > 1:
+                # wgid decodes the last pass's write only; a multi-pass identity decoder must keep every
+                # pass's write as its own weighted component (else WG-001's last-pass replacement returns)
+                raise SystemExit("wgid takes one pass; use one component per pass for an accumulated decoder")
             cut = int(0.9 * len(enc))
             sample = wgraph.stories_of(enc[:cut], STORY_TRAIN[:cut])[: int(os.environ.get("WG_STORIES", 300))]
             hard0 = classes[0].hard
             clsf = lambda w: int(hard0[w]) if w < len(hard0) else -1
             lifts = []
-            for j, (q, k) in enumerate(ops):
-                lifts.append(wgraph.count_lift(sample, ops[:j], lifts[:j], q, k, clsf, END))
-            models.append(WGComp(_base, ops, lifts, clsf, frozen, "all" if x.startswith("wgall=") else "final"))
+            for j, op in enumerate(ops):
+                lifts.append(wgraph.count_lift(sample, ops[:j], lifts[:j], op[0], op[1], clsf, END))
+            if x.startswith("wgself="):  # the self-pair control: only lifts where the query value is the key value
+                lifts = [{kk: l for kk, l in lf.items() if kk[0] == kk[1]} for lf in lifts]
+            if conj_u:
+                allst = wgraph.stories_of(enc[:cut], STORY_TRAIN[:cut])
+                if cut < len(STORY_TRAIN) and STORY_TRAIN[cut - 1] == STORY_TRAIN[cut]:
+                    allst = allst[:-1]  # the story cut by the 90% boundary (as v4/decoder.py)
+                models.append(WGConjComp(_base, ops, lifts, clsf, conj_u, allst[int(os.environ.get("WG_STORIES", 300)):]))
+            else:
+                models.append(WGComp(_base, ops, lifts, clsf, frozen, "all" if x.startswith("wgall=") else "id" if x.startswith("wgid=") else "final"))
         elif x in ("bind", "bind0", "bindshuf", "bindrand"):
             bm = Bind(_base, x != "bind0", enc, STORY_TRAIN)
             if x == "bindshuf":  # matched capacity: D's table, its lift values reassigned at random among its keys
@@ -663,6 +753,12 @@ for i in evalr:
             e[0] += b
             e[1] += 1
 res = " ".join(f"{k} {B[k][0] / B[k][1]:.4f}" for k in ("all", "0-1", "2-4", "5+"))
+if a.dump:  # the frozen full model's probabilities, for selection against it (v4/run_select2.py)
+    with open(a.dump, "w") as f_:
+        for i in evalr:
+            for t in range(len(comps[i][0])):
+                f_.write(f"{i} {t} {sum(W[bucket(t)][j] * comps[i][j][t] for j in range(J)):.17g}\n")
+    print("mixture weights (bucket x component):\n" + "\n".join(" ".join(f"{x:.4f}" for x in row) for row in W))
 kept = ", ".join(f"{k}{d}" for k, d in chosen) or {"G": "successive g2-g8 (hard)", "GS": "successive g2-g8 (soft, top 4)", "GB": "successive, entity slot"}.get(a.arm, "none")
 print(f"n={a.n} arm={a.arm}{' buckets' if a.buckets else ''}{' story=' + a.story if a.story else ''} split={a.split} | {res} | keys: {kept} | stored bindings {sum(m.bindings for m in models)} ({sum(m.bindings for m in models) * 12 / 1e6:.0f} MB at 12 bytes each) | learn {learn_secs:.0f}s | {ms_per_token:.3f} ms/token for the added components | gate: worst |sum - 1| {gate_worst:.1e} over {gate_n} prefixes | {time.time() - t0:.0f}s")
 if util:

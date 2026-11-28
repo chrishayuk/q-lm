@@ -1,0 +1,11 @@
+data-ts-sel n=10000 compose: 300 lift stories, 391 decoder stories (disjoint), 2000 selection sentences; full model alone 4.6168 bits on 12187 scoring tokens
+WG-003 decomposition n=10000 ops w:w:succ conjunction c:p1; scoring tokens 12187; copy rate g0: w 0.186, c 0.186
+             A: 4.6061
+          A+BC: 4.6023
+      A+gate-w: 4.6061
+      A+gate-c: 4.6061
+   A+gate-w+BC: 4.6023
+      top:  2760 tokens (22.6%) | A+BC mean gain -0.0040, share -23.2% | A+gate-w mean gain -0.0000, share 60.8% | A+gate-c mean gain -0.0000, share 90.1%
+    other:  2527 tokens (20.7%) | A+BC mean gain -0.0030, share -16.1% | A+gate-w mean gain -0.0000, share 139.3% | A+gate-c mean gain -0.0000, share 176.6%
+   absent:  5614 tokens (46.1%) | A+BC mean gain +0.0144, share 170.4% | A+gate-w mean gain +0.0000, share -179.8% | A+gate-c mean gain +0.0000, share -244.1%
+     none:  1286 tokens (10.6%) | A+BC mean gain -0.0115, share -31.1% | A+gate-w mean gain -0.0000, share 79.7% | A+gate-c mean gain -0.0000, share 77.5%

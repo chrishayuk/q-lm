@@ -8,7 +8,7 @@ reach the fit or select splits.
     python3 -I tools/check_story_leak.py
 """
 import random, sys
-sys.argv = ["composite.py", "data-ts", "1000", "--arm", "A", "--story", "cache,bicache,tricache,rcache95,rcache99,bind,wg=w:ss+p1:ss"]
+sys.argv = ["composite.py", "data-ts", "1000", "--arm", "A", "--story", "cache,bicache,tricache,rcache95,rcache99,bind,wg=w:ss+p1:ss,wgid=w:w:succ,wgconj=w:w:succ/c"]
 import os; os.environ.setdefault("WG_STORIES", "40")
 sys.path.insert(0, "v2")
 src = open("v2/composite.py").read()

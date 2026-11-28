@@ -1,0 +1,39 @@
+data-ts-sel n=10000 greedy: lifts on 300 training stories; 2000 selection sentences in 117 stories; full model alone on the scoring stories 4.6168 bits (12187 tokens)
+    pass 1 after nothing: (w, w) 4.6086 (gain +0.0083 over its parent, +0.0083 over the full model), 40182 lifts, weights 0.138 0.005 0.030 0.042 0.041 0.028 0.036
+    pass 1 after nothing: (w, c) 4.6104 (gain +0.0064 over its parent, +0.0064 over the full model), 30716 lifts, weights 0.133 0.003 0.021 0.035 0.043 0.033 0.032
+    pass 1 after nothing: (w, ps) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 5019 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 1 after nothing: (w, ss) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 4457 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 1 after nothing: (c, w) 4.6086 (gain +0.0082 over its parent, +0.0082 over the full model), 30690 lifts, weights 0.138 0.002 0.015 0.019 0.041 0.028 0.038
+    pass 1 after nothing: (c, c) 4.6103 (gain +0.0066 over its parent, +0.0066 over the full model), 16471 lifts, weights 0.133 0.004 0.012 0.023 0.049 0.033 0.041
+    pass 1 after nothing: (c, ps) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 631 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 1 after nothing: (c, ss) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 513 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 1 after nothing: (ps, w) 4.6169 (gain -0.0000 over its parent, -0.0000 over the full model), 4877 lifts, weights 0.000 0.000 0.000 0.000 0.001 0.000 0.000
+    pass 1 after nothing: (ps, c) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 656 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 1 after nothing: (ss, w) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 1993 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 1 after nothing: (ss, c) 4.6168 (gain -0.0000 over its parent, -0.0000 over the full model), 332 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  pass 1 after nothing: 12 candidates, 39s
+  pass 1 kept: [('w', 'w')] 4.6086 (39s)
+    pass 2 after [('w', 'w')]: (w, w) 4.6086 (gain +0.0000 over its parent, +0.0083 over the full model), 40182 lifts, weights 0.138 0.005 0.030 0.042 0.041 0.028 0.036
+    pass 2 after [('w', 'w')]: (w, c) 4.6104 (gain -0.0018 over its parent, +0.0064 over the full model), 30716 lifts, weights 0.133 0.003 0.021 0.035 0.043 0.033 0.032
+    pass 2 after [('w', 'w')]: (w, ps) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 5019 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (w, ss) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 4457 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (w, p1b) 4.6143 (gain -0.0058 over its parent, +0.0025 over the full model), 81292 lifts, weights 0.065 0.000 0.012 0.034 0.039 0.022 0.028
+    pass 2 after [('w', 'w')]: (c, w) 4.6086 (gain -0.0001 over its parent, +0.0082 over the full model), 30690 lifts, weights 0.138 0.002 0.015 0.019 0.041 0.028 0.038
+    pass 2 after [('w', 'w')]: (c, c) 4.6103 (gain -0.0017 over its parent, +0.0066 over the full model), 16471 lifts, weights 0.133 0.004 0.012 0.023 0.049 0.033 0.041
+    pass 2 after [('w', 'w')]: (c, ps) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 631 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (c, ss) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 513 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (c, p1b) 4.6150 (gain -0.0064 over its parent, +0.0019 over the full model), 47318 lifts, weights 0.065 0.000 0.002 0.014 0.030 0.008 0.028
+    pass 2 after [('w', 'w')]: (ps, w) 4.6169 (gain -0.0083 over its parent, -0.0000 over the full model), 4877 lifts, weights 0.000 0.000 0.000 0.000 0.001 0.000 0.000
+    pass 2 after [('w', 'w')]: (ps, c) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 656 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (ps, p1b) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 5308 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (ss, w) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 1993 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (ss, c) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 332 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (ss, p1b) 4.6168 (gain -0.0083 over its parent, +0.0000 over the full model), 2490 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (p1, w) 4.6089 (gain -0.0004 over its parent, +0.0079 over the full model), 104781 lifts, weights 0.130 0.003 0.005 0.037 0.042 0.034 0.042
+    pass 2 after [('w', 'w')]: (p1, c) 4.6106 (gain -0.0021 over its parent, +0.0062 over the full model), 56448 lifts, weights 0.126 0.004 0.002 0.031 0.040 0.032 0.033
+    pass 2 after [('w', 'w')]: (p1, ps) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 5191 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (p1, ss) 4.6168 (gain -0.0083 over its parent, -0.0000 over the full model), 4878 lifts, weights 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+    pass 2 after [('w', 'w')]: (p1, p1b) 4.6152 (gain -0.0066 over its parent, +0.0017 over the full model), 147473 lifts, weights 0.055 0.000 0.000 0.021 0.028 0.018 0.025
+  pass 2 after [('w', 'w')]: 21 candidates, 205s
+  pass 2: best [('w', 'w'), ('w', 'w')] 4.6086 gains 0.0000 < 0.001; stop
+selected: w:w 4.6086 (full model alone 4.6168, gain 0.0083); 244s

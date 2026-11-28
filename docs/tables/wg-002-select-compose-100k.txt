@@ -1,0 +1,29 @@
+data-ts-sel n=100000 compose: 300 lift stories, 5685 decoder stories (disjoint), 2000 selection sentences; full model alone 3.8911 bits on 12187 scoring tokens
+R0 (decoder over the original features ['w', 'c', 'ps', 'ss']): 3.8903 (gain +0.0008 over the full model); 8s
+    pass 1: w:w:w 3.8903 (gain +0.0000 over the current decoder, +0.0008 over the full model), 40182 lifts
+    pass 1: w:w:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 40182 lifts
+    pass 1: w:c:w 3.8905 (gain -0.0002 over the current decoder, +0.0006 over the full model), 29850 lifts
+    pass 1: w:c:succ 3.8904 (gain -0.0001 over the current decoder, +0.0007 over the full model), 29850 lifts
+    pass 1: w:ps:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 5019 lifts
+    pass 1: w:ps:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 5019 lifts
+    pass 1: w:ss:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 4457 lifts
+    pass 1: w:ss:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 4457 lifts
+    pass 1: c:w:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 30044 lifts
+    pass 1: c:w:succ 3.8904 (gain -0.0000 over the current decoder, +0.0008 over the full model), 30044 lifts
+    pass 1: c:c:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 15502 lifts
+    pass 1: c:c:succ 3.8905 (gain -0.0002 over the current decoder, +0.0006 over the full model), 15502 lifts
+    pass 1: c:ps:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 607 lifts
+    pass 1: c:ps:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 607 lifts
+    pass 1: c:ss:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 475 lifts
+    pass 1: c:ss:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 475 lifts
+    pass 1: ps:w:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 4877 lifts
+    pass 1: ps:w:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 4877 lifts
+    pass 1: ps:c:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 626 lifts
+    pass 1: ps:c:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 626 lifts
+    pass 1: ss:w:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 1993 lifts
+    pass 1: ss:w:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 1993 lifts
+    pass 1: ss:c:w 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 335 lifts
+    pass 1: ss:c:succ 3.8903 (gain -0.0000 over the current decoder, +0.0008 over the full model), 335 lifts
+  pass 1: 24 candidates, 1606s
+  pass 1: best w:w:w 3.8903 gains 0.0000 < 0.001; stop
+selected (compose): none; R0 3.8903; final 3.8903; full model alone 3.8911; 1614s

@@ -157,7 +157,8 @@ print(f"# Q-LM stories: {' '.join(sys.argv[1:])}; seed {SEED}; top-p {TOP_P}; op
 for k in range(K):
     story, ctx = [], []
     for si in range(40 if S == "learned" else int(S)):
-        sent = [wid[w] for w in OPENING.split()] if si == 0 else []
+        opening = OPENING.split("|")[k % len(OPENING.split("|"))]  # several openings, "|"-separated, cycled per story
+        sent = [wid[w] for w in opening.split()] if si == 0 else []
         while len(sent) < 40:
             comps = [kn_dist(sent)] + [class_dist(cm, sent) for cm in classes]
             for m in models:

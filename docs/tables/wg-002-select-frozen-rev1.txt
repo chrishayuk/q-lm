@@ -1,0 +1,17 @@
+data-ts-sel n=10000 frozen: 300 lift stories, 391 decoder stories (disjoint), 2000 selection sentences; full model alone 4.6168 bits on 12187 scoring tokens
+R0 (decoder over the original features ['w', 'c', 'ps', 'ss']): 4.6166 (gain +0.0003 over the full model); 1s
+    pass 1: w:w 4.6166 (gain -0.0000 over the current decoder, +0.0002 over the full model), 40182 lifts
+    pass 1: w:c 4.6166 (gain -0.0001 over the current decoder, +0.0002 over the full model), 30716 lifts
+    pass 1: w:ps 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 5019 lifts
+    pass 1: w:ss 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 4457 lifts
+    pass 1: c:w 4.6166 (gain +0.0000 over the current decoder, +0.0003 over the full model), 30690 lifts
+    pass 1: c:c 4.6167 (gain -0.0001 over the current decoder, +0.0001 over the full model), 16471 lifts
+    pass 1: c:ps 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 631 lifts
+    pass 1: c:ss 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 513 lifts
+    pass 1: ps:w 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 4877 lifts
+    pass 1: ps:c 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 656 lifts
+    pass 1: ss:w 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 1993 lifts
+    pass 1: ss:c 4.6166 (gain -0.0000 over the current decoder, +0.0003 over the full model), 332 lifts
+  pass 1: 12 candidates, 89s
+  pass 1: best c:w 4.6166 gains 0.0000 < 0.001; stop
+selected (frozen): none; R0 4.6166; final 4.6166; full model alone 4.6168; 90s

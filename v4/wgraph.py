@@ -28,6 +28,8 @@ MAX_FEAT = 16      # written features per node per type (budget)
 PRUNE = 0.01
 ALPHA = 5.0        # lift smoothing
 ORIGINAL = ("w", "c", "ps", "ss")
+TIE = "insertion"  # how equal addressing scores are ordered at the MAX_ADDR cut: "insertion" (the order nodes
+                   # were first scored, which depends on CPython set iteration; all results so far) or "node"
 MAX_NODES = 4096   # a benchmarking constraint only, not architecture (limit computation, not context):
                    # older nodes are kept and indexed but not addressed. It never binds on TinyStories.
 
@@ -92,6 +94,8 @@ class Graph:
                         kw = self.nodes[n]["f"].get(k, {}).get(kv, 0.0)
                         if kw:
                             score[n] += qw * kw * (l - 1.0)
+        if TIE == "node":  # deterministic: equal scores broken by node index (the native engine's rule)
+            return dict(sorted(score.items(), key=lambda x: (-x[1], x[0]))[:MAX_ADDR])
         return dict(sorted(score.items(), key=lambda x: -x[1])[:MAX_ADDR])
 
     def run(self):
@@ -101,7 +105,9 @@ class Graph:
         self.all_addr = {}
         qn = len(self.nodes) - 1
         addr = {}
-        for p, (q, k) in enumerate(self.ops, 1):
+        for p, op in enumerate(self.ops, 1):
+            q, k = op[0], op[1]
+            v = op[2] if len(op) > 2 else "w"  # the value read from addressed nodes: their word, or their successor
             addr = self.address(p, q, k, self.lifts[p - 1])
             tot = sum(addr.values())
             if tot <= 0:
@@ -109,8 +115,9 @@ class Graph:
             strength = tot / (tot + 1.0)  # evidence strength of this pass's result, in (0, 1)
             wvals = collections.defaultdict(float)
             for n, s in addr.items():
-                for v, w in self.nodes[n]["f"]["w"].items():
-                    wvals[v] += strength * s / tot * w
+                vals = self.nodes[n]["f"]["w"] if v == "w" else {self.nodes[n]["succ"]: 1.0}
+                for x, w in vals.items():
+                    wvals[x] += strength * s / tot * w
             self.write(qn, f"p{p}", wvals)
             if not self.frozen:
                 qw = self.nodes[qn]["f"]["w"]
@@ -123,6 +130,12 @@ class Graph:
     def dist(self, p_uni):
         """Next-token distribution (sparse explicit part + weight on the unigram) from the final pass."""
         addr = self.run()
+        if self.predict == "id":  # WORKING-GRAPH-002 R-id: the last pass's write on the current node predicts its own values
+            vals = self.nodes[-1]["f"].get(f"p{len(self.ops)}", {})
+            rest = 1.0 - sum(vals.values())
+            d = {y: w + rest * p_uni(y) for y, w in vals.items()}
+            d["__rest__"] = rest
+            return d
         if self.predict == "all":  # the accumulated state: every pass's addressed nodes
             addr = self.all_addr
         e, tot = collections.defaultdict(float), 0.0

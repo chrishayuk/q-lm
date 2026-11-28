@@ -1,0 +1,69 @@
+# QLM-WORKING-GRAPH-003 interim results: conjunctions
+
+Interim. The depth test at 100,000 sentences (D, D-ctrl, D-ctrl-j in four runs) and the
+three-way generation comparison are **still running** at this commit. Their outputs are not
+committed until they finish.
+
+Plan: `docs/qlm-working-graph-003-plan.md`, revisions 1 to 4. Code: `v4/conj.py`,
+`v4/conj_decomp.py`; component `WGConjComp` in `v2/composite.py`.
+
+## The conjunction (BC) on selection stories
+
+Gain over A, the identity graph plus R0:
+
+| run | A | BC best | E best (original features only) | BC − E |
+|---|---:|---:|---:|---:|
+| 10,000 (A = (w, w, succ)) | 4.6061 | (c, p1) +0.0039 | (c, ss) +0.0055 | +0.0017 (fails) |
+| 100,000, 300 lift / 5,685 decoder stories (A = (w, c, succ)) | 3.8779 | (w, p1) +0.0129 | (c, ss) +0.0063 | −0.0065 (passes) |
+| 100,000, 300 lift / 3,485 decoder | 3.8791 | (w, p1) +0.0094 | (w, ss) +0.0053 | −0.0041 |
+| 100,000, 1,000 lift / 3,485 decoder | 3.8775 | (w, p1) +0.0091 | (w, ss) +0.0055 | −0.0036 |
+| 100,000, 2,500 lift / 3,485 decoder | 3.8753 | (w, p1) +0.0094 | (w, ss) +0.0055 | −0.0038 |
+
+- **At 100,000 the criterion "BC below E by at least 0.003" passes** in all four
+  configurations, after failing at 10,000.
+- The size comparison changes more than the decoder's data: the full model, the classes and
+  the first operation differ. It is not a controlled learning curve.
+- More lift stories improve A itself (3.8791, 3.8775, 3.8753).
+
+## Not gated copying (revision 4)
+
+BC's gain over A by the next token's relation to the retrieved values (scoring stories):
+
+| group | 10,000: tokens, mean gain | 100,000: tokens, mean gain |
+|---|---:|---:|
+| top retrieved value | 22.6%, −0.0040 | 23.0%, −0.0016 |
+| other retrieved value | 20.7%, −0.0030 | 22.4%, −0.0031 |
+| **absent from the retrieved values** | 46.1%, **+0.0144** | 45.1%, **+0.0386** |
+| nothing retrieved | 10.6%, −0.0115 | 9.5%, −0.0366 |
+
+- All of the gain is on tokens that were not retrieved.
+- Learned copy gates (by current word or by class) gain exactly 0 at both sizes.
+- The loss where nothing is retrieved is a mixture effect: BC holds weight in a position
+  bucket even where it has no input.
+
+## Depth (D) at 10,000: fails
+
+| arm | gain |
+|---|---:|
+| D, a pass addressing through the written conjunction | +0.0001 over BC |
+| D-ctrl, through p1 with no conjunction | 0.0000 over A |
+| D-ctrl-j, through p1 with the conjunction decoded | 0.0000 over BC |
+
+At 100,000 the 300-lift run's D gains 0.0000 over BC. The other runs are outstanding.
+
+## Full refit on dev (select split)
+
+| model | 10,000 | 100,000 |
+|---|---:|---:|
+| B3 + D | 4.5897 | 3.8090 |
+| + identity | 4.5740 (w, w, succ) | 3.7990 (w, c, succ) |
+| **+ identity + conjunction** | 4.5716 (c) | **3.7912 (w)** |
+
+- At 100,000 the integrated model gains 0.0178 over B3 + D on dev.
+- **The gains are entirely at sentence starts.** The 0–1 bucket goes from 4.7067 (identity)
+  to 4.6563, while the 2–4 and 5+ buckets are unchanged.
+- **Checks:**
+  - the full-distribution component matches the experiment to 1.3e-14 over 3,693 tokens,
+    and sums to 1 within 4.2e-15 (`tools/check_conj_parity.py`);
+  - the leakage check passes with both new components, over 135 component-sentence checks.
+- Not yet confirmed on a fresh set. confirm4 is untouched.
