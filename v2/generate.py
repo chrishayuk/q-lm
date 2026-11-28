@@ -162,6 +162,7 @@ HAZARD = {k: _len.get(k, 0) / _ge(k) for k in range(1, max(_len) + 1) if _ge(k)}
 import contextlib
 for TOP_P in TOP_PS:
     out_f = open(f"{OUT}-topp{TOP_P}.txt", "w") if OUT else None
+    meta_f = open(f"{OUT}-topp{TOP_P}.meta.jsonl", "w") if OUT else None  # per sentence: why it stopped
     with (contextlib.redirect_stdout(out_f) if out_f else contextlib.nullcontext()):
         rng = np.random.default_rng(SEED)
         print(f"# Q-LM stories: {' '.join(sys.argv[1:])}; seed {SEED}; top-p {TOP_P}; opening '{OPENING}'")
@@ -188,6 +189,9 @@ for TOP_P in TOP_PS:
                     if w == END:
                         break
                     sent.append(w)
+                if meta_f:
+                    meta_f.write(__import__("json").dumps({"story": k + 1, "sentence": si + 1, "tokens": len(sent),
+                                                            "stopped": "end" if len(sent) < 40 else "cap"}) + "\n")
                 story.append(" ".join(inv[x] for x in sent))
                 ctx = ctx + sent + [END]
                 if S == "learned" and rng.random() < HAZARD.get(si + 1, 1.0):
@@ -197,4 +201,5 @@ for TOP_P in TOP_PS:
 
     if out_f:
         out_f.close()
+        meta_f.close()
 kn.stdin.close()

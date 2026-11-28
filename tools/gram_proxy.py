@@ -9,8 +9,11 @@ reading.
 
 Reported per file:
 - every sentence is counted;
-- incomplete sentences (40 tokens without an end) and unscorable ones (a word outside the
-  vocabulary) are reported, not dropped;
+- sentences the generator stopped at its 40-token cap (from its sidecar; guessed from length,
+  and labelled as a guess, where there is none) and unscorable ones are reported, not dropped;
+- the per-sentence mean and the token-weighted mean are reported separately;
+- diversity: distinct sentences and distinct bigrams (a high score from repeated safe
+  sentences shows up there);
 - results are given by length band.
 
 `--dev K` adds K real held-out sentences (development 1000 onward) as a reference.
@@ -58,26 +61,44 @@ def bits(words):
     return -sum(lp[t, y].item() for t, y in enumerate(ids[1:])) / len(ids[1:]) / math.log(2)
 
 
+def stopped_at_cap(path):
+    """Sentences the generator stopped at its 40-token cap, from its sidecar (generate.py --out
+    writes PREFIX-toppX.meta.jsonl). None if there is no sidecar."""
+    meta = path.rsplit(".", 1)[0] + ".meta.jsonl"
+    try:
+        return sum(json.loads(l)["stopped"] == "cap" for l in open(meta))
+    except OSError:
+        return None
+
+
+def diversity(ss):
+    sent = {" ".join(s) for s in ss}
+    bigrams = [tuple(s[i:i + 2]) for s in ss for i in range(len(s) - 1)]
+    return len(sent) / max(len(ss), 1), len(set(bigrams)) / max(len(bigrams), 1)
+
+
 files = [a for a in sys.argv[2:] if a != "--dev" and not (sys.argv[sys.argv.index(a) - 1] == "--dev" if a in sys.argv[1:] else False)]
-sets = [(f.split("/")[-1], [s.split() for s in sentences(f)]) for f in files if not f.isdigit()]
+sets = [(f.split("/")[-1], [s.split() for s in sentences(f)], stopped_at_cap(f)) for f in files if not f.isdigit()]
 if "--dev" in sys.argv:
     k = int(sys.argv[sys.argv.index("--dev") + 1])
     dev = [l.split() for l in open(f"{d}/dev.txt")][1000:1000 + k]
-    sets.insert(0, (f"real held-out sentences (dev 1000-{999 + k})", dev))
+    sets.insert(0, (f"real held-out sentences (dev 1000-{999 + k})", dev, 0))
 band = lambda n: "1-5" if n <= 5 else "6-10" if n <= 10 else "11-20" if n <= 20 else "21+"
-print("set | sentences | incomplete (40 tokens, no end) | unscorable | mean words | proxy bits/token mean | median | by length band (mean bits, count)")
-for name, ss in sets:
-    inc = sum(len(s) >= 40 for s in ss)
+print("set | sentences | stopped at the cap | unscorable | mean words | proxy bits/token: per-sentence mean, token-weighted, median | distinct sentences, distinct bigrams | by length band (per-sentence mean, count)")
+for name, ss, cap in sets:
+    capt = str(cap) if cap is not None else f"{sum(len(s) >= 40 for s in ss)} (guessed: 40+ tokens; no sidecar)"
     scored = [(s, bits(s)) for s in ss]
     b = [x for _, x in scored if x is not None]
     uns = sum(x is None for _, x in scored)
+    ds, db = diversity(ss)
     if not b:
-        print(f"{name} | {len(ss)} | {inc} | {uns} | - | - | - | -")
+        print(f"{name} | {len(ss)} | {capt} | {uns} | - | - | {ds:.2f}, {db:.2f} | -")
         continue
     sb = sorted(b)
+    tw = sum(x * (len(s) + 1) for s, x in scored if x is not None) / sum(len(s) + 1 for s, x in scored if x is not None)
     bands = {}
     for s, x in scored:
         if x is not None:
             bands.setdefault(band(len(s)), []).append(x)
     bt = "; ".join(f"{k_}: {sum(v) / len(v):.2f} ({len(v)})" for k_, v in sorted(bands.items(), key=lambda kv: int(kv[0].split("-")[0].rstrip("+"))))
-    print(f"{name} | {len(ss)} | {inc} | {uns} | {sum(map(len, ss)) / len(ss):.1f} | {sum(b) / len(b):.3f} | {sb[len(sb) // 2]:.3f} | {bt}")
+    print(f"{name} | {len(ss)} | {capt} | {uns} | {sum(map(len, ss)) / len(ss):.1f} | {sum(b) / len(b):.3f}, {tw:.3f}, {sb[len(sb) // 2]:.3f} | {ds:.2f}, {db:.2f} | {bt}")
