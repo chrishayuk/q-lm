@@ -40,7 +40,18 @@ judge.eval()
 
 
 def sentences(path):
+    """With a termination sidecar (generate.py --out), each generated sequence is scored whole:
+    one --sentences 1 story is one sequence, ended by the model's END or the cap. Without one,
+    sentences are split on . ! ? (and the count can differ from the requests)."""
     text = open(path).read()
+    meta = path.rsplit(".", 1)[0] + ".meta.jsonl"
+    if "## story" in text:
+        try:
+            rows = [json.loads(l) for l in open(meta)]
+        except OSError:
+            rows = None
+        if rows and all(r["sentence"] == 1 for r in rows):
+            return [part.strip() for part in re.split(r"\n## story \d+\n", text)[1:]]
     if "## story" in text:
         out = []
         for part in re.split(r"\n## story \d+\n", text)[1:]:
