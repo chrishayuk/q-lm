@@ -5,7 +5,9 @@
   HEARTBEAT seconds (state, heartbeat time, resources);
 - writer.lock: the single writer (run_id, pid, host); a second writer is refused while it lives;
 - cancel: if this file appears, `cancelled()` becomes true (the run stops at its next check).
-Lifecycle states: running, completed, failed (an uncaught exception), cancelled.
+Lifecycle states: running, completed (only by an explicit finish), failed (an uncaught
+exception, or an exit without finish), cancelled. A cancel file older than the run is ignored.
+A lock owned by another host is never removed automatically.
 Watch from outside with `qlm/python/bin/qlm_watch.py RUN_DIR`.
 """
 import atexit, json, os, resource, socket, sys, threading, time, uuid
@@ -32,15 +34,22 @@ class Run:
                 other = json.load(open(lock))
             except ValueError:
                 other = {}
-            if other.get("host") == socket.gethostname() and _alive(int(other.get("pid", -1))):
+            if other.get("host") != socket.gethostname():
+                raise SystemExit(f"run directory {d} is owned by a writer on {other.get('host')} ({other.get('run_id')}); "
+                                 "its liveness cannot be checked from here: remove writer.lock by hand if that run is dead")
+            if _alive(int(other.get("pid", -1))):
                 raise SystemExit(f"run directory {d} already has a live writer ({other.get('run_id')}, pid {other.get('pid')})")
-            os.remove(lock)  # a stale lock from a dead writer
+            os.remove(lock)  # a stale lock from a dead writer on this host
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         os.write(fd, json.dumps({"run_id": self.run_id, "pid": os.getpid(), "host": socket.gethostname()}).encode())
         os.close(fd)
-        self.lock, self.state, self.fields, self.mu = lock, "running", {}, threading.Lock()
+        self.lock, self.state, self.fields, self.mu = lock, "running", {}, threading.RLock()
+        cancel = os.path.join(d, "cancel")
+        self.stale_cancel = os.path.exists(cancel) and os.path.getmtime(cancel) < self.t0
         self.f = open(os.path.join(d, "events.jsonl"), "a")
         self.event("start", pid=os.getpid(), host=socket.gethostname(), python=sys.version.split()[0], **info)
+        if self.stale_cancel:
+            self.event("stale-cancel-ignored", note="a cancel file older than this run is ignored")
         self._write_status()
         self._stop = threading.Event()
         threading.Thread(target=self._beat, daemon=True).start()
@@ -60,12 +69,13 @@ class Run:
             self.f.flush()
 
     def _write_status(self):
-        snap = dict(self.fields, run_id=self.run_id, state=self.state, heartbeat=time.time(),
-                    elapsed=round(time.time() - self.t0, 1), heartbeat_every=HEARTBEAT, **self._resources())
-        tmp = os.path.join(self.d, f".status.{os.getpid()}.tmp")
-        with open(tmp, "w") as f:
-            json.dump(snap, f, indent=1, default=str)
-        os.replace(tmp, os.path.join(self.d, "status.json"))
+        with self.mu:  # one writer at a time: foreground status, heartbeat thread and finish
+            snap = dict(self.fields, run_id=self.run_id, state=self.state, heartbeat=time.time(),
+                        elapsed=round(time.time() - self.t0, 1), heartbeat_every=HEARTBEAT, **self._resources())
+            tmp = os.path.join(self.d, f".status.{os.getpid()}.{threading.get_ident()}.tmp")
+            with open(tmp, "w") as f:
+                json.dump(snap, f, indent=1, default=str)
+            os.replace(tmp, os.path.join(self.d, "status.json"))
 
     def status(self, **fields):
         with self.mu:
@@ -80,12 +90,15 @@ class Run:
                 pass
 
     def cancelled(self):
-        return os.path.exists(os.path.join(self.d, "cancel"))
+        """True once a cancel file created after this run started exists."""
+        c = os.path.join(self.d, "cancel")
+        return os.path.exists(c) and os.path.getmtime(c) >= self.t0
 
     def finish(self, state="completed", **fields):
-        if self.state != "running":
-            return
-        self.state = state
+        with self.mu:
+            if self.state != "running":
+                return
+            self.state = state
         self._stop.set()
         self.event("end", state=state, **fields)
         self._write_status()
@@ -99,7 +112,8 @@ class Run:
         self._prev_hook(et, ev, tb)
 
     def _atexit(self):
-        self.finish("completed")
+        # Reached only if the run never called finish(): not a known success.
+        self.finish("failed", error="exited without finish")
 
 
 class Null:
