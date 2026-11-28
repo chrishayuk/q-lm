@@ -131,11 +131,13 @@ if not DENSE:
             cache = [mix_raw(([wid[w] for w in dev[i]] + [END])[:t], bucket(t)).astype(np.float32)
                      for i in range(1000, 1300) for t in range(len(dev[i]) + 1)]
             H = lambda T: float(np.mean([-(q * np.log2(np.maximum(q, 1e-300))).sum() for q in (temper(p.astype(np.float64), T) for p in cache)]))
-            lo, hi = 0.2, 1.0
+            lo, hi = 0.2, 1.0  # entropy rises with T: too sharp (below target) means raise T
             for _ in range(30):
                 mid = (lo + hi) / 2
-                lo, hi = (lo, mid) if H(mid) < target else (mid, hi)
+                lo, hi = (mid, hi) if H(mid) < target else (lo, mid)
             T_MIX = (lo + hi) / 2
+            h_fit = H(T_MIX)
+            assert abs(h_fit - target) < 0.005, f"temperature search failed: T {T_MIX:.4f} gives entropy {h_fit:.4f}, target {target}"
             del cache
             print(f"mixture control: temperature {T_MIX:.4f} gives mean entropy {target} on development 1000-1299")
         else:
