@@ -1,0 +1,8 @@
+identity-100k-topp1.0.txt (identity): addressing coverage by context
+group | tokens | with any read | mean reads | mean attention mass | a read supports the generated token
+novel | 2637 | 30.9% | 0.57 | 0.093 | 24.5%
+familiar | 10333 | 33.9% | 0.70 | 0.115 | 31.4%
+novel, break | 546 | 19.4% | 0.25 | 0.061 | 4.2%
+novel, no break | 2091 | 33.9% | 0.66 | 0.101 | 29.7%
+familiar, break | 799 | 15.4% | 0.20 | 0.049 | 4.6%
+familiar, no break | 9534 | 35.5% | 0.74 | 0.121 | 33.7%

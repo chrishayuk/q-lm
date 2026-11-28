@@ -64,9 +64,33 @@ Plan: `docs/qlm-block-001-s2-plan.md`, revisions 1 to 3.
 - **Still to do:** bootstrap of the differences between arms (the per-arm intervals here largely
   overlap); a second seed; the valid sentence rate (blind labels).
 
+## Coverage (`v5/s2_coverage.py`; `docs/tables/s2j-coverage-identity-100k.txt`)
+
+**Method.** The identity arm's 1,000 generated sequences, joined token by token with the judge's
+break marks.
+
+| generated tokens | tokens | with any read | mean reads | mean attention mass | a read supports the generated token |
+|---|---:|---:|---:|---:|---:|
+| after a novel context | 2,637 | 30.9% | 0.57 | 0.093 | 24.5% |
+| after a familiar context | 10,333 | 33.9% | 0.70 | 0.115 | 31.4% |
+| novel context, break | 546 | 19.4% | 0.25 | 0.061 | 4.2% |
+| novel context, no break | 2,091 | 33.9% | 0.66 | 0.101 | 29.7% |
+| familiar context, break | 799 | 15.4% | 0.20 | 0.049 | 4.6% |
+
+- **Coverage is low.**
+  - After a novel context, only 31% of tokens have any learned read, with mean attention mass
+    under 0.1.
+  - The word-to-word relevance table is too sparse: an exact (current word, earlier word) pair
+    needs 5 occurrences and a measured gain.
+- **Where tokens break, attention is nearly absent:** a read supports the broken token 4% of
+  the time, against 30% where nothing breaks. This is a correlation (easier contexts may be the
+  ones with reads), not a causal effect.
+
 ## Reading against the outcome table (plan revision 2)
 
-The reads are found, but generation does not improve beyond what the decoder gives. That is the
-row pointing at transformation: S3, and addressing by role rather than word. Lexical
-word-to-word relevance does not beat untargeted context. The new fact is that the joint signed
-decoder, rather than attention, is the component that moved generation.
+**Corrected.** An earlier version of this section said the reads were found. That was not
+measured, and the measurement contradicts it. The row that applies is **"sparse coverage in
+novel contexts: learn feature-level rather than exact word-level relevance"**: addressing by
+role or class, or by learned features (S3.1), before or alongside S3.
+
+The joint signed decoder, rather than attention, is the component that moved generation.

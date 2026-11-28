@@ -9,7 +9,7 @@ costing more than BREAK bits is a break.
 
     .venv-gpt2/bin/python -E -P tools/gen_breaks.py dev:1000 FILE [FILE ...]   (dev:K = K real held-out sentences)
 """
-import collections, json, math, re, sys
+import collections, json, math, os, re, sys
 
 import torch
 from transformers import LlamaConfig, LlamaForCausalLM
@@ -31,6 +31,7 @@ for l in open(f"{d}/train.txt").read().split("\n")[:100000]:
         ctx3.add(tuple(w[i - 3:i]))
 THRESHOLDS = (8.0, 10.0, 12.0, 14.0)
 DEV = "--dev" in sys.argv
+DUMP = sys.argv[sys.argv.index("--dump") + 1] if "--dump" in sys.argv else None  # per-token records, one JSONL per input
 
 
 def seqs(path):
@@ -46,7 +47,8 @@ def seqs(path):
 print("Context novelty: whether the 3 words before a token occur as a trigram in the first 100,000 training sentences (decided before the token, so the token cannot affect it).")
 print("A break: a token costing more than T bits under the 4-layer judge. Rates: breaks per token, in novel and in familiar contexts, at each threshold T.")
 print("set | sequences | tokens | novel contexts | " + " | ".join(f"T={t:g}: all, novel ctx, familiar ctx" for t in THRESHOLDS))
-for f in [a for a in sys.argv[1:] if a != "--dev"]:
+for f in [a for i, a in enumerate(sys.argv[1:], 1) if a not in ("--dev", "--dump") and sys.argv[i - 1] != "--dump"]:
+    dump_f = open(f"{DUMP}/{os.path.basename(f)}.tokens.jsonl", "w") if DUMP else None
     ss = seqs(f)
     rows = []  # (bits, context novel)
     per_seq = []  # per sequence: (novel tokens, novel breaks at 12 bits) for the bootstrap
@@ -63,6 +65,8 @@ for f in [a for a in sys.argv[1:] if a != "--dev"]:
         words = ["<s>"] * 3 + s + ["END"]
         for t, y in enumerate(ids[1:]):
             rows.append((-lp[t, y].item() / math.log(2), tuple(words[t:t + 3]) not in ctx3))
+            if dump_f:
+                dump_f.write(json.dumps({"seq": len(per_seq), "t": t, "bits": round(rows[-1][0], 4), "novel": rows[-1][1]}) + "\n")
         mine = rows[start:]
         per_seq.append((sum(n for _, n in mine), sum(n and b > 12.0 for b, n in mine)))
     nov = [b for b, n in rows if n]
