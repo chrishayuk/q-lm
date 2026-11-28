@@ -694,6 +694,7 @@ if a.hmm:
     models.append(_hmm.HMM.load(a.hmm, wid))
 learn_secs = time.time() - t_learn
 RUN.event("learned", seconds=round(learn_secs, 1), components=len(models), bindings=sum(m.bindings for m in models))
+RUN.status(stage="learned; next: admission gate")
 t1 = time.time()
 
 # Admission gate: every added component's next-token distribution must sum
@@ -728,7 +729,13 @@ def gate(models, n_prefixes=12):
 # Every added component and every baseline class model. The 5-gram's
 # probabilities come precomputed for the observed tokens only (qlm knprobs),
 # so its normalisation is not yet gated here.
-gate_worst, gate_n = gate(list(models) + list(classes)) if os.environ.get("NO_GATE") != "1" else (float("nan"), 0)
+RUN.status(stage="admission gate (every component sums to 1)")
+try:
+    gate_worst, gate_n = gate(list(models) + list(classes)) if os.environ.get("NO_GATE") != "1" else (float("nan"), 0)
+except SystemExit as e:
+    RUN.finish("failed", error=str(e))
+    raise
+RUN.event("gate", worst=gate_worst, prefixes=gate_n)
 kn = [[float(x) for x in l.split()] for l in open(f"{a.dir}/v2/kn5-{a.n}.txt")]
 fit = range(0, 1000)
 evalr = {"select": range(1000, 3000), "confirm": range(3000, 7000), "confirm2": range(7000, 11000),
@@ -740,6 +747,9 @@ extra = {}
 _rows = list(fit) + list(evalr)
 for _k, i in enumerate(_rows):
     extra[i] = [m.probs_ctx(dev[i], i) if getattr(m, "story", False) else m.probs(dev[i]) for m in models]
+    if RUN.cancelled():
+        RUN.finish("cancelled", at_row=_k)
+        raise SystemExit("cancelled from outside (cancel file in the run directory)")
     if _k % 100 == 99 or _k == len(_rows) - 1:
         _el = time.time() - t_inf
         RUN.status(stage="scoring development rows", done=_k + 1, of=len(_rows), seconds=round(_el, 1),
@@ -785,4 +795,4 @@ if util:
     for tm in templates:
         g, c, u = util[tm]
         print(f"    {tm[0]}{tm[1]}: held-out gain {g:+.4f}, cost {c:.4f}, utility {u:+.4f}")
-RUN.event("end")
+RUN.finish("completed")

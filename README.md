@@ -190,7 +190,13 @@ python3 <qlm>/python/bin/qlm_watch.py runs/NAME          # live
 python3 <qlm>/python/bin/qlm_watch.py runs/NAME --once   # one snapshot
 ```
 
-The format is the engine's (`qlm-metrics`). `v2/runlog.py` writes it with no dependencies.
+Each run has a unique id and one writer (`writer.lock`), and a lifecycle state (running,
+completed, failed, cancelled). A heartbeat every 10 seconds records resources; the watcher
+flags a running run with a stale heartbeat. To stop a run cleanly from outside:
+`touch runs/NAME/cancel`.
+
+The format is the engine's (`qlm-metrics`; contracts in its `docs/DESIGN.md`). `v2/runlog.py`
+writes it with no dependencies.
 `runs/` is not committed.
 
 ### The native engine
