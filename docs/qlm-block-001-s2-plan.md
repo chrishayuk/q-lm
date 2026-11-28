@@ -77,3 +77,43 @@ and beats S2-dist by the same margin.**
 - Addressing, reads, writes and lift counting run in the native kernel (`qlm-graph`).
 - The value-weighted relevance counting is new. It is prototyped in Python against the
   kernel, then ported with parity.
+
+## Revision 1 (approved, with added controls; before any S2 code)
+
+**Added controls and rules:**
+- **Fixed-context evaluation.** Every model continues the same unfamiliar real prefixes: the
+  first words of held-out sentences whose trigram context is novel. This means freely
+  generated novel contexts, which may differ in difficulty, are not the only test.
+- **S2-random.** Addressing picks earlier nodes at random under the same read budget. It
+  isolates the value of learned relevance, alongside S2-dist.
+- **Cross-fitted relevance.**
+  - The decoder's counts for estimating relevance come from one half of the training
+    sentences (A).
+  - Each (query value, key value) pair's utility is measured on the other half (B).
+  - So relevance cannot reward memorised decoder behaviour.
+  - The final decoder counts use all training sentences.
+- **Uncertainty.** The primary measure (the break rate after novel contexts) is reported with
+  95% bootstrap intervals over sequences, not tokens (1,000 resamples). "Lowers the gap by a
+  quarter" must hold for the interval's upper bound against S0's point value.
+
+**The concrete first version (S2.0), so the test is runnable at 100,000 in Python first.**
+- **Query and key:**
+  - the current node's word (the last word read) is the query;
+  - each earlier node in the same sentence is a key, by its word.
+  - **Relevance R(a, k):** the cross-fitted mean gain, in bits, of decoding with the read
+    feature of a key with word k over decoding from the current word a alone. Pairs with at
+    least 5 occurrences and positive gain are kept.
+- **Read:** the feature of the addressed node (identity, class, HMM role, or identity and
+  role, by arm).
+- **Decode:**
+  - P(y) = Σ_j α_j P(y | a, b_j) + (1 − Σ_j α_j) P(y | a);
+  - over the top 4 addressed nodes j by R, with α_j = R_j / (Σ R + 1);
+  - P(y | a, b) is counted, backing off to P(y | a), then the unigram.
+  - This is WG-003's conjunction decoder, now over sentence-internal reads selected by
+    downstream value.
+- **S2-dist** reads the node at a fixed distance (three words back) with the same α
+  form; **S2-random** reads random earlier nodes.
+
+**A known compromise.** In S2.0 the decoded block is added to S0's mixture as one component.
+The plan's end state, one block decoded alone, comes after S2.0 shows whether
+content-addressed reads generalise.
