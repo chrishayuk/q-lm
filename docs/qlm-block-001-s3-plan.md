@@ -135,3 +135,35 @@ not an optimisation for when pair tables grow:
 are consolidated into reusable abstractions (S3.1), a second block can address and transform a
 richer vocabulary than words, classes and roles. Depth would then be more than repeated
 retrieval.
+
+## Revision 2 (notes; no code)
+
+**S3.1: equivalence by more than successors.** Pairs may share successor distributions yet do
+different jobs later in a sentence. The signals for merging constructed features, to be
+compared as arms:
+
+| signal | what it captures |
+|---|---|
+| successor distributions | predictive similarity |
+| predecessor distributions | contextual similarity |
+| co-activation (which features occur together on a node) | features that work together |
+| addressing patterns (what finds them, and what they find) | computational role |
+| transformation outcomes (what they produce under rules) | similar new representations |
+| downstream decoder utility | functional usefulness |
+
+Linguistic similarity and computational equivalence can differ; both are measured.
+
+**Provenance must be kept at the read.** S2's write merges reads by value, so by S3 the source
+nodes' order and distance are gone and cannot be reconstructed. The typed and ordered
+conjunction arm therefore needs the read to write (value, distance band), or (value, rank by
+position), as its feature value. This is an S2 write variant, built with the S3 arm.
+
+**Overfitting the utility partition.** Repeated greedy selection can still tune itself to
+partition B even when it is disjoint from the counts and the decoder weights. That is why
+confirm4 stays untouched until the final block.
+
+**The four questions the programme now asks:**
+1. Can graph attention improve novel-context reliability? (S2, running)
+2. Can graph rewrites construct useful feature interactions? (S3.0)
+3. Can statistical learning consolidate them into reusable abstractions? (S3.1)
+4. Can a second block build on those abstractions? (depth, after one block works)
