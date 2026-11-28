@@ -48,10 +48,14 @@ ap.add_argument("--split", default="select", choices=["select", "confirm", "conf
 ap.add_argument("--lam", type=float, default=1.0)
 ap.add_argument("--buckets", action="store_true", help="mixture weights per position bucket")
 ap.add_argument("--keys", default="", help="for arm R or V: comma-separated templates, e.g. w2,w3,c2")
+ap.add_argument("--run", default="", help="a watchable run directory (events.jsonl, status.json; see v2/runlog.py)")
+ap.add_argument("--hmm", default="", help="QLM-BLOCK-001 S1: a saved HMM (v5/hmm.py) added as a sentence-level component")
 ap.add_argument("--dump", default="", help="QLM-WORKING-GRAPH-001 rev 2: write the mixture's probability of every evaluated token (row, position, probability)")
 ap.add_argument("--story", default="", help="QLM-TINYSTORIES-V3-001: comma-separated story-local components: cache, bicache, tricache, rcache95, rcache99")
 a = ap.parse_args()
 t0 = time.time()
+import runlog
+RUN = runlog.Run(a.run, script="composite.py", args=" ".join(sys.argv[1:]), dir=a.dir, n=a.n) if a.run else runlog.Null()
 core.setup(a.dir, a.n)
 V, END, wid, dev = core.V, core.END, core.wid, core.dev
 classes = []
@@ -684,7 +688,12 @@ if a.story:
                 vals = list(bm.lift.values())
                 bm.lift = dict(zip(_r.Random(int(os.environ.get("RAND_SEED", 7))).sample(bm.all_pairs, len(vals)), vals))
             models.append(bm)
+if a.hmm:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v5"))
+    import hmm as _hmm
+    models.append(_hmm.HMM.load(a.hmm, wid))
 learn_secs = time.time() - t_learn
+RUN.event("learned", seconds=round(learn_secs, 1), components=len(models), bindings=sum(m.bindings for m in models))
 t1 = time.time()
 
 # Admission gate: every added component's next-token distribution must sum
@@ -727,7 +736,16 @@ evalr = {"select": range(1000, 3000), "confirm": range(3000, 7000), "confirm2": 
          "confirm4": range(11000, len(dev))}[a.split]  # data-ts-c4 only (validation stories 2000-2999), reserved for v4
 cls = {i: [m.probs(dev[i]) for m in classes] for i in list(fit) + list(evalr)}
 t_inf = time.time()
-extra = {i: [m.probs_ctx(dev[i], i) if getattr(m, "story", False) else m.probs(dev[i]) for m in models] for i in list(fit) + list(evalr)}
+extra = {}
+_rows = list(fit) + list(evalr)
+for _k, i in enumerate(_rows):
+    extra[i] = [m.probs_ctx(dev[i], i) if getattr(m, "story", False) else m.probs(dev[i]) for m in models]
+    if _k % 100 == 99 or _k == len(_rows) - 1:
+        _el = time.time() - t_inf
+        RUN.status(stage="scoring development rows", done=_k + 1, of=len(_rows), seconds=round(_el, 1),
+                   eta_seconds=round(_el / (_k + 1) * (len(_rows) - _k - 1), 1))
+        if _k % 500 == 499:
+            RUN.event("scoring", done=_k + 1, of=len(_rows))
 inf_tokens = sum(len(dev[i]) + 1 for i in list(fit) + list(evalr))
 ms_per_token = 1000 * (time.time() - t_inf) / inf_tokens
 comps = {i: [kn[i]] + cls[i] + extra[i] for i in list(fit) + list(evalr)}
@@ -753,6 +771,8 @@ for i in evalr:
             e[0] += b
             e[1] += 1
 res = " ".join(f"{k} {B[k][0] / B[k][1]:.4f}" for k in ("all", "0-1", "2-4", "5+"))
+RUN.event("result", split=a.split, **{f"bits {k}": round(B[k][0] / B[k][1], 4) for k in ("all", "0-1", "2-4", "5+")})
+RUN.status(stage="done", split=a.split, result=res)
 if a.dump:  # the frozen full model's probabilities, for selection against it (v4/run_select2.py)
     with open(a.dump, "w") as f_:
         for i in evalr:
@@ -765,3 +785,4 @@ if util:
     for tm in templates:
         g, c, u = util[tm]
         print(f"    {tm[0]}{tm[1]}: held-out gain {g:+.4f}, cost {c:.4f}, utility {u:+.4f}")
+RUN.event("end")

@@ -1,0 +1,12 @@
+data-ts n=10000: HMM with 256 class-initialised states + 1 end state, 10 Baum-Welch iterations
+  iteration 1: train 5.6341 bits, dev 0-999 6.2656 bits (45s)
+  iteration 2: train 5.6338 bits, dev 0-999 6.2600 bits (56s)
+  iteration 3: train 5.6299 bits, dev 0-999 6.2495 bits (58s)
+  iteration 4: train 5.6178 bits, dev 0-999 6.2363 bits (51s)
+  iteration 5: train 5.5999 bits, dev 0-999 6.2250 bits (63s)
+  iteration 6: train 5.5791 bits, dev 0-999 6.2131 bits (49s)
+  iteration 7: train 5.5567 bits, dev 0-999 6.2001 bits (63s)
+  iteration 8: train 5.5354 bits, dev 0-999 6.1874 bits (51s)
+  iteration 9: train 5.5148 bits, dev 0-999 6.1757 bits (50s)
+  iteration 10: train 5.4942 bits, dev 0-999 6.1616 bits (53s)
+saved /private/tmp/claude-501/-Users-christopherhay-chris-source-esoteric/e582f588-e4b2-49e7-8b57-fe4a5ed4c7ee/scratchpad/hmm-10000.npz

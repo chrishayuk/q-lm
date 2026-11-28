@@ -136,7 +136,7 @@ if CHECK:
             sent = ids[:t]
             comps = [kn_dist(sent)] + [class_dist(cm, sent) for cm in classes]
             for m in models:
-                comps.append(story_dist(m, story_ctx + sent) if getattr(m, "story", False) else key_dist(m, sent))
+                comps.append(story_dist(m, story_ctx + sent) if getattr(m, "story", False) else (m.full_dist(sent) if hasattr(m, "full_dist") else key_dist(m, sent)))
             for j, c in enumerate(comps):
                 ref = sc[j][t]
                 if ref > 1e-11:
@@ -173,7 +173,7 @@ for TOP_P in TOP_PS:
                 while len(sent) < 40:
                     comps = [kn_dist(sent)] + [class_dist(cm, sent) for cm in classes]
                     for m in models:
-                        comps.append(story_dist(m, ctx + sent) if getattr(m, "story", False) else key_dist(m, sent))
+                        comps.append(story_dist(m, ctx + sent) if getattr(m, "story", False) else (m.full_dist(sent) if hasattr(m, "full_dist") else key_dist(m, sent)))
                     for c in comps:
                         assert abs(c.sum() - 1) < 1e-6, f"a component does not sum to 1 ({c.sum()})"
                     p = sum(w * c for w, c in zip(W[bucket(len(sent))], comps))

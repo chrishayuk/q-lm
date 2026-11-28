@@ -1,0 +1,9 @@
+  native iteration 5: train 5.3763 bits, dev 0-999 6.0800 bits (3.5s)
+  native iteration 10: train 5.2994 bits, dev 0-999 6.0469 bits (3.6s)
+  native iteration 15: train 5.2351 bits, dev 0-999 6.0103 bits (4.3s)
+  native iteration 20: train 5.1750 bits, dev 0-999 5.9753 bits (4.4s)
+  native iteration 25: train 5.1261 bits, dev 0-999 5.9487 bits (3.9s)
+  native iteration 30: train 5.1004 bits, dev 0-999 5.9478 bits (4.4s)
+  native iteration 35: train 5.0794 bits, dev 0-999 5.9460 bits (4.1s)
+  native iteration 40: train 5.0604 bits, dev 0-999 5.9397 bits (4.2s)
+saved /private/tmp/claude-501/-Users-christopherhay-chris-source-esoteric/e582f588-e4b2-49e7-8b57-fe4a5ed4c7ee/scratchpad/hmm-10000-50.npz

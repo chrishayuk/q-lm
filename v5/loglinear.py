@@ -28,7 +28,7 @@ NB = 7
 
 
 def comps_at(sent):
-    cs = [G["kn_dist"](sent)] + [G["class_dist"](cm, sent) for cm in classes] + [G["key_dist"](m, sent) for m in models]
+    cs = [G["kn_dist"](sent)] + [G["class_dist"](cm, sent) for cm in classes] + [m.full_dist(sent) if hasattr(m, "full_dist") else G["key_dist"](m, sent) for m in models]
     return np.log(np.maximum(np.stack(cs), 1e-300)).astype(np.float32)  # J x (V + 1)
 
 
