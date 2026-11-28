@@ -1,0 +1,11 @@
+  native iteration 5: train 5.6958 bits, dev 0-999 5.4993 bits (17.1s)
+  native iteration 10: train 5.5705 bits, dev 0-999 5.3833 bits (18.7s)
+  native iteration 15: train 5.4265 bits, dev 0-999 5.2786 bits (19.5s)
+  native iteration 20: train 5.3519 bits, dev 0-999 5.2180 bits (19.3s)
+  native iteration 25: train 5.2998 bits, dev 0-999 5.1725 bits (24.1s)
+  native iteration 30: train 5.2538 bits, dev 0-999 5.1276 bits (15.3s)
+  native iteration 35: train 5.2189 bits, dev 0-999 5.0929 bits (15.3s)
+  native iteration 40: train 5.1937 bits, dev 0-999 5.0759 bits (16.4s)
+  native iteration 45: train 5.1749 bits, dev 0-999 5.0639 bits (16.3s)
+  native iteration 50: train 5.1582 bits, dev 0-999 5.0513 bits (15.8s)
+saved data-ts/hmm-100000-50.npz
