@@ -36,7 +36,24 @@ Plan: `docs/qlm-block-001-plan.md`, revisions 1 and 2. Sentence-level (no story 
 negative at position 0, 1 at positions 1 and 2, 12 to 15 at positions 3 to 5, and 6 in 5+.
 - Negative weights alone are not useful suppression; correlated components can produce
   them.
-- The held-out score is **pending**. S1+S4a is **pending**.
+
+**Held-out result** (`docs/tables/block-001-s0-s4a-10k.txt`):
+
+| arm | all | 0–1 | 2–4 | 5+ |
+|---|---:|---:|---:|---:|
+| S0, mixture | 4.9595 | 5.5915 | 4.9559 | 4.8019 |
+| S0+S4a, signed log-linear | 4.9630 | 5.6031 | 4.9644 | 4.8014 |
+
+- **Signed component-level decoding alone does not help:** +0.0034 overall, worse at
+  sentence starts, and neutral at positions 5 and beyond (−0.0005).
+- The weights fit the fit split better and do not carry over, which suggests mild
+  overfitting: 161 unregularised weights on 1,000 sentences.
+- **The weakness is not mainly how the existing components are combined.** The gap needs
+  new representations (as S1 adds), not a better combiner.
+- **S4b (feature-level maximum entropy) is not tested by this.** There, individual features
+  argue for or against specific tokens.
+- The native signed decoder (engine DESIGN) is deferred unless S1+S4a or S4b shows a gain.
+- S1+S4a is **pending**.
 
 ## Still to run
 
