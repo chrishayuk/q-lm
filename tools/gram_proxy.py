@@ -17,6 +17,8 @@ Reported per file:
 - results are given by length band.
 
 `--dev K` adds K real held-out sentences (development 1000 onward) as a reference.
+`--positions` adds per-position drift: the judge's bits for the word at each position, and how
+many sequences reach it (early termination would otherwise flatter later positions).
 
 Inputs: generate.py outputs ("## story k" sections; each sentence split on . ! ?) or plain
 sample files (one sentence per line, as transformer/train.py writes).
@@ -60,7 +62,11 @@ def sentences(path):
     return [l.strip() for l in text.split("\n") if l.strip()]
 
 
-def bits(words):
+POSITIONS = "--positions" in sys.argv  # per-position drift: judge bits at each position, with survivors
+per_pos = {}
+
+
+def bits(words, key=None):
     ids = [BOS] + [index.get(w, PAD) for w in words] + [EOS]
     if PAD in ids[1:-1]:
         return None
@@ -69,7 +75,13 @@ def bits(words):
         lg[:, PAD] = float("-inf")
         lg[:, BOS] = float("-inf")
         lp = torch.log_softmax(lg, -1)
-    return -sum(lp[t, y].item() for t, y in enumerate(ids[1:])) / len(ids[1:]) / math.log(2)
+    tb = [-lp[t, y].item() / math.log(2) for t, y in enumerate(ids[1:])]
+    if key is not None:
+        for t, b in enumerate(tb[:-1]):  # word positions (the final END is not a position)
+            e = per_pos.setdefault(key, {}).setdefault(min(t, 20), [0.0, 0])
+            e[0] += b
+            e[1] += 1
+    return sum(tb) / len(tb)
 
 
 def stopped_at_cap(path):
@@ -88,7 +100,7 @@ def diversity(ss):
     return len(sent) / max(len(ss), 1), len(set(bigrams)) / max(len(bigrams), 1)
 
 
-files = [a for a in sys.argv[2:] if a != "--dev" and not (sys.argv[sys.argv.index(a) - 1] == "--dev" if a in sys.argv[1:] else False)]
+files = [a for a in sys.argv[2:] if a not in ("--dev", "--positions") and not (sys.argv[sys.argv.index(a) - 1] == "--dev" if a in sys.argv[1:] else False)]
 sets = [(f.split("/")[-1], [s.split() for s in sentences(f)], stopped_at_cap(f)) for f in files if not f.isdigit()]
 if "--dev" in sys.argv:
     k = int(sys.argv[sys.argv.index("--dev") + 1])
@@ -98,7 +110,7 @@ band = lambda n: "1-5" if n <= 5 else "6-10" if n <= 10 else "11-20" if n <= 20 
 print("set | sentences | stopped at the cap | unscorable | mean words | proxy bits/token: per-sentence mean, token-weighted, median | distinct sentences, distinct bigrams | by length band (per-sentence mean, count)")
 for name, ss, cap in sets:
     capt = str(cap) if cap is not None else f"{sum(len(s) >= 40 for s in ss)} (guessed: 40+ tokens; no sidecar)"
-    scored = [(s, bits(s)) for s in ss]
+    scored = [(s, bits(s, name if POSITIONS else None)) for s in ss]
     b = [x for _, x in scored if x is not None]
     uns = sum(x is None for _, x in scored)
     ds, db = diversity(ss)
@@ -113,3 +125,13 @@ for name, ss, cap in sets:
             bands.setdefault(band(len(s)), []).append(x)
     bt = "; ".join(f"{k_}: {sum(v) / len(v):.2f} ({len(v)})" for k_, v in sorted(bands.items(), key=lambda kv: int(kv[0].split("-")[0].rstrip("+"))))
     print(f"{name} | {len(ss)} | {capt} | {uns} | {sum(map(len, ss)) / len(ss):.1f} | {sum(b) / len(b):.3f}, {tw:.3f}, {sb[len(sb) // 2]:.3f} | {ds:.2f}, {db:.2f} | {bt}")
+if POSITIONS:
+    print("\nper-position drift: judge bits for the word at each position (positions 20+ pooled), over the sequences that reach it (survivors)")
+    names = list(per_pos)
+    print("position | " + " | ".join(f"{n} (bits, survivors)" for n in names))
+    for t in range(21):
+        row = []
+        for n in names:
+            e = per_pos[n].get(t)
+            row.append(f"{e[0] / e[1]:.2f} ({e[1]})" if e else "-")
+        print(f"{t if t < 20 else '20+'} | " + " | ".join(row))
