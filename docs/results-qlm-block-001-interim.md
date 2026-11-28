@@ -103,3 +103,32 @@ same word's role distributions across contexts), the grammar probes, and 100,000
   ("one day , he saw a boy .", "the stone was overjoyed !").
 - Blind reading and larger samples are still to come. Both are far from real sentences
   (3.54) and from the 1-layer transformer at 100,000 (4.65).
+
+## Correction: the generation improvement does not replicate (1,000 sequences)
+
+**Setup.**
+- 1,000 sequences per model, seed 1, at 10,000 sentences.
+- Each sequence is scored whole, ended by the model's END or the cap, using the termination
+  sidecar.
+- Sampler parity passes for all three.
+- Table: `docs/tables/block-001-gen1k-10k.txt`.
+
+| model | top-p 1.0: per-sentence mean | token-weighted | top-p 0.9: per-sentence mean | token-weighted |
+|---|---:|---:|---:|---:|
+| S0 | 6.407 | 6.765 | 5.373 | 5.618 |
+| S1-static | 6.421 | 6.794 | 5.410 | 5.654 |
+| S1 | 6.498 | 6.840 | 5.446 | 5.752 |
+| Llama, 4 layers, 10,000 (300 sequences) | 6.180 | 6.300 | | |
+
+- **S1 does not generate better sentences than S0, or than S1-static.** The three are within
+  about 0.1 bits of each other, with S1 last at both settings.
+- **The per-position drift profiles do not separate either:** all three rise from about
+  5.5 bits at the first word to about 8 by position 15.
+- **The earlier generation result above is withdrawn.** The table with S1 at 6.110 and S0 at
+  6.545 came from about 65 sentences per cell, split on punctuation rather than ended by the
+  model, and it is noise. The claims that S1 improved generation and met the first milestone
+  were wrong.
+- **What stands:** S1's gain in prediction (0.014 bits over the same-capacity static control
+  at 10,000) is real. But at this size it does not change what the model generates. Under
+  the decision rule set before these runs, prediction gained and generation did not.
+- 100,000 sentences (HMM dev 5.05 against 5.94 at 10,000) is still to be measured.

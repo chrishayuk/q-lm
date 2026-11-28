@@ -1,0 +1,26 @@
+n=10000 arm=V buckets split=select | all 4.9558 0-1 5.5927 2-4 4.9520 5+ 4.7971 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 1140036 (14 MB at 12 bytes each) | learn 6s | 0.082 ms/token for the added components | gate: worst |sum - 1| 2.6e-13 over 14 prefixes | 89s
+parity 5-gram: worst relative difference 0.0e+00
+parity class0: worst relative difference 0.0e+00
+parity class1: worst relative difference 0.0e+00
+parity class2: worst relative difference 0.0e+00
+parity class3: worst relative difference 0.0e+00
+parity class4: worst relative difference 0.0e+00
+parity Model('w', 2): worst relative difference 0.0e+00
+parity Model('w', 3): worst relative difference 0.0e+00
+parity Model('w', 4): worst relative difference 0.0e+00
+parity Model('w', 5): worst relative difference 0.0e+00
+parity Model('w', 6): worst relative difference 0.0e+00
+parity Model('w', 7): worst relative difference 0.0e+00
+parity Model('w', 8): worst relative difference 0.0e+00
+parity Model('c', 2): worst relative difference 0.0e+00
+parity Model('c', 3): worst relative difference 0.0e+00
+parity Model('c', 4): worst relative difference 0.0e+00
+parity Model('c', 5): worst relative difference 0.0e+00
+parity Model('c', 6): worst relative difference 0.0e+00
+parity Model('c', 7): worst relative difference 0.0e+00
+parity Model('cw', 2): worst relative difference 0.0e+00
+parity Model('cw', 3): worst relative difference 0.0e+00
+parity Model('cw', 4): worst relative difference 0.0e+00
+parity Model('cw', 5): worst relative difference 0.0e+00
+parity Model('cw', 6): worst relative difference 0.0e+00
+PARITY OK
