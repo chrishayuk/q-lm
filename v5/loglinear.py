@@ -34,6 +34,7 @@ DENSE = "--dense" in _a  # the dense Python reference path (materialises positio
 if DENSE:
     _a.remove("--dense")
 S3_ARG = _take("--s3", "")             # S3.0 rules: comma-separated, or random:N:SEED (the S3-random control)
+S3_SMOOTH = _take("--s3-smooth", "const")
 S3_ADD = "--s3-additive" in _a          # the S3-additive control: each rule's parts as separate features
 if S3_ADD:
     _a.remove("--s3-additive")
@@ -65,6 +66,7 @@ if BLOCK:
 s3obj, S3_RULES = None, []
 if S3_ARG:
     import hmm as _hmm, s3 as _s3
+    _s3.SMOOTH = S3_SMOOTH
     assert BLOCK == "multi", "S3 reads S2-multi's node state"
     if S3_ARG.startswith("random:"):
         _n, _seed = map(int, S3_ARG.split(":")[1:])

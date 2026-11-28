@@ -29,6 +29,7 @@ def take(flag, default=None):
 
 
 WEIGHTS = take("--weights")
+SMOOTH = take("--s3-smooth", "const")
 PARITY = "--parity" in args
 if PARITY:
     args.remove("--parity")
@@ -40,6 +41,7 @@ G = {"__name__": "s3select", "__file__": os.path.join(here, "..", "v2", "generat
 exec(compile(src[: src.index("if CHECK:\n    # Parity")], "generate.py", "exec"), G)
 sys.path.insert(0, here)
 import descriptors, hmm as _hmm, qlm, s2joint, s3 as _s3  # noqa: E402
+_s3.SMOOTH = SMOOTH
 
 dev, wid, END, V, bucket = G["g"]["dev"], G["wid"], G["END"], G["V"], G["bucket"]
 enc = G["g"]["enc"]

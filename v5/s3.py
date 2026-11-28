@@ -52,6 +52,13 @@ RULES = {
 CANDIDATES = [r for r in RULES if RULES[r][1]]
 
 
+SMOOTH = "const"  # "const": BETA for every key (S2's form); "wb": Witten-Bell, beta = the key's distinct successors
+
+
+def _beta(ys):
+    return float(len(ys)) if SMOOTH == "wb" else BETA
+
+
 class S3:
     def __init__(self, enc, V, hard, hmm, rules, C1, N1, U, log=print):
         self.V1, self.END, self.START = V + 1, V, V + 1
@@ -187,16 +194,17 @@ class S3:
             if hit is None:
                 continue
             ys, cs, nk = hit
-            cst += w * np.log(BETA / (nk + BETA))
-            parts.append((w, ys, cs, nk))
+            bt = _beta(ys)
+            cst += w * np.log(bt / (nk + bt))
+            parts.append((w, ys, cs, nk, bt))
         supp = np.unique(np.concatenate([p[1] for p in parts])) if parts else np.zeros(0, np.int64)
         if not len(supp):
             return (float(cst), -1, -1, None, None, supp, np.zeros(0))
         pav = np.array([pa(y) for y in supp])
         vals = np.full(len(supp), cst)
-        for w, ys, cs, nk in parts:
+        for w, ys, cs, nk, bt in parts:
             idx = np.searchsorted(supp, ys)
-            vals[idx] += w * (np.log((cs + BETA * pav[idx]) / (nk + BETA)) - np.log(pav[idx]) - np.log(BETA / (nk + BETA)))
+            vals[idx] += w * (np.log((cs + bt * pav[idx]) / (nk + bt)) - np.log(pav[idx]) - np.log(bt / (nk + bt)))
         return (float(cst), -1, -1, None, None, supp.astype(np.int64), vals)
 
     def dense(self, r, st):
@@ -215,7 +223,8 @@ class S3:
             ys, cs, nk = hit
             c = np.zeros(self.V1)
             c[ys] = cs
-            f += w * (np.log((c + BETA * pa) / (nk + BETA)) - np.log(pa))
+            bt = _beta(ys)
+            f += w * (np.log((c + bt * pa) / (nk + bt)) - np.log(pa))
         return f
 
 
