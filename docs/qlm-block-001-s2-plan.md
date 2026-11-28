@@ -214,3 +214,8 @@ Both are parity-tested against `v4/wgraph.py`, extended the same way.
 
 **Added arm (after S1+S4a's result at 10,000):** S1+S4a at 100,000. The HMM roles join the state
 as a decoder feature (its log-probability), beside the reads arms.
+
+**Added control (S2J-cur, after the fit-split numbers, before any held-out result):** the block's
+current-word feature log P(y | a) with no reads. At positions 0 and 1 there are no earlier nodes,
+yet every reads arm improved there identically, so that part comes from the current-word
+feature. S2J-cur isolates what the reads add.

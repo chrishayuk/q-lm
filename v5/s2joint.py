@@ -12,7 +12,8 @@ The decoder (v5/loglinear.py) reads the state as evidence features over every ne
 Both join S0's components' log-probabilities in one signed log-linear decoder.
 
 Controls (dist4, randmass) select reads by position or at random (v5/s2.py's rules), inside
-the same decoder. The relevance R and the counts P(y | a, b), P(y | a) are S2.0's
+the same decoder. cur: the current-word feature only, with no reads (it isolates the reads'
+contribution from the extra current-word evidence). The relevance R and the counts P(y | a, b), P(y | a) are S2.0's
 (cross-fitted relevance, v5/s2.py).
 """
 import math, os, sys
@@ -30,10 +31,11 @@ class Block:
     def __init__(self, enc, V, arm, cls, p_uni, wid, log=print):
         import qlm
         self.arm, self.V1, self.END = arm, V + 1, V
-        mode = {"identity": "identity", "class": "class", "dist4": "dist4", "randmass": "randmass"}[arm]
+        mode = {"identity": "identity", "class": "class", "dist4": "dist4", "randmass": "randmass", "cur": "identity"}[arm]
         self.s2 = _s2.S2(enc, V, mode, cls=cls, p_uni=p_uni, wid=wid, log=log)
         self.U = np.array([p_uni(y) for y in range(self.V1)])
         self.native = arm in ("identity", "class")
+        self.no_reads = arm == "cur"  # control: the block's current-word feature only, no reads
         if self.native:
             v = "w" if arm == "identity" else "c"
             lift = qlm.LiftTable({(a, k): 1.0 + r for (a, k), r in self.s2.R.items() if a >= 0})
@@ -42,6 +44,8 @@ class Block:
     def reads(self, prefix):
         """(a, [(alpha, b)]) at the end of a sentence prefix (word ids)."""
         a = prefix[-1] if prefix else _s2.START
+        if self.no_reads:
+            return a, []
         if not self.native:
             return self.s2._reads(list(prefix))
         if len(prefix) < 2:
