@@ -49,6 +49,7 @@ ap.add_argument("--lam", type=float, default=1.0)
 ap.add_argument("--buckets", action="store_true", help="mixture weights per position bucket")
 ap.add_argument("--keys", default="", help="for arm R or V: comma-separated templates, e.g. w2,w3,c2")
 ap.add_argument("--run", default="", help="a watchable run directory (events.jsonl, status.json; see v2/runlog.py)")
+ap.add_argument("--s2", default="", help="QLM-BLOCK-001 S2.0: identity, class, dist or random (v5/s2.py)")
 ap.add_argument("--hmm", default="", help="QLM-BLOCK-001 S1: a saved HMM (v5/hmm.py) added as a sentence-level component")
 ap.add_argument("--dump", default="", help="QLM-WORKING-GRAPH-001 rev 2: write the mixture's probability of every evaluated token (row, position, probability)")
 ap.add_argument("--story", default="", help="QLM-TINYSTORIES-V3-001: comma-separated story-local components: cache, bicache, tricache, rcache95, rcache99")
@@ -688,6 +689,11 @@ if a.story:
                 vals = list(bm.lift.values())
                 bm.lift = dict(zip(_r.Random(int(os.environ.get("RAND_SEED", 7))).sample(bm.all_pairs, len(vals)), vals))
             models.append(bm)
+if a.s2:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v5"))
+    import s2 as _s2
+    _b0 = Model(None, enc)
+    models.append(_s2.S2(enc, V, a.s2, cls=classes[0].hard, p_uni=_b0.p_uni, wid=wid))
 if a.hmm:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v5"))
     import hmm as _hmm
