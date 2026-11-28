@@ -1,0 +1,1 @@
+n=100000 arm=V buckets split=select | all 4.0238 0-1 5.1317 2-4 3.8929 5+ 3.7942 | keys: w2, w3, w4, w5, w6, w7, w8, c2, c3, c4, c5, c6, c7, cw2, cw3, cw4, cw5, cw6 | stored bindings 7237288 (87 MB at 12 bytes each) | learn 33s | 0.073 ms/token for the added c

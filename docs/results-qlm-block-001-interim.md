@@ -132,3 +132,46 @@ same word's role distributions across contexts), the grammar probes, and 100,000
   at 10,000) is real. But at this size it does not change what the model generates. Under
   the decision rule set before these runs, prediction gained and generation did not.
 - 100,000 sentences (HMM dev 5.05 against 5.94 at 10,000) is still to be measured.
+
+## 100,000 sentences: weak scaling, and the static control matches on generation
+
+**The HMM at 100,000:** 50 native iterations from the same class-initialised start; dev 0–999
+fell from 5.499 to 5.051 bits (against 5.940 at 10,000).
+`docs/tables/block-001-s1-hmm-100k-native.txt`.
+
+**Prediction, select split:**
+
+| arm | 10,000 | 100,000 |
+|---|---:|---:|
+| S0 | 4.9595 | 4.0236 |
+| S1-static | 4.9558 | 4.0238 |
+| S1 | 4.9417 | 4.0210 |
+| S1 − S1-static | −0.0141 | **−0.0028** |
+
+**Generation:** 1,000 sequences each, seed 1, scored whole; sampler parity passes for all
+three. `docs/tables/block-001-gen1k-100k.txt`.
+
+| model | top-p 1.0: mean, token-weighted | top-p 0.9: mean, token-weighted |
+|---|---:|---:|
+| S0 | 5.694, 6.038 | 4.559, 4.774 |
+| S1-static | 5.483, 5.816 | 4.535, 4.750 |
+| S1 | 5.615, 5.913 | 4.503, 4.734 |
+| Llama, 1 layer, 100,000 (unrestricted) | 4.649, 4.762 | |
+| Llama, 4 layers, 100,000 (unrestricted) | 4.187, 4.236 | |
+
+**Against the decision rules set before these runs:**
+- **Weak scaling.** S1's prediction gain over the same-capacity static control shrinks from
+  0.014 to 0.003, although the HMM itself is much better.
+- **The static control performs as well on generation.** It is best unrestricted. S1 is best
+  at top-p 0.9 by 0.03. The orderings disagree, and the differences are within noise.
+- All three improve with data together (about 0.7 bits from 10,000), and all stay well
+  above the 1-layer transformer at matched (unrestricted) sampling.
+
+**Reading.** As one more predictor in the mixture, the HMM's contextual roles do not account
+for the transformer's sentence construction, and their small prediction gain fades with data.
+Two explanations remain:
+- the roles are weak representations (a first-order HMM, one state per token);
+- or roles pay off only as intermediate representations consumed by addressing and
+  transformation (S2 and S3), which this does not test.
+
+**Next:** a check of what the states represent, before S2.
