@@ -17,6 +17,7 @@ sys.path.insert(0, here)
 import core, s2joint  # noqa: E402
 
 d, n, arm, seqf, tokf = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+s2joint.EMBED = sys.argv[6] if len(sys.argv) > 6 else None  # the emb arms' embedding .npz
 core.setup(d, n)
 hard, C, _ = core.learn(np.arange(core.V), 256, 1)
 uni = collections.Counter(w for s in core.enc for w in s + [core.END])

@@ -38,6 +38,7 @@ S3_SMOOTH = _take("--s3-smooth", "const")
 S3_ADD = "--s3-additive" in _a          # the S3-additive control: each rule's parts as separate features
 if S3_ADD:
     _a.remove("--s3-additive")
+EMBED = _take("--embed", "")           # QLM-EMBED-001: the embedding .npz for the emb arms
 BLOCK = _take("--block", "")            # S2-joint: identity, class, dist4 or randmass
 GEN = int(_take("--generate", "0"))     # after fitting, sample this many sequences
 GEN_TOPP = [float(x) for x in _take("--gen-top-p", "1.0,0.9").split(",")]
@@ -60,6 +61,7 @@ block = None
 if BLOCK:
     sys.path.insert(0, here)
     import s2joint
+    s2joint.EMBED = EMBED or None
     _b0 = G["g"]["Model"](None, G["g"]["enc"])
     block = s2joint.Block(G["g"]["enc"], V, BLOCK, classes[0].hard, _b0.p_uni, wid)
     block.check_native([[wid[w] for w in s] for s in dev[1000:1200]])

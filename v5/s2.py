@@ -35,7 +35,7 @@ START = -1
 class S2:
     story = False
 
-    def __init__(self, enc, V, mode, cls=None, p_uni=None, wid=None, log=print, address="word"):
+    def __init__(self, enc, V, mode, cls=None, p_uni=None, wid=None, log=print, address="word", keep_gains=False):
         self.V1, self.END, self.mode, self.wid = V + 1, V, mode, wid
         self.cls = cls
         self.p_uni = p_uni
@@ -65,6 +65,8 @@ class S2:
                         G[self.qkey(a, k)] += math.log2(pab / pa)
                         M[self.qkey(a, k)] += 1
         self.R = {key: G[key] / m for key, m in M.items() if m >= MIN_N and G[key] > 0}
+        if keep_gains:  # the raw cross-fitted table, for learned (e.g. bilinear) relevance (QLM-EMBED-001 E2a)
+            self.G_raw, self.M_raw = G, M
         self.mean_r = sum(self.R.values()) / max(len(self.R), 1)  # randmass: the identity arm's mean relevance
         # 3. final decoder counts on all
         self.C1, self.N1, self.C2, self.N2 = self._count(enc)

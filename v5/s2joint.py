@@ -27,10 +27,24 @@ import s2 as _s2
 BUDGET = 4
 
 
+EMBED = None  # the embedding .npz for the emb arms
+
+
 class Block:
     def __init__(self, enc, V, arm, cls, p_uni, wid, log=print):
         import qlm
         self.arm, self.V1, self.END = arm, V + 1, V
+        if arm.startswith("emb"):  # QLM-EMBED-001 E2a: bilinear feature-addressed head (Python path); EMBED = the .npz
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v6"))
+            import embaddr
+            E = np.load(EMBED)["matrix"]
+            if arm == "embrandom":  # control: random embeddings of the same shape and scale
+                E = np.random.default_rng(0).normal(0, E.std(), E.shape)
+            self.arm, self.V1, self.END = arm, V + 1, V
+            self.s2 = embaddr.EmbAddr(enc, V, E, cls=cls, p_uni=p_uni, wid=wid, log=log)
+            self.U = np.array([p_uni(y) for y in range(self.V1)])
+            self.native, self.multi, self.no_reads = False, False, False
+            return
         mode = {"identity": "identity", "class": "class", "dist4": "dist4", "randmass": "randmass", "cur": "identity",
                 "multi": "identity", "classaddr": "identity"}[arm]
         self.s2 = _s2.S2(enc, V, mode, cls=cls, p_uni=p_uni, wid=wid, log=log)
