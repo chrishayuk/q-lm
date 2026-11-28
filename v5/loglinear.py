@@ -100,14 +100,14 @@ if not DENSE:
         RUN.event("bucket fitted", bucket=b, newton_steps=len(log), seconds=round(time.time() - tb, 1),
                   fit_bits=round(-log[-1]["ll_per_position"] / math.log(2), 4) if log else None, negative_weights=int((w and sum(x < 0 for x in w)) or 0))
         last = log[-1] if log else {"ll_per_position": float("nan"), "grad_norm": float("nan")}
-        print(f"  bucket {b}: {len(log)} Newton steps, fit {-last['ll_per_position'] / math.log(2):.4f} bits; gradient norm {last['grad_norm']:.1e}; "
+        print(f"  bucket {b}: {len(log)} Newton steps, fit {-last['ll_per_position'] / math.log(2):.4f} bits; gradient norm {last['grad_norm']:.1e}; KKT residual {last.get('kkt', float('nan')):.1e}; "
               f"negative weights {int((W[b] < 0).sum())} of {J} (most negative {W[b].min():+.3f}, largest {W[b].max():+.3f})")
 
     def dist_at(prefix, b):
         return np.asarray(dec.distribution(bld.features(prefix), list(W[b])))
 
     tot_ll, n, by = 0.0, 0, {}
-    ent_dec, ent_mix, n_mix = 0.0, 0.0, 0
+    ent_dec, ent_mix, n_mix, ent_dec_s = 0.0, 0.0, 0, 0.0  # ent_dec_s: the decoder on the mixture's sample positions
     J0 = 1 + len(classes) + len(models)  # the mixture's own components (the block's features are not mixture components)
     Wmix = G["W"]
     te = time.time()
@@ -122,8 +122,10 @@ if not DENSE:
         for t, y in enumerate(ids):
             pv = dist_at(ids[:t], bucket(t))
             lp = math.log(max(pv[y], 1e-300))
-            ent_dec += float(-(pv * np.log2(np.maximum(pv, 1e-300))).sum())
-            if i < 1300:  # the mixture's entropy on a sample (300 sentences): each component's own distribution, mixed
+            h_dec = float(-(pv * np.log2(np.maximum(pv, 1e-300))).sum())
+            ent_dec += h_dec
+            if i < 1300:
+                ent_dec_s += h_dec  # the mixture's entropy on a sample (300 sentences): each component's own distribution, mixed
                 fs = bld.features(ids[:t])
                 pm = sum(Wmix[bucket(t)][j] * np.asarray(dec.distribution(fs, [1.0 if k == j else 0.0 for k in range(J)])) for j in range(J0))
                 ent_mix += float(-(pm * np.log2(np.maximum(pm, 1e-300))).sum())
@@ -135,7 +137,9 @@ if not DENSE:
             e[1] += 1
             n += 1
     RUN.event("select split scored", tokens=n, bits=round(tot_ll / n, 4), entropy_bits=round(ent_dec / n, 4), **{f"bits {k}": round(v[0] / v[1], 4) for k, v in by.items()})
-    print(f"output entropy (mean bits): decoder {ent_dec / n:.4f}; the components' mixture {ent_mix / max(n_mix, 1):.4f} (on {n_mix} tokens, development 1000-1299)")
+    print(f"output entropy (mean bits), on the same {n_mix} positions (development 1000-1299): decoder {ent_dec_s / max(n_mix, 1):.4f}, "
+          f"the components' mixture {ent_mix / max(n_mix, 1):.4f}; decoder over all {n} positions {ent_dec / n:.4f}")
+    RUN.event("entropy", positions=n_mix, decoder=round(ent_dec_s / max(n_mix, 1), 4), mixture=round(ent_mix / max(n_mix, 1), 4))
     print(f"select split, {n} tokens: signed log-linear (native) {tot_ll / n:.4f}; "
           + "; ".join(f"{k}: {v[0] / v[1]:.4f}" for k, v in sorted(by.items())) + f"; {time.time() - t0:.0f}s")
 else:
