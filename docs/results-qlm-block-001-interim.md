@@ -59,3 +59,47 @@ negative at position 0, 1 at positions 1 and 2, 12 to 15 at positions 3 to 5, an
 
 S2 (local addressing), S3 (transformation), the contextual-representation criterion (the
 same word's role distributions across contexts), the grammar probes, and 100,000 sentences.
+
+## Generated sentences (the primary milestone's first measure)
+
+**Setup.** Free sentences, sentence-level at 10,000 sentences, from S0 and S1.
+- 60 samples each (some contain more than one sentence) from an empty prefix, at top-p 1.0
+  and 0.9, with the same seeds.
+- Sampler parity passes for both (`docs/stories/block-sent-10k-*-parity.txt`), the HMM
+  included (worst difference 0.0).
+- **Scored by the generated sentence quality proxy** (`tools/gram_proxy.py`): mean bits per
+  token under the sentence-level Llama trained on 100,000 sentences, an independent judge.
+  It measures typicality, not grammaticality.
+- The Llama reference samples were also unrestricted, from an empty sentence, so the top-p
+  1.0 rows compare with them.
+
+| sentences (top-p 1.0 unless noted) | count | mean words | proxy bits/token, mean | median |
+|---|---:|---:|---:|---:|
+| real held-out (dev 1000–1299) | 300 | 14.0 | 3.538 | 3.528 |
+| Llama, 4 layers, 100,000 (the judge's own samples) | 300 | 13.2 | 4.187 | 4.161 |
+| Llama, 1 layer, 100,000 | 300 | 13.0 | 4.649 | 4.702 |
+| Llama, 4 layers, 10,000 (same data as S0 and S1) | 300 | 12.0 | 6.180 | 6.381 |
+| **S1, 10,000** | 65 | 10.8 | **6.110** | 6.114 |
+| S0, 10,000 | 68 | 12.5 | 6.545 | 6.595 |
+| S1, 10,000, top-p 0.9 | 61 | 13.9 | 5.346 | 5.628 |
+| S0, 10,000, top-p 0.9 | 65 | 13.1 | 5.425 | 5.455 |
+
+**By length (top-p 1.0, proxy bits per token):**
+
+| words | S0 | S1 | Llama, 10,000 |
+|---|---:|---:|---:|
+| 1–5 | 5.54 | 6.06 | 5.21 |
+| 6–10 | 6.00 | 5.87 | 5.98 |
+| 11–20 | 7.05 | 6.26 | 6.41 |
+| 21+ | 8.09 | 6.70 | 6.43 |
+
+**Reading:**
+- S1's generated sentences are more typical than S0's, mostly in longer sentences. They are
+  about as typical as the same-data 4-layer transformer's.
+- **Qualifications:** about 65 sentences per cell; S1's sentences are shorter on average (a
+  partial confound, which the bands only partly control); the measure is typicality, not
+  grammar.
+- By eye, both still produce many broken sentences. S1 has more short well-formed ones
+  ("one day , he saw a boy .", "the stone was overjoyed !").
+- Blind reading and larger samples are still to come. Both are far from real sentences
+  (3.54) and from the 1-layer transformer at 100,000 (4.65).
