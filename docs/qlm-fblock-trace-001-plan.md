@@ -286,3 +286,48 @@ for a sample of positions), then 100k.
 **For T2.** Under the maximum-likelihood readout the transformation carries the block (F3 4.885
 against F1 5.016 at 100k). The T2 runs on F1 continue as designed, and **T2 on F3** follows:
 routing learned with the memory in the computation, the readout frozen.
+
+## T2 v0 at 10k: recorded outcome (fails)
+
+| arm | decision (cycle 0 5.7870) | confirmation (T0 5.8699) | read coverage, cycle 4 |
+|---|---:|---:|---:|
+| T2 | 5.9771 (−0.1901) | 6.0208 (−0.1510) | 21.9% (from 79.6%) |
+| shuffled credit, 3 seeds | 6.0020 (−0.2150) | 6.0414 (−0.1715) | 0.0% |
+
+**Measured credit at cycle 1** (before the collapse):
+- removing a selected read costs +0.079 nats on average: the reads are useful;
+- swapping a node in averages −0.025;
+- adding a node averages −0.745.
+
+**The failure is a feedback loop caused by design choices, not by the mechanism:**
+1. **The add weight.** When a position has no selected reads, a node is "added" at a default
+   weight of 0.25. A typical read is about 0.01 (total read mass is 0.045 per position), so the
+   added read is about 20 times out of distribution for the frozen readout, and scores very
+   negative (−0.75, then −2.2, −4.5, −6.4 per cycle).
+2. **The target's mean.** The refit regresses relevance on values whose overall mean is
+   negative, so it predicts negative relevance broadly.
+3. **The threshold.** With the s > 0 rule, negative relevance removes reads. Coverage falls,
+   more positions are empty, they get the oversized add, and the loop repeats. The rescaling
+   held the mean selected score, not coverage.
+
+**What survives:**
+- the reads are useful on average (removal costs loss);
+- measured credit damages the model less than shuffled credit (−0.15 against −0.17 on
+  confirmation);
+- with no reads at all (the shuffled arms' end state), F1 loses about 0.17-0.21 bits: that is
+  attention's value to F1 at 10k.
+
+Generation was written for every arm but is not judged; the arms failed on prediction.
+
+## T2 revision 1 (PROPOSED, not run; awaits approval)
+
+1. **A fixed read budget.** Always the top 4 earlier nodes by learned relevance, with no
+   threshold, so the number of reads equals T0's by construction. A separate arm keeps T0's
+   threshold but calibrates it each cycle to T0's coverage.
+2. **Adds at T0's mean read weight,** never at a default.
+3. **Relative credit.** Each node's value is centred on the mean over the candidates at its
+   position, so a negative global mean cannot suppress relevance. The refit learns which node
+   is better than the others *here*.
+4. **The same controls and thresholds:** shuffled credit with 3 seeds, at least 0.02 bits and
+   more than 3× the control on the decision partition, one confirmation read.
+5. **Then T2 on F3** (memory in the computation) if it passes on F1.

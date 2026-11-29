@@ -1,0 +1,20 @@
+FBLOCK F1: 10000 sentences, V 8525, d 32, embeddings data-ts/embed-10000-svd-32.npz
+attention fitted on 949466 (node, earlier node) pairs from 10000 sentences; band biases [0.0027, -0.0045, -0.0029, -0.0083]
+readout (gauss): D 64, 140582 training positions; 12s
+readout before the scalar fit: 14.3270 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 4.4e-13
+readout scalars (a, c) = (0.2192, 1.0160) after 7 Newton steps; fit bits 5.8110
+ML readout warm start: max |logit difference| from the Gaussian readout 3.7e-14; Gaussian readout on these training positions 5.3644 bits
+ML readout on 140582 training positions (10000 sentences): training bits 5.4044 (gauss start) -> 4.8587; development 0-999 bits 5.8110 -> 5.5004 (best at iteration 90); stopped: early stopping (development 0-999); trajectory 0: dev 5.8110; 10: dev 5.6407; 20: dev 5.5594; 30: dev 5.5270; 40: dev 5.5143; 50: dev 5.5024; 60: dev 5.5030; 70: dev 5.5023; 80: dev 5.5055; 90: dev 5.5004; 100: dev 5.5075; 110: dev 5.5128; 120: dev 5.5222; 2928s
+T2: cycle 0 (F1 as fitted): decision 5.7870 bits, select 5.4990, read coverage 79.6%, read mass per position 0.045 (decision partition)
+  measured credit by intervention (the measured utility): remove n 190770 mean +0.0792 positive 55.8%; swap in n 281474 mean -0.0245 positive 45.7%; add n 68415 mean -0.7454 positive 43.1%
+cycle 1: 540659 measured (node, earlier node) values, mean -0.0791, positive 48.9%; read mass per position 0.030 (decision); decision 5.8968 (-0.1099), select 5.6147 (-0.1156), read coverage 62.7%; 82s
+  measured credit by intervention (the measured utility): remove n 149566 mean +0.0398 positive 51.7%; swap in n 247629 mean +0.0047 positive 49.0%; add n 143464 mean -2.1528 positive 41.8%
+cycle 2: 540659 measured (node, earlier node) values, mean -0.5581, positive 47.9%; read mass per position 0.020 (decision); decision 5.9449 (-0.1579), select 5.6750 (-0.1759), read coverage 42.1%; 172s
+  measured credit by intervention (the measured utility): remove n 109250 mean +0.0181 positive 48.0%; swap in n 206679 mean +0.0123 positive 51.0%; add n 224730 mean -4.4734 positive 33.7%
+cycle 3: 540659 measured (node, earlier node) values, mean -1.8511, positive 43.2%; read mass per position 0.013 (decision); decision 5.9711 (-0.1842), select 5.6978 (-0.1988), read coverage 27.3%; 263s
+  measured credit by intervention (the measured utility): remove n 74991 mean +0.0058 positive 46.8%; swap in n 163367 mean +0.0150 positive 50.7%; add n 302301 mean -6.4295 positive 24.9%
+cycle 4: 540659 measured (node, earlier node) values, mean -3.5896, positive 35.8%; read mass per position 0.010 (decision); decision 5.9771 (-0.1901), select 5.7046 (-0.2056), read coverage 21.9%; 350s
+T2 total decision gain -0.1901 bits over 4 cycles
+CONFIRM (dev 7000-8999, read once): T0 5.8699, this arm 6.0208 (-0.1510)
+generated 1000 sentences: docs/stories/t2/t2-10k-topp1.0.txt
