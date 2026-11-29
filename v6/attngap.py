@@ -115,6 +115,7 @@ ARMS = {"N-unit": ("model", m.with_reads(weighting="unit")),
         "N-soft": ("model", m.with_reads(top=-1, weighting="softmax", temp=TAU)),
         "U-tf": ("tf", "raw"), "U-tf-unit": ("tf", "unit"), "U-tf-top4": ("tf", "top4")}
 W0 = m.readout()
+XK0 = np.asarray(m.states(e.train)[0])  # K0's training states (for the warm-start scale)
 tok = {"K0": np.load("runs/role001/10k/K0.tok.npy")}
 assert abs(tok["K0"].mean() - 5.4790) < 1e-3
 for name, (kind, spec) in ARMS.items():
@@ -123,7 +124,16 @@ for name, (kind, spec) in ARMS.items():
     else:
         mm, pol = m, {sp: tf_routes(sp, spec) for sp in SPLITS}
     X = {sp: mm.states(SPLITS[sp], pol[sp]) for sp in SPLITS}
-    W, rec = e.fit_linear(X["train"][0], X["train"][1], X["fit"][0], X["fit"][1], W0, name)
+    # warm start (fixed rule, revision 1): the read block of W0 rescaled by the ratio of mean read
+    # norms on train, K0's over this arm's, so the start is on the same scale as K0's own fit
+    Xtr = np.asarray(X["train"][0])
+    d = Xtr.shape[1] // 2
+    scale = float(np.linalg.norm(XK0[:, d:], axis=1).mean() / max(np.linalg.norm(Xtr[:, d:], axis=1).mean(), 1e-300))
+    Wst = W0.copy()
+    Wst[d:2 * d] *= scale
+    W, rec = e.fit_linear(Xtr, X["train"][1], X["fit"][0], X["fit"][1], Wst, name)
+    rec["warm_start_read_scale"] = scale
+    rec["converged"] = "ITERATIONS REACHED LIMIT" not in rec["stop"]
     Xs, ys = np.asarray(X["sel"][0]), np.asarray(X["sel"][1])
     lp = []
     for lo in range(0, len(Xs), 2000):

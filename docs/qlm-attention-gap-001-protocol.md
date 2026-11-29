@@ -96,3 +96,19 @@ weights, in rank order. The slots are then filled by:
 - M-tf − M-recency is reported too.
 - If M-recency counts better than K0, Q-LM's learned addressing is worse than reading the most
   recent words.
+
+## Revision 1 (20:3xZ, during the run): the warm start
+
+**What went wrong.** The first fitted arm, N-unit, started its refit at 69.8 bits on dev 0-999 and
+hit the 300-iteration cap at 8.1151, still improving. Its select score of 8.0957 is invalid. The
+checkpoint's W has read-block weights sized for read mass of about 0.05. Unit-mass reads (and the
+transformer's routes, with mass 0.3-0.6) are 15-40 times larger, so the warm start was far from any
+fit. The run was stopped, and no other arm had been fitted.
+
+**The fixed rule.** Every arm's refit starts from W0 with its read-block rows multiplied by
+(mean training read norm of K0) / (mean training read norm of the arm). The rule is deterministic,
+and does not depend on any outcome. For an arm with K0's own nodes and weights, the factor is 1.
+Each arm records its factor and whether it converged. An arm that hits the iteration cap is
+reported as unconverged and is not read.
+
+K0 stays the reused ROLE-001 refit (factor 1).
