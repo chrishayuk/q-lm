@@ -79,3 +79,77 @@ That follows T1-T4 if they work.
 Retracing alone assigns no credit, and the loop is not guaranteed to converge or improve.
 Efficiency is part of the experiment from the start: targeted interventions, cached
 intermediate states, and statistical aggregation over examples.
+
+## Revision 1 (before any trace code)
+
+**Missed opportunities, not only existing decisions.** The interventions include the ones the
+model did not make:
+
+| intervention | learns |
+|---|---|
+| remove a selected read | was it useful? |
+| add an unselected read | did attention miss something? |
+| replace the selected memory key | was the wrong transformation chosen? |
+| change a memory value | was the transformation itself wrong? |
+| move an embedding feature | was the representation insufficient? |
+
+**Local changes, global objective.** Each operation is refined locally, but its utility is
+always measured against the final next-token loss through the frozen readout, never against a
+stage's local proxy.
+
+**Cheap replay at the output.** The readout is linear before the softmax (z = W x + b), so an
+intervention that changes the state by Δx gives z' = z + W Δx without re-running the graph.
+Earlier interventions replay only the affected downstream operations.
+
+**Embedding refinement from separate relation matrices.** These are kept separate at first,
+not merged into one factorisation:
+
+| matrix | relation |
+|---|---|
+| C | co-occurrence (E1) |
+| Q | useful outgoing attention (what a word usefully reads) |
+| K | useful incoming attention (what usefully reads it) |
+| M | useful memory activations |
+| R | shared successful corrections |
+
+This lets us test whether embeddings learned from computational utility beat embeddings learned
+from co-occurrence alone.
+
+**A stated limit.** For a continuous embedding under a frozen linear readout, small measured
+interventions approximate the directional derivative. Refining embeddings that way is
+derivative-free optimisation, and it is bounded by the best rank-d factorised bigram. It
+validates the loop, not something gradients could not do. What interventions add over gradients
+is the **discrete** choices: which node is read, which key fires, and whether a feature splits,
+merges, is created or is deleted. T1 and T2 and structural learning are where that is tested.
+
+## T3-lite, the first experiment (F0 only: no attention, no memory)
+
+**The setup.** F0's state is e(current word); the readout is the maximum-likelihood linear
+softmax, frozen within a cycle.
+
+**One cycle:**
+1. **Intervene.** For each word a, and each candidate move (± δ along each embedding axis, and
+   δ toward each of its 8 nearest neighbours' embeddings), measure ΔL exactly over a's training
+   positions (up to 200 per word) through z' = z + W Δx.
+2. **Update.** Apply each word's best improving move (none if no move improves).
+3. **Refit the readout** (the ML readout, warm-started).
+4. **Measure** held-out bits on development 3000-4999.
+
+**The control.** Random moves of the same size, accepted at the same rate as T3-lite's, with
+5 seeds.
+
+**The reference.** The lexical bigram (5.578 at 10k) is the ceiling F0 can approach, since both
+see only the current word.
+
+**Pre-registered pass:** over 5 cycles, held-out bits fall in every cycle; the total gain is at
+least 0.05 bits, and more than 3 times the random control's largest gain across its seeds.
+
+## Data discipline
+
+- **Decision data.** Every cycle's acceptance uses development 3000-4999, so repeated
+  decisions make that partition optimisation data. That is stated, not ignored.
+- **A final confirmation set, untouched until the end:** development 7000-8999 (FBLOCK-TRACE
+  confirm), read once for the final arms. confirm4 stays reserved for the block programme.
+- **Thresholds** are numerical and fixed here, before any run.
+- **The learning curve is the experiment.** Several cycles are required; one improvement is
+  not success.

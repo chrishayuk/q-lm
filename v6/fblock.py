@@ -322,12 +322,19 @@ def bigram_p(a_, y_):
     return max(row.get(y_, 0) - 0.75, 0) / tot + 0.75 * len(row) / tot * _puni[y_]
 
 
+def probs_g(X):
+    s_ = logits(X, ac)
+    s_ = s_ - s_.max(1, keepdims=True)
+    p_ = np.exp(s_)
+    return p_ / p_.sum(1, keepdims=True)
+
+
 W_ml = None
 if READOUT == "ml":
     from scipy.optimize import minimize
     Xm, Ym = np.vstack(MLX), np.concatenate(MLY)
     del MLX, MLY
-    lam = 1e-6
+    lam = 0.0  # no weight penalty: the Gaussian solution's weights are large, so a penalty swamps the data term; early stopping on dev 0-999 instead
     W0 = np.vstack([ac[0] * Uro, (ac[0] * b0 + ac[1] * lpi)[None, :]]).astype(np.float64)  # (D + 1) x V1
 
     def nll(wflat):
@@ -350,11 +357,52 @@ if READOUT == "ml":
         return tot_ / nn + 0.5 * lam * float(np.sum(w_[:-1] ** 2)), (G / nn + lam * np.vstack([w_[:-1], np.zeros((1, V1))])).ravel()
 
     tm = time.time()
+    # check: the warm start reproduces the Gaussian readout's logits exactly
+    _chk = Xm[:2000]
+    _gap = float(np.max(np.abs((_chk @ W0[:-1] + W0[-1]) - logits(_chk, ac))))
+    log(f"ML readout warm start: max |logit difference| from the Gaussian readout {_gap:.1e}; "
+        f"Gaussian readout on these training positions {float(-np.mean(np.log2(probs_g(_chk)[np.arange(2000), Ym[:2000]]))):.4f} bits")
     f0 = nll(W0.ravel())[0]
-    res = minimize(nll, W0.ravel(), jac=True, method="L-BFGS-B", options={"maxiter": 150, "maxcor": 20})
-    W_ml = res.x.reshape(D + 1, V1)
-    log(f"ML readout on {len(Ym)} training positions ({ML_SENTS} sentences): training bits {f0 / math.log(2):.4f} (gauss start) -> {res.fun / math.log(2):.4f}; "
-        f"{res.nit} L-BFGS iterations, stopped: {res.message}; gradient max {np.max(np.abs(res.jac)):.1e}; {time.time() - tm:.0f}s")
+
+    def dev_bits(wflat):
+        w_ = wflat.reshape(D + 1, V1)
+        tot_ = 0.0
+        for lo_ in range(0, len(Yf), 5000):
+            s_ = Xf[lo_:lo_ + 5000] @ w_[:-1] + w_[-1]
+            s_ -= s_.max(1, keepdims=True)
+            tot_ -= float(np.sum(s_[np.arange(len(s_)), Yf[lo_:lo_ + 5000]] - np.log(np.exp(s_).sum(1))))
+        return tot_ / len(Yf) / math.log(2)
+
+    best = [dev_bits(W0.ravel()), W0.ravel().copy(), 0]
+    hist, it_ = [f"0: dev {best[0]:.4f}"], [0]
+
+    class Stop(Exception):
+        pass
+
+    def cb(wk):
+        it_[0] += 1
+        if it_[0] % 10 == 0:
+            b_ = dev_bits(wk)
+            hist.append(f"{it_[0]}: dev {b_:.4f}")
+            if b_ < best[0] - 1e-5:
+                best[:] = [b_, wk.copy(), it_[0]]
+            elif it_[0] - best[2] >= 30:  # no held-out improvement for 30 iterations: stop
+                raise Stop
+
+    stop = "iteration cap"
+    try:
+        res = minimize(nll, W0.ravel(), jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": 300, "maxcor": 20})
+        stop = res.message
+        b_ = dev_bits(res.x)  # the final optimiser state is a checkpoint too
+        hist.append(f"final {it_[0]}: dev {b_:.4f}")
+        if b_ < best[0]:
+            best[:] = [b_, res.x.copy(), it_[0]]
+    except Stop:
+        stop = "early stopping (development 0-999)"
+    W_ml = best[1].reshape(D + 1, V1)
+    log(f"ML readout on {len(Ym)} training positions ({min(ML_SENTS, len(enc))} sentences): training bits {f0 / math.log(2):.4f} (gauss start) -> "
+        f"{nll(best[1])[0] / math.log(2):.4f}; development 0-999 bits {hist[0].split()[-1]} -> {best[0]:.4f} (best at iteration {best[2]}); stopped: {stop}; "
+        f"trajectory {'; '.join(hist)}; {time.time() - tm:.0f}s")
     del Xm, Ym
 
 
