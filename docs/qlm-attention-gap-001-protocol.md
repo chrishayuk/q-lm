@@ -1,0 +1,69 @@
+# QLM-ATTENTION-GAP-001: why does one attention head get more from context than Q-LM's reads?
+
+**Status:** frozen 2026-11-29 ~20:20Z, before any diagnostic or fit. The transformer's attention
+export had been qualified; nothing else had run.
+
+**The target, at 10k on select (dev 1000-2999):**
+- Q-LM F1 with the matched refit: 5.4790.
+- The one-head attention-only transformer (TF-ATT-1): 5.410 averaged over 3 seeds. Seed 1, whose
+  attention is used here, scores 5.468.
+- The 4-head version: 5.202.
+
+**The question:** is the difference in *where* each model looks (addressing), in *how* the weights
+are normalised, or in *what* it reads (values)?
+
+## The transformer's attention
+
+`transformer/attn_dump.py` rebuilds `data-ts/llama-L1-nomlp-H1-sel-10000-s1.pt` with eager
+attention.
+- **Qualification:** it reproduces the run's own per-token select dump within 1.1e-5 bits, at
+  5.468028 both ways.
+- It exports, for each predicted position, the attention over keys: START, the earlier words, and
+  the current word. Output: `runs/attngap/att1-10k-s1.npz`.
+
+**Alignment with Q-LM.** Predicting word t:
+- Q-LM's base is the current word t − 1. Its candidates are words j ≤ t − 2.
+- In the transformer these are keys 1..t − 1. Key 0 is START, and key t is the current word.
+
+## (A) Diagnostics on select (no fitting)
+
+For each position band (0-1, 2-4, 5-9, 10+):
+- the transformer's attention mass on START, on the current word, and on the candidates;
+- its entropy over the candidates (renormalised);
+- Q-LM's reads and read mass;
+- **agreement:** whether Q-LM's top read is the transformer's argmax candidate, and how much of
+  the transformer's candidate mass falls on Q-LM's chosen nodes;
+- the quantiles of Q-LM's scores s over candidates (train split).
+
+## Fitted arms (10k; each gets the same readout refit as ROLE-001 and CONTEXT-001: FBLOCK's ML rule, early stopping on dev 0-999)
+
+| arm | routes | question |
+|---|---|---|
+| K0 | Q-LM threshold (damped) | baseline. Reused from ROLE-001's K0, the same refit: 5.4790 |
+| N-unit | Q-LM's nodes, weights s / Σ s (unit mass) | is the damping, the mass < 1, limiting? |
+| N-soft | Q-LM's scores, dense softmax over every candidate, temperature τ | is positive top-4 selection limiting? |
+| U-tf | the transformer's attention over the candidates, raw weights (mass as the head gives it) | with Q-LM's own values, does the head's addressing help? |
+| U-tf-unit | the same, renormalised to unit mass over candidates | the head's addressing without its mass on START and self |
+| U-tf-top4 | the head's top 4 candidates, raw weights | the head's addressing at Q-LM's budget |
+
+**τ (fixed now, not tuned):** the pooled within-position standard deviation of Q-LM's candidate
+scores on the training split. That is neither near-uniform nor near-hard.
+- Softmax ignores a constant shift within a position, so the within-position spread is the only
+  scale that matters.
+- The scores are recovered exactly from the temperature-1 dense softmax: log w_j = s_j + c within
+  a position.
+
+## Readings
+
+A difference counts if its 95% story-bootstrap interval excludes 0 and its size is at least 0.05.
+Every arm is read against K0.
+- **N-unit or N-soft counts** → normalisation or selection limits Q-LM.
+- **U-tf counts** → the transformer's addressing finds more useful nodes for Q-LM's own values.
+  How much of the gap to TF-ATT-1 seed 1 (5.468) it closes is reported.
+  - If U-tf gets near seed 1's 5.468 → the gap is addressing.
+  - If U-tf does not count → the head's advantage lies in what it reads and combines (values,
+    projections), not where it looks.
+- **U-tf-top4 against U-tf** → whether the head's benefit needs more than 4 reads.
+
+**Not in scope:** learned query, key or value projections; multiple channels; 100k. Those come
+next, depending on the answers. confirm5 stays sealed.
