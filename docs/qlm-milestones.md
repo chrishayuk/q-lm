@@ -68,3 +68,16 @@ Started with ATTENTION-GAP-001 (`docs/qlm-attention-gap-001-protocol.md`).
 
 **All Q-LM work to date ran on CPU:** the Rust engine, numpy and scipy. The transformer references
 were trained on Apple's MPS GPU.
+
+## Priorities (2026-11-29)
+
+1. **Predictive performance:** match or exceed the transformer.
+2. **Generalisation:** learned computations that work on unfamiliar language.
+3. **Generation quality:** coherent, original stories.
+4. **Computational efficiency:** those capabilities as cheaply as possible.
+
+**Efficiency is the advantage to aim for, not a performance ceiling.**
+- When a cheaper mechanism and a stronger one differ, the stronger one is pursued, and made
+  efficient afterwards.
+- The 0.05-bit threshold governs *claims*, not architecture selection. Small, reproducible gains
+  are kept when choosing the best design, because several can add up.

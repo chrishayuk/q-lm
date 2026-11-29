@@ -63,3 +63,11 @@ execution path.
 
 **Not in scope:** learned decay, output gating (next, in that order), eq1 capacity, multiple
 channels, 100k. confirm5 stays sealed.
+
+**Equivalence rule** (on review, during the run; before any select result exists):
+- "B is the cheaper equivalent of CP within the threshold" is claimed only if CP − B's 95% interval
+  lies entirely above −0.05, so that B is at most 0.05 worse.
+- CP − B merely not counting is not equivalence.
+- **The Python interface:** `relevance()` returns (M, bb) as before (engine fix, after this run
+  started), and qb comes from `relevance_qb()`. This script's three-value unpacking is updated after
+  the run. The running process is unaffected.
