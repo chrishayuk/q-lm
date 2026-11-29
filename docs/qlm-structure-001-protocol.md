@@ -90,3 +90,14 @@ A difference counts if its interval excludes 0 and its size is at least 0.05 bit
 - Refitting either family; generation.
 
 confirm5 stays sealed.
+
+## Stated limitation (added on review, before any S0 or S2 output; the analysis is unchanged)
+
+The story bootstrap resamples the cross-fitted per-token predictions with the mixture weights held
+fixed. It does not capture the uncertainty from fitting those weights. With 2 weights per band,
+fitted on about 13,000 tokens per half, that uncertainty is expected to be small. Even so, the
+intervals are slightly optimistic, and this diagnostic is read as exploratory.
+
+The stage also tests only two of the three structural capabilities: lexical and class-based
+prediction, and embedding-native computation. It says nothing about the grammar-induction learner
+(`src/subst.rs`, `family.rs`, `ktails.rs`, and docs/results-qlm005.md).
