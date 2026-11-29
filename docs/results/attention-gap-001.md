@@ -1,4 +1,4 @@
-# QLM-ATTENTION-GAP-001: results at 10k (main arms; addenda B and C pending)
+# QLM-ATTENTION-GAP-001: results at 10k (main arms and addendum B; C and D pending)
 
 **Protocol:** `docs/qlm-attention-gap-001-protocol.md`, including revision 1 (the warm start) and
 the interpretation constraints.
@@ -74,6 +74,36 @@ Q-LM's candidate scores are compressed: the pooled within-position sd is 0.0189.
 5. **Q-LM's values and readout support strong prediction.** Through the head's routes, they beat
    the transformer that produced those routes (5.342 against seed 1's 5.468). This is a cross-model
    diagnostic from one seed, not an independent model.
+
+## Addendum B: node selection at Q-LM's own slot counts and damped weights
+
+Read count, total weight and the candidate set are held fixed; only which nodes fill the slots
+changes. Tables: `docs/tables/attngap-10k-b.{json,log}`.
+
+| arm | select | − K0 [95%] | counts | 10+ |
+|---|---|---|---|---|
+| K0 (Q-LM's learned addressing) | 5.4790 | — | — | — |
+| M-recency | 5.4905 | +0.0115 [+0.0045, +0.0186] | no | −0.018 |
+| M-tf (the head's top picks) | 5.5009 | +0.0219 [+0.0136, +0.0305] | no | +0.020 |
+| M-random | 5.5297 | +0.0508 [+0.0424, +0.0599] | **yes (worse)** | +0.057 |
+
+M-tf − M-recency = +0.0104; it does not count.
+
+**Readings:**
+- **Q-LM's learned addressing selects useful nodes.** Random selection is worse by 0.051, and
+  that counts. Neither recency nor the transformer head's choice of nodes improves on it at fixed
+  weights.
+- **This corrects reading 3 above.** The transformer-route arms (U-tf) change nodes and weights
+  together. B shows that the head's *node choice alone* does not help at Q-LM's weights. U-tf's
+  gain came mainly from the head's weights: dense, at unit scale. The position-10+ difference
+  between U-tf and N-soft is therefore not evidence that Q-LM picks the wrong distant nodes. What
+  remains open is the interaction between addressing and weighting (whether the head's nodes help
+  under dense weighting), which no arm isolates.
+- **Descriptive:** at positions 10+, recency is 0.018 better than Q-LM's selection, the only band
+  where it is.
+
+**Overall, so far:** combining (weighting, normalisation) is the dominant limitation. Relevance
+(addressing) works, but the damped positive rule wasted it.
 
 ## Caveats
 

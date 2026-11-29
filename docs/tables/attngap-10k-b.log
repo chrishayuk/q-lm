@@ -1,0 +1,12 @@
+=== ATTENTION-GAP-001 B 10k at 2026-11-29T20:46:58Z; 131f10f6d7ea894742ded8beffe1e88238e0223f2558ce8f480d515340c8e4cf
+  M-recency readout refit (64 inputs): dev 0-999 5.5459 -> 5.4877 (best at 70); early stopping (dev 0-999); 213s
+M-recency  dev 0-999 5.4877  select 5.4905
+  M-random readout refit (64 inputs): dev 0-999 5.5766 -> 5.5309 (best at 70); early stopping (dev 0-999); 243s
+M-random   dev 0-999 5.5309  select 5.5297
+  M-tf readout refit (64 inputs): dev 0-999 5.5451 -> 5.5017 (best at 80); early stopping (dev 0-999); 240s
+M-tf       dev 0-999 5.5017  select 5.5009
+M-recency - K0     +0.0115 [+0.0045, +0.0186] counts False  pos 0-1=+0.012 pos 2-4=+0.003 pos 5-9=+0.043 pos 10+=-0.018
+M-random - K0      +0.0508 [+0.0424, +0.0599] counts True  pos 0-1=+0.010 pos 2-4=+0.036 pos 5-9=+0.075 pos 10+=+0.057
+M-tf - K0          +0.0219 [+0.0136, +0.0305] counts False  pos 0-1=+0.017 pos 2-4=+0.010 pos 5-9=+0.034 pos 10+=+0.020
+M-tf - M-recency   +0.0104 [+0.0028, +0.0181] counts False  pos 0-1=+0.005 pos 2-4=+0.007 pos 5-9=-0.009 pos 10+=+0.038
+written docs/tables/attngap-10k-b.json
