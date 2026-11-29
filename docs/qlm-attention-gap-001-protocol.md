@@ -67,3 +67,14 @@ Every arm is read against K0.
 
 **Not in scope:** learned query, key or value projections; multiple channels; 100k. Those come
 next, depending on the answers. confirm5 stays sealed.
+
+## Interpretation constraints (added on review during the run; the arms and rules are unchanged)
+
+- **If the transformer's routes do not improve Q-LM, addressing is not shown to be irrelevant.**
+  The head's addressing may depend on its jointly learned value space. The reading becomes "the
+  head's addressing does not transfer to Q-LM's values".
+- **Seed 1 (5.468) is only 0.011 better than K0**, so reaching it would be a weak test. The 3-seed
+  mean of 5.410 is the development target.
+- **Agreement baselines** (descriptive, computed from the saved attention, no fitting): top-1
+  agreement and covered mass for recency addressing (the 4 most recent candidates, weighted
+  equally) and for random addressing (4 uniform candidates, seed 0), by band, beside Q-LM's.
