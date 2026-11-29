@@ -1,0 +1,16 @@
+reproduction gate passed: {'S0': np.float64(3.98323), 'S2': np.float64(3.95579), 'F1': np.float64(5.01634), 'F3': np.float64(4.8766), 'TF': np.float64(3.95832)}
+M(S2,F3)   3.9513  vs S2 -0.0045 [-0.0068, -0.0023] counts False  weight on F3 by band (fold0): 0-1 0.06 2-4 0.03 5-9 0.03 10+ 0.02
+           by group: pos 0-1=-0.001 pos 2-4=-0.004 pos 5-9=-0.008 pos 10+=-0.003 freq top50=+0.004 freq 51-500=-0.005 freq rarer=-0.048 freq END=+0.000 retrieval-eligible=+0.002 not eligible=-0.005
+M(S0,F3)   3.9782  vs S0 -0.0050 [-0.0077, -0.0024] counts False  weight on F3 by band (fold0): 0-1 0.06 2-4 0.04 5-9 0.04 10+ 0.03
+           by group: pos 0-1=-0.005 pos 2-4=-0.004 pos 5-9=-0.007 pos 10+=-0.004 freq top50=+0.004 freq 51-500=-0.003 freq rarer=-0.058 freq END=+0.000 retrieval-eligible=+0.002 not eligible=-0.005
+M(S2,F1)   3.9521  vs S2 -0.0037 [-0.0058, -0.0016] counts False  weight on F1 by band (fold0): 0-1 0.02 2-4 0.02 5-9 0.03 10+ 0.01
+           by group: pos 0-1=-0.001 pos 2-4=-0.003 pos 5-9=-0.008 pos 10+=-0.002 freq top50=+0.005 freq 51-500=-0.004 freq rarer=-0.047 freq END=+0.000 retrieval-eligible=+0.006 not eligible=-0.004
+M(S0,S2)   3.9547  vs S2 -0.0011 [-0.0022, -0.0001] counts False  weight on S2 by band (fold0): 0-1 0.62 2-4 0.77 5-9 0.89 10+ 0.97
+           by group: pos 0-1=-0.000 pos 2-4=-0.002 pos 5-9=-0.001 pos 10+=-0.000 freq top50=+0.001 freq 51-500=-0.002 freq rarer=-0.011 freq END=-0.000 retrieval-eligible=+0.001 not eligible=-0.001
+M(F1,F3)   4.8570  vs F3 -0.0196 [-0.0254, -0.0143] counts False  weight on F3 by band (fold0): 0-1 0.98 2-4 0.92 5-9 0.79 10+ 0.73
+           by group: pos 0-1=-0.004 pos 2-4=-0.005 pos 5-9=-0.030 pos 10+=-0.027 freq top50=-0.003 freq 51-500=-0.022 freq rarer=-0.107 freq END=-0.002 retrieval-eligible=+0.013 not eligible=-0.022
+M(S2,TF)   3.7824  vs S2 -0.1734 [-0.1885, -0.1583] counts True  weight on TF by band (fold0): 0-1 0.37 2-4 0.47 5-9 0.51 10+ 0.51
+           by group: pos 0-1=-0.028 pos 2-4=-0.152 pos 5-9=-0.243 pos 10+=-0.189 freq top50=-0.127 freq 51-500=-0.193 freq rarer=-0.480 freq END=+0.020 retrieval-eligible=-0.215 not eligible=-0.171
+M(S2,F3) - M(S0,S2): -0.0035 [-0.0057, -0.0012] counts False
+READING: not complementary at this resolution | descriptive: {"corr_S2_F3_bits": 0.8763381640868992, "share_F3_better_than_S2": 0.28409046974676205, "oracle_min_S2_F3_unattainable": 3.717203192992602}
+written docs/tables/structure001.json
