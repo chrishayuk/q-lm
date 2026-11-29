@@ -17,3 +17,25 @@ Where each experiment stands against these:
 - `docs/results/context-001.md`;
 - `docs/results/representation-001a.md`;
 - ROLE-001 and REP-001D, pending.
+
+## Current focus (from 2026-11-29 ~20:30Z): one attention head
+
+Everything else waits: more blocks, 100k runs, generation, and broader architecture. The single
+target is a graph-native retrieval primitive as effective as one attention head:
+- at 10k on select, from 5.4790 (Q-LM F1, matched refit) to 5.410 (TF-ATT-1, 3-seed mean);
+- then to 5.202 (4 heads).
+
+Four questions, each tested by changing one mechanism at a time with matched refits:
+1. **Where to look:** addressing, and the objective it is learned against (relevance proxy or
+   predictive utility).
+2. **What to read:** the values.
+3. **How to combine:** normalisation, the damping of read mass, self-attention to the current
+   word, and aggregation.
+4. **How to learn the three cooperatively** without end-to-end backpropagation.
+
+**Method:**
+- discovery on small diagnostics and frozen checkpoints;
+- validation at 10k;
+- 100k only for a demonstrated mechanism.
+
+Started with ATTENTION-GAP-001 (`docs/qlm-attention-gap-001-protocol.md`).
