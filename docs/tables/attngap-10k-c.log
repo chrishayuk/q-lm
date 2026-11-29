@@ -1,0 +1,22 @@
+=== ATTENTION-GAP-001 C 10k at 2026-11-29T20:59:28Z; 131f10f6d7ea894742ded8beffe1e88238e0223f2558ce8f480d515340c8e4cf; tau 0.0189
+  C-unit-allpos readout refit (64 inputs): dev 0-999 5.5245 -> 5.3676 (best at 50); early stopping (dev 0-999); 176s
+C-unit-allpos  dev 0-999 5.3676  select 5.3875  (early stopping (dev 0-999), best at 50)
+  C-soft-top4 readout refit (64 inputs): dev 0-999 5.5243 -> 5.3768 (best at 50); early stopping (dev 0-999); 168s
+C-soft-top4    dev 0-999 5.3768  select 5.3945  (early stopping (dev 0-999), best at 50)
+  C-soft-allpos readout refit (64 inputs): dev 0-999 5.5204 -> 5.3692 (best at 50); early stopping (dev 0-999); 180s
+C-soft-allpos  dev 0-999 5.3692  select 5.3890  (early stopping (dev 0-999), best at 50)
+  C-self readout refit (64 inputs): dev 0-999 5.5940 -> 5.3575 (best at 70); early stopping (dev 0-999); 230s
+C-self         dev 0-999 5.3575  select 5.3708  (early stopping (dev 0-999), best at 70)
+  C-start readout refit (64 inputs): dev 0-999 5.5820 -> 5.3310 (best at 90); early stopping (dev 0-999); 246s
+C-start        dev 0-999 5.3310  select 5.3562  (early stopping (dev 0-999), best at 90)
+  C-both readout refit (64 inputs): dev 0-999 5.5914 -> 5.3452 (best at 80); early stopping (dev 0-999); 191s
+C-both         dev 0-999 5.3452  select 5.3704  (early stopping (dev 0-999), best at 80)
+C-unit-allpos - N-unit   -0.0084 [-0.0117, -0.0052] counts False  pos 0-1=+0.013 pos 2-4=+0.000 pos 5-9=+0.002 pos 10+=-0.039
+C-soft-top4 - N-unit     -0.0014 [-0.0039, +0.0010] counts False  pos 0-1=+0.002 pos 2-4=-0.009 pos 5-9=-0.001 pos 10+=+0.003
+N-soft - C-soft-top4     -0.0351 [-0.0406, -0.0294] counts False  pos 0-1=+0.007 pos 2-4=-0.065 pos 5-9=-0.021 pos 10+=-0.050
+N-soft - C-soft-allpos   -0.0296 [-0.0344, -0.0246] counts False  pos 0-1=+0.008 pos 2-4=-0.069 pos 5-9=-0.019 pos 10+=-0.031
+C-self - N-soft          +0.0114 [+0.0012, +0.0218] counts False  pos 0-1=-0.000 pos 2-4=+0.009 pos 5-9=+0.020 pos 10+=+0.009
+C-start - N-soft         -0.0033 [-0.0122, +0.0052] counts False  pos 0-1=-0.047 pos 2-4=+0.000 pos 5-9=+0.012 pos 10+=+0.000
+C-both - N-soft          +0.0110 [+0.0005, +0.0215] counts False  pos 0-1=-0.036 pos 2-4=+0.019 pos 5-9=+0.028 pos 10+=+0.010
+C-both - K0              -0.1085 [-0.1265, -0.0915] counts True  pos 0-1=-0.080 pos 2-4=-0.261 pos 5-9=-0.080 pos 10+=-0.035
+written docs/tables/attngap-10k-c.json
