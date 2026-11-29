@@ -39,3 +39,32 @@ Four questions, each tested by changing one mechanism at a time with matched ref
 - 100k only for a demonstrated mechanism.
 
 Started with ATTENTION-GAP-001 (`docs/qlm-attention-gap-001-protocol.md`).
+
+## Architectural principles (2026-11-29)
+
+| principle | requirement |
+|---|---|
+| inference | CPU-native |
+| training | CPU-native; GPU acceleration optional, never required |
+| learning | local, independently optimisable operations, alternated; no end-to-end backpropagation |
+| execution | graph-native, with explicit and inspectable operation boundaries |
+| memory | sparse and addressable wherever that helps |
+| matrix operations | permitted, especially in learning; avoid large dense operations that are not needed |
+
+**Described precisely, not by slogan:**
+- Q-LM uses linear algebra: SVD embeddings, bilinear addressing, a linear-softmax readout, and
+  local gradients for the attention relevance (ATTENTION-LEARN-001).
+- A learned softmax read followed by a linear readout is a shallow differentiable composition. It
+  is trained here by alternating local steps (one operation's gradient, with its neighbours
+  frozen), not by end-to-end backpropagation through a stack.
+- The distinguishing claim is explicit, independently learned graph operations that run on a CPU.
+  It is not "no matrices".
+
+**Where the cost is:**
+- At 10k, one attention-learning evaluation covers about 950k candidate pairs, plus a vocabulary
+  readout over about 140k positions × 8,526 classes. The readout dominates.
+- Making that efficient (factored or class-based output, sparse candidates, caching, incremental
+  updates) is later work, after attention parity.
+
+**All Q-LM work to date ran on CPU:** the Rust engine, numpy and scipy. The transformer references
+were trained on Apple's MPS GPU.
