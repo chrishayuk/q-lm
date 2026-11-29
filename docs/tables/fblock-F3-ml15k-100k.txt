@@ -1,0 +1,13 @@
+FBLOCK F3: 100000 sentences, V 8525, d 64, embeddings data-ts/embed-100000-svd-64.npz
+attention fitted on 1592991 (node, earlier node) pairs from 20000 sentences; band biases [0.0072, -0.006, -0.006, -0.0099]
+memory: 1024 keys over 1371711 positions, 954 used; tau 0.0009
+readout (gauss): D 192, 1371711 training positions; 506s
+readout before the scalar fit: 45.2480 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 2.8e-11
+readout scalars (a, c) = (0.0843, 0.9735) after 7 Newton steps; fit bits 5.7826
+ML readout warm start: max |logit difference| from the Gaussian readout 8.5e-14; Gaussian readout on these training positions 6.1121 bits
+ML readout on 199474 training positions (15000 sentences): training bits 6.0565 (gauss start) -> 4.8170; development 0-999 bits 5.7826 -> 4.9764 (best at iteration 90); stopped: early stopping (development 0-999); trajectory 0: dev 5.7826; 10: dev 5.3885; 20: dev 5.2083; 30: dev 5.1285; 40: dev 5.0778; 50: dev 5.0408; 60: dev 5.0014; 70: dev 4.9923; 80: dev 4.9774; 90: dev 4.9764; 100: dev 4.9796; 110: dev 4.9884; 120: dev 4.9823; 4340s
+lexical bigram reference (interpolated absolute discounting) on the select split: 4.9890 bits
+unigram reference on the select split: 7.8805 bits; parameters: embeddings 545,728, baseline map 4,160, attention 293, memory 196,608, readout 1,654,046; total 2,400,835 (9.6 MB as float32); learning time 5082s
+select split, 25865 tokens: FBLOCK F3 (readout ml) 4.8853 bits; 0-1: 5.3810; 2-4: 4.8647; 5+: 4.7683; entropy 4.8119; top-1 calibration error 0.0116; 5094s
+total 5094s

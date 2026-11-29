@@ -48,3 +48,25 @@ after the optimiser fix:
 - the transformation's target taken *after* attention (correct what attention left
   unresolved);
 - alternating refinement of the embeddings, attention and memory from downstream utility.
+
+## The readout diagnostic (100k; readouts fitted on the same 15,000 training sentences)
+
+The maximum-likelihood readout is a linear softmax, convex, fitted by L-BFGS with no weight
+penalty, early-stopped on development 0-999, and warm-started exactly at the Gaussian solution
+(logits agree to 2e-14).
+
+| arm | Gaussian readout | maximum-likelihood readout | calibration error (ML) |
+|---|---:|---:|---:|
+| F1 embeddings + attention | 5.722 | 5.016 | 0.017 |
+| F3 full block | 5.972 | **4.885** | 0.012 |
+| lexical bigram (measured) | | 4.989 | |
+| lexical Q-LM, S0 signed | | 3.983 | |
+
+- **The Gaussian readout was the largest bottleneck in v0:** 0.71 bits for F1 and 1.09 bits
+  for F3.
+- **Under the proper readout, the transformation helps.** F3 beats F1 by 0.13 bits; under the
+  Gaussian readout it was 0.25 bits worse. The memory was useful but poorly decoded.
+- **The embedding-native block beats the measured lexical bigram by 0.10 bits,** with no
+  lexical predictors. It is still about 0.9 bits behind the lexical Q-LM and the 1-layer
+  transformer.
+- **At 10k**, F0 gains 0.35 bits from the ML readout (5.979 to 5.628; bigram 5.578).

@@ -1,0 +1,2 @@
+T3-lite random control seed 1: 100000 sentences, d 64, delta 0.1; readout fitted in 380 iterations
+cycle 0: moved 0 words; decision (dev 3000-4999) 5.2122 bits; select (dev 1000-2999) 5.0274; 1070s

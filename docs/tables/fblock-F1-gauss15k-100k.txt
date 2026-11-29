@@ -1,0 +1,10 @@
+FBLOCK F1: 100000 sentences, V 8525, d 64, embeddings data-ts/embed-100000-svd-64.npz
+attention fitted on 1592991 (node, earlier node) pairs from 20000 sentences; band biases [0.0072, -0.006, -0.006, -0.0099]
+readout (gauss): D 128, 199474 training positions (first 15000 sentences); 28s
+readout before the scalar fit: 25.9129 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 4.0e-09
+readout scalars (a, c) = (0.1468, 0.9924) after 7 Newton steps; fit bits 5.7841
+lexical bigram reference (interpolated absolute discounting) on the select split: 4.9890 bits
+unigram reference on the select split: 7.8805 bits; parameters: embeddings 545,728, baseline map 4,160, attention 293, memory 0, readout 1,108,382; total 1,658,563 (6.6 MB as float32); learning time 125s
+select split, 25865 tokens: FBLOCK F1 (readout gauss) 5.7218 bits; 0-1: 6.1235; 2-4: 5.8607; 5+: 5.5687; entropy 5.7881; top-1 calibration error 0.0571; 132s
+total 132s

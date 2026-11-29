@@ -267,3 +267,22 @@ for a sample of positions), then 100k.
   per position and coverage are reported every cycle. A gain is credited to *routing* only if
   the mass stays comparable to T0's.
 - **Generation:** 1,000 sentences at the final checkpoint, scored by the judge.
+
+## T3-lite at 100k (64 dimensions): recorded outcome
+
+| arm | decision, cycle 5 (start 5.2122) | confirmation set | compute (row softmaxes) |
+|---|---:|---:|---:|
+| T3-lite | 5.1268 | 5.4289 | 4.96M |
+| alternating optimisation | 5.0879 | 5.3907 | 2.03M |
+
+- **Alternating optimisation beats T3-lite by 0.04 bits on untouched data, at 40% of the
+  compute.** With ten times the data it does not overfit. T3-lite's apparent stability at 10k
+  was small data, not an advantage of interventions.
+- **For continuous embeddings, measured interventions are a weaker optimiser than standard
+  optimisation,** as the stated limit predicted.
+- The random seeds, the cycle-0 confirmation baseline and readout-only at 100k are reported
+  when they finish.
+
+**For T2.** Under the maximum-likelihood readout the transformation carries the block (F3 4.885
+against F1 5.016 at 100k). The T2 runs on F1 continue as designed, and **T2 on F3** follows:
+routing learned with the memory in the computation, the readout frozen.
