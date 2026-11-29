@@ -184,3 +184,14 @@ least 0.05 bits, and more than 3 times the random control's largest gain across 
   - create a feature on persistent failures.
 
   These use the same intervention evidence.
+
+## Revision 3 (after the 10k random control's first four cycles; before its confirmation reads)
+
+**A confound.** Every cycle refits the readout (warm start, up to 400 more L-BFGS iterations),
+and the cycle-0 readout was early-stopped. The random-move control gains 0.04-0.075 bits on the
+decision partition by cycle 4, so part of every arm's gain may be the readout continuing to
+fit, independent of the embedding moves.
+
+**A declared control: readout only.** No embedding moves, the same five warm-started refits,
+and one confirmation read. Credit is attributed to the interventions only beyond this control
+and beyond the random control. Both are reported for 10k and 100k.
