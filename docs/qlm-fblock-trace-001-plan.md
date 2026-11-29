@@ -249,3 +249,15 @@ changes, so neither the readout-refit confound nor embedding moves can explain a
 
 **Order:** 10k first (qualification: the measured v_j against an explicit re-run of the state
 for a sample of positions), then 100k.
+
+**T2 reporting additions (before any T2 cycle):**
+- **The three interventions measure different quantities,** so their credit is reported
+  separately as well as pooled:
+  - removing a read is a marginal contribution, and it changes the read mass, because the
+    remaining weights are not renormalised;
+  - swapping a node in is its advantage over the weakest read, at the same mass;
+  - adding a node is an additional contribution.
+- **The rescaling matches the mean selected score, not the read mass or coverage.** So read mass
+  per position and coverage are reported every cycle. A gain is credited to *routing* only if
+  the mass stays comparable to T0's.
+- **Generation:** 1,000 sentences at the final checkpoint, scored by the judge.
