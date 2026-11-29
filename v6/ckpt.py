@@ -92,7 +92,7 @@ def load(path, verify=True):
     return man, arrays, vocab
 
 
-def derive(src, out, note, attention=None, readout=None):
+def derive(src, out, note, attention=None, readout=None, replace=None):
     """A new checkpoint from `src`: the same arrays, vocabulary and data, with an attention section
     in its config (the engine's AttentionConfig checkpoint form; floats as strings) and optionally
     a replaced readout `w`. Provenance records the source checkpoint id and the reason."""
@@ -108,6 +108,9 @@ def derive(src, out, note, attention=None, readout=None):
     if readout is not None:
         assert readout.shape == arrays["w"].shape, (readout.shape, arrays["w"].shape)
         arrays["w"] = readout
+    for name, arr in (replace or {}).items():  # e.g. learned relevance: m, bb
+        assert name in arrays and np.shape(arr) == arrays[name].shape, (name, np.shape(arr))
+        arrays[name] = np.asarray(arr, dtype=np.float64)
     here = os.path.dirname(os.path.abspath(__file__))
     prov = {"producer": "v6/ckpt.py derive", "derived_from": man["checkpoint_id"], "note": note,
             "research_revision": research_revision(os.path.join(here, ".."))}
