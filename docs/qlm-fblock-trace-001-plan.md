@@ -195,3 +195,57 @@ fit, independent of the embedding moves.
 **A declared control: readout only.** No embedding moves, the same five warm-started refits,
 and one confirmation read. Credit is attributed to the interventions only beyond this control
 and beyond the random control. Both are reported for 10k and 100k.
+
+## T3-lite at 10k: recorded outcome (the readout-only control and 100k are still pending)
+
+| arm | decision gain | confirmation set (start 5.9793) |
+|---|---:|---:|
+| T3-lite | 0.1027 | 5.8631 (gain 0.1162) |
+| random, 5 seeds | 0.0410-0.0612 | 5.9327-5.9439 (gains 0.0354-0.0466) |
+| alternating optimisation, cycle 5 | 0.0301 | 5.9512 (gain 0.0281) |
+
+- **Targeted beats random on untouched text in every seed.**
+- **The pre-registered criterion fails.** It was defined on the decision partition, where T3-lite
+  reaches 1.68× the best random gain (3× required). On the confirmation set it reaches 2.49×.
+  "Falls every cycle" also fails.
+- **The verdict is evidence for the mechanism, not a qualification.** No further T3-lite
+  variants.
+
+## T2: learning attention routes from measured read utility (before any T2 code)
+
+**Frozen:** the embeddings, the readout (the evaluator) and the baseline map. Only routing
+changes, so neither the readout-refit confound nor embedding moves can explain a gain.
+
+**The base.** F1 (embeddings + attention), with the maximum-likelihood readout.
+
+**One cycle.**
+1. **Measure.** On training positions, for every earlier node j, measure the value of
+   including it, with the read budget held at TOP = 4:
+   - v_j = L(state without j) − L(state with j).
+   - A node not selected is swapped in for the weakest selected read, or added if fewer than 4
+     are selected, at the selected reads' mean weight.
+   - This covers removed reads and missed opportunities alike.
+   - Each v_j is exact through the frozen readout: z' = z + W_r Δr.
+2. **Refit.** Relevance (the bilinear M and the band bias) is refitted by least squares to the
+   measured v_j, in place of the embedding-residual proxy.
+3. **Re-address and evaluate,** with the readout still frozen, on the decision partition
+   (development 3000-4999) and the select split.
+
+**Arms and controls:**
+- **T0:** the original M.
+- **T2:** 4 cycles.
+- **Shuffled credit:** the same refit to v_j permuted across pairs (3 seeds). It tests whether
+  the *measured* utility matters or any refit does.
+
+**Pre-registered pass:**
+- On the decision partition after 4 cycles, T2 beats T0 by at least 0.02 bits, and by more than
+  3× the largest shuffled-control gain.
+- The untouched confirmation set (dev 7000-8999) is read once per arm at the end, and its gain
+  is reported beside it.
+
+**Also reported:**
+- read coverage (the share of positions with any read);
+- compute (readout softmaxes per cycle).
+
+**Order:** 10k first (qualification: the measured v_j against an explicit re-run of the state
+for a sample of positions), then 100k.
