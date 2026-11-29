@@ -235,3 +235,13 @@ strong.
 
 **First at 1k.** It runs at 10k only if 1k shows a counting improvement, or a trajectory that is
 still improving on dev 0-999 at the sweep limit.
+
+### Revision 2a (on review, before any REP-001D run)
+
+- **Core first:** R6 (λ = 1, 10) and R6-perm. R7 and R8 run only after the core reports.
+- **Frequency-matched R6-perm:** class labels are permuted among words within training-frequency
+  bins (floor log2 count). Every class keeps its size exactly and its frequency profile
+  approximately.
+- **Added contrasts:** R7 − R6 chosen, and R8 − R6 chosen.
+- **Not to be over-read:** the four class systems in R8 differ by clustering seed, not by any
+  learned relationship type.
