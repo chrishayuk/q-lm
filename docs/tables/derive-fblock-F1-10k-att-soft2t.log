@@ -1,0 +1,4 @@
+  fblock-F1-10k-att-soft2t readout refit (64 inputs): dev 0-999 5.5309 -> 5.3206 (best at 70); early stopping (dev 0-999); 134s
+derived ckpt/fblock-F1-10k-att-soft2t (291ac593bfb291ef): attention {'k': None, 'selection': 'all', 'self': False, 'start': False, 'temp': '0.03772768106436698', 'weighting': 'softmax', 'window': None}; select 5.336617 vs recorded 5.337624; max per-token gap 8.5e-01
+  fblock-F1-10k-att-soft2t readout refit (64 inputs): dev 0-999 5.5309 -> 5.3209 (best at 70); early stopping (dev 0-999); 148s
+derived ckpt/fblock-F1-10k-att-soft2t (ca3597b13484c5d7): attention {'k': None, 'selection': 'all', 'self': False, 'start': False, 'temp': '0.03773538043787396', 'weighting': 'softmax', 'window': None}; select 5.337624 vs recorded 5.337624; max per-token gap 6.9e-13

@@ -92,6 +92,28 @@ def load(path, verify=True):
     return man, arrays, vocab
 
 
+def derive(src, out, note, attention=None, readout=None):
+    """A new checkpoint from `src`: the same arrays, vocabulary and data, with an attention section
+    in its config (the engine's AttentionConfig checkpoint form; floats as strings) and optionally
+    a replaced readout `w`. Provenance records the source checkpoint id and the reason."""
+    man, arrays, vocab = load(src)
+    config = dict(man["config"])
+    if attention is not None:
+        att = dict(attention)
+        if isinstance(att.get("temp"), float):
+            att["temp"] = repr(att["temp"])
+        assert not any(isinstance(v, float) for v in att.values()), "no floats in hashed content"
+        config["attention"] = att
+    arrays = dict(arrays)
+    if readout is not None:
+        assert readout.shape == arrays["w"].shape, (readout.shape, arrays["w"].shape)
+        arrays["w"] = readout
+    here = os.path.dirname(os.path.abspath(__file__))
+    prov = {"producer": "v6/ckpt.py derive", "derived_from": man["checkpoint_id"], "note": note,
+            "research_revision": research_revision(os.path.join(here, ".."))}
+    return save(out, arrays, vocab, config, man["data"], prov)
+
+
 def from_fblock(G, out, argv, here):
     """Checkpoint a fitted FBLOCK namespace (v6/fblock.py executed up to `t_learn`)."""
     arm = G["ARM"]
