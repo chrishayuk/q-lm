@@ -180,3 +180,21 @@ of readout refits, with the same rule, as R3C.
 
 **The CONTEXT-001 2×2** (`docs/qlm-context-001-protocol.md`) uses R3 at REP-001A's chosen λ. Its
 readout refit after learned values is C's first round, in the corrected order.
+
+## Conduct notes (during REP-001A at 1k)
+
+- **The launch.** The first launch, at 19:09:40Z, failed before running, because the output
+  directory did not exist. The second, at 19:09:46Z, is the only run, and its log shows completed
+  sweeps.
+- **Select scores seen mid-run.** Per-sweep select scores are logged as the run goes, and λ = 1's
+  were seen while λ = 10 was still running. No choice depends on them: the arms, the λ values, the
+  stopping rule and the choice rule (dev 0-999 only) were committed before launch.
+  - For later runs, per-sweep select scores are written to the results file but not printed until
+    the run ends.
+- **A finding outside this protocol, for later controls.** CONTEXT-001 stage 2 showed that
+  refitting the checkpoint's readout alone, with FBLOCK's rule, improves F1-1k from 6.5365 to
+  6.4431 bits on select.
+  - REP-001A compares arms that share the checkpoint's frozen readout, so its comparison is
+    internally matched.
+  - Any later comparison involving a readout refit needs a matched refit control: stage C's K2,
+    and the 2×2.
