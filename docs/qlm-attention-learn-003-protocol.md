@@ -65,7 +65,7 @@ execution path.
 channels, 100k. confirm5 stays sealed.
 
 **Non-inferiority rule** (on review, during the run; before any select result exists):
-- "B is the cheaper equivalent of CP within the threshold" is claimed only if CP − B's 95% interval
+- "B is non-inferior to CP within 0.05" is claimed only if CP − B's 95% interval
   lies entirely above −0.05, so that B is at most 0.05 worse.
 - CP − B merely not counting is not non-inferiority.
 - **Passing shows that B is acceptably close to CP in prediction. It does not show that the two
