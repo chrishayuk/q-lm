@@ -18,6 +18,10 @@ select-split tokens in corpus order.
   entry is validated before any is appended.
 
     <qlm venv python> -E -P -u v6/parity_analysis.py               # the full experiment
+    <qlm venv python> -E -P -u v6/parity_analysis.py --stage primary   # revision 4: the primary
+                      grid and the width-32 ladder; every sensitivity control reported as pending
+    <qlm venv python> -E -P -u v6/parity_analysis.py --stage controls  # later: the sensitivity
+                      controls and trigger evaluation; appends only the control entries
     <qlm venv python> -E -P -u v6/parity_analysis.py --pipeline 1k  # pipeline check: 1k only, no
                       record, results not printed (pass/fail of admission, contrasts and validation)
 """
@@ -32,15 +36,21 @@ SIZES = {1000: "1k", 10000: "10k", 100000: "100k"}
 if PIPE:
     SIZES = {n: t for n, t in SIZES.items() if t == PIPE}
 SEEDS = (1, 2, 3)
+STAGE = sys.argv[sys.argv.index("--stage") + 1] if "--stage" in sys.argv else "full"
+assert STAGE in ("full", "primary", "controls"), STAGE
 TF = {"L0": "llama-L0-sel", "FFN": "llama-L1-noattn-sel", "ATT-1": "llama-L1-nomlp-H1-sel", "ATT-4": "llama-L1-nomlp-sel", "FULL-1": "llama-L1-H1-sel",
       "FULL-2": "llama-L1-H2-sel", "FULL-4": "llama-L1-sel", "FULL-8": "llama-L1-H8-sel", "FULL-4-w64": "llama-L1-w64-sel"}
 QARM = {"F0": "fblock-F0-{t}", "F1": "fblock-F1-{t}", "F2": "fblock-F2-{t}-m2", "F3": "fblock-F3-{t}-m2"}
 TF_CONTROLS = ["llama-L1-st24000-sel-100000", "llama-L1-nomlp-st24000-sel-100000", "llama-L1-nohold-sel-100000"]
 Q_CONTROLS = ["fblock-F3-100k-w32-m2", "fblock-F3-100k-ml40k-m2"]
+# Revision 4: the width-32 F3 ladder is a primary comparison; the rest are sensitivity controls.
+SENSITIVITY_TF, SENSITIVITY_Q = TF_CONTROLS, ["fblock-F3-100k-ml40k-m2"]
 
 # --- the pre-registered conditional extensions (revision 1, point 2, and the training-length control) ---
 EXT = {"tf_24k": False, "qlm_ml40k": False, "evaluated": False}
-if not PIPE:
+if not PIPE and STAGE == "primary":
+    EXT = {"evaluated": False, "status": "pending: needs the sensitivity controls (run --stage controls)"}
+if not PIPE and STAGE != "primary":
     def _mean(prefix, seeds=(1, 2, 3)):
         fs = [f"data-ts/{prefix}-s{s}.tok.npy" for s in seeds]
         return float(np.mean([-np.load(f).mean() for f in fs])) if all(os.path.exists(f) for f in fs) else None
@@ -70,8 +80,9 @@ def qname(a, t):
 
 
 # --- admission ---
-expected_tf = [tfname(a, n) for n in SIZES for a in TF] + ([] if PIPE else TF_CONTROLS)
-expected_q = [qname(a, t) for t in SIZES.values() for a in QARM] + ([] if PIPE else Q_CONTROLS)
+expected_tf = [tfname(a, n) for n in SIZES for a in TF] + ([] if PIPE or STAGE == "primary" else TF_CONTROLS)
+expected_q = [qname(a, t) for t in SIZES.values() for a in QARM] + ([] if PIPE else Q_CONTROLS if STAGE != "primary" else Q_CONTROLS[:1])
+pending = [k for k in SENSITIVITY_TF + SENSITIVITY_Q] if STAGE == "primary" else []
 expected_tf = list(dict.fromkeys(expected_tf))
 missing = []
 for k in expected_tf:
@@ -199,10 +210,17 @@ if not PIPE:
                  for a, b in zip(tags, tags[1:])]
         out["scaling"][lad] = {"gap": g, "shape": shape}
     out["extensions"] = EXT
-    out["controls"] = {"sensitivity: FULL4 6k vs 24k steps (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-st24000-sel-100000"]),
-                       "sensitivity: ATT4 6k vs 24k steps (100k)": contrast(tf("ATT-4", 100000), models["llama-L1-nomlp-st24000-sel-100000"]),
-                       "sensitivity: F3 readout 15k vs 40k (100k)": contrast(q("F3", "100k"), models["fblock-F3-100k-ml40k-m2"]),
-                       "sensitivity: FULL4 holdback vs none (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-nohold-sel-100000"])}
+    out["stage"] = STAGE
+    out["pending_sensitivity_controls"] = pending
+    if STAGE == "primary":
+        out["controls"] = {k: "pending (not admitted in the primary stage)" for k in (
+            "sensitivity: FULL4 6k vs 24k steps (100k)", "sensitivity: ATT4 6k vs 24k steps (100k)",
+            "sensitivity: F3 readout 15k vs 40k (100k)", "sensitivity: FULL4 holdback vs none (100k)")}
+    else:
+        out["controls"] = {"sensitivity: FULL4 6k vs 24k steps (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-st24000-sel-100000"]),
+                           "sensitivity: ATT4 6k vs 24k steps (100k)": contrast(tf("ATT-4", 100000), models["llama-L1-nomlp-st24000-sel-100000"]),
+                           "sensitivity: F3 readout 15k vs 40k (100k)": contrast(q("F3", "100k"), models["fblock-F3-100k-ml40k-m2"]),
+                           "sensitivity: FULL4 holdback vs none (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-nohold-sel-100000"])}
 out["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 # --- compression-record entries (validated before any is appended) ---
@@ -280,6 +298,8 @@ REQUIRED = ["model", "family", "experiment", "provenance", "split", "split_sha25
             "device", "inference_tokens_per_sec", "precision", "training_algorithm", "exposure", "budget"]
 entries = []
 for k, v in models.items():
+    if STAGE == "controls" and k not in SENSITIVITY_TF + SENSITIVITY_Q:
+        continue  # the primary entries were appended by the primary stage
     bd = breakdown(v["mean"])
     rec = {"model": k, "family": v["family"], "experiment": "QLM-BLOCK-PARITY-001", "provenance": "measured", "split": "select (dev 1000-2999)",
            "split_sha256": hashlib.sha256(sel_text).hexdigest(), "tokens": NTOK, "bits_per_word": bd["bits"], "summed_bits": float(v["mean"].sum()),
@@ -313,9 +333,17 @@ if PIPE:
     print(f"PIPELINE CHECK PASSED ({PIPE}): admission complete ({len(models)} models), {n_con} contrasts computed with story intervals, "
           f"{len(entries)} record entries validated; results written to {scratch} and not printed")
     sys.exit(0)
-json.dump(out, open("runs/parity/analysis.json", "w"), indent=1)
+if STAGE == "full" and os.path.exists("runs/parity/analysis-primary.json"):
+    print("REFUSED: the primary stage has run; use --stage controls (no entry is appended twice)")
+    sys.exit(4)
+if STAGE == "controls" and not os.path.exists("runs/parity/analysis-primary.json"):
+    print("REFUSED: run --stage primary first")
+    sys.exit(4)
+json.dump(out, open({"full": "runs/parity/analysis.json", "primary": "runs/parity/analysis-primary.json",
+                     "controls": "runs/parity/analysis-controls.json"}[STAGE], "w"), indent=1)
 os.makedirs("docs/results", exist_ok=True)
 with open("docs/results/compression-record.jsonl", "a") as f:
     for e in entries:
         f.write(json.dumps(e) + "\n")
-print(f"analysis written (runs/parity/analysis.json); {len(entries)} record entries appended")
+print(f"analysis written (stage {STAGE}); {len(entries)} record entries appended"
+      + (f"; pending sensitivity controls: {', '.join(pending)}" if pending else ""))

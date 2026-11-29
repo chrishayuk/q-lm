@@ -555,3 +555,33 @@ REPRESENTATION-001.
 
 **Unchanged:** every other rule, threshold and reading. The analysis is run once after the cutoff
 (19:00Z, or when the grid completes). confirm5 stays sealed until the arm selection is reviewed.
+
+## Revision 4 (2026-11-29 18:50Z, before any primary or sensitivity result is seen)
+
+At this point, every primary transformer run has finished (all arms, all sizes, 3 seeds each).
+- The Q-LM 100k per-token dumps are being written.
+- Still running: the third seed of each 24,000-step and no-holdback transformer control, and the
+  F3 40k-readout fit (over 3 hours of CPU so far).
+- No analysis output has been produced, and no trigger has been evaluated.
+
+**The change.** The analysis is staged, so the remaining sensitivity controls don't delay the
+primary reading.
+- `--stage primary` admits the primary grid:
+  - every transformer and Q-LM arm at 1k, 10k and 100k;
+  - the width-32 F3 ladder, which is a primary comparison (revision 1).
+- The primary stage applies the same admission rule as before: every expected arm and seed must be
+  present and qualified.
+- Every sensitivity control (24k steps, no holdback, 40k readout) is listed as **pending**, along
+  with the trigger evaluation.
+- The primary stage appends only the primary entries to the compression record.
+- `--stage controls` runs once the controls finish. It requires all of them and evaluates the
+  triggers (as revision 3: reported, never switched). It appends only the control entries.
+- The single-pass run is refused once the primary stage has run, so no entry is appended twice.
+
+**The limitation.** Until the controls stage reports, every 100k primary reading carries revision
+3's qualification as an open item. If a control later shows a budget was short, any affected 100k
+reading that could reverse within the measured sensitivity is re-labelled unresolved, in the
+controls report. The primary report is not rewritten.
+
+**Unchanged:** every contrast, threshold, bootstrap and reading rule. The pipeline check passed
+again under the staged harness.
