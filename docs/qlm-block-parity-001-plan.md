@@ -1,6 +1,6 @@
 # QLM-BLOCK-PARITY-001: what does one Q-LM block lack against one transformer block?
 
-**Status: protocol draft. Nothing here has run.**
+**Status: revision 1, frozen (see the end). No substantive run before this freeze.**
 
 ## Why
 
@@ -179,3 +179,81 @@ dashboard is not built.
 - true bits per byte;
 - energy;
 - a dashboard.
+
+## Revision 1: approved with corrections, then frozen (before any substantive run)
+
+**1. Freezing.** This revision freezes the arms, comparisons, thresholds and data roles below,
+before any substantive run.
+- Development results may not change them.
+- Any later change is a dated revision, and its arms are reported as exploratory.
+
+**2. Training-data exposure, recorded and reconciled.**
+
+| component | data it is fitted on, at N training sentences |
+|---|---|
+| Q-LM embeddings (`v6/embed.py`) | all N |
+| Q-LM baseline map | all N |
+| Q-LM attention (M, bands) | the first min(N, 20,000) (`--fit-att`) |
+| Q-LM memory | k-means on 300,000 positions sampled from all N; values from all N |
+| Q-LM Gaussian readout | all N |
+| Q-LM ML readout | the first min(N, ML_SENTS); early stopping on dev 0-999 |
+| Transformer | 90% of N for gradient steps (6,000 × 64 = 384,000 sentence presentations), 10% held back for early stopping |
+
+- **Readout budget.** The existing 100k F1 and F3 used `--ml-sents 15000`. F0 and F2 at 100k use
+  the same 15,000, so the component contrasts hold the readout budget fixed.
+- **Control F3-ml40k:** F3 at 100k with `--ml-sents 40000`. If it improves on F3 by 0.05 bits or
+  more, the readout budget is limiting, and all 100k Q-LM arms are refitted at 40,000.
+- **Holdback.** The transformer's 10% holdback is reported as fewer training sentences (0.9N).
+  - **Control TF-FULL-4-nohold:** at 100k, trained on all N for a fixed 6,000 steps with no
+    early stopping. It measures what the holdback costs.
+- Every record entry states the sentences and presentations each component used.
+
+**3. Fixed-width scaling.** The existing ladder changes width with size (32, 32, 64). F3 at width
+32 is added at 1k, 10k and 100k: `embed-1000-svd-32` (new), and `embed-10000-svd-32` and
+`embed-100000-svd-32` (existing). The scaling reading uses this width-32 ladder. The mixed
+ladder is reported for continuity.
+
+**4. Uncertainty.**
+- Paired per-token differences are bootstrapped over **stories**: select-split story ids from
+  `data-ts/dev.txt.story`, 10,000 resamples.
+- **Seeds:** the transformers have 3 seeds. A Q-LM fit is deterministic given its data, so it has
+  1. Seed variation (the range across seeds) is reported separately from the story interval.
+- **Rule:** a difference counts if the story interval excludes 0, its size is at least 0.05,
+  *and* it exceeds the transformer's seed range for that arm.
+
+**5. The compression record, extended.** Each entry also records:
+- dataset and split hashes (train-N, dev, vocab, confirm5);
+- training sentences and tokens actually consumed, and presentations;
+- per-component fitting budgets (point 2);
+- precision (f64 or f32);
+- computational budget (read slots, heads, passes, memory keys);
+- engine revision (`qlm` commit), research revision, and the training algorithm (closed-form,
+  L-BFGS, or AdamW).
+
+**6. confirm5** (built and sealed before the experiments):
+- TinyStories validation stories 3,000-3,999, prepared by `tools/ts_prep.py`.
+- No recorded split uses validation stories 3,000 or above: data-ts dev, confirm3 and confirm4 use
+  0-2,999; WG-002, WG-003 and data-ts-sel use training stories.
+- **Contamination check, fixed now:**
+  - any confirm5 story whose exact text appears among the TinyStories training stories, or
+    validation stories 0-2,999, is excluded from confirm5 scoring;
+  - the count is recorded.
+- Its sentence file and hashes are recorded in `data-ts-c5/SEALED.json`. Its sentences are not
+  opened or scored until step 6.
+
+**7. Order, revised:**
+1. Seal confirm5.
+2. Q-LM F0 and F2 at 100k with the ML readout (15,000), each qualified against the engine.
+3. Tools: per-token dumps, `HEADS`, select-only scoring, and story bootstrap.
+4. The remaining Q-LM arms, including the width-32 ladder and F3-ml40k.
+5. The transformer arms (3 sizes × 3 seeds) and both training controls.
+6. Analysis on the select split.
+7. confirm5, read once per arm.
+
+**8. Follow-up, not in this experiment.** If contextual retrieval is the largest component
+shortfall, the immediate next experiment is Q-LM with multiple attention heads.
+
+**Unchanged:**
+- two-block composition stays on the roadmap, not implemented;
+- the routing-credit series stays closed;
+- the corrections in FBLOCK-TRACE-001 stand, both D5c's and the confirmation-set provenance.
