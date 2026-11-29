@@ -47,10 +47,15 @@ weights fixed, so they are slightly optimistic. That does not affect a null.
 
 ## What this says
 
-1. **What the embedding-native block predicts, the lexical model already predicts.** At 100k, F3
-   earns 2-6% of the mixture weight and adds 0.005 bits. F1 adds less. The move to
-   embedding-native computation brought no new predictive information that S2 lacks, apart from a
-   small, uncounted amount on rare words.
+1. **Under a probability mixture, the embedding-native block adds very little to the lexical
+   model.**
+   - At 100k, F3 earns 2-6% of the mixture weight.
+   - It adds a measurable 0.0045 bits, with an interval excluding 0, but under the practical
+     threshold of 0.05. F1 adds 0.0037.
+   - The visible part of F3's contribution is on rarer words (−0.048, descriptive).
+   - This tests only one way of combining the two families, a mixture of predictions. Other
+     integrations remain untested and could do better: combining states, or structure-informed
+     addressing.
 
 2. **A one-layer transformer carries a great deal that S2 lacks**, and gets half the weight.
    - Its contribution grows with available context: −0.03 at positions 0-1, −0.24 at 5-9.
