@@ -1,0 +1,9 @@
+T3-lite alternating-optimisation control: 10000 sentences, d 32, delta 0.1; readout fitted in 120 iterations
+cycle 0: moved 0 words; decision (dev 3000-4999) 5.9128 bits; select (dev 1000-2999) 5.6530; 57s
+cycle 1: moved 3788 words (readout refit 90 iterations); decision (dev 3000-4999) 5.7750 bits; select (dev 1000-2999) 5.4965; 129s
+cycle 2: moved 3788 words (readout refit 40 iterations); decision (dev 3000-4999) 5.8149 bits; select (dev 1000-2999) 5.5284; 191s
+cycle 3: moved 3788 words (readout refit 40 iterations); decision (dev 3000-4999) 5.8386 bits; select (dev 1000-2999) 5.5442; 261s
+cycle 4: moved 3788 words (readout refit 30 iterations); decision (dev 3000-4999) 5.8727 bits; select (dev 1000-2999) 5.5755; 339s
+cycle 5: moved 3788 words (readout refit 30 iterations); decision (dev 3000-4999) 5.8827 bits; select (dev 1000-2999) 5.5817; 463s
+total decision gain +0.0301 bits over 5 cycles; falls every cycle: False
+CONFIRM (dev 7000-8999, read once): 5.9512 bits

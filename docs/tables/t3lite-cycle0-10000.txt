@@ -1,0 +1,4 @@
+T3-lite: 10000 sentences, d 32, delta 0.1; readout fitted in 120 iterations
+cycle 0: moved 0 words; decision (dev 3000-4999) 5.9128 bits; select (dev 1000-2999) 5.6530; 258s
+total decision gain +0.0000 bits over 0 cycles; falls every cycle: True
+CONFIRM (dev 7000-8999, read once): 5.9793 bits

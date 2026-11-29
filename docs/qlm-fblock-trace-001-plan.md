@@ -203,7 +203,13 @@ and beyond the random control. Both are reported for 10k and 100k.
 | T3-lite | 0.1027 | 5.8631 (gain 0.1162) |
 | random, 5 seeds | 0.0410-0.0612 | 5.9327-5.9439 (gains 0.0354-0.0466) |
 | alternating optimisation, cycle 5 | 0.0301 | 5.9512 (gain 0.0281) |
+| readout only (no moves, same 5 refits) | 0.0799 | 5.8969 (gain 0.0824) |
 
+- **Readout refitting explains most of the gain:** 0.082 of T3-lite's 0.116 on the
+  confirmation set. The interventions' own contribution is about 0.034 bits beyond
+  readout-only.
+- **Random moves fall below readout-only** (they damage the embeddings). Targeted moves improve
+  them, modestly.
 - **Targeted beats random on untouched text in every seed.**
 - **The pre-registered criterion fails.** It was defined on the decision partition, where T3-lite
   reaches 1.68× the best random gain (3× required). On the confirmation set it reaches 2.49×.
