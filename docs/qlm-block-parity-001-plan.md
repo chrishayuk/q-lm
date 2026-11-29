@@ -511,3 +511,16 @@ the 100k Q-LM fits were still running.
 - afterwards, the dumps, then the frozen analysis (step 5);
 - confirm5 remains sealed;
 - progress is logged in `runs/parity/progress.log`.
+
+**Analysis and admission fixes (during the run; they implement frozen rules, nothing new):**
+- **Transformer peak memory** is read from each job's `/usr/bin/time` output.
+- **Record validation** checks the nested exposure and budget fields, and requires the memory
+  fields exactly when an arm has a memory.
+- **The conditional extensions are enforced.**
+  - The analysis first evaluates both pre-registered triggers: a 24,000-step improvement of
+    0.02 or more for TF-FULL-4 or TF-ATT-4; and an F3 40,000-sentence readout improvement of
+    0.05 or more. The decision is written to `runs/parity/extensions.json`.
+  - If a trigger fires, admission switches to the extended 100k arms: every transformer arm at
+    24,000 steps, or every Q-LM arm with the 40,000-sentence readout. It fails until those
+    exist, and `runs/parity/launch_extension.sh` builds them.
+- The 1k pipeline check was re-run after these changes, and passed.

@@ -38,9 +38,45 @@ QARM = {"F0": "fblock-F0-{t}", "F1": "fblock-F1-{t}", "F2": "fblock-F2-{t}-m2", 
 TF_CONTROLS = ["llama-L1-st24000-sel-100000", "llama-L1-nomlp-st24000-sel-100000", "llama-L1-nohold-sel-100000"]
 Q_CONTROLS = ["fblock-F3-100k-w32-m2", "fblock-F3-100k-ml40k-m2"]
 
+# --- the pre-registered conditional extensions (revision 1, point 2, and the training-length control) ---
+EXT = {"tf_24k": False, "qlm_ml40k": False, "evaluated": False}
+if not PIPE:
+    def _mean(prefix, seeds=(1, 2, 3)):
+        fs = [f"data-ts/{prefix}-s{s}.tok.npy" for s in seeds]
+        return float(np.mean([-np.load(f).mean() for f in fs])) if all(os.path.exists(f) for f in fs) else None
+    def _q(name):
+        f = f"runs/parity/{name}.tok.npy"
+        return float(-np.load(f).mean()) if os.path.exists(f) else None
+    base = {"FULL-4": _mean("llama-L1-sel-100000"), "ATT-4": _mean("llama-L1-nomlp-sel-100000")}
+    long_ = {"FULL-4": _mean("llama-L1-st24000-sel-100000"), "ATT-4": _mean("llama-L1-nomlp-st24000-sel-100000")}
+    q15, q40 = _q("fblock-F3-100k-m2"), _q("fblock-F3-100k-ml40k-m2")
+    if None in base.values() or None in long_.values() or q15 is None or q40 is None:
+        print("ADMISSION FAILED: the extension controls are incomplete (24k-step transformer controls, F3 15k/40k readout)")
+        sys.exit(2)
+    EXT = {"tf_24k": any(base[a] - long_[a] >= 0.02 for a in base), "qlm_ml40k": q15 - q40 >= 0.05, "evaluated": True,
+           "tf_improvement": {a: base[a] - long_[a] for a in base}, "qlm_improvement": q15 - q40}
+    json.dump(EXT, open("runs/parity/extensions.json", "w"), indent=1)
+    if EXT["tf_24k"]:  # every 100k transformer arm at the longer budget
+        TF100 = {a: v.replace("-sel", "-st24000-sel") for a, v in TF.items()}
+    if EXT["qlm_ml40k"]:  # every 100k Q-LM arm refitted with the 40,000-sentence readout
+        Q_CONTROLS = ["fblock-F3-100k-w32-ml40k-m2"]
+
+
+def tfname(a, n):
+    return (TF100[a] if (not PIPE and EXT["tf_24k"] and n == 100000) else TF[a]) + f"-{n}"
+
+
+def qname(a, t):
+    nm = QARM[a].format(t=t)
+    if not PIPE and EXT["qlm_ml40k"] and t == "100k":
+        nm = nm.replace("-100k", "-100k-ml40k") if "-m2" not in nm else nm.replace("-100k-m2", "-100k-ml40k-m2")
+    return nm
+
+
 # --- admission ---
-expected_tf = [f"{TF[a]}-{n}" for n in SIZES for a in TF] + ([] if PIPE else TF_CONTROLS)
-expected_q = [QARM[a].format(t=t) for t in SIZES.values() for a in QARM] + ([] if PIPE else Q_CONTROLS)
+expected_tf = [tfname(a, n) for n in SIZES for a in TF] + ([] if PIPE else TF_CONTROLS)
+expected_q = [qname(a, t) for t in SIZES.values() for a in QARM] + ([] if PIPE else Q_CONTROLS)
+expected_tf = list(dict.fromkeys(expected_tf))
 missing = []
 for k in expected_tf:
     for s in SEEDS:
@@ -53,6 +89,8 @@ for k in expected_q:
     if not (os.path.exists(log) and '"result": "QUALIFIED"' in open(log).read()):
         missing.append(f"{k} (qualification)")
 if missing:
+    if EXT.get("tf_24k") or EXT.get("qlm_ml40k"):
+        print(f"EXTENSION REQUIRED by the pre-registered controls: {json.dumps(EXT)}; run runs/parity/launch_extension.sh")
     print("ADMISSION FAILED: missing or unqualified:\n  " + "\n  ".join(missing))
     sys.exit(2)
 
@@ -106,11 +144,11 @@ for k, v in models.items():
 
 
 def tf(arm, n):
-    return models[f"{TF[arm]}-{n}"]
+    return models[tfname(arm, n)]
 
 
 def q(arm, tag):
-    return models[QARM[arm].format(t=tag)]
+    return models[qname(arm, tag)]
 
 
 def seed_vals(m):
@@ -157,8 +195,8 @@ for n, tag in SIZES.items():
                            "FULL1-FULL2": contrast(tf("FULL-1", n), tf("FULL-2", n)), "FULL4-FULL8": contrast(tf("FULL-4", n), tf("FULL-8", n))}
     out["width"][tag] = {"FULL4w64-FULL4": contrast(tf("FULL-4-w64", n), tf("FULL-4", n))}
 if not PIPE:
-    w32 = {"1k": models["fblock-F3-1k-m2"], "10k": models["fblock-F3-10k-m2"], "100k": models["fblock-F3-100k-w32-m2"]}
-    mixed = {"1k": models["fblock-F3-1k-m2"], "10k": models["fblock-F3-10k-m2"], "100k": models["fblock-F3-100k-m2"]}
+    w32 = {"1k": models["fblock-F3-1k-m2"], "10k": models["fblock-F3-10k-m2"], "100k": models[Q_CONTROLS[0]]}
+    mixed = {"1k": models["fblock-F3-1k-m2"], "10k": models["fblock-F3-10k-m2"], "100k": q("F3", "100k")}
     for lad, mm in (("width32", w32), ("mixed", mixed)):
         g = {tag: contrast(mm[tag], tf("FULL-4", n)) for n, tag in SIZES.items()}
         tags = list(SIZES.values())
@@ -166,10 +204,8 @@ if not PIPE:
                   "reading": "narrowing" if g[b]["diff"] - g[a]["diff"] <= -0.05 else "widening" if g[b]["diff"] - g[a]["diff"] >= 0.05 else "constant"}
                  for a, b in zip(tags, tags[1:])]
         out["scaling"][lad] = {"gap": g, "shape": shape}
-    out["controls"] = {"F3 readout 15k vs 40k (100k)": contrast(models["fblock-F3-100k-m2"], models["fblock-F3-100k-ml40k-m2"]),
-                       "FULL4 6k vs 24k steps (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-st24000-sel-100000"]),
-                       "ATT4 6k vs 24k steps (100k)": contrast(tf("ATT-4", 100000), models["llama-L1-nomlp-st24000-sel-100000"]),
-                       "FULL4 holdback vs none (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-nohold-sel-100000"])}
+    out["extensions"] = EXT
+    out["controls"] = {"FULL4 holdback vs none (100k, 6k steps)": contrast(models["llama-L1-sel-100000"] if "llama-L1-sel-100000" in models else tf("FULL-4", 100000), models["llama-L1-nohold-sel-100000"])}
 out["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 # --- compression-record entries (validated before any is appended) ---
@@ -203,17 +239,37 @@ def qlm_costs(k):
             "checkpoint_id": man["checkpoint_id"], "train_sha256": man["data"]["train_sha256"]}
 
 
+def tf_env_tag(base):
+    """The job runner's log tag for a transformer name (tags in train.py's order: L, no, H, w, nohold, st)."""
+    parts = []
+    m_ = re.search(r"-L(\d+)", base)
+    parts.append(f"LAYERS-{m_.group(1)}")
+    if (a := re.search(r"-no(attn|mlp)", base)):
+        parts.append(f"ABLATE-{a.group(1)}")
+    if (h := re.search(r"-H(\d+)", base)):
+        parts.append(f"HEADS-{h.group(1)}")
+    if (w := re.search(r"-w(\d+)", base)):
+        parts.append(f"WIDTH-{w.group(1)}")
+    if "-nohold" in base:
+        parts.append("NOHOLD-1")
+    return "_".join(parts)
+
+
 def tf_costs(k):
     base, n = k.rsplit("-", 1)
     per = []
     for s in SEEDS:
         line = open(f"data-ts/{base}-{n}-s{s}.bits").read().split()
         kv = dict(x.split("=", 1) for x in line if "=" in x)
-        lg = glob.glob(f"runs/parity/tf-*-{n}-s{s}.log")
+        steps = kv["steps"]
+        envs = tf_env_tag(base)
+        logf = f"runs/parity/tf-{envs}-{steps}-{n}-s{s}.log"
+        rss = re.search(r"(\d+)\s+maximum resident set size", open(logf).read()) if os.path.exists(logf) else None
+        kv["peak_rss_bytes"] = int(rss.group(1)) if rss else None
         per.append(kv)
     kv = per[0]
     return {"parameters": int(kv["params"]), "serialised_bytes": int(os.path.getsize(f"data-ts/{base}-{n}-s1.pt")),
-            "training_seconds": float(np.mean([float(p["train_secs"]) for p in per])), "peak_rss_bytes": None, "device": kv["device"],
+            "training_seconds": float(np.mean([float(p["train_secs"]) for p in per])), "peak_rss_bytes": max(p["peak_rss_bytes"] for p in per) if all(p["peak_rss_bytes"] for p in per) else None, "device": kv["device"],
             "inference_tokens_per_sec": float(np.mean([float(p["eval_tokens_per_sec"]) for p in per])), "precision": "f32",
             "training_algorithm": "AdamW (lr 3e-4, wd 0.1), early stopping on the holdback" if kv["nohold"] == "0" else "AdamW, fixed steps, no holdback",
             "exposure": {"train_sentences": int(kv["train_sentences"]), "holdback_sentences": int(kv["holdback"]), "presentations": int(kv["presentations"])},
@@ -235,7 +291,15 @@ for k, v in models.items():
            "dataset": {"dev_sha256": sha("data-ts/dev.txt"), "vocab_sha256": sha("data-ts/vocab.txt"), "confirm5_sealed_sha256": sha("data-ts-c5/SEALED.json")},
            "research_revision": rev, "engine_revision": eng if v["family"] == "qlm" else None,
            **(qlm_costs(k) if v["family"] == "qlm" else tf_costs(k))}
-    bad = [f for f in REQUIRED if rec.get(f) is None] + (["training_seconds"] if rec["family"] == "qlm" and rec["training_seconds"] is None else [])
+    bad = [f for f in REQUIRED + ["peak_rss_bytes"] if rec.get(f) is None]
+    nested = {"exposure": ["train_sentences"] + (["embeddings", "attention_sentences", "readout_ml_sentences"] if rec["family"] == "qlm" else ["holdback_sentences", "presentations"]),
+              "budget": (["read_slots", "heads", "passes", "memory_keys"] if rec["family"] == "qlm" else ["layers", "heads", "width", "ablate"])}
+    for grp, keys_ in nested.items():
+        bad += [f"{grp}.{x}" for x in keys_ if rec[grp].get(x) is None]
+    if rec["family"] == "qlm":  # memory fields are required exactly when the arm has a memory
+        has_mem = rec["budget"]["memory_keys"] > 0
+        if has_mem and (rec["exposure"].get("memory_positions") is None or rec["budget"].get("memory_semantics") is None):
+            bad.append("memory exposure/semantics")
     if bad:
         print(f"RECORD VALIDATION FAILED for {k}: missing {bad}")
         sys.exit(3)
