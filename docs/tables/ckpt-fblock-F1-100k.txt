@@ -5,3 +5,24 @@ readout before the scalar fit: 24.3708 bits on development 0-999
 readout scalar fit stopped on: gradient; gradient per position 3.0e-11
 readout scalars (a, c) = (0.1595, 1.0059) after 8 Newton steps; fit bits 5.5174
 ML readout warm start: max |logit difference| from the Gaussian readout 8.9e-14; Gaussian readout on these training positions 5.6905 bits
+ML readout on 199474 training positions (15000 sentences): training bits 5.6688 (gauss start) -> 4.9303; development 0-999 bits 5.5174 -> 5.1096 (best at iteration 70); stopped: early stopping (development 0-999); trajectory 0: dev 5.5174; 10: dev 5.2959; 20: dev 5.1835; 30: dev 5.1630; 40: dev 5.1325; 50: dev 5.1108; 60: dev 5.1121; 70: dev 5.1096; 80: dev 5.1161; 90: dev 5.1182; 100: dev 5.1228; 3763s
+checkpoint ckpt/fblock-F1-100k: id 9067a7109cf8d18c61c08f24ffc9bd8dfb1a3707d751842dccbedbca3eae8a35
+ENGINE QUALIFICATION {"checkpoint_id": "9067a7109cf8d18c61c08f24ffc9bd8dfb1a3707d751842dccbedbca3eae8a35", "sentences": 300, "mismatches": {"routes": 0, "memory_keys": 0}, "worst_relative": {"state": 4.163336342344337e-17, "logp": 1.2512213487525514e-13, "memory_weight": 0.0}, "reference_floor_memory_logits": 0.0, "tolerance": 1e-12, "select_bits_reference": 5.01634309921953, "select_bits_engine": 5.016343099219531, "seconds": {"engine_load": 0.13753485679626465, "select_reference": 14.009411811828613, "select_engine": 3.762019157409668}, "memory_semantics": 1, "result": "QUALIFIED"}
+     3890.51 real      3148.60 user       460.22 sys
+          3915415552  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              307503  page reclaims
+                  16  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   5  voluntary context switches
+             1342355  involuntary context switches
+      17534496001018  instructions retired
+       6564180025721  cycles elapsed
+          1493798200  peak memory footprint

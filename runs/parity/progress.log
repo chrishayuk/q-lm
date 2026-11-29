@@ -1,1 +1,11 @@
 gates passed at 2026-11-29T16:52:20Z; launching the remaining transformer jobs
+2026-11-29T18:42:29Z primary grid complete (TF 87/90; only seed-3 sensitivity controls running); making the primary Q-LM dumps now rather than waiting for the ml40k control fit
+ckpt/fblock-F0-10k: 25865 tokens, 5.628324 bits (engine evaluation 5.628324; gap 2.7e-15) -> runs/parity/fblock-F0-10k.tok.npy
+ckpt/fblock-F1-10k: 25865 tokens, 5.499048 bits (engine evaluation 5.499048; gap 1.8e-15) -> runs/parity/fblock-F1-10k.tok.npy
+ckpt/fblock-F2-10k-m2: 25865 tokens, 5.528466 bits (engine evaluation 5.528466; gap 1.2e-14) -> runs/parity/fblock-F2-10k-m2.tok.npy
+ckpt/fblock-F3-10k-m2: 25865 tokens, 5.329151 bits (engine evaluation 5.329151; gap 6.2e-15) -> runs/parity/fblock-F3-10k-m2.tok.npy
+ckpt/fblock-F0-100k: 25865 tokens, 5.193253 bits (engine evaluation 5.193253; gap 0.0e+00) -> runs/parity/fblock-F0-100k.tok.npy
+ckpt/fblock-F1-100k: 25865 tokens, 5.016343 bits (engine evaluation 5.016343; gap 5.3e-15) -> runs/parity/fblock-F1-100k.tok.npy
+ckpt/fblock-F2-100k-m2: 25865 tokens, 5.173415 bits (engine evaluation 5.173415; gap 6.2e-15) -> runs/parity/fblock-F2-100k-m2.tok.npy
+ckpt/fblock-F3-100k-m2: 25865 tokens, 4.876598 bits (engine evaluation 4.876598; gap 2.7e-15) -> runs/parity/fblock-F3-100k-m2.tok.npy
+ckpt/fblock-F3-100k-w32-m2: 25865 tokens, 4.923843 bits (engine evaluation 4.923843; gap 1.2e-14) -> runs/parity/fblock-F3-100k-w32-m2.tok.npy

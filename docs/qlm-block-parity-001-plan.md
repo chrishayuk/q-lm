@@ -556,7 +556,7 @@ REPRESENTATION-001.
 **Unchanged:** every other rule, threshold and reading. The analysis is run once after the cutoff
 (19:00Z, or when the grid completes). confirm5 stays sealed until the arm selection is reviewed.
 
-## Revision 4 (2026-11-29 18:50Z, before any primary or sensitivity result is seen)
+## Revision 4 (2026-11-29, committed 18:43:32Z; the primary stage ran at 18:44Z)
 
 At this point, every primary transformer run has finished (all arms, all sizes, 3 seeds each).
 - The Q-LM 100k per-token dumps are being written.
