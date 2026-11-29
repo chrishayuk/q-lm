@@ -32,3 +32,31 @@ written on 2026-11-29.
 This doesn't argue against STRUCTURE-001. Its first diagnostic, a mixture of the early lexical
 models with FBLOCK on the select split, needs none of these claims. It asks whether the two
 families carry complementary predictive information.
+
+## The earlier structural machinery on natural language (survey, 2026-11-29)
+
+**The grammar learner** (`src/subst.rs`, with the prefix parser `src/prefix.rs` and `src/ktails.rs`):
+- It does have an incremental prefix parser. A `Reading` holds a distribution over categories after
+  each prefix, so a per-position state exists in principle.
+- On TinyStories it does not generalise (`docs/results-qlm-scale-001-tinystories.md`):
+  - whole-sentence contexts almost never recur;
+  - at 100k sentences, 5.37M categories (81-94% never merge), 49M rules, 13.8 GB;
+  - the dense closure grows as categories squared;
+  - unseen words get no state.
+- The designed fixes were never built: bounded contexts, phrase promotion, sparse prediction.
+- Its demonstrated strength is synthetic grammars (QLM-005, EQUIV-001).
+
+**The HMM roles (S1)** (`v5/hmm.py`, `data-ts/hmm-100000-50.npz`):
+- 257 states; the forward posterior after each token. Entropy is 0.31-0.40 bits, so nearly hard.
+- Probed (`docs/tables/block-001-hmm-probe.txt`):
+  - noun and verb uses of the same word get distinct roles in 7 of 7 cases;
+  - subject number on was/were and is/are in 12 of 12 pairs at 100k.
+- Predictive value inside the lexical models is small: −0.006 bits at 100k. It largely duplicates
+  the n-grams. S3 role conjunctions: none passed.
+- This is the cheapest existing *per-occurrence* structural state. Held-out vocabulary would need
+  an emission back-off, because `wid[w]` raises on unseen words.
+
+**Implication.** The first test of contextual structure on natural language should use the HMM
+roles, not the grammar learner: per-occurrence role states inside the embedding-native block,
+which lacks the n-grams that made them redundant before. Scaling the grammar learner to natural
+language is a separate, larger engineering problem.
