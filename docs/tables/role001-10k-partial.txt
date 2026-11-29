@@ -1,0 +1,5 @@
+select: {'K0': 5.479, 'K1': 5.48, 'K2': 5.4597, 'H1': 5.4255}
+H1 - K2: -0.0342 [-0.0434, -0.0255] counts False  pos 0-1=-0.024 pos 2-4=-0.120 pos 5-9=-0.012 pos 10+=+0.004 freq top50=-0.056 freq 51-500=-0.036 freq rarer=+0.046 freq END=+0.005 retrieval-eligible=-0.028 not eligible=-0.035
+H1 - K0: -0.0534 [-0.0656, -0.0417] counts True  pos 0-1=-0.068 pos 2-4=-0.141 pos 5-9=-0.022 pos 10+=-0.012 freq top50=-0.084 freq 51-500=-0.059 freq rarer=+0.062 freq END=+0.009 retrieval-eligible=-0.002 not eligible=-0.057
+K2 - K0: -0.0192 [-0.0268, -0.0119] counts False  pos 0-1=-0.044 pos 2-4=-0.020 pos 5-9=-0.010 pos 10+=-0.015 freq top50=-0.028 freq 51-500=-0.023 freq rarer=+0.015 freq END=+0.004 retrieval-eligible=+0.025 not eligible=-0.022
+K1 - K0: +0.0010 [-0.0082, +0.0101] counts False  pos 0-1=-0.031 pos 2-4=-0.016 pos 5-9=+0.025 pos 10+=+0.005 freq top50=+0.016 freq 51-500=-0.019 freq rarer=+0.001 freq END=-0.036 retrieval-eligible=+0.073 not eligible=-0.003

@@ -1,0 +1,14 @@
+=== ROLE-001 10k at 2026-11-29T19:52:14Z; 131f10f6d7ea894742ded8beffe1e88238e0223f2558ce8f480d515340c8e4cf; HMM K=257; engine /Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so
+projection: 32 of 257 singular values, 0.709 of the energy
+states and roles: train 140582, fit 14199, sel 25865 positions; 79s
+=== ROLE-001 10k at 2026-11-29T19:55:16Z; 131f10f6d7ea894742ded8beffe1e88238e0223f2558ce8f480d515340c8e4cf; HMM K=257; engine /Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so
+projection: 32 of 257 singular values, 0.709 of the energy
+states and roles: train 140582, fit 14199, sel 25865 positions; 58s
+  K0 readout refit (64 inputs): dev 0-999 5.5004 -> 5.4758 (best at 50); early stopping (dev 0-999); 297s
+K0       inputs  64  dev 0-999 5.4758  (select written to the results file)
+  K1 readout refit (96 inputs): dev 0-999 5.5004 -> 5.4776 (best at 20); early stopping (dev 0-999); 226s
+K1       inputs  96  dev 0-999 5.4776  (select written to the results file)
+  K2 readout refit (96 inputs): dev 0-999 5.5004 -> 5.4550 (best at 30); early stopping (dev 0-999); 287s
+K2       inputs  96  dev 0-999 5.4550  (select written to the results file)
+  H1 readout refit (96 inputs): dev 0-999 5.5004 -> 5.4247 (best at 30); early stopping (dev 0-999); 269s
+H1       inputs  96  dev 0-999 5.4247  (select written to the results file)

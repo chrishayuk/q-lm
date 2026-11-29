@@ -1,0 +1,8 @@
+=== REP-001D 1k core at 2026-11-29T19:48:07Z; 1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7; engine /Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so
+K0: dev 0-999 6.2331
+class system seed 1: 259 rows (256 classes + unseen + END + START)
+  R6-lam1 sweep 1: F/pos 3.7329 (rel 6.6e-02); dev 0-999 6.4473; rows 254 stalled 35; 119s
+  R6-lam1 sweep 2: F/pos 3.7181 (rel 4.0e-03); dev 0-999 6.4388; rows 254 stalled 62; 174s
+  R6-lam1 sweep 3: F/pos 3.7169 (rel 3.0e-04); dev 0-999 6.4382; rows 254 stalled 60; 257s
+  R6-lam1 sweep 4: F/pos 3.7167 (rel 5.0e-05); dev 0-999 6.4387; rows 254 stalled 58; 352s
+  R6-lam1 sweep 5: F/pos 3.7167 (rel 1.5e-05); dev 0-999 6.4392; rows 254 stalled 59; 349s
