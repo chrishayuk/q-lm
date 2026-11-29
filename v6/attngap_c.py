@@ -20,10 +20,11 @@ TAU = json.load(open("docs/tables/attngap-10k.json"))["tau"]
 e.log(f"=== ATTENTION-GAP-001 C 10k at {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}; {m.id}; tau {TAU:.4f}")
 
 
-def allpos_softmax(split):
-    """Softmax at tau over every positively scored candidate. The exact scores come from the damped
-    rule over all positives: w_i = s_i / (S + 1), so S = sum(w) / (1 - sum(w)) and s_i = w_i (S + 1)."""
-    md = m.with_reads(top=-1)
+def pos_softmax(split, top):
+    """Softmax at tau over the positively scored candidates (the top `top` of them, or all with
+    top=-1). The exact scores come from the damped rule over the same set: w_i = s_i / (S + 1),
+    so S = sum(w) / (1 - sum(w)) and s_i = w_i (S + 1)."""
+    md = m.with_reads(top=top)
     pols = []
     for s in SPLITS[split]:
         rows = []
@@ -44,8 +45,8 @@ def allpos_softmax(split):
 
 ARMS = {
     "C-unit-allpos": (m.with_reads(top=-1, weighting="unit"), None),
-    "C-soft-top4": (m.with_reads(top=4, weighting="softmax", temp=TAU), None),
-    "C-soft-allpos": (m, "allpos"),
+    "C-soft-top4": (m, 4),  # softmax over Q-LM's positive top-4 (N-unit's nodes)
+    "C-soft-allpos": (m, -1),  # softmax over every positive candidate
     "C-self": (m.with_reads(top=-1, weighting="softmax", temp=TAU, read_self=True), None),
     "C-start": (m.with_reads(top=-1, weighting="softmax", temp=TAU, read_start=True), None),
     "C-both": (m.with_reads(top=-1, weighting="softmax", temp=TAU, read_self=True, read_start=True), None),
@@ -56,7 +57,7 @@ tok = {k: np.load(f"{OUT}/{k}.tok.npy") for k in ("N-unit", "N-soft")}
 tok["K0"] = np.load("runs/role001/10k/K0.tok.npy")
 res = {"tau": TAU, "arms": {}}
 for name, (mm, special) in ARMS.items():
-    pol = {sp: (allpos_softmax(sp) if special == "allpos" else None) for sp in SPLITS}
+    pol = {sp: (pos_softmax(sp, special) if special is not None else None) for sp in SPLITS}
     X = {sp: mm.states(SPLITS[sp], pol[sp]) for sp in SPLITS}
     Xtr = np.asarray(X["train"][0])
     d = Xtr.shape[1] // 2

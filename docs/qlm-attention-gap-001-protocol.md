@@ -187,3 +187,13 @@ count, the fixed rule is adequate.
 3. independent channels at matched total width (Vaswani et al., Table 3: diversity against
    capacity);
 4. predictive utility as the addressing objective.
+
+**Addendum C implementation notes** (on review, before C runs):
+- **C-soft-top4** is softmax at τ over Q-LM's *positive* top-4: the same nodes as N-unit, so it
+  differs from N-unit only in weighting. An earlier draft of the script would have allowed
+  negatively scored candidates; this was corrected before any run.
+- **C-soft-allpos** is softmax over every positive candidate.
+- Both recover the exact scores from the damped rule over the same set.
+- **START is not a candidate at position 0.** There the current node is START itself and there are
+  no words. This differs from a transformer, where the first position attends to the start token,
+  and is a deliberately scoped choice.
