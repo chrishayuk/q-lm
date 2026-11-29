@@ -204,3 +204,29 @@ count, the fixed rule is adequate.
 - **A D result that does not count shows adequacy only over the tested range** (τ0/4 to 4τ0).
 - **C starts only if B wrote a valid results file:** `docs/tables/attngap-10k-b.json`, newer than
   B's launch, with all three arms and their contrasts.
+
+**Addendum D admissibility** (on review, while D runs): only fits that end by early stopping or by
+optimiser convergence take part in the τ choice. If any alternative is budget-exhausted or fails
+numerically, the choice is redone among the admissible ones under the same rule, and that is
+reported. "τ0 is adequate" is conditional on the alternatives being admissible.
+
+## Addendum E (registered during D, before D reports; runs after D)
+
+Both arms use dense softmax over Q-LM's own candidate scores, at D's chosen τ (τ0 if D keeps it),
+with the same refit and warm start. Both are read against N-soft at that τ.
+
+| arm | weights | question |
+|---|---|---|
+| E-zero | softmax over every candidate, but only the positively scored candidates are read; the negatives keep their share of the normalisation and contribute zero value (read mass < 1) | is N-soft's gain over positive-only softmax redistribution of weight, or the content of the negatively scored words? |
+| E-uniform | 1/n over every earlier word (the limit τ → ∞) | under dense normalisation, how much do Q-LM's relevance scores add over plain averaging of the context? |
+
+**Exact scores** (needed for E-zero's sign):
+- positives come from the damped rule over all positives (s_i = w_i (S + 1));
+- the per-position constant of the temperature-1 softmax (log w_j = s_j + c) is fixed from any
+  positive node, which gives every candidate's exact score.
+
+**Readings (same rule):**
+- **N-soft − E-zero counts (negative):** the negatively scored words carry useful content.
+- **E-zero ≈ N-soft:** the gain was redistribution of weight.
+- **E-uniform − N-soft counts (positive):** the relevance scores contribute under the new
+  normalisation. If it does not count, most of the gain comes from aggregating context.
