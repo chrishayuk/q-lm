@@ -44,7 +44,9 @@ DIR, N = sys.argv[1], int(sys.argv[2])
 STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 6000
 SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 BATCH = 64
-D, LAYERS, HEADS = 128, int(os.environ.get("LAYERS", 4)), 4  # LAYERS: the depth control (default 4, all results so far)
+D, LAYERS, HEADS = int(os.environ.get("WIDTH", 128)), int(os.environ.get("LAYERS", 4)), int(os.environ.get("HEADS", 4))  # LAYERS: the depth control (default 4, all results so far); WIDTH, HEADS (BLOCK-PARITY-001; defaults 128, 4 keep every earlier result)
+EVAL = os.environ.get("EVAL", "all")  # "all": the whole of dev.txt (every earlier result); "select": dev 1000-2999 only, with a per-token dump (BLOCK-PARITY-001)
+NOHOLD = os.environ.get("NOHOLD", "0") == "1"  # train on all N for exactly STEPS steps, no holdback, no early stopping (BLOCK-PARITY-001 control)
 MAX_LEN = 256
 SAMPLES = 300
 
@@ -64,13 +66,15 @@ PAD, BOS, EOS = 0, 1, 2
 
 train_all = read(f"{DIR}/train-{N}.txt")
 held = read(f"{DIR}/dev.txt")  # development sentences
+if EVAL == "select":
+    held = held[1000:3000]  # the select split only: no other development rows are read
 deep = read(f"{DIR}/deep.txt")
 deep_seen = read(f"{DIR}/deep-seen.txt")
 curve_set = held[:2000]
 
 # A tenth of the training sentences (at least ten) choose when to stop.
 random.shuffle(train_all)
-k = max(10, len(train_all) // 10) if len(train_all) > 20 else 0
+k = 0 if NOHOLD else (max(10, len(train_all) // 10) if len(train_all) > 20 else 0)
 valid, train = (train_all[:k], train_all[k:]) if k else (train_all, train_all)
 
 
@@ -302,13 +306,15 @@ while step < STEPS:
         step += 1
         if step % 250 == 0:
             curve.append((step, bits_per_token(model, curve_set)))
-        if step % 200 == 0 or step == STEPS:
+        if (step % 200 == 0 or step == STEPS) and not NOHOLD:
             v = bits_per_token(model, valid)
             if v < best:
                 best, best_state = v, {k: t.detach().clone() for k, t in model.state_dict().items()}
         if step >= STEPS:
             break
 secs = time.time() - start
+if NOHOLD:
+    best_state = {k: t.detach().clone() for k, t in model.state_dict().items()}  # the final state: no early stopping
 model.load_state_dict(best_state)
 
 h, d, ds = bits_per_token(model, held), bits_per_token(model, deep), bits_per_token(model, deep_seen)
@@ -336,7 +342,8 @@ with torch.no_grad():
             ids.append(nxt)
         samples.append(" ".join(vocab[i] for i in ids[1:]))
 
-name = f"{DIR}/{ARCH}{'' if LAYERS == 4 else f'-L{LAYERS}'}{f'-no{ABLATE}' if ABLATE else ''}-{N}-s{SEED}"  # non-default depth: its own name
+tags = ('' if LAYERS == 4 else f'-L{LAYERS}') + (f'-no{ABLATE}' if ABLATE else '') + ('' if HEADS == 4 else f'-H{HEADS}') + ('' if D == 128 else f'-w{D}') + ('-nohold' if NOHOLD else '') + ('-sel' if EVAL == 'select' else '')
+name = f"{DIR}/{ARCH}{tags}-{N}-s{SEED}"  # every non-default setting in the name
 if ARCH in ("gpt2", "llama") or ARCH.startswith("mistralw"):
     from tokenizers import Tokenizer, models, pre_tokenizers
     from transformers import PreTrainedTokenizerFast
@@ -352,6 +359,21 @@ if ARCH in ("gpt2", "llama") or ARCH.startswith("mistralw"):
     tok = Tokenizer(models.WordLevel({w: i for i, w in enumerate(vocab)}, unk_token="<PAD>"))
     tok.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
     PreTrainedTokenizerFast(tokenizer_object=tok, bos_token="<S>", eos_token="END", pad_token="<PAD>", unk_token="<PAD>").save_pretrained(name)
+if EVAL == "select":  # per-token log2 probabilities on the select split, in corpus order (END included)
+    import numpy as np
+
+    model.eval()
+    dump = []
+    with torch.no_grad():
+        for x, y in batches(held, 256, False):
+            lp = F.log_softmax(predict(model, x).float().cpu().double(), -1).gather(-1, y.cpu().unsqueeze(-1)).squeeze(-1) / math.log(2)
+            for row, yy in zip(lp.cpu().numpy(), y.cpu().numpy()):
+                dump.append(row[yy != PAD])
+    dump = np.concatenate(dump)
+    dump_gap = abs(-dump.mean() - h)  # float64 dump against the float32 cross-entropy total
+    assert dump_gap < 1e-4, (float(-dump.mean()), h)
+    print(f"per-token dump: {len(dump)} tokens, {-dump.mean():.6f} bits (float32 total {h:.6f}; gap {dump_gap:.1e})")
+    np.save(f"{name}.tok.npy", dump)
 with open(f"{name}.bits", "w") as f:
     f.write(f"{h} {d} {ds} {worst} params={params} steps={STEPS} seed={SEED} train_secs={secs:.0f} device={device}\n")
 with open(f"{name}.samples", "w") as f:

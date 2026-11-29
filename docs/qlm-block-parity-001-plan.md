@@ -257,3 +257,13 @@ shortfall, the immediate next experiment is Q-LM with multiple attention heads.
 - two-block composition stays on the roadmap, not implemented;
 - the routing-credit series stays closed;
 - the corrections in FBLOCK-TRACE-001 stand, both D5c's and the confirmation-set provenance.
+
+**Select-split contamination (measured after the freeze; data provenance only, nothing scored).**
+- 559 of the select split's 2,000 sentences come from validation stories whose exact text also
+  appears somewhere in TinyStories train.
+- The models train on the first N sentences: at 100k, that is training stories 0-6,684.
+  **None of the select split's stories appear in any model's training prefix,** at 1k, 10k or
+  100k. Checked against every copy of each duplicated text, with `train.txt.story` verified to
+  index the training parquet.
+- confirm5's exclusion of 239 duplicated stories is therefore conservative. It is kept, as
+  pre-registered.
