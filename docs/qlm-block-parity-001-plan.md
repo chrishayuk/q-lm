@@ -524,3 +524,34 @@ the 100k Q-LM fits were still running.
     24,000 steps, or every Q-LM arm with the 40,000-sentence readout. It fails until those
     exist, and `runs/parity/launch_extension.sh` builds them.
 - The 1k pipeline check was re-run after these changes, and passed.
+
+## Revision 3 (2026-11-29, before any extension-trigger result exists)
+
+At the time of this revision, the 24,000-step transformer controls have not finished and the F3
+40k-readout fit is still running. No trigger has been evaluated or seen.
+
+**The change.** Neither conditional extension is launched (revision 1, points 2 and 4; the
+training-length control).
+- The controls still run and are reported, but as **sensitivity results**:
+  - TF-FULL-4 and TF-ATT-4 at 24,000 steps (3 seeds) against 6,000;
+  - F3 with the 40,000-sentence readout against 15,000;
+  - TF-FULL-4 without the holdback.
+- Each trigger is evaluated and reported, whether or not it would have fired. The analysis no
+  longer switches the 100k arms.
+- The comparison grid is the original one: transformers at 6,000 steps, Q-LM 100k arms with the
+  15,000-sentence readout.
+
+**Why.** BLOCK-PARITY-001 is diagnostic: it identifies Q-LM's architectural shortfalls to guide
+the next experiments (representation learning). It is not a leaderboard against optimally trained
+transformers. The compute an extension would take, about 2.5 hours each, goes to
+REPRESENTATION-001.
+
+**The limitation, stated here and with the results.**
+- If a trigger would have fired, the affected comparisons are qualified accordingly:
+  - transformer contributions at 100k are measured at a training budget shown to be short;
+  - Q-LM's 100k arms are measured with a readout budget shown to be limiting.
+- A component reading that could reverse within the measured sensitivity is reported as
+  unresolved, not as a shortfall.
+
+**Unchanged:** every other rule, threshold and reading. The analysis is run once after the cutoff
+(19:00Z, or when the grid completes). confirm5 stays sealed until the arm selection is reviewed.

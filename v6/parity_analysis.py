@@ -56,21 +56,17 @@ if not PIPE:
     EXT = {"tf_24k": any(base[a] - long_[a] >= 0.02 for a in base), "qlm_ml40k": q15 - q40 >= 0.05, "evaluated": True,
            "tf_improvement": {a: base[a] - long_[a] for a in base}, "qlm_improvement": q15 - q40}
     json.dump(EXT, open("runs/parity/extensions.json", "w"), indent=1)
-    if EXT["tf_24k"]:  # every 100k transformer arm at the longer budget
-        TF100 = {a: v.replace("-sel", "-st24000-sel") for a, v in TF.items()}
-    if EXT["qlm_ml40k"]:  # every 100k Q-LM arm refitted with the 40,000-sentence readout
-        Q_CONTROLS = ["fblock-F3-100k-w32-ml40k-m2"]
+    # Revision 3: the triggers are evaluated and reported as sensitivity results; the 100k arms
+    # are NOT switched to extended versions (no extension is run).
+    EXT["revision_3"] = "triggers reported, extensions not run; comparisons use the original grid"
 
 
 def tfname(a, n):
-    return (TF100[a] if (not PIPE and EXT["tf_24k"] and n == 100000) else TF[a]) + f"-{n}"
+    return TF[a] + f"-{n}"
 
 
 def qname(a, t):
-    nm = QARM[a].format(t=t)
-    if not PIPE and EXT["qlm_ml40k"] and t == "100k":
-        nm = nm.replace("-100k", "-100k-ml40k") if "-m2" not in nm else nm.replace("-100k-m2", "-100k-ml40k-m2")
-    return nm
+    return QARM[a].format(t=t)
 
 
 # --- admission ---
@@ -89,8 +85,6 @@ for k in expected_q:
     if not (os.path.exists(log) and '"result": "QUALIFIED"' in open(log).read()):
         missing.append(f"{k} (qualification)")
 if missing:
-    if EXT.get("tf_24k") or EXT.get("qlm_ml40k"):
-        print(f"EXTENSION REQUIRED by the pre-registered controls: {json.dumps(EXT)}; run runs/parity/launch_extension.sh")
     print("ADMISSION FAILED: missing or unqualified:\n  " + "\n  ".join(missing))
     sys.exit(2)
 
@@ -205,7 +199,10 @@ if not PIPE:
                  for a, b in zip(tags, tags[1:])]
         out["scaling"][lad] = {"gap": g, "shape": shape}
     out["extensions"] = EXT
-    out["controls"] = {"FULL4 holdback vs none (100k, 6k steps)": contrast(models["llama-L1-sel-100000"] if "llama-L1-sel-100000" in models else tf("FULL-4", 100000), models["llama-L1-nohold-sel-100000"])}
+    out["controls"] = {"sensitivity: FULL4 6k vs 24k steps (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-st24000-sel-100000"]),
+                       "sensitivity: ATT4 6k vs 24k steps (100k)": contrast(tf("ATT-4", 100000), models["llama-L1-nomlp-st24000-sel-100000"]),
+                       "sensitivity: F3 readout 15k vs 40k (100k)": contrast(q("F3", "100k"), models["fblock-F3-100k-ml40k-m2"]),
+                       "sensitivity: FULL4 holdback vs none (100k)": contrast(tf("FULL-4", 100000), models["llama-L1-nohold-sel-100000"])}
 out["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 # --- compression-record entries (validated before any is appended) ---
