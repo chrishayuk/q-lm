@@ -138,8 +138,14 @@ softmax, frozen within a cycle.
 **The control.** Random moves of the same size, accepted at the same rate as T3-lite's, with
 5 seeds.
 
-**The reference.** The lexical bigram (5.578 at 10k) is the ceiling F0 can approach, since both
-see only the current word.
+**The reference.** The lexical bigram (5.578 at 10k) is a benchmark, not a ceiling. Both models
+see only the current word, but a learned low-rank representation can generalise better than a
+particular smoothed bigram estimator on unseen text.
+
+**A second control, ordinary alternating optimisation.** Each cycle, the embeddings are fitted
+directly by L-BFGS on the same count objective with the readout frozen, then the readout is
+refitted. This tests whether intervention-based refinement is competitive with an established
+continuous method, not only better than random moves.
 
 **Pre-registered pass:** over 5 cycles, held-out bits fall in every cycle; the total gain is at
 least 0.05 bits, and more than 3 times the random control's largest gain across its seeds.
