@@ -1,4 +1,4 @@
-# QLM-ATTENTION-GAP-001: results at 10k (main arms and addendum B; C and D pending)
+# QLM-ATTENTION-GAP-001: results at 10k (main arms and addenda B-E)
 
 **Protocol:** `docs/qlm-attention-gap-001-protocol.md`, including revision 1 (the warm start) and
 the interpretation constraints.
@@ -104,6 +104,52 @@ M-tf − M-recency = +0.0104; it does not count.
 
 **Overall, so far:** combining (weighting, normalisation) is the dominant limitation. Relevance
 (addressing) works, but the damped positive rule wasted it.
+
+## Addendum C: weighting, positivity, density; self and START
+
+Tables: `docs/tables/attngap-10k-c.{json,log}`. No contrast counts.
+
+| contrast | diff [95%] | counts |
+|---|---|---|
+| all positive − positive top-4 (unit-sum) | −0.0084 [−0.0117, −0.0052] | no |
+| softmax − unit-sum, the same positive top-4 | −0.0014 [−0.0039, +0.0010] | no |
+| all candidates − positive top-4 (softmax) | −0.0351 [−0.0406, −0.0294] | no |
+| all candidates − all positive (softmax) | −0.0296 [−0.0344, −0.0246] | no |
+| self − N-soft | +0.0114 [+0.0012, +0.0218] | no (worse) |
+| START − N-soft | −0.0033 [−0.0122, +0.0052] | no (gain only at positions 0-1, where nothing else is read) |
+| self + START − N-soft | +0.0110 | no |
+
+## Addendum D: score scale (dev 0-999; all fits early-stopped, so all admissible)
+
+| τ | τ0/4 | τ0/2 | τ0 (0.0189) | **2τ0** | 4τ0 |
+|---|---|---|---|---|---|
+| dev 0-999 | 5.4028 | 5.3717 | 5.3402 | **5.3209** | 5.3263 |
+| effective reads at 10+ (of 13.2) | 3.0 | 5.7 | 9.3 | 11.8 | 12.8 |
+
+- **Chosen: 2τ0.** Select 5.3376; 2τ0 − τ0 = −0.0218 [−0.0290, −0.0147]. That does not count, so
+  the fixed rule is adequate within the threshold over τ0/4 to 4τ0.
+- At 2τ0 attention is near-uniform. Table: `docs/tables/attngap-10k-d-entropy.txt`.
+
+## Addendum E: zero-valued negatives and uniform attention (at 2τ0)
+
+| contrast | diff [95%] | counts |
+|---|---|---|
+| **E-uniform − N-soft(2τ0)** | **−0.0006 [−0.0077, +0.0066]** | no; E-uniform scores 5.3371 against 5.3376 |
+| N-soft(2τ0) − E-zero | −0.0296 [−0.0362, −0.0234] | no |
+
+**Readings:**
+- **Under dense normalisation, Q-LM's learned relevance adds nothing measurable over uniform
+  averaging of the context.** The whole improvement (5.4790 → 5.337) is context aggregation:
+  reading every earlier word's value at unit total weight. The relevance scores add no useful
+  selection on top.
+- **The negatively scored words matter for their content.** Keeping their normalisation share but
+  zeroing their values loses 0.030 (sub-threshold, with an interval excluding 0). This fits the
+  uniform result: every word's value contributes.
+- **The registered branch:** the next priority is the addressing *objective*, learning relevance
+  against predictive utility. Uniform attention is now the baseline that every addressing change
+  must beat. In α = 1/n + δ terms, the learned δ currently contributes nothing.
+- **Against the targets:** uniform aggregation over Q-LM's values reaches 5.337 at 10k. That is
+  below TF-ATT-1's 3-seed mean (5.410) and 0.135 above TF-ATT-4 (5.202).
 
 ## Caveats
 

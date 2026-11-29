@@ -1,0 +1,8 @@
+=== ATTENTION-GAP-001 E 10k at 2026-11-29T21:32:08Z; tau 0.0377 (2tau0)
+  E-zero readout refit (64 inputs): dev 0-999 5.5155 -> 5.3466 (best at 60); early stopping (dev 0-999); 215s
+E-zero     dev 0-999 5.3466  select 5.3672  (early stopping (dev 0-999), best at 60)
+  E-uniform readout refit (64 inputs): dev 0-999 5.5664 -> 5.3334 (best at 80); early stopping (dev 0-999); 217s
+E-uniform  dev 0-999 5.3334  select 5.3371  (early stopping (dev 0-999), best at 80)
+N-soft - E-zero      -0.0296 [-0.0362, -0.0234] counts False  pos 0-1=-0.016 pos 2-4=-0.058 pos 5-9=-0.013 pos 10+=-0.033
+E-uniform - N-soft   -0.0006 [-0.0077, +0.0066] counts False  pos 0-1=+0.011 pos 2-4=+0.002 pos 5-9=-0.004 pos 10+=-0.004
+written docs/tables/attngap-10k-e.json
