@@ -638,3 +638,138 @@ the context at all?
 - If it captures a meaningful share of D1's headroom, the next T2 design changes the relevance's
   family (richer features or token-level terms), not the update rule. If not, the headroom is
   target-specific, and routing learned from the context alone has little to gain.
+
+**Correction to the D3 reading.** It rules out severe interactions only on the decomposable
+subset: 474 positions for F1 and 690 for F3. Most changed positions, about 10,000 of 12,000,
+involve reordering T0's own reads and cannot be decomposed. Their joint effects are negative,
+so D3 says nothing about interactions there.
+
+## T2 diagnostic D5: what predicts useful routing? (before any code; no training run)
+
+**The question.** Three explanations for D2 differ:
+- the relevance lacks capacity;
+- its inputs lack context;
+- the measured utility is mostly target-specific, and so unpredictable from the context.
+
+D5 separates them by measuring how well each information set predicts the measured same-slot
+preferences, and what routing it actually yields. No arm is an upper bound on what the context
+can predict: a failure can mean that the features or the counts are insufficient.
+
+**Data.**
+- **Fit:** the same-slot sweep on training sentences 0-4999, T2r1's centred, slot-averaged
+  targets.
+- **Held out:** the sweep on dev 3000-4999.
+- **Base:** the shared checkpoints `ckpt/fblock-F1-10k` and `ckpt/fblock-F3-10k`, through the
+  engine.
+- **No confirmation set is read.**
+
+Every feature is available before the prediction at position t: the current node, earlier
+tokens, and the frozen T0 pass's states at positions up to t. Those states are fixed, which
+makes T0 an initial pass.
+
+**Arms (each scores every earlier node at a position):**
+
+| arm | information | form |
+|---|---|---|
+| A0 | T0's relevance M0 | bilinear, 16 addressing dims |
+| A1 | T2r1's refit M_p | bilinear, 16 dims, fitted to measured values |
+| A2 | current token, candidate token, band, at full width | bilinear [e_cur; 1] ⊗ [e_cand; 1], all 32 dims: the capacity control |
+| B | (current token, candidate token, band) | non-parametric table |
+| C | B plus the previous token | non-parametric table, backing off to B |
+| D | A2 plus a summary of the preceding embeddings (the mean of e over tokens 0..t-1) | bilinear [e_cur; summary; 1] ⊗ [e_cand; 1] |
+| E | A2 plus the T0 pass's attention read r_t | bilinear [e_cur; r_t; 1] ⊗ [e_cand; 1] |
+| F | A2 plus the T0 pass's memory output f_t (F3 only) | bilinear [e_cur; f_t; 1] ⊗ [e_cand; 1] |
+
+- **Fitting.** Bilinear arms use weighted least squares to the centred targets with T2r1's
+  ridge (1e-3 × trace / P).
+- **Shrinkage and backoff.** Table arms estimate each key as (sum + k × backoff) / (count + k),
+  with k = 5 (fixed now). The backoff chain is (current, candidate, band) → (candidate, band) →
+  (band), and C backs off to B.
+- **Ties and unseen keys.** Every arm breaks ties by T0's relevance order, so unseen keys fall
+  back to it. Coverage reports how often that happens.
+- **The noise ceiling.** For the table arms, a split-half reliability: the correlation between
+  per-key means estimated on even and odd fit sentences, for keys seen at least 5 times in each
+  half.
+
+**Reported per arm (dev 3000-4999):**
+- **ranking:** held-out top-1 against chance, Spearman, regret (nats), and weighted R² against the
+  centred targets;
+- **coverage:** for table arms, the share of candidate rows whose full key was seen in the fit
+  data;
+- **actual routing**, at T0's matched slots (count and weights fixed):
+  - *ranked*: the arm's top-k nodes fill the slots in rank order, so reordering is allowed;
+  - *replace-only*: T0's nodes that stay in the arm's top-k keep their slots, and only the
+    dropped ones are replaced, by the arm's next-ranked nodes;
+  - for each, bits and slots changed;
+- **the oracle**, as a target-informed reference and not an achievable bound: D1's 0.225 (F1)
+  and 0.206 (F3).
+
+**Reading the results (fixed now):**
+- An arm **predicts useful routing** if its held-out top-1 is at least 1.5× chance and its
+  routing (ranked or replace-only) beats T0 by at least 0.01 bits.
+- **Capacity:** A2 against A1. A2 at least 1.5× chance, or a routing gain of 0.01 or more,
+  means the 16-dimensional bilinear form was too small.
+- **Context:** D, E or F against A2. An improvement of at least 0.1 in top-1 × chance, or at
+  least 0.01 bits of routing gain, means contextual state predicts routing beyond the token
+  pair. That is a grounded reason for a second computational pass whose state informs
+  addressing.
+- **Unpredictable:** if no arm reaches 1.5× chance, and the noise ceiling is low (split-half
+  correlation < 0.3), the measured utility is mostly target-specific.
+- These read the decision partition, so any routing gain is exploratory and needs a fresh
+  confirmation set (the dev rows after 11000, not yet read) before a claim.
+
+## T2 diagnostic D5: recorded outcome (10k; dev 3000-4999; no confirmation set read)
+
+Held out: 50,786 slots with two or more candidates; chance top-1 0.231. Routing is at T0's
+matched slots, and the read mass is identical in every arm (difference 0.0). The gain is in bits
+against T0 (F1 5.7870, F3 5.6472).
+
+| arm | F1 top-1 ×chance | F1 R² held out | F1 gain, ranked / replace-only | F3 top-1 ×chance | F3 R² held out | F3 gain, ranked / replace-only |
+|---|---:|---:|---:|---:|---:|---:|
+| A0 M0 | 1.27 | — | 0 / 0 | 1.39 | — | 0 / 0 |
+| A1 M_p | 1.18 | −0.008 | −0.0071 / −0.0036 | 1.25 | 0.029 | −0.0115 / −0.0044 |
+| A2 full-width bilinear | 1.15 | −0.006 | −0.0100 / −0.0041 | 1.23 | 0.054 | −0.0141 / −0.0076 |
+| B table (cur, cand, band) | 1.26 | 0.018 | +0.0032 / +0.0015 | 1.22 | 0.165 | +0.0005 / +0.0016 |
+| C table, plus the previous token | 1.30 | 0.012 | **+0.0058 / +0.0051** | 1.24 | 0.167 | +0.0016 / **+0.0031** |
+| D A2 plus the preceding-context mean | 1.15 | −0.003 | −0.0093 / −0.0032 | 1.20 | 0.068 | −0.0140 / −0.0074 |
+| E A2 plus T0's read r_t | 1.17 | −0.006 | −0.0078 / −0.0031 | 1.24 | 0.064 | −0.0109 / −0.0061 |
+| F A2 plus T0's memory output f_t | — | — | — | 1.21 | 0.114 | −0.0129 / −0.0081 |
+
+- **Coverage of the full key:** B 67%, C 33%; the rest backs off.
+- **Noise ceiling:** split-half correlation of the (cur, cand, band) means, over 11,686 keys, is
+  0.44 for F1 and 0.68 for F3.
+
+**Against the fixed rules:**
+- **No arm predicts useful routing.** None reaches 1.5× chance: the best is T0's own M0, at 1.39
+  in F3. None beats T0 by 0.01 bits: the best is table C, at +0.0058 ranked and +0.0051
+  replace-only in F1. These are exploratory, on the decision partition.
+- **Capacity is not the bottleneck:** A2, at twice the width with 1,093 parameters, is no better
+  than A1 (1.15 against 1.18, and 1.23 against 1.25) and routes worse.
+- **Contextual state, as a bilinear feature, does not predict routing beyond the token pair.**
+  D, E and F against A2 differ by at most 0.02 in top-1 × chance, below the 0.1 threshold, and
+  route no better.
+  - F3's memory state does raise the held-out R² (0.054 → 0.114), so it explains more of the
+    values' magnitude, but it does not improve which candidate ranks first.
+- **"Mostly target-specific" is not met** either: the noise ceiling is above 0.3. The per-key
+  means are reliable (0.44 and 0.68), so stable context-level preferences exist. They are small
+  against the per-position, target-specific variation, which is why no arm turns them into
+  first-choice accuracy.
+
+**What this adds:**
+- **Lexical identity beats embeddings for this credit.** The token-level tables explain 2-3
+  times the held-out variance of every bilinear arm in F3 (0.165 against ≤ 0.114), and they
+  are the only arms whose routing does not degrade. The previous token helps (C over B in both
+  arms).
+- **Replace-only routing is at least as good as ranked routing for every arm that gains:**
+  for B and C in F3, replace-only gains more. Reordering T0's own reads between weights is the
+  damaging part.
+- **The evidence for computational depth from this diagnostic is negative**, with a limit. The T0
+  pass's states were tested only as linear (bilinear) features. A nonlinear use of the state
+  was not tested: for example, keying on the memory's selected key at t, a discrete
+  contextual state. A failure here is not a failure of contextual addressing in general.
+
+**Next, a diagnostic (designed, not run):** D5b, discrete computational state as a table key.
+- (memory key at t, candidate token, band), and (memory key at t, the memory key at the
+  candidate's position, band), backing off to B, against C.
+- It tests whether the memory's discrete state carries the context that the linear features
+  could not use.
