@@ -209,6 +209,7 @@ for cyc in range(1, CYCLES + 1):
     report(cyc, len(accepted), f" (readout refit {its} iterations)")
 if OUT:
     json.dump({"history": hist, "accepted": accepted_all}, open(OUT, "w"))
+    json.dump(accepted_all, open(OUT.replace(".json", ".acc.json"), "w"))
 gains = [hist[0]["decision"] - h["decision"] for h in hist]
 mono = all(hist[i]["decision"] < hist[i - 1]["decision"] for i in range(1, len(hist)))
 log(f"total decision gain {gains[-1]:+.4f} bits over {CYCLES} cycles; falls every cycle: {mono}")
