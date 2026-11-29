@@ -835,3 +835,118 @@ too sparse to use it (coverage 33-64%).
 - If even that bound gains little, the key lacks the information, whatever the estimator.
 - If it gains substantially, the information is there and sparsity is the limit, which would
   favour more data, smoothing, or pairwise ranking objectives.
+
+## T2 diagnostic D5c: information against estimation, per key (before any code; the last of this series)
+
+**The correction.** An in-sample per-key mean is not a mathematical upper bound for a router that
+uses that key:
+- it optimises estimated utility, not routing;
+- it overfits rare keys.
+
+So D5c reports in-sample, cross-fitted and frequency-resolved results, and compares two
+objectives.
+
+**Data.** The same-slot sweep on dev 3000-4999 only (F1 and F3 at 10k, shared checkpoints).
+Folds are sentence parity. No fit-sentence data is used, and no confirmation set is read.
+
+**Keys:** B, C, plus G and H for F3, with D5's backoff chains.
+
+**Two objectives:**
+- **u (utility ranking, as D5):** the slot-centred value per key. Routes are ranked and
+  replace-only, through the engine.
+- **g (the decision's own gain):** per key, the mean of log p(j in slot) − log p(T0). That is
+  the realised gain of making that substitution.
+  - Routing: at each position, the single (slot, node) with the highest estimated g, applied
+    only if its estimate is positive. This is selective replacement, one change per position.
+  - Its realised gain is read exactly from the sweep.
+
+**Estimates:**
+- in-sample with no shrinkage (k = 0);
+- in-sample with k = 5;
+- cross-fitted with k = 5 (means from the other fold).
+
+**Reported:**
+- routing gain in bits for each objective and estimate;
+- for g, the realised gain and the number of positions changed, by the chosen key's
+  frequency in the estimation data (1, 2-4, 5-19, 20 or more);
+- the single-substitution oracle (D1) as the target-informed reference (F1 0.169, F3 0.156).
+
+**Reading (fixed now):**
+- **Information present, sparsity limiting:** cross-fitted g gains at least 0.01 bits, or the
+  frequent keys (20 or more) carry a cross-fitted gain that grows with frequency.
+- **Information absent from these keys:** cross-fitted g gains below 0.005, and frequent keys
+  gain no more than rare ones.
+- The in-sample k = 0 against cross-fitted gap measures overfitting. It is not evidence of
+  information.
+
+After D5c this line of routing diagnostics closes. The next work is reusable computational
+operations learned against aggregate prediction loss, memory refinement, and a two-block
+architecture.
+
+## T2 diagnostic D5c: recorded outcome (dev 3000-4999 sweep only; no confirmation set read)
+
+Gains are in bits against T0. **u** is utility ranking, as ranked / replace-only routes; **g** is
+one selective replacement per position (positions changed in brackets).
+
+| arm, key | in-sample k = 0: u | g | in-sample k = 5: u | g | **cross-fitted k = 5: u** | **g** |
+|---|---|---:|---|---:|---|---:|
+| F1 B | +0.174 / +0.159 | +0.076 | +0.151 / +0.141 | +0.069 | **+0.007 / +0.005** | **−0.013** (10,925) |
+| F1 C | +0.212 / +0.193 | +0.111 | +0.190 / +0.175 | +0.102 | **+0.008 / +0.006** | **−0.011** (10,977) |
+| F3 B | +0.124 / +0.118 | +0.059 | +0.104 / +0.098 | +0.052 | **−0.009 / −0.004** | **−0.016** (8,578) |
+| F3 C | +0.158 / +0.151 | +0.091 | +0.138 / +0.132 | +0.082 | **−0.007 / −0.002** | **−0.016** (8,876) |
+| F3 G | +0.139 / +0.131 | +0.076 | +0.126 / +0.119 | +0.071 | **−0.009 / −0.004** | **−0.022** (9,213) |
+| F3 H | +0.152 / +0.145 | +0.088 | +0.126 / +0.120 | +0.076 | **−0.007 / −0.005** | **−0.020** (9,290) |
+
+**g's realised gain, in bits, by how often the chosen key was seen in the estimation data:**
+
+| arm, key | estimate | seen once | 2-4 | 5-19 | **20 or more** | unseen (backoff) |
+|---|---|---:|---:|---:|---:|---:|
+| F1 C | in-sample k = 0 | +0.005 | +0.090 | +0.013 | **+0.003** | — |
+| F1 C | cross-fitted | +0.000 | +0.001 | +0.002 | **+0.002** | −0.016 |
+| F3 C | in-sample k = 0 | +0.005 | +0.074 | +0.010 | **+0.001** | — |
+| F3 C | cross-fitted | +0.000 | −0.001 | +0.001 | **+0.001** | −0.017 |
+| F3 B | in-sample k = 0 | +0.003 | +0.045 | +0.012 | **+0.000** | — |
+| F3 B | cross-fitted | −0.000 | −0.002 | −0.004 | **−0.005** | −0.006 |
+
+All six key and arm combinations are in `docs/tables/t2bound-*-10k.txt`.
+
+**Against the fixed rules: the information is absent from these keys.**
+- Cross-fitted g is negative for every key on both arms (−0.011 to −0.022), well below 0.005.
+- Frequent keys gain no more than rare ones.
+- **Even in-sample, with no shrinkage**, keys seen 20 or more times give +0.000 to +0.003. The
+  large in-sample gains (up to 0.21 bits, beyond the single-substitution oracle) come almost
+  entirely from keys seen 2-4 times: they memorise the evaluation data's own targets.
+- So with estimation error removed, a key's mean preference, where it is well estimated, does
+  not identify beneficial substitutions. **This is not sparsity.** More data for these keys
+  would not help.
+- The cross-fitted losses come mostly from unseen keys, whose backed-off estimates pick
+  harmful replacements.
+- **The two objectives:** targeting the decision directly (g) is no better than ranking by
+  utility (u) once cross-fitted. Both fail for the same reason.
+
+## T2 routing diagnostics: closed (D1-D5c)
+
+1. Target-informed routing headroom exists at matched slots: 0.21-0.23 bits (D1).
+2. Neither update size (D4) nor interactions on the decomposable subset (D3) explain why it is
+   not captured.
+3. No information set tested predicts the useful substitution:
+   - none reaches 1.5× chance (D2, D5, D5b);
+   - the information sets were static embeddings at two widths, the preceding-context summary,
+     the T0 pass's attention and memory states (linear), token identity with and without the
+     previous token, and the memory's discrete state;
+   - richer information explains more of the utility's variance (0.03 → 0.20) but not the
+     choice.
+4. **Removing estimation error does not change this for the token and memory keys (D5c):** the
+   headroom is target-specific at every granularity tested.
+
+**What this does not rule out:**
+- learning *rules* against aggregate prediction loss (reusable operations kept only if they
+  lower held-out loss), rather than predicting individual retrospective utilities;
+- improving the memory;
+- computational depth: a second block whose input is the first block's state, judged by its
+  prediction, not by routing credit;
+- multiple heads;
+- cooperative learning.
+
+None of these was tested here. **The next phase leaves frozen-block routing credit and starts
+from these directions.**
