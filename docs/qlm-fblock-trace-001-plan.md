@@ -479,3 +479,162 @@ result, reads this as **a useful credit signal with an ineffective update proced
      replayed joint effect improves the fit partition (a direct discrete search), using the
      relevance only to propose candidates.
 - **100k is not run:** the 10k pass failed.
+
+## T2 diagnostics D1-D4 (before any code; no training run)
+
+**The question.** Is the bottleneck routing capacity, credit estimation, interaction, or update
+size? No new T2 training run is designed until these are read.
+
+**The setup.**
+- **Base:** the shared, engine-qualified checkpoints (F1 and F3 at 10k, `v6/fblock_ckpt.py`).
+  They are fitted with T2r1's arguments, and each must reproduce T2r1's cycle-0 decision bits
+  exactly (F1 5.7870, F3 5.6472).
+- **Execution:** the native engine (`qlm.BlockModel`: `slot_sweep`, `evaluate`, `run`).
+  Analysis is in `v6/t2diag.py`.
+- **The proposed relevance M_p:** T2r1's cycle-1 refit, recomputed from the same targets. It
+  must reproduce T2r1's cycle-1 decision bits (F1 5.7941, F3 5.6588) as a consistency check.
+- **Partitions.**
+  - Training sentences 0-4999 (T2r1's fit sentences) for the refit.
+  - Development 3000-4999 (the decision partition, already optimisation data) for every
+    diagnostic, and select 1000-2999 as a second read for D4.
+  - **No confirmation set is read** (7000-8999 and 9000-10999 untouched).
+
+**D1. Oracle routing headroom** (uses the target, so it is not a deployable model). This is
+the improvement available from routing alone, at T0's matched slots (count and weights fixed):
+- **single:** at each position, the best single-slot substitution;
+- **coordinated:** at each position, greedy best-improvement substitutions until none
+  improves (at most 8 steps). Each step is exact given the current route.
+
+Reported:
+- bits on dev 3000-4999 for T0, single and coordinated;
+- the share of covered positions that improve;
+- the fraction of the coordinated headroom T2r1's M_p captures.
+
+**D2. Ranking accuracy.** On every slot with two or more candidates (dev 3000-4999), with the
+measured same-slot values:
+- does the relevance's top candidate equal the measured best? Reported as top-1 accuracy
+  against chance (the mean of 1/candidates);
+- the Spearman correlation between relevance scores and measured values;
+- the regret of the relevance's choice (nats);
+- for M_p, the weighted R² against its targets: in-sample on the fit sentences, and held out
+  on dev 3000-4999.
+
+Reported for T0 (M0) and M_p.
+
+**D3. Interaction.** At positions where M_p changes T0's route (dev 3000-4999):
+- the joint effect: M_p's route, as run;
+- the sum of the single-slot effects of the same substitutions, each made alone on T0's route.
+  Substitutions whose node occupies another T0 slot cannot be made alone, so they are
+  counted and excluded.
+- Reported separately for one-slot changes (where joint and single must be equal: a check)
+  and multi-slot changes: means, correlation, sign disagreement, and joint minus sum.
+
+**D4. Update size.** M_η = (1 − η) M0/σ0 + η M_p/σ_p, and likewise for the band biases.
+- σ is the standard deviation of each relevance's scores over the fit sentences' candidate
+  pairs, so the two are on one scale before interpolation.
+- η ∈ {0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1}.
+- Reported per η: slots changed from T0, and bits on dev 3000-4999 and select 1000-2999.
+- Control: the same η sweep toward a shuffled-credit refit (seed 1).
+
+**Reading the results (fixed now):**
+- **D1:** coordinated headroom below 0.05 bits means routing within matched slots is not where
+  the gain is: invest in embeddings and memory. At or above 0.05, the opportunity exists and
+  the learning procedure is not exploiting it.
+- **D2:** if M_p's held-out top-1 accuracy is below 1.5× chance, or no better than M0's, the
+  relevance cannot predict the measured preferences: a representation or credit-estimation
+  bottleneck.
+- **D3:** if, at multi-slot positions with positive summed single effects, the mean joint effect
+  is below half the mean sum, negative interactions matter.
+- **D4:** if some η < 1 beats T0 on dev 3000-4999 by at least 0.01 bits, and the shuffled
+  control at that η does not, update size is a bottleneck.
+  - D4 reads the decision partition, so such a gain would be exploratory. It must be confirmed
+    on a fresh set before any claim.
+  - That set is not yet chosen. The dev rows after 11000 have not been read.
+
+## T2 diagnostics D1-D4: recorded outcome (10k; dev 3000-4999; no confirmation set read)
+
+**Base.** The shared checkpoints `ckpt/fblock-F1-10k` and `ckpt/fblock-F3-10k`, fitted once.
+- Each was qualified in the fitting process against the reference's own functions
+  (`docs/tables/ckpt-fblock-*.txt`): no route or memory-key mismatches, and select-split bits
+  equal to 1e-12 (F1 5.499048, F3 5.345091). Worst log-probability difference: 4.1e-13 for F1;
+  1.7e-12 for F3, where the reference's floor is 5.7e-12.
+- The 100k F3 checkpoint also qualifies and reproduces its published select bits, 4.885293
+  (floor 1.6e-11: the smaller tau, 0.0009).
+- Loading a checkpoint takes 0.02-0.05 s, against 918-1,596 s to refit the base in each arm.
+
+**Consistency.** Through the engine, the checkpoints reproduce T2r1 exactly on the decision
+partition:
+
+| arm | T0 | M_p (cycle-1 refit) | shuffled, seed 1 |
+|---|---|---|---|
+| F1 | 5.7870 | 5.7941 | 5.8537 |
+| F3 | 5.6472 | 5.6588 | 5.7560 |
+
+**D1. Oracle routing headroom (matched slots; uses the target):**
+
+| | F1 | F3 |
+|---|---:|---:|
+| T0 | 5.7870 | 5.6472 |
+| oracle, best single substitution | 5.6177 (0.169) | 5.4914 (0.156) |
+| oracle, coordinated (greedy, 6-7 steps) | 5.5623 (**0.225**) | 5.4410 (**0.206**) |
+| covered positions improvable by one substitution | 70.8% | 70.8% |
+| share of the coordinated headroom M_p captures | −3.2% | −5.6% |
+
+The read count and mass are unchanged: an identical 56,068 reads, and mass 1,068.37. **Rule:
+headroom ≥ 0.05, so the opportunity exists, and the learning procedure is not exploiting it.**
+- Caveat: this oracle chooses with the target, so part of the headroom is target-specific and
+  may be unreachable by any router that sees only the context.
+
+**D2. Ranking accuracy against measured same-slot values (50,786 slots, chance 0.231):**
+
+| | F1 top-1 / ×chance | F1 Spearman | F3 top-1 / ×chance | F3 Spearman |
+|---|---:|---:|---:|---:|
+| M0 (T0's relevance) | 0.292 / 1.27 | 0.037 | 0.321 / 1.39 | 0.071 |
+| M_p (fitted to measured values) | 0.272 / 1.18 | 0.059 | 0.288 / 1.25 | 0.064 |
+| shuffled refit | 0.258 / 1.12 | 0.049 | 0.244 / 1.06 | 0.035 |
+
+M_p's weighted R² against its own targets is 0.030 in-sample and −0.008 held out (F1), and
+0.040 and 0.029 (F3).
+- **Rule: M_p's held-out top-1 is below 1.5× chance and below M0's in both arms. The
+  relevance cannot predict the measured preferences.**
+- The 17×17 bilinear form plus band biases explains about 3% of the variance of the measured
+  values. The refit to them ranks worse than T0's original relevance, which was fitted to an
+  embedding-space proxy.
+
+**D3. Interaction (positions where M_p changes T0's route):**
+
+| | F1 | F3 |
+|---|---:|---:|
+| one-slot changes: joint = sum of singles (check) | 1,893 positions, worst 1.6e-14 | 1,932, worst 3.3e-14 |
+| multi-slot, decomposable: mean joint / mean sum | −0.0046 / +0.0040 (474) | +0.0160 / +0.0168 (690) |
+| where the summed singles are positive: joint / sum | 0.125 / 0.140 (89%) | 0.149 / 0.176 (85%) |
+| reorderings only (same nodes, slots permuted): mean joint | −0.0073 (3,933) | −0.0220 (3,573) |
+| new nodes and reordering: mean joint | −0.0132 (5,947) | −0.0155 (6,647) |
+
+- **Rule: where the singles help, the joint effect keeps 85-89% of their sum, so negative
+  interactions are not the bottleneck.**
+- Most of M_p's changes, about 10,000 of about 12,000 changed positions, move T0's own reads
+  between slots (that is, between weights) or mix that with new nodes. Those changes cost
+  bits.
+
+**D4. Update size (scale-normalised interpolation M0 → M_p):** no η < 1 beats T0 by 0.01.
+- The best gains are +0.0000 (F1, η = 0.05) and +0.0002 (F3, η 0.05-0.1), at 5-11% of slots
+  changed.
+- Damage grows steadily with η, and the shuffled control's grows faster.
+- **Rule: update size is not the bottleneck.** A smaller step only changes less.
+
+**Diagnosis.** The headroom exists (D1), interactions are mild (D3), and smaller steps do not help
+(D4). **The bottleneck is the relevance's ability to predict the measured preferences (D2).**
+- The measured same-slot values carry information: refits to them degrade far less than
+  shuffled refits.
+- But the bilinear form over 16 addressing dimensions cannot represent which candidate is
+  better. Its least-squares fit spends its capacity reordering T0's existing reads.
+
+**Next, a diagnostic (designed, not run).** How much of the oracle headroom is predictable from
+the context at all?
+- A non-parametric router: the mean measured value per (current token, candidate token, band),
+  fitted on the fit sentences and ranked on dev 3000-4999.
+- It bounds what a richer relevance could reach without the target.
+- If it captures a meaningful share of D1's headroom, the next T2 design changes the relevance's
+  family (richer features or token-level terms), not the update rule. If not, the headroom is
+  target-specific, and routing learned from the context alone has little to gain.
