@@ -334,3 +334,68 @@ reviewed):**
 
 **A later direction (recorded, not in this experiment):** memory capacity that learns its own
 structure, creating, merging, splitting and removing keys as the evidence requires.
+
+## Memory semantics v2: the specification (approved; fixed before implementation)
+
+**Notation.**
+- u: the memory's input at a position, [e_cur; r] in F3 and e_cur in F2.
+- D(u, k) = Σ_i (u_i − k_i)², computed directly. It is never computed by the expansion
+  |u|² − 2u·k + |k|².
+- `order(u)`: the keys sorted by (D(u, k), key index), a stable order with ties broken by key
+  index.
+
+**Construction (fitting), in this order:**
+1. **Inputs.** U holds every training position's u; R holds the residual targets e(y) − ẑ. The
+   clustering sample is the same deterministic 300,000-position sample as v1 (or all positions,
+   if there are fewer).
+2. **Requested capacity.** K_req = min(KMEM, the number of distinct rows of the sample). KMEM =
+   1,024 is a maximum, not a requirement.
+3. **Candidate keys:** MiniBatchKMeans(K_req, random_state 0), as v1.
+4. **Exact deduplication.** Keys with identical coordinates collapse to their first occurrence,
+   so every surviving key's coordinates are unique.
+5. **Reassignment.** Every training position is assigned to the first key in `order(u)`, using
+   the direct distance and the index tie rule.
+6. **Removal.** Keys with no assigned position are removed. The survivors keep their relative
+   order. K_eff is the number that remain, and the assignments do not change.
+7. **Values,** from the reassigned observations:
+   v_k = Σ_{assigned} R / (n_k + 5), the v1 shrinkage applied to the new assignment.
+   n_k is stored (`key_counts`).
+8. **Temperature.**
+   - d₁(u) = D(u, nearest key), over the first 20,000 positions of the sample (as v1).
+   - s² = the mean of D(k, k̄) over the surviving keys, with k̄ their mean: the key spread.
+   - **tau = max(median{d₁ > 0}, 1e-3 · s²).**
+   - **Edge cases, in order:**
+     - if K_eff = 1, or s² = 0, then tau = 1;
+     - otherwise, if no d₁ is positive, tau = 1e-3 · s².
+   - The constant 1e-3 is fixed here and is not tuned.
+9. **The readout** is fitted on states computed with the final v2 memory (step 10). There is no
+   v1 state anywhere in a v2 model.
+
+**Execution** (fitting-time states, Python inference and the engine, identically):
+
+10. **Selection and output.**
+    - S = min(SOFT, K_eff) keys, the first S of `order(u)`.
+    - Weights w_j = exp(−(D_j − D_1) / tau), normalised. This is the stable form: the largest
+      weight is 1 before normalisation.
+    - The output is f = Σ w_j v_j.
+
+**Checkpoint contract.**
+- `config.memory_semantics = 2`. A checkpoint without the field is v1.
+- Arrays: keys (K_eff × din), vals (K_eff × d), key_counts (K_eff), tau.
+- The engine refuses a v2 checkpoint if:
+  - any two keys are identical;
+  - any count is below 1;
+  - tau is not positive and finite;
+  - the shapes disagree.
+- The engine refuses any version it does not implement.
+- v1 execution stays exactly as it was, for v1 checkpoints.
+
+**Reproducibility.** `v6/fblock.py --memory 1` (the default) reproduces every earlier result;
+`--memory 2` selects v2. v2 is not tuned against any benchmark result.
+
+**Qualification under v2:**
+- every memory selection must be identical, with no tolerance on discrete decisions;
+- continuous values must agree to 1e-12 relative;
+- the reference floor no longer applies, because both sides use the direct distance;
+- per-token comparisons of v1 against v2 (bits per token, and the share of positions whose
+  selected keys differ) are reported for each refitted arm.
