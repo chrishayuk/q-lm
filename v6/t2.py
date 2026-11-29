@@ -177,24 +177,27 @@ M, bb = G["M"].copy(), G["bb"].copy()
 M0, bb0 = M.copy(), bb.copy()
 rng = np.random.default_rng(int(SHUF) if SHUF else 0)
 b0d, c0 = evaluate(3000, 5000, M, bb)
+m0 = evaluate.mass  # the decision partition's mass, captured before the select split overwrites it
 b0s, _ = evaluate(1000, 3000, M, bb)
-log(f"T2{' shuffled-credit control seed ' + SHUF if SHUF else ''}: cycle 0 (F1 as fitted): decision {b0d:.4f} bits, select {b0s:.4f}, read coverage {c0:.1%}, read mass per position {evaluate.mass:.3f}")
+log(f"T2{' shuffled-credit control seed ' + SHUF if SHUF else ''}: cycle 0 (F1 as fitted): decision {b0d:.4f} bits, select {b0s:.4f}, read coverage {c0:.1%}, read mass per position {m0:.3f} (decision partition)")
 if QUAL:
     _, _, worst = measure(M, bb, check=True)
     log(f"qualification: fast z + W_r dr against an explicit re-run of the state, worst log-probability difference {worst:.1e}; {'QUALIFIED' if worst < 1e-9 else 'FAILED'}")
     sys.exit(0 if worst < 1e-9 else 1)
 for cyc in range(1, CYCLES + 1):
     X, y, _ = measure(M, bb)
+    y_meas = y.copy()  # the measured utility (kept for reporting under the shuffled control too)
     if SHUF:
         y = rng.permutation(y)
     M, bb = refit(X, y, M0, bb0)
     bd, cv = evaluate(3000, 5000, M, bb)
+    md = evaluate.mass
     bs, _ = evaluate(1000, 3000, M, bb)
     kinds = measure.kinds
-    by_kind = "; ".join(f"{nm} n {int(np.sum(kinds == k))} mean {y[kinds == k].mean():+.4f} positive {np.mean(y[kinds == k] > 0):.1%}"
+    by_kind = "; ".join(f"{nm} n {int(np.sum(kinds == k))} mean {y_meas[kinds == k].mean():+.4f} positive {np.mean(y_meas[kinds == k] > 0):.1%}"
                         for k, nm in ((0, "remove"), (1, "swap in"), (2, "add")) if np.any(kinds == k))
-    log(f"  measured credit by intervention ({'shuffled before the refit' if SHUF else 'as refitted'}): {by_kind}")
-    log(f"cycle {cyc}: {len(y)} measured (node, earlier node) values, mean {y.mean():+.4f}, positive {np.mean(y > 0):.1%}; read mass per position {evaluate.mass:.3f}; "
+    log(f"  measured credit by intervention (the measured utility{'; the refit used it shuffled' if SHUF else ''}): {by_kind}")
+    log(f"cycle {cyc}: {len(y)} measured (node, earlier node) values, mean {y_meas.mean():+.4f}, positive {np.mean(y_meas > 0):.1%}; read mass per position {md:.3f} (decision); "
         f"decision {bd:.4f} ({b0d - bd:+.4f}), select {bs:.4f} ({b0s - bs:+.4f}), read coverage {cv:.1%}; {time.time() - t0:.0f}s")
 log(f"T2 total decision gain {b0d - bd:+.4f} bits over {CYCLES} cycles")
 if CONF:
