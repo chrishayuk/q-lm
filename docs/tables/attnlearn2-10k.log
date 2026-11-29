@@ -1,0 +1,34 @@
+=== ATTENTION-LEARN-001 10k at 2026-11-29T23:07:52Z; q1 17, d 32, bands [1, 3, 7]
+pairs: train 949466 over 140582 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions
+gradient check: directional -1.25161114e-03 vs finite difference -1.25161113e-03
+gradient check: directional +2.45839565e-03 vs finite difference +2.45839564e-03
+gradient check: directional +5.87312168e-04 vs finite difference +5.87312177e-04
+P: start dev 0-999 5.333429 (numpy) vs 5.333429 (engine, ckpt/fblock-F1-10k-att-uniform)
+  P round 1 attention step: dev 0-999 5.3334 -> 5.3178 (best at 8); CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH; 0: 5.3334; 101s
+  P round 1 readout readout refit (64 inputs): dev 0-999 5.3178 -> 5.2869 (best at 30); early stopping (dev 0-999); 78s
+P round 1: dev 0-999 after readout 5.2869; outcomes ['convergence', 'early stopping']
+  P round 2 attention step: dev 0-999 5.2869 -> 5.2866 (best at 10); CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL; 0: 5.2869; 10: 5.2866; 125s
+  P round 2 readout readout refit (64 inputs): dev 0-999 5.2866 -> 5.2777 (best at 20); early stopping (dev 0-999); 68s
+P round 2: dev 0-999 after readout 5.2777; outcomes ['convergence', 'early stopping']
+  P round 3 attention step: dev 0-999 5.2777 -> 5.2777 (best at 0); CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL; 0: 5.2777; 10: 5.2798; 124s
+  P round 3 readout readout refit (64 inputs): dev 0-999 5.2777 -> 5.2744 (best at 20); early stopping (dev 0-999); 83s
+P round 3: dev 0-999 after readout 5.2744; outcomes ['convergence', 'early stopping']
+P: chosen round 3 (admissible [1, 2, 3])
+C: start dev 0-999 5.333429 (numpy) vs 5.333429 (engine, ckpt/fblock-F1-10k-att-uniform)
+  C round 1 attention step: dev 0-999 5.3334 -> 5.3214 (best at 20); early stopping (dev 0-999); 0: 5.3334; 10: 5.3234; 20: 5.3214; 30: 5.3230; 40: 5.3232; 50: 5.3232; 555s
+  C round 1 readout readout refit (64 inputs): dev 0-999 5.3214 -> 5.3024 (best at 30); early stopping (dev 0-999); 80s
+C round 1: dev 0-999 after readout 5.3024; outcomes ['early stopping', 'early stopping']
+  C round 2 attention step: dev 0-999 5.3024 -> 5.3024 (best at 0); early stopping (dev 0-999); 0: 5.3024; 10: 5.3032; 20: 5.3036; 30: 5.3044; 341s
+  C round 2 readout readout refit (64 inputs): dev 0-999 5.3024 -> 5.2956 (best at 30); early stopping (dev 0-999); 88s
+C round 2: dev 0-999 after readout 5.2956; outcomes ['early stopping', 'early stopping']
+  C round 3 attention step: dev 0-999 5.2956 -> 5.2956 (best at 0); early stopping (dev 0-999); 0: 5.2956; 10: 5.2991; 20: 5.3000; 30: 5.3007; 362s
+  C round 3 readout readout refit (64 inputs): dev 0-999 5.2956 -> 5.2956 (best at 0); early stopping (dev 0-999); 45s
+C round 3: dev 0-999 after readout 5.2956; outcomes ['early stopping', 'early stopping']
+C: chosen round 2 (admissible [1, 2, 3])
+P: select 5.276568 (engine) vs 5.276568 (numpy)
+C: select 5.299629 (engine) vs 5.299629 (numpy)
+P - U: -0.0605 [-0.0691, -0.0522] counts True  pos 0-1=-0.017 pos 2-4=-0.053 pos 5-9=-0.060 pos 10+=-0.090
+C - U: -0.0374 [-0.0426, -0.0321] counts False  pos 0-1=-0.017 pos 2-4=-0.049 pos 5-9=-0.051 pos 10+=-0.023
+CP - P: -0.0106 [-0.0165, -0.0047] counts False  pos 0-1=-0.010 pos 2-4=+0.007 pos 5-9=-0.020 pos 10+=-0.014
+CP - C: -0.0337 [-0.0422, -0.0254] counts False  pos 0-1=-0.010 pos 2-4=+0.003 pos 5-9=-0.029 pos 10+=-0.081
+written docs/tables/attnlearn2-10k.json
