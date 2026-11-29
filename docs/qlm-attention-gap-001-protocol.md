@@ -78,3 +78,21 @@ next, depending on the answers. confirm5 stays sealed.
 - **Agreement baselines** (descriptive, computed from the saved attention, no fitting): top-1
   agreement and covered mass for recency addressing (the 4 most recent candidates, weighted
   equally) and for random addressing (4 uniform candidates, seed 0), by band, beside Q-LM's.
+
+## Addendum B: matched selection (registered during the run, before any fitted result exists)
+
+Read count, total weight and the candidate set are held fixed, and only *which* nodes fill the
+slots changes. At every position, Q-LM's own threshold route supplies the slot count and the
+weights, in rank order. The slots are then filled by:
+
+| arm | slot filling | question |
+|---|---|---|
+| M-recency | the most recent candidates | does predictive recency beat Q-LM's learned addressing? |
+| M-random | uniform random candidates (seed 0) | the floor |
+| M-tf | the transformer head's highest-weighted candidates | does the head's choice of nodes help, at Q-LM's own count and weights? |
+
+- Each arm gets the same readout refit.
+- Readings against K0 use the same rule.
+- M-tf − M-recency is reported too.
+- If M-recency counts better than K0, Q-LM's learned addressing is worse than reading the most
+  recent words.
