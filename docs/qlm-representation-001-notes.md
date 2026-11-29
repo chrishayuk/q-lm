@@ -165,3 +165,38 @@ hypothesis about efficiency, measured against the control, not assumed.
 - a learning graph: dependencies, losses and proposed updates, choosing what to improve.
 
 Arms are chosen only after QLM-BLOCK-PARITY-001 reports.
+
+## A proposed optimisation: bounded active-consumer logit caching
+
+**The cache.** Within one row's local optimisation, the consumers' base logits are computed
+once per chunk and kept.
+- Each candidate update Δ costs one shared projection, g = Δ W_R (d × V1, once). Each consumer
+  then updates as z′_t = z_t + A_tj g, plus a log-sum-exp: O(V1) per consumer instead of
+  O(D × V1).
+- Frequent rows are processed in bounded chunks: 4,096 consumers × 8,526 classes × 8 bytes is
+  about 280 MB.
+
+| cache | memory | repeated work per candidate |
+|---|---|---|
+| all corpus logits | 9.6 GB (10k), about 94 GB (100k): infeasible | O(V1) per consumer |
+| states only | 70-260 MB at 10k | O(D × V1) per consumer |
+| active consumers' logits, chunked | bounded by the chunk (about 280 MB) | one d × V1 product, then O(V1) per consumer |
+
+To be benchmarked before any more elaborate optimiser.
+
+**Out of scope for the first experiment:** a graph-structured or hierarchical decoder. Its prior
+art is hierarchical and adaptive softmax. A possible later direction, if the dense
+normalisation dominates learning cost, it must stay exactly normalised.
+
+## The first representation experiment, kept deliberately simple (when drafted)
+
+- addressing and routes frozen;
+- the exact vocabulary-wide softmax;
+- F1 value table, regularised (λ ‖V − V₀‖², λ > 0) convex learning;
+- the joint L-BFGS optimum as the reference;
+- graph-walk row optimisation (deterministic order) as the alternative, then a prioritised
+  order;
+- reported: held-out prediction gain (frozen and refitted downstream), agreement with the
+  reference optimum, and computational work.
+
+First show that walking the graph learns useful representations; then make it efficient.
