@@ -140,6 +140,7 @@ def row_loss(z, c):
 
 W, its = fit_readout(Ein, np.zeros((d + 1, V1)))
 hist = []
+SOFTMAX = [0]  # row-softmax evaluations spent on refinement (the compute budget)
 
 
 def report(cyc, moved, extra=""):
@@ -174,6 +175,7 @@ for cyc in range(1, CYCLES + 1):
                     cands.append(DELTA * v / nv)
             Dx = np.array(cands)
             Zc = Z[i][None, :] + Dx @ Wd  # z' = z + W dx
+            SOFTMAX[0] += len(Dx)
             dl = row_loss(Zc, Cnt[i][None, :]) - base[i]
             k = int(np.argmin(dl))
             if dl[k] < -1e-9:
@@ -194,6 +196,7 @@ for cyc in range(1, CYCLES + 1):
             return float(-np.sum(Cz * lp)) / Ntr, (G @ Wd.T).ravel() / Ntr
 
         res = minimize(f_e, X0.ravel(), jac=True, method="L-BFGS-B", options={"maxiter": 50, "maxcor": 20})
+        SOFTMAX[0] += res.nfev * len(X0)
         Xn = res.x.reshape(-1, d)
         for a, x in zip(rows[nz], Xn):
             newE[a] = x
@@ -206,7 +209,7 @@ for cyc in range(1, CYCLES + 1):
     accepted_all.append(accepted)
     Ein = newE
     W, its = fit_readout(Ein, W)
-    report(cyc, len(accepted), f" (readout refit {its} iterations)")
+    report(cyc, len(accepted), f" (readout refit {its} iterations; refinement compute so far {SOFTMAX[0]:,} row softmaxes)")
 if OUT:
     json.dump({"history": hist, "accepted": accepted_all}, open(OUT, "w"))
     json.dump(accepted_all, open(OUT.replace(".json", ".acc.json"), "w"))
