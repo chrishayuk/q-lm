@@ -49,6 +49,8 @@ FIT_ATT = int(take("--fit-att", "20000"))
 READOUT = take("--readout", "gauss")  # gauss | ml (maximum-likelihood linear softmax, convex, L-BFGS; warm start from gauss)
 ML_SENTS = int(take("--ml-sents", "40000"))
 GAUSS_SENTS = int(take("--gauss-sents", "0")) or None  # fit the Gaussian readout on the first N sentences only (matched comparison)
+MEMSEM = int(take("--memory", "1"))  # memory semantics: 1 (every earlier result) or 2 (QLM-BLOCK-PARITY-001 v2 specification)
+assert MEMSEM in (1, 2), MEMSEM
 RANDOM = "--random" in args
 QUALIFY = "--qualify" in args
 args = [a for a in args if a not in ("--random", "--qualify")]
@@ -143,9 +145,59 @@ def ffn_input(cur_emb, r):
     return np.hstack([cur_emb, r]) if USE_ATT else cur_emb
 
 
-keys, vals, tau = None, None, 1.0
+keys, vals, tau, key_counts = None, None, 1.0, None
 U_rows, R_rows = [], []
-if USE_FFN:
+
+
+def direct_d2(u, K, chunk=256):
+    """D(u, k) = sum_i (u_i - k_i)^2, computed directly (never by the expansion), n x K."""
+    out = np.empty((len(u), len(K)))
+    for a in range(0, len(u), chunk):
+        diff = u[a:a + chunk, None, :] - K[None, :, :]
+        out[a:a + chunk] = np.einsum("ijk,ijk->ij", diff, diff)
+    return out
+
+
+if USE_FFN and MEMSEM == 2:  # v2: capacity as a maximum, exact dedup, reassignment, removal, values from the reassignment
+    for s in enc:
+        seq = np.array(list(s) + [END])
+        cur = cur_of(seq)
+        U_rows.append(ffn_input(Ein[cur], reads_batch(seq)))
+        R_rows.append(Ein[seq] - zhat(cur))
+    Uall, Rall = np.vstack(U_rows), np.vstack(R_rows)  # float64: the same values execution sees
+    del U_rows, R_rows
+    samp = np.random.default_rng(0).choice(len(Uall), min(300000, len(Uall)), replace=False)
+    Us = Uall[samp].astype(np.float32)  # clustering exactly as v1 (float32 sample); reassignment and execution in float64
+    n_distinct = len(np.unique(Us, axis=0))
+    K_req = min(KMEM, n_distinct)
+    km = MiniBatchKMeans(K_req, random_state=0, batch_size=8192, n_init=3, max_iter=100).fit(Us)
+    cand = km.cluster_centers_.astype(np.float64)
+    _, first = np.unique(cand, axis=0, return_index=True)
+    cand = cand[np.sort(first)]  # exact duplicates collapse to their first occurrence
+    n_dup = K_req - len(cand)
+    hard = np.concatenate([np.argmin(direct_d2(Uall[a:a + 4096], cand), 1) for a in range(0, len(Uall), 4096)])  # argmin: first minimum = key-index ties
+    cnt = np.bincount(hard, minlength=len(cand))
+    keepk = cnt > 0
+    remap = np.cumsum(keepk) - 1
+    keys = cand[keepk]
+    hard = remap[hard]
+    key_counts = cnt[keepk].astype(np.float64)
+    mem_positions = len(hard)
+    assert key_counts.sum() == mem_positions and np.all(key_counts >= 1), "every training position is assigned to exactly one supported key"
+    vals = np.zeros((len(keys), d))
+    np.add.at(vals, hard, Rall)
+    vals /= (key_counts + 5.0)[:, None]
+    d1 = direct_d2(Uall[samp[:20000]], keys).min(1)
+    s2 = float(np.mean(((keys - keys.mean(0)) ** 2).sum(1)))
+    if len(keys) == 1 or s2 == 0.0:
+        tau = 1.0
+    else:
+        pos_d1 = d1[d1 > 0]
+        tau = float(max(np.median(pos_d1), 1e-3 * s2)) if len(pos_d1) else 1e-3 * s2
+    del Uall, Rall
+    log(f"memory v2: requested {K_req} keys (max {KMEM}; {n_distinct} distinct sample inputs), {n_dup} exact duplicates removed, "
+        f"{int((~keepk).sum())} unused removed, K_eff {len(keys)} over {len(hard)} positions; key spread {s2:.4g}; tau {tau:.4g}")
+elif USE_FFN:
     for s in enc:
         seq = np.array(list(s) + [END])
         cur = cur_of(seq)
@@ -172,6 +224,13 @@ if USE_FFN:
 def ffn(u):
     if not USE_FFN:
         return np.zeros((len(u), 0))
+    if MEMSEM == 2:  # direct distances, stable key-index order, S = min(SOFT, K_eff)
+        dd = direct_d2(u, keys)
+        nn = np.argsort(dd, 1, kind="stable")[:, : min(SOFT, len(keys))]
+        dn = np.take_along_axis(dd, nn, 1)
+        w = np.exp(-(dn - dn[:, :1]) / tau)
+        w /= w.sum(1, keepdims=True)
+        return np.einsum("ik,ikd->id", w, vals[nn])
     dd = (u ** 2).sum(1)[:, None] - 2 * u @ keys.T + (keys ** 2).sum(1)[None, :]
     nn = np.argsort(dd, 1)[:, :SOFT]
     w = np.exp(-(np.take_along_axis(dd, nn, 1) - np.take_along_axis(dd, nn, 1)[:, :1]) / tau)

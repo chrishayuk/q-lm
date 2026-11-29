@@ -44,6 +44,7 @@ def qualify(G, path, k):
     worst = dict(state=0.0, logp=0.0, memory_weight=0.0)
     mism = dict(routes=0, memory_keys=0)
     floor = 0.0
+    v2 = G.get("MEMSEM", 1) == 2
 
     def ref_routes(seq):
         L = len(seq)
@@ -68,8 +69,12 @@ def qualify(G, path, k):
         if use_ffn:
             u = X[:, : 2 * d] if use_att else X[:, :d]
             keys, vals, tau, SOFT = G["keys"], G["vals"], G["tau"], G["SOFT"]
-            dd = (u ** 2).sum(1)[:, None] - 2 * u @ keys.T + (keys ** 2).sum(1)[None, :]
-            nn = np.argsort(dd, 1)[:, :SOFT]
+            if v2:  # the reference's own v2 semantics: direct distances, stable key-index order, S = min(SOFT, K_eff)
+                dd = G["direct_d2"](u, keys)
+                nn = np.argsort(dd, 1, kind="stable")[:, : min(SOFT, len(keys))]
+            else:
+                dd = (u ** 2).sum(1)[:, None] - 2 * u @ keys.T + (keys ** 2).sum(1)[None, :]
+                nn = np.argsort(dd, 1)[:, :SOFT]
             wr = np.exp(-(np.take_along_axis(dd, nn, 1) - np.take_along_axis(dd, nn, 1)[:, :1]) / tau)
             wr /= wr.sum(1, keepdims=True)
             for t in range(len(s)):
@@ -77,6 +82,8 @@ def qualify(G, path, k):
                     mism["memory_keys"] += 1
                 else:
                     worst["memory_weight"] = max(worst["memory_weight"], rel(o["memory_weights"][t], wr[t]))
+            if v2:
+                continue  # both sides compute the direct distance: no reference floor applies
             de = ((u[:, None, :] - keys[None, :, :]) ** 2).sum(-1)
             ne = np.argsort(de, 1)[:, :SOFT]
             we = np.exp(-(np.take_along_axis(de, ne, 1) - np.take_along_axis(de, ne, 1)[:, :1]) / tau)
@@ -97,11 +104,11 @@ def qualify(G, path, k):
     ev = m.evaluate([[wid[w] for w in dev[i]] + [END] for i in range(1000, 3000)])
     t_eng = time.time() - t0
     b_ref = tot / n / math.log(2)
-    tol = max(1e-12, 10 * floor) if use_ffn else 1e-12
+    tol = max(1e-12, 10 * floor) if (use_ffn and not v2) else 1e-12
     ok = all(v == 0 for v in mism.values()) and worst["state"] <= tol and worst["logp"] <= tol and worst["memory_weight"] <= tol and abs(ev["bits"] - b_ref) <= 1e-9
     log("ENGINE QUALIFICATION " + json.dumps({"checkpoint_id": m.id, "sentences": k, "mismatches": mism, "worst_relative": worst, "reference_floor_memory_logits": floor,
         "tolerance": tol, "select_bits_reference": b_ref, "select_bits_engine": ev["bits"], "seconds": {"engine_load": t_load, "select_reference": t_ref, "select_engine": t_eng},
-        "result": "QUALIFIED" if ok else "FAILED"}))
+        "memory_semantics": 2 if v2 else 1, "result": "QUALIFIED" if ok else "FAILED"}))
     return ok
 
 

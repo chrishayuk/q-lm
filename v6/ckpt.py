@@ -15,6 +15,7 @@ Arrays (V words; END = V, START = V + 1; V1 = V + 1 output classes):
     a_map (d + 1, d)          the baseline map (fitting artefact; not used at inference)
     m     (DQ + 1, DQ + 1)    bilinear relevance;  bb (4,) band biases (distances <=1, <=3, <=7, more)
     keys  (K, 2d), vals (K, d), tau (1,)   the key-value memory (F2/F3 only)
+    key_counts (K,)                        memory semantics v2 only: training positions per key
     w     (D + 1, V1)         the linear-softmax readout (last row the bias), D = d x blocks
 """
 import hashlib, json, os, subprocess, time
@@ -97,6 +98,8 @@ def from_fblock(G, out, argv, here):
     arrays = {"ein": G["Ein"], "eq1": G["Eq1"], "a_map": G["A"], "m": G["M"], "bb": G["bb"]}
     if G["USE_FFN"]:
         arrays.update(keys=G["keys"], vals=G["vals"], tau=np.array([G["tau"]]))
+        if G.get("MEMSEM", 1) == 2:
+            arrays["key_counts"] = G["key_counts"]
     if G["W_ml"] is None:
         raise ValueError("only the maximum-likelihood readout is checkpointed (--readout ml)")
     arrays["w"] = G["W_ml"]
@@ -106,6 +109,9 @@ def from_fblock(G, out, argv, here):
               "kmem": int(G["KMEM"]) if G["USE_FFN"] else 0, "soft": int(G["SOFT"]), "readout": "ml",
               "ml_sents": int(G["ML_SENTS"]), "fit_att": int(G["FIT_ATT"]), "use_att": bool(G["USE_ATT"]), "use_ffn": bool(G["USE_FFN"]),
               "embed": {"path": G["EMB"], "sha256": _sha(G["EMB"])}}
+    if G.get("MEMSEM", 1) == 2:
+        config["memory_semantics"] = 2  # absent means v1, so v1 checkpoints are byte-identical to before
+        config["memory_positions"] = int(G["mem_positions"])  # training positions assigned; the key counts must sum to it
     data = {"dir": d_dir, "train_sentences": int(G["n"]), "train_sha256": _sha(os.path.join(d_dir, "train.txt")),
             "dev_sha256": _sha(os.path.join(d_dir, "dev.txt")), "vocab_sha256": _sha(os.path.join(d_dir, "vocab.txt"))}
     repo = os.path.dirname(here)

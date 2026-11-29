@@ -399,3 +399,48 @@ structure, creating, merging, splitting and removing keys as the evidence requir
 - the reference floor no longer applies, because both sides use the direct distance;
 - per-token comparisons of v1 against v2 (bits per token, and the share of positions whose
   selected keys differ) are reported for each refitted arm.
+
+## Revision 2: frozen before any substantive run (after the qualification changes)
+
+**What changed from revision 1, and why:**
+- **The memory arms use memory semantics v2** (the specification above): F2 → `fblock-F2-{size}-m2`,
+  F3 → `fblock-F3-{size}-m2`, and the controls `fblock-F3-100k-w32-m2` and
+  `fblock-F3-100k-ml40k-m2`.
+  - F0 and F1 have no memory, so they are unchanged.
+  - The v1 memory checkpoints are historical. Their two failed qualifications are preserved.
+  - The superseded v2 attempts are kept in `ckpt/superseded/`: float64 clustering (a deviation
+    from the specification), and checkpoints written before `memory_positions`. Neither is
+    admitted.
+- **Harness:**
+  - the transformer's parity mode no longer reads the deep sets;
+  - each result records its select-split throughput, training sentences, holdback, presentations
+    and softmax convention: training over all classes, evaluation with PAD and the start token
+    masked (recorded, unchanged);
+  - peak memory is recorded (`/usr/bin/time`, CPU RSS);
+  - the three earlier L0 runs at 1k predate these fields, and are superseded and re-run.
+- **Analysis (`v6/parity_analysis.py`):**
+  - admission requires every expected arm and seed, qualified, or the analysis stops and lists
+    what is missing;
+  - component shortfalls are bootstrapped directly as differences of differences, by story;
+  - the seed range of every contrast is computed from paired seeds;
+  - record entries are validated for every required field before any is appended;
+  - the pipeline-check mode writes to scratch, admits nothing and prints no result.
+- **confirm5:** read only through `v6/splits.py`, which verifies the sealed hashes and drops the
+  excluded stories (checked: 14,148 sentences, 3,065 excluded, 11,083 admitted, without opening
+  them).
+- **Scheduling:**
+  - transformer jobs run 3 at a time on MPS. Measured under the Q-LM fitting load: 109, 176,
+    208 and 155 jobs per hour at 1, 2, 3 and 4 concurrent (600-step probes);
+  - Q-LM fits use 2 BLAS threads each.
+
+**Unchanged:** the arm list and seeds, data roles, comparisons, thresholds, readings, and the
+confirmation rule (revision 1).
+
+**Order:**
+1. Q-LM checkpoints, each qualified.
+2. The 1k transformer arms (3 seeds), and the 1k Q-LM dumps.
+3. The pipeline check at 1k (pass or fail only).
+4. Once every gate passes, the remaining transformer arms and controls, and the remaining
+   dumps.
+5. Analysis.
+6. confirm5.

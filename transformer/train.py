@@ -317,7 +317,11 @@ if NOHOLD:
     best_state = {k: t.detach().clone() for k, t in model.state_dict().items()}  # the final state: no early stopping
 model.load_state_dict(best_state)
 
-h, d, ds = bits_per_token(model, held), bits_per_token(model, deep), bits_per_token(model, deep_seen)
+_t_eval = time.time()
+h = bits_per_token(model, held)
+eval_tps = sum(len(x) + 1 for x in held) / max(time.time() - _t_eval, 1e-9)  # select-split scoring throughput, tokens/s
+# the deeper sets are not read in parity mode (EVAL=select)
+d, ds = (float("nan"), float("nan")) if EVAL == "select" else (bits_per_token(model, deep), bits_per_token(model, deep_seen))
 
 # How far each next-token distribution strays from summing to 1, over the
 # prefixes of 50 held-out and 50 deeper sentences.
@@ -375,7 +379,8 @@ if EVAL == "select":  # per-token log2 probabilities on the select split, in cor
     print(f"per-token dump: {len(dump)} tokens, {-dump.mean():.6f} bits (float32 total {h:.6f}; gap {dump_gap:.1e})")
     np.save(f"{name}.tok.npy", dump)
 with open(f"{name}.bits", "w") as f:
-    f.write(f"{h} {d} {ds} {worst} params={params} steps={STEPS} seed={SEED} train_secs={secs:.0f} device={device}\n")
+    extra = f" heads={HEADS} width={D} layers={LAYERS} ablate={ABLATE or 'none'} nohold={int(NOHOLD)} eval={EVAL} train_sentences={len(train)} holdback={len(valid) if not NOHOLD else 0} presentations={STEPS * BATCH} eval_tokens_per_sec={eval_tps:.0f} train_softmax=all_classes eval_softmax=pad_and_start_masked" if EVAL == "select" else ""
+    f.write(f"{h} {d} {ds} {worst} params={params} steps={STEPS} seed={SEED} train_secs={secs:.0f} device={device}{extra}\n")
 with open(f"{name}.samples", "w") as f:
     f.write("\n".join(samples) + "\n")
 torch.save({k: t.cpu() for k, t in best_state.items()}, f"{name}.pt")

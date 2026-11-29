@@ -1,0 +1,10 @@
+FBLOCK F2: 1000 sentences, V 8525, d 32, embeddings data-ts/embed-1000-svd-32.npz
+memory v2: requested 1024 keys (max 1024; 1212 distinct sample inputs), 100 exact duplicates removed, 465 unused removed, K_eff 459 over 14124 positions; key spread 0.8326; tau 0.0008326
+readout (gauss): D 64, 14124 training positions; 3s
+readout before the scalar fit: 33.3216 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 1.3e-11
+readout scalars (a, c) = (0.0894, 1.1776) after 8 Newton steps; fit bits 6.4240
+ML readout warm start: max |logit difference| from the Gaussian readout 1.8e-14; Gaussian readout on these training positions 5.0285 bits
+ML readout on 14124 training positions (1000 sentences): training bits 5.1530 (gauss start) -> 4.2281; development 0-999 bits 6.4240 -> 6.2153 (best at iteration 20); stopped: early stopping (development 0-999); trajectory 0: dev 6.4240; 10: dev 6.2675; 20: dev 6.2153; 30: dev 6.3975; 40: dev 6.6638; 50: dev 6.7774; 40s
+checkpoint ckpt/fblock-F2-1k-m2: id 885e5ef4c881599f78313e103219dcabd9fd1337ecd772f293d7075938c13933
+ENGINE QUALIFICATION {"checkpoint_id": "885e5ef4c881599f78313e103219dcabd9fd1337ecd772f293d7075938c13933", "sentences": 300, "mismatches": {"routes": 0, "memory_keys": 0}, "worst_relative": {"state": 3.3653635433950058e-15, "logp": 7.761950804319184e-13, "memory_weight": 3.341771304121721e-14}, "reference_floor_memory_logits": 0.0, "tolerance": 1e-12, "select_bits_reference": 6.513833405343406, "select_bits_engine": 6.513833405343403, "seconds": {"engine_load": 0.02264118194580078, "select_reference": 2.0626120567321777, "select_engine": 0.22574996948242188}, "memory_semantics": 2, "result": "QUALIFIED"}
