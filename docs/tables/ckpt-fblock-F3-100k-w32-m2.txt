@@ -1,0 +1,8 @@
+FBLOCK F3: 100000 sentences, V 8525, d 32, embeddings data-ts/embed-100000-svd-32.npz
+attention fitted on 1592991 (node, earlier node) pairs from 20000 sentences; band biases [0.0075, -0.0048, -0.0066, -0.0115]
+memory v2: requested 1024 keys (max 1024; 189274 distinct sample inputs), 0 exact duplicates removed, 18 unused removed, K_eff 1006 over 1371711 positions; key spread 0.8064; tau 0.0008961
+readout (gauss): D 96, 1371711 training positions; 879s
+readout before the scalar fit: 24.0613 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 8.9e-14
+readout scalars (a, c) = (0.1360, 0.9808) after 8 Newton steps; fit bits 5.4195
+ML readout warm start: max |logit difference| from the Gaussian readout 4.6e-14; Gaussian readout on these training positions 5.6836 bits

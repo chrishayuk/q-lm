@@ -1,0 +1,7 @@
+FBLOCK F2: 100000 sentences, V 8525, d 64, embeddings data-ts/embed-100000-svd-64.npz
+memory: 1024 keys over 1371711 positions, 505 used; tau 0.0000
+readout (gauss): D 128, 1371711 training positions; 71s
+readout before the scalar fit: 43.8977 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 1.3e-11
+readout scalars (a, c) = (0.0825, 1.0115) after 8 Newton steps; fit bits 6.3020
+ML readout warm start: max |logit difference| from the Gaussian readout 4.3e-14; Gaussian readout on these training positions 6.6090 bits

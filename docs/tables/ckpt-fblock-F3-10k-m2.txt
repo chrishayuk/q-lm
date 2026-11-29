@@ -1,0 +1,29 @@
+FBLOCK F3: 10000 sentences, V 8525, d 32, embeddings data-ts/embed-10000-svd-32.npz
+attention fitted on 949466 (node, earlier node) pairs from 10000 sentences; band biases [0.0027, -0.0045, -0.0029, -0.0083]
+memory v2: requested 1024 keys (max 1024; 94750 distinct sample inputs), 0 exact duplicates removed, 35 unused removed, K_eff 989 over 140582 positions; key spread 0.8253; tau 0.0008253
+readout (gauss): D 96, 140582 training positions; 46s
+readout before the scalar fit: 25.4352 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 5.7e-13
+readout scalars (a, c) = (0.1212, 0.9948) after 10 Newton steps; fit bits 5.8149
+ML readout warm start: max |logit difference| from the Gaussian readout 5.0e-14; Gaussian readout on these training positions 5.4244 bits
+ML readout on 140582 training positions (10000 sentences): training bits 5.5173 (gauss start) -> 4.7262; development 0-999 bits 5.8149 -> 5.3260 (best at iteration 80); stopped: early stopping (development 0-999); trajectory 0: dev 5.8149; 10: dev 5.5717; 20: dev 5.4261; 30: dev 5.3812; 40: dev 5.3495; 50: dev 5.3391; 60: dev 5.3331; 70: dev 5.3307; 80: dev 5.3260; 90: dev 5.3296; 100: dev 5.3332; 110: dev 5.3519; 3003s
+checkpoint ckpt/fblock-F3-10k-m2: id 8f7c190287adec7f2e9e9011efe6325bd27d82526017773b258b9daac29206b5
+ENGINE QUALIFICATION {"checkpoint_id": "8f7c190287adec7f2e9e9011efe6325bd27d82526017773b258b9daac29206b5", "sentences": 300, "mismatches": {"routes": 0, "memory_keys": 0}, "worst_relative": {"state": 9.43689570931383e-15, "logp": 4.874295411738672e-13, "memory_weight": 1.1972367541801532e-13}, "reference_floor_memory_logits": 0.0, "tolerance": 1e-12, "select_bits_reference": 5.329150994387581, "select_bits_engine": 5.329150994387575, "seconds": {"engine_load": 0.07194900512695312, "select_reference": 18.39614701271057, "select_engine": 2.3061132431030273}, "memory_semantics": 2, "result": "QUALIFIED"}
+     3177.26 real      2394.09 user       377.70 sys
+          4742332416  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              366871  page reclaims
+                  16  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   6  voluntary context switches
+              956783  involuntary context switches
+      13798643970287  instructions retired
+       5103297252351  cycles elapsed
+          1414139432  peak memory footprint

@@ -444,3 +444,70 @@ confirmation rule (revision 1).
    dumps.
 5. Analysis.
 6. confirm5.
+
+## Qualification report (2026-11-29, autonomous session)
+
+**The gates:**
+
+| gate | status |
+|---|---|
+| Rust tests and strict clippy | **pass:** 37 tests, including 8 for v2 memory edge cases and replay; `clippy -D warnings` clean |
+| v1 reproducible | **pass:** F2 1k refitted under v1 reproduces every array hash of the preserved checkpoint |
+| v2 Python-Rust parity, 1k and 10k | **pass:** every arm qualified (table below) |
+| v2 Python-Rust parity, 100k | **pending:** F0 100k has qualified; F1, F2, F3, F3-w32 and F3-ml40k are still fitting, each qualified in-process when it finishes |
+| memory invariants | **pass:** key counts are whole, at least 1, and sum to `memory_positions` (asserted at fit and verified on load); keys are unique and finite |
+| counterfactual replay under v2 | **pass:** memory-key and memory-value replay equal full recomputation to 1e-12 |
+| end-to-end pipeline (1k) | **pass:** 13 models admitted; every contrast computed with story intervals; 13 record entries validated. The output went to scratch and was not inspected |
+| confirm5 filtering | **pass:** the hashes match the seal; 11,083 of 14,148 sentences admitted, 3,065 excluded |
+| record validation | **pass:** in the pipeline check |
+| protocol frozen before substantive runs | **pass:** revision 2 (commit `e659a0c`) |
+
+**Qualification by checkpoint** (in-process against the reference; route and memory-key
+mismatches must be 0; select bits must be equal):
+
+| checkpoint | result | route mismatches | memory-key mismatches | worst log-probability | memory |
+|---|---|---:|---:|---:|---|
+| F0 1k | qualified | 0 | — | 7.7e-13 | — |
+| F1 1k | qualified | 0 | — | 7.3e-13 | — |
+| F2 1k | qualified | — | 0 | 7.8e-13 | v2, K_eff 459 |
+| F3 1k | qualified | 0 | 0 | 7.8e-13 | v2, K_eff 951 |
+| F0 10k | qualified | — | — | 3.4e-13 | — |
+| F1 10k | qualified | 0 | — | 4.1e-13 | — |
+| F2 10k | qualified | — | 0 | 4.2e-13 | v2, K_eff 526 (498 unused removed) |
+| F3 10k | qualified | 0 | 0 | 4.9e-13 | v2, K_eff 989 |
+| F0 100k | qualified | — | — | 1.3e-13 | — |
+
+**v1 against v2** (qualification measurements, not results; `docs/tables/memcompare-*-1k.json`):
+
+| arm | v1 → v2 bits | positions selecting different keys | memory output change (median) |
+|---|---|---:|---:|
+| F2 1k | 6.6166 → 6.5138 | 76% | 0.75 |
+| F3 1k | 6.5007 → 6.4915 | 21% | 0.003 |
+
+F2's large change is expected: v1's temperature had collapsed to its 1e-6 guard, which made it a
+hard nearest-key lookup over duplicated keys.
+
+**Problems found and fixed during qualification:**
+1. The first v2 fit clustered float64 inputs, against the specification's "as v1". It was
+   corrected to the float32 sample; the deviating checkpoints are kept in `ckpt/superseded/`.
+2. The first v2 checkpoints lacked `memory_positions`. They were refitted after the
+   count-sum contract was added, and the earlier ones are superseded.
+3. The memory comparison's relative change needed a symmetric denominator, because v1 outputs
+   can be near 0.
+4. The three earlier L0 1k transformer runs predate the harness fields. They were superseded
+   and re-run.
+
+**A decision taken within the authorisation, recorded for review.** The remaining transformer
+jobs were launched once the pipeline gate and every finished qualification had passed, while
+the 100k Q-LM fits were still running.
+- Transformer results do not depend on Q-LM parity.
+- The analysis admits no Q-LM arm without its qualification, so a 100k failure would block
+  admission, not contaminate results.
+
+**Status at writing:**
+- the 27 transformer runs at 1k are done;
+- the remaining 63 transformer jobs are running, 3 at a time;
+- five 100k Q-LM fits are running;
+- afterwards, the dumps, then the frozen analysis (step 5);
+- confirm5 remains sealed;
+- progress is logged in `runs/parity/progress.log`.
