@@ -342,7 +342,7 @@ with torch.no_grad():
             ids.append(nxt)
         samples.append(" ".join(vocab[i] for i in ids[1:]))
 
-tags = ('' if LAYERS == 4 else f'-L{LAYERS}') + (f'-no{ABLATE}' if ABLATE else '') + ('' if HEADS == 4 else f'-H{HEADS}') + ('' if D == 128 else f'-w{D}') + ('-nohold' if NOHOLD else '') + ('-sel' if EVAL == 'select' else '')
+tags = ('' if LAYERS == 4 else f'-L{LAYERS}') + (f'-no{ABLATE}' if ABLATE else '') + ('' if HEADS == 4 else f'-H{HEADS}') + ('' if D == 128 else f'-w{D}') + ('-nohold' if NOHOLD else '') + ('' if STEPS == 6000 else f'-st{STEPS}') + ('-sel' if EVAL == 'select' else '')
 name = f"{DIR}/{ARCH}{tags}-{N}-s{SEED}"  # every non-default setting in the name
 if ARCH in ("gpt2", "llama") or ARCH.startswith("mistralw"):
     from tokenizers import Tokenizer, models, pre_tokenizers
