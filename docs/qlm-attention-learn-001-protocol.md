@@ -83,3 +83,14 @@ on select. ATTENTION-GAP-001's E-uniform recorded 5.337069, with a per-token gap
   native uniform weighting give states identical to 1.7e-16, and L-BFGS amplifies that difference
   in the refit's path.
 - U's control scores are the checkpoint's own, 5.337068.
+
+**Clarifications** (on review, during the run; no fitted select result exists yet):
+- **Strict admissibility.** An arm is read only if *every* step up to its chosen round ended by
+  early stopping or convergence. Rounds chain, so an inadmissible step contaminates later rounds.
+  The script's own choice skips inadmissible rounds; the strict rule overrides it, and is applied
+  by `v6/attnlearn_stats.py`.
+- **Attention statistics** are computed for every arm (U, S, L-S, L-U) over the whole select
+  split, by position band (`v6/attnlearn_stats.py`). The script's in-run statistic (positions
+  10+, first 500 sentences) is superseded.
+- **A round that does not improve dev 0-999** is a development plateau, not mathematical
+  convergence.
