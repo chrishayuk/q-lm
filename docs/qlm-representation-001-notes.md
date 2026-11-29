@@ -111,3 +111,57 @@ new observations (update only the rows whose consumers changed) is a later conse
 claim.
 
 These remain notes until QLM-BLOCK-PARITY-001 reports.
+
+## The training graph as a sparse matrix (research direction)
+
+**The formulation.** Over training positions t and value rows j:
+- A_tj = Σ_{slots s at t holding token j} α_ts. Each row has at most 4 non-zeros (the read
+  budget), so A is about 5.5M entries at 100k: cheap to store in both directions (CSR forward,
+  CSC reverse for the consumers);
+- R = A V, the read for every position at once;
+- with the readout frozen (W_R = the readout's read block, d × V1, in the engine's
+  row-major convention), Z = B + A V W_R;
+- B is everything else: the current node's block, and the bias.
+
+The objective is cross-entropy of Z, plus λ ‖V − V₀‖²: jointly convex in V, with a unique optimum
+for λ > 0.
+
+**Changing one row.** v_j → v_j + Δ changes only its consumers: Δz_t = A_tj Δ W_R for t in
+column j of A. There is no addressing, routing or lookup to redo.
+
+**What can and cannot be cached:**
+- Caching Z (or B) for every training position is not feasible: 140,582 × 8,526 × 8 bytes = 9.6 GB
+  at 10k, and about 94 GB at 100k.
+- Cache each position's state x_t instead (D = 64-192 floats: 70-260 MB at 10k), and recompute a
+  consumer's logits on demand, at one D × V1 product each.
+- So an update costs O(consumers × D × V1). The vocabulary-wide softmax dominates, and very
+  frequent tokens (",", "the") are the expensive rows.
+- A per-row Newton step also needs H_j = Σ_t A_tj² W_R (diag p_t − p_t p_tᵀ) W_Rᵀ + 2λI (d × d),
+  accumulated over the same consumers.
+
+**The reference optimum.**
+- The joint problem has about 8,527 × 32 = 273k parameters at 10k. It can be solved by L-BFGS with
+  a gradient ∇_V = Aᵀ (P − Y) W_Rᵀ + 2λ (V − V₀), where P − Y is the softmax residual already
+  computed by the engine's linear-softmax kernel (`qlm_decode::linear`) and then reduced through
+  Aᵀ.
+- Sequential row optimisation and graph-prioritised row optimisation must reach the same optimum,
+  to their stated tolerance. The comparison between them is the work spent to get there:
+  positions visited, D × V1 products, wall time.
+
+**Graph-prioritised scheduling (to test against plain deterministic coordinate order):** visit
+first:
+- rows whose consumers carry the most loss;
+- rows whose consumers disagree (large gradient variance across consumers);
+- rows with many consumers (a high impact per update);
+- rows read often but contributing little.
+
+Groups of rows that are repeatedly read together are a candidate for joint blocks. This is a
+hypothesis about efficiency, measured against the control, not assumed.
+
+**Longer term (a proposed architecture, not demonstrated):**
+- a knowledge graph: tokens, representations and relationships, holding the learned state;
+- an execution graph: addresses, reads, transformations and predictions, recording what
+  happened;
+- a learning graph: dependencies, losses and proposed updates, choosing what to improve.
+
+Arms are chosen only after QLM-BLOCK-PARITY-001 reports.
