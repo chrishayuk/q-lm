@@ -1,0 +1,9 @@
+T3-lite: 100000 sentences, d 64, delta 0.1; readout fitted in 380 iterations
+cycle 0: moved 0 words; decision (dev 3000-4999) 5.2122 bits; select (dev 1000-2999) 5.0274; 786s
+cycle 1: moved 0 words (readout refit 180 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.1956 bits; select (dev 1000-2999) 5.0211; 1013s
+cycle 2: moved 0 words (readout refit 130 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.1942 bits; select (dev 1000-2999) 5.0158; 1188s
+cycle 3: moved 0 words (readout refit 30 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.1942 bits; select (dev 1000-2999) 5.0158; 1231s
+cycle 4: moved 0 words (readout refit 30 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.1942 bits; select (dev 1000-2999) 5.0158; 1274s
+cycle 5: moved 0 words (readout refit 30 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.1942 bits; select (dev 1000-2999) 5.0158; 1316s
+total decision gain +0.0180 bits over 5 cycles; falls every cycle: False
+CONFIRM (dev 7000-8999, read once): 5.4966 bits

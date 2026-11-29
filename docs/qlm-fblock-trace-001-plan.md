@@ -280,8 +280,22 @@ for a sample of positions), then 100k.
   was small data, not an advantage of interventions.
 - **For continuous embeddings, measured interventions are a weaker optimiser than standard
   optimisation,** as the stated limit predicted.
-- The random seeds, the cycle-0 confirmation baseline and readout-only at 100k are reported
-  when they finish.
+- **The complete 100k controls:**
+
+| arm | decision gain | confirmation set (cycle 0: 5.5147) |
+|---|---:|---:|
+| T3-lite | +0.0853, falls every cycle | 5.4289 (gain 0.0858) |
+| readout only | +0.0180 | 5.4966 (gain 0.0181) |
+| random, 5 seeds | −0.0012 to +0.0029 | 5.5142-5.5205 (gain −0.006 to +0.0005) |
+| alternating optimisation | +0.1242 | 5.3907 (gain 0.1240) |
+
+- **At 100k, T3-lite passes the pre-registered criterion:** bits fall every cycle, the gain is
+  0.085 (at least 0.05 required), and it exceeds 3× the best random gain (0.0029).
+- **The readout confound is small at 100k:** T3-lite gains 0.067 beyond readout-only.
+- **Alternating optimisation is better** (0.124), at 40% of the compute.
+- **The T3-lite verdict.** At 10k it was confounded and failed; at 100k it passed. Measured
+  interventions genuinely improve the embeddings, beyond chance and beyond the readout, but less
+  efficiently than standard continuous optimisation.
 
 **For T2.** Under the maximum-likelihood readout the transformation carries the block (F3 4.885
 against F1 5.016 at 100k). The T2 runs on F1 continue as designed, and **T2 on F3** follows:

@@ -1,2 +1,9 @@
 T3-lite random control seed 4: 100000 sentences, d 64, delta 0.1; readout fitted in 380 iterations
 cycle 0: moved 0 words; decision (dev 3000-4999) 5.2122 bits; select (dev 1000-2999) 5.0274; 1071s
+cycle 1: moved 7284 words (readout refit 200 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.2011 bits; select (dev 1000-2999) 5.0240; 1624s
+cycle 2: moved 7278 words (readout refit 80 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.2053 bits; select (dev 1000-2999) 5.0287; 1850s
+cycle 3: moved 7258 words (readout refit 140 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.2078 bits; select (dev 1000-2999) 5.0298; 2238s
+cycle 4: moved 7240 words (readout refit 110 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.2080 bits; select (dev 1000-2999) 5.0320; 2557s
+cycle 5: moved 7216 words (readout refit 120 iterations; refinement compute so far 0 row softmaxes); decision (dev 3000-4999) 5.2106 bits; select (dev 1000-2999) 5.0353; 2898s
+total decision gain +0.0015 bits over 5 cycles; falls every cycle: False
+CONFIRM (dev 7000-8999, read once): 5.5183 bits
