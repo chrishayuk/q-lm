@@ -42,3 +42,13 @@ A difference counts if its 95% story-bootstrap interval excludes 0 and its size 
 
 **Not in scope:** content-dependent positional scoring (the next step), changes to eq1 capacity,
 multiple channels, 100k. confirm5 stays sealed.
+
+**Interpretation note** (on review, during the run; before any select result exists):
+- **If CP − P does not count, content is not shown to be useless.** The interval is reported in
+  full. A sub-threshold contribution may matter when the remaining gap to TF-ATT-4 is about 0.064.
+- **The combined model is additive:** s = q M k + bb[band]. Content-dependent positional
+  preference ("which distances are useful for this query") cannot be expressed. That is the next
+  experiment.
+- **An efficiency fact for later:** position-only attention can be computed exactly and
+  incrementally from 4 per-band value sums and counts, updated as nodes cross band boundaries. The
+  cost per step is constant in context length.
