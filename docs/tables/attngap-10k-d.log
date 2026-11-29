@@ -1,0 +1,12 @@
+=== ATTENTION-GAP-001 D 10k at 2026-11-29T21:20:29Z; tau0 0.0189; candidate set: N-soft's (no C2 set counted)
+  N-soft tau0/4 readout refit (64 inputs): dev 0-999 5.5453 -> 5.4028 (best at 40); early stopping (dev 0-999); 126s
+  tau0/4  tau 0.0047: dev 0-999 5.4028 (early stopping (dev 0-999), best at 40)
+  N-soft tau0/2 readout refit (64 inputs): dev 0-999 5.5310 -> 5.3717 (best at 50); early stopping (dev 0-999); 156s
+  tau0/2  tau 0.0094: dev 0-999 5.3717 (early stopping (dev 0-999), best at 50)
+  N-soft 2tau0 readout refit (64 inputs): dev 0-999 5.5309 -> 5.3209 (best at 70); early stopping (dev 0-999); 197s
+  2tau0   tau 0.0377: dev 0-999 5.3209 (early stopping (dev 0-999), best at 70)
+  N-soft 4tau0 readout refit (64 inputs): dev 0-999 5.5441 -> 5.3263 (best at 70); early stopping (dev 0-999); 209s
+  4tau0   tau 0.0755: dev 0-999 5.3263 (early stopping (dev 0-999), best at 70)
+chosen on dev 0-999: 2tau0
+2tau0 - tau0: -0.0218 [-0.0290, -0.0147] counts False  select 5.3376  pos 0-1=-0.020 pos 2-4=-0.026 pos 5-9=-0.016 pos 10+=-0.027
+written docs/tables/attngap-10k-d.json

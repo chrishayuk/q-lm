@@ -1,0 +1,7 @@
+select, positions with >= 2 candidates; effective reads = 2^H (H in bits); max weight; n candidates
+tau0/4   2-4: eff 1.34 of 2.5, max w 0.89  5-9: eff 1.95 of 5.9, max w 0.77  10+: eff 3.00 of 13.2, max w 0.67
+tau0/2   2-4: eff 1.61 of 2.5, max w 0.81  5-9: eff 2.93 of 5.9, max w 0.62  10+: eff 5.68 of 13.2, max w 0.46
+tau0     2-4: eff 1.96 of 2.5, max w 0.70  5-9: eff 4.24 of 5.9, max w 0.44  10+: eff 9.29 of 13.2, max w 0.28
+2tau0    2-4: eff 2.25 of 2.5, max w 0.59  5-9: eff 5.24 of 5.9, max w 0.32  10+: eff 11.81 of 13.2, max w 0.17
+4tau0    2-4: eff 2.41 of 2.5, max w 0.51  5-9: eff 5.68 of 5.9, max w 0.25  10+: eff 12.82 of 13.2, max w 0.12
+uniform  2-4: eff 2.50 of 2.5, max w 0.42  5-9: eff 5.87 of 5.9, max w 0.18  10+: eff 13.23 of 13.2, max w 0.08
