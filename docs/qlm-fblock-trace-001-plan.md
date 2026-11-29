@@ -950,3 +950,56 @@ All six key and arm combinations are in `docs/tables/t2bound-*-10k.txt`.
 
 None of these was tested here. **The next phase leaves frozen-block routing credit and starts
 from these directions.**
+
+## Correction to the D5c reading (after the per-decision means were examined)
+
+**The D5c reading above is wrong for key C.** The frequency breakdown was read from the
+aggregate bins only. The per-decision means (`mean_nats`, already recorded) show the
+pre-registered "sparsity limiting" pattern for C.
+
+**Cross-fitted g, the mean realised gain per decision (nats), by how often the chosen key was
+seen:**
+
+| arm, key | seen once | 2-4 | 5-19 | 20 or more | unseen (backoff) |
+|---|---:|---:|---:|---:|---:|
+| F1 C | +0.023 (74) | +0.014 (1,322) | +0.021 (1,238) | **+0.048** (666) | −0.034 (7,677) |
+| F3 C | +0.077 (66) | −0.008 (1,209) | +0.014 (1,136) | **+0.023** (475) | −0.048 (5,990) |
+| F1 B | +0.010 (77) | −0.009 (1,642) | +0.005 (2,066) | −0.032 (2,859) | −0.027 (4,281) |
+| F3 B | −0.020 (79) | −0.018 (1,360) | −0.033 (1,841) | −0.043 (2,015) | −0.030 (3,283) |
+
+The aggregate bins agree for F1 C: +0.0011, +0.0016 and +0.0019 bits across 2-4, 5-19 and 20+.
+That rise was in the table above and was misread.
+
+**Corrected reading:**
+- **For C, the information is present and sparsity limits it.** Cross-fitted gains per decision
+  are positive for keys seen 5 or more times and largest for the most frequent. The negative
+  cross-fitted totals come from decisions on unseen keys, whose backed-off estimates are
+  harmful.
+  - Acting only on seen keys would give +0.0047 bits (F1) and +0.0014 (F3) at 10k. Both are
+    below the 0.01 threshold, and both are computed after the fact, so they are exploratory.
+- **For B, the "information absent" reading stands:** frequent keys lose.
+- **Withdrawn:** "this is not sparsity" and "more data for these keys would not help".
+  - The evidence supports this instead: at 10k, with these keys and estimators, routing gains
+    are at most about 0.005 bits.
+  - For the token-plus-previous-word key, the gain per decision grows with how often a key is
+    seen, so whether more data helps remains open. It is not shown, and it is not ruled out.
+- G and H were not re-examined here: their per-decision means are in `docs/tables/t2bound-F3-10k.txt`.
+
+**The series conclusion, qualified.** The tested information sets and estimators did not support
+generalisable selective routing at the tested scale. This is not a claim that the
+information is mathematically absent, or that more data cannot help. The series stays closed
+as a research direction: its best realisable gain at 10k is about 0.005 bits.
+
+## Correction: T2r1's "fresh" confirmation set had been read before
+
+- T2 revision 1 called dev 9000-10999 "unread by any experiment so far". **That is false.**
+  - Dev 7000-10999 is confirm2, which the v3 plan records as read by earlier v2 experiments.
+  - `transformer/train.py` scores its "held" figure on the whole of `data-ts/dev.txt`, so every
+    transformer run since has included these rows, and dev 11000-13958, in an aggregate number.
+- No FBLOCK-TRACE decision was taken on those rows. T2r1 failed on its decision partition, so
+  its verdict is unchanged. But its confirmation reads (F1 −0.0022, F3 −0.0033) were on
+  previously read data, and must not be described as fresh.
+- **The D4 note that "the dev rows after 11000 have not been read" is also false**, for the
+  same transformer reason.
+- **From here,** a sealed confirmation set is built fresh, story-disjoint from every earlier
+  split (see QLM-BLOCK-PARITY-001).

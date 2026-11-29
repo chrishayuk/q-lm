@@ -1,0 +1,181 @@
+# QLM-BLOCK-PARITY-001: what does one Q-LM block lack against one transformer block?
+
+**Status: protocol draft. Nothing here has run.**
+
+## Why
+
+FBLOCK's single block (F3) is 0.93 bits behind a one-layer transformer at 100k. Adding blocks
+before understanding that gap risks stacking a block that is weaker at every stage. The
+routing-credit series (FBLOCK-TRACE-001, D1-D5c) is closed. This experiment asks which
+computational capability the block is missing, measured as aggregate prediction loss on the
+same tokens.
+
+## What already exists (select split, dev 1000-2999, 25,865 tokens, 100k sentences)
+
+| model | bits/word | 0-1 | 2-4 | 5+ | parameters |
+|---|---:|---:|---:|---:|---:|
+| unigram | 7.881 | | | | |
+| TF embeddings and output only (L0) | 6.051 | 6.005 | 6.313 | 5.965 | 1.09M |
+| FBLOCK F0 (*Gaussian* readout) | 5.686 | 6.056 | 5.815 | 5.544 | 1.11M |
+| FBLOCK F2 (*Gaussian* readout) | 6.306 | 6.597 | 6.529 | 6.150 | 1.79M |
+| lexical bigram | 4.989 | | | | |
+| TF FFN only | 4.988 | 5.388 | 5.064 | 4.859 | 1.29M |
+| FBLOCK F1 (ML readout) | 5.016 | 5.465 | 5.093 | 4.875 | 1.66M |
+| FBLOCK F3 (ML readout) | 4.885 | 5.381 | 4.865 | 4.768 | 2.40M |
+| TF attention only (4 heads) | 4.184 | 5.209 | 4.081 | 3.965 | 1.16M |
+| lexical Q-LM S0 (v2) | 4.024 | 5.132 | 3.893 | 3.794 | |
+| TF full one-layer block (4 heads) | 3.958 | 5.142 | 3.861 | 3.697 | 1.35M |
+
+Sources: `docs/tables/fblock-*-100k.txt`, `docs/results-qlm-block-001-interim.md`.
+
+**Preliminary reading (to be tested, not concluded):**
+- F3 already beats the FFN-only transformer.
+- F3 is 0.70 bits behind attention-only. The gap is largest inside sentences (5+: 0.80) and
+  smallest at the start (0-1: 0.17).
+- **The weak component looks like contextual retrieval:** attention adds about 1.87 bits to the
+  transformer (L0 → attention only), much more than the Q-LM block gains from its attention.
+
+**Why that cannot yet be concluded:**
+1. F0 and F2 have only the Gaussian readout, so Q-LM's components cannot be compared with
+   the readout held fixed.
+2. Head count has never been varied.
+3. Only one data size has been measured.
+4. Only one transformer seed has been run.
+5. There are no per-token breakdowns beyond position.
+
+## Data roles (fixed now)
+
+- **Training:** `data-ts/train-N.txt`, with N ∈ {1,000, 10,000, 100,000} sentences.
+  - Each model's own early stopping stays inside its training-side data: the transformer's held
+    tenth of training; FBLOCK's dev 0-999 fit split, as it always has.
+- **Development (every comparison and any choice):** the select split, dev 1000-2999.
+- **Sealed confirmation: confirm5,** built fresh before any run and never read until the
+  protocol is frozen.
+  - TinyStories validation stories 3,000-3,999, prepared by `tools/ts_prep.py`.
+  - Checked story-disjoint, by story id, from data-ts dev, confirm3 and confirm4.
+  - Kept in `data-ts-c5/` and read once per arm at the end.
+  - If the validation split has fewer stories, the next unused 1,000 are taken. The range is
+    recorded before the build.
+- **Not read:** dev 3000-13958 (including partitions read by earlier work), confirm3 and
+  confirm4.
+  - `transformer/train.py` currently scores the whole of `dev.txt`. For this experiment it
+    scores only the select split, plus the per-token dump below.
+
+## Arms
+
+**Transformers.** `transformer/train.py`, `ARCH=llama` as in BLOCK-001: RMSNorm, rotary
+positions, gated SiLU FFN of width 512, tied embeddings, width 128. Trained on sentences with END
+targets and the same word vocabulary as Q-LM.
+
+| arm | definition |
+|---|---|
+| TF-L0 | embeddings and output only (`LAYERS=0`) |
+| TF-FFN | one block, attention removed (`ABLATE=attn`) |
+| TF-ATT-1, TF-ATT-4 | one block, FFN removed (`ABLATE=mlp`), 1 head or 4 heads |
+| TF-FULL-1, TF-FULL-2, TF-FULL-4, TF-FULL-8 | the complete one-layer block with 1, 2, 4 or 8 heads (head width 128/H) |
+| TF-FULL-4-w64 | the complete block at width 64 (the width of the 100k FBLOCK's embeddings): a width-matched control |
+
+- **Heads become a setting** (`HEADS`, default 4, which keeps every earlier result
+  reproducible).
+- **Seeds:** 3 per arm and size, reported as mean and range. Earlier single-seed results are
+  re-run, not reused.
+- **Steps:** 6,000, as before. As a training-length control, TF-FULL-4 and TF-ATT-4 at 100k are
+  also trained for 24,000 steps. If either improves by 0.02 bits or more, every 100k arm is
+  re-run at the longer budget, so the reference is not undertrained.
+
+**Q-LM.** Shared checkpoints (`v6/fblock_ckpt.py`), every arm with the maximum-likelihood
+readout, each qualified against the engine in its fitting process.
+
+| arm | definition |
+|---|---|
+| F0, F1, F2, F3 | the FBLOCK arms. F0 and F2 at 100k are new with the ML readout; 1k and 10k are new or existing checkpoints |
+| S0 | lexical Q-LM v2, reported where existing |
+| bigram, unigram | references |
+
+- **Embedding width per size:** as before, 32 at 1k and 10k, and 64 at 100k. Embeddings at 1k are
+  made by `v6/embed.py`.
+
+## Measurements (every arm, select split; the same tokens for all)
+
+1. **A per-token dump:** for each model, the log2-probability of every select-split token in
+   corpus order, with END. Each dump is qualified against the model's own reported total, to
+   1e-9 bits.
+2. **Absolute bits per word,** and the gap to the matched transformer arm, with 95% bootstrap
+   intervals over sentences on paired per-token differences.
+3. **Position:** the engine's standard breakdown (0, 1, 2, 3, 4, 5-9, 10+) plus the earlier bands
+   (0-1, 2-4, 5+). The sentence start and the sentence interior are reported separately.
+4. **Frequency:** the 50 most frequent words, ranks 51-500, rarer, END.
+5. **Contextual retrieval:** tokens whose word occurred earlier in the same sentence, against
+   tokens whose word did not. This uses the engine's `seen_before` breakdown.
+   - These are sentence-level models, so story-level memory is out of scope.
+6. **Cost:**
+   - parameters, and serialised size;
+   - training wall time and device, and peak memory;
+   - inference tokens per second on the select split. For Q-LM this is through the engine; for
+     the transformers, PyTorch MPS. Devices and batch sizes are recorded, not equated.
+7. **Bits per normalised byte:** bits divided by the UTF-8 bytes of the normalised sentence text
+   (tokens joined by single spaces, plus one byte per sentence end).
+   - **This is not bits per byte of raw TinyStories.** The preparation lowercases text and maps
+     words outside the vocabulary to `<unk>`, so it is not reversible.
+   - True bits per byte needs a reversible unknown-word encoding, which is a separate
+     qualification (QLM-MEASURE-001), not claimed here.
+
+## Comparisons, and how they will be read (fixed now)
+
+Differences are in bits per word on the select split. A difference counts if its 95% interval
+excludes 0 and its size is at least 0.05.
+
+| question | Q-LM contrast | transformer contrast | reading |
+|---|---|---|---|
+| representation and decoding | F0 | TF-L0 | if F0 is worse, the gap starts before any computation |
+| transformation alone | F2 − F0 | TF-FFN − TF-L0 | the memory's value against the FFN's |
+| contextual retrieval alone | F1 − F0 | TF-ATT-4 − TF-L0 | the attention's value against the transformer's attention |
+| transformation on top of retrieval | F3 − F1 | TF-FULL-4 − TF-ATT-4 | |
+| parallel breadth | (Q-LM has one head) | TF-FULL-4 − TF-FULL-1, TF-ATT-4 − TF-ATT-1 | if 4 heads beat 1 by at least 0.05, multiple heads are a priority for Q-LM |
+| width | F3 at 64 | TF-FULL-4-w64 against TF-FULL-4 | whether the transformer's advantage needs its width |
+| scaling | gap F3 − TF-FULL-4 at 1k, 10k, 100k | | the gap is **narrowing** if it shrinks by at least 0.05 between successive sizes, **widening** if it grows by at least 0.05, otherwise **constant** |
+
+- **The component with the largest Q-LM shortfall,** its contribution against the transformer's,
+  is named the next architectural question. Retrieval, transformation, representation and
+  decoding, and parallel breadth are the candidates.
+- **The interior against the start, and retrieval-eligible tokens against the rest,** say whether
+  a shortfall is in contextual retrieval specifically.
+
+## A persistent compression record
+
+`docs/results/compression-record.jsonl`, one JSON object per model and evaluation, appended,
+never rewritten. Fields:
+- **identity:** model id, architecture, arm, training sentences, seed, checkpoint or weights hash,
+  research commit;
+- **evaluation:** split, tokens, bits per word (summed and per token), bits per normalised byte,
+  and the position, frequency and retrieval-eligible breakdowns;
+- **cost:** parameters, serialised bytes, training seconds, device, peak memory, inference tokens
+  per second;
+- `provenance: "measured" | "historical"`. Earlier results are entered as historical, with their
+  source table, and are not re-scored.
+
+This experiment creates the record. It is the long-term measure across Q-LM generations. A
+dashboard is not built.
+
+## Order
+
+1. **Build confirm5** and record its range and hashes. It is not read.
+2. **Tools:** `HEADS` in `transformer/train.py`, and select-split-only scoring with per-token dumps
+   for both families. Each is qualified:
+   - each dump reproduces its model's total;
+   - `HEADS=4` reproduces the earlier 100k TF-FULL result within seed variation.
+3. **Q-LM:** F0 and F2 at 100k with the ML readout; the data ladder at 1k (and 10k where missing);
+   per-token dumps.
+4. **Transformers:** all arms × 3 sizes × 3 seeds, and the training-length control.
+5. **Analysis:** on the select split, per the readings above. The protocol is then frozen:
+   comparisons, thresholds and arm list.
+6. **Confirmation:** each arm read once on confirm5.
+
+## Not in scope
+
+- two-block composition, which stays on the roadmap;
+- retrospective routing credit, which is closed;
+- generation quality, which is measured later on the arms this identifies;
+- true bits per byte;
+- energy;
+- a dashboard.
