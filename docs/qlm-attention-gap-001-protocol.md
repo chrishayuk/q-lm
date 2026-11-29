@@ -127,3 +127,39 @@ categories instead.
 **Held in reserve, if the revised fits remain problematic:** feature-block normalisation (each
 input block scaled by a fixed constant, with its decoder rows inversely scaled, so capacity is
 unchanged), and a fresh readout initialisation as an independent control.
+
+## Addendum C: separating density, positivity and weighting; self and START (registered before any C run, after reviewing the main arms' select scores)
+
+**When it runs:** only after the main arms and addendum B report with intervals.
+
+**C1, weighting × candidate set.** Q-LM's own scores; the same refit, with the revision 1 warm start:
+
+| weighting | positive top-4 | all positive | all candidates |
+|---|---|---|---|
+| damped | K0 (5.4790) | CONTEXT-001 top-all, refit 5.4787 (reused) | — |
+| unit-sum | N-unit | **C-unit-allpos** (new) | not applicable |
+| softmax (τ = 0.0189) | **C-soft-top4** (new) | **C-soft-allpos** (new; control of the negatively scored candidates) | N-soft |
+
+**C2, self and START** (on N-soft, the best Q-LM-only arm). Dense softmax at the same τ, with the
+candidate set extended:
+
+| arm | earlier words | self (the current word) | START |
+|---|---|---|---|
+| N-soft (control) | yes | no | no |
+| C-self | yes | yes | no |
+| C-start | yes | no | yes |
+| C-both | yes | yes | yes |
+
+**Scores, fixed now, with no new parameters.** Q-LM's own bilinear score is
+s = (q_cur M) · k_node + bb[band(distance)], with distance = t − 1 − j for word j.
+- **Self (the current word, word t − 1):** distance 0, which falls in band 0, the band of the
+  immediately preceding word. Its value is the current word's own value row.
+- **START:** treated as a node just before word 0, at distance t. It uses START's own addressing
+  vector and value row.
+
+The current word stays in the base state as before. Self adds a *context-weighted* copy of its
+value to the read.
+
+**Readings:** against N-soft for C2, and against the matched cell of the table for C1, with the
+same rule. The engine needs a candidate-set option for self and START (a read slot for START, which
+is not a node of the sentence). That is built and tested before C runs.
