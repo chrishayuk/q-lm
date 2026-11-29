@@ -112,3 +112,18 @@ Each arm records its factor and whether it converged. An arm that hits the itera
 reported as unconverged and is not read.
 
 K0 stays the reused ROLE-001 refit (factor 1).
+
+**Refit outcome categories** (on review; the analysis is unchanged, and the outcomes are classified
+from each refit's recorded stop message):
+- **early stopping:** model selection on dev 0-999 ended the fit. This is selection, not
+  mathematical convergence.
+- **optimiser convergence:** L-BFGS-B reported CONVERGENCE.
+- **iteration-budget exhaustion:** the 300-iteration cap was reached. Such an arm is not read.
+- **numerical failure:** ABNORMAL termination, or non-finite values. Such an arm is not read.
+
+The scripts' `converged` field means only "not budget-exhausted". The write-up uses these four
+categories instead.
+
+**Held in reserve, if the revised fits remain problematic:** feature-block normalisation (each
+input block scaled by a fixed constant, with its decoder rows inversely scaled, so capacity is
+unchanged), and a fresh readout initialisation as an independent control.
