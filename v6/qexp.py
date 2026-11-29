@@ -100,16 +100,21 @@ class Exp:
         return m.evaluate(seqs)["bits"]
 
     def refit_readout(self, m, tag):
-        """FBLOCK's ML readout rule: L-BFGS-B on the training NLL from the current W (maxiter 300,
-        maxcor 20, no penalty), dev 0-999 every 10 iterations, best kept, stop after 30 without
-        improvement."""
-        t0 = time.time()
+        """FBLOCK's ML readout rule on a model's own states (see fit_linear)."""
         X, y = m.states(self.train)
         Xf, yf = m.states(self.fit)
-        X, Xf = np.ascontiguousarray(X), np.ascontiguousarray(Xf)
+        W, rec = self.fit_linear(X, y, Xf, yf, m.readout(), tag)
+        return m.with_readout(W), rec
+
+    def fit_linear(self, X, y, Xf, yf, W0, tag):
+        """FBLOCK's ML readout rule: L-BFGS-B on the training NLL from W0 (maxiter 300, maxcor 20,
+        no penalty), dev 0-999 every 10 iterations, best kept, stop after 30 without improvement.
+        X: N x D states, W0: (D + 1) x V1."""
+        t0 = time.time()
+        X, Xf = np.ascontiguousarray(X, dtype=np.float64), np.ascontiguousarray(Xf, dtype=np.float64)
         y, yf = np.array(y, dtype=np.int64), np.array(yf, dtype=np.int64)
-        W0 = m.readout()
         shape = W0.shape
+        assert shape[0] == X.shape[1] + 1
 
         def nll(w):
             f, g = qlm.linear_nll_grad(X, y, np.ascontiguousarray(w.reshape(shape)))
@@ -143,9 +148,9 @@ class Exp:
             stop = "early stopping (dev 0-999)"
         W = np.ascontiguousarray(best[1].reshape(shape))
         rec = {"dev_fit_start": float(hist[0].split()[-1]), "dev_fit_bits": best[0], "best_iter": best[2], "stop": stop, "trajectory": hist,
-               "seconds": time.time() - t0, "train_positions": len(y)}
-        self.log(f"  {tag} readout refit: dev 0-999 {hist[0].split()[-1]} -> {best[0]:.4f} (best at {best[2]}); {stop}; {time.time() - t0:.0f}s")
-        return m.with_readout(W), rec
+               "seconds": time.time() - t0, "train_positions": len(y), "inputs": X.shape[1]}
+        self.log(f"  {tag} readout refit ({X.shape[1]} inputs): dev 0-999 {hist[0].split()[-1]} -> {best[0]:.4f} (best at {best[2]}); {stop}; {time.time() - t0:.0f}s")
+        return W, rec
 
 
 def provenance(path_npy, base_id, **kw):
