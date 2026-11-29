@@ -333,7 +333,7 @@ routing learned with the memory in the computation, the readout frozen.
 
 Generation was written for every arm but is not judged; the arms failed on prediction.
 
-## T2 revision 1 (PROPOSED, not run; awaits approval)
+## T2 revision 1 (as proposed; superseded by the approved version below)
 
 1. **A fixed read budget.** Always the top 4 earlier nodes by learned relevance, with no
    threshold, so the number of reads equals T0's by construction. A separate arm keeps T0's
@@ -345,3 +345,137 @@ Generation was written for every arm but is not judged; the arms failed on predi
 4. **The same controls and thresholds:** shuffled credit with 3 seeds, at least 0.02 bits and
    more than 3× the control on the decision partition, one confirmation read.
 5. **Then T2 on F3** (memory in the computation) if it passes on F1.
+
+## T2 revision 1, approved with a correction (before any revision-1 code)
+
+**The correction.** Always reading the top 4 does not keep T0's read budget: T0 reads fewer than 4
+at some positions and nothing at others. So revision 1 keeps T0's routes' *shape* exactly and
+learns only *which nodes fill them*:
+
+1. **Matched slots.** At each position, T0's route gives a read count k (0-4) and its weights
+   a_1 ≥ … ≥ a_k. The learned relevance ranks the earlier nodes (no threshold); the top k fill the
+   k slots in rank order, at T0's weights. Read count, read mass and coverage equal T0's at every
+   position by construction; only the computational route changes. Positions T0 leaves empty stay
+   empty. The relevance scale is irrelevant (selection is by rank), so v0's rescaling is dropped.
+2. **Same-slot substitutions.** At each position, for each slot s (weight a_s, occupant o_s), every
+   candidate j that does not occupy another slot is measured in slot s:
+   u(s, j) = log p(y | slot s holds j), exact through the frozen readout (z' = z + W_r a_s (e_j − e_o)).
+   Each value is centred on the mean over that slot's candidates, so every comparison is between
+   nodes under the same intervention, at the same weight. No adds, no removals, no default weights.
+3. **Refit.** Relevance (M and the band bias) by weighted least squares to the centred values: a
+   (position, node) pair's target is the mean of its centred values over the slots it was measured
+   in, weighted by that count (identical to one row per same-slot comparison).
+4. **The same arms and thresholds.** T0; T2r1, 4 cycles; shuffled credit (the centred targets
+   permuted across pairs, with their weights kept on the features), 3 seeds. Pass: on the decision
+   partition after 4 cycles T2r1 beats T0 by at least 0.02 bits and by more than 3× the largest
+   shuffled gain. 10k first, with the qualification (the fast value against an explicit re-run of
+   the state, and cycle 0 reproducing T0's bits exactly).
+5. **A fresh confirmation set.** Dev 7000-8999 was used to diagnose v0, so revision 1 is
+   confirmed on **dev 9000-10999** (unread by any experiment so far), read once per arm at the
+   end. Dev 7000-8999 is not read again for T2.
+6. **Reported every cycle:** read count, mass and coverage (they must equal T0's), the share of
+   slots whose occupant differs from T0's, and the centred credit's spread.
+7. **Separately, not part of this pass:** an always-top-4 arm, with its own refitted baseline.
+   Not run in revision 1.
+8. **T2 on F3 is run regardless of the F1 outcome,** since under the maximum-likelihood readout
+   the transformation carries predictive information (F3 4.885 against F1 5.016 at 100k).
+
+**T3-lite: recorded as qualified at 100k** (the criterion above). Alternating optimisation stays
+the preferred optimiser for continuous parameters: it is better and cheaper. Measured
+interventions are kept for discrete computational decisions (routes, graph structure), where
+there is no gradient to follow.
+
+**Implementation notes (v6/t2r1.py; v0's v6/t2.py is unchanged):**
+- **F3.** A substituted read changes the transformation's input [e_cur; r]. So for every
+  candidate the frozen memory is re-run exactly, and the logits are recomputed through all three
+  readout blocks. Nothing is linearised.
+- **A disclosure about the fresh set.** The code smoke test (300-sentence readout, 60 fit
+  sentences, one shuffled cycle) ran `--confirm` once, so it read dev 9000-10999 with a
+  throwaway model. Its numbers (T0 6.1175) informed nothing, and nothing was changed after it.
+  No later smoke test reads that set.
+
+## T2 revision 1 on F1 at 10k: recorded outcome (fails the pre-registered pass)
+
+| arm | decision (cycle 0 5.7870) | select (5.4990) | confirmation, dev 9000-10999 (T0 5.8350) | slots changed from T0, cycle 4 |
+|---|---:|---:|---:|---:|
+| T2r1 | 5.7946 (−0.0076) | 5.5023 (−0.0033) | 5.8372 (−0.0022) | 57.1% |
+| shuffled credit, seed 1 | 5.8612 (−0.0742) | 5.5849 (−0.0859) | 5.9107 (−0.0757) | 81.1% |
+| shuffled credit, seed 2 | 5.8414 (−0.0544) | 5.5612 (−0.0621) | 5.8992 (−0.0642) | 81.5% |
+| shuffled credit, seed 3 | 5.8547 (−0.0677) | 5.5702 (−0.0712) | 5.9024 (−0.0673) | 81.5% |
+
+- **Qualified.** The same-slot fast value matches an explicit re-run of the state to 8.9e-15.
+  Cycle 0 reproduces T0 exactly: 5.7870 bits, no slot changed.
+- **The invariants hold in every cycle of every arm:** 2.337 reads per position, read mass
+  0.0445 and coverage 79.8%, all equal to T0's. The v0 collapse is gone, so any change is
+  routing alone.
+- **The pass fails.** T2r1 does not beat T0: it is 0.0076 bits worse on the decision partition
+  (+0.02 required). On the fresh confirmation set it is 0.0022 worse.
+- **The measured credit carries information.** With the same refit, shuffled targets cost
+  0.054-0.074 bits on the decision partition and 0.064-0.076 on confirmation. Measured targets
+  cost 0.008 and 0.002, in every seed and on both partitions. These are reductions in
+  degradation, and the shuffled arms change more slots (81% against 57%).
+- **The update procedure does not exploit it.**
+  - The refit relevance replaces 56% of T0's slot occupants at cycle 1 and stays there
+    (56-57% through cycle 4). Bits are flat after cycle 1: −0.0071, −0.0069, −0.0074, −0.0076.
+  - So one least-squares fit of the bilinear relevance to the centred same-slot values
+    reaches a different routing of about equal quality to T0's, but not a better one.
+  - The centred credit's scale does not change across cycles (mean |target| 0.092 nats,
+    within-slot spread 0.099).
+- **Against the outcome table** (written before the result): F1 falls under "beats shuffled
+  but not T0", a useful credit signal with an ineffective update procedure. The table's
+  verdict needs F3, which is still running.
+- Not diagnosed yet: whether the bilinear form cannot represent the measured preferences,
+  or whether single-slot values do not compose when the router changes several slots at once
+  (the interaction limitation noted before the run).
+
+Generation (1,000 sentences, `docs/stories/t2r1/t2r1-10k-topp1.0.txt`) is written but not
+judged, since the arm failed on prediction.
+
+## T2 revision 1 on F3 at 10k: recorded outcome (fails the pre-registered pass)
+
+| arm | decision (cycle 0 5.6472) | select (5.3451) | confirmation, dev 9000-10999 (T0 5.6725) | slots changed, cycle 4 |
+|---|---:|---:|---:|---:|
+| T2r1 | 5.6558 (−0.0085) | 5.3498 (−0.0047) | 5.6759 (−0.0033) | 61.7% |
+| shuffled credit, seed 1 | 5.7743 (−0.1270) | 5.4803 (−0.1352) | 5.7915 (−0.1189) | 81.2% |
+| shuffled credit, seed 2 | 5.7440 (−0.0967) | 5.4476 (−0.1025) | 5.7844 (−0.1119) | 80.9% |
+| shuffled credit, seed 3 | 5.7687 (−0.1214) | 5.4740 (−0.1289) | 5.7959 (−0.1233) | 82.1% |
+
+- **Qualified.** The same-slot value matches an explicit re-run, through the frozen memory, to
+  4.5e-12, inside the 1e-9 qualification threshold. That is the memory distances' rounding
+  floor measured in the engine parity (4.3e-12). Cycle 0 reproduces T0 exactly.
+- **Invariants:** read count, mass and coverage equal T0's in every cycle of every arm.
+- **The pass fails.** T2r1 does not beat T0: −0.0085 on the decision partition (+0.02 required)
+  and −0.0033 on the fresh confirmation set.
+- **Measured credit degrades much less than shuffled credit** in every seed: −0.0085 against
+  −0.097 to −0.127 on the decision partition, and −0.003 against −0.112 to −0.123 on confirmation.
+  These are reductions in degradation, not gains, and the shuffled arms change more slots (81%
+  against 62%), so the ratio is not a measure of how much better than chance the learning is.
+- **Routing matters more with the memory downstream.** Shuffled routes cost F3 0.10-0.13
+  bits, against 0.05-0.07 for F1. Credit measured through the nonlinear memory steers the
+  refit away from that damage (to −0.0085), but not past T0.
+- **At 10k with the maximum-likelihood readout, F3's T0 (5.6472) is 0.140 bits better than
+  F1's (5.7870):** the transformation's value at 10k.
+
+## T2 revision 1: verdict (F1 and F3): a failed qualification
+
+**Both arms beat shuffled credit, and neither beats T0.** The outcome table, written before the
+result, reads this as **a useful credit signal with an ineffective update procedure**.
+
+- **The credit signal is informative across stages.** Through F3's nonlinear memory, with no
+  backpropagation and the evaluator frozen, refits to the measured same-slot values degrade
+  the model far less than refits to shuffled values. They change fewer slots, so the
+  comparison is not matched on route change.
+- **The update does not convert it into a gain.** One least-squares refit of the bilinear
+  relevance to the centred values moves 56-62% of the slots to a routing of about equal quality
+  to T0's, and stays there. Cycles 2-4 add nothing.
+- **Untested explanations, for the next design (not run):**
+  1. **Representation.** A 17×17 bilinear form plus 4 band biases cannot express the measured
+     preferences. Test: the refit's fit to its own targets, and the ranking accuracy (does the
+     top-ranked node have the best measured value?) on held-out positions.
+  2. **Interaction.** Single-slot values do not compose when several slots change at once.
+     Test: replay the refit's actual multi-slot changes, and compare the sum of single-slot
+     predictions with the joint effect. The engine's `replay` measures this directly.
+  3. **The update rule.** Replace the global refit with accepting only the changes whose
+     replayed joint effect improves the fit partition (a direct discrete search), using the
+     relevance only to propose candidates.
+- **100k is not run:** the 10k pass failed.

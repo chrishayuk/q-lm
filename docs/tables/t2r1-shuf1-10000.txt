@@ -1,0 +1,15 @@
+FBLOCK F1: 10000 sentences, V 8525, d 32, embeddings data-ts/embed-10000-svd-32.npz
+attention fitted on 949466 (node, earlier node) pairs from 10000 sentences; band biases [0.0027, -0.0045, -0.0029, -0.0083]
+readout (gauss): D 64, 140582 training positions; 4s
+readout before the scalar fit: 14.3270 bits on development 0-999
+readout scalar fit stopped on: gradient; gradient per position 4.4e-13
+readout scalars (a, c) = (0.2192, 1.0160) after 7 Newton steps; fit bits 5.8110
+ML readout warm start: max |logit difference| from the Gaussian readout 3.7e-14; Gaussian readout on these training positions 5.3644 bits
+ML readout on 140582 training positions (10000 sentences): training bits 5.4044 (gauss start) -> 4.8587; development 0-999 bits 5.8110 -> 5.5004 (best at iteration 90); stopped: early stopping (development 0-999); trajectory 0: dev 5.8110; 10: dev 5.6407; 20: dev 5.5594; 30: dev 5.5270; 40: dev 5.5143; 50: dev 5.5024; 60: dev 5.5030; 70: dev 5.5023; 80: dev 5.5055; 90: dev 5.5004; 100: dev 5.5075; 110: dev 5.5128; 120: dev 5.5222; 1855s
+T2r1 shuffled-credit control seed 1: cycle 0 (F1 as fitted, matched slots = T0): decision 5.7870 bits, select 5.4990; reads per position 2.337, read mass 0.0445, coverage 79.8%, slots changed 0.0%
+cycle 1: 525615 (position, node) targets from 1447447 same-slot comparisons; the refit used them shuffled; centred credit: mean |target| 0.0924, within-slot spread 0.0993; reads 2.337 (T0 2.337), mass 0.0445 (T0 0.0445), coverage 79.8% (T0 79.8%), slots changed from T0 80.1%; decision 5.8537 (-0.0667), select 5.5617 (-0.0627); 166s
+cycle 2: 525615 (position, node) targets from 1447447 same-slot comparisons; the refit used them shuffled; centred credit: mean |target| 0.0945, within-slot spread 0.1064; reads 2.337 (T0 2.337), mass 0.0445 (T0 0.0445), coverage 79.8% (T0 79.8%), slots changed from T0 80.5%; decision 5.8592 (-0.0723), select 5.5896 (-0.0905); 305s
+cycle 3: 525615 (position, node) targets from 1447447 same-slot comparisons; the refit used them shuffled; centred credit: mean |target| 0.0950, within-slot spread 0.1076; reads 2.337 (T0 2.337), mass 0.0445 (T0 0.0445), coverage 79.8% (T0 79.8%), slots changed from T0 81.5%; decision 5.8680 (-0.0810), select 5.5911 (-0.0921); 443s
+cycle 4: 525615 (position, node) targets from 1447447 same-slot comparisons; the refit used them shuffled; centred credit: mean |target| 0.0943, within-slot spread 0.1065; reads 2.337 (T0 2.337), mass 0.0445 (T0 0.0445), coverage 79.8% (T0 79.8%), slots changed from T0 81.1%; decision 5.8612 (-0.0742), select 5.5849 (-0.0859); 568s
+T2r1 shuffled-credit control seed 1 total decision gain -0.0742 bits over 4 cycles
+CONFIRM (dev 9000-10999, fresh for revision 1, read once): T0 5.8350, this arm 5.9107 (-0.0757)

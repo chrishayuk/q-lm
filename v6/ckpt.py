@@ -1,0 +1,114 @@
+"""Immutable FBLOCK model checkpoints (shared with the qlm engine's `qlm-format` crate).
+
+A checkpoint is a directory, written once and never modified:
+
+    manifest.json   format, configuration, data identifiers, revisions, and per-array sha256
+    vocab.txt       the vocabulary in id order (token ids are line numbers)
+    arrays/*.npy    little-endian float64, C order (np.save)
+
+The checkpoint id is the sha256 of the manifest's canonical content (everything but `created`), so
+two checkpoints with the same id hold the same model. `load` verifies every array's hash.
+
+Arrays (V words; END = V, START = V + 1; V1 = V + 1 output classes):
+    ein   (V + 2, d)          input embeddings (END row zero, START the learned mean)
+    eq1   (V + 2, DQ + 1)     addressing vectors: the first DQ dimensions renormalised, then 1
+    a_map (d + 1, d)          the baseline map (fitting artefact; not used at inference)
+    m     (DQ + 1, DQ + 1)    bilinear relevance;  bb (4,) band biases (distances <=1, <=3, <=7, more)
+    keys  (K, 2d), vals (K, d), tau (1,)   the key-value memory (F2/F3 only)
+    w     (D + 1, V1)         the linear-softmax readout (last row the bias), D = d x blocks
+"""
+import hashlib, json, os, subprocess, time
+
+import numpy as np
+
+FORMAT, VERSION = "qlm-fblock-checkpoint", 1
+
+
+def _sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _canon(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"))
+
+
+def research_revision(repo):
+    try:
+        head = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        dirty = bool(subprocess.run(["git", "-C", repo, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip())
+        return {"commit": head, "dirty": dirty}
+    except OSError:
+        return {"commit": None, "dirty": None}
+
+
+def save(out, arrays, vocab, config, data, provenance):
+    """Write a new checkpoint directory; refuses to touch an existing one. Returns the checkpoint id."""
+    if os.path.exists(out):
+        raise FileExistsError(f"checkpoint {out} exists: checkpoints are immutable")
+    tmp = out + f".partial-{os.getpid()}"
+    os.makedirs(os.path.join(tmp, "arrays"))
+    meta = {}
+    for name, arr in arrays.items():
+        arr = np.ascontiguousarray(np.asarray(arr, dtype="<f8"))
+        p = os.path.join(tmp, "arrays", f"{name}.npy")
+        np.save(p, arr)
+        meta[name] = {"file": f"arrays/{name}.npy", "dtype": "<f8", "shape": list(arr.shape), "sha256": _sha(p)}
+    vp = os.path.join(tmp, "vocab.txt")
+    with open(vp, "w") as f:
+        f.write("\n".join(vocab) + "\n")
+    body = {"format": FORMAT, "format_version": VERSION, "config": config, "data": data, "provenance": provenance,
+            "vocab": {"file": "vocab.txt", "size": len(vocab), "sha256": _sha(vp)}, "arrays": meta}
+    cid = hashlib.sha256(_canon(body).encode()).hexdigest()
+    man = dict(body, checkpoint_id=cid, created=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    with open(os.path.join(tmp, "manifest.json"), "w") as f:
+        json.dump(man, f, indent=1, sort_keys=True)
+    for root, _, files in os.walk(tmp):
+        for fn in files:
+            os.chmod(os.path.join(root, fn), 0o444)
+    os.rename(tmp, out)
+    return cid
+
+
+def load(path, verify=True):
+    """(manifest, {name: array}, vocab). Verifies the format, every hash and the checkpoint id."""
+    with open(os.path.join(path, "manifest.json")) as f:
+        man = json.load(f)
+    if man.get("format") != FORMAT or man.get("format_version") != VERSION:
+        raise ValueError(f"{path}: not a {FORMAT} v{VERSION} checkpoint")
+    if verify:
+        body = {k: v for k, v in man.items() if k not in ("checkpoint_id", "created")}
+        if hashlib.sha256(_canon(body).encode()).hexdigest() != man["checkpoint_id"]:
+            raise ValueError(f"{path}: manifest does not match its checkpoint id")
+        for name, m in list(man["arrays"].items()) + [("vocab", man["vocab"])]:
+            if _sha(os.path.join(path, m["file"])) != m["sha256"]:
+                raise ValueError(f"{path}: {name} does not match its sha256")
+    arrays = {name: np.load(os.path.join(path, m["file"])) for name, m in man["arrays"].items()}
+    vocab = open(os.path.join(path, man["vocab"]["file"])).read().split("\n")[: man["vocab"]["size"]]
+    return man, arrays, vocab
+
+
+def from_fblock(G, out, argv, here):
+    """Checkpoint a fitted FBLOCK namespace (v6/fblock.py executed up to `t_learn`)."""
+    arm = G["ARM"]
+    arrays = {"ein": G["Ein"], "eq1": G["Eq1"], "a_map": G["A"], "m": G["M"], "bb": G["bb"]}
+    if G["USE_FFN"]:
+        arrays.update(keys=G["keys"], vals=G["vals"], tau=np.array([G["tau"]]))
+    if G["W_ml"] is None:
+        raise ValueError("only the maximum-likelihood readout is checkpointed (--readout ml)")
+    arrays["w"] = G["W_ml"]
+    d_dir = G["d_dir"]
+    import core  # the research repo's v2/core, already on sys.path via fblock
+    config = {"arm": arm, "d": int(G["d"]), "dq": int(G["DQ"]), "top": int(G["TOP"]), "bands": list(G["BANDS"]),
+              "kmem": int(G["KMEM"]) if G["USE_FFN"] else 0, "soft": int(G["SOFT"]), "readout": "ml",
+              "ml_sents": int(G["ML_SENTS"]), "fit_att": int(G["FIT_ATT"]), "use_att": bool(G["USE_ATT"]), "use_ffn": bool(G["USE_FFN"]),
+              "embed": {"path": G["EMB"], "sha256": _sha(G["EMB"])}}
+    data = {"dir": d_dir, "train_sentences": int(G["n"]), "train_sha256": _sha(os.path.join(d_dir, "train.txt")),
+            "dev_sha256": _sha(os.path.join(d_dir, "dev.txt")), "vocab_sha256": _sha(os.path.join(d_dir, "vocab.txt"))}
+    repo = os.path.dirname(here)
+    prov = {"producer": "v6/fblock.py", "argv": argv, "fblock_sha256": _sha(os.path.join(here, "fblock.py")),
+            "research_revision": research_revision(repo)}
+    return save(out, arrays, list(core.vocab), config, data, prov)
