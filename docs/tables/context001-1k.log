@@ -1,0 +1,17 @@
+=== CONTEXT-001 stage 1 (frozen) 1k; 1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7; engine /Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so
+top1      select 6.5629  dev0-999 6.2580  reads/pos 0.81 mass 0.028  by pos {"pos 0-1": 0.0, "pos 2-4": 0.88, "pos 5-9": 0.99, "pos 10+": 1.0}
+top4      select 6.5365  dev0-999 6.2331  reads/pos 2.51 mass 0.058  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 3.27, "pos 10+": 3.93}
+top8      select 6.5296  dev0-999 6.2250  reads/pos 3.49 mass 0.066  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 3.76, "pos 10+": 6.75}
+top16     select 6.5274  dev0-999 6.2225  reads/pos 3.84 mass 0.068  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 3.76, "pos 10+": 7.97}
+top-all   select 6.5272  dev0-999 6.2223  reads/pos 3.88 mass 0.068  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 3.76, "pos 10+": 8.09}
+window4   select 6.5441  dev0-999 6.2417  reads/pos 1.91 mass 0.038  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 2.6, "pos 10+": 2.6}
+window8   select 6.5306  dev0-999 6.2223  reads/pos 2.47 mass 0.053  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 3.27, "pos 10+": 3.77}
+window16  select 6.5342  dev0-999 6.2288  reads/pos 2.51 mass 0.058  by pos {"pos 0-1": 0.0, "pos 2-4": 1.34, "pos 5-9": 3.27, "pos 10+": 3.93}
+top1 - top4      +0.0263 [+0.0222, +0.0306] counts False  pos 0-1 +0.000 2-4 +0.007 5-9 +0.057 10+ +0.021
+top8 - top4      -0.0070 [-0.0086, -0.0054] counts False  pos 0-1 +0.000 2-4 +0.000 5-9 -0.003 10+ -0.021
+top16 - top4     -0.0092 [-0.0110, -0.0074] counts False  pos 0-1 +0.000 2-4 +0.000 5-9 -0.003 10+ -0.028
+top-all - top4   -0.0093 [-0.0112, -0.0076] counts False  pos 0-1 +0.000 2-4 +0.000 5-9 -0.003 10+ -0.029
+window4 - top4   +0.0076 [+0.0034, +0.0118] counts False  pos 0-1 +0.000 2-4 +0.000 5-9 +0.023 10+ -0.000
+window8 - top4   -0.0059 [-0.0087, -0.0033] counts False  pos 0-1 +0.000 2-4 +0.000 5-9 +0.000 10+ -0.020
+window16 - top4  -0.0024 [-0.0037, -0.0013] counts False  pos 0-1 +0.000 2-4 +0.000 5-9 +0.000 10+ -0.008
+written docs/tables/context001-1k.json

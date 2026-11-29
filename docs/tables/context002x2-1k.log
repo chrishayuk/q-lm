@@ -1,0 +1,26 @@
+=== CONTEXT-001 stage 2 / 2x2, 1k, part static, at 2026-11-29T19:10:48Z; 1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7
+refit configurations (protocol rule: top4, top16, top-all, and any within 0.05 dev bits of top4 frozen): ['top4', 'top16', 'top-all', 'top1', 'top8', 'window4', 'window8', 'window16']
+  top4 readout refit: dev 0-999 6.2331 -> 6.1530 (best at 20); early stopping (dev 0-999); 18s
+top4       frozen 6.5365  refit 6.4431  (dev 0-999 6.2331 -> 6.1530)  reads/pos 2.51 mass 0.058
+  top16 readout refit: dev 0-999 6.2225 -> 6.1595 (best at 20); early stopping (dev 0-999); 18s
+top16      frozen 6.5274  refit 6.4546  (dev 0-999 6.2225 -> 6.1595)  reads/pos 3.84 mass 0.068
+  top-all readout refit: dev 0-999 6.2223 -> 6.1563 (best at 20); early stopping (dev 0-999); 20s
+top-all    frozen 6.5272  refit 6.4517  (dev 0-999 6.2223 -> 6.1563)  reads/pos 3.88 mass 0.068
+  top1 readout refit: dev 0-999 6.2580 -> 6.1937 (best at 20); early stopping (dev 0-999); 18s
+top1       frozen 6.5629  refit 6.4818  (dev 0-999 6.2580 -> 6.1937)  reads/pos 0.81 mass 0.028
+  top8 readout refit: dev 0-999 6.2250 -> 6.1616 (best at 20); early stopping (dev 0-999); 18s
+top8       frozen 6.5296  refit 6.4528  (dev 0-999 6.2250 -> 6.1616)  reads/pos 3.49 mass 0.066
+  window4 readout refit: dev 0-999 6.2417 -> 6.1765 (best at 20); early stopping (dev 0-999); 16s
+window4    frozen 6.5441  refit 6.4683  (dev 0-999 6.2417 -> 6.1765)  reads/pos 1.91 mass 0.038
+  window8 readout refit: dev 0-999 6.2223 -> 6.1653 (best at 20); early stopping (dev 0-999); 16s
+window8    frozen 6.5306  refit 6.4626  (dev 0-999 6.2223 -> 6.1653)  reads/pos 2.47 mass 0.053
+  window16 readout refit: dev 0-999 6.2288 -> 6.1647 (best at 20); early stopping (dev 0-999); 20s
+window16   frozen 6.5342  refit 6.4593  (dev 0-999 6.2288 -> 6.1647)  reads/pos 2.51 mass 0.058
+top16 - top4 (refit)     +0.0115 [+0.0079, +0.0149] counts False  pos 5-9 +0.021 10+ -0.021
+top-all - top4 (refit)   +0.0086 [+0.0048, +0.0121] counts False  pos 5-9 +0.020 10+ -0.019
+top1 - top4 (refit)      +0.0387 [+0.0330, +0.0450] counts False  pos 5-9 +0.053 10+ +0.028
+top8 - top4 (refit)      +0.0097 [+0.0066, +0.0130] counts False  pos 5-9 +0.017 10+ -0.024
+window4 - top4 (refit)   +0.0252 [+0.0193, +0.0314] counts False  pos 5-9 +0.037 10+ +0.005
+window8 - top4 (refit)   +0.0195 [+0.0144, +0.0247] counts False  pos 5-9 +0.024 10+ +0.005
+window16 - top4 (refit)  +0.0162 [+0.0133, +0.0192] counts False  pos 5-9 +0.018 10+ +0.014
+written docs/tables/context002x2-1k.json
