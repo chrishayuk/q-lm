@@ -159,3 +159,28 @@ least 0.05 bits, and more than 3 times the random control's largest gain across 
 - **Thresholds** are numerical and fixed here, before any run.
 - **The learning curve is the experiment.** Several cycles are required; one improvement is
   not success.
+
+## Revision 2 (during the T3-lite run, after its first three cycles at 10k)
+
+- **Exploratory.** The two-cycle check before the controlled run is reported as exploratory,
+  separately from the controlled five-cycle result.
+- **Matched compute.** The comparison with alternating optimisation is reported on compute as
+  well as cycles: row-softmax evaluations and wall time.
+- **A declared arm: alternating optimisation with early stopping.**
+  - It stops at the cycle with the best decision-partition loss, and that checkpoint is read
+    once on the confirmation set (dev 7000-8999).
+  - T3-lite's arm is likewise read at its best decision-partition checkpoint, beside its cycle-5
+    read.
+  - This is declared before those reads.
+- **The 10k strict criterion fails.** Decision-partition bits did not fall in every cycle
+  (cycle 3 is flat, +0.0002). The negative result is kept, and the gain over the starting model
+  is reported separately.
+- **The 100k run changes data and dimension together** (64 dimensions against 32), so it does
+  not isolate data from capacity. Stated.
+- **Next investigations, not changes to this run:**
+  - adaptive step size per feature (grow it on repeated same-direction successes, shrink it on
+    alternation, freeze when nothing helps);
+  - split a feature when its contexts want conflicting moves;
+  - create a feature on persistent failures.
+
+  These use the same intervention evidence.
