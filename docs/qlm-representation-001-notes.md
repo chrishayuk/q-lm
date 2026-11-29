@@ -200,3 +200,19 @@ normalisation dominates learning cost, it must stay exactly normalised.
   reference optimum, and computational work.
 
 First show that walking the graph learns useful representations; then make it efficient.
+
+**A correction to the cache (must hold in any implementation):**
+- Chunking only bounds memory. Every optimisation step aggregates the objective, gradient and
+  Hessian over all of a row's consumers, across every chunk, before updating the row.
+- Optimising chunk by chunk would be a different algorithm (stochastic block updates), and would
+  no longer reach the convex reference optimum.
+
+**The three questions REPRESENTATION-001 answers separately:**
+1. **Better representations?** Held-out prediction beyond the SVD embeddings, frozen and refitted
+   downstream.
+2. **Learned correctly?** Graph-walk row optimisation reaches the joint reference optimum, to a
+   stated tolerance.
+3. **Learned efficiently?** Explicit dependencies reduce the computational work against the joint
+   solve and plain coordinate order.
+
+These notes are closed until QLM-BLOCK-PARITY-001 reports.
