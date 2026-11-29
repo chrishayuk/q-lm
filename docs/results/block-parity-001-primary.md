@@ -5,7 +5,7 @@
 - the select split, dev 1000-2999, 25,865 tokens, in bits per word.
 
 **Outputs:**
-- analysis: `runs/parity/analysis-primary.json`;
+- analysis: `runs/parity/analysis-primary.json`, copied to `docs/tables/parity-analysis-primary.json`;
 - 40 entries appended to `docs/results/compression-record.jsonl`.
 
 **Data:**
