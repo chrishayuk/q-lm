@@ -267,3 +267,70 @@ shortfall, the immediate next experiment is Q-LM with multiple attention heads.
   index the training parquet.
 - confirm5's exclusion of 239 duplicated stories is therefore conservative. It is kept, as
   pre-registered.
+
+## Paused (before any substantive result): a qualification phase first
+
+**What stopped it.**
+- Two of the first four new checkpoints failed in-process qualification against the engine:
+  - F2 at 1k: 1,700 memory-key mismatches, worst log-probability difference 3.7e-10;
+  - F3 at 1k: 388 memory-key mismatches, worst 7.9e-13.
+  - Routes matched in both. Select bits agreed to six decimals.
+- **The cause is the memory, not tolerance:**
+  - k-means returns duplicate keys: F2 1k has 924 distinct of 1,024, in 31 duplicate groups, 17
+    of them with conflicting values; F3 1k has 1,003 distinct, 7 groups, 4 conflicting.
+  - Keys are left unused: 458 used at F2 1k, 945 at F3 1k, 974 at F3 10k, 954 at F3 100k. Their
+    values are shrunk to 0.
+  - The temperature degenerates to its guard (F2 1k: tau ≈ 1e-6).
+  - Exact distance ties follow. The reference breaks them by numpy's default argsort order,
+    the engine by key index.
+  - Duplicate keys with different values are an addressing ambiguity, not only a parity
+    problem.
+
+**Preserved:**
+- both failed qualifications, as recorded (`docs/tables/ckpt-fblock-F2-1k.txt`, `-F3-1k.txt`);
+- the completed checkpoints: F0-F3 at 1k, and the earlier F1-10k, F3-10k and F3-100k;
+- three transformer L0 runs at 1k;
+- the logs of interrupted runs.
+
+Nothing from the paused run is analysed.
+
+**The qualification phase (a gate; the experiment does not resume until its report is
+reviewed):**
+1. **Memory semantics, version 2** (a semantic change, versioned, not a tolerance
+   adjustment), proposed for review:
+   - keys deduplicated exactly, and unused keys removed, after k-means. K_eff is recorded, so no
+     two keys can collide or carry conflicting values;
+   - distances computed directly as Σ(u − k)², not by the cancelling expansion. The reference and
+     the engine use the same form;
+   - ties broken by key index in fitting (the states the readout is fitted on) and in inference,
+     in both implementations;
+   - the temperature: the median positive nearest-key distance, with a floor stated relative to
+     the key spread. The guard is not left to decide.
+   - Version 1 stays the default in `v6/fblock.py`, so every earlier result reproduces.
+     Checkpoints record `memory_semantics`, and the engine refuses a checkpoint whose version
+     it does not implement.
+2. **Engine contract tests for the edge cases:** identical keys, conflicting values, empty
+   clusters, equal distances, tiny temperatures.
+3. **Qualification:**
+   - F0-F3 at 1k and at 10k, under version 2;
+   - for each, a per-token comparison of version 1 against version 2 (bits and memory outputs);
+   - 100k execution verified.
+4. **The harness:**
+   - `EVAL=select` skips the deep and deep-seen sets;
+   - the analysis admits a comparison only with all expected arms and seeds, and fails loudly
+     otherwise;
+   - component shortfalls get their own story-bootstrap interval (a difference of differences);
+   - compression-record entries are validated for every required field (cost, exposure,
+     budgets, precision, engine revision) before appending;
+   - confirm5 scoring is verified to drop the 3,065 excluded sentences;
+   - recorded, not changed: the transformer trains with PAD and the start token in its softmax
+     but evaluates without them.
+5. **Scheduling:** transformer throughput at 1, 2 and 3 concurrent MPS jobs against sequential,
+   and the CPU fits' interference with them, so the full run uses a measured concurrency.
+6. **One end-to-end comparison:** F0-F3 against all transformer arms at 1k, 3 seeds, through the
+   complete analysis pipeline. It is a pipeline check, not reported as a result.
+7. **The report,** then a dated protocol revision (version 2 memory and its refits), then the
+   full run. Models fitted with version 1 memory are historical measurements.
+
+**A later direction (recorded, not in this experiment):** memory capacity that learns its own
+structure, creating, merging, splitting and removing keys as the evidence requires.
