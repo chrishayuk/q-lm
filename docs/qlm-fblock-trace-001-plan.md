@@ -773,3 +773,65 @@ against T0 (F1 5.7870, F3 5.6472).
   candidate's position, band), backing off to B, against C.
 - It tests whether the memory's discrete state carries the context that the linear features
   could not use.
+
+## T2 diagnostic D5b: discrete computational state as an addressing key (before any code)
+
+**The question.** Does the memory's discrete state carry routing information that linear
+features of the state could not use? The state is the key the frozen T0 pass selected.
+- **Scope:** F3 at 10k (F1 has no memory). Same data, partitions, shrinkage (k = 5), tie rule,
+  metrics and routing (ranked and replace-only) as D5. No confirmation set is read.
+- **mk(p):** the memory's nearest key at position p in the T0 pass. It is available before the
+  prediction at t for p ≤ t.
+- **The candidate's state:** mk(j + 1), the memory key at the position where node j was the
+  current node (j + 1 ≤ t − 1).
+
+**Arms, as shrunk tables with backoff:**
+- **G:** (mk(t), candidate token, band), backing off band → (candidate, band) → B → G. It is
+  the current state plus the candidate's identity.
+- **H:** (mk(t), mk(j + 1), band), backing off band → (mk(j + 1), band) → H. It is state against
+  state, with no token identity.
+- **Reference:** C, the previous-token table, D5's best routing arm.
+
+**Reading (fixed now).** As D5:
+- an arm predicts useful routing if its top-1 is at least 1.5× chance and its routing beats T0
+  by at least 0.01 bits;
+- discrete state adds information beyond tokens if G beats C by at least 0.1 in top-1 ×
+  chance, or by at least 0.01 bits of routing gain.
+
+A negative result rules out these two keys only. HMM roles, lexical plus embedding addressing,
+pairwise ranking objectives and selective replacement remain untested.
+
+## T2 diagnostic D5b: recorded outcome (F3 10k; dev 3000-4999; no confirmation set read)
+
+| arm | key coverage | top-1 ×chance | Spearman | regret (nats) | R² held out | gain, ranked / replace-only |
+|---|---:|---:|---:|---:|---:|---:|
+| C (reference; reproduces D5 exactly) | 33% | 1.24 | 0.073 | 0.0884 | 0.167 | +0.0016 / +0.0031 |
+| G (mk(t), candidate, band) | 64% | 1.26 | 0.086 | 0.0874 | 0.187 | +0.0013 / +0.0020 |
+| H (mk(t), mk(j + 1), band) | 49% | 1.21 | 0.074 | 0.0895 | **0.198** | −0.0026 / −0.0016 |
+
+**Against the fixed rules:**
+- **Neither arm predicts useful routing:** top-1 is at most 1.26× chance, and no routing gain
+  reaches 0.01.
+- **Discrete state does not add routing information beyond tokens:** G over C is +0.02 in
+  top-1 × chance (0.1 required), and routes no better.
+
+**The pattern, now in three diagnostics** (D2, D5, D5b): richer information raises the
+explained variance of the measured utility, but not the choice.
+- The variance explained rises from 0.029 (M_p) to 0.054 (full-width), 0.114 (memory
+  state, linear), 0.167 (token tables) and 0.198 (memory key against memory key).
+- Top-1 stays at 1.2-1.4× chance throughout, and T0's own M0 remains the best ranker (1.39).
+- **So the predictable part of the utility is mostly which candidates are generally good or
+  bad, across many positions. The best candidate at a given position is mostly
+  target-specific.** Fitting to utility magnitudes optimises the predictable part. Choosing
+  the first-ranked node needs the rest.
+
+**What is not yet separated:** whether these keys lack the information, or the estimates are
+too sparse to use it (coverage 33-64%).
+
+**Next, a diagnostic (designed, not run):** D5c, an information bound per key.
+- For B, C, G and H, route dev 3000-4999 with per-key means computed on dev 3000-4999 itself.
+  That is in-sample, so it is an upper bound for any router that uses only that key, with
+  estimation error removed.
+- If even that bound gains little, the key lacks the information, whatever the estimator.
+- If it gains substantially, the information is there and sparsity is the limit, which would
+  favour more data, smoothing, or pairwise ranking objectives.

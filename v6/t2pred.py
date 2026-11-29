@@ -24,6 +24,7 @@ ap.add_argument("dir")
 ap.add_argument("n", type=int)
 ap.add_argument("--fit-sents", type=int, default=5000)
 ap.add_argument("--k", type=float, default=5.0)
+ap.add_argument("--arms", default="")  # default: D5's arms; D5b: C,G,H (F3)
 args = ap.parse_args()
 log = lambda *a: print(*a, flush=True)
 t00 = time.time()
@@ -60,7 +61,8 @@ def t0_pass(seqs):
         o = m.run(s)
         cur = np.r_[START, s[:-1]]
         cs = np.cumsum(Ein[cur], axis=0)  # cs[p] = sum of e(cur) for positions 0..p (tokens before p+1)
-        out.append({"states": o["states"], "routes": o["routes"], "logp": o["logp"], "cs": cs})
+        mk = np.array([k[0] for k in o["memory_keys"]]) if "memory_keys" in o else None  # the nearest memory key per position
+        out.append({"states": o["states"], "routes": o["routes"], "logp": o["logp"], "cs": cs, "mk": mk})
     return out
 
 
@@ -150,11 +152,19 @@ def bil_scores(arm, coef, PASS, seqs, s, p, j):
     return np.concatenate([bil_feats(arm, PASS, seqs, s[a:b], p[a:b], j[a:b]) @ coef for a, b in chunks(len(s))]) if len(s) else np.zeros(0)
 
 
-def table_keys(seqs, s, p, j):
+def table_keys(seqs, s, p, j, PASS=None):
     cur, prev, cand = toks(seqs, s, p, j)
     bd = band(p - 1 - j).astype(np.int64)
     kB = (cur.astype(np.int64) * V2 + cand) * 4 + bd
-    return {"band": bd, "cb": cand.astype(np.int64) * 4 + bd, "B": kB, "C": ((prev.astype(np.int64) * V2 + cur) * V2 + cand) * 4 + bd}
+    out = {"band": bd, "cb": cand.astype(np.int64) * 4 + bd, "B": kB, "C": ((prev.astype(np.int64) * V2 + cur) * V2 + cand) * 4 + bd}
+    if PASS is not None and PASS[0]["mk"] is not None:
+        K = 4096
+        mkt = np.array([PASS[ss]["mk"][pp] for ss, pp in zip(s, p)], dtype=np.int64)
+        mkc = np.array([PASS[ss]["mk"][jj + 1] for ss, jj in zip(s, j)], dtype=np.int64)
+        out["G"] = (mkt * V2 + cand) * 4 + bd
+        out["Hc"] = mkc * 4 + bd
+        out["H"] = (mkt * K + mkc) * 4 + bd
+    return out
 
 
 class Table:
@@ -173,7 +183,7 @@ class Table:
 
 def table_scores(kind, fitk, y, w, qk, kshr):
     """kind B: band -> (cand, band) -> B; kind C: ... -> B -> C. Returns scores, full-key coverage."""
-    chain = ["band", "cb", "B"] + (["C"] if kind == "C" else [])
+    chain = {"B": ["band", "cb", "B"], "C": ["band", "cb", "B", "C"], "G": ["band", "cb", "B", "G"], "H": ["band", "Hc", "H"]}[kind]
     est = np.zeros(len(qk["band"]))
     hit = None
     for lvl in chain:
@@ -188,7 +198,7 @@ hs, hp, hj, hy, hw = centred(swd)
 lo, hi = groups(swd)
 rs, rp, rj = swd["sent"], swd["pos"], swd["node"]  # sweep rows (held out)
 m0_rows = m_scores(M0, bb0, DEC, rs, rp, rj)
-fitk = table_keys(FIT, fs, fp, fj)
+fitk = table_keys(FIT, fs, fp, fj, P_FIT)
 
 # M_p (T2r1's cycle-1 refit) from the same targets
 coefA1 = None
@@ -284,7 +294,7 @@ res = {"arm": cfg["arm"], "checkpoint_id": man["checkpoint_id"], "t0_bits": e0["
        "chance_top1": float(np.mean([1.0 / (b - a) for a, b in zip(lo, hi) if b - a >= 2])), "arms": {}}
 log(f"T0 {e0['bits']:.4f} bits; {len(fy)} fit targets; held-out slots {res['held_out_slots']}, chance top-1 {res['chance_top1']:.3f}")
 
-arms = ["A0", "A1", "A2", "B", "C", "D", "E"] + (["F"] if HAS_MEM else [])
+arms = args.arms.split(",") if args.arms else ["A0", "A1", "A2", "B", "C", "D", "E"] + (["F"] if HAS_MEM else [])
 for arm in arms:
     t = time.time()
     info = {}
@@ -292,10 +302,10 @@ for arm in arms:
         rows, pairs, hold = m0_rows, m0_pairs, m_scores(M0, bb0, DEC, hs, hp, hj)
     elif arm == "A1":
         rows, pairs, hold = m_scores(Mp, bbp, DEC, rs, rp, rj), m_scores(Mp, bbp, DEC, ps_, pp_, pj_), m_scores(Mp, bbp, DEC, hs, hp, hj)
-    elif arm in ("B", "C"):
-        rows, hit_r = table_scores(arm, fitk, fy, fw, table_keys(DEC, rs, rp, rj), args.k)
-        pairs, _ = table_scores(arm, fitk, fy, fw, table_keys(DEC, ps_, pp_, pj_), args.k)
-        hold, _ = table_scores(arm, fitk, fy, fw, table_keys(DEC, hs, hp, hj), args.k)
+    elif arm in ("B", "C", "G", "H"):
+        rows, hit_r = table_scores(arm, fitk, fy, fw, table_keys(DEC, rs, rp, rj, P_DEC), args.k)
+        pairs, _ = table_scores(arm, fitk, fy, fw, table_keys(DEC, ps_, pp_, pj_, P_DEC), args.k)
+        hold, _ = table_scores(arm, fitk, fy, fw, table_keys(DEC, hs, hp, hj, P_DEC), args.k)
         info["coverage_full_key"] = float(hit_r.mean())
     else:
         coef = fit_bilinear(arm, fs, fp, fj, fy, fw)
