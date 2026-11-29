@@ -198,3 +198,40 @@ readout refit after learned values is C's first round, in the corrected order.
     internally matched.
   - Any later comparison involving a readout refit needs a matched refit control: stage C's K2,
     and the 2×2.
+
+## Revision 2: REP-001D, shared corrections over learned classes (drafted before REP-001A reports; runs after it and STRUCTURE-001)
+
+**Why.** With independent token rows at 1k, the walk lowers training F but worsens held-out loss
+(λ = 1: select +0.205). A stronger anchor reduces the damage without helping. Sharing learning
+across tokens is the alternative: the principle behind the lexical classes that made S0 and S2
+strong.
+
+**What.** For a token j in learned class c(j): v_j = e_j + u_c(j).
+- The classes are S0's own: `v2/core.learn`, 256 classes, learned from train-N only. Unseen words
+  form one class; END and START get their own rows.
+- Routes and readout stay frozen, so F is affine in U and convex, and the same graph walk learns U.
+  The engine's `ReadGraph::build_mapped` aggregates reads by class, and keeps the model's own
+  values as a fixed part of each read.
+
+| arm | value | question |
+|---|---|---|
+| K0 | e_j | baseline |
+| R6-lam1, R6-lam10 | e_j + u_c(j) (class system seed 1) | do shared class corrections generalise? |
+| R6-perm | the same, at R6's chosen λ, over a random class map with the same class sizes | is it the learned classes, or any sharing? |
+| R7 | R6 chosen, then δ_j at λ = 10, anchored at e_j + u_c(j) | do token corrections help on top? |
+| R8 | e_j + Σ_s u^s_c_s(j) over the four class systems (seeds 1-4), one block pass each in seed order | do multiple class systems help? |
+
+**Stopping, choices and reporting:**
+- the stopping rule is as in revision 1 (8 sweeps, or 1e-5 relative);
+- R6's λ is chosen on dev 0-999, ties to the larger;
+- the readout stays frozen throughout, so the comparison is internally matched;
+- select is printed only after every choice;
+- breakdowns, story-bootstrap contrasts against K0, and R6 chosen − R6-perm are reported.
+
+**Readings:**
+- **Class-shared corrections help:** R6 chosen − K0 counts, negative.
+- **The learned classes matter:** R6 chosen − R6-perm also counts, negative.
+- R7 and R8 are read against R6 chosen.
+
+**First at 1k.** It runs at 10k only if 1k shows a counting improvement, or a trajectory that is
+still improving on dev 0-999 at the sweep limit.
