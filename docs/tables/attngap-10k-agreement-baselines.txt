@@ -1,0 +1,3 @@
+band 2-4: positions 5961; recency (4 most recent): top-1 agree 0.738, TF mass covered 1.000 | random 4: top-1 agree 0.616, mass 1.000
+band 5-9: positions 8410; recency (4 most recent): top-1 agree 0.358, TF mass covered 0.779 | random 4: top-1 agree 0.183, mass 0.727
+band 10+: positions 7494; recency (4 most recent): top-1 agree 0.280, TF mass covered 0.458 | random 4: top-1 agree 0.083, mass 0.331

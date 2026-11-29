@@ -1,0 +1,31 @@
+=== ATTENTION-GAP-001 10k at 2026-11-29T20:18:41Z; 131f10f6d7ea894742ded8beffe1e88238e0223f2558ce8f480d515340c8e4cf; TF attention qualified gap 1.1e-05
+tau (pooled within-position sd of Q-LM candidate scores, train): 0.0189; score quantiles (centred) 0.01:-0.049 0.1:-0.022 0.5:-0.000 0.9:+0.023 0.99:+0.048
+  band 0-1  n  4000: TF mass START 0.580 self 0.420 candidates 0.000 (entropy 0.00 bits) | Q-LM reads 0.00 mass 0.000 | top-1 agree 0.000, TF candidate mass on Q-LM's nodes 0.000
+  band 2-4  n  5961: TF mass START 0.131 self 0.543 candidates 0.326 (entropy 0.63 bits) | Q-LM reads 1.26 mass 0.024 | top-1 agree 0.531, TF candidate mass on Q-LM's nodes 0.669
+  band 5-9  n  8410: TF mass START 0.102 self 0.420 candidates 0.478 (entropy 1.97 bits) | Q-LM reads 3.11 mass 0.056 | top-1 agree 0.195, TF candidate mass on Q-LM's nodes 0.573
+  band 10+  n  7494: TF mass START 0.058 self 0.353 candidates 0.588 (entropy 2.96 bits) | Q-LM reads 3.88 mass 0.078 | top-1 agree 0.115, TF candidate mass on Q-LM's nodes 0.356
+  N-unit readout refit (64 inputs): dev 0-999 69.8075 -> 8.1151 (best at 300); STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT; 757s
+N-unit     dev 0-999 8.1151  select 8.0957
+=== ATTENTION-GAP-001 10k at 2026-11-29T20:32:08Z; 131f10f6d7ea894742ded8beffe1e88238e0223f2558ce8f480d515340c8e4cf; TF attention qualified gap 1.1e-05
+tau (pooled within-position sd of Q-LM candidate scores, train): 0.0189; score quantiles (centred) 0.01:-0.049 0.1:-0.022 0.5:-0.000 0.9:+0.023 0.99:+0.048
+  band 0-1  n  4000: TF mass START 0.580 self 0.420 candidates 0.000 (entropy 0.00 bits) | Q-LM reads 0.00 mass 0.000 | top-1 agree 0.000, TF candidate mass on Q-LM's nodes 0.000
+  band 2-4  n  5961: TF mass START 0.131 self 0.543 candidates 0.326 (entropy 0.63 bits) | Q-LM reads 1.26 mass 0.024 | top-1 agree 0.531, TF candidate mass on Q-LM's nodes 0.669
+  band 5-9  n  8410: TF mass START 0.102 self 0.420 candidates 0.478 (entropy 1.97 bits) | Q-LM reads 3.11 mass 0.056 | top-1 agree 0.195, TF candidate mass on Q-LM's nodes 0.573
+  band 10+  n  7494: TF mass START 0.058 self 0.353 candidates 0.588 (entropy 2.96 bits) | Q-LM reads 3.88 mass 0.078 | top-1 agree 0.115, TF candidate mass on Q-LM's nodes 0.356
+  N-unit readout refit (64 inputs): dev 0-999 5.5273 -> 5.3801 (best at 50); early stopping (dev 0-999); 143s
+N-unit     dev 0-999 5.3801  select 5.3959
+  N-soft readout refit (64 inputs): dev 0-999 5.5231 -> 5.3402 (best at 50); early stopping (dev 0-999); 143s
+N-soft     dev 0-999 5.3402  select 5.3595
+  U-tf readout refit (64 inputs): dev 0-999 5.5394 -> 5.3182 (best at 80); early stopping (dev 0-999); 188s
+U-tf       dev 0-999 5.3182  select 5.3418
+  U-tf-unit readout refit (64 inputs): dev 0-999 5.5694 -> 5.3054 (best at 60); early stopping (dev 0-999); 161s
+U-tf-unit  dev 0-999 5.3054  select 5.3223
+  U-tf-top4 readout refit (64 inputs): dev 0-999 5.5606 -> 5.3317 (best at 80); early stopping (dev 0-999); 226s
+U-tf-top4  dev 0-999 5.3317  select 5.3506
+N-unit - K0        -0.0831 [-0.0944, -0.0721] counts True  pos 0-1=-0.053 pos 2-4=-0.206 pos 5-9=-0.086 pos 10+=+0.002 retrieval-eligible=-0.078 not eligible=-0.083
+N-soft - K0        -0.1195 [-0.1325, -0.1068] counts True  pos 0-1=-0.044 pos 2-4=-0.280 pos 5-9=-0.108 pos 10+=-0.045 retrieval-eligible=-0.069 not eligible=-0.123
+U-tf - K0          -0.1372 [-0.1576, -0.1174] counts True  pos 0-1=-0.048 pos 2-4=-0.310 pos 5-9=-0.099 pos 10+=-0.090 retrieval-eligible=-0.050 not eligible=-0.143
+U-tf-unit - K0     -0.1566 [-0.1755, -0.1384] counts True  pos 0-1=-0.047 pos 2-4=-0.294 pos 5-9=-0.151 pos 10+=-0.113 retrieval-eligible=-0.096 not eligible=-0.160
+U-tf-top4 - K0     -0.1284 [-0.1462, -0.1104] counts True  pos 0-1=-0.043 pos 2-4=-0.314 pos 5-9=-0.104 pos 10+=-0.054 retrieval-eligible=-0.070 not eligible=-0.132
+U-tf-top4 - U-tf   +0.0088 [+0.0005, +0.0166] counts False  pos 0-1=+0.004 pos 2-4=-0.004 pos 5-9=-0.004 pos 10+=+0.036 retrieval-eligible=-0.019 not eligible=+0.011
+written docs/tables/attngap-10k.json
