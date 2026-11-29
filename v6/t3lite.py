@@ -45,6 +45,8 @@ EMB = take("--embed")
 CYCLES = int(take("--cycles", "5"))
 DELTA = float(take("--delta", "0.1"))
 SEED = take("--random")
+READOUT_ONLY = "--readout-only" in args  # control: no embedding moves, the same refits
+args = [a for a in args if a != "--readout-only"]
 ALT = "--alternating" in args  # control: ordinary alternating optimisation (embeddings by L-BFGS with the readout frozen)
 args = [a for a in args if a != "--alternating"]
 ACCEPT = take("--accept")
@@ -161,7 +163,9 @@ for cyc in range(1, CYCLES + 1):
     En = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
     newE = Ein.copy()
     accepted = []
-    if SEED is None and not ALT:
+    if READOUT_ONLY:
+        pass
+    elif SEED is None and not ALT:
         Wd = W[:-1]  # d x V1
         for i, a in enumerate(rows):
             if a == START:
