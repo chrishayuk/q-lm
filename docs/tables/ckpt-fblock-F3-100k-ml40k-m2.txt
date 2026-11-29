@@ -6,3 +6,24 @@ readout before the scalar fit: 45.3636 bits on development 0-999
 readout scalar fit stopped on: gradient; gradient per position 1.0e-11
 readout scalars (a, c) = (0.0845, 0.9729) after 9 Newton steps; fit bits 5.7693
 ML readout warm start: max |logit difference| from the Gaussian readout 7.5e-14; Gaussian readout on these training positions 6.1032 bits
+ML readout on 519417 training positions (40000 sentences): training bits 6.0424 (gauss start) -> 4.6596; development 0-999 bits 5.7693 -> 4.8344 (best at iteration 270); stopped: early stopping (development 0-999); trajectory 0: dev 5.7693; 10: dev 5.3818; 20: dev 5.1869; 30: dev 5.0918; 40: dev 5.0343; 50: dev 4.9686; 60: dev 4.9383; 70: dev 4.9108; 80: dev 4.8932; 90: dev 4.8847; 100: dev 4.8786; 110: dev 4.8664; 120: dev 4.8658; 130: dev 4.8607; 140: dev 4.8590; 150: dev 4.8582; 160: dev 4.8486; 170: dev 4.8429; 180: dev 4.8414; 190: dev 4.8400; 200: dev 4.8437; 210: dev 4.8394; 220: dev 4.8397; 230: dev 4.8377; 240: dev 4.8381; 250: dev 4.8369; 260: dev 4.8378; 270: dev 4.8344; 280: dev 4.8389; 290: dev 4.8388; 300: dev 4.8423; 19551s
+checkpoint ckpt/fblock-F3-100k-ml40k-m2: id 7bb1192e5cee59b0d29a368da2580a43194940e79b99ec6d467903ccaa4f066d
+ENGINE QUALIFICATION {"checkpoint_id": "7bb1192e5cee59b0d29a368da2580a43194940e79b99ec6d467903ccaa4f066d", "sentences": 300, "mismatches": {"routes": 0, "memory_keys": 0}, "worst_relative": {"state": 8.305856002976952e-15, "logp": 1.3031242751537775e-13, "memory_weight": 1.1987633108390128e-13}, "reference_floor_memory_logits": 0.0, "tolerance": 1e-12, "select_bits_reference": 4.75043255961374, "select_bits_engine": 4.750432559613738, "seconds": {"engine_load": 0.0525202751159668, "select_reference": 5.722155809402466, "select_engine": 0.694288969039917}, "memory_semantics": 2, "result": "QUALIFIED"}
+    21071.62 real     18844.54 user      2629.36 sys
+          6347079680  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              728006  page reclaims
+                  31  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   7  voluntary context switches
+             6874208  involuntary context switches
+     136090874857569  instructions retired
+      40692526884377  cycles elapsed
+          4593455304  peak memory footprint

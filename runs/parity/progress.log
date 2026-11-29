@@ -9,3 +9,6 @@ ckpt/fblock-F1-100k: 25865 tokens, 5.016343 bits (engine evaluation 5.016343; ga
 ckpt/fblock-F2-100k-m2: 25865 tokens, 5.173415 bits (engine evaluation 5.173415; gap 6.2e-15) -> runs/parity/fblock-F2-100k-m2.tok.npy
 ckpt/fblock-F3-100k-m2: 25865 tokens, 4.876598 bits (engine evaluation 4.876598; gap 2.7e-15) -> runs/parity/fblock-F3-100k-m2.tok.npy
 ckpt/fblock-F3-100k-w32-m2: 25865 tokens, 4.923843 bits (engine evaluation 4.923843; gap 1.2e-14) -> runs/parity/fblock-F3-100k-w32-m2.tok.npy
+transformer jobs finished at 2026-11-29T18:48:41Z: 90 dumps
+ckpt/fblock-F3-100k-ml40k-m2: 25865 tokens, 4.750433 bits (engine evaluation 4.750433; gap 9.8e-15) -> runs/parity/fblock-F3-100k-ml40k-m2.tok.npy
+all dumps at 2026-11-29T21:41:57Z; ready for the frozen analysis (step 5); confirm5 stays sealed
