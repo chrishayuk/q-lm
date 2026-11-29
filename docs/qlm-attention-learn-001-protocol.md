@@ -76,3 +76,10 @@ A difference counts if its 95% story-bootstrap interval excludes 0 and its size 
 
 **Not in scope:** changing the addressing vectors, the values, or the candidate set; multiple
 channels; 100k. confirm5 stays sealed.
+
+**Note (before any learning run):** U's checkpoint `ckpt/fblock-F1-10k-att-uniform` scores 5.337068
+on select. ATTENTION-GAP-001's E-uniform recorded 5.337069, with a per-token gap of up to 7.8e-6.
+- The cause is summation order, not semantics. E-uniform's explicit Python routes and the engine's
+  native uniform weighting give states identical to 1.7e-16, and L-BFGS amplifies that difference
+  in the refit's path.
+- U's control scores are the checkpoint's own, 5.337068.
