@@ -47,7 +47,11 @@ GEN = int(_take("--generate", "0"))     # after fitting, sample this many sequen
 GEN_TOPP = [float(x) for x in _take("--gen-top-p", "1.0,0.9").split(",")]
 GEN_OUT = _take("--gen-out", "")
 WEIGHTS = _take("--weights", "")       # score (and generate) with saved weights: no fit positions, no fit
-MIXT = _take("--mixture-temp", "")     # the control: the EM mixture tempered, p^(1/T); "match:H" fits T to mean entropy H
+MIXT = _take("--mixture-temp", "")
+TOKDUMP = _take("--tokdump", "")       # STRUCTURE-001: save per-token bits (select split, corpus order, END included) to this .npy
+NODIAG = "--no-diag" in _a             # skip the entropy, calibration and mixture diagnostics (scores unchanged)
+if NODIAG:
+    _a.remove("--no-diag")     # the control: the EM mixture tempered, p^(1/T); "match:H" fits T to mean entropy H
 sys.argv = [os.path.join(here, "..", "v2", "generate.py")] + _a
 src = open(os.path.join(here, "..", "v2", "generate.py")).read()
 cut = src.index("if CHECK:\n    # Parity")
@@ -187,6 +191,7 @@ if not DENSE:
     tot_ll, n, by = 0.0, 0, {}
     ent_dec, ent_mix, n_mix, ent_dec_s = 0.0, 0.0, 0, 0.0  # ent_dec_s: the decoder on the mixture's sample positions
     te = time.time()
+    tok_bits = []
     for i in range(1000, 3000):
         if i % 100 == 99:
             RUN.status(stage="signed decoder: scoring the select split", sentences=i - 999, of=2000,
@@ -198,6 +203,15 @@ if not DENSE:
         for t, y in enumerate(ids):
             pv = dist_at(ids[:t], bucket(t))
             lp = math.log(max(pv[y], 1e-300))
+            tok_bits.append(-lp / math.log(2))
+            if NODIAG:
+                tot_ll += -lp / math.log(2)
+                k = "0-1" if t < 2 else "2-4" if t <= 4 else "5+"
+                e = by.setdefault(k, [0.0, 0])
+                e[0] += -lp / math.log(2)
+                e[1] += 1
+                n += 1
+                continue
             h_dec = float(-(pv * np.log2(np.maximum(pv, 1e-300))).sum())
             top = int(np.argmax(pv))
             cb = min(int(pv[top] * 10), 9)
@@ -215,6 +229,10 @@ if not DENSE:
             e[0] += -lp / math.log(2)
             e[1] += 1
             n += 1
+    if TOKDUMP:
+        np.save(TOKDUMP, np.array(tok_bits))
+        assert abs(np.mean(tok_bits) - tot_ll / n) < 1e-9
+        print(f"per-token bits saved: {TOKDUMP} ({len(tok_bits)} tokens, mean {np.mean(tok_bits):.6f})")
     RUN.event("select split scored", tokens=n, bits=round(tot_ll / n, 4), entropy_bits=round(ent_dec / n, 4), **{f"bits {k}": round(v[0] / v[1], 4) for k, v in by.items()})
     print(f"output entropy (mean bits), on the same {n_mix} positions (development 1000-1299): decoder {ent_dec_s / max(n_mix, 1):.4f}, "
           f"the components' mixture {ent_mix / max(n_mix, 1):.4f}; decoder over all {n} positions {ent_dec / n:.4f}")
