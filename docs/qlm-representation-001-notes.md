@@ -67,3 +67,47 @@ Learning by executing the graph, walking the dependencies a prediction used, try
 representations, replaying what they affect, and keeping changes that improve aggregate held-out
 loss. Later, also discovering, merging, splitting and removing features and memory entries. No
 claim is made that this scales; the runtime now makes it testable.
+
+## Reverse dependency indexing for graph-walk learning (research direction, added before any protocol)
+
+**The index.** For each representation row (for example `apple.value`), keep the training contexts
+that consume it, each with the read weight through which it contributes:
+`apple.value → (context 182, position 7, α 0.012), (context 729, position 3, α 0.004), ...`
+Learning a row then visits only its consumers, never the whole corpus. In the engine this is
+the reverse of the trace (forward execution, then reverse dependency traversal), alongside
+replay.
+
+**F1, with addressing, routes and readout frozen:**
+- the logits at a position that reads token j are z_t = b_t + c_tj W_R v_j, where c_tj is the
+  sum of the read weights of every slot holding token j (a token can occur at several earlier
+  nodes) and b_t holds everything else;
+- **the objective is convex in v_j, and jointly convex in the whole value table,** because every
+  position's logits are affine in all value rows together: cross-entropy of a linear model;
+- so row-by-row graph walks are block-coordinate descent on a jointly convex objective, with a
+  global optimum, and the joint problem can also be solved directly as a check;
+- **convexity is lost** if the readout's read projection W_R is learned at the same time (a
+  bilinear term), and in F3 through the memory's nearest-key selection;
+- **convexity does not guarantee a finite or unique unregularised minimiser,** nor a closed form.
+  The objective carries an explicit L2 penalty toward the starting embedding (the SVD row), with
+  stated convergence criteria (a gradient-norm and objective-change threshold per row).
+
+**Comparisons for the protocol, when drafted:**
+- local convex optimisation of value rows;
+- counterfactual candidate search over the same rows (proposals evaluated by replay);
+- alternating value and readout optimisation (refit W after each value pass).
+
+Each is measured by held-out prediction gain against the frozen and refitted baselines, and by
+the actual computational work: positions visited, logit evaluations, wall time.
+
+**Seen as an architecture:** this is block-coordinate optimisation organised by explicit graph
+dependencies, with a suitable learner per object:
+- convex fitting for values and the decoder;
+- estimation and refinement for memory values;
+- clustering and structural refinement for memory keys;
+- graph exploration for query and key tables and for topology.
+
+The research question is what the explicit graph makes efficient. Incremental learning from
+new observations (update only the rows whose consumers changed) is a later consequence, not a
+claim.
+
+These remain notes until QLM-BLOCK-PARITY-001 reports.
