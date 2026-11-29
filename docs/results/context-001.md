@@ -70,7 +70,8 @@ select from 6.5365 to 6.4431 at 1k (−0.093) and from 5.4990 to 5.4790 at 10k (
   40k-readout sensitivity control.
 
 **Not run:** the learned-value cells of the 2×2 (L4, LA).
-- The 2×2 asked whether better representations make more reads useful. REP-001A's independent
-  value tables made held-out loss worse at both λ, and more reads add nothing with static values,
-  so the cells had nothing to test.
-- They are recorded here as not run, with this reason. They are not dropped silently.
+- The 2×2 asked whether better representations make more reads useful. They were deferred
+  because REP-001A's independent value tables made held-out loss worse at both λ.
+- Deferring is a priority call, not a result. A negative main effect of learned values does not
+  rule out an interaction with read capacity, so **the interaction remains unknown**.
+- It can be run with any value table that helps on its own (for example from REP-001D or ROLE-001).
