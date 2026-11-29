@@ -1,6 +1,6 @@
 # QLM-ATTENTION-LEARN-003: query-dependent band attention
 
-**Status:** frozen 2026-11-30 ~00:15Z, before any run.
+**Status:** frozen 2026-11-29, committed 23:46:37Z, before any run. The first launch failed at setup on an unpacking error, before any fit.
 
 **Background:** ATTENTION-LEARN-002 (`docs/results/attention-learn-002.md`).
 - At 10k on select, four learned distance biases (P) score 5.2766, recovering 85% of the

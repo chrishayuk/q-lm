@@ -168,7 +168,7 @@ for _ in range(3):
     e.log(f"gradient check: directional {float(_g @ _u):+.8e} vs finite difference {_fd:+.8e}")
     assert abs(_fd - _g @ _u) <= 1e-5 * max(1.0, abs(_fd)), "gradient check failed"
 m0 = qlm.BlockModel("ckpt/fblock-F1-10k")
-M0, bb0 = m0.relevance()
+M0, bb0, _ = m0.relevance()
 TAU = json.load(open("docs/tables/attngap-10k-d.json"))["sweep"]["2tau0"]["tau"]
 NP = Q1 * Q1 + 4 + 4 * Q1
 START_ARMS = {
