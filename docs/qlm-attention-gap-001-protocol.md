@@ -163,3 +163,27 @@ value to the read.
 **Readings:** against N-soft for C2, and against the matched cell of the table for C1, with the
 same rule. The engine needs a candidate-set option for self and START (a read slot for START, which
 is not a node of the sentence). That is built and tested before C runs.
+
+## Addendum D: score scale (registered before any C result; runs after C)
+
+N-soft is dense softmax over Q-LM's own scores at τ0 = 0.0189. Addendum D tests whether the
+dynamic range matters.
+
+- **The sweep:** τ ∈ {τ0/4, τ0/2, 2τ0, 4τ0}. N-soft itself is the τ0 point.
+- **Arms:** each with the same refit and the revision 1 warm start.
+- **The choice:** τ is chosen on dev 0-999, ties to τ0.
+- **On select:** only the chosen τ is scored on select, against N-soft. The rest of the curve is
+  reported on dev 0-999 only.
+- **Self / START:** if C2 shows that self or START counts, the sweep uses that candidate set, and
+  its control is that C2 arm instead of N-soft.
+
+**Reading:** the chosen τ minus τ0, with the same rule. If τ0 stays best, or the difference does not
+count, the fixed rule is adequate.
+
+**Later, in order, not yet designed:**
+1. content-dependent distance scoring (position interacting with content, not an additive band
+   bias);
+2. key and query capacity;
+3. independent channels at matched total width (Vaswani et al., Table 3: diversity against
+   capacity);
+4. predictive utility as the addressing objective.
