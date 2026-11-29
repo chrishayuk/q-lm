@@ -197,3 +197,10 @@ count, the fixed rule is adequate.
 - **START is not a candidate at position 0.** There the current node is START itself and there are
   no words. This differs from a transformer, where the first position attends to the start token,
   and is a deliberately scoped choice.
+
+**Addendum D refinements** (before any C or D result):
+- **If more than one C2 candidate set counts against N-soft,** D uses the one with the best dev
+  0-999 bits; ties go to the set with fewer additions.
+- **A D result that does not count shows adequacy only over the tested range** (τ0/4 to 4τ0).
+- **C starts only if B wrote a valid results file:** `docs/tables/attngap-10k-b.json`, newer than
+  B's launch, with all three arms and their contrasts.
