@@ -1,0 +1,21 @@
+=== REP-001A revision 1, 1k, at 2026-11-29T19:09:46Z; 1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7; engine /Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so
+read graph: {'positions': 14124, 'reads': 35133, 'rows_read': 1075, 'max_consumers': 2136, 'classes': 23}, 0.0s
+K0: select 6.5365, dev 0-999 6.2331
+  R3-lam1 sweep 1: F/pos 3.6803 bits (rel decrease 7.9e-02); dev 0-999 6.4204; select 6.7396; rows conv 1004 stalled 47 at-budget 24 max|g| 4.0e-03; 95s
+  R3-lam1 sweep 2: F/pos 3.6618 bits (rel decrease 5.0e-03); dev 0-999 6.4198; select 6.7393; rows conv 1013 stalled 46 at-budget 16 max|g| 2.5e-04; 139s
+  R3-lam1 sweep 3: F/pos 3.6604 bits (rel decrease 3.7e-04); dev 0-999 6.4237; select 6.7405; rows conv 1007 stalled 55 at-budget 13 max|g| 7.7e-05; 195s
+  R3-lam1 sweep 4: F/pos 3.6602 bits (rel decrease 6.2e-05); dev 0-999 6.4263; select 6.7411; rows conv 1017 stalled 50 at-budget 8 max|g| 5.4e-05; 230s
+  R3-lam1 sweep 5: F/pos 3.6601 bits (rel decrease 1.5e-05); dev 0-999 6.4280; select 6.7415; rows conv 999 stalled 68 at-budget 8 max|g| 1.7e-05; 261s
+  R3-lam1 sweep 6: F/pos 3.6601 bits (rel decrease 4.6e-06); dev 0-999 6.4288; select 6.7417; rows conv 1003 stalled 67 at-budget 5 max|g| 2.9e-05; 299s
+  R3-lam10 sweep 1: F/pos 3.8831 bits (rel decrease 2.9e-02); dev 0-999 6.2796; select 6.5881; rows conv 988 stalled 86 at-budget 1 max|g| 2.4e-05; 221s
+  R3-lam10 sweep 2: F/pos 3.8802 bits (rel decrease 7.5e-04); dev 0-999 6.2776; select 6.5843; rows conv 987 stalled 88 at-budget 0 max|g| 1.9e-05; 253s
+  R3-lam10 sweep 3: F/pos 3.8801 bits (rel decrease 2.0e-05); dev 0-999 6.2781; select 6.5842; rows conv 981 stalled 94 at-budget 0 max|g| 1.9e-05; 268s
+  R3-lam10 sweep 4: F/pos 3.8801 bits (rel decrease 2.5e-06); dev 0-999 6.2783; select 6.5843; rows conv 990 stalled 85 at-budget 0 max|g| 9.9e-06; 252s
+chosen on dev 0-999: R3-lam10
+REF: F 37986.0865 vs walk 37986.1110 (rel +6.46e-07); {'decrease': 1152.0930279797321, 'steps': 32, 'evals': 76, 'grad_norm': 0.00026903055341028837, 'status': 'Stalled', 'positions': 1073424, 'products': 2146848, 'updates': 0, 'hessians': 0}; walk reached the joint optimum (within 1e-5); select 6.5843
+R3-lam1 - K0     +0.2052 [+0.1834, +0.2284] counts True  pos 0-1=+0.000 pos 2-4=+0.006 pos 5-9=+0.166 pos 10+=+0.518 freq top50=+0.201 freq 51-500=+0.188 freq rarer=+0.397 freq END=+0.014 retrieval-eligible=+0.299 not eligible=+0.199
+R3-lam10 - K0    +0.0478 [+0.0388, +0.0576] counts False  pos 0-1=+0.000 pos 2-4=-0.017 pos 5-9=+0.018 pos 10+=+0.158 freq top50=+0.037 freq 51-500=+0.042 freq rarer=+0.133 freq END=+0.017 retrieval-eligible=+0.017 not eligible=+0.050
+REF - K0         +0.0478 [+0.0388, +0.0576] counts False  pos 0-1=+0.000 pos 2-4=-0.017 pos 5-9=+0.019 pos 10+=+0.158 freq top50=+0.037 freq 51-500=+0.042 freq rarer=+0.133 freq END=+0.017 retrieval-eligible=+0.017 not eligible=+0.050
+K1 - K0          +0.0015 [+0.0002, +0.0029] counts False  pos 0-1=+0.000 pos 2-4=+0.001 pos 5-9=+0.003 pos 10+=+0.001 freq top50=+0.001 freq 51-500=+0.002 freq rarer=+0.005 freq END=+0.001 retrieval-eligible=+0.012 not eligible=+0.001
+token-specific: True; |dV| by consumers {"1-9": {"rows": 616, "mean_dV": 0.07444906131076486, "mean_v0": 1.0}, "10-99": {"rows": 394, "mean_dV": 0.22321369558180953, "mean_v0": 1.0}, "100-999": {"rows": 62, "mean_dV": 0.6441154336744997, "mean_v0": 1.0}, "1000+": {"rows": 3, "mean_dV": 1.0170307143986477, "mean_v0": 1.0}}
+written docs/tables/rep001-1k.json

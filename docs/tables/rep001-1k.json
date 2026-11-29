@@ -1,0 +1,470 @@
+{
+ "size": "1k",
+ "checkpoint": "1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7",
+ "graph": {
+  "positions": 14124,
+  "reads": 35133,
+  "rows_read": 1075,
+  "max_consumers": 2136,
+  "classes": 23
+ },
+ "walk_settings": {
+  "method": "lbfgs",
+  "tol": 1e-06,
+  "max_steps": 30,
+  "memory": 8,
+  "cache_mb": 1024.0
+ },
+ "max_sweeps": 8,
+ "sweep_rtol": 1e-05,
+ "K0": {
+  "select": {
+   "bits": 6.536533716123758,
+   "pos 0-1": 6.700659325432072,
+   "pos 2-4": 6.707852510990185,
+   "pos 5-9": 6.734128205138221,
+   "pos 10+": 6.090910093753376,
+   "freq top50": 4.232410487699378,
+   "freq 51-500": 8.86511510213428,
+   "freq rarer": 16.34248624500717,
+   "freq END": 0.2003278571076902,
+   "retrieval-eligible": 4.5280788879607385,
+   "not eligible": 6.661144673065302
+  },
+  "dev_fit_bits": 6.23307514389376
+ },
+ "walks": {
+  "R3-lam1": {
+   "lambda": 1.0,
+   "F": 35832.724710710754,
+   "trajectory": [
+    {
+     "sweep": 1,
+     "F": 36030.64712749733,
+     "train_bits_per_pos_incl_penalty": 3.680348055144475,
+     "rel_decrease": 0.07939900182276814,
+     "dev_fit_bits": 6.420437971700375,
+     "select_bits": 6.739623867405924,
+     "rows": 1075,
+     "converged": 1004,
+     "stalled": 47,
+     "at_budget": 24,
+     "max_grad_norm": 0.004023711441294215,
+     "seconds": 94.60979509353638
+    },
+    {
+     "sweep": 2,
+     "F": 35848.77462809256,
+     "train_bits_per_pos_incl_penalty": 3.661770700785558,
+     "rel_decrease": 0.005047716705203851,
+     "dev_fit_bits": 6.41979527582034,
+     "select_bits": 6.739342096775076,
+     "rows": 1075,
+     "converged": 1013,
+     "stalled": 46,
+     "at_budget": 16,
+     "max_grad_norm": 0.0002535794069880323,
+     "seconds": 139.3992440700531
+    },
+    {
+     "sweep": 3,
+     "F": 35835.67011016828,
+     "train_bits_per_pos_incl_penalty": 3.660432140673508,
+     "rel_decrease": 0.00036554995422381813,
+     "dev_fit_bits": 6.423656096383344,
+     "select_bits": 6.740505994230359,
+     "rows": 1075,
+     "converged": 1007,
+     "stalled": 55,
+     "at_budget": 13,
+     "max_grad_norm": 7.682816960383948e-05,
+     "seconds": 195.38245701789856
+    },
+    {
+     "sweep": 4,
+     "F": 35833.434605510425,
+     "train_bits_per_pos_incl_penalty": 3.6602037951988713,
+     "rel_decrease": 6.23821084126447e-05,
+     "dev_fit_bits": 6.426331957336832,
+     "select_bits": 6.741106315233811,
+     "rows": 1075,
+     "converged": 1017,
+     "stalled": 50,
+     "at_budget": 8,
+     "max_grad_norm": 5.4058281662275836e-05,
+     "seconds": 229.53684496879578
+    },
+    {
+     "sweep": 5,
+     "F": 35832.88884861837,
+     "train_bits_per_pos_incl_penalty": 3.6601480488974203,
+     "rel_decrease": 1.5230381850413908e-05,
+     "dev_fit_bits": 6.427957727610459,
+     "select_bits": 6.741501960885024,
+     "rows": 1075,
+     "converged": 999,
+     "stalled": 68,
+     "at_budget": 8,
+     "max_grad_norm": 1.720535086628351e-05,
+     "seconds": 260.97219920158386
+    },
+    {
+     "sweep": 6,
+     "F": 35832.724710710754,
+     "train_bits_per_pos_incl_penalty": 3.66013128304176,
+     "rel_decrease": 4.580649590120572e-06,
+     "dev_fit_bits": 6.428838540422936,
+     "select_bits": 6.741730072589468,
+     "rows": 1075,
+     "converged": 1003,
+     "stalled": 67,
+     "at_budget": 5,
+     "max_grad_norm": 2.8718582406917325e-05,
+     "seconds": 299.0952157974243
+    }
+   ],
+   "work": {
+    "positions": 11953555,
+    "products": 17324839,
+    "updates": 11854687,
+    "hessians": 0,
+    "evals": 132206
+   },
+   "seconds": 1218.9977748394012,
+   "table": {
+    "file": "runs/rep001/1k/R3-lam1.npy",
+    "sha256": "2f0a2630884a22b1b4cd00b01bbcfb6c46ffcaa99e5f104246a47b48780eb1b1",
+    "base_checkpoint": "1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7",
+    "research_revision": "59c4e3f5daf2a3722415cab6b4c9b1b62173a789",
+    "engine_revision": "a8bce7ccadb88592e51a7d45ce608d7643a5f6fa",
+    "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+    "kind": "value table",
+    "method": "graph walk (row L-BFGS sweeps)",
+    "lam": 1.0,
+    "sweeps": 6,
+    "train_sha256": "dfe3cf63187d1816717534bcf1d2df1e3c4a2b7437ed250bc19be1465ba189cc"
+   },
+   "dev_fit_bits": 6.428838540422936,
+   "select": {
+    "bits": 6.741730072589466,
+    "pos 0-1": 6.700659325432072,
+    "pos 2-4": 6.713421747989672,
+    "pos 5-9": 6.89984085053454,
+    "pos 10+": 6.608732643853265,
+    "freq top50": 4.433502226557213,
+    "freq 51-500": 9.053277908462322,
+    "freq rarer": 16.739515431602797,
+    "freq END": 0.2140780299618056,
+    "retrieval-eligible": 4.8268458989777265,
+    "not eligible": 6.860535607053102
+   },
+   "read_stats": {
+    "reads": 2.5136671177266576,
+    "mass": 0.05830833706678898,
+    "by_group": {
+     "pos 0-1": {
+      "reads": 0.0,
+      "mass": 0.0
+     },
+     "pos 2-4": {
+      "reads": 1.3445730582117095,
+      "mass": 0.031821825726064866
+     },
+     "pos 5-9": {
+      "reads": 3.272651605231867,
+      "mass": 0.06989705935177862
+     },
+     "pos 10+": {
+      "reads": 3.933546837469976,
+      "mass": 0.09749412409006754
+     }
+    }
+   }
+  },
+  "R3-lam10": {
+   "lambda": 10.0,
+   "F": 37986.11103766929,
+   "trajectory": [
+    {
+     "sweep": 1,
+     "F": 38015.6239498935,
+     "train_bits_per_pos_incl_penalty": 3.8831033806861415,
+     "rel_decrease": 0.028681854345780404,
+     "dev_fit_bits": 6.279582142880802,
+     "select_bits": 6.588114422051972,
+     "rows": 1075,
+     "converged": 988,
+     "stalled": 86,
+     "at_budget": 1,
+     "max_grad_norm": 2.4304190658819935e-05,
+     "seconds": 221.451189994812
+    },
+    {
+     "sweep": 2,
+     "F": 37986.970702072795,
+     "train_bits_per_pos_incl_penalty": 3.880176596592663,
+     "rel_decrease": 0.0007537229392439966,
+     "dev_fit_bits": 6.277590983156825,
+     "select_bits": 6.5843457350305234,
+     "rows": 1075,
+     "converged": 987,
+     "stalled": 88,
+     "at_budget": 0,
+     "max_grad_norm": 1.8544258051942046e-05,
+     "seconds": 252.90379691123962
+    },
+    {
+     "sweep": 3,
+     "F": 37986.206256257065,
+     "train_bits_per_pos_incl_penalty": 3.8800985123256435,
+     "rel_decrease": 2.0123895156726166e-05,
+     "dev_fit_bits": 6.278071358787795,
+     "select_bits": 6.584247652154031,
+     "rows": 1075,
+     "converged": 981,
+     "stalled": 94,
+     "at_budget": 0,
+     "max_grad_norm": 1.9039646095598553e-05,
+     "seconds": 267.6878068447113
+    },
+    {
+     "sweep": 4,
+     "F": 37986.11103766929,
+     "train_bits_per_pos_incl_penalty": 3.880088786229326,
+     "rel_decrease": 2.506662211370607e-06,
+     "dev_fit_bits": 6.278279120158992,
+     "select_bits": 6.5843196129588195,
+     "rows": 1075,
+     "converged": 990,
+     "stalled": 85,
+     "at_budget": 0,
+     "max_grad_norm": 9.935920306235691e-06,
+     "seconds": 252.29899406433105
+    }
+   ],
+   "work": {
+    "positions": 7467641,
+    "products": 11928794,
+    "updates": 7397021,
+    "hessians": 0,
+    "evals": 96265
+   },
+   "seconds": 994.3437037467957,
+   "table": {
+    "file": "runs/rep001/1k/R3-lam10.npy",
+    "sha256": "14a6f154157c4d1bd1ae87220b71cd9a3465c678786df2b2531f4aa4bece2173",
+    "base_checkpoint": "1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7",
+    "research_revision": "7264b870a9fc18d9df876bfab68d3fb36259cd50",
+    "engine_revision": "ddcc60497b0ede802bf73746d416b7a503d75bd5",
+    "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+    "kind": "value table",
+    "method": "graph walk (row L-BFGS sweeps)",
+    "lam": 10.0,
+    "sweeps": 4,
+    "train_sha256": "dfe3cf63187d1816717534bcf1d2df1e3c4a2b7437ed250bc19be1465ba189cc"
+   },
+   "dev_fit_bits": 6.278279120158992,
+   "select": {
+    "bits": 6.584319612958821,
+    "pos 0-1": 6.700659325432072,
+    "pos 2-4": 6.690426149134271,
+    "pos 5-9": 6.7525680160031545,
+    "pos 10+": 6.249007499049333,
+    "freq top50": 4.269586466126313,
+    "freq 51-500": 8.907552983831057,
+    "freq rarer": 16.475299877000122,
+    "freq END": 0.21694752810533144,
+    "retrieval-eligible": 4.545488088968631,
+    "not eligible": 6.710815237199158
+   },
+   "read_stats": {
+    "reads": 2.5136671177266576,
+    "mass": 0.05830833706678898,
+    "by_group": {
+     "pos 0-1": {
+      "reads": 0.0,
+      "mass": 0.0
+     },
+     "pos 2-4": {
+      "reads": 1.3445730582117095,
+      "mass": 0.031821825726064866
+     },
+     "pos 5-9": {
+      "reads": 3.272651605231867,
+      "mass": 0.06989705935177862
+     },
+     "pos 10+": {
+      "reads": 3.933546837469976,
+      "mass": 0.09749412409006754
+     }
+    }
+   }
+  }
+ },
+ "chosen": "R3-lam10",
+ "REF": {
+  "F": 37986.08648609548,
+  "walk_F": 37986.11103766929,
+  "rel_gap": 6.463306983487228e-07,
+  "reference_converged": true,
+  "verdict": "walk reached the joint optimum (within 1e-5)",
+  "max_abs_dV": 0.010329957205831186,
+  "seconds": 59.22077798843384,
+  "decrease": 1152.0930279797321,
+  "steps": 32,
+  "evals": 76,
+  "grad_norm": 0.00026903055341028837,
+  "status": "Stalled",
+  "positions": 1073424,
+  "products": 2146848,
+  "updates": 0,
+  "hessians": 0,
+  "table": {
+   "file": "runs/rep001/1k/REF.npy",
+   "sha256": "42910467bed64f5dd0fd704997748cac9da696e4c47a70d07ddca55716dc2165",
+   "base_checkpoint": "1ea10037990bb11a5efdea57630f3385819a7603bd575010841e4ab9ff4082b7",
+   "research_revision": "13454582cb1a9e9d0152ded3f2c2f0dc79171419",
+   "engine_revision": "ddcc60497b0ede802bf73746d416b7a503d75bd5",
+   "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+   "kind": "value table",
+   "method": "joint L-BFGS",
+   "lam": 10.0
+  },
+  "select": {
+   "bits": 6.584347661980832,
+   "pos 0-1": 6.700659325432072,
+   "pos 2-4": 6.69048824952448,
+   "pos 5-9": 6.752668779446744,
+   "pos 10+": 6.24894183144427,
+   "freq top50": 4.269657630333013,
+   "freq 51-500": 8.907518645531201,
+   "freq rarer": 16.475278659490872,
+   "freq END": 0.2169642190411852,
+   "retrieval-eligible": 4.545355201594319,
+   "not eligible": 6.710853271229581
+  },
+  "dev_fit_bits": 6.278218875089107
+ },
+ "K1": {
+  "select": {
+   "bits": 6.538009845699212,
+   "pos 0-1": 6.700659325432072,
+   "pos 2-4": 6.709209963278827,
+   "pos 5-9": 6.736854107346216,
+   "pos 10+": 6.091865989244072,
+   "freq top50": 4.2330391650150805,
+   "freq 51-500": 8.867192381897459,
+   "freq rarer": 16.347116201424726,
+   "freq END": 0.2010251024338508,
+   "retrieval-eligible": 4.539781742539715,
+   "not eligible": 6.661986303934984
+  },
+  "moved_rows": 1075
+ },
+ "delta_norm_by_consumers": {
+  "1-9": {
+   "rows": 616,
+   "mean_dV": 0.07444906131076486,
+   "mean_v0": 1.0
+  },
+  "10-99": {
+   "rows": 394,
+   "mean_dV": 0.22321369558180953,
+   "mean_v0": 1.0
+  },
+  "100-999": {
+   "rows": 62,
+   "mean_dV": 0.6441154336744997,
+   "mean_v0": 1.0
+  },
+  "1000+": {
+   "rows": 3,
+   "mean_dV": 1.0170307143986477,
+   "mean_v0": 1.0
+  }
+ },
+ "contrasts": {
+  "R3-lam1 - K0": {
+   "diff": 0.20519635646570847,
+   "ci95": [
+    0.18336262268281706,
+    0.2284306307299737
+   ],
+   "counts": true,
+   "by_group": {
+    "pos 0-1": 0.0,
+    "pos 2-4": 0.005569236999487074,
+    "pos 5-9": 0.16571264539631797,
+    "pos 10+": 0.5178225500998895,
+    "freq top50": 0.20109173885783554,
+    "freq 51-500": 0.1881628063280447,
+    "freq rarer": 0.3970291865956272,
+    "freq END": 0.013750172854115434,
+    "retrieval-eligible": 0.29876701101698766,
+    "not eligible": 0.19939093398780003
+   }
+  },
+  "R3-lam10 - K0": {
+   "diff": 0.047785896835062416,
+   "ci95": [
+    0.038786013969775074,
+    0.05758081832715771
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": 0.0,
+    "pos 2-4": -0.017426361855913945,
+    "pos 5-9": 0.018439810864932918,
+    "pos 10+": 0.15809740529595764,
+    "freq top50": 0.0371759784269349,
+    "freq 51-500": 0.042437881696779256,
+    "freq rarer": 0.13281363199295293,
+    "freq END": 0.016619670997641278,
+    "retrieval-eligible": 0.01740920100789253,
+    "not eligible": 0.049670564133857426
+   }
+  },
+  "REF - K0": {
+   "diff": 0.04781394585707317,
+   "ci95": [
+    0.03882209015297942,
+    0.05761525797662349
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": 0.0,
+    "pos 2-4": -0.01736426146570313,
+    "pos 5-9": 0.01854057430852334,
+    "pos 10+": 0.15803173769089576,
+    "freq top50": 0.03724714263363477,
+    "freq 51-500": 0.042403543396922386,
+    "freq rarer": 0.13279241448370338,
+    "freq END": 0.016636361933495013,
+    "retrieval-eligible": 0.017276313633580405,
+    "not eligible": 0.049708598164279284
+   }
+  },
+  "K1 - K0": {
+   "diff": 0.001476129575453276,
+   "ci95": [
+    0.0001687935471299784,
+    0.0029147736120099187
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": 0.0,
+    "pos 2-4": 0.0013574522886423968,
+    "pos 5-9": 0.0027259022079934225,
+    "pos 10+": 0.0009558954906961542,
+    "freq top50": 0.0006286773157027429,
+    "freq 51-500": 0.002077279763181004,
+    "freq rarer": 0.004629956417553879,
+    "freq END": 0.0006972453261606579,
+    "retrieval-eligible": 0.01170285457897595,
+    "not eligible": 0.0008416308696832685
+   }
+  }
+ },
+ "token_specific": true,
+ "finished": "2026-11-29T19:47:55Z"
+}
