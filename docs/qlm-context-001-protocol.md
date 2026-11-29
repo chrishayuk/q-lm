@@ -1,6 +1,6 @@
 # QLM-CONTEXT-001: how much context can the block use?
 
-**Status:** frozen 2026-11-29 ~19:10Z, before any run. This is a lightweight diagnostic, kept
+**Status:** frozen 2026-11-29, committed 19:04:07Z, about a minute after stage 1 was launched and before any of its output was read. This is a lightweight diagnostic, kept
 independent of REPRESENTATION-001. Representations are fixed here.
 
 **Why:** BLOCK-PARITY-001 found the F1 − ATT-4 gap at 100k is +0.84 bits. The gap grows with
