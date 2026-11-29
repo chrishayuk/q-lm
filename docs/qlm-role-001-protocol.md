@@ -83,3 +83,16 @@ counting.
 - held-out-vocabulary tests, which need an emission back-off;
 - refitting the HMM;
 - F3.
+
+## Revision 1 (on review, 19:55Z; the first launch was stopped during data preparation, before any fit)
+
+- **Added K4:** the read-weighted token-average roles of the read nodes only (32 inputs). It is the
+  dimension-matched static control for H2. The reading for H2 becomes **H2 − K4**. H3 − K3 is
+  already matched.
+- **Added contrasts:** H3 − H1 and H3 − H2 (do the two cooperate?).
+- **H1-shuf** permutes roles across occurrences within each split. It is a retrospective
+  diagnostic of contextual specificity, not a causal, deployable baseline, and is reported as such.
+- **Select scoring is chunked** (2,000 positions at a time).
+- **Conditional follow-up, fixed now:** if every reading is negative, the full 257-dimensional
+  posterior replaces the 32-dimensional projection for H1, H2 and K2, K4, before the mechanism is
+  rejected. The projection keeps 70.9% of the energy, and energy is not predictive information.

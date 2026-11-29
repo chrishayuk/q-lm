@@ -85,26 +85,28 @@ def feats(d, arm):
     onehot = np.zeros((len(d["y"]), K))
     onehot[np.arange(len(d["y"])), cls[np.maximum(d["cur"], 0)]] = cur_ok[:, 0]
     parts = {"K0": [], "K1": [onehot], "K2": [stat_cur], "H1": [d["cur_role"]], "H1-shuf": [shuffled(d)],
-             "K3": [stat_cur, stat_read], "H2": [d["read_role"]], "H3": [d["cur_role"], d["read_role"]]}[arm]
+             "K3": [stat_cur, stat_read], "K4": [stat_read], "H2": [d["read_role"]], "H3": [d["cur_role"], d["read_role"]]}[arm]
     return np.hstack([d["X"]] + [p @ P for p in parts]) if parts else d["X"]
 
 
 W0 = m.readout()  # (64 + 1) x V1: state rows, then the bias
 res = {"size": SIZE, "checkpoint": m.id, "hmm": f"data-ts/hmm-{e.n}-50.npz", "projection_dims": 32, "arms": {}}
 tok = {}
-for arm in ("K0", "K1", "K2", "H1", "H1-shuf", "K3", "H2", "H3"):
+for arm in ("K0", "K1", "K2", "H1", "H1-shuf", "K4", "H2", "K3", "H3"):
     Xtr, Xf, Xs = feats(D["train"], arm), feats(D["fit"], arm), feats(D["sel"], arm)
     extra = Xtr.shape[1] - (W0.shape[0] - 1)
     Winit = np.vstack([W0[:-1], np.zeros((extra, W0.shape[1])), W0[-1:]])
     W, rec = e.fit_linear(Xtr, D["train"]["y"], Xf, D["fit"]["y"], Winit, arm)
-    z = Xs @ W[:-1] + W[-1]
-    z -= z.max(1, keepdims=True)
-    lp = z[np.arange(len(z)), D["sel"]["y"]] - np.log(np.exp(z).sum(1))
-    tok[arm] = -lp / math.log(2)
+    ys, lp = D["sel"]["y"], []
+    for lo in range(0, len(Xs), 2000):  # chunked: never the full positions x vocabulary matrix
+        z = Xs[lo:lo + 2000] @ W[:-1] + W[-1]
+        z -= z.max(1, keepdims=True)
+        lp.append(z[np.arange(len(z)), ys[lo:lo + 2000]] - np.log(np.exp(z).sum(1)))
+    tok[arm] = -np.concatenate(lp) / math.log(2)
     np.save(f"{OUT}/{arm}.tok.npy", tok[arm])
     res["arms"][arm] = {"inputs": Xtr.shape[1], "refit": rec, "select": e.breakdown(tok[arm])}
     e.log(f"{arm:8s} inputs {Xtr.shape[1]:3d}  dev 0-999 {rec['dev_fit_bits']:.4f}  (select written to the results file)")
-pairs = [("H1", "K2"), ("H1", "H1-shuf"), ("H2", "K3"), ("H3", "K3"), ("K1", "K0"), ("K2", "K0"), ("H1", "K0"), ("H2", "K0"), ("H3", "K0")]
+pairs = [("H1", "K2"), ("H1", "H1-shuf"), ("H2", "K4"), ("H3", "K3"), ("H3", "H1"), ("H3", "H2"), ("K1", "K0"), ("K2", "K0"), ("H1", "K0"), ("H2", "K0"), ("H3", "K0")]
 res["contrasts"] = {f"{a} - {b}": e.contrast(tok[a], tok[b]) for a, b in pairs}
 e.log("select:", json.dumps({k: round(float(v.mean()), 4) for k, v in tok.items()}))
 for k, c in res["contrasts"].items():
