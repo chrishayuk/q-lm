@@ -1,0 +1,17 @@
+2026-11-30T23:19:49Z === STORY-CONTEXT-001 step 1 (data split, matching checks, budget gate, lexicons)
+2026-11-30T23:19:50Z stories 6685; mean 14.96 sentences, 205.19 tokens (END included); cut at the boundary: [6684] (2 sentences kept, no story-end token); over 256 with the story-end token: 831
+2026-11-30T23:19:52Z train chunks 7680: 0.0768 of sentences start a chunk; truncated 0; story-end tokens 6684; stories in more than one chunk 831; targets per chunk mean 179.5, max 256
+2026-11-30T23:19:52Z matching: sentence multiset identical True; targets identical (story-end excluded) True (1371711 tokens); current-word inputs identical, START after every END True
+2026-11-30T23:19:52Z fit subset: first 917 whole stories = 15000 sentences, 199474 positions (registered 15,000 / 199,474: PASS); 1098 chunks; S pairs 1281175
+2026-11-30T23:19:52Z gate probe (words) start
+2026-11-30T23:19:58Z gate probe (words) end: 18207719 pairs (14.21x S) over 199474 positions; pair arrays 0.583 GB (4 x int64), 0.728 GB (5 x int64); peak RSS 1.32 GB; 6s
+2026-11-30T23:19:58Z gate probe (words+end) start
+2026-11-30T23:20:07Z gate probe (words+end) end: 19621267 pairs (15.32x S) over 199474 positions; pair arrays 0.628 GB (4 x int64), 0.785 GB (5 x int64); peak RSS 1.42 GB; 9s
+2026-11-30T23:20:07Z budget gate (30M pairs, 6 GB peak): PASS. Note: v6/lcurve.py attend() also forms pairs x q1 float64 temporaries (EQ[q], Q @ M, EQ[k], their product): 2.67 GB each at q1 17, unless blocked
+2026-11-30T23:20:07Z registered vs measured: {"stories_over_256": {"registered": 849, "measured_targets_incl_story_end_gt_256": 831, "if_START_and_story_end_both_counted_gt_256": 849}, "S_pairs_fit917": {"registered": "1.47M", "measured_lcurve_keys_before_current_word": 1281175, "if_keys_include_current_word_L(L-1)/2": 1465649}, "ST_pairs_fit917": {"registered": "20.0M", "if_keys_include_current_word_n(n-1)/2": 19819643}}
+2026-11-30T23:20:07Z story-level select: 121 stories wholly inside dev 1000-2999 (excluded [82, 204]), 1993 sentences, 25781 tokens, 145 chunks (16 stories in more than one); prompts: 82 stories wholly inside dev 0-999 (excluded [82])
+2026-11-30T23:20:07Z lexicons: 57 names (after 'named' >= 5); spot check (seed 3): emma 18, nemo 9, mittens 11, billy 8, jane 49, pete 11, lucy 97, remy 9, tweetie 11, anna 10, the 8, alex 5, teddy 6, fin 6, molly 12, emily 9, daisy 21, sammy 10, tom 87, sally 29
+2026-11-30T23:20:07Z lexicons: spot check flags {'the': "false positive: a determiner ('she named the kitten snowy'), 8 times"}; elsewhere {'mr': "false positive (outside the sample): a title, 'a man named mr . ...', 5 times"}; no adjectives
+2026-11-30T23:20:07Z lexicons: 150 stopwords; names among them ['ben', 'jack', 'lily', 'the', 'tim', 'timmy', 'tom']; cues absent from train []
+2026-11-30T23:20:07Z select tokens by class {'END': 1993, 'a_same_sentence': 1511, 'b_earlier_sentence_only': 10943, 'c_new': 11334}; by sentence index {'1': 1678, '2': 1488, '3-5': 5329, '6+': 17286}; names {'all': 1808, 'earlier_sentence': 1468, 'first_mention': 325}
+2026-11-30T23:20:07Z step 1 done (18s); outputs in data-ts/story001/ with manifest.json
