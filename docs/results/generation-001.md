@@ -18,6 +18,19 @@ generation, with one analysis-crash amendment (23:05Z) that changed no reading.
 **Qualification, before freezing:** every arm reproduced its recorded per-token select scores with
 a gap of 0.0, and J1 its held score (protocol section 4).
 
+> **Qualification, 2026-11-30T23:42Z (after the results; readings unchanged).** U-100k had one readout fit; B
+> and BC had three rounds of attention steps, each followed by a readout refit. An exploratory 1k
+> measurement by the research session (`docs/tables/explore/es-refit-1k.json`) found that giving
+> uniform attention the same extra refits makes it as good as BC: early-stopped BC − U at 1k is
+> entirely readout optimisation. Under the penalised readout, BC − U is −0.007 (n.s.).
+> - **So BC − U and B − U here are not clean attention effects.** Nor is the 85% share derived
+>   from them. They are not to be presented as "what learned attention adds" until a
+>   refit-matched U exists at 100k.
+> - **BC − B is matched,** since both had rounds, and so is the comparison with the transformers'
+>   own training. The ordering reading compares arms with different readout optimisation.
+> - The registered readings, and their computation, stand as recorded. This note qualifies their
+>   interpretation.
+
 ## Per arm (P: 100 prompts × 4 continuations; transformers per seed)
 
 | arm | select | J1 | J1-10 | J2 (bits/word) | self | length | end rate | distinct-2 |
