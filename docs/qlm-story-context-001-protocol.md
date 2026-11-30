@@ -209,3 +209,12 @@ prediction difference counts at an interval excluding 0 and |diff| ≥ 0.05 bits
 
 If the transformer side finishes first, its readings (0, 1, 3) may be reported as an interim,
 labelled as such, before the Q-LM arms exist.
+
+## Amendments
+
+- **2026-11-30T23:22Z, a reading added before any result (owner request).** No model output, score or generation existed when this was registered. **Reading 6, recall by distance:**
+  - The unit is a name token (from the registered name lexicon) whose previous mention in the same chunk is k sentences earlier, bucketed k = 1, 2, 3-4, 5-9, 10+. A mention earlier in the *same* sentence is k = 0, reported separately.
+  - **Measure:** the name token's cost under each arm, ST − S by bucket, with a paired bootstrap over stories. The count of tokens per bucket is reported; a bucket with fewer than 100 tokens is descriptive only.
+  - **Q-LM arms also report**, per bucket, the attention weight on the earlier mention and the score parts (content, distance, by-query) for it, through `Model::explain`'s decomposition. That connects recall to the learned distance preference.
+  - **Why:** Q-LM's learned distance bands penalise everything beyond 7 words (8+ is one band), so a name mentioned sentences earlier competes at the same distance penalty however far back it is. The transformers have no such bands.
+  - **Readings 0 to 5 are unchanged.**
