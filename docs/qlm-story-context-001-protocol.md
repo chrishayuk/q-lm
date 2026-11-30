@@ -218,3 +218,15 @@ labelled as such, before the Q-LM arms exist.
   - **Q-LM arms also report**, per bucket, the attention weight on the earlier mention and the score parts (content, distance, by-query) for it, through `Model::explain`'s decomposition. That connects recall to the learned distance preference.
   - **Why:** Q-LM's learned distance bands penalise everything beyond 7 words (8+ is one band), so a name mentioned sentences earlier competes at the same distance penalty however far back it is. The transformers have no such bands.
   - **Readings 0 to 5 are unchanged.**
+- **2026-11-30T23:35Z, step 3's default-path check replaced, before any ST training** (no ST model has been trained; no reading exists).
+  - **Why:** the registered check (re-run one 1k sentence-level configuration with ST off and reproduce its saved `.bits` and `.tok.npy` exactly) cannot pass on MPS. Training there is not deterministic.
+    - Saved: 7.301959. Modified `train.py`, default off: 7.301977. Unmodified at 0bd48f3: 7.301962. Modified, repeated: 7.301952.
+    - Per-token dump differences are up to 2.0e-3. The curves agree at step 250 and drift from step 500.
+    - The change is not the cause (next point).
+  - **Replacement check (passed, `docs/tables/story001-step3.{json,log}`):** on CPU, one thread, 400 steps, the modified and unmodified `train.py` with ST off give byte-identical `.tok.npy`, `.curve`, `.samples` and `.pt`, and the same `.bits` apart from timing. The default path is unchanged.
+  - **Noise floor, recorded:** MPS run-to-run spread at 1k is about 2.5e-5 bits on held. That is three orders of magnitude below the 0.05-bit threshold. Seeds remain the registered unit of replication.
+- **2026-11-30T23:35Z, descriptive corrections (counting conventions; no reading changes):**
+  - Section 1's "849 stories exceed 256" counted START and the story-end token. Under the registered rule (targets plus story-end), **831 stories** exceed 256 and are split. The data and chunks are as built in step 1 (7,680 chunks; none truncated).
+  - Section 2's pair counts (20.0M ST, 1.47M S) counted keys including the current word. Under `lcurve.py`'s `pairs()` convention (keys before the current word) they are 19.62M with END keys (18.21M words only) against 1.28M. The budget gate passes either way (peak 1.42 GB).
+  - **Note for step 4:** `attend()` builds (pairs × 17) float64 temporaries, about 2.67 GB each, several at once. The Q-LM step must block it, or use the native path, to stay inside the 6 GB gate.
+  - The cut last story (6684) has no story-end token, since it does not end in the data.
