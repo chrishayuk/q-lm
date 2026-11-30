@@ -40,6 +40,12 @@ Four questions, each tested by changing one mechanism at a time with matched ref
 
 Started with ATTENTION-GAP-001 (`docs/qlm-attention-gap-001-protocol.md`).
 
+**Status (2026-11-30):**
+- at 10k, learned attention reaches 5.2574 (BC), past TF-ATT-1 and 0.055 from TF-ATT-4
+  (ATTENTION-LEARN-001 to 003);
+- at 100k, it reaches 4.6474, gap +0.471 to TF-ATT-4 (from +0.840), but 0.175 behind TF-ATT-1;
+  the readout's 15k-sentence budget is not yet separated out (`docs/results/attention-scale-001.md`).
+
 ## Architectural principles (2026-11-29)
 
 | principle | requirement |

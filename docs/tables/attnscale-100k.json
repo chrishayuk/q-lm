@@ -1,0 +1,478 @@
+{
+ "arms": {
+  "U": {
+   "complete": true,
+   "readout": {
+    "dev_fit_start": 5.2177,
+    "dev_fit_bits": 4.881259331660903,
+    "best_iter": 90,
+    "stop": "early stopping (dev 0-999)",
+    "trajectory": [
+     "0: 5.2177",
+     "10: 5.0830",
+     "20: 5.0081",
+     "30: 4.9756",
+     "40: 4.9300",
+     "50: 4.9097",
+     "60: 4.8895",
+     "70: 4.8870",
+     "80: 4.8931",
+     "90: 4.8813",
+     "100: 4.8891",
+     "110: 4.9046",
+     "120: 4.9165"
+    ],
+    "seconds": 562.7103531360626,
+    "train_positions": 199474,
+    "inputs": 128
+   },
+   "warm_start_scale": 0.06859768537960863,
+   "select": {
+    "bits": 4.806927689145467,
+    "pos 0-1": 5.372988173100543,
+    "pos 2-4": 4.693747540038943,
+    "pos 5-9": 4.89699891330778,
+    "pos 10+": 4.493733925841307,
+    "freq top50": 3.049363849126711,
+    "freq 51-500": 6.616030669915087,
+    "freq rarer": 12.093800513336724,
+    "freq END": 0.1402079004797668,
+    "retrieval-eligible": 3.3754098811166644,
+    "not eligible": 4.895743629357815
+   },
+   "seconds": 569.3744621276855,
+   "peak_rss_gb": 3.187490816
+  },
+  "BC-100k": {
+   "complete": true,
+   "admissible": true,
+   "rounds_completed": 3,
+   "interrupted": [],
+   "chosen_round": 3,
+   "rounds": [
+    {
+     "attention": {
+      "dev_bits": 4.81670517612566,
+      "best_iter": 40,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.8813",
+       "10: 4.8223",
+       "20: 4.8187",
+       "30: 4.8168",
+       "40: 4.8167",
+       "50: 4.8169",
+       "60: 4.8171",
+       "70: 4.8170"
+      ],
+      "seconds": 1159.6046030521393,
+      "profile": {
+       "attention_s": 62.593029499053955,
+       "vocab_s": 634.141149520874,
+       "gradient_s": 462.1416382789612,
+       "evals": 76,
+       "optimiser_and_python_overhead_s": 0.7286615371704102
+      },
+      "train_positions_per_s": 13073.442402375971
+     },
+     "readout": {
+      "dev_fit_start": 4.8167,
+      "dev_fit_bits": 4.765732093833015,
+      "best_iter": 40,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.8167",
+       "10: 4.8012",
+       "20: 4.7857",
+       "30: 4.7781",
+       "40: 4.7657",
+       "50: 4.7699",
+       "60: 4.7693",
+       "70: 4.7762"
+      ],
+      "seconds": 273.20782685279846,
+      "train_positions": 199474,
+      "inputs": 128,
+      "seconds_total": 274.1073579788208
+     },
+     "dev_bits": 4.765732093833015,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    },
+    {
+     "attention": {
+      "dev_bits": 4.757716762489428,
+      "best_iter": 10,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7657",
+       "10: 4.7577",
+       "20: 4.7579",
+       "30: 4.7580",
+       "40: 4.7578"
+      ],
+      "seconds": 657.6916739940643,
+      "profile": {
+       "attention_s": 35.922587871551514,
+       "vocab_s": 360.3300096988678,
+       "gradient_s": 261.0295035839081,
+       "evals": 44,
+       "optimiser_and_python_overhead_s": 0.40944981575012207
+      },
+      "train_positions_per_s": 13344.940109549283
+     },
+     "readout": {
+      "dev_fit_start": 4.7577,
+      "dev_fit_bits": 4.742021582598062,
+      "best_iter": 40,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7577",
+       "10: 4.7497",
+       "20: 4.7448",
+       "30: 4.7449",
+       "40: 4.7420",
+       "50: 4.7555",
+       "60: 4.7821",
+       "70: 4.7832"
+      ],
+      "seconds": 201.459486246109,
+      "train_positions": 199474,
+      "inputs": 128,
+      "seconds_total": 202.35220766067505
+     },
+     "dev_bits": 4.742021582598062,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    },
+    {
+     "attention": {
+      "dev_bits": 4.742021582598057,
+      "best_iter": 0,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7420",
+       "10: 4.7436",
+       "20: 4.7441",
+       "30: 4.7438"
+      ],
+      "seconds": 514.114483833313,
+      "profile": {
+       "attention_s": 27.863455295562744,
+       "vocab_s": 281.1589422225952,
+       "gradient_s": 204.7737216949463,
+       "evals": 34,
+       "optimiser_and_python_overhead_s": 0.3182549476623535
+      },
+      "train_positions_per_s": 13191.839975858195
+     },
+     "readout": {
+      "dev_fit_start": 4.742,
+      "dev_fit_bits": 4.735177002915054,
+      "best_iter": 30,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7420",
+       "10: 4.7383",
+       "20: 4.7379",
+       "30: 4.7352",
+       "40: 4.7397",
+       "50: 4.7571",
+       "60: 4.7739"
+      ],
+      "seconds": 177.026762008667,
+      "train_positions": 199474,
+      "inputs": 128,
+      "seconds_total": 177.92831897735596
+     },
+     "dev_bits": 4.735177002915054,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    }
+   ],
+   "select": {
+    "bits": 4.647407957179627,
+    "pos 0-1": 5.3432233656845565,
+    "pos 2-4": 4.574025638841,
+    "pos 5-9": 4.707453263814093,
+    "pos 10+": 4.266995538818404,
+    "freq top50": 2.9389583076373227,
+    "freq 51-500": 6.380343446199935,
+    "freq rarer": 11.785663697820262,
+    "freq END": 0.1203726977216204,
+    "retrieval-eligible": 3.2408766251307513,
+    "not eligible": 4.734673656560667
+   },
+   "peak_rss_gb": 6.567657472
+  },
+  "B-100k": {
+   "complete": true,
+   "admissible": true,
+   "rounds_completed": 3,
+   "interrupted": [],
+   "chosen_round": 3,
+   "rounds": [
+    {
+     "attention": {
+      "dev_bits": 4.839813218754134,
+      "best_iter": 60,
+      "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "trajectory": [
+       "0: 4.8813",
+       "10: 4.8414",
+       "20: 4.8402",
+       "30: 4.8401",
+       "40: 4.8399",
+       "50: 4.8399",
+       "60: 4.8398",
+       "70: 4.8399"
+      ],
+      "seconds": 1278.474820137024,
+      "profile": {
+       "attention_s": 70.58459901809692,
+       "vocab_s": 698.3346176147461,
+       "gradient_s": 508.76557898521423,
+       "evals": 85,
+       "optimiser_and_python_overhead_s": 0.7898623943328857
+      },
+      "train_positions_per_s": 13262.122752001304
+     },
+     "readout": {
+      "dev_fit_start": 4.8398,
+      "dev_fit_bits": 4.786516802855811,
+      "best_iter": 40,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.8398",
+       "10: 4.8196",
+       "20: 4.8070",
+       "30: 4.7991",
+       "40: 4.7865",
+       "50: 4.7906",
+       "60: 4.7957",
+       "70: 4.7973"
+      ],
+      "seconds": 237.36010432243347,
+      "train_positions": 199474,
+      "inputs": 128,
+      "seconds_total": 238.27040886878967
+     },
+     "dev_bits": 4.786516802855811,
+     "outcomes": [
+      "convergence",
+      "early stopping"
+     ]
+    },
+    {
+     "attention": {
+      "dev_bits": 4.779890657192795,
+      "best_iter": 20,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7865",
+       "10: 4.7799",
+       "20: 4.7799",
+       "30: 4.7803",
+       "40: 4.7803",
+       "50: 4.7803"
+      ],
+      "seconds": 827.3940942287445,
+      "profile": {
+       "attention_s": 45.76198768615723,
+       "vocab_s": 451.588431596756,
+       "gradient_s": 329.54448914527893,
+       "evals": 55,
+       "optimiser_and_python_overhead_s": 0.49905943870544434
+      },
+      "train_positions_per_s": 13259.787647798652
+     },
+     "readout": {
+      "dev_fit_start": 4.7799,
+      "dev_fit_bits": 4.76852511391984,
+      "best_iter": 20,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7799",
+       "10: 4.7729",
+       "20: 4.7685",
+       "30: 4.7703",
+       "40: 4.7700",
+       "50: 4.7786"
+      ],
+      "seconds": 146.5728211402893,
+      "train_positions": 199474,
+      "inputs": 128,
+      "seconds_total": 147.48531198501587
+     },
+     "dev_bits": 4.76852511391984,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    },
+    {
+     "attention": {
+      "dev_bits": 4.768019145867047,
+      "best_iter": 10,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7685",
+       "10: 4.7680",
+       "20: 4.7686",
+       "30: 4.7688",
+       "40: 4.7687"
+      ],
+      "seconds": 657.1848299503326,
+      "profile": {
+       "attention_s": 36.553202390670776,
+       "vocab_s": 358.63336086273193,
+       "gradient_s": 261.6009211540222,
+       "evals": 44,
+       "optimiser_and_python_overhead_s": 0.39724159240722656
+      },
+      "train_positions_per_s": 13355.232177113367
+     },
+     "readout": {
+      "dev_fit_start": 4.768,
+      "dev_fit_bits": 4.762747382627225,
+      "best_iter": 20,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.7680",
+       "10: 4.7659",
+       "20: 4.7627",
+       "30: 4.7751",
+       "40: 4.7784",
+       "50: 4.7932"
+      ],
+      "seconds": 143.80693006515503,
+      "train_positions": 199474,
+      "inputs": 128,
+      "seconds_total": 144.70549988746643
+     },
+     "dev_bits": 4.762747382627225,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    }
+   ],
+   "select": {
+    "bits": 4.678982406758743,
+    "pos 0-1": 5.343456666829716,
+    "pos 2-4": 4.597355023159662,
+    "pos 5-9": 4.762418635958591,
+    "pos 10+": 4.295607053913734,
+    "freq top50": 2.961169499414954,
+    "freq 51-500": 6.411816647264593,
+    "freq rarer": 11.882986661427864,
+    "freq END": 0.12185124613982466,
+    "retrieval-eligible": 3.2920876184596835,
+    "not eligible": 4.765029792203429
+   },
+   "peak_rss_gb": 6.763167744
+  }
+ },
+ "fit_sentences": 15000,
+ "execution": {
+  "engine_revision": "d4dfe0ea80c77c3374216722e9590d25d07db576",
+  "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+  "engine_module_sha256": "88522629015c0f2440dc0ca3624eb184e8dd9aace3b6af5d7f82a80c040b872b",
+  "engine_module_mtime": "2026-11-29T23:52:12Z",
+  "backends": {
+   "readout fitting": "native Rust (qlm.linear_nll_grad / linear_nll)",
+   "select scoring": "native Rust engine (BlockModel.run), cross-checked against numpy",
+   "attention-learning loss and gradient": "numpy (validated reference; no native gradient path yet)",
+   "pair construction": "Python, one-time setup",
+   "optimiser": "scipy L-BFGS-B"
+  }
+ },
+ "strongest_003": {
+  "dev_0_999": {
+   "B": 5.2559601917798275,
+   "BC": 5.246133003028177,
+   "CP": 5.255480760168722
+  },
+  "chosen": "BC"
+ },
+ "contrasts": {
+  "BC-100k - U": {
+   "diff": -0.15951973196583943,
+   "ci95": [
+    -0.17213489135129695,
+    -0.14712519395180054
+   ],
+   "counts": true,
+   "by_group": {
+    "pos 0-1": -0.02976480741598772,
+    "pos 2-4": -0.11972190119794282,
+    "pos 5-9": -0.18954564949368657,
+    "pos 10+": -0.22673838702290428,
+    "freq top50": -0.11040554148938837,
+    "freq 51-500": -0.23568722371515344,
+    "freq rarer": -0.30813681551646266,
+    "freq END": -0.019835202758146403,
+    "retrieval-eligible": -0.1345332559859131,
+    "not eligible": -0.16106997279714716
+   },
+   "both_complete": true
+  },
+  "B-100k - U": {
+   "diff": -0.12794528238672395,
+   "ci95": [
+    -0.13969942660723098,
+    -0.11671622813693977
+   ],
+   "counts": true,
+   "by_group": {
+    "pos 0-1": -0.029531506270827717,
+    "pos 2-4": -0.09639251687928047,
+    "pos 5-9": -0.13458027734918848,
+    "pos 10+": -0.19812687192757378,
+    "freq top50": -0.08819434971175685,
+    "freq 51-500": -0.20421402265049526,
+    "freq rarer": -0.21081385190886337,
+    "freq END": -0.018356654339942127,
+    "retrieval-eligible": -0.08332226265698058,
+    "not eligible": -0.13071383715438603
+   },
+   "both_complete": true
+  },
+  "BC-100k - B-100k": {
+   "diff": -0.03157444957911548,
+   "ci95": [
+    -0.03661319749345046,
+    -0.02650129662625728
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.00023330114516000776,
+    "pos 2-4": -0.023329384318662338,
+    "pos 5-9": -0.05496537214449808,
+    "pos 10+": -0.028611515095330515,
+    "freq top50": -0.022211191777631527,
+    "freq 51-500": -0.03147320106465815,
+    "freq rarer": -0.09732296360759929,
+    "freq END": -0.0014785484182042764,
+    "retrieval-eligible": -0.05121099332893253,
+    "not eligible": -0.030356135642761146
+   },
+   "both_complete": true
+  }
+ },
+ "references": {
+  "Q-LM F1-100k original": 5.016,
+  "TF-ATT-1": 4.472,
+  "TF-ATT-4": 4.176,
+  "TF-FULL-4": 3.954,
+  "TF-ATT-4 24k steps": 4.021
+ },
+ "finished": "2026-11-30T02:41:38Z",
+ "peak_rss_gb": 6.763167744
+}

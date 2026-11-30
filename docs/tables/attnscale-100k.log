@@ -1,0 +1,29 @@
+=== ATTENTION-SCALE-001 at 2026-11-30T00:47:22Z; deadline in 4.58 h; d 64, q1 17; fitting sentences 15000
+pairs: train 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions; 0s; peak RSS 0.36 GB
+  U-100k readout readout refit (128 inputs): dev 0-999 5.2177 -> 4.8813 (best at 90); early stopping (dev 0-999); 563s
+U-100k: select 4.8069; dev 4.8813; 569s
+strongest from ATTENTION-LEARN-003 by dev 0-999: BC ({'B': 5.2559601917798275, 'BC': 5.246133003028177, 'CP': 5.255480760168722})
+  BC-100k round 1 attention step: dev 4.8813 -> 4.8167 (best at 40); early stopping (dev 0-999); 0: 4.8813; 10: 4.8223; 20: 4.8187; 30: 4.8168; 40: 4.8167; 50: 4.8169; 60: 4.8171; 70: 4.8170; 1160s; profile: attention 63s, vocab 634s, gradient 462s over 76 train evals; peak RSS 6.23 GB
+  BC-100k round 1 readout readout refit (128 inputs): dev 0-999 4.8167 -> 4.7657 (best at 40); early stopping (dev 0-999); 273s
+BC-100k round 1: dev after readout 4.7657; outcomes ['early stopping', 'early stopping']; readout 273s; 241 min left
+  BC-100k round 2 attention step: dev 4.7657 -> 4.7577 (best at 10); early stopping (dev 0-999); 0: 4.7657; 10: 4.7577; 20: 4.7579; 30: 4.7580; 40: 4.7578; 658s; profile: attention 36s, vocab 360s, gradient 261s over 44 train evals; peak RSS 6.53 GB
+  BC-100k round 2 readout readout refit (128 inputs): dev 0-999 4.7577 -> 4.7420 (best at 40); early stopping (dev 0-999); 201s
+BC-100k round 2: dev after readout 4.7420; outcomes ['early stopping', 'early stopping']; readout 201s; 227 min left
+  BC-100k round 3 attention step: dev 4.7420 -> 4.7420 (best at 0); early stopping (dev 0-999); 0: 4.7420; 10: 4.7436; 20: 4.7441; 30: 4.7438; 514s; profile: attention 28s, vocab 281s, gradient 205s over 34 train evals; peak RSS 6.57 GB
+  BC-100k round 3 readout readout refit (128 inputs): dev 0-999 4.7420 -> 4.7352 (best at 30); early stopping (dev 0-999); 177s
+BC-100k round 3: dev after readout 4.7352; outcomes ['early stopping', 'early stopping']; readout 177s; 215 min left
+BC-100k: select 4.6474 (round 3 of 3 completed; admissible True); 215 min left
+  B-100k round 1 attention step: dev 4.8813 -> 4.8398 (best at 60); CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL; 0: 4.8813; 10: 4.8414; 20: 4.8402; 30: 4.8401; 40: 4.8399; 50: 4.8399; 60: 4.8398; 70: 4.8399; 1278s; profile: attention 71s, vocab 698s, gradient 509s over 85 train evals; peak RSS 6.76 GB
+  B-100k round 1 readout readout refit (128 inputs): dev 0-999 4.8398 -> 4.7865 (best at 40); early stopping (dev 0-999); 237s
+B-100k round 1: dev after readout 4.7865; outcomes ['convergence', 'early stopping']; readout 237s; 190 min left
+  B-100k round 2 attention step: dev 4.7865 -> 4.7799 (best at 20); early stopping (dev 0-999); 0: 4.7865; 10: 4.7799; 20: 4.7799; 30: 4.7803; 40: 4.7803; 50: 4.7803; 827s; profile: attention 46s, vocab 452s, gradient 330s over 55 train evals; peak RSS 6.76 GB
+  B-100k round 2 readout readout refit (128 inputs): dev 0-999 4.7799 -> 4.7685 (best at 20); early stopping (dev 0-999); 147s
+B-100k round 2: dev after readout 4.7685; outcomes ['early stopping', 'early stopping']; readout 147s; 174 min left
+  B-100k round 3 attention step: dev 4.7685 -> 4.7680 (best at 10); early stopping (dev 0-999); 0: 4.7685; 10: 4.7680; 20: 4.7686; 30: 4.7688; 40: 4.7687; 657s; profile: attention 37s, vocab 359s, gradient 262s over 44 train evals; peak RSS 6.76 GB
+  B-100k round 3 readout readout refit (128 inputs): dev 0-999 4.7680 -> 4.7627 (best at 20); early stopping (dev 0-999); 144s
+B-100k round 3: dev after readout 4.7627; outcomes ['early stopping', 'early stopping']; readout 144s; 160 min left
+B-100k: select 4.6790 (round 3 of 3 completed; admissible True); 160 min left
+BC-100k - U: -0.1595 [-0.1721, -0.1471] counts True (both complete: True)  pos 0-1=-0.030 pos 2-4=-0.120 pos 5-9=-0.190 pos 10+=-0.227
+B-100k - U: -0.1279 [-0.1397, -0.1167] counts True (both complete: True)  pos 0-1=-0.030 pos 2-4=-0.096 pos 5-9=-0.135 pos 10+=-0.198
+BC-100k - B-100k: -0.0316 [-0.0366, -0.0265] counts False (both complete: True)  pos 0-1=-0.000 pos 2-4=-0.023 pos 5-9=-0.055 pos 10+=-0.029
+written docs/tables/attnscale-100k.json; 160 min before the deadline

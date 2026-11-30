@@ -14,6 +14,7 @@ Arrays (V words; END = V, START = V + 1; V1 = V + 1 output classes):
     eq1   (V + 2, DQ + 1)     addressing vectors: the first DQ dimensions renormalised, then 1
     a_map (d + 1, d)          the baseline map (fitting artefact; not used at inference)
     m     (DQ + 1, DQ + 1)    bilinear relevance;  bb (4,) band biases (distances <=1, <=3, <=7, more)
+    qb    (4, DQ + 1)         optional query-dependent band offsets: adds q . qb[band] (learned attention)
     keys  (K, 2d), vals (K, d), tau (1,)   the key-value memory (F2/F3 only)
     key_counts (K,)                        memory semantics v2 only: training positions per key
     w     (D + 1, V1)         the linear-softmax readout (last row the bias), D = d x blocks
@@ -92,7 +93,7 @@ def load(path, verify=True):
     return man, arrays, vocab
 
 
-def derive(src, out, note, attention=None, readout=None, replace=None):
+def derive(src, out, note, attention=None, readout=None, replace=None, add=None):
     """A new checkpoint from `src`: the same arrays, vocabulary and data, with an attention section
     in its config (the engine's AttentionConfig checkpoint form; floats as strings) and optionally
     a replaced readout `w`. Provenance records the source checkpoint id and the reason."""
@@ -110,6 +111,9 @@ def derive(src, out, note, attention=None, readout=None, replace=None):
         arrays["w"] = readout
     for name, arr in (replace or {}).items():  # e.g. learned relevance: m, bb
         assert name in arrays and np.shape(arr) == arrays[name].shape, (name, np.shape(arr))
+        arrays[name] = np.asarray(arr, dtype=np.float64)
+    for name, arr in (add or {}).items():  # arrays the source lacks, e.g. query-dependent band offsets qb
+        assert name not in arrays, f"{name} exists in the source: use replace"
         arrays[name] = np.asarray(arr, dtype=np.float64)
     here = os.path.dirname(os.path.abspath(__file__))
     prov = {"producer": "v6/ckpt.py derive", "derived_from": man["checkpoint_id"], "note": note,
