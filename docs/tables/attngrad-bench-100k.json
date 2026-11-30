@@ -1,0 +1,52 @@
+{
+ "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+ "threads": 16,
+ "train": {
+  "positions": 199474,
+  "nll_numpy": 2.9623935811527224,
+  "nll_native": 2.9623935811527224,
+  "nll_rel_diff": 0.0,
+  "grad_max_rel_diff": 1.3416980428094067e-14,
+  "grad_cosine": 1.0000000000000002,
+  "deterministic": true,
+  "seconds_numpy": 16.1946120262146,
+  "seconds_native": 3.024237871170044,
+  "seconds_native_repeat": 2.9732048511505127,
+  "speedup": 5.446853761168836,
+  "profile_numpy": {
+   "attention_s": 0.886275053024292,
+   "vocab_s": 8.832069635391235,
+   "gradient_s": 6.46704888343811,
+   "evals": 1
+  },
+  "profile_native": {
+   "attention": 0.8978478908538818,
+   "native": 1.773146152496338,
+   "attention_grad": 0.34903693199157715
+  }
+ },
+ "fit": {
+  "positions": 14199,
+  "nll_numpy": 3.282174589022862,
+  "nll_native": 3.2821745890228615,
+  "nll_rel_diff": 1.3530334776684523e-16,
+  "grad_max_rel_diff": null,
+  "grad_cosine": null,
+  "deterministic": true,
+  "seconds_numpy": 0.6598470211029053,
+  "seconds_native": 0.13818597793579102,
+  "seconds_native_repeat": 0.1426548957824707,
+  "speedup": 4.775064959264589,
+  "profile_numpy": {
+   "attention_s": 0.05095195770263672,
+   "vocab_s": 0.6074974536895752,
+   "gradient_s": 0.0,
+   "evals": 0
+  },
+  "profile_native": {
+   "attention": 0.053700923919677734,
+   "native": 0.0843350887298584,
+   "attention_grad": 0.0
+  }
+ }
+}

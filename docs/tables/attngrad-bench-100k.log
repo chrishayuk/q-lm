@@ -1,0 +1,4 @@
+=== ATTENTION-SCALE-001 at 2026-11-30T06:45:35Z; deadline in -1.39 h; d 64, q1 17; fitting sentences 15000
+pairs: train 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions; 0s; peak RSS 0.36 GB
+train: nll numpy 2.962393581153 native 2.962393581153 (rel 0.0e+00); grad max rel diff 1.3416980428094067e-14; cos 1.0000000000000002; deterministic True; 16.19s numpy vs 2.97s native (5.4x); native profile {'attention': 0.8978478908538818, 'native': 1.773146152496338, 'attention_grad': 0.34903693199157715}
+fit: nll numpy 3.282174589023 native 3.282174589023 (rel 1.4e-16); grad max rel diff None; cos None; deterministic True; 0.66s numpy vs 0.14s native (4.8x); native profile {'attention': 0.053700923919677734, 'native': 0.0843350887298584, 'attention_grad': 0.0}

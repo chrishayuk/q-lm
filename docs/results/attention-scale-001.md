@@ -120,6 +120,49 @@ Attention steps total 5,094 s over 338 loss-and-gradient evaluations, each over 
   advantage is for inference on long contexts, and it is still unmeasured: the band-aggregate
   engine path is not built.
 
+### Benchmark after the run: why numpy is slow here (2026-11-30)
+
+The vocabulary forward and back-projection at the run's sizes: 199,474 positions, 128 inputs plus a
+bias, 8,526 classes, random data, mean of 2 repetitions, same machine. Script:
+`scratchpad bench_vocab.py`; the method is recorded here.
+
+| implementation | seconds |
+|---|---|
+| numpy, as in the attention step: forward and (p − y) W_Rᵀ | 13.1 |
+| — of which BLAS matmuls (forward 1.49, back 0.56) | 2.05 |
+| — of which element-wise max, exp, log and sum, then exp again for p (single-threaded) | 11.1 |
+| native `linear_nll` (forward only) | 1.09 |
+| native `linear_nll_grad` (forward and a same-sized W gradient) | 2.04 |
+
+- NumPy's matrix products already run in native BLAS, and they are only 16% of the time.
+- 85% is element-wise work over 1.7 billion logits per evaluation, done twice, on one thread.
+- The existing native readout kernel does the equivalent work (forward plus a gradient matmul of
+  the same size) in 2.0 s, about 6.4 times faster.
+
+This bounds what a fused native attention-step kernel should reach, but it is a proxy: the gain is
+to be measured on the implementation itself.
+
+**Measured on the implementation** (same day; engine `linear_nll_grad_input`; `v6/attngrad_bench.py`;
+`docs/tables/attngrad-bench-100k.{json,log}`). The real 100k fitting data and BC-100k's round-3
+parameters were used:
+
+| per evaluation | numpy reference | native vocabulary path | speedup |
+|---|---|---|---|
+| training loss and gradient (199,474 positions) | 16.2 s | 3.0 s | **5.4×** |
+| dev 0-999 loss only (14,199 positions) | 0.66 s | 0.14 s | 4.8× |
+
+- **Parity:**
+  - the loss is identical;
+  - the attention-parameter gradient matches to 1.3e-14 relative (cosine 1.0);
+  - the result is deterministic across calls.
+- **The native 3.0 s:**
+  - vocabulary 1.77 s;
+  - numpy attention 0.90 s and attention gradient 0.35 s, which are now 42% of an evaluation and
+    the next target.
+- **Projected:** tonight's attention steps at these rates would take about 1,000 s instead of
+  5,094 s. Readout fits (1,742 s) would then dominate.
+
+
 ## Recommendations for the next attention experiment
 
 In order:
@@ -130,14 +173,19 @@ In order:
      readout fit that already does the same vocabulary-sized work.
    - Validate it against the numpy reference: gradient parity, finite differences, and a smoke
      run that reproduces tonight's round 1.
-   - It targets 94% of the training time. It is what makes fitting on all 100k sentences
-     affordable.
+   - It targets 94% of the training time. The achievable speedup has to be measured on the
+     implementation; the benchmark below bounds it.
 2. **Then ATTENTION-SCALE-002: separate the readout's data limit from attention.**
    - Fit U and BC with attention and readout on 40k sentences and on all of them, under the same
      protocol.
    - Without this, the remaining +0.47 cannot be attributed to attention.
-   - The attention parameters (357) are not data-limited at 1.28M pairs. The readout (about 1.1M
-     parameters on 199k positions) is.
+   - Increase the two separately (advisor's refinement):
+     - first, tonight's BC attention **frozen** with a larger readout fit;
+     - then larger attention and readout fits together.
+     Otherwise a gain cannot be assigned to either.
+   - *Corrected:* an earlier version said the 357 attention parameters are not data-limited.
+     Parameter count does not establish that; it is untested. The readout's data limit is
+     measured (BLOCK-PARITY-001).
 3. **Then, if a large attention share of the gap remains, strengthen content addressing.**
    - The content gain quadrupled with data and sits on recall and rare words. That is the side to
      strengthen, for example by learning the addressing vectors (eq1), which every experiment so
