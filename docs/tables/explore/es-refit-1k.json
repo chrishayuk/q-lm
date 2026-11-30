@@ -1,0 +1,26 @@
+{
+ "start": {
+  "dev": 6.393526597978527,
+  "select": 6.7607510059577995
+ },
+ "refits": [
+  {
+   "dev": 6.084368817460588,
+   "select": 6.3987296387190975,
+   "best_iter": 20,
+   "stop": "early stopping (dev 0-999)"
+  },
+  {
+   "dev": 6.076164878897605,
+   "select": 6.417864055370729,
+   "best_iter": 10,
+   "stop": "early stopping (dev 0-999)"
+  },
+  {
+   "dev": 6.076164878897605,
+   "select": 6.417864055370729,
+   "best_iter": 0,
+   "stop": "early stopping (dev 0-999)"
+  }
+ ]
+}

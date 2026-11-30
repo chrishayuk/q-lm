@@ -1,0 +1,92 @@
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T22:59:40Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631897.01 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.30 GB
+=== EXPLORE penalised readout 1k at 2026-11-30T22:59:40Z: 14124 training positions; unseen classes 7305
+[A] collapsed 22s (623 it, 1222 classes) vs full 29s (125 it): objective rel 8.2e-12, dev diff 2.6e-07, params 3.8e-06, KL 3.4e-11; speedup 1.4x
+  ES U from zero readout refit (64 inputs): dev 0-999 13.0577 -> 6.3935 (best at 30); early stopping (dev 0-999); 14s
+[B] ES U from zero: dev 6.3935; select {'bits': 6.760751005957796, 'seen_bits': 5.668087080346557, 'unseen_bits': 19.242415819988587, 'unseen_contribution': 1.5489158993704326, 'common_set_bits': 5.668087080346557, 'unseen_mass': 0.013384546549715675}
+  ES U from warm readout refit (64 inputs): dev 0-999 22.1877 -> 8.9294 (best at 50); early stopping (dev 0-999); 17s
+[B] ES U from warm: dev 8.9294; select {'bits': 9.652901985424647, 'seen_bits': 7.806915195538073, 'unseen_bits': 30.73988749160734, 'unseen_contribution': 2.4744034702310644, 'common_set_bits': 7.806915195538073, 'unseen_mass': 3.393566536157541e-05}
+[C] lam_w 1e-02 lam_b 1e-02: dev 10.1313; select 10.1073 (seen 9.841, unseen 13.15, common 9.8407, unseen mass 0.7772); 164 it; complete True; 6s
+[C] lam_w 1e-03 lam_b 1e-02: dev 8.4053; select 8.5099 (seen 8.094, unseen 13.26, common 8.0941, unseen mass 0.6444); 597 it; complete True; 22s
+[C] lam_w 1e-04 lam_b 1e-02: dev 6.6341; select 6.8774 (seen 6.258, unseen 13.96, common 6.2577, unseen mass 0.3707); 1427 it; complete True; 52s
+[C] lam_w 1e-05 lam_b 1e-02: dev 6.1826; select 6.5105 (seen 5.687, unseen 15.92, common 5.6872, unseen mass 0.1360); 3519 it; complete True; 149s
+[C] lam_w 1e-06 lam_b 1e-02: dev 6.8825; select 7.3154 (seen 6.243, unseen 19.56, common 6.2431, unseen mass 0.0493); 5000 it; complete False; 255s
+[C] lam_w 1e-02 lam_b 1e-03: dev 8.4123; select 8.4285 (seen 7.956, unseen 13.83, common 7.9556, unseen mass 0.4753); 1264 it; complete True; 52s
+[C] lam_w 1e-03 lam_b 1e-03: dev 7.4774; select 7.5794 (seen 7.043, unseen 13.71, common 7.0425, unseen mass 0.4577); 520 it; complete True; 20s
+[C] lam_w 1e-04 lam_b 1e-03: dev 6.4407; select 6.6696 (seen 6.016, unseen 14.13, common 6.0164, unseen mass 0.3263); 739 it; complete True; 30s
+[C] lam_w 1e-05 lam_b 1e-03: dev 6.1448; select 6.4691 (seen 5.639, unseen 15.95, common 5.6391, unseen mass 0.1322); 1338 it; complete True; 56s
+[C] lam_w 1e-06 lam_b 1e-03: dev 6.8595; select 7.2904 (seen 6.216, unseen 19.56, common 6.2160, unseen mass 0.0490); 3883 it; complete True; 167s
+[C] lam_w 1e-02 lam_b 1e-04: dev 7.6852; select 7.7479 (seen 7.089, unseen 15.28, common 7.0887, unseen mass 0.1739); 3703 it; complete True; 153s
+[C] lam_w 1e-03 lam_b 1e-04: dev 6.8768; select 7.0070 (seen 6.301, unseen 15.08, common 6.3007, unseen mass 0.1757); 1105 it; complete True; 48s
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:19:20Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.68 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.30 GB
+[P] 1e-05,1e-03 sqrtm: 339 it, 12.9s, complete True, |g_full| 7.3e-08, dev 6.14482; vs plain 1338 it 56s: objective diff +2.90e-10, dev diff -5.1e-07, KL 2.5e-10, wall speedup 4.3x
+[P] 1e-05,1e-03 center+scale: 4687 it, 214.1s, complete True, |g_full| 2.4e-08, dev 6.14483; vs plain 1338 it 56s: objective diff -5.24e-11, dev diff +4.4e-07, KL 4.5e-11, wall speedup 0.3x
+[P] 1e-05,1e-03 all: 375 it, 16.1s, complete True, |g_full| 4.3e-08, dev 6.14483; vs plain 1338 it 56s: objective diff +7.49e-11, dev diff +6.8e-07, KL 1.1e-10, wall speedup 3.5x
+[P] 1e-05,1e-02 sqrtm: 385 it, 16.5s, complete True, |g_full| 9.9e-08, dev 6.18262; vs plain 3519 it 149s: objective diff +2.02e-10, dev diff -6.4e-07, KL 1.9e-10, wall speedup 9.0x
+[P] 1e-05,1e-02 center+scale: 5000 it, 261.5s, complete False, |g_full| 4.0e-06, dev 6.18269; vs plain 3519 it 149s: objective diff +8.93e-07, dev diff +7.3e-05, KL 3.7e-07, wall speedup 0.6x
+[P] 1e-05,1e-02 all: 384 it, 16.3s, complete True, |g_full| 2.7e-08, dev 6.18262; vs plain 3519 it 149s: objective diff +1.92e-10, dev diff +5.0e-07, KL 1.7e-10, wall speedup 9.2x
+[P] 1e-06,1e-03 sqrtm: 934 it, 45.6s, complete True, |g_full| 8.2e-08, dev 6.85950; vs plain 3883 it 167s: objective diff +7.36e-10, dev diff +2.9e-06, KL 8.1e-10, wall speedup 3.7x
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:29:51Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.50 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.31 GB
+=== EXPLORE penalised readout 1k at 2026-11-30T23:29:51Z: 14124 training positions; unseen classes 7305
+[C] lam_w 1e-04 lam_b 1e-04: dev 6.1273; select 6.3476 (seen 5.584, unseen 15.07, common 5.5839, unseen mass 0.1670); 125 it; complete True; 6s
+[C] lam_w 1e-05 lam_b 1e-04: dev 6.0181; select 6.3306 (seen 5.463, unseen 16.24, common 5.4631, unseen mass 0.1052); 307 it; complete True; 14s
+[C] lam_w 1e-06 lam_b 1e-04: dev 6.7731; select 7.1937 (seen 6.106, unseen 19.62, common 6.1059, unseen mass 0.0436); 857 it; complete True; 36s
+[C] lam_w 1e-02 lam_b 1e-05: dev 7.6305; select 7.7227 (seen 6.868, unseen 17.48, common 6.8681, unseen mass 0.0377); 188 it; complete True; 8s
+[C] lam_w 1e-03 lam_b 1e-05: dev 6.8323; select 6.9901 (seen 6.090, unseen 17.27, common 6.0902, unseen mass 0.0384); 115 it; complete True; 5s
+[C] lam_w 1e-04 lam_b 1e-05: dev 6.1028; select 6.3426 (seen 5.399, unseen 17.13, common 5.3986, unseen mass 0.0396); 152 it; complete True; 6s
+[C] lam_w 1e-05 lam_b 1e-05: dev 5.9576; select 6.2722 (seen 5.287, unseen 17.53, common 5.2867, unseen mass 0.0392); 320 it; complete True; 15s
+[C] lam_w 1e-06 lam_b 1e-05: dev 6.7241; select 7.1365 (seen 6.012, unseen 19.99, common 6.0115, unseen mass 0.0235); 835 it; complete True; 38s
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:32:18Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.46 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.31 GB
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:32:26Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.46 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.31 GB
+[C] lam_w 1e-02 lam_b 1e-06: dev 7.7778; select 7.9004 (seen 6.827, unseen 20.17, common 6.8268, unseen mass 0.0059); 236 it; complete True; 11s
+[C] lam_w 1e-03 lam_b 1e-06: dev 6.9805; select 7.1687 (seen 6.050, unseen 19.95, common 6.0499, unseen mass 0.0060); 149 it; complete True; 10s
+[C] lam_w 1e-04 lam_b 1e-06: dev 6.2523; select 6.5214 (seen 5.361, unseen 19.78, common 5.3609, unseen mass 0.0063); 188 it; complete True; 13s
+[C] lam_w 1e-05 lam_b 1e-06: dev 6.0776; select 6.4165 (seen 5.234, unseen 19.92, common 5.2342, unseen mass 0.0070); 383 it; complete True; 19s
+[C] lam_w 1e-06 lam_b 1e-06: dev 6.7693; select 7.1952 (seen 5.959, unseen 21.32, common 5.9592, unseen mass 0.0065); 855 it; complete True; 52s
+[C] dev-best 1e-05,1e-05: dev 5.9576; select 6.2722
+[D] full fit from zero: objective 2.9183446083; dev 5.957568; select 6.272196; 332 it; complete True; 86s
+[D] full fit from warm: objective 149.4290235692; dev 44.215507; select 45.311698; 11 it; complete False; 3s
+[D] compare {'objective_rel_diff': 50.203351086704885, 'dev_diff': 38.25793890356213, 'select_diff': 39.03950197800211, 'kl_dev_bits': 38.229834009107805, 'param_rel_max_diff': 25.617054949604956, 'collapsed_vs_zero_dev_diff': 6.161637777779561e-07}
+[E] repeated refit: max select change 0.00e+00; iterations [0, 0, 0]
+[F] tolerance: {'1e-05': {'dev_diff_vs_1e-7': 0.00014913051595755178, 'iterations': 197, 'seconds': 8.278639078140259, 'grad_max_full': 8.260852898308869e-06}, '1e-06': {'dev_diff_vs_1e-7': 8.69954690063679e-06, 'iterations': 267, 'seconds': 12.276956796646118, 'grad_max_full': 7.928846034045673e-07}, '1e-07': {'iterations': 329, 'seconds': 22.231158018112183, 'grad_max_full': 9.925147482938416e-08}}
+  pen U: penalised readout dev 5.9576; 329 it; complete True; 30s
+  pen BC round 1 attention step: dev 5.9576 -> 5.9564 (best at 10); early stopping (dev 0-999); 0: 5.9576; 10: 5.9564; 20: 5.9615; 30: 5.9638; 40: 5.9657; 10s wall, 84s CPU; 42 train evals; peak RSS 4.59 GB
+  pen BC round 1 readout: penalised readout dev 5.9418; 268 it; complete True; 19s
+  pen BC round 2 attention step: dev 5.9418 -> 5.9418 (best at 0); early stopping (dev 0-999); 0: 5.9418; 10: 6.0380; 20: 6.0501; 30: 6.0532; 10s wall, 70s CPU; 32 train evals; peak RSS 4.59 GB
+  pen BC round 2 readout: penalised readout dev 5.9418; 0 it; complete True; 0s
+  pen BC round 3 attention step: dev 5.9418 -> 5.9418 (best at 0); early stopping (dev 0-999); 0: 5.9418; 10: 6.0380; 20: 6.0501; 30: 6.0532; 14s wall, 79s CPU; 32 train evals; peak RSS 4.59 GB
+  pen BC round 3 readout: penalised readout dev 5.9418; 0 it; complete True; 1s
+[G] pen: U select 6.2722; BC select 6.2653 (round 1); BC - U -0.0069 [-0.018285979080329383, 0.003960390506462573]
+  es U readout refit (64 inputs): dev 0-999 13.0577 -> 6.3935 (best at 30); early stopping (dev 0-999); 23s
+  es BC round 1 attention step: dev 6.3935 -> 6.3790 (best at 10); early stopping (dev 0-999); 0: 6.3935; 10: 6.3790; 20: 6.3823; 30: 6.3838; 40: 6.3900; 14s wall, 100s CPU; 42 train evals; peak RSS 4.59 GB
+  es BC round 1 readout readout refit (64 inputs): dev 0-999 6.3790 -> 6.1065 (best at 20); early stopping (dev 0-999); 16s
+  es BC round 2 attention step: dev 6.1065 -> 6.1065 (best at 0); early stopping (dev 0-999); 0: 6.1065; 10: 6.1452; 20: 6.1489; 30: 6.1536; 8s wall, 69s CPU; 34 train evals; peak RSS 4.59 GB
+  es BC round 2 readout readout refit (64 inputs): dev 0-999 6.1065 -> 6.0654 (best at 10); early stopping (dev 0-999); 11s
+  es BC round 3 attention step: dev 6.0654 -> 6.0654 (best at 0); early stopping (dev 0-999); 0: 6.0654; 10: 6.1022; 20: 6.1117; 30: 6.1139; 11s wall, 73s CPU; 32 train evals; peak RSS 4.59 GB
+  es BC round 3 readout readout refit (64 inputs): dev 0-999 6.0654 -> 6.0654 (best at 0); early stopping (dev 0-999); 12s
+[G] es: U select 6.7608; BC select 6.4173 (round 2); BC - U -0.3435 [-0.3680034792967948, -0.3200362990100702]
+done
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:40:34Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.32 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.30 GB
+  ES U refit 1 readout refit (64 inputs): dev 0-999 6.3935 -> 6.0844 (best at 20); early stopping (dev 0-999); 22s
+[R] ES U refit 1: {'dev': 6.084368817460588, 'select': 6.3987296387190975, 'best_iter': 20, 'stop': 'early stopping (dev 0-999)'}
+  ES U refit 2 readout refit (64 inputs): dev 0-999 6.0844 -> 6.0762 (best at 10); early stopping (dev 0-999); 20s
+[R] ES U refit 2: {'dev': 6.076164878897605, 'select': 6.417864055370729, 'best_iter': 10, 'stop': 'early stopping (dev 0-999)'}
+  ES U refit 3 readout refit (64 inputs): dev 0-999 6.0762 -> 6.0762 (best at 0); early stopping (dev 0-999); 13s
+[R] ES U refit 3: {'dev': 6.076164878897605, 'select': 6.417864055370729, 'best_iter': 0, 'stop': 'early stopping (dev 0-999)'}
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:41:50Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.30 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.30 GB
+=== LEARNING-CURVE-001 cell explore-pen-1k at 2026-11-30T23:42:28Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631896.29 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.31 GB
+[AR] U: dev 5.9576; select 6.2722
+[S] early-stopped U: start dev 6.394; 317 it; complete True; 125s; {'objective_rel_diff': 4.056362634085756e-11, 'dev_diff': 1.681231415417983e-06, 'select_diff': 2.4982032993392522e-06, 'kl_dev_bits': 2.171076499383763e-10, 'param_rel_max_diff': 8.858236466141848e-06}
+[AR] B lam_M 0e+00 lam_q 1e-02: dev 5.9425 (round 1; per round [5.9425, 5.9577, 6.0024]); select 6.2638; - U -0.0084 [-0.0149, -0.0023]; |M| 0.00 |qb| 1.01; att conv [True, True, True]
+[AR] B lam_M 0e+00 lam_q 1e-03: dev 5.9375 (round 1; per round [5.9375, 5.9692, 6.0361]); select 6.2619; - U -0.0103 [-0.0191, -0.0019]; |M| 0.00 |qb| 1.84; att conv [True, True, True]
+[S] small random: start dev 13.061; 341 it; complete True; 182s; {'objective_rel_diff': 1.6094430776511546e-11, 'dev_diff': 9.313272046895804e-07, 'select_diff': 1.5569720730468362e-06, 'kl_dev_bits': 1.0396527173254604e-10, 'param_rel_max_diff': 1.0523711324542455e-05}
+[AR] B lam_M 0e+00 lam_q 1e-04: dev 5.9378 (round 1; per round [5.9378, 5.9801, 6.0576]); select 6.2631; - U -0.0091 [-0.0184, -0.0001]; |M| 0.00 |qb| 3.01; att conv [True, True, True]
+[S] converged + perturbation: start dev 6.020; 294 it; complete True; 151s; {'objective_rel_diff': 7.735994002881391e-11, 'dev_diff': 9.565677467904266e-07, 'select_diff': 1.2514637468541423e-06, 'kl_dev_bits': 3.626450207252671e-10, 'param_rel_max_diff': 1.5019725112340993e-05}
+[AR] B lam_M 0e+00 lam_q 1e-05: dev 5.9376 (round 1; per round [5.9376, 5.9852, 6.0672]); select 6.2632; - U -0.0090 [-0.0186, +0.0002]; |M| 0.00 |qb| 4.22; att conv [True, True, True]

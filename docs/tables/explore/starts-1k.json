@@ -1,0 +1,80 @@
+{
+ "lam": [
+  1e-05,
+  1e-05
+ ],
+ "reference": {
+  "objective": 2.9183446082690465,
+  "dev": 5.9575681786331955,
+  "select": 6.272195582850724
+ },
+ "early-stopped U": {
+  "lam_w": 1e-05,
+  "lam_b": 1e-05,
+  "objective": 2.918344608150668,
+  "grad_max": 8.419425367006933e-08,
+  "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 317,
+  "complete": true,
+  "train_evals": 336,
+  "positions_presented": 4745664,
+  "seconds": 124.98359894752502,
+  "cpu_seconds": 849.9723849999999,
+  "dev": 5.957569859864611,
+  "select": 6.272198081054023,
+  "compare": {
+   "objective_rel_diff": 4.056362634085756e-11,
+   "dev_diff": 1.681231415417983e-06,
+   "select_diff": 2.4982032993392522e-06,
+   "kl_dev_bits": 2.171076499383763e-10,
+   "param_rel_max_diff": 8.858236466141848e-06
+  },
+  "start_dev": 6.393526597978527
+ },
+ "small random": {
+  "lam_w": 1e-05,
+  "lam_b": 1e-05,
+  "objective": 2.9183446082220774,
+  "grad_max": 9.43600880301971e-08,
+  "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 341,
+  "complete": true,
+  "train_evals": 358,
+  "positions_presented": 5056392,
+  "seconds": 182.07206201553345,
+  "cpu_seconds": 1014.137182,
+  "dev": 5.9575691099604,
+  "select": 6.272197139822797,
+  "compare": {
+   "objective_rel_diff": 1.6094430776511546e-11,
+   "dev_diff": 9.313272046895804e-07,
+   "select_diff": 1.5569720730468362e-06,
+   "kl_dev_bits": 1.0396527173254604e-10,
+   "param_rel_max_diff": 1.0523711324542455e-05
+  },
+  "start_dev": 13.06133263774509
+ },
+ "converged + perturbation": {
+  "lam_w": 1e-05,
+  "lam_b": 1e-05,
+  "objective": 2.9183446080432836,
+  "grad_max": 6.637933646269547e-08,
+  "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 294,
+  "complete": true,
+  "train_evals": 308,
+  "positions_presented": 4350192,
+  "seconds": 151.05024981498718,
+  "cpu_seconds": 854.85546,
+  "dev": 5.957569135200942,
+  "select": 6.272196834314471,
+  "compare": {
+   "objective_rel_diff": 7.735994002881391e-11,
+   "dev_diff": 9.565677467904266e-07,
+   "select_diff": 1.2514637468541423e-06,
+   "kl_dev_bits": 3.626450207252671e-10,
+   "param_rel_max_diff": 1.5019725112340993e-05
+  },
+  "start_dev": 6.020205886288552
+ }
+}

@@ -1,0 +1,1061 @@
+{
+ "note": "EXPLORATORY; not a registered qualification; choices on dev 0-999 only",
+ "unigram": {
+  "lidstone_a": 0.1,
+  "bits": 8.19031870049508,
+  "unseen_target_share": 0.08049487724724531,
+  "seen_bits": 7.402267132439155,
+  "seen_contribution": 6.806422548262146,
+  "unseen_bits": 17.19235061359502,
+  "unseen_contribution": 1.383896152232934,
+  "common_set_bits": 7.402267132439155,
+  "common_set_tokens": 23783
+ },
+ "A_collapsed_vs_full": {
+  "collapsed": {
+   "lam_w": 0.0001,
+   "lam_b": 0.0001,
+   "objective": 4.11563776992324,
+   "grad_max": 9.73357729962222e-08,
+   "collapsed_classes": 1222,
+   "unseen_merged": 7305,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 623,
+   "complete": true,
+   "train_evals": 669,
+   "positions_presented": 9448956,
+   "full_check_seconds": 0.17722296714782715,
+   "seconds": 21.58416199684143,
+   "cpu_seconds": 187.90215999999998
+  },
+  "full": {
+   "lam_w": 0.0001,
+   "lam_b": 0.0001,
+   "objective": 4.115637769956944,
+   "grad_max": 5.890095285723254e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 125,
+   "complete": true,
+   "train_evals": 136,
+   "positions_presented": 1920864,
+   "seconds": 29.249880075454712,
+   "cpu_seconds": 266.001524
+  },
+  "objective_rel_diff": 8.189181938796631e-12,
+  "dev_diff": 2.6313709255987305e-07,
+  "param_rel_max_diff": 3.7552659843225698e-06,
+  "kl_dev_bits": 3.3762693104875333e-11,
+  "speedup": 1.355154769489548,
+  "item_seconds": 52.53435492515564
+ },
+ "B_early_stopped_U": {
+  "zero": {
+   "dev": 6.393526597978527,
+   "stop": "early stopping (dev 0-999)",
+   "best_iter": 30,
+   "seconds": 13.688724040985107,
+   "select": {
+    "bits": 6.760751005957796,
+    "seen_bits": 5.668087080346557,
+    "unseen_bits": 19.242415819988587,
+    "unseen_contribution": 1.5489158993704326,
+    "common_set_bits": 5.668087080346557,
+    "unseen_mass": 0.013384546549715675
+   }
+  },
+  "warm": {
+   "dev": 8.929424295188735,
+   "stop": "early stopping (dev 0-999)",
+   "best_iter": 50,
+   "seconds": 16.84265971183777,
+   "select": {
+    "bits": 9.652901985424647,
+    "seen_bits": 7.806915195538073,
+    "unseen_bits": 30.73988749160734,
+    "unseen_contribution": 2.4744034702310644,
+    "common_set_bits": 7.806915195538073,
+    "unseen_mass": 3.393566536157541e-05
+   }
+  },
+  "item_seconds": 34.50996685028076
+ },
+ "C_grid": {
+  "grid": {
+   "1e-02,1e-02": {
+    "lam_w": 0.01,
+    "lam_b": 0.01,
+    "objective": 7.785437749574763,
+    "grad_max": 1.496571647371936e-07,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 164,
+    "complete": true,
+    "train_evals": 183,
+    "positions_presented": 2584692,
+    "full_check_seconds": 0.15963101387023926,
+    "seconds": 5.964926242828369,
+    "cpu_seconds": 49.358969999999886,
+    "dev": 10.131277901673734,
+    "select": {
+     "bits": 10.107250561345442,
+     "seen_bits": 9.840677799551385,
+     "unseen_bits": 13.152351422895896,
+     "unseen_contribution": 1.0586969132986372,
+     "common_set_bits": 9.840677799551385,
+     "unseen_mass": 0.7771557740582367
+    }
+   },
+   "1e-03,1e-02": {
+    "lam_w": 0.001,
+    "lam_b": 0.01,
+    "objective": 6.465416527619838,
+    "grad_max": 8.489146761589406e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 597,
+    "complete": true,
+    "train_evals": 658,
+    "positions_presented": 9293592,
+    "full_check_seconds": 0.15860795974731445,
+    "seconds": 22.144405126571655,
+    "cpu_seconds": 174.30483100000015,
+    "dev": 8.405308389162597,
+    "select": {
+     "bits": 8.509888148880105,
+     "seen_bits": 8.094100127931235,
+     "unseen_bits": 13.259497419882509,
+     "unseen_contribution": 1.0673216171736084,
+     "common_set_bits": 8.094100127931235,
+     "unseen_mass": 0.644404266277784
+    }
+   },
+   "1e-04,1e-02": {
+    "lam_w": 0.0001,
+    "lam_b": 0.01,
+    "objective": 4.554715712646954,
+    "grad_max": 1.6278934845655527e-07,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 1427,
+    "complete": true,
+    "train_evals": 1631,
+    "positions_presented": 23036244,
+    "full_check_seconds": 0.1674349308013916,
+    "seconds": 51.85598587989807,
+    "cpu_seconds": 427.32902799999977,
+    "dev": 6.634106800275315,
+    "select": {
+     "bits": 6.8773913132517555,
+     "seen_bits": 6.257663125926411,
+     "unseen_bits": 13.956639862319332,
+     "unseen_contribution": 1.1234380125014052,
+     "common_set_bits": 6.257663125926411,
+     "unseen_mass": 0.3706755239730017
+    }
+   },
+   "1e-05,1e-02": {
+    "lam_w": 1e-05,
+    "lam_b": 0.01,
+    "objective": 3.037017732134499,
+    "grad_max": 9.535075509172451e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 3519,
+    "complete": true,
+    "train_evals": 4185,
+    "positions_presented": 59108940,
+    "full_check_seconds": 0.23288202285766602,
+    "seconds": 149.02085399627686,
+    "cpu_seconds": 1210.7463370000003,
+    "dev": 6.182617519980086,
+    "select": {
+     "bits": 6.510508831772132,
+     "seen_bits": 5.6872066381683535,
+     "unseen_bits": 15.91521395688195,
+     "unseen_contribution": 1.2810931938228578,
+     "common_set_bits": 5.6872066381683535,
+     "unseen_mass": 0.1359726176483383
+    }
+   },
+   "1e-06,1e-02": {
+    "lam_w": 1e-06,
+    "lam_b": 0.01,
+    "objective": 2.104514416846521,
+    "grad_max": 1.0276627894989293e-05,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "iterations": 5000,
+    "complete": false,
+    "train_evals": 5948,
+    "positions_presented": 84009552,
+    "full_check_seconds": 0.18197321891784668,
+    "seconds": 254.76890325546265,
+    "cpu_seconds": 2050.6626559999995,
+    "dev": 6.8824964833016375,
+    "select": {
+     "bits": 7.31536687932549,
+     "seen_bits": 6.243098571367317,
+     "unseen_bits": 19.564049476909187,
+     "unseen_contribution": 1.5748057611028388,
+     "common_set_bits": 6.243098571367317,
+     "unseen_mass": 0.049340034117039966
+    }
+   },
+   "1e-02,1e-03": {
+    "lam_w": 0.01,
+    "lam_b": 0.001,
+    "objective": 6.4430275951145655,
+    "grad_max": 3.747136895050976e-07,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 1264,
+    "complete": true,
+    "train_evals": 1350,
+    "positions_presented": 19067400,
+    "full_check_seconds": 0.17768120765686035,
+    "seconds": 52.363938093185425,
+    "cpu_seconds": 414.59177499999987,
+    "dev": 8.412313927854653,
+    "select": {
+     "bits": 8.428510300487009,
+     "seen_bits": 7.9555702675277695,
+     "unseen_bits": 13.830975624151542,
+     "unseen_contribution": 1.1133226850757205,
+     "common_set_bits": 7.9555702675277695,
+     "unseen_mass": 0.4752852369784002
+    }
+   },
+   "1e-03,1e-03": {
+    "lam_w": 0.001,
+    "lam_b": 0.001,
+    "objective": 5.762830272991769,
+    "grad_max": 9.915871893549644e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 520,
+    "complete": true,
+    "train_evals": 550,
+    "positions_presented": 7768200,
+    "full_check_seconds": 0.18057775497436523,
+    "seconds": 20.281129837036133,
+    "cpu_seconds": 163.75230200000078,
+    "dev": 7.477421128160908,
+    "select": {
+     "bits": 7.579386020542988,
+     "seen_bits": 7.042515851678401,
+     "unseen_bits": 13.7121349283751,
+     "unseen_contribution": 1.1037566178572187,
+     "common_set_bits": 7.042515851678401,
+     "unseen_mass": 0.4577127112236576
+    }
+   },
+   "1e-04,1e-03": {
+    "lam_w": 0.0001,
+    "lam_b": 0.001,
+    "objective": 4.445332092312135,
+    "grad_max": 7.396374698126484e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 739,
+    "complete": true,
+    "train_evals": 817,
+    "positions_presented": 11539308,
+    "full_check_seconds": 0.17659592628479004,
+    "seconds": 30.252976894378662,
+    "cpu_seconds": 240.6520189999992,
+    "dev": 6.440730970795899,
+    "select": {
+     "bits": 6.669632717105305,
+     "seen_bits": 6.016415842761716,
+     "unseen_bits": 14.13142758862959,
+     "unseen_contribution": 1.1375075290750747,
+     "common_set_bits": 6.016415842761716,
+     "unseen_mass": 0.32631985703690014
+    }
+   },
+   "1e-05,1e-03": {
+    "lam_w": 1e-05,
+    "lam_b": 0.001,
+    "objective": 3.0305359049612313,
+    "grad_max": 6.596831615733947e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 1338,
+    "complete": true,
+    "train_evals": 1533,
+    "positions_presented": 21652092,
+    "full_check_seconds": 0.21560406684875488,
+    "seconds": 55.899518966674805,
+    "cpu_seconds": 448.5528779999995,
+    "dev": 6.144825231027455,
+    "select": {
+     "bits": 6.469104364852579,
+     "seen_bits": 5.639140785833922,
+     "unseen_bits": 15.949903500203556,
+     "unseen_contribution": 1.2838855243542935,
+     "common_set_bits": 5.639140785833922,
+     "unseen_mass": 0.13216430601800913
+    }
+   },
+   "1e-06,1e-03": {
+    "lam_w": 1e-06,
+    "lam_b": 0.001,
+    "objective": 2.1026243915843397,
+    "grad_max": 7.151109785938099e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 3883,
+    "complete": true,
+    "train_evals": 4553,
+    "positions_presented": 64306572,
+    "full_check_seconds": 0.15626215934753418,
+    "seconds": 166.59596610069275,
+    "cpu_seconds": 1311.8312760000008,
+    "dev": 6.859501291747313,
+    "select": {
+     "bits": 7.290392330667358,
+     "seen_bits": 6.215977135674762,
+     "unseen_bits": 19.5635991426313,
+     "unseen_contribution": 1.5747695115004203,
+     "common_set_bits": 6.215977135674762,
+     "unseen_mass": 0.048954209059018615
+    }
+   },
+   "1e-02,1e-04": {
+    "lam_w": 0.01,
+    "lam_b": 0.0001,
+    "objective": 5.547175821462315,
+    "grad_max": 3.4339510858569407e-07,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 3703,
+    "complete": true,
+    "train_evals": 3894,
+    "positions_presented": 54998856,
+    "full_check_seconds": 0.16892004013061523,
+    "seconds": 153.25475215911865,
+    "cpu_seconds": 1161.2736079999995,
+    "dev": 7.6851615858983005,
+    "select": {
+     "bits": 7.747916298373097,
+     "seen_bits": 7.088719194755066,
+     "unseen_bits": 15.278024230816717,
+     "unseen_contribution": 1.2298026850400312,
+     "common_set_bits": 7.088719194755066,
+     "unseen_mass": 0.17388906717430358
+    }
+   },
+   "1e-03,1e-04": {
+    "lam_w": 0.001,
+    "lam_b": 0.0001,
+    "objective": 4.995439403323438,
+    "grad_max": 8.165895515495607e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 1105,
+    "complete": true,
+    "train_evals": 1169,
+    "positions_presented": 16510956,
+    "full_check_seconds": 0.1932682991027832,
+    "seconds": 47.863097190856934,
+    "cpu_seconds": 366.52184099999977,
+    "dev": 6.876806133675043,
+    "select": {
+     "bits": 7.007032013647447,
+     "seen_bits": 6.300684771349379,
+     "unseen_bits": 15.075743091253093,
+     "unseen_contribution": 1.2135200895414242,
+     "common_set_bits": 6.300684771349379,
+     "unseen_mass": 0.17571778955725917
+    }
+   },
+   "1e-04,1e-04": {
+    "lam_w": 0.0001,
+    "lam_b": 0.0001,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 4.115637769957825,
+    "grad_max": 6.019859172696216e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 125,
+    "complete": true,
+    "train_evals": 135,
+    "positions_presented": 1906740,
+    "full_check_seconds": 0.2464582920074463,
+    "seconds": 6.060821771621704,
+    "cpu_seconds": 51.05763,
+    "optimizer": "sqrtm",
+    "dev": 6.127339206936927,
+    "select": {
+     "bits": 6.3476452717427225,
+     "seen_bits": 5.583934173746752,
+     "unseen_bits": 15.071632324402756,
+     "unseen_contribution": 1.2131891938684143,
+     "common_set_bits": 5.583934173746752,
+     "unseen_mass": 0.1670263797056525
+    }
+   },
+   "1e-05,1e-04": {
+    "lam_w": 1e-05,
+    "lam_b": 0.0001,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 2.9952742161087373,
+    "grad_max": 9.973836360077041e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 307,
+    "complete": true,
+    "train_evals": 328,
+    "positions_presented": 4632672,
+    "full_check_seconds": 0.22029590606689453,
+    "seconds": 14.24967074394226,
+    "cpu_seconds": 114.843565,
+    "optimizer": "sqrtm",
+    "dev": 6.0180759660091745,
+    "select": {
+     "bits": 6.33056376241531,
+     "seen_bits": 5.46307420197881,
+     "unseen_bits": 16.24002784304032,
+     "unseen_contribution": 1.3072390477173765,
+     "common_set_bits": 5.46307420197881,
+     "unseen_mass": 0.10519164252974492
+    }
+   },
+   "1e-06,1e-04": {
+    "lam_w": 1e-06,
+    "lam_b": 0.0001,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 2.0942232016587745,
+    "grad_max": 8.909445104089307e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 857,
+    "complete": true,
+    "train_evals": 898,
+    "positions_presented": 12683352,
+    "full_check_seconds": 0.1782698631286621,
+    "seconds": 35.60091018676758,
+    "cpu_seconds": 275.467354,
+    "optimizer": "sqrtm",
+    "dev": 6.773096125266369,
+    "select": {
+     "bits": 7.1936624639983835,
+     "seen_bits": 6.105892187326459,
+     "unseen_bits": 19.61942638815227,
+     "unseen_contribution": 1.5792633187756824,
+     "common_set_bits": 6.105892187326459,
+     "unseen_mass": 0.04358767580318711
+    }
+   },
+   "1e-02,1e-05": {
+    "lam_w": 0.01,
+    "lam_b": 1e-05,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 5.193558343824957,
+    "grad_max": 8.491781305260408e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 188,
+    "complete": true,
+    "train_evals": 205,
+    "positions_presented": 2895420,
+    "full_check_seconds": 0.18180394172668457,
+    "seconds": 7.526182174682617,
+    "cpu_seconds": 59.62311500000004,
+    "optimizer": "sqrtm",
+    "dev": 7.630545408772244,
+    "select": {
+     "bits": 7.722661018653278,
+     "seen_bits": 6.868147031536456,
+     "unseen_bits": 17.483903168316772,
+     "unseen_contribution": 1.407364639336382,
+     "common_set_bits": 6.868147031536456,
+     "unseen_mass": 0.037690890458084735
+    }
+   },
+   "1e-03,1e-05": {
+    "lam_w": 0.001,
+    "lam_b": 1e-05,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 4.6537404415611965,
+    "grad_max": 9.190876673765278e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 115,
+    "complete": true,
+    "train_evals": 121,
+    "positions_presented": 1709004,
+    "full_check_seconds": 0.18311810493469238,
+    "seconds": 4.8166279792785645,
+    "cpu_seconds": 36.565921,
+    "optimizer": "sqrtm",
+    "dev": 6.832272342590583,
+    "select": {
+     "bits": 6.990061978031704,
+     "seen_bits": 6.09022934648831,
+     "unseen_bits": 17.268985837780274,
+     "unseen_contribution": 1.390064895196541,
+     "common_set_bits": 6.09022934648831,
+     "unseen_mass": 0.03839766055143126
+    }
+   },
+   "1e-04,1e-05": {
+    "lam_w": 0.0001,
+    "lam_b": 1e-05,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 3.8512751465764223,
+    "grad_max": 6.877393742990383e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 152,
+    "complete": true,
+    "train_evals": 163,
+    "positions_presented": 2302212,
+    "full_check_seconds": 0.19628405570983887,
+    "seconds": 6.446352005004883,
+    "cpu_seconds": 50.01391799999999,
+    "optimizer": "sqrtm",
+    "dev": 6.102807478841346,
+    "select": {
+     "bits": 6.342560808063946,
+     "seen_bits": 5.398638820696259,
+     "unseen_bits": 17.125124028796744,
+     "unseen_contribution": 1.378484756541845,
+     "common_set_bits": 5.398638820696259,
+     "unseen_mass": 0.03958830303764597
+    }
+   },
+   "1e-05,1e-05": {
+    "lam_w": 1e-05,
+    "lam_b": 1e-05,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 2.9183446080732836,
+    "grad_max": 8.802203776816576e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 320,
+    "complete": true,
+    "train_evals": 335,
+    "positions_presented": 4731540,
+    "full_check_seconds": 0.18953871726989746,
+    "seconds": 15.184455871582031,
+    "cpu_seconds": 107.47234900000001,
+    "optimizer": "sqrtm",
+    "dev": 5.957568794796973,
+    "select": {
+     "bits": 6.272196480212376,
+     "seen_bits": 5.286651278291742,
+     "unseen_bits": 17.530227958251974,
+     "unseen_contribution": 1.4110935476157203,
+     "common_set_bits": 5.286651278291742,
+     "unseen_mass": 0.03918824862704712
+    }
+   },
+   "1e-06,1e-05": {
+    "lam_w": 1e-06,
+    "lam_b": 1e-05,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 2.083328344482223,
+    "grad_max": 9.339192202354916e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 835,
+    "complete": true,
+    "train_evals": 874,
+    "positions_presented": 12344376,
+    "full_check_seconds": 0.2025759220123291,
+    "seconds": 37.80222487449646,
+    "cpu_seconds": 271.822137,
+    "optimizer": "sqrtm",
+    "dev": 6.724109699057971,
+    "select": {
+     "bits": 7.136489391693427,
+     "seen_bits": 6.011508860676877,
+     "unseen_bits": 19.987311663147132,
+     "unseen_contribution": 1.608876198827463,
+     "common_set_bits": 6.011508860676877,
+     "unseen_mass": 0.02351079706141384
+    }
+   },
+   "1e-02,1e-06": {
+    "lam_w": 0.01,
+    "lam_b": 1e-06,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 5.098251390413396,
+    "grad_max": 4.6541693920011445e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 236,
+    "complete": true,
+    "train_evals": 254,
+    "positions_presented": 3587496,
+    "full_check_seconds": 0.32446908950805664,
+    "seconds": 10.744346141815186,
+    "cpu_seconds": 83.93385799999999,
+    "optimizer": "sqrtm",
+    "dev": 7.7777650609799265,
+    "select": {
+     "bits": 7.90044728264463,
+     "seen_bits": 6.826753999527021,
+     "unseen_bits": 20.16540758638436,
+     "unseen_contribution": 1.6232120083066786,
+     "common_set_bits": 6.826753999527021,
+     "unseen_mass": 0.005875348749432197
+    }
+   },
+   "1e-03,1e-06": {
+    "lam_w": 0.001,
+    "lam_b": 1e-06,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 4.559545705018492,
+    "grad_max": 8.536372689655217e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 149,
+    "complete": true,
+    "train_evals": 159,
+    "positions_presented": 2245716,
+    "full_check_seconds": 0.2819530963897705,
+    "seconds": 10.487322092056274,
+    "cpu_seconds": 61.63120100000015,
+    "optimizer": "sqrtm",
+    "dev": 6.980531552453784,
+    "select": {
+     "bits": 7.168684392136083,
+     "seen_bits": 6.049931052208207,
+     "unseen_bits": 19.94837252062058,
+     "unseen_contribution": 1.6057417973296753,
+     "common_set_bits": 6.049931052208207,
+     "unseen_mass": 0.005994500360820666
+    }
+   },
+   "1e-04,1e-06": {
+    "lam_w": 0.0001,
+    "lam_b": 1e-06,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 3.7653470997239493,
+    "grad_max": 8.718418155294977e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 188,
+    "complete": true,
+    "train_evals": 196,
+    "positions_presented": 2768304,
+    "full_check_seconds": 0.31748199462890625,
+    "seconds": 13.321640968322754,
+    "cpu_seconds": 76.48818000000028,
+    "optimizer": "sqrtm",
+    "dev": 6.252301248352577,
+    "select": {
+     "bits": 6.521364229801874,
+     "seen_bits": 5.360888459075818,
+     "unseen_bits": 19.77765397772588,
+     "unseen_contribution": 1.5919998291755375,
+     "common_set_bits": 5.360888459075818,
+     "unseen_mass": 0.0062737620701329485
+    }
+   },
+   "1e-05,1e-06": {
+    "lam_w": 1e-05,
+    "lam_b": 1e-06,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 2.8687772078955214,
+    "grad_max": 7.65391548085467e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 383,
+    "complete": true,
+    "train_evals": 401,
+    "positions_presented": 5663724,
+    "full_check_seconds": 0.24120402336120605,
+    "seconds": 18.7760329246521,
+    "cpu_seconds": 135.07452099999978,
+    "optimizer": "sqrtm",
+    "dev": 6.07756829379717,
+    "select": {
+     "bits": 6.416514117833712,
+     "seen_bits": 5.234187123402927,
+     "unseen_bits": 19.92241368966241,
+     "unseen_contribution": 1.603652244418215,
+     "common_set_bits": 5.234187123402927,
+     "unseen_mass": 0.006980167392092044
+    }
+   },
+   "1e-06,1e-06": {
+    "lam_w": 1e-06,
+    "lam_b": 1e-06,
+    "precondition": {
+     "center": false,
+     "scale": false,
+     "sqrtm": true
+    },
+    "objective": 2.0745384648296796,
+    "grad_max": 9.331427615424314e-08,
+    "collapsed_classes": 1222,
+    "unseen_merged": 7305,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 855,
+    "complete": true,
+    "train_evals": 898,
+    "positions_presented": 12683352,
+    "full_check_seconds": 0.1973869800567627,
+    "seconds": 51.88245892524719,
+    "cpu_seconds": 327.105055,
+    "optimizer": "sqrtm",
+    "dev": 6.769319580310297,
+    "select": {
+     "bits": 7.1952378290607735,
+     "seen_bits": 5.959154165540648,
+     "unseen_bits": 21.315207939290936,
+     "unseen_contribution": 1.7157650465727325,
+     "common_set_bits": 5.959154165540648,
+     "unseen_mass": 0.0065130127134807045
+    }
+   }
+  },
+  "best": "1e-05,1e-05",
+  "item_seconds": 267.0338730812073
+ },
+ "D_start_independence": {
+  "zero": {
+   "lam_w": 1e-05,
+   "lam_b": 1e-05,
+   "objective": 2.9183446082690465,
+   "grad_max": 9.396787115216216e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 332,
+   "complete": true,
+   "train_evals": 347,
+   "positions_presented": 4901028,
+   "seconds": 86.42720985412598,
+   "cpu_seconds": 732.596168,
+   "dev": 5.9575681786331955,
+   "select": 6.272195582850724
+  },
+  "warm": {
+   "lam_w": 1e-05,
+   "lam_b": 1e-05,
+   "objective": 149.42902356919222,
+   "grad_max": 0.05665311473738781,
+   "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "iterations": 11,
+   "complete": false,
+   "train_evals": 15,
+   "positions_presented": 211860,
+   "seconds": 2.917030096054077,
+   "cpu_seconds": 31.96824400000014,
+   "dev": 44.21550708219532,
+   "select": 45.311697560852835
+  },
+  "compare": {
+   "objective_rel_diff": 50.203351086704885,
+   "dev_diff": 38.25793890356213,
+   "select_diff": 39.03950197800211,
+   "kl_dev_bits": 38.229834009107805,
+   "param_rel_max_diff": 25.617054949604956,
+   "collapsed_vs_zero_dev_diff": 6.161637777779561e-07
+  },
+  "item_seconds": 91.4649248123169
+ },
+ "E_repeated_refit": {
+  "start_select": 6.272196480212384,
+  "refits": [
+   {
+    "objective": 2.9183446080732836,
+    "select": 6.272196480212384,
+    "iterations": 0,
+    "complete": true,
+    "seconds": 0.14311909675598145
+   },
+   {
+    "objective": 2.9183446080732836,
+    "select": 6.272196480212384,
+    "iterations": 0,
+    "complete": true,
+    "seconds": 0.17806410789489746
+   },
+   {
+    "objective": 2.9183446080732836,
+    "select": 6.272196480212384,
+    "iterations": 0,
+    "complete": true,
+    "seconds": 0.25444722175598145
+   }
+  ],
+  "max_select_change": 0.0,
+  "item_seconds": 1.1515729427337646
+ },
+ "F_tolerance": {
+  "1e-05": {
+   "dev_diff_vs_1e-7": 0.00014913051595755178,
+   "iterations": 197,
+   "seconds": 8.278639078140259,
+   "grad_max_full": 8.260852898308869e-06
+  },
+  "1e-06": {
+   "dev_diff_vs_1e-7": 8.69954690063679e-06,
+   "iterations": 267,
+   "seconds": 12.276956796646118,
+   "grad_max_full": 7.928846034045673e-07
+  },
+  "1e-07": {
+   "iterations": 329,
+   "seconds": 22.231158018112183,
+   "grad_max_full": 9.925147482938416e-08
+  },
+  "item_seconds": 43.15667104721069
+ },
+ "G_BC_pen": {
+  "U": {
+   "dev": 5.957567611217988,
+   "select": {
+    "bits": 6.2721951612966125,
+    "seen_bits": 5.286648922524294,
+    "unseen_bits": 17.53023848344937,
+    "unseen_contribution": 1.4110943948401928,
+    "common_set_bits": 5.286648922524294,
+    "unseen_mass": 0.039188075178846385
+   }
+  },
+  "rounds": [
+   {
+    "dev": 5.941821968331165,
+    "attention_stop": "early stopping (dev 0-999)",
+    "attention_seconds": 10.173012971878052,
+    "readout_seconds": 19.458052158355713,
+    "readout_outcome": "convergence",
+    "select": {
+     "bits": 6.265284785764656,
+     "seen_bits": 5.279833879084087,
+     "unseen_bits": 17.52223911505569,
+     "unseen_contribution": 1.4104504866632883,
+     "common_set_bits": 5.279833879084087,
+     "unseen_mass": 0.039781590051349895
+    }
+   },
+   {
+    "dev": 5.941821968331165,
+    "attention_stop": "early stopping (dev 0-999)",
+    "attention_seconds": 10.374407052993774,
+    "readout_seconds": 0.23116397857666016,
+    "readout_outcome": "convergence",
+    "select": {
+     "bits": 6.265284785764656,
+     "seen_bits": 5.279833879084087,
+     "unseen_bits": 17.52223911505569,
+     "unseen_contribution": 1.4104504866632883,
+     "common_set_bits": 5.279833879084087,
+     "unseen_mass": 0.039781590051349895
+    }
+   },
+   {
+    "dev": 5.941821968331165,
+    "attention_stop": "early stopping (dev 0-999)",
+    "attention_seconds": 13.739696741104126,
+    "readout_seconds": 0.6065638065338135,
+    "readout_outcome": "convergence",
+    "select": {
+     "bits": 6.265284785764656,
+     "seen_bits": 5.279833879084087,
+     "unseen_bits": 17.52223911505569,
+     "unseen_contribution": 1.4104504866632883,
+     "common_set_bits": 5.279833879084087,
+     "unseen_mass": 0.039781590051349895
+    }
+   }
+  ],
+  "chosen_round": 1,
+  "BC_select": {
+   "bits": 6.265284785764656,
+   "seen_bits": 5.279833879084087,
+   "unseen_bits": 17.52223911505569,
+   "unseen_contribution": 1.4104504866632883,
+   "common_set_bits": 5.279833879084087,
+   "unseen_mass": 0.039781590051349895
+  },
+  "BC_minus_U": {
+   "diff": -0.006910375531956847,
+   "ci95": [
+    -0.018285979080329383,
+    0.003960390506462573
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.005041892405966125,
+    "pos 2-4": 0.012403423738288,
+    "pos 5-9": 0.0034732064978842386,
+    "pos 10+": -0.03492337457450502,
+    "freq top50": 0.0073250405119398765,
+    "freq 51-500": -0.0265234557927083,
+    "freq rarer": -0.025080509674229225,
+    "freq END": -0.011327514735429322,
+    "retrieval-eligible": 0.0644087353521043,
+    "not eligible": -0.011335241120600045
+   }
+  },
+  "item_seconds": 112.57489776611328
+ },
+ "G_BC_es": {
+  "U": {
+   "dev": 6.393526597978527,
+   "select": {
+    "bits": 6.760751005957796,
+    "seen_bits": 5.668087080346557,
+    "unseen_bits": 19.242415819988587,
+    "unseen_contribution": 1.5489158993704326,
+    "common_set_bits": 5.668087080346557,
+    "unseen_mass": 0.013384546549715675
+   }
+  },
+  "rounds": [
+   {
+    "dev": 6.106542683456848,
+    "attention_stop": "early stopping (dev 0-999)",
+    "attention_seconds": 13.905870199203491,
+    "readout_seconds": 16.476052045822144,
+    "readout_outcome": "early stopping (dev 0-999)",
+    "select": {
+     "bits": 6.435163259212683,
+     "seen_bits": 5.40135927621416,
+     "unseen_bits": 18.244462071726552,
+     "unseen_contribution": 1.468585734905652,
+     "common_set_bits": 5.40135927621416,
+     "unseen_mass": 0.02300244224966334
+    }
+   },
+   {
+    "dev": 6.065394878742729,
+    "attention_stop": "early stopping (dev 0-999)",
+    "attention_seconds": 8.098567962646484,
+    "readout_seconds": 10.543211936950684,
+    "readout_outcome": "early stopping (dev 0-999)",
+    "select": {
+     "bits": 6.417261381686864,
+     "seen_bits": 5.341830775599836,
+     "unseen_bits": 18.702067387723282,
+     "unseen_contribution": 1.5054206186444954,
+     "common_set_bits": 5.341830775599836,
+     "unseen_mass": 0.01865077069819079
+    }
+   },
+   {
+    "dev": 6.065394878742729,
+    "attention_stop": "early stopping (dev 0-999)",
+    "attention_seconds": 11.399147987365723,
+    "readout_seconds": 12.310925006866455,
+    "readout_outcome": "early stopping (dev 0-999)",
+    "select": {
+     "bits": 6.417261381686864,
+     "seen_bits": 5.341830775599836,
+     "unseen_bits": 18.702067387723282,
+     "unseen_contribution": 1.5054206186444954,
+     "common_set_bits": 5.341830775599836,
+     "unseen_mass": 0.01865077069819079
+    }
+   }
+  ],
+  "chosen_round": 2,
+  "BC_select": {
+   "bits": 6.417261381686864,
+   "seen_bits": 5.341830775599836,
+   "unseen_bits": 18.702067387723282,
+   "unseen_contribution": 1.5054206186444954,
+   "common_set_bits": 5.341830775599836,
+   "unseen_mass": 0.01865077069819079
+  },
+  "BC_minus_U": {
+   "diff": -0.3434896242709313,
+   "ci95": [
+    -0.3680034792967948,
+    -0.3200362990100702
+   ],
+   "counts": true,
+   "by_group": {
+    "pos 0-1": -0.2694749557701813,
+    "pos 2-4": -0.3378255805127613,
+    "pos 5-9": -0.3768156010550691,
+    "pos 10+": -0.3501016571093157,
+    "freq top50": -0.2781779737911012,
+    "freq 51-500": -0.25630197407316785,
+    "freq rarer": -1.0740207645771505,
+    "freq END": -0.03928195506571913,
+    "retrieval-eligible": -0.29843478314073796,
+    "not eligible": -0.34628497061846036
+   }
+  },
+  "item_seconds": 110.91489267349243
+ },
+ "finished": "2026-11-30T23:40:18Z"
+}

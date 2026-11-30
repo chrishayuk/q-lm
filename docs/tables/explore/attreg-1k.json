@@ -1,0 +1,347 @@
+{
+ "note": "EXPLORATORY",
+ "readout_lam": [
+  1e-05,
+  1e-05
+ ],
+ "U": {
+  "dev": 5.957567611217988,
+  "select": {
+   "bits": 6.2721951612966125,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.286648922524294,
+   "seen_contribution": 4.861100766456419,
+   "unseen_bits": 17.53023848344937,
+   "unseen_contribution": 1.4110943948401928,
+   "common_set_bits": 5.286648922524294,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.039188075178846385
+  },
+  "readout": {
+   "lam_w": 1e-05,
+   "lam_b": 1e-05,
+   "precondition": {
+    "center": false,
+    "scale": false,
+    "sqrtm": true
+   },
+   "objective": 2.9183446084688045,
+   "grad_max": 9.925147482938416e-08,
+   "collapsed_classes": 1222,
+   "unseen_merged": 7305,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 329,
+   "complete": true,
+   "train_evals": 345,
+   "positions_presented": 4872780,
+   "full_check_seconds": 0.39058685302734375,
+   "seconds": 21.958683967590332,
+   "cpu_seconds": 134.996054
+  }
+ },
+ "B lam_M 0e+00 lam_q 1e-02": {
+  "rounds": [
+   {
+    "dev": 5.942515718602929,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 10,
+     "converged": true,
+     "seconds": 4.5861451625823975
+    },
+    "readout_iterations": 275,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 1.0103972137513075
+   },
+   {
+    "dev": 5.957691613794527,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 10,
+     "converged": true,
+     "seconds": 3.7419321537017822
+    },
+    "readout_iterations": 266,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 1.857233115696787
+   },
+   {
+    "dev": 6.002371652194046,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 10,
+     "converged": true,
+     "seconds": 6.666172981262207
+    },
+    "readout_iterations": 263,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 2.5001888117000886
+   }
+  ],
+  "chosen_round": 1,
+  "dev": 5.942515718602929,
+  "select": {
+   "bits": 6.263759224022223,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.277613453575295,
+   "seen_contribution": 4.852792606471342,
+   "unseen_bits": 17.528651086913335,
+   "unseen_contribution": 1.4109666175508822,
+   "common_set_bits": 5.277613453575295,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.039373328838843195
+  },
+  "minus_U": {
+   "diff": -0.00843593727438915,
+   "ci95": [
+    -0.014919155878119558,
+    -0.0023442135265776217
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.001963470560107347,
+    "pos 2-4": 0.007996304485557732,
+    "pos 5-9": -0.0028709229289163953,
+    "pos 10+": -0.031206717983435914,
+    "freq top50": 0.0024388814141385455,
+    "freq 51-500": -0.02618556451696465,
+    "freq rarer": -0.01741283318157418,
+    "freq END": -0.009294959837616686,
+    "retrieval-eligible": 0.05653194554301893,
+    "not eligible": -0.01246675237404849
+   }
+  }
+ },
+ "B lam_M 0e+00 lam_q 1e-03": {
+  "rounds": [
+   {
+    "dev": 5.937488116531439,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 20,
+     "converged": true,
+     "seconds": 8.61281418800354
+    },
+    "readout_iterations": 273,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 1.8418505225425743
+   },
+   {
+    "dev": 5.969220780104015,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 22,
+     "converged": true,
+     "seconds": 9.645867109298706
+    },
+    "readout_iterations": 281,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 3.481387829443359
+   },
+   {
+    "dev": 6.0360501524165,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 20,
+     "converged": true,
+     "seconds": 8.340838193893433
+    },
+    "readout_iterations": 275,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 4.675673109823964
+   }
+  ],
+  "chosen_round": 1,
+  "dev": 5.937488116531439,
+  "select": {
+   "bits": 6.2618715360531,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.275376324739429,
+   "seen_contribution": 4.850735555046504,
+   "unseen_bits": 17.53075511466646,
+   "unseen_contribution": 1.4111359810065947,
+   "common_set_bits": 5.275376324739429,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.03945922792921049
+  },
+  "minus_U": {
+   "diff": -0.010323625243512984,
+   "ci95": [
+    -0.019087635135112312,
+    -0.0018757108800493388
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.0016966641826935418,
+    "pos 2-4": 0.008867465859153862,
+    "pos 5-9": -0.0019466085159733748,
+    "pos 10+": -0.03959459521747655,
+    "freq top50": 0.003993732311618372,
+    "freq 51-500": -0.03324253096106413,
+    "freq rarer": -0.021523029388852265,
+    "freq END": -0.013927164611838263,
+    "retrieval-eligible": 0.06542284249388439,
+    "not eligible": -0.01502317820200881
+   }
+  }
+ },
+ "B lam_M 0e+00 lam_q 1e-04": {
+  "rounds": [
+   {
+    "dev": 5.937766209797403,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 42,
+     "converged": true,
+     "seconds": 19.37047505378723
+    },
+    "readout_iterations": 275,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 3.008058043220618
+   },
+   {
+    "dev": 5.980110080129381,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 59,
+     "converged": true,
+     "seconds": 23.418684005737305
+    },
+    "readout_iterations": 283,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 5.798308595631671
+   },
+   {
+    "dev": 6.057597084563257,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 48,
+     "converged": true,
+     "seconds": 20.306773900985718
+    },
+    "readout_iterations": 268,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 8.373985459764837
+   }
+  ],
+  "chosen_round": 1,
+  "dev": 5.937766209797403,
+  "select": {
+   "bits": 6.263113729512864,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.276634844540721,
+   "seen_contribution": 4.8518927704508785,
+   "unseen_bits": 17.53181080986469,
+   "unseen_contribution": 1.4112209590619869,
+   "common_set_bits": 5.276634844540721,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.039286607883354696
+  },
+  "minus_U": {
+   "diff": -0.009081431783746818,
+   "ci95": [
+    -0.018379942954945976,
+    -5.0104618984354854e-05
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.001442629004341844,
+    "pos 2-4": 0.009465084469492062,
+    "pos 5-9": -5.296423876481111e-05,
+    "pos 10+": -0.03804332217025275,
+    "freq top50": 0.0070157910895563115,
+    "freq 51-500": -0.03443873117548661,
+    "freq rarer": -0.021951089440086752,
+    "freq END": -0.014162396336819193,
+    "retrieval-eligible": 0.07168698524270811,
+    "not eligible": -0.01409256252723755
+   }
+  }
+ },
+ "B lam_M 0e+00 lam_q 1e-05": {
+  "rounds": [
+   {
+    "dev": 5.9376358754435286,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 75,
+     "converged": true,
+     "seconds": 37.0859899520874
+    },
+    "readout_iterations": 281,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 4.220158713630115
+   },
+   {
+    "dev": 5.985212752726417,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 132,
+     "converged": true,
+     "seconds": 70.89374899864197
+    },
+    "readout_iterations": 275,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 10.384871251083064
+   },
+   {
+    "dev": 6.067234348183237,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 95,
+     "converged": true,
+     "seconds": 61.518906116485596
+    },
+    "readout_iterations": 251,
+    "readout_complete": true,
+    "norm_M": 0.0,
+    "norm_qb": 15.328813466120563
+   }
+  ],
+  "chosen_round": 1,
+  "dev": 5.9376358754435286,
+  "select": {
+   "bits": 6.2631627553889615,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.276647789275365,
+   "seen_contribution": 4.851904673200696,
+   "unseen_bits": 17.53227199606123,
+   "unseen_contribution": 1.4112580821882654,
+   "common_set_bits": 5.276647789275365,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.03914823360956568
+  },
+  "minus_U": {
+   "diff": -0.009032405907650679,
+   "ci95": [
+    -0.01855984918027755,
+    0.00021378036322748143
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.001310056424890393,
+    "pos 2-4": 0.008968554866520739,
+    "pos 5-9": 0.00016047943103488294,
+    "pos 10+": -0.037789450317074556,
+    "freq top50": 0.007962667706729059,
+    "freq 51-500": -0.036060807685912376,
+    "freq rarer": -0.02206458383160084,
+    "freq END": -0.01430941488532085,
+    "retrieval-eligible": 0.07320955496315613,
+    "not eligible": -0.014134960020970427
+   }
+  }
+ },
+ "B_choice": 0.001
+}
