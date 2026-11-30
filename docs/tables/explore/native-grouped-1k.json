@@ -1,0 +1,49 @@
+{
+ "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr-dev/qlm.so",
+ "fit": {
+  "native": {
+   "lam_w": 1e-05,
+   "lam_b": 0.001,
+   "optimizer": "native-grouped-sqrtm",
+   "objective": 3.0305359051520844,
+   "grad_max": 8.053819995485737e-08,
+   "collapsed_classes": 1222,
+   "unseen_merged": 7305,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 342,
+   "complete": true,
+   "train_evals": 363,
+   "positions_presented": 5127012,
+   "full_check_seconds": 0.23358583450317383,
+   "seconds": 18.700683116912842,
+   "cpu_seconds": 125.985011
+  },
+  "python": {
+   "lam_w": 1e-05,
+   "lam_b": 0.001,
+   "precondition": {
+    "center": false,
+    "scale": false,
+    "sqrtm": true
+   },
+   "objective": 3.030535905251067,
+   "grad_max": 7.345737438951231e-08,
+   "collapsed_classes": 1222,
+   "unseen_merged": 7305,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 339,
+   "complete": true,
+   "train_evals": 357,
+   "positions_presented": 5042268,
+   "full_check_seconds": 0.28800392150878906,
+   "seconds": 20.96708083152771,
+   "cpu_seconds": 129.93571300000002
+  },
+  "objective_rel_diff": 3.266174795116652e-11,
+  "kl_dev_bits": 1.0335549483742941e-10,
+  "dev_native": 6.144824735610022,
+  "dev_python": 6.1448247200903685,
+  "same_iterations": false,
+  "param_max_diff": 5.281361435249647e-05
+ }
+}

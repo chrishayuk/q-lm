@@ -25,7 +25,7 @@ import numpy as np
 from scipy.optimize import minimize
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ckpt, qexp  # noqa: E402
+import ckpt, pread, qexp  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", required=True)
@@ -38,6 +38,8 @@ ap.add_argument("--arms", default="U,BC")
 ap.add_argument("--frozen", default=None)
 ap.add_argument("--rounds", type=int, default=3)
 ap.add_argument("--ro-maxiter", type=int, default=1000)
+ap.add_argument("--readout", choices=["es", "pen"], default="es")  # es: the original early-stopped rule; pen: section 7.4
+ap.add_argument("--lam", default="auto")  # pen: "auto" (the registered search on U's states) or "LW,LB" (the fixed-lambda control)
 args = ap.parse_args()
 DEADLINE = calendar.timegm(time.strptime(args.deadline, "%Y-%m-%dT%H:%M:%SZ"))
 left = lambda: DEADLINE - time.time()
@@ -234,6 +236,8 @@ class Budget(Exception):
 
 
 def outcome(stop):
+    if "INCOMPLETE" in stop:
+        return "incomplete"
     if "BUDGET" in stop:
         return "deadline stop"
     if stop.startswith("early"):
@@ -300,9 +304,25 @@ def step_attention(p0, W, mask, tag):
     return best[1], rec
 
 
+LAM = None  # (lam_w, lam_b) for the penalised readout, set before the arms run
+
+
 def fit_readout(p, W0, tag):
     t0, c0 = time.time(), cpu()
     Xtr, Xf = states(DATA["ro"], p), states(DATA["fit"], p)
+    if args.readout == "pen":
+        W, rb = pread.fit(qlm, Xtr, DATA["ro"]["y"], W0, LAM[0], LAM[1], deadline=DEADLINE)
+        if W is None:
+            return W0, dict(rb, dev_fit_bits=None, seconds_total=time.time() - t0, positions_presented=rb["train_evals"] * DATA["ro"]["n"],
+                            flops_est=rb["train_evals"] * flops_ro_eval(DATA["ro"]["n"], True))
+        rb["dev_fit_bits"] = pread.dev_bits(qlm, Xf, DATA["fit"]["y"], W)
+        rb["stop"] = rb["stop"] if rb["complete"] else f"INCOMPLETE: {rb['stop']}"
+        rb["dev_evals"], rb["seconds_total"] = 1, time.time() - t0
+        rb["cpu_seconds"] = cpu() - c0
+        rb["positions_presented"] = rb["train_evals"] * DATA["ro"]["n"] + DATA["fit"]["n"]
+        rb["flops_est"] = rb["train_evals"] * flops_ro_eval(DATA["ro"]["n"], True) + flops_ro_eval(DATA["fit"]["n"], False)
+        e.log(f"  {tag} penalised readout (lam_w {LAM[0]:.0e}, lam_b {LAM[1]:.0e}): dev {rb['dev_fit_bits']:.4f}; {rb['iterations']} it; {rb['stop']}; {rb['seconds']:.0f}s")
+        return W, rb
     W, rb = e.fit_linear(Xtr, DATA["ro"]["y"], Xf, DATA["fit"]["y"], W0, tag, deadline=DEADLINE, maxiter=args.ro_maxiter)
     rb["seconds_total"], rb["cpu_seconds"] = time.time() - t0, cpu() - c0
     rb["positions_presented"] = rb["train_evals"] * DATA["ro"]["n"] + rb["dev_evals"] * DATA["fit"]["n"]
@@ -341,7 +361,7 @@ res = json.load(open(RES)) if os.path.exists(RES) else {"arms": {}}
 res.update(cell={"tag": args.tag, "d": D, "N_rep": args.rep, "N_att": args.att, "N_ro": args.ro, "representations": EMBF, "representation_check": rep_check,
                  "att_positions": DATA["att"]["n"], "ro_positions": DATA["ro"]["n"], "att_pairs": len(DATA["att"]["pos"]),
                  "unique_sentences": max(args.rep, args.att, args.ro), "unique_tokens": sum(len(s) for s in e.train[:max(args.rep, args.att, args.ro)])},
-           rules={"readout_start": "W = 0", "readout_maxiter": args.ro_maxiter, "attention_maxiter": ATT_MAXITER, "rounds": args.rounds},
+           rules={"readout": args.readout, "lam": args.lam, "readout_start": "W = 0", "readout_maxiter": args.ro_maxiter, "attention_maxiter": ATT_MAXITER, "rounds": args.rounds},
            execution={"engine_revision": subprocess.run(["git", "-C", os.path.expanduser("~/chris-source/qlm-engine-track"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
                       "engine_module": qlm.__file__, "engine_module_sha256": hashlib.sha256(open(qlm.__file__, "rb").read()).hexdigest(),
                       "research_revision": ckpt.research_revision(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")),
@@ -357,6 +377,36 @@ def save():
 
 save()
 MASK_BC = np.r_[np.ones(Q1 * Q1), np.zeros(4), np.ones(4 * Q1)]
+V1_ = V + 1
+UNSEEN = np.bincount([w for s in e.train[:args.ro] for w in s], minlength=V1_) == 0
+COMMON = np.bincount([w for s in e.train[:1000] for w in s], minlength=V1_) > 0
+
+
+def diag(p, W):
+    return pread.diagnostics(states(DATA["sel"], p), DATA["sel"]["y"], W, UNSEEN, COMMON)[1]
+
+
+if "unigram" not in res:
+    a_, dev_, utok = pread.unigram(np.bincount([w for s in e.train[:args.ro] for w in s], minlength=V1_), DATA["fit"]["y"], DATA["sel"]["y"])
+    res["unigram"] = {"lidstone_a": a_, "dev": dev_, **pread.target_diag(utok, DATA["sel"]["y"], UNSEEN, COMMON)}
+    save()
+if args.readout == "pen":
+    if args.lam != "auto":
+        LAM = tuple(float(x) for x in args.lam.split(","))
+    elif "lambda_search" in res:
+        LAM = (res["lambda_search"]["chosen"]["lam_w"], res["lambda_search"]["chosen"]["lam_b"])
+    else:
+        p0_ = np.zeros(NP)
+        try:
+            LAM, _, out_ = pread.search(qlm, states(DATA["ro"], p0_), DATA["ro"]["y"], states(DATA["fit"], p0_), DATA["fit"]["y"],
+                                        np.zeros((2 * D + 1, V + 1)), e.log, deadline=DEADLINE)
+        except RuntimeError as ex:
+            res["lambda_search"] = {"complete": False, "error": str(ex)}
+            save()
+            raise SystemExit(f"lambda search incomplete: {ex}")
+        res["lambda_search"] = out_
+        save()
+    res["rules"]["lam_used"] = list(LAM)
 
 for arm in ARMS:
     if res["arms"].get(arm, {}).get("complete") is True:
@@ -373,7 +423,7 @@ for arm in ARMS:
         tok = tok_bits(p, W, DATA["sel"])
         asave(tok, f"{OUT}/{arm}.tok.npy")
         res["arms"][arm] = {"complete": True, "admissible": outcome(rb["stop"]) in ("early stopping", "convergence"), "readout": rb,
-                            "select": e.breakdown(tok), "engine": engine_check(arm, p, W, tok, uniform=(arm == "U")), "peak_rss_gb": rss(),
+                            "select": e.breakdown(tok), "diagnostics": diag(p, W), "engine": engine_check(arm, p, W, tok, uniform=(arm == "U")), "peak_rss_gb": rss(),
                             **({"frozen_params": args.frozen} if arm == "BC-frozen" else {})}
         save()
         e.log(f"{arm}: select {tok.mean():.4f}; dev {rb['dev_fit_bits']:.4f}; {rb['stop']}; {rb['seconds_total']:.0f}s")
@@ -429,7 +479,7 @@ for arm in ARMS:
     pressure = {"embedding_mean_norm": float(np.linalg.norm(gx[:, :D], axis=1).mean()), "read_mean_norm": float(np.linalg.norm(gx[:, D:], axis=1).mean())}
     del gx
     res["arms"]["BC"] = {"complete": True, "admissible": admissible, "chosen_round": ch, "rounds": done, "parity": a.get("parity"),
-                         "select": e.breakdown(tok), "engine": engine_check("BC", pc, Wc, tok, uniform=False),
+                         "select": e.breakdown(tok), "diagnostics": diag(pc, Wc), "engine": engine_check("BC", pc, Wc, tok, uniform=False),
                          "representation_pressure": pressure, "peak_rss_gb": rss()}
     save()
     e.log(f"BC: select {tok.mean():.4f} (round {ch}; admissible {admissible}); pressure {pressure}")

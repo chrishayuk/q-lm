@@ -5,7 +5,7 @@ minimiser exists and is unique. Fitted to numerical convergence (no dev early st
 kernel qlm.linear_nll_grad_l2. Dev 0-999 is used only to choose (lam_w, lam_b), by the registered
 coordinate-wise search. Every fit's cost is recorded and the search cost is summed.
 """
-import math, resource, time
+import json, math, os, resource, time
 
 import numpy as np
 from scipy.optimize import minimize
@@ -62,40 +62,63 @@ def dev_bits(qlm, Xf, yf, W):
     return qlm.linear_nll(np.ascontiguousarray(Xf), np.asarray(yf, dtype=np.int64), np.ascontiguousarray(W)) / math.log(2)
 
 
-def search(qlm, X, y, Xf, yf, W0, log, deadline=None):
+def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True):
     """The registered coordinate-wise search (section 7.4):
     1. lam_w over GRID (descending, warm-started) at lam_b = LAM_B0; choose by dev;
     2. lam_b over GRID at the chosen lam_w; choose;
     3. lam_w over GRID again at the chosen lam_b (the interaction check); choose.
     An axis whose choice lies at a grid end is extended by a decade, at most MAX_EXT times per direction.
-    Only complete fits may be chosen. Ties within TIE go to the larger lambda. Returns the chosen pair,
+    Only complete fits may be chosen. Ties within TIE go to the larger lambda. `store` (a directory) keeps
+    every finished fit (W and its record) so a stopped search resumes without refitting. `collapsed` uses
+    the exact reduced problem (fit_collapsed); warm starts then pass the collapsed solution. Returns the chosen pair,
     its W, every fit's record and the summed cost. Coordinate-wise selection does not guarantee the
     global optimum over the pair."""
     fits, cache = [], {}
     budget = {"fits": 0}
 
+    V1 = W0.shape[1]
+
     def one(lw, lb, Wstart):
         key = (lw, lb)
         if key in cache:
             return cache[key]
+        stem = f"{store}/fit-{lw:.0e}-{lb:.0e}" if store else None
+        if stem and os.path.exists(stem + ".json"):
+            rec = json.load(open(stem + ".json"))
+            W = np.load(stem + "-W.npy")
+            Wc = np.load(stem + "-Wc.npy") if collapsed else W
+            rec["reloaded"] = True
+            fits.append(rec)
+            cache[key] = (W, rec, Wc)
+            return cache[key]
         if budget["fits"] >= MAX_FITS:
             raise RuntimeError("search budget (fits) exhausted")
         budget["fits"] += 1
-        W, rec = fit(qlm, X, y, Wstart, lw, lb, deadline)
+        if collapsed:
+            W, Wc, rec = fit_collapsed(qlm, X, y, V1, lw, lb, W0c=Wstart, deadline=deadline)
+        else:
+            W, rec = fit(qlm, X, y, Wstart if Wstart is not None else np.zeros_like(W0), lw, lb, deadline)
+            Wc = W
         if W is None:
             raise RuntimeError("deadline during the lambda search")
         rec["dev_bits"] = dev_bits(qlm, Xf, yf, W)
         rec["dev_evals"] = 1
+        if stem:
+            np.save(stem + "-W.npy", W)
+            if collapsed:
+                np.save(stem + "-Wc.npy", Wc)
+            tmp = stem + ".json.tmp"
+            json.dump(rec, open(tmp, "w"))
+            os.replace(tmp, stem + ".json")
         fits.append(rec)
         log(f"    fit lam_w {lw:.0e} lam_b {lb:.0e}: dev {rec['dev_bits']:.5f}; objective {rec['objective']:.8f}; |g| {rec['grad_max']:.1e}; "
             f"{rec['iterations']} it; {'complete' if rec['complete'] else 'INCOMPLETE: ' + rec['stop']}; {rec['seconds']:.0f}s")
-        cache[key] = (W, rec)
-        return W, rec
+        cache[key] = (W, rec, Wc)
+        return cache[key]
 
     def sweep(axis, fixed, Wstart, label):
         grid = list(GRID)
         ext = {"low": 0, "high": 0}
-        W = Wstart
         res = {}
         while True:
             for lam in grid:
@@ -104,7 +127,7 @@ def search(qlm, X, y, Xf, yf, W0, log, deadline=None):
                 lw, lb = (lam, fixed) if axis == "w" else (fixed, lam)
                 # warm start from the nearest already-fitted larger lambda on this sweep, else Wstart
                 larger = [l_ for l_ in res if l_ > lam]
-                Ws = cache[(min(larger), fixed) if axis == "w" else (fixed, min(larger))][0] if larger else W
+                Ws = cache[(min(larger), fixed) if axis == "w" else (fixed, min(larger))][2] if larger else Wstart
                 res[lam] = one(lw, lb, Ws)[1]
             ok = {l_: r_ for l_, r_ in res.items() if r_["complete"]}
             if not ok:
@@ -126,10 +149,11 @@ def search(qlm, X, y, Xf, yf, W0, log, deadline=None):
                             "dev": {f"{l_:.0e}": res[l_]["dev_bits"] for l_ in sorted(res)}, "complete": {f"{l_:.0e}": res[l_]["complete"] for l_ in sorted(res)}}
 
     t0, c0 = time.time(), cpu()
-    lw1, s1 = sweep("w", LAM_B0, W0, "sweep 1 (lam_w at lam_b 1e-4)")
-    lb1, s2 = sweep("b", lw1, cache[(lw1, LAM_B0)][0], f"sweep 2 (lam_b at lam_w {lw1:.0e})")
-    lw2, s3 = sweep("w", lb1, cache[(lw1, lb1)][0], f"sweep 3 (lam_w at lam_b {lb1:.0e})")
-    W, rec = cache[(lw2, lb1)]
+    start = None if collapsed else W0  # collapsed: None is W = 0
+    lw1, s1 = sweep("w", LAM_B0, start, "sweep 1 (lam_w at lam_b 1e-4)")
+    lb1, s2 = sweep("b", lw1, cache[(lw1, LAM_B0)][2], f"sweep 2 (lam_b at lam_w {lw1:.0e})")
+    lw2, s3 = sweep("w", lb1, cache[(lw1, lb1)][2], f"sweep 3 (lam_w at lam_b {lb1:.0e})")
+    W, rec, _ = cache[(lw2, lb1)]
     cost = {"fits": len(fits), "seconds": time.time() - t0, "cpu_seconds": cpu() - c0, "train_evals": sum(f_["train_evals"] for f_ in fits),
             "positions_presented": sum(f_["positions_presented"] for f_ in fits), "dev_evals": len(fits), "dev_positions_presented": len(fits) * len(yf)}
     out = {"chosen": {"lam_w": lw2, "lam_b": lb1}, "interaction_changed_lam_w": lw2 != lw1, "sweeps": [s1, s2, s3], "fits": fits, "cost": cost,
@@ -191,3 +215,205 @@ def unigram(counts, yf, ys):
     best = min(dev.values())
     a = max(a_ for a_, b_ in dev.items() if b_ <= best + TIE)
     return a, dev, bits(a, ys)
+
+
+def fit_collapsed(qlm, X, y, V1, lw, lb, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL):
+    """The same minimiser as `fit`, computed exactly on a reduced problem. The penalised objective is
+    invariant under permutations of the classes unseen in y, and its minimiser is unique, so at the
+    optimum every unseen class has the same weight column and bias. They are fitted as one class u with
+    multiplicity m: its logit carries + log m (parameterised as b_u' = b_u + log m) and its penalty is
+    weighted by m. Completeness is judged on the FULL objective: the expanded W must have
+    max |full gradient| <= GMAX_OK (one full-vocabulary evaluation). W0c, if given, is a collapsed start."""
+    t0, c0 = time.time(), cpu()
+    X = np.ascontiguousarray(X, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int64)
+    seen = np.bincount(y, minlength=V1) > 0
+    S = np.flatnonzero(seen)
+    m = V1 - len(S)
+    Vc = len(S) + (1 if m else 0)
+    remap = np.full(V1, -1)
+    remap[S] = np.arange(len(S))
+    yc = remap[y]
+    mult = np.ones(Vc)
+    off = np.zeros(Vc)
+    if m:
+        mult[-1], off[-1] = m, math.log(m)
+    Dd = X.shape[1]
+    shape = (Dd + 1, Vc)
+    nev = [0]
+
+    def fg(w):
+        nev[0] += 1
+        W = np.ascontiguousarray(w.reshape(shape))
+        f, g = qlm.linear_nll_grad(X, yc, W)
+        g = np.array(g)
+        bw, bb = W[:-1], W[-1] - off
+        f += 0.5 * lw * float((bw * bw * mult).sum()) + 0.5 * lb * float((bb * bb * mult).sum())
+        g[:-1] += lw * mult * bw
+        g[-1] += lb * mult * bb
+        return f, g.ravel()
+
+    class Deadline(Exception):
+        pass
+
+    def cb(_):
+        if deadline is not None and time.time() > deadline:
+            raise Deadline
+
+    if W0c is None:
+        W0c = np.zeros(shape)
+        W0c[-1] = off  # W = 0 in the full parameterisation
+    try:
+        r = minimize(fg, W0c.ravel(), jac=True, method="L-BFGS-B", callback=cb,
+                     options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
+    except Deadline:
+        return None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+    Wc = r.x.reshape(shape)
+    W = np.empty((Dd + 1, V1))
+    W[:, S] = Wc[:, :len(S)]
+    if m:
+        un = np.flatnonzero(~seen)
+        W[:-1, un] = Wc[:-1, -1:]
+        W[-1, un] = Wc[-1, -1] - off[-1]
+    t1 = time.time()
+    f_full, g_full = qlm.linear_nll_grad_l2(X, y, np.ascontiguousarray(W), lw, lb)
+    gmax = float(np.abs(np.asarray(g_full)).max())
+    rec = {"lam_w": lw, "lam_b": lb, "objective": float(f_full), "grad_max": gmax, "collapsed_classes": Vc, "unseen_merged": int(m),
+           "stop": str(r.message), "iterations": int(r.nit), "complete": bool("CONVERGENCE" in str(r.message) and gmax <= GMAX_OK),
+           "train_evals": nev[0], "positions_presented": nev[0] * len(y), "full_check_seconds": time.time() - t1,
+           "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
+    return np.ascontiguousarray(W), Wc, rec
+
+
+def fit_pre(qlm, X, y, V1, lw, lb, center=True, scale=True, sqrtm=True, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL):
+    """`fit_collapsed` in preconditioned coordinates: the same objective, an exact change of variables.
+    - centre: logits = (X - mu) W' + b~ with b = b~ - mu W (decouples the bias from the weights);
+    - scale: X' = (X - mu) / s, W = W' / s (per-feature standard deviation);
+    - sqrtm: the merged unseen class's parameters are divided by sqrt(m) (its curvature and penalty carry m).
+    The returned W is the full (D + 1) x V1 matrix; completeness is judged on the FULL objective.
+    W0c, if given, is a start in these preconditioned coordinates (as returned)."""
+    t0, c0 = time.time(), cpu()
+    X = np.ascontiguousarray(X, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int64)
+    seen = np.bincount(y, minlength=V1) > 0
+    S = np.flatnonzero(seen)
+    m = V1 - len(S)
+    Vc = len(S) + (1 if m else 0)
+    remap = np.full(V1, -1)
+    remap[S] = np.arange(len(S))
+    yc = remap[y]
+    mult, off = np.ones(Vc), np.zeros(Vc)
+    if m:
+        mult[-1], off[-1] = m, math.log(m)
+    r = 1.0 / np.sqrt(mult) if sqrtm else np.ones(Vc)
+    mu = X.mean(0) if center else np.zeros(X.shape[1])
+    s = np.maximum(X.std(0), 1e-8) if scale else np.ones(X.shape[1])
+    Xp = np.ascontiguousarray((X - mu) / s)
+    a = mu / s  # b'' = b~ - a . W'
+    Dd = X.shape[1]
+    shape = (Dd + 1, Vc)
+    nev = [0]
+
+    def unpack(th):
+        T = th.reshape(shape)
+        Wp = T[:-1] * r
+        bt = T[-1] * r + off
+        return Wp, bt
+
+    def fg(th):
+        nev[0] += 1
+        Wp, bt = unpack(th)
+        f, g = qlm.linear_nll_grad(Xp, yc, np.ascontiguousarray(np.vstack([Wp, bt])))
+        g = np.array(g)
+        b2 = bt - a @ Wp - off  # the bias's deviation from its offset, in the original coordinates
+        Wo = Wp / s[:, None]
+        f += 0.5 * lw * float((Wo * Wo * mult).sum()) + 0.5 * lb * float((b2 * b2 * mult).sum())
+        gb_pen = lb * mult * b2
+        g[:-1] += lw * mult * Wo / s[:, None] - np.outer(a, gb_pen)
+        g[-1] += gb_pen
+        g *= r  # chain rule through the sqrt(m) rescaling
+        return f, g.ravel()
+
+    class Deadline(Exception):
+        pass
+
+    def cb(_):
+        if deadline is not None and time.time() > deadline:
+            raise Deadline
+
+    th0 = np.zeros(shape).ravel() if W0c is None else W0c.ravel()
+    try:
+        res = minimize(fg, th0, jac=True, method="L-BFGS-B", callback=cb,
+                       options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
+    except Deadline:
+        return None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+    Wp, bt = unpack(res.x)
+    Wo = Wp / s[:, None]
+    b2 = bt - a @ Wp  # logit bias incl. the offset
+    W = np.empty((Dd + 1, V1))
+    W[:-1, S], W[-1, S] = Wo[:, :len(S)], b2[:len(S)]
+    if m:
+        un = np.flatnonzero(~seen)
+        W[:-1, un] = Wo[:, -1:]
+        W[-1, un] = b2[-1] - off[-1]
+    t1 = time.time()
+    f_full, g_full = qlm.linear_nll_grad_l2(X, y, np.ascontiguousarray(W), lw, lb)
+    gmax = float(np.abs(np.asarray(g_full)).max())
+    rec = {"lam_w": lw, "lam_b": lb, "precondition": {"center": center, "scale": scale, "sqrtm": sqrtm}, "objective": float(f_full), "grad_max": gmax,
+           "collapsed_classes": Vc, "unseen_merged": int(m), "stop": str(res.message), "iterations": int(res.nit),
+           "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0], "positions_presented": nev[0] * len(y),
+           "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
+    return np.ascontiguousarray(W), res.x.reshape(shape), rec
+
+
+def fit_native(qlm, X, y, V1, lw, lb, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL):
+    """`fit_pre(..., center=False, scale=False, sqrtm=True)` with the objective and gradient computed
+    natively (qlm.linear_grouped_nll_grad_l2, rescale=True). Same coordinates, so starts are interchangeable."""
+    t0, c0 = time.time(), cpu()
+    X = np.ascontiguousarray(X, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int64)
+    seen = np.bincount(y, minlength=V1) > 0
+    S = np.flatnonzero(seen)
+    m = V1 - len(S)
+    Vc = len(S) + (1 if m else 0)
+    remap = np.full(V1, -1)
+    remap[S] = np.arange(len(S))
+    yc = np.ascontiguousarray(remap[y])
+    mult = np.ones(Vc)
+    if m:
+        mult[-1] = m
+    shape = (X.shape[1] + 1, Vc)
+    nev = [0]
+
+    def fg(th):
+        nev[0] += 1
+        f, g = qlm.linear_grouped_nll_grad_l2(X, yc, np.ascontiguousarray(th.reshape(shape)), mult, lw, lb, True)
+        return f, np.asarray(g).ravel()
+
+    class Deadline(Exception):
+        pass
+
+    def cb(_):
+        if deadline is not None and time.time() > deadline:
+            raise Deadline
+
+    try:
+        res = minimize(fg, np.zeros(shape).ravel() if W0c is None else W0c.ravel(), jac=True, method="L-BFGS-B", callback=cb,
+                       options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
+    except Deadline:
+        return None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+    T = res.x.reshape(shape)
+    r = 1.0 / np.sqrt(mult)
+    Wg = T * r
+    W = np.empty((shape[0], V1))
+    W[:, S] = Wg[:, :len(S)]
+    if m:
+        W[:, np.flatnonzero(~seen)] = Wg[:, -1:]
+    t1 = time.time()
+    f_full, g_full = qlm.linear_nll_grad_l2(X, y, np.ascontiguousarray(W), lw, lb)
+    gmax = float(np.abs(np.asarray(g_full)).max())
+    rec = {"lam_w": lw, "lam_b": lb, "optimizer": "native-grouped-sqrtm", "objective": float(f_full), "grad_max": gmax, "collapsed_classes": Vc,
+           "unseen_merged": int(m), "stop": str(res.message), "iterations": int(res.nit),
+           "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0], "positions_presented": nev[0] * len(y),
+           "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
+    return np.ascontiguousarray(W), T, rec

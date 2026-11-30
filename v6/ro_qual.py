@@ -64,7 +64,8 @@ def wpath(name):
 
 # 1. the registered lambda search, from W = 0
 def do_search():
-    (lw, lb), W, out = pread.search(qlm, Xr, yr, Xf, yf, np.zeros((2 * D + 1, V1)), log, deadline=DEADLINE)
+    os.makedirs(f"{OUT}/search", exist_ok=True)
+    (lw, lb), W, out = pread.search(qlm, Xr, yr, Xf, yf, np.zeros((2 * D + 1, V1)), log, deadline=DEADLINE, store=f"{OUT}/search", collapsed=True)
     asave(W, wpath("search"))
     return out
 
@@ -148,7 +149,7 @@ def do_refit():
     s0 = pread.dev_bits(qlm, Xs, ys, W)
     f0 = ST["fits"]["zero"]["objective"]
     for k in range(3):
-        W, rec = pread.fit(qlm, Xr, yr, W, LW, LB, deadline=DEADLINE)
+        W, rec = pread.fit(qlm, Xr, yr, W, LW, LB, deadline=DEADLINE)  # full objective, from the previous solution
         assert W is not None
         rec["select_bits"] = pread.dev_bits(qlm, Xs, ys, W)
         recs.append(rec)
@@ -159,6 +160,9 @@ def do_refit():
 
 
 RF = stage("refit", do_refit)
+if not RF["pass"]:
+    log("repeated-refit control FAILED: stop and report")
+    sys.exit(3)
 
 
 # 5. coordinate-search stability: the 3 x 3 block around the chosen pair
@@ -171,7 +175,7 @@ def do_block():
             if abs(math.log10(key[0] / lw)) + abs(math.log10(key[1] / lb)) < 1e-9:
                 rec = known[key]
             else:
-                W, rec = pread.fit(qlm, Xr, yr, WU, lw, lb, deadline=DEADLINE)
+                W, _, rec = pread.fit_collapsed(qlm, Xr, yr, V1, lw, lb, deadline=DEADLINE)
                 assert W is not None
                 rec["dev_bits"] = pread.dev_bits(qlm, Xf, yf, W)
                 log(f"[block] lam_w {lw:.0e} lam_b {lb:.0e}: dev {rec['dev_bits']:.5f}; complete {rec['complete']}; {rec['seconds']:.0f}s")
@@ -183,29 +187,40 @@ def do_block():
 
 
 BK = stage("block", do_block)
+if not BK["pass"]:
+    log("coordinate search unstable (a neighbour beats the choice): stop; the full grid is needed (section 7.4)")
+    sys.exit(4)
 
 
 # 6. BC, twice
 def bc(name, pstart):
     p, W = pstart.copy(), WU
-    rounds = []
-    for rd in (1, 2, 3):
+    Wc_prev = None
+    rounds = res.get(f"{name}-partial", [])  # completed rounds survive a stop
+    if rounds:
+        rd0 = len(rounds)
+        p, W = np.load(f"{OUT}/{name}-round{rd0}-params.npy"), np.load(f"{OUT}/{name}-round{rd0}-W.npy")
+        log(f"[{name}] resuming after round {rd0}")
+    for rd in range(len(rounds) + 1, 4):
         p_new, ra = step_attention(p, W, MASK_BC, f"{name} round {rd}")
         assert "BUDGET" not in ra["stop"], "deadline"
         Xn = states(DATA["ro"], p_new)
-        W_new, rb = pread.fit(qlm, Xn, yr, W, LW, LB, deadline=DEADLINE)
+        W_new, Wc_prev, rb = pread.fit_collapsed(qlm, Xn, yr, V1, LW, LB, W0c=Wc_prev, deadline=DEADLINE)  # exact reduced problem
         assert W_new is not None, "deadline"
         rb["dev_bits"] = pread.dev_bits(qlm, states(DATA["fit"], p_new), yf, W_new)
         p, W = p_new, W_new
         asave(p, f"{OUT}/{name}-round{rd}-params.npy")
         asave(W, f"{OUT}/{name}-round{rd}-W.npy")
         rounds.append({"attention": ra, "readout": rb, "dev_bits": rb["dev_bits"], "outcomes": [outcome(ra["stop"]), "convergence" if rb["complete"] else "INCOMPLETE"]})
+        res[f"{name}-partial"] = rounds
+        save()
         log(f"[{name}] round {rd}: dev {rb['dev_bits']:.5f}; outcomes {rounds[-1]['outcomes']}; readout {rb['iterations']} it, {rb['seconds']:.0f}s")
     ch = 1 + int(np.argmin([r_["dev_bits"] for r_ in rounds]))
     pc, Wc = np.load(f"{OUT}/{name}-round{ch}-params.npy"), np.load(f"{OUT}/{name}-round{ch}-W.npy")
     sel = pread.dev_bits(qlm, states(DATA["sel"], pc), ys, Wc)
     adm = all(o in ("early stopping", "convergence") for r_ in rounds[:ch] for o in r_["outcomes"])
     log(f"[{name}] chosen round {ch}: dev {rounds[ch - 1]['dev_bits']:.5f}; select {sel:.5f}; admissible {adm}")
+    res.pop(f"{name}-partial", None)
     return {"rounds": rounds, "chosen_round": ch, "dev_bits": rounds[ch - 1]["dev_bits"], "select_bits": sel, "admissible": adm, "start_params_norm": float(np.linalg.norm(pstart))}
 
 
