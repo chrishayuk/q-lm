@@ -73,6 +73,10 @@ U > B > BC > TF-ATT-1 > TF-ATT-4.
 - **The readouts are early-stopped and unpenalised** (ATTENTION-SCALE-001). LEARNING-CURVE-001
   section 7 qualifies their sizes at about 0.05 bits on select. If a penalised readout replaces
   them, this experiment is re-run, not patched.
+  - At 1k, exploration (not yet qualified) shows how much the start can matter. From W = 0, U
+    scores 6.761 on select; from an incompatible warm start it scores 9.653.
+  - **So the directions here are reliable; the sizes (0.46, 0.39, the 85% split) are qualified by
+    the readout rule**, as the select contrasts are. The penalised readout may change both U and BC.
 - **The judges are judges.** J1 is a 4-layer transformer trained on the same data. J2 is out of
   domain and reads lowercase, space-separated text. Neither is a reading by a person; the blind
   set is for that.
