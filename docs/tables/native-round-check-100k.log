@@ -1,0 +1,5 @@
+=== ATTENTION-SCALE-001 at 2026-11-30T06:53:06Z; deadline in -1.52 h; d 64, q1 17; fitting sentences 15000
+pairs: train 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions; 0s; peak RSS 0.35 GB
+  BC-100k round 1 (native) attention step: dev 4.8813 -> 4.8167 (best at 40); early stopping (dev 0-999); 0: 4.8813; 10: 4.8223; 20: 4.8187; 30: 4.8168; 40: 4.8167; 50: 4.8169; 60: 4.8171; 70: 4.8170; 233s; profile: attention 65s, vocab 141s, gradient 27s over 76 train evals; peak RSS 4.42 GB
+  BC-100k round 1 readout (native check) readout refit (128 inputs): dev 0-999 4.8167 -> 4.7657 (best at 40); early stopping (dev 0-999); 237s
+{"round_seconds": {"native": 471.30685591697693, "numpy": 1433.71196103096}, "round_speedup": 3.0419925851524545, "attention_step_speedup": 4.973265961706823} same trajectory True; params diff 8.67e-10; W diff 1.10e-06; dev 4.816705 vs 4.816705; readout dev 4.765732 vs 4.765732

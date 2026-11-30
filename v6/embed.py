@@ -7,7 +7,10 @@ sentence START and END. PPMI with context-distribution smoothing (alpha 0.75). T
 - sparse-d: the nmf codes truncated to each word's top K features.
 Saved to DIR/embed-N-METHOD-D.npz (matrix: V x d, rows indexed by word id).
 
-    <qlm venv python> -E -P v6/embed.py DIR N [--dims 32,64,128,256] [--k 8]
+    <qlm venv python> -E -P v6/embed.py DIR N [--dims 32,64,128,256] [--k 8] [--svd-only]
+
+--svd-only skips NMF and sparse (the SVD output is unchanged) and writes the build's wall clock,
+CPU time and PPMI size to DIR/embed-N-svd-D.cost.json (LEARNING-CURVE-001).
 """
 import os, sys, time
 
@@ -23,13 +26,16 @@ args = sys.argv[1:]
 d_dir, n = args[0], int(args[1])
 DIMS = [int(x) for x in (args[args.index("--dims") + 1] if "--dims" in args else "32,64,128,256").split(",")]
 K = int(args[args.index("--k") + 1]) if "--k" in args else 8
+SVD_ONLY = "--svd-only" in args
+import json, resource  # noqa: E402
+_cpu = lambda: sum(resource.getrusage(resource.RUSAGE_SELF)[:2])
 core.setup(d_dir, n)
 V, enc, wid = core.V, core.enc, core.wid
 inv = {i: w for w, i in wid.items()}
 START, END, V2 = V + 1, V, V + 2
 OFFS = (-2, -1, 1, 2)
 
-t0 = time.time()
+t0, c0 = time.time(), _cpu()
 rows, cols = [], []
 for s in enc:
     seq = np.array([START, START] + list(s) + [END, END], dtype=np.int64)
@@ -50,6 +56,7 @@ pmi = np.log(M.data / tot / (pw[M.row] * pc[M.col]))
 keep = pmi > 0
 P = sp.csr_matrix((pmi[keep], (M.row[keep], M.col[keep])), shape=M.shape)
 print(f"PPMI: {V} words x {P.shape[1]} contexts, {P.nnz} positive entries; {time.time() - t0:.0f}s")
+ppmi_cost = {"wall_s": time.time() - t0, "cpu_s": _cpu() - c0, "ppmi_nnz": int(P.nnz), "tokens": int(sum(len(s) + 1 for s in enc))}
 
 freq = np.asarray((M.tocsr()).sum(1)).ravel()
 PROBES = "dog puppy cat ran jumped happy sad she he mom ball park big quickly said".split()
@@ -82,13 +89,18 @@ def report(name, E):
 
 
 for d in DIMS:
-    t = time.time()
+    t, cs = time.time(), _cpu()
     svd = TruncatedSVD(d, random_state=0, algorithm="randomized", n_iter=7)
     U = svd.fit_transform(P)  # U * S
     E = U / np.sqrt(np.maximum(svd.singular_values_, 1e-12))  # U * sqrt(S)
     np.savez_compressed(f"{d_dir}/embed-{n}-svd-{d}.npz", matrix=E.astype(np.float32))
     print(f"svd-{d}: {time.time() - t:.0f}s")
+    if SVD_ONLY:
+        with open(f"{d_dir}/embed-{n}-svd-{d}.cost.json", "w") as f:
+            json.dump({"ppmi": ppmi_cost, "svd_wall_s": time.time() - t, "svd_cpu_s": _cpu() - cs, "n_iter": 7, "sentences": n, "dims": d}, f, indent=1)
     report(f"svd-{d}", E)
+    if SVD_ONLY:
+        continue
     t = time.time()
     nmf = NMF(d, init="nndsvda", random_state=0, max_iter=300, tol=1e-4)
     Wn = nmf.fit_transform(P)

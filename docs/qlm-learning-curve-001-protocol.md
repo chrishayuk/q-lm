@@ -1,7 +1,7 @@
 # QLM-LEARNING-CURVE-001: why Q-LM gains less from more data (protocol)
 
-**Status: DRAFT for review (2026-11-30). Not frozen; nothing has been launched.** It is frozen by a
-commit that changes this line, before any stage-1 run.
+**Status: FROZEN 2026-11-30T07:01:25Z**, after the advisor's review (section 6) and check 1, and before any stage-0 or
+later run. Changes after this point are dated revisions.
 
 **The question:** why does Q-LM learn more from little data than a transformer, but gain less from
 additional data? The objective is the slope of the learning curve and the component responsible,
@@ -25,7 +25,7 @@ not parity at one size.
 
 | measurement | sizes | reusable as |
 |---|---|---|
-| TF-ATT-1, TF-ATT-4 (and TF-FULL-4), 3 seeds, 6,000 steps × 64 | 1k, 10k, 100k | the transformer reference ladder **at fixed training compute** (384,000 presentations at every size) |
+| TF-ATT-1, TF-ATT-4 (and TF-FULL-4), 3 seeds, 6,000 steps × 64, width 128 | 1k, 10k, 100k | the transformer reference ladder at a **fixed number of sentence presentations** (384,000 at every size). This is not matched compute, and not matched to Q-LM |
 | TF-ATT-4, TF-FULL-4 at 24,000 steps (3 seeds) | 100k | the training-length sensitivity at 100k: ATT-4 gains 0.155 |
 | transformer `.curve` files (bits every 250 steps) | all | loss against presentations, descriptive (scored on dev, not select) |
 | BC-10k: 5.2574, d = 32, attention and readout fitted on all 10k | 10k | one clean point of a d = 32 ladder |
@@ -40,7 +40,8 @@ not parity at one size.
 | **BC 10k → 100k gain (0.610)** | width 32 → 64; fitting 10k → 15k (not 100k); attention learned warm from different checkpoints |
 | **Transformer 10k → 100k gain** | fixed presentations: about 43 epochs at 10k, 4.3 at 100k. At 100k it is undertrained (24k steps: +0.155 for ATT-4; ATT-1 untested). Its slope is, if anything, understated |
 | **Holdback** | the transformer trains on 0.9N, Q-LM on N. The cost was measured at 0.017 (FULL-4, 100k), so this is disclosed, not corrected |
-| **Compute** | the transformer's budget is fixed across sizes; Q-LM's grows with N. Neither curve is at matched compute |
+| **Compute** | the transformer's presentations are fixed across sizes; Q-LM's grow with N. Neither curve is at matched compute, and presentations are not compute |
+| **Width** | Q-LM 32 or 64; the transformer 128 (TF-FULL-4 at width 64 exists: 7.736, 5.518, 4.320) |
 
 ### What the existing numbers already say (descriptive)
 
@@ -72,13 +73,38 @@ at both steps. The deficit is in how much Q-LM gains per tenfold at every scale,
 
 **Width is fixed within a ladder.** The primary ladder uses d = 64 (as at 100k). A d = 32 control
 ladder matches the 10k results.
+- Neither is the transformer's width, which is 128.
+- So the comparison is between learning curves of two differently sized models, not of matched
+  capacity.
+
+**Every cell is fitted from scratch against its own representations.**
+- PPMI-SVD representations built from different N are different coordinate systems.
+- So attention starts from exactly uniform (relevance 0) and the readout from W = 0 in every cell.
+- No learned parameter is transplanted between representations.
+- **BC's first attention step uses its own cell's U readout**, itself fitted from W = 0, as in
+  ATTENTION-SCALE-001. From W = 0 every logit is equal, and the readout gives attention no credit. The only exception is the
+  supplementary cell of stage 3, which keeps the 100k representations its attention was learned
+  on.
 
 **One change from earlier experiments, declared now:** the readout starts from W = 0 at every size,
 because the new sizes have no checkpoint readout to warm-start from.
 - Readout fits therefore run up to 1,000 iterations, not 300. This is a fixed budget for all cells.
   Admissibility is unchanged: an iteration-cap stop is inadmissible.
-- **Check before stage 1:** at 10k, d = 32, U from W = 0 must reproduce the warm-started U
-  (5.3371) within 0.005. If it does not, stop and revise this protocol.
+- **Checks before stage 1** (the qualification). If any fails, stop and revise this protocol:
+  1. **Native path:** one complete BC-100k round of ATTENTION-SCALE-001 (attention step, then
+     readout step) re-run on the native attention-step path must reproduce the recorded numpy
+     round: the same dev trajectory and chosen iteration, and the same readout result to 1e-4
+     bits (`v6/native_round_check.py`).
+     - **Passed** (2026-11-30): identical trajectory, chosen iteration 40, the same 76 training
+       evaluations; parameters within 8.7e-10; readout dev 4.765732 both ways
+       (`docs/tables/native-round-check-100k.json`).
+     - **Measured total time:** the attention step 1,160 s → 233 s (5.0×); the full round 1,434 s →
+       471 s (3.0×). The native readout fit (237 s) is now half of a round.
+  2. **W = 0, uniform:** at 10k, d = 32, U from W = 0 must reproduce the warm-started U (5.3371)
+     within 0.005.
+  3. **W = 0, full BC:** at 10k, d = 32, the complete BC alternating trajectory from W = 0 (up to
+     3 rounds) must be admissible and reproduce BC-10k (5.2574) within 0.005. Equal starting
+     readouts do not guarantee equal alternating learning.
 
 **Notation:** N_rep is the sentences the representations are built from; N_att and N_ro are the
 sentences the attention and readout are fitted on.
@@ -106,22 +132,37 @@ sentences the attention and readout are fitted on.
 
 ### Stage 3: which component's gain decays (factorial at both tenfold steps, d = 64)
 
-For each step (1k → 10k and 10k → 100k), with lo and hi the two sizes:
+At each step, (lo, hi) = (1k, 10k) and (10k, 100k).
 
-| cell | N_rep | N_att | N_ro | what it isolates |
-|---|---|---|---|---|
-| diagonal (stage 1) | lo, hi | = N_rep | = N_rep | the total gain |
-| R | hi | lo | lo | representations only |
-| F | lo | hi | hi | fitting only (attention and readout) |
-| A: readout only | hi | lo, attention frozen | hi | the readout's data limit |
-| B: attention only | hi | hi | lo | the attention's data limit |
+**Factors, each at lo or hi:**
+- N_rep: the representations;
+- N_att: the sentences of the attention steps;
+- N_ro: the sentences of the readout steps.
 
-Readings, all descriptive:
-- the gain from representations, from fitting, and their interaction (the total minus the two
-  single-factor gains);
-- a positive interaction means better representations need more fitting data to pay off: the
-  cooperative effect;
-- at 10k → 100k, A uses the existing BC-100k attention (fitted on 15k), so its lo is 15k there.
+The alternating rule is unchanged: attention steps are fitted on N_att and readout steps on N_ro,
+up to 3 rounds. Every cell is fitted from scratch on its own representations.
+
+**The full 2³ factorial at each step:** 8 cells, of which 2 (all lo, all hi) are stage-1 cells.
+
+| cell (rep, att, ro) | isolates |
+|---|---|
+| hi, lo, lo | representations only |
+| lo, hi, hi | fitting only |
+| hi, lo, hi | readout data, with better representations |
+| hi, hi, lo | attention data, with better representations |
+| lo, hi, lo and lo, lo, hi | attention or readout data alone |
+
+**Estimated:** each factor's main effect and the interactions. A positive representation × fitting
+interaction means better representations need more fitting data to pay off: the cooperative effect.
+
+**Order:**
+- the 1k → 10k step first (cheap);
+- at 10k → 100k: (hi, lo, hi), (hi, hi, lo), (lo, hi, hi), (hi, lo, lo), then the rest.
+
+**Supplementary, not a factorial cell:**
+- BC-100k's attention, fitted on 15k with the 100k representations, is frozen with the readout
+  refitted on 100k sentences.
+- It reports how much of last night's 4.6474 was the readout's data limit.
 
 ### Stage 4: width control (d = 32)
 
@@ -146,6 +187,16 @@ These either need new mechanisms or depend on what this protocol finds:
   - bits gained per doubling of N, between adjacent sizes;
   - per tenfold, at 1k → 10k and 10k → 100k;
   - the same for the transformer references, on the seed mean with the seed range.
+- **Four separate axes**, never merged:
+  1. unique observations: training sentences and tokens;
+  2. total token presentations:
+     - Q-LM: positions processed, summed over every loss evaluation, plus the embedding count pass;
+     - the transformer: steps × batch × tokens;
+  3. cumulative wall-clock time;
+  4. CPU time (process user and system) and estimated arithmetic (FLOPs).
+
+  A model that needs fewer observations but presents them many times is not, for that reason,
+  cheaper to train.
 - **Marginal improvement:**
   - per additional 1,000 sentences;
   - per additional CPU-second: Q-LM's cumulative CPU time to fit, including embeddings;
@@ -154,7 +205,8 @@ These either need new mechanisms or depend on what this protocol finds:
   - The transformer's MPS seconds are recorded but not equated with CPU seconds.
 - **Per-cell cost:** wall clock, evaluations and positions per second for each attention step and
   readout fit, and peak memory.
-- **Representation pressure** (descriptive, no learning): the norm of the readout's gradient with
+- **Representation pressure** (a diagnostic only, not evidence that refining representations would
+  improve prediction or generalisation): the norm of the readout's gradient with
   respect to the input embedding and the read, per position, at each N. It shows how much the
   frozen representations "want" to move, without moving them.
 
@@ -167,6 +219,14 @@ These either need new mechanisms or depend on what this protocol finds:
 - **numpy:** the attention scores and the attention-parameter gradient (the reference).
 - **Recorded per run:** engine revision, module path, sha256 and backends, as in
   ATTENTION-SCALE-001.
+- **Runner:** `v6/lcurve.py`, one cell per invocation.
+  - The cell asserts that its rebuilt representations equal the qualified checkpoint's where one
+    exists (1k and 10k at d = 32; 100k at d = 64).
+  - It checks native against numpy at its first evaluation.
+  - It scores each arm through the engine from a checkpoint (`ckpt/lcurve/`).
+  - Embeddings: `v6/embed.py --svd-only` (unchanged SVD output, with its cost recorded).
+- **Timing integrity:** transformer runs never overlap a timed Q-LM cell, so wall-clock and CPU
+  measurements are not shared.
 - **Operational:** per-cell state, atomic writes and resume. Each stage has a wall-clock budget,
   with deadline stops recorded as incomplete.
 
@@ -184,6 +244,15 @@ These either need new mechanisms or depend on what this protocol finds:
    share is read only if its contrast counts at the step where it is larger.
 4. **The cooperative effect:** whether the representation × fitting interaction is positive at
    either step.
+
+**A plateau is not read as a capacity limit** unless optimisation and regularisation are checked at
+that cell:
+- every fit admissible, with no binding iteration budget;
+- a fourth round, run as a control;
+- the readout with an L2 penalty chosen on dev 0-999. The ML readout has no penalty and relies on
+  early stopping.
+
+Without these checks, a plateau is reported as unexplained.
 
 **Single-head parity at 100k** (BC ≤ 4.472 with N_fit = 100k) is recorded, but it is a by-product,
 not the objective.
@@ -205,12 +274,14 @@ The total is about 16 CPU-hours, run serially (each fit uses every core). Peak m
 **Order, if the budget is cut:** stage 0, then stage 1 (the 100k cell last), then stage 2, then
 stage 3 at 10k → 100k, then stage 3 at 1k → 10k, then stage 4.
 
-## 6. Open decisions for review
+## 6. Decisions (advisor review, 2026-11-30)
 
-1. **Primary width:** d = 64, matching 100k and the transformer comparison, with d = 32 as the
-   control. The alternative is d = 32 primary, matching every result at 10k.
-2. **The transformer budget rule:** keep 6,000 steps as primary (comparable with the registry) and
-   use 24,000 steps as the slope control. The alternative is training every transformer to
-   holdback convergence.
-3. **The W = 0 readout start,** with 1,000 iterations, is the one rule change from earlier
-   experiments. It is checked at 10k before stage 1.
+1. **Primary width:** 64; 32 is the control. Both are distinct from the transformer's 128.
+2. **Transformer training:** 6,000 steps is the reference; extended training is a sensitivity
+   control. Fixed presentations are not described as matched compute.
+3. **W = 0 readout start:** approved, subject to the three checks before stage 1.
+4. **The factorial:** the primary factorial uses consistent lo and hi budgets for all three
+   factors. The 15k-fitted BC-100k is supplementary only.
+5. **No parameter transplant** across representations.
+6. **Representation pressure** is a diagnostic only.
+7. **No plateau is read as capacity** without the optimisation and regularisation checks.

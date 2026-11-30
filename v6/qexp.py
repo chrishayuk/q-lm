@@ -106,21 +106,28 @@ class Exp:
         W, rec = self.fit_linear(X, y, Xf, yf, m.readout(), tag)
         return m.with_readout(W), rec
 
-    def fit_linear(self, X, y, Xf, yf, W0, tag, deadline=None):
+    def fit_linear(self, X, y, Xf, yf, W0, tag, deadline=None, maxiter=300):
         """FBLOCK's ML readout rule: L-BFGS-B on the training NLL from W0 (maxiter 300, maxcor 20,
         no penalty), dev 0-999 every 10 iterations, best kept, stop after 30 without improvement.
-        X: N x D states, W0: (D + 1) x V1."""
+        X: N x D states, W0: (D + 1) x V1. `maxiter` is the iteration budget (300 unless a protocol
+        declares otherwise); the record counts training and dev evaluations."""
         t0 = time.time()
         X, Xf = np.ascontiguousarray(X, dtype=np.float64), np.ascontiguousarray(Xf, dtype=np.float64)
         y, yf = np.array(y, dtype=np.int64), np.array(yf, dtype=np.int64)
         shape = W0.shape
         assert shape[0] == X.shape[1] + 1
 
+        nev = [0, 0]
+
         def nll(w):
+            nev[0] += 1
             f, g = qlm.linear_nll_grad(X, y, np.ascontiguousarray(w.reshape(shape)))
             return f, g.ravel()
 
-        dev = lambda w: qlm.linear_nll(Xf, yf, np.ascontiguousarray(w.reshape(shape))) / math.log(2)
+        def dev(w):
+            nev[1] += 1
+            return qlm.linear_nll(Xf, yf, np.ascontiguousarray(w.reshape(shape))) / math.log(2)
+
         best, it, hist = [dev(W0.ravel()), W0.ravel().copy(), 0], [0], []
         hist.append(f"0: {best[0]:.4f}")
 
@@ -144,7 +151,7 @@ class Exp:
 
         stop = "iteration cap"
         try:
-            res = minimize(nll, W0.ravel(), jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": 300, "maxcor": 20})
+            res = minimize(nll, W0.ravel(), jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": maxiter, "maxcor": 20})
             stop = str(res.message)
             b = dev(res.x)
             if b < best[0]:
@@ -155,7 +162,8 @@ class Exp:
             stop = "BUDGET STOP (deadline)"
         W = np.ascontiguousarray(best[1].reshape(shape))
         rec = {"dev_fit_start": float(hist[0].split()[-1]), "dev_fit_bits": best[0], "best_iter": best[2], "stop": stop, "trajectory": hist,
-               "seconds": time.time() - t0, "train_positions": len(y), "inputs": X.shape[1]}
+               "seconds": time.time() - t0, "train_positions": len(y), "inputs": X.shape[1],
+               "maxiter": maxiter, "train_evals": nev[0], "dev_evals": nev[1], "dev_positions": len(yf)}
         self.log(f"  {tag} readout refit ({X.shape[1]} inputs): dev 0-999 {hist[0].split()[-1]} -> {best[0]:.4f} (best at {best[2]}); {stop}; {time.time() - t0:.0f}s")
         return W, rec
 

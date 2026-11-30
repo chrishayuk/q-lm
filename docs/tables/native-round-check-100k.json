@@ -1,0 +1,94 @@
+{
+ "attention": {
+  "native": {
+   "dev_bits": 4.8167051761143345,
+   "best_iter": 40,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.8813",
+    "10: 4.8223",
+    "20: 4.8187",
+    "30: 4.8168",
+    "40: 4.8167",
+    "50: 4.8169",
+    "60: 4.8171",
+    "70: 4.8170"
+   ],
+   "seconds": 233.1676230430603,
+   "profile": {
+    "attention_s": 64.7117428779602,
+    "vocab_s": 141.41069746017456,
+    "gradient_s": 26.756648302078247,
+    "evals": 76,
+    "optimiser_and_python_overhead_s": 0.2884104251861572
+   }
+  },
+  "numpy": {
+   "dev_bits": 4.81670517612566,
+   "best_iter": 40,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.8813",
+    "10: 4.8223",
+    "20: 4.8187",
+    "30: 4.8168",
+    "40: 4.8167",
+    "50: 4.8169",
+    "60: 4.8171",
+    "70: 4.8170"
+   ],
+   "seconds": 1159.6046030521393,
+   "profile": {
+    "attention_s": 62.593029499053955,
+    "vocab_s": 634.141149520874,
+    "gradient_s": 462.1416382789612,
+    "evals": 76,
+    "optimiser_and_python_overhead_s": 0.7286615371704102
+   }
+  },
+  "same_trajectory": true,
+  "params_max_abs_diff": 8.674339024850042e-10,
+  "params_max_abs": 1.426016073886721
+ },
+ "readout": {
+  "native_attention_then_readout": {
+   "dev_fit_bits": 4.7657320796705145,
+   "best_iter": 40,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.8167",
+    "10: 4.8012",
+    "20: 4.7857",
+    "30: 4.7781",
+    "40: 4.7657",
+    "50: 4.7699",
+    "60: 4.7693",
+    "70: 4.7762"
+   ],
+   "seconds": 237.2530460357666
+  },
+  "numpy": {
+   "dev_fit_bits": 4.765732093833015,
+   "best_iter": 40,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.8167",
+    "10: 4.8012",
+    "20: 4.7857",
+    "30: 4.7781",
+    "40: 4.7657",
+    "50: 4.7699",
+    "60: 4.7693",
+    "70: 4.7762"
+   ],
+   "seconds": 273.20782685279846
+  },
+  "W_max_abs_diff": 1.0960013430150184e-06
+ },
+ "round_seconds": {
+  "native": 471.30685591697693,
+  "numpy": 1433.71196103096
+ },
+ "round_speedup": 3.0419925851524545,
+ "attention_step_speedup": 4.973265961706823
+}
