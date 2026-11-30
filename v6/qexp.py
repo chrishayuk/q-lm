@@ -106,7 +106,7 @@ class Exp:
         W, rec = self.fit_linear(X, y, Xf, yf, m.readout(), tag)
         return m.with_readout(W), rec
 
-    def fit_linear(self, X, y, Xf, yf, W0, tag):
+    def fit_linear(self, X, y, Xf, yf, W0, tag, deadline=None):
         """FBLOCK's ML readout rule: L-BFGS-B on the training NLL from W0 (maxiter 300, maxcor 20,
         no penalty), dev 0-999 every 10 iterations, best kept, stop after 30 without improvement.
         X: N x D states, W0: (D + 1) x V1."""
@@ -127,8 +127,13 @@ class Exp:
         class Stop(Exception):
             pass
 
+        class Deadline(Exception):
+            pass
+
         def cb(wk):
             it[0] += 1
+            if deadline is not None and time.time() > deadline:
+                raise Deadline
             if it[0] % 10 == 0:
                 b = dev(wk)
                 hist.append(f"{it[0]}: {b:.4f}")
@@ -146,6 +151,8 @@ class Exp:
                 best[:] = [b, res.x.copy(), it[0]]
         except Stop:
             stop = "early stopping (dev 0-999)"
+        except Deadline:
+            stop = "BUDGET STOP (deadline)"
         W = np.ascontiguousarray(best[1].reshape(shape))
         rec = {"dev_fit_start": float(hist[0].split()[-1]), "dev_fit_bits": best[0], "best_iter": best[2], "stop": stop, "trajectory": hist,
                "seconds": time.time() - t0, "train_positions": len(y), "inputs": X.shape[1]}

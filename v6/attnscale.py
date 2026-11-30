@@ -16,7 +16,7 @@ SMOKE = os.environ.get("QLM_SMOKE") == "1"  # a fast end-to-end check of the scr
 SIZE, CK, FIT_SENTS = "100k", "ckpt/fblock-F1-100k", (300 if SMOKE else 15000)
 MAXITER = 3 if SMOKE else 200
 if SMOKE:
-    DEADLINE = time.time() + 1200
+    DEADLINE = time.time() + float(os.environ.get("QLM_SMOKE_SECONDS", "1200"))
 e = qexp.Exp(SIZE, "attnscale-100k-smoke" if SMOKE else "attnscale-100k")
 qlm = qexp.qlm
 OUT = os.environ.get("QLM_SMOKE_DIR", "runs/attnscale/100k-smoke") if SMOKE else "runs/attnscale/100k"
@@ -199,10 +199,35 @@ def score(mm):
 m0 = qlm.BlockModel(CK)
 st = json.load(open(STATE)) if os.path.exists(STATE) else {"arms": {}}
 res = json.load(open(RES)) if os.path.exists(RES) else {"arms": {}, "fit_sentences": FIT_SENTS}
-save = lambda: (json.dump(st, open(STATE, "w"), indent=1), json.dump(res, open(RES, "w"), indent=1))
+def _atomic(obj, path):
+    tmp = f"{path}.tmp-{os.getpid()}"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=1)
+    os.replace(tmp, path)
+
+
+def save():
+    _atomic(st, STATE)
+    _atomic(res, RES)
+
+
+def asave(arr, path):
+    tmp = f"{path}.tmp-{os.getpid()}.npy"
+    np.save(tmp, arr)
+    os.replace(tmp, path)
+
+res["execution"] = {
+    "engine_revision": __import__("subprocess").run(["git", "-C", os.path.expanduser("~/chris-source/qlm-engine-track"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+    "engine_module": qlm.__file__,
+    "engine_module_sha256": __import__("hashlib").sha256(open(qlm.__file__, "rb").read()).hexdigest(),
+    "engine_module_mtime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(qlm.__file__))),
+    "backends": {"readout fitting": "native Rust (qlm.linear_nll_grad / linear_nll)", "select scoring": "native Rust engine (BlockModel.run), cross-checked against numpy",
+                 "attention-learning loss and gradient": "numpy (validated reference; no native gradient path yet)", "pair construction": "Python, one-time setup",
+                 "optimiser": "scipy L-BFGS-B"}}
+save()
 
 # --- U-100k: uniform attention, readout refit (warm start rescaled as ATTENTION-GAP-001 revision 1) ---
-if "U" not in res["arms"]:
+if not res["arms"].get("U", {}).get("complete"):
     t0 = time.time()
     pU = np.zeros(NP)
     W0 = m0.readout().copy()
@@ -211,13 +236,18 @@ if "U" not in res["arms"]:
     scale = float(np.linalg.norm(XK0[:, D:], axis=1).mean() / np.linalg.norm(Xtr[:, D:], axis=1).mean())
     W0[D:2 * D] *= scale
     del XK0
-    W, rec = e.fit_linear(Xtr, DATA["train"]["y"], Xf, DATA["fit"]["y"], W0, "U-100k readout")
-    np.save(f"{OUT}/U-W.npy", W)
+    W, rec = e.fit_linear(Xtr, DATA["train"]["y"], Xf, DATA["fit"]["y"], W0, "U-100k readout", deadline=DEADLINE)
+    if "BUDGET" in rec["stop"]:
+        res["arms"]["U"] = {"complete": False, "note": "readout fit stopped by the deadline"}
+        save()
+        e.log("U-100k: stopped by the deadline; nothing further runs")
+        sys.exit(0)
+    asave(W, f"{OUT}/U-W.npy")
     mm = engine_model(pU, W)
     assert abs(mm.evaluate(e.fit)["bits"] - rec["dev_fit_bits"]) < 1e-6, "engine and numpy disagree for U"
     tok = score(mm)
-    np.save(f"{OUT}/U.tok.npy", tok)
-    res["arms"]["U"] = {"readout": rec, "warm_start_scale": scale, "select": e.breakdown(tok), "seconds": time.time() - t0, "peak_rss_gb": rss() / 1e9}
+    asave(tok, f"{OUT}/U.tok.npy")
+    res["arms"]["U"] = {"complete": True, "readout": rec, "warm_start_scale": scale, "select": e.breakdown(tok), "seconds": time.time() - t0, "peak_rss_gb": rss() / 1e9}
     save()
     e.log(f"U-100k: select {tok.mean():.4f}; dev {rec['dev_fit_bits']:.4f}; {time.time() - t0:.0f}s")
 WU = np.load(f"{OUT}/U-W.npy")
@@ -241,31 +271,41 @@ MASKS = {"B": np.r_[np.zeros(Q1 * Q1 + 4), np.ones(4 * Q1)], "BC": np.r_[np.ones
 order = [S1] + (["B"] if S1 != "B" else [])
 for arm in order:
     name = f"{arm}-100k"
-    if name in res["arms"] and res["arms"][name].get("complete") is not None:
+    if res["arms"].get(name, {}).get("complete") is True:
         continue
-    a = st["arms"].setdefault(name, {"rounds": [], "params": None, "W": None})
+    a = st["arms"].setdefault(name, {"rounds": [], "interrupted": [], "params": None, "W": None})
+    a.setdefault("interrupted", [])
     p = np.load(a["params"]) if a["params"] else np.zeros(NP)
     W = np.load(a["W"]) if a["W"] else WU.copy()
     for rd in range(len(a["rounds"]) + 1, 4):
-        if left() < (60 if SMOKE else 600):
+        if left() < (5 if SMOKE else 600):
             e.log(f"{name}: {left() / 60:.0f} min left; not starting round {rd} (the arm is incomplete)")
             break
         p, ra = step_attention(p, W, MASKS[arm], f"{name} round {rd}")
         if "BUDGET" in ra["stop"]:
-            a["rounds"].append({"attention": ra, "outcomes": ["deadline stop"]})
+            a["interrupted"].append({"round": rd, "attention": ra, "outcome": "deadline stop (attention step)"})
             save()
             break
         tr = time.time()
         Xtr, Xf = states(DATA["train"], p), states(DATA["fit"], p)
-        W, rb = e.fit_linear(Xtr, DATA["train"]["y"], Xf, DATA["fit"]["y"], W, f"{name} round {rd} readout")
+        W_new, rb = e.fit_linear(Xtr, DATA["train"]["y"], Xf, DATA["fit"]["y"], W, f"{name} round {rd} readout", deadline=DEADLINE)
+        if "BUDGET" in rb["stop"]:
+            a["interrupted"].append({"round": rd, "attention": ra, "readout": rb, "outcome": "deadline stop (readout step)"})
+            save()
+            break
+        W = W_new
         rb["seconds_total"] = time.time() - tr
-        np.save(f"{OUT}/{name}-round{rd}-params.npy", p)
-        np.save(f"{OUT}/{name}-round{rd}-W.npy", W)
+        asave(p, f"{OUT}/{name}-round{rd}-params.npy")
+        asave(W, f"{OUT}/{name}-round{rd}-W.npy")
         a["rounds"].append({"attention": ra, "readout": rb, "dev_bits": rb["dev_fit_bits"], "outcomes": [outcome(ra["stop"]), outcome(rb["stop"])]})
         a["params"], a["W"] = f"{OUT}/{name}-round{rd}-params.npy", f"{OUT}/{name}-round{rd}-W.npy"
         save()
         e.log(f"{name} round {rd}: dev after readout {rb['dev_fit_bits']:.4f}; outcomes {a['rounds'][-1]['outcomes']}; readout {rb['seconds']:.0f}s; {left() / 60:.0f} min left")
     done = [r_ for r_ in a["rounds"] if "readout" in r_]
+    if left() < 0:
+        res["arms"][name] = {"complete": False, "note": "deadline reached before scoring", "rounds_completed": len(done)}
+        save()
+        break
     if not done:
         res["arms"][name] = {"complete": False, "note": "no completed round before the deadline", "rounds": a["rounds"]}
         save()
@@ -277,8 +317,8 @@ for arm in order:
     tok = score(mm)
     np_sel = loss_grad(np.load(f"{OUT}/{name}-round{ch}-params.npy"), DATA["sel"], np.load(f"{OUT}/{name}-round{ch}-W.npy"), want_grad=False) / math.log(2)
     assert abs(tok.mean() - np_sel) < 1e-6, "engine and numpy disagree"
-    np.save(f"{OUT}/{name}.tok.npy", tok)
-    res["arms"][name] = {"complete": bool(ok and len(done) == 3 and len(a["rounds"]) == 3), "admissible": bool(ok), "rounds_completed": len(done),
+    asave(tok, f"{OUT}/{name}.tok.npy")
+    res["arms"][name] = {"complete": bool(ok and len(done) == 3), "admissible": bool(ok), "rounds_completed": len(done), "interrupted": a["interrupted"],
                          "chosen_round": ch, "rounds": a["rounds"], "select": e.breakdown(tok), "peak_rss_gb": rss() / 1e9}
     save()
     e.log(f"{name}: select {tok.mean():.4f} (round {ch} of {len(done)} completed; admissible {ok}); {left() / 60:.0f} min left")
@@ -296,6 +336,8 @@ for a_, b_ in dict.fromkeys(((f"{S1}-100k", "U"), ("B-100k", "U"), (f"{S1}-100k"
 res["execution"] = {
     "engine_revision": __import__("subprocess").run(["git", "-C", os.path.expanduser("~/chris-source/qlm-engine-track"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
     "engine_module": qlm.__file__,
+    "engine_module_sha256": __import__("hashlib").sha256(open(qlm.__file__, "rb").read()).hexdigest(),
+    "engine_module_mtime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(qlm.__file__))),
     "backends": {"readout fitting": "native Rust (qlm.linear_nll_grad / linear_nll)", "select scoring": "native Rust engine (BlockModel.run), cross-checked against numpy",
                  "attention-learning loss and gradient": "numpy (validated reference; no native gradient path yet)", "pair construction": "Python, one-time setup",
                  "optimiser": "scipy L-BFGS-B"}}

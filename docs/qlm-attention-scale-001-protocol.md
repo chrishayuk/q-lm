@@ -100,3 +100,20 @@ readout, generation.
   incremental results.
 - **Launch:** the run waits for ATTENTION-LEARN-003 to write its results, because the strongest
   arm is chosen from them.
+
+**Operational guarantees** (verified before leaving the run unattended):
+- **The deadline is enforced in both optimisers.** The attention step and the native readout fit
+  check it in their callbacks.
+- **An external watchdog** (`runs/attnscale-watchdog.sh`) sends SIGTERM to the 003 and 100k
+  processes at 05:22:00Z and SIGKILL at 05:24:00Z.
+- **State and result files are written atomically** (temporary file, then rename), so the last
+  valid state survives any kill.
+- **Resume was tested in smoke mode:**
+  - a run stopped before round 3 resumed only round 3 and reproduced the uninterrupted result
+    exactly;
+  - a deadline inside a readout fit was recorded as an *interrupted* round, not a completed one;
+  - incomplete arms are re-entered on restart, and only complete arms are skipped.
+- **The launch gate** (`runs/attnscale-gate.py`): 003's B and BC must have chosen rounds with
+  every step admissible, and the registered contrasts must be written.
+- **Recorded at startup:** the loaded Rust module path, its sha256 and its mtime, with the engine
+  HEAD.
