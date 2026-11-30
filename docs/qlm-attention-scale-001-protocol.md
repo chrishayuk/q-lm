@@ -81,3 +81,22 @@ A difference counts if its 95% story-bootstrap interval excludes 0 and its size 
 
 **Not in scope:** new mechanisms (decay, gating), multiple channels, more readout data, the 40k
 readout, generation.
+
+**Execution and conduct notes** (before the 100k launch):
+- **Backends:**
+  - readout fitting: native Rust;
+  - select scoring: the native Rust engine, cross-checked against numpy;
+  - attention-learning loss and gradient: numpy, the validated reference. No native gradient path
+    exists, and none is written during this budget;
+  - optimiser: scipy;
+  - pair construction: a one-time Python setup.
+- **Recorded per run:** the engine commit and module path.
+- **Profile:** attention, vocabulary scoring, gradient, optimiser and Python overhead (step time
+  minus the three), and the native readout fit, separately.
+- **Fit outcomes** are categorised as early stopping, convergence, iteration cap, deadline stop
+  and numerical failure. Only the first two are admissible.
+- **Smoke check:** before launch, an end-to-end smoke run (300 sentences, 3 iterations, written to
+  scratch) exercised every path: U, B with qb, engine and numpy parity, the contrasts and
+  incremental results.
+- **Launch:** the run waits for ATTENTION-LEARN-003 to write its results, because the strongest
+  arm is chosen from them.
