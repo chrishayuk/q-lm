@@ -175,7 +175,7 @@ def do_block():
             if abs(math.log10(key[0] / lw)) + abs(math.log10(key[1] / lb)) < 1e-9:
                 rec = known[key]
             else:
-                W, _, rec = pread.fit_collapsed(qlm, Xr, yr, V1, lw, lb, deadline=DEADLINE)
+                W, _, rec = pread.fit_pre(qlm, Xr, yr, V1, lw, lb, center=False, scale=False, sqrtm=True, deadline=DEADLINE)
                 assert W is not None
                 rec["dev_bits"] = pread.dev_bits(qlm, Xf, yf, W)
                 log(f"[block] lam_w {lw:.0e} lam_b {lb:.0e}: dev {rec['dev_bits']:.5f}; complete {rec['complete']}; {rec['seconds']:.0f}s")
@@ -183,7 +183,10 @@ def do_block():
     c = grid[f"{LW:.0e},{LB:.0e}"]["dev_bits"]
     better = {k: v["dev_bits"] for k, v in grid.items() if v["complete"] and v["dev_bits"] < c - 1e-4}
     log(f"[block] chosen dev {c:.5f}; neighbours better by > 1e-4: {better or 'none'}")
-    return {"grid": grid, "better_neighbours": better, "pass": not better}
+    incomplete = [k for k, v in grid.items() if not v["complete"]]
+    if incomplete:
+        log(f"[block] incomplete neighbourhood fits {incomplete}: stability NOT established")
+    return {"grid": grid, "better_neighbours": better, "incomplete": incomplete, "pass": not better and not incomplete}
 
 
 BK = stage("block", do_block)
@@ -205,7 +208,7 @@ def bc(name, pstart):
         p_new, ra = step_attention(p, W, MASK_BC, f"{name} round {rd}")
         assert "BUDGET" not in ra["stop"], "deadline"
         Xn = states(DATA["ro"], p_new)
-        W_new, Wc_prev, rb = pread.fit_collapsed(qlm, Xn, yr, V1, LW, LB, W0c=Wc_prev, deadline=DEADLINE)  # exact reduced problem
+        W_new, Wc_prev, rb = pread.fit_pre(qlm, Xn, yr, V1, LW, LB, center=False, scale=False, sqrtm=True, W0c=Wc_prev, deadline=DEADLINE)  # exact reduced problem
         assert W_new is not None, "deadline"
         rb["dev_bits"] = pread.dev_bits(qlm, states(DATA["fit"], p_new), yf, W_new)
         p, W = p_new, W_new
@@ -233,7 +236,8 @@ def do_bccmp():
     pb = np.load(f"{OUT}/BC-pert-round{B1['chosen_round']}-params.npy")
     cmp = {"dev_diff": abs(B0["dev_bits"] - B1["dev_bits"]), "select_diff": abs(B0["select_bits"] - B1["select_bits"]),
            "chosen_rounds": [B0["chosen_round"], B1["chosen_round"]], "params_rel_diff": float(np.linalg.norm(pa - pb) / np.linalg.norm(pa))}
-    r = {"compare": cmp, "pass": cmp["dev_diff"] <= 0.005 and cmp["select_diff"] <= 0.005}
+    r = {"compare": cmp, "admissible": [B0["admissible"], B1["admissible"]],
+         "pass": B0["admissible"] and B1["admissible"] and cmp["dev_diff"] <= 0.005 and cmp["select_diff"] <= 0.005}
     log(f"[BC qualification] {cmp}; PASS {r['pass']}")
     return r
 

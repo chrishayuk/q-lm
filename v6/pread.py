@@ -95,7 +95,7 @@ def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True
             raise RuntimeError("search budget (fits) exhausted")
         budget["fits"] += 1
         if collapsed:
-            W, Wc, rec = fit_collapsed(qlm, X, y, V1, lw, lb, W0c=Wstart, deadline=deadline)
+            W, Wc, rec = fit_pre(qlm, X, y, V1, lw, lb, center=False, scale=False, sqrtm=True, W0c=Wstart, deadline=deadline)
         else:
             W, rec = fit(qlm, X, y, Wstart if Wstart is not None else np.zeros_like(W0), lw, lb, deadline)
             Wc = W
