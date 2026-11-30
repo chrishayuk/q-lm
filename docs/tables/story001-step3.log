@@ -1,0 +1,23 @@
+2026-11-30T23:21:19Z bit-identity: ARCH=llama EVAL=select LAYERS=1 ABLATE=mlp HEADS=1 train.py runs/story001/bitid 1000 6000 1 (default off) start
+2026-11-30T23:22:10Z === STORY-CONTEXT-001 step 3 plan: token matching (S's exact presentations replayed from train.py's seeds)
+2026-11-30T23:22:10Z S seed 1: 6000 steps x 64 sentences: 5264992 target tokens presented, 12839344 with padding (train 90000, holdback 10000)
+2026-11-30T23:22:10Z S seed 2: 6000 steps x 64 sentences: 5259271 target tokens presented, 12798128 with padding (train 90000, holdback 10000)
+2026-11-30T23:22:10Z S seed 3: 6000 steps x 64 sentences: 5262881 target tokens presented, 12834448 with padding (train 90000, holdback 10000)
+2026-11-30T23:23:14Z ST seed 1: 5891 steps x 5 chunks: 5262853 target tokens (story-end excluded; -0.0406% vs S), 5288521 with story-end, 6902876 with padding (train chunks 6902, holdback 778 chunks / 668 stories)
+2026-11-30T23:23:14Z ST seed 2: 5891 steps x 5 chunks: 5262519 target tokens (story-end excluded; +0.0618% vs S), 5288137 with story-end, 6910312 with padding (train chunks 6914, holdback 766 chunks / 668 stories)
+2026-11-30T23:23:14Z ST seed 3: 5891 steps x 5 chunks: 5260374 target tokens (story-end excluded; -0.0476% vs S), 5285936 with story-end, 6913925 with padding (train chunks 6928, holdback 752 chunks / 668 stories)
+2026-11-30T23:23:14Z plan: ST batch 5, steps 5891; largest per-seed difference 0.0618% (65s)
+2026-11-30T23:24:39Z bit-identity run end (exit 0)
+2026-11-30T23:24:59Z bit-identity control: unmodified train.py (0bd48f3), same config, start
+2026-11-30T23:28:24Z bit-identity control end: 7.301962300720659 nan nan 1.0103029524088925e-14 params=1157
+2026-11-30T23:28:24Z bit-identity repeat: modified train.py, default off, start
+2026-11-30T23:31:26Z bit-identity repeat end: 7.301951896837485 nan nan 1.2323475573339238e-14 params=1157
+2026-11-30T23:31:51Z CPU equivalence (mod train.py, 400 steps, 1 thread) start
+2026-11-30T23:31:56Z CPU equivalence (mod) end (exit 0)
+2026-11-30T23:31:56Z CPU equivalence (head train.py, 400 steps, 1 thread) start
+2026-11-30T23:31:59Z CPU equivalence (head) end (exit 0)
+2026-11-30T23:32:09Z CPU equivalence retry (mod train.py, 400 steps, 1 thread; transformers imported before forcing CPU) start
+2026-11-30T23:33:24Z CPU equivalence (mod) end (exit 0)
+2026-11-30T23:33:24Z CPU equivalence retry (head train.py, 400 steps, 1 thread; transformers imported before forcing CPU) start
+2026-11-30T23:34:39Z CPU equivalence (head) end (exit 0)
+2026-11-30T23:34:54Z bit-identity: FAIL on MPS (saved 7.301959468; reruns 7.301976518 modified, 7.301962301 unmodified 0bd48f3, 7.301951897 modified; no run reproduces the saved .tok.npy, max diff 1.3e-3 to 2.0e-3). CPU, 400 steps: modified and unmodified byte-identical. Stopped before any ST run.

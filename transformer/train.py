@@ -29,6 +29,13 @@ dropout), trained identically. Its files are named gpt2-N-sS, and it is
 also saved as a Hugging Face checkpoint with a word-level tokenizer in
 DIR/gpt2-N-sS/, for LARQL. PAD and the start token are never
 predicted: their logits are removed before every probability.
+
+With STORY=1 (STORY-CONTEXT-001; default off, EVAL=select only), sequences are the story chunks
+of DIR/story001/ (v6/story001.py data): START before each sentence, END and a story-end token
+as targets (the story-end token is a target only, excluded from every bits figure), the
+holdback drawn by story, and select is the 121 story-level select stories, with bits by
+sentence index in the .bits notes. BATCH (default 64) sets the sequences per step. Both are
+named in the output when not default ("-story", "-bN").
 """
 import math
 import os
@@ -43,10 +50,11 @@ import torch.nn.functional as F
 DIR, N = sys.argv[1], int(sys.argv[2])
 STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 6000
 SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 1
-BATCH = 64
+BATCH = int(os.environ.get("BATCH", 64))  # sequences per step (default 64, every earlier result)
 D, LAYERS, HEADS = int(os.environ.get("WIDTH", 128)), int(os.environ.get("LAYERS", 4)), int(os.environ.get("HEADS", 4))  # LAYERS: the depth control (default 4, all results so far); WIDTH, HEADS (BLOCK-PARITY-001; defaults 128, 4 keep every earlier result)
 EVAL = os.environ.get("EVAL", "all")  # "all": the whole of dev.txt (every earlier result); "select": dev 1000-2999 only, with a per-token dump (BLOCK-PARITY-001)
 NOHOLD = os.environ.get("NOHOLD", "0") == "1"  # train on all N for exactly STEPS steps, no holdback, no early stopping (BLOCK-PARITY-001 control)
+STORY = os.environ.get("STORY", "0") == "1"  # STORY-CONTEXT-001 ST: sequences are story chunks from DIR/story001/ (v6/story001.py data); default off
 MAX_LEN = 256
 SAMPLES = 300
 
@@ -61,8 +69,11 @@ def read(path):
 
 
 vocab = ["<PAD>", "<S>", "END"] + [w for w in open(f"{DIR}/vocab.txt").read().split() if w != "END"]
+if STORY:
+    vocab.append("<STORY_END>")  # ST: the story-end token, a target only, excluded from every bits figure
 index = {w: i for i, w in enumerate(vocab)}
 PAD, BOS, EOS = 0, 1, 2
+SEND = index.get("<STORY_END>", -1)  # -1: no story-end token (default)
 
 train_all = read(f"{DIR}/train-{N}.txt")
 held = read(f"{DIR}/dev.txt")  # development sentences
@@ -76,6 +87,33 @@ curve_set = held[:2000]
 random.shuffle(train_all)
 k = 0 if NOHOLD else (max(10, len(train_all) // 10) if len(train_all) > 20 else 0)
 valid, train = (train_all[:k], train_all[k:]) if k else (train_all, train_all)
+if STORY:  # STORY-CONTEXT-001 ST (docs/qlm-story-context-001-protocol.md, section 1)
+    assert EVAL == "select" and not NOHOLD, "ST mode scores the story-level select chunks, with the story holdback"
+
+    def read_chunks(path, sents):
+        """(story, inputs, targets, sentence index in the story per target; 0 for story-end): START before
+        each sentence, never END, as in S; the story-end target follows the last END with START as input."""
+        out = []
+        for line in open(path):
+            if line.startswith("#"):
+                continue
+            story, first, n, k0, se, _ = map(int, line.split("\t"))
+            x, y, si = [], [], []
+            for k, s in enumerate(sents[first : first + n]):
+                ids = [index[w] for w in s]
+                x, y, si = x + [BOS] + ids, y + ids + [EOS], si + [k0 + k + 1] * (len(s) + 1)
+            if se:
+                x, y, si = x + [BOS], y + [SEND], si + [0]
+            out.append((story, x[:MAX_LEN], y[:MAX_LEN], si[:MAX_LEN]))
+        return out
+
+    train_chunks = read_chunks(f"{DIR}/story001/train-{N}-chunks.tsv", read(f"{DIR}/train-{N}.txt"))
+    held = read_chunks(f"{DIR}/story001/select-chunks.tsv", read(f"{DIR}/dev.txt"))  # the 121 story-level select stories
+    curve_set = held[:2000]
+    stories = sorted({c[0] for c in train_chunks})
+    random.shuffle(stories)  # the holdback is drawn by story: a tenth of the stories (at least ten)
+    hold = set(stories[: max(10, len(stories) // 10)])
+    valid, train = [c for c in train_chunks if c[0] in hold], [c for c in train_chunks if c[0] not in hold]
 
 
 def encode(s):
@@ -244,6 +282,12 @@ def batches(sentences, size, shuffle):
     if shuffle:
         random.shuffle(order)
     for i in range(0, len(order), size):
+        if STORY:  # chunks: inputs and targets are not one shifted sequence (START replaces END as input)
+            xs, ys = [sentences[j][1] for j in order[i : i + size]], [sentences[j][2] for j in order[i : i + size]]
+            L = max(len(s) for s in xs)
+            yield (torch.tensor([s + [PAD] * (L - len(s)) for s in xs], device=device),
+                   torch.tensor([s + [PAD] * (L - len(s)) for s in ys], device=device))
+            continue
         seqs = [encode(sentences[j]) for j in order[i : i + size]]
         L = max(len(s) for s in seqs)
         ids = torch.tensor([s + [PAD] * (L - len(s)) for s in seqs], device=device)
@@ -263,6 +307,8 @@ def bits_per_token(model, sentences):
     total, tokens = 0.0, 0
     with torch.no_grad():
         for x, y in batches(sentences, 256, False):
+            if STORY:
+                y = y.masked_fill(y == SEND, PAD)  # the story-end token is excluded from every bits figure
             logits = predict(model, x)
             nll = F.cross_entropy(logits.reshape(-1, len(vocab)), y.reshape(-1), ignore_index=PAD, reduction="sum")
             total += nll.item()
@@ -297,8 +343,13 @@ opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
 start = time.time()
 best, best_state, step = float("inf"), None, 0
 curve = []
+presented = {"targets": 0, "targets_no_story_end": 0, "with_padding": 0}  # ST: the tokens presented (protocol section 2)
 while step < STEPS:
     for x, y in batches(train, BATCH, True):
+        if STORY:
+            presented["targets"] += (y != PAD).sum().item()
+            presented["targets_no_story_end"] += ((y != PAD) & (y != SEND)).sum().item()
+            presented["with_padding"] += y.numel()
         loss = F.cross_entropy(model(x).reshape(-1, len(vocab)), y.reshape(-1), ignore_index=PAD)
         opt.zero_grad()
         loss.backward()
@@ -319,7 +370,7 @@ model.load_state_dict(best_state)
 
 _t_eval = time.time()
 h = bits_per_token(model, held)
-eval_tps = sum(len(x) + 1 for x in held) / max(time.time() - _t_eval, 1e-9)  # select-split scoring throughput, tokens/s
+eval_tps = (sum(len(c[2]) for c in held) if STORY else sum(len(x) + 1 for x in held)) / max(time.time() - _t_eval, 1e-9)  # select-split scoring throughput, tokens/s
 # the deeper sets are not read in parity mode (EVAL=select)
 d, ds = (float("nan"), float("nan")) if EVAL == "select" else (bits_per_token(model, deep), bits_per_token(model, deep_seen))
 
@@ -328,7 +379,7 @@ d, ds = (float("nan"), float("nan")) if EVAL == "select" else (bits_per_token(mo
 model.eval()
 worst = 0.0
 with torch.no_grad():
-    for x, _ in batches(held[:50] + deep[:50], 100, False):
+    for x, _ in batches(held[:50] if STORY else held[:50] + deep[:50], 100, False):
         z = F.softmax(predict(model, x).float().cpu().double(), -1).sum(-1)
         worst = max(worst, (z - 1).abs().max().item())
 
@@ -341,12 +392,12 @@ with torch.no_grad():
         while len(ids) < 200:
             logits = predict(model, torch.tensor([ids], device=device))[0, -1].float().cpu()
             nxt = torch.multinomial(F.softmax(logits, -1), 1, generator=gen).item()
-            if nxt == EOS:
+            if nxt == EOS or nxt == SEND:
                 break
             ids.append(nxt)
         samples.append(" ".join(vocab[i] for i in ids[1:]))
 
-tags = ('' if LAYERS == 4 else f'-L{LAYERS}') + (f'-no{ABLATE}' if ABLATE else '') + ('' if HEADS == 4 else f'-H{HEADS}') + ('' if D == 128 else f'-w{D}') + ('-nohold' if NOHOLD else '') + ('' if STEPS == 6000 else f'-st{STEPS}') + ('-sel' if EVAL == 'select' else '')
+tags = ('' if LAYERS == 4 else f'-L{LAYERS}') + (f'-no{ABLATE}' if ABLATE else '') + ('' if HEADS == 4 else f'-H{HEADS}') + ('-story' if STORY else '') + ('' if BATCH == 64 else f'-b{BATCH}') + ('' if D == 128 else f'-w{D}') + ('-nohold' if NOHOLD else '') + ('' if STEPS == 6000 else f'-st{STEPS}') + ('-sel' if EVAL == 'select' else '')
 name = f"{DIR}/{ARCH}{tags}-{N}-s{SEED}"  # every non-default setting in the name
 if ARCH in ("gpt2", "llama") or ARCH.startswith("mistralw"):
     from tokenizers import Tokenizer, models, pre_tokenizers
@@ -372,14 +423,24 @@ if EVAL == "select":  # per-token log2 probabilities on the select split, in cor
         for x, y in batches(held, 256, False):
             lp = F.log_softmax(predict(model, x).float().cpu().double(), -1).gather(-1, y.cpu().unsqueeze(-1)).squeeze(-1) / math.log(2)
             for row, yy in zip(lp.cpu().numpy(), y.cpu().numpy()):
-                dump.append(row[yy != PAD])
+                dump.append(row[(yy != PAD) & (yy != SEND)])  # ST: story-end excluded
     dump = np.concatenate(dump)
     dump_gap = abs(-dump.mean() - h)  # float64 dump against the float32 cross-entropy total
     assert dump_gap < 1e-4, (float(-dump.mean()), h)
     print(f"per-token dump: {len(dump)} tokens, {-dump.mean():.6f} bits (float32 total {h:.6f}; gap {dump_gap:.1e})")
     np.save(f"{name}.tok.npy", dump)
+    if STORY:  # bits by sentence index within the story (1, 2, 3-5, 6+)
+        si = np.concatenate([np.array(c[3]) for c in held])
+        si = si[si > 0]
+        assert len(si) == len(dump)
+        by_index = {g: float(-dump[m].mean()) for g, m in (("1", si == 1), ("2", si == 2), ("3-5", (si >= 3) & (si <= 5)), ("6+", si >= 6))}
+        print("bits by sentence index: " + ", ".join(f"{g} {b:.4f}" for g, b in by_index.items()))
 with open(f"{name}.bits", "w") as f:
     extra = f" heads={HEADS} width={D} layers={LAYERS} ablate={ABLATE or 'none'} nohold={int(NOHOLD)} eval={EVAL} train_sentences={len(train)} holdback={len(valid) if not NOHOLD else 0} presentations={STEPS * BATCH} eval_tokens_per_sec={eval_tps:.0f} train_softmax=all_classes eval_softmax=pad_and_start_masked" if EVAL == "select" else ""
+    if STORY:
+        extra += (f" story=1 batch={BATCH} train_chunks={len(train)} holdback_chunks={len(valid)} holdback_stories={len(hold)} select_chunks={len(held)}"
+                  f" presented_targets={presented['targets']} presented_targets_no_story_end={presented['targets_no_story_end']} presented_with_padding={presented['with_padding']}"
+                  f" story_end=target_only_excluded_from_bits bits_by_sentence_index=" + ",".join(f"{g}:{b:.6f}" for g, b in by_index.items()))
     f.write(f"{h} {d} {ds} {worst} params={params} steps={STEPS} seed={SEED} train_secs={secs:.0f} device={device}{extra}\n")
 with open(f"{name}.samples", "w") as f:
     f.write("\n".join(samples) + "\n")

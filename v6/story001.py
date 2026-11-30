@@ -341,10 +341,208 @@ def data():
     log(f"step 1 done ({time.time() - t_start:.0f}s); outputs in {OUT}/ with manifest.json")
 
 
+# --- step 3 ---------------------------------------------------------------------------------------
+S_STEPS, S_BATCH, SEEDS = 6000, 64, (1, 2, 3)
+STEP3 = "docs/tables/story001-step3.json"
+TF = {"TF-ATT-1": ("llama-L1-nomlp-H1", 1), "TF-ATT-4": ("llama-L1-nomlp", 4)}
+
+
+def s_presented(seed, lens):
+    """S's exact presentations: transformer/train.py's Python random calls, replayed (sentences)."""
+    random.seed(seed)
+    order0 = list(range(len(lens)))
+    random.shuffle(order0)  # random.shuffle(train_all)
+    k = max(10, len(lens) // 10)
+    train = [lens[i] for i in order0[k:]]
+    return replay(train, S_BATCH, S_STEPS) | {"train": len(train), "holdback": k}
+
+
+def replay(train, batch, steps):
+    """The training loop's batches: a fresh shuffle each epoch; targets presented, with padding."""
+    step, tok, pad = 0, 0, 0
+    while step < steps:
+        order = list(range(len(train)))
+        random.shuffle(order)
+        for i in range(0, len(order), batch):
+            b = [train[j] for j in order[i:i + batch]]
+            tok += sum(b)
+            pad += len(b) * max(b)
+            step += 1
+            if step >= steps:
+                break
+    return {"targets": tok, "with_padding": pad}
+
+
+def st_presented(seed, chunks, lens_se, lens_no, batch, steps):
+    random.seed(seed)
+    random.shuffle(list(range(N_TRAIN)))  # train.py still shuffles train_all first in ST mode
+    stories = sorted({c[0] for c in chunks})
+    random.shuffle(stories)
+    hold = set(stories[: max(10, len(stories) // 10)])
+    keep = [i for i, c in enumerate(chunks) if c[0] not in hold]
+    state = random.getstate()
+    a = replay([lens_no[i] for i in keep], batch, steps)
+    random.setstate(state)
+    b = replay([lens_se[i] for i in keep], batch, steps)  # same order: replay only reads lengths
+    return {"targets_no_story_end": a["targets"], "targets": b["targets"], "with_padding": b["with_padding"],
+            "train_chunks": len(keep), "holdback_chunks": len(chunks) - len(keep), "holdback_stories": len(hold)}
+
+
+def plan():
+    t0 = time.time()
+    log("=== STORY-CONTEXT-001 step 3 plan: token matching (S's exact presentations replayed from train.py's seeds)")
+    sents = read(f"{DIR}/train-100000.txt")
+    lens = [len(s) + 1 for s in sents]
+    chunks = [list(map(int, l.split("\t"))) for l in open(f"{OUT}/train-100000-chunks.tsv").read().splitlines()[1:]]
+    lens_no = [sum(lens[c[1]:c[1] + c[2]]) for c in chunks]
+    lens_se = [n + c[4] for n, c in zip(lens_no, chunks)]
+    assert max(lens_se) <= MAX_LEN
+    S = {s: s_presented(s, lens) for s in SEEDS}
+    s_mean = np.mean([S[s]["targets"] for s in SEEDS])
+    for s in SEEDS:
+        log(f"S seed {s}: {S_STEPS} steps x {S_BATCH} sentences: {S[s]['targets']} target tokens presented, {S[s]['with_padding']} with padding "
+            f"(train {S[s]['train']}, holdback {S[s]['holdback']})")
+    per_step = s_mean / S_STEPS
+    batch = max(1, round(per_step / np.mean(lens_no)))
+    guess = round(s_mean / (batch * np.mean(lens_no)))
+    best = None
+    for steps in range(int(guess * 0.97), int(guess * 1.03) + 1):
+        dev_ = []
+        for s in SEEDS:
+            st = st_presented(s, chunks, lens_se, lens_no, batch, steps)
+            dev_.append(abs(st["targets_no_story_end"] - S[s]["targets"]) / S[s]["targets"])
+        if best is None or max(dev_) < best[1]:
+            best = (steps, max(dev_))
+    steps = best[0]
+    ST = {s: st_presented(s, chunks, lens_se, lens_no, batch, steps) for s in SEEDS}
+    for s in SEEDS:
+        d = ST[s]["targets_no_story_end"] / S[s]["targets"] - 1
+        log(f"ST seed {s}: {steps} steps x {batch} chunks: {ST[s]['targets_no_story_end']} target tokens (story-end excluded; {d:+.4%} vs S), "
+            f"{ST[s]['targets']} with story-end, {ST[s]['with_padding']} with padding (train chunks {ST[s]['train_chunks']}, "
+            f"holdback {ST[s]['holdback_chunks']} chunks / {ST[s]['holdback_stories']} stories)")
+        assert abs(d) <= 0.01
+    res = {"S": {"steps": S_STEPS, "batch": S_BATCH, "per_seed": S}, "ST": {"steps": steps, "batch": batch, "per_seed": ST},
+           "rule": "ST batch = round(S target tokens per step / mean chunk targets); steps = the one value, near S tokens / (batch x mean chunk), "
+                   "minimising the largest per-seed relative difference in target tokens (story-end excluded) against the same seed's S",
+           "max_relative_difference": best[1]}
+    out = json.load(open(STEP3)) if os.path.exists(STEP3) else {}
+    out["plan"] = res
+    json.dump(out, open(STEP3, "w"), indent=1)
+    log(f"plan: ST batch {batch}, steps {steps}; largest per-seed difference {best[1]:.4%} ({time.time() - t0:.0f}s)")
+
+
+def ratio_boot(a, b, rng, reps=10000):
+    """Paired bootstrap over stories of (sum bits / sum tokens) for a minus the same for b (GENERATION-001's)."""
+    (ba, ta), (bb, tb) = a, b
+    n = len(ba)
+    idx = rng.integers(0, n, size=(reps, n))
+    d = ba[idx].sum(1) / ta[idx].sum(1) - bb[idx].sum(1) / tb[idx].sum(1)
+    point = ba.sum() / ta.sum() - bb.sum() / tb.sum()
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return float(point), float(lo), float(hi)
+
+
+def score():
+    import torch
+    import torch.nn.functional as F
+
+    torch.set_num_threads(1)
+    sys.path.insert(0, os.path.join(HERE, "v6"))
+    import gen001  # the transformer loader and per-sentence scorer of GENERATION-001 (S, each sentence in isolation)
+
+    t0 = time.time()
+    log("=== STORY-CONTEXT-001 step 3 score: S and ST transformers on the story-level select tokens (INTERIM: readings 0, 1, 3)")
+    out = json.load(open(STEP3))
+    steps, batch = out["plan"]["ST"]["steps"], out["plan"]["ST"]["batch"]
+    meta = dict(np.load(f"{OUT}/select-tokens.npz"))
+    dev = read(f"{DIR}/dev.txt")
+    sel_lines = sorted(set(meta["line"].tolist()))
+    # S: the saved per-token dumps over dev 1000-2999 (each sentence in isolation), sliced to the select stories
+    off = np.cumsum([0] + [len(dev[i]) + 1 for i in range(*SEL)])
+    take = np.concatenate([np.arange(off[i - SEL[0]], off[i - SEL[0] + 1]) for i in sel_lines])
+    bits = {}
+    for fam, (stem, heads) in TF.items():
+        for seed in SEEDS:
+            s_name, st_name = f"{stem}-sel-100000-s{seed}", f"{stem}-story-b{batch}-st{steps}-sel-100000-s{seed}"
+            s_dump = -np.load(f"{DIR}/{s_name}.tok.npy")[take]
+            # re-score S on exactly these sentences, alone, as a check on the slice
+            m = gen001.load_tf((s_name, 1, heads, "mlp"))
+            rs = np.concatenate(gen001.tf_token_bits(m, [dev[i] for i in sel_lines]))
+            gap = float(np.abs(rs - s_dump).max())
+            st_dump = -np.load(f"{DIR}/{st_name}.tok.npy")
+            assert len(st_dump) == len(s_dump) == len(meta["line"]), (len(st_dump), len(s_dump))
+            bits[(fam, seed, "S")], bits[(fam, seed, "ST")] = s_dump, st_dump
+            log(f"{fam} s{seed}: S {s_dump.mean():.4f} (re-scored alone: max gap {gap:.1e}), ST {st_dump.mean():.4f} bits/token over {len(st_dump)} tokens")
+            out.setdefault("per_arm", {})[f"{fam}-s{seed}"] = {"S": float(s_dump.mean()), "ST": float(st_dump.mean()), "S_rescore_max_gap": gap,
+                                                              "S_name": s_name, "ST_name": st_name}
+    stories = np.unique(meta["story"])
+    sidx = np.searchsorted(stories, meta["story"])
+    si, cls = meta["sent_index"], meta["cls"]
+    groups = {"index 1": si == 1, "index >= 2": si >= 2, "index 2": si == 2, "index 3-5": (si >= 3) & (si <= 5), "index 6+": si >= 6,
+              "(a) same sentence": cls == 1, "(b) earlier sentence only": cls == 2, "(c) new": cls == 3,
+              "(b) at index >= 2": (cls == 2) & (si >= 2), "END": cls == 0,
+              "names, in an earlier sentence": meta["name_earlier_sentence"], "names, first mention": meta["name"] & (cls == 3), "all": si > 0}
+    # reading 6 (amendment 2026-11-30T23:22Z): name tokens by the sentence distance k to the previous mention in the chunk
+    words = np.array([w for i in sel_lines for w in dev[i] + ["END"]])
+    k_dist = np.full(len(words), -1)
+    last = {}
+    for t in range(len(words)):
+        if t == 0 or meta["chunk"][t] != meta["chunk"][t - 1]:
+            last = {}
+        if meta["name"][t] and words[t] in last:
+            k_dist[t] = si[t] - last[words[t]]
+        last[words[t]] = si[t]
+    the = words == "the"
+    buckets = {"k=0": (0, 0), "k=1": (1, 1), "k=2": (2, 2), "k=3-4": (3, 4), "k=5-9": (5, 9), "k=10+": (10, 10**6)}
+    for lab, ex in (("with 'the'", np.zeros(len(words), bool)), ("without 'the'", the)):
+        groups[f"names, in an earlier sentence ({lab})"] = meta["name_earlier_sentence"] & ~ex
+        groups[f"names, first mention ({lab})"] = meta["name"] & (cls == 3) & ~ex
+        for b, (lo_, hi_) in buckets.items():
+            groups[f"reading 6 {b} ({lab})"] = (k_dist >= lo_) & (k_dist <= hi_) & ~ex
+    out["name_tokens_the"] = {"name tokens": int(meta["name"].sum()), "of which 'the'": int((meta["name"] & the).sum())}
+    log(f"name lexicon's flagged 'the': {out['name_tokens_the']}")
+
+    def per_story(v, mask):
+        return np.bincount(sidx[mask], v[mask], minlength=len(stories)), np.bincount(sidx[mask], minlength=len(stories)).astype(float)
+
+    rng = np.random.default_rng(0)
+    res = {}
+    for g, mask in groups.items():
+        res[g] = {"tokens": int(mask.sum())}
+        for fam in TF:
+            for seeds in [SEEDS] + [(s,) for s in SEEDS]:
+                pool = lambda c: tuple(sum(x) for x in zip(*(per_story(bits[(fam, s, c)], mask) for s in seeds)))  # noqa: E731
+                a, b = pool("ST"), pool("S")
+                pt, lo, hi = ratio_boot(a, b, rng)
+                key = fam if len(seeds) == 3 else f"{fam}-s{seeds[0]}"
+                res[g][key] = {"S": float(b[0].sum() / b[1].sum()), "ST": float(a[0].sum() / a[1].sum()), "ST-S": pt, "ci95": [lo, hi],
+                               "counts": bool((lo > 0 or hi < 0) and abs(pt) >= 0.05)}
+                if len(seeds) == 3 or g == "index 1":
+                    log(f"{g} ({int(mask.sum())} tokens) {key}: S {res[g][key]['S']:.4f}, ST {res[g][key]['ST']:.4f}, ST - S {pt:+.4f} [{lo:+.4f}, {hi:+.4f}]"
+                        + (" counts" if res[g][key]["counts"] else ""))
+    for g in res:
+        if g.startswith("reading 6"):
+            res[g]["descriptive_only"] = res[g]["tokens"] < 100
+            for v in res[g].values():
+                if isinstance(v, dict) and res[g]["tokens"] < 100:
+                    v["counts"] = False
+    sanity = {k: abs(v["ST-S"]) <= 0.05 for k, v in res["index 1"].items() if k != "tokens"}
+    res["sanity_index_1_within_0.05"] = sanity
+    log(f"reading 0 (sanity, |ST - S| <= 0.05 at sentence index 1): {'PASS' if all(sanity.values()) else 'FAIL'} {sanity}")
+    out["interim"] = {"label": "INTERIM: transformer readings 0, 1, 3 only; Q-LM arms not yet fitted", "bootstrap": "paired over the 121 stories, 95%, 10,000 resamples, seeds pooled per family",
+                      "readings": res}
+    json.dump(out, open(STEP3, "w"), indent=1)
+    log(f"score done ({time.time() - t0:.0f}s)")
+
+
 if __name__ == "__main__":
     if CMD == "data":
         data()
     elif CMD == "pairs":
         pairs_probe()
+    elif CMD == "plan":
+        plan()
+    elif CMD == "score":
+        score()
     else:
         sys.exit(__doc__)

@@ -1,0 +1,86 @@
+{
+ "plan": {
+  "S": {
+   "steps": 6000,
+   "batch": 64,
+   "per_seed": {
+    "1": {
+     "targets": 5264992,
+     "with_padding": 12839344,
+     "train": 90000,
+     "holdback": 10000
+    },
+    "2": {
+     "targets": 5259271,
+     "with_padding": 12798128,
+     "train": 90000,
+     "holdback": 10000
+    },
+    "3": {
+     "targets": 5262881,
+     "with_padding": 12834448,
+     "train": 90000,
+     "holdback": 10000
+    }
+   }
+  },
+  "ST": {
+   "steps": 5891,
+   "batch": 5,
+   "per_seed": {
+    "1": {
+     "targets_no_story_end": 5262853,
+     "targets": 5288521,
+     "with_padding": 6902876,
+     "train_chunks": 6902,
+     "holdback_chunks": 778,
+     "holdback_stories": 668
+    },
+    "2": {
+     "targets_no_story_end": 5262519,
+     "targets": 5288137,
+     "with_padding": 6910312,
+     "train_chunks": 6914,
+     "holdback_chunks": 766,
+     "holdback_stories": 668
+    },
+    "3": {
+     "targets_no_story_end": 5260374,
+     "targets": 5285936,
+     "with_padding": 6913925,
+     "train_chunks": 6928,
+     "holdback_chunks": 752,
+     "holdback_stories": 668
+    }
+   }
+  },
+  "rule": "ST batch = round(S target tokens per step / mean chunk targets); steps = the one value, near S tokens / (batch x mean chunk), minimising the largest per-seed relative difference in target tokens (story-end excluded) against the same seed's S",
+  "max_relative_difference": 0.000617576086115357
+ },
+ "bit_identity": {
+  "config": "ARCH=llama EVAL=select LAYERS=1 ABLATE=mlp HEADS=1 train.py <dir> 1000 6000 1 (as runs/parity/tf_one.sh), one CPU thread, MPS",
+  "saved_held": 7.301959468249847,
+  "runs_held": {
+   "modified train.py, default off (1)": 7.30197651754531,
+   "unmodified train.py at 0bd48f3": 7.301962300720659,
+   "modified train.py, default off (2)": 7.301951896837485
+  },
+  "tok_npy_identical_to_saved": {
+   "modified (1)": false,
+   "unmodified 0bd48f3": false,
+   "modified (2)": false
+  },
+  "tok_npy_max_abs_diff_vs_saved": {
+   "modified (1)": 0.002036988879284607,
+   "unmodified 0bd48f3": 0.0018542202924010098,
+   "modified (2)": 0.001288062159014558
+  },
+  "curve": "identical to the saved curve at step 250; differs from step 500 (7.220993671 vs 7.220991765)",
+  "result": "FAIL: MPS training is not reproducible run to run; the unmodified script does not reproduce the saved files either",
+  "cpu_equivalence": {
+   "config": "same, 400 steps, forced CPU, one thread",
+   "modified vs unmodified": "tok.npy, curve, samples, pt byte-identical; .bits identical apart from train_secs/eval_tokens_per_sec; held 7.2882571183451885 both"
+  },
+  "consequence": "no ST run started; awaiting a decision on the registered check"
+ }
+}
