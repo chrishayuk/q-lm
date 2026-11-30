@@ -319,3 +319,139 @@ penalised readout throughout.
 shared warm start rule, so each one was matched within its experiment. Their sizes, however, are
 now known to depend on that rule at the 0.05-bit level. This qualifies ATTENTION-LEARN-001 to 003
 and ATTENTION-SCALE-001, without reversing their directions.
+
+### 7.1 Advisor decision (2026-11-30): revision approved, with amendments
+
+Approved: the L2-penalised readout, fitted to convergence, before any learning-curve run. The failed
+qualification is a finding. Every existing result is kept. The exploratory BC 5.2110 is not
+promoted.
+
+The advisor's requirements:
+- **Objective:** mean NLL plus an L2 weight penalty.
+- **Bias identifiability:** use a zero-mean bias constraint, or regularise the bias separately. Do
+  not claim strict convexity with unrestricted, unpenalised biases.
+- **λ:** a fixed logarithmic grid, initially 1e-6 to 1, chosen only on dev 0-999.
+- **Fitting:** to numerical convergence, not dev early stopping. Register objective and gradient
+  criteria; a fit that hits the iteration cap is incomplete.
+- **Readout qualification:** fit from zero and from the warm start, and compare:
+  - the objective;
+  - the predicted distributions;
+  - dev loss;
+  - the parameters, after resolving the gauge.
+- **The full BC alternating process is qualified separately:** a unique readout optimum does not
+  make the coupled attention-and-readout process unique.
+- **A uniform-only repeated-refit control,** to separate attention gains from extra readout
+  optimisation.
+- **Fixed-λ and dev-selected-λ comparisons** on the learning curve, where practical.
+- **Native Rust** for the penalised objective and gradient, with finite-difference and reference
+  parity tests.
+- **Cost:** confirm5 stays sealed, and total learning cost includes the λ search.
+
+### 7.2 Finding while implementing: an unpenalised bias has no finite optimum here
+
+For a class c with no training occurrences, the bias gradient of the mean NLL is mean_n p_nc > 0 at
+every point. The objective therefore has no stationary point: it decreases forever as b_c → −∞.
+- A zero-mean constraint does not fix this. It removes the softmax's additive gauge, but not the
+  divergence: the unseen classes fall and the seen classes rise to keep the mean at zero.
+- "Numerical convergence" would then stop where mean p_c falls below the gradient tolerance. So the
+  fitted unseen-word probabilities would be set by the tolerance, which is the same kind of
+  arbitrariness that early stopping had.
+
+The vocabulary (8,526 classes) is fixed at 100k, so the problem is large at small N:
+
+| N | classes unseen in training | dev 0-999 tokens with an unseen target | select |
+|---|---|---|---|
+| 1k | 7,305 | 6.9% | 8.1% |
+| 2k | 6,657 | 4.8% | 5.4% |
+| 5k | 5,642 | 3.3% | 2.9% |
+| 10k | 4,737 | 1.8% | 1.45% |
+| 20k | 3,984 | 0.92% | 0.80% |
+| 40k | 2,828 | 0.44% | 0.33% |
+| 100k | 1,229 | 0.09% | 0.14% |
+
+**How much the unseen words cost now (10k, select).**
+- Each unseen-target token costs about 21.4 bits.
+- Together, they add **0.31 bits** to the 10k select mean, 6% of the loss.
+- Their cost is essentially the same under every start: BC warm 0.3105, BC zero 0.3085, U zero
+  0.3085. So **the initialisation effect in checks 2-3 is in seen words**, not unseen ones.
+- The warm start (FBLOCK's Gaussian readout, then early-stopped ML) leaves weight columns of norm
+  about 1,870 for words never seen in training, against about 43 from zero. Early stopping keeps
+  whatever the start put there.
+- At 1k, unseen targets are 8% of select. How the readout treats unseen words is therefore part of
+  the learning curve's shape, and must be one registered rule for all N.
+
+**Decision needed (advisor): how the bias row is regularised.** The native kernel supports all of
+the following options: `qlm.linear_nll_grad_l2(X, y, W, lam_w, lam_b)`.
+
+- **(a) One λ for all parameters** (λ_b = λ_w): standard multinomial ridge.
+  - The one grid is unchanged. The minimiser exists, is unique, and has zero-mean bias
+    automatically (summing the stationarity condition over classes gives λ Σ b = 0).
+  - **Confound:** the bias penalty pulls every class towards uniform. At the larger λ that small N
+    may choose, this also smooths the unigram, so weight shrinkage and unigram smoothing are tied
+    to one number.
+- **(b) A separate fixed λ_b, the same at every N** (for example 1e-6).
+  - Weight shrinkage is cleanly separated. But λ_b sets the probability mass on unseen words
+    (at equilibrium, mean p_c = λ_b |b_c|) without any data choosing it. At 1k, that mass governs
+    8% of the tokens.
+- **(c) λ_b chosen on dev too,** as a second grid axis (or coordinate-wise: λ_w first, then λ_b at
+  the chosen λ_w).
+  - Both are data-chosen. This costs about twice the λ search of (a).
+
+**Recommendation: (c), coordinate-wise.** The unseen-word mass is a quantity the data should
+choose at each N, as λ_w is. Mixing it into λ_w (a) or fixing it arbitrarily (b) would put an
+unexamined smoothing choice into the learning curve. In every option, the bias penalty also gives
+zero mean at the optimum, so the zero-mean requirement is met without a separate constraint.
+
+### 7.3 Registered fitting rule (pending the 7.2 decision)
+
+**Objective:** f(W) = (1/n) Σ −log p(y | x) + (λ_w/2)‖W[:D]‖² + (λ_b/2)‖W[D]‖² (nats), with
+λ_w > 0 and λ_b > 0. It is strictly convex and coercive, so its minimiser exists and is unique.
+
+**Optimiser:** L-BFGS-B (maxcor 20), gtol 1e-7, ftol 1e-14, maxiter 5000.
+- A fit is **complete** only if it stops for convergence and its final ‖∇f‖∞ ≤ 1e-5.
+- Otherwise it is **incomplete**: the iteration cap, a line-search failure with a larger gradient,
+  or the deadline.
+- Dev is evaluated only to choose λ, never to stop a fit.
+
+**λ grid:** λ_w ∈ {1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1}, and λ_b on the same grid under (c).
+- Each λ is fitted starting from the solution at the next larger λ, which is valid because each
+  optimum is unique; the qualification below tests this.
+- Choose by dev 0-999 bits. A tie within 1e-4 goes to the larger λ. If the chosen λ is at an end
+  of the grid, extend the grid by one decade in that direction, and record that the grid was
+  extended.
+
+**Readout qualification (10k, d = 32, uniform attention, at the chosen λ):** fits from W = 0 and
+from the warm start must both be complete and agree on:
+- the objective, within 1e-9 relative;
+- dev 0-999 and select bits, within 1e-4;
+- the mean KL divergence between their predictive distributions on dev 0-999, within 1e-5 bits;
+- the parameters, max |ΔW| / max |W| ≤ 1e-3 (no gauge remains once the bias is penalised).
+
+If any comparison fails, stop and report.
+
+**BC alternating-process qualification (10k, d = 32), separate from the above:**
+- Run BC from uniform attention twice: once with the first readout from W = 0, once from the warm
+  start, both under the penalised readout and the chosen λ.
+- Compare the chosen-round dev and select (registered tolerance 0.005 bits, the noise floor
+  already used in check 2-3), the learned attention parameters, and the number of rounds.
+- If they disagree beyond 0.005, the coupled process is path-dependent. That is reported as a
+  finding, and the learning curve then fixes one registered start (W = 0) for every N and arm.
+
+**Uniform repeated-refit control (10k):** U's readout is refitted the same number of times as BC
+has rounds, with attention held uniform. With a unique readout optimum each refit should change
+nothing. The control checks this, and confirms that BC − U does not include extra readout
+optimisation.
+
+**Learning-curve reporting:** at every N, report both:
+- **dev-selected λ:** the primary result;
+- **fixed λ:** the value chosen at 10k, used at every N, as the control that separates learning
+  from changes in regularisation.
+
+**Cost** is recorded per fit (wall, CPU, evaluations, positions presented). The λ search is counted
+in each cell's total learning cost.
+
+**Engine** (qlm-engine-track): `linear::nll_grad_l2` and `qlm.linear_nll_grad_l2`.
+- It is tested against a naive implementation (1e-13) and finite differences (1e-8), including the
+  bias row.
+- At zero penalty it reduces exactly to the unpenalised kernel, and it is deterministic.
+- A numpy reference parity check on real 10k states is part of the qualification run.

@@ -1,0 +1,13 @@
+  1000: unseen classes  7305/8526; dev 0-999 tokens with an unseen target 0.0691; select 0.0805
+  2000: unseen classes  6657/8526; dev 0-999 tokens with an unseen target 0.0482; select 0.0535
+  5000: unseen classes  5642/8526; dev 0-999 tokens with an unseen target 0.0327; select 0.0286
+ 10000: unseen classes  4737/8526; dev 0-999 tokens with an unseen target 0.0180; select 0.0145
+ 20000: unseen classes  3984/8526; dev 0-999 tokens with an unseen target 0.0092; select 0.0080
+ 40000: unseen classes  2828/8526; dev 0-999 tokens with an unseen target 0.0044; select 0.0033
+100000: unseen classes  1229/8526; dev 0-999 tokens with an unseen target 0.0009; select 0.0014
+BC warm (ATTENTION-LEARN-003): select 5.2574; 374 unseen-target tokens at 21.47 bits each = 0.3105 of the mean; seen tokens 4.9469
+BC from W=0 (check 3): select 5.2110; 374 unseen-target tokens at 21.33 bits each = 0.3085 of the mean; seen tokens 4.9026
+U from W=0 (check 2): select 5.3916; 374 unseen-target tokens at 21.34 bits each = 0.3085 of the mean; seen tokens 5.0831
+BC warm (ATTENTION-LEARN-003) round 3: centred bias unseen -0.864, seen 1.080; weight-column norm unseen 1870.8, seen 1829.9
+BC from W=0 round 3: centred bias unseen -1.270, seen 1.588; weight-column norm unseen 43.4, seen 523.3
+U from W=0: centred bias unseen -1.195, seen 1.494; weight-column norm unseen 40.9, seen 412.3
