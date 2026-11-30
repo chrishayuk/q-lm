@@ -155,3 +155,11 @@ with the arm, seed and prompt, and the distribution they come from is reported a
 - `docs/tables/gen001.{json,log}`;
 - `docs/stories/gen001/blind.txt` and `blind-key.json`;
 - `docs/results/generation-001.md`.
+
+## Amendments
+
+- **2026-11-30T23:05Z, analysis crash only.** The first `score` run printed readings 1 to 3 and
+  their robustness checks, then crashed computing reading 4: the unigram floor (UNI) was included
+  in the five-arm rank correlation. Fix: rank only the five arms, as registered. No reading,
+  threshold, judge, sample or seed changed. The scoring is deterministic, so the re-run reproduces
+  the printed readings.

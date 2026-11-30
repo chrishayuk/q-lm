@@ -1,0 +1,80 @@
+# QLM-GENERATION-001: learned attention's gain carries into generated sentences (100k)
+
+**Protocol:** `docs/qlm-generation-001-protocol.md`, frozen 2026-11-30 (commit 89e37e5) before any
+generation, with one analysis-crash amendment (23:05Z) that changed no reading.
+
+**Run:**
+- generation 2026-11-30T23:00:01Z–23:01:59Z, scoring 23:04:11Z–23:06:33Z (`docs/tables/gen001.log`);
+- Q-LM on one CPU thread through the `qlm` CLI; transformers and judges on MPS;
+- overlapped with the research session's short 1k experiments (LEARNING-CURVE-001's 10k
+  qualification had been stopped).
+
+**Data:**
+- outputs in `docs/stories/gen001/`: 400 prompted continuations (P) and 100 unprompted (E) per arm
+  and seed;
+- tables in `docs/tables/gen001.json`;
+- the blind reading set in `blind.txt`, with its key in `blind-key.json`.
+
+**Qualification, before freezing:** every arm reproduced its recorded per-token select scores with
+a gap of 0.0, and J1 its held score (protocol section 4).
+
+## Per arm (P: 100 prompts × 4 continuations; transformers per seed)
+
+| arm | select | J1 | J1-10 | J2 (bits/word) | self | length | end rate | distinct-2 |
+|---|---|---|---|---|---|---|---|---|
+| UNI (floor) | | 13.160 | 13.207 | 11.618 | 8.000 | 12.2 | 0.95 | 0.812 |
+| U | 4.8069 | 6.549 | 6.975 | 8.967 | 4.662 | 9.9 | 1.00 | 0.721 |
+| B | 4.6790 | 6.161 | 6.602 | 8.772 | 4.524 | 9.2 | 1.00 | 0.734 |
+| BC | 4.6474 | 6.090 | 6.578 | 8.691 | 4.462 | 9.4 | 0.99 | 0.727 |
+| TF-ATT-1 s1 / s2 / s3 | 4.474 / 4.496 / 4.445 | 5.904 / 6.135 / 6.030 | 6.465 / 6.735 / 6.558 | 8.709 / 8.954 / 8.890 | 4.673 / 4.819 / 4.771 | 10.1 / 9.9 / 9.7 | 1.00 | 0.699 / 0.714 / 0.734 |
+| TF-ATT-4 s1 / s2 / s3 | 4.184 / 4.180 / 4.165 | 5.238 / 5.333 / 5.345 | 5.643 / 5.692 / 5.783 | 8.368 / 8.362 / 8.465 | 4.418 / 4.450 / 4.475 | 9.9 / 10.3 / 9.7 | 0.99–1.00 | 0.708–0.719 |
+
+J1, J1-10 and self are in bits per token, lower is better. The `<unk>` rate is at most 0.001 and
+the repeated-bigram rate at most 0.006 in every arm.
+
+## Readings (paired bootstrap over the 100 prompts; counts at an interval excluding 0 and |diff| ≥ 0.05 on J1)
+
+| reading | J1 | J2 | J1-10 | E (J1 / J2) | counts |
+|---|---|---|---|---|---|
+| **1. BC − U** | **−0.459 [−0.683, −0.228]** | −0.276 [−0.457, −0.092] | −0.396 [−0.654, −0.131] | −0.483 / −0.188 | **yes** |
+| **2a. B − U** | **−0.388 [−0.625, −0.146]** | −0.195 [−0.381, −0.011] | −0.372 [−0.639, −0.107] | −0.539 / −0.419 | **yes** |
+| 2b. BC − B | −0.071 [−0.268, +0.131] | −0.082 [−0.254, +0.089] | −0.024 [−0.224, +0.179] | +0.056 / +0.231 | no |
+| 3. BC − TF-ATT-1 (3 seeds) | +0.068 [−0.135, +0.260] | −0.159 [−0.345, +0.017] | −0.008 [−0.225, +0.205] | +0.112 / +0.194 | no (the judges disagree in sign) |
+
+Per seed, BC − TF-ATT-1 on J1 is +0.186, −0.045 and +0.060, and on J2 −0.018, −0.263 and −0.199.
+
+**Degenerate-text guard:** no contrast triggered it. Distinct-2 differences lie between −0.007
+and +0.012, and end-rate differences between −0.005 and 0.
+
+**4. Ordering:** the five arms rank identically on select and on J1 (Spearman 1.0):
+U > B > BC > TF-ATT-1 > TF-ATT-4.
+
+## What it shows
+
+1. **Learned attention improves generated sentences, not only the select loss.** BC's
+   continuations cost 0.46 bits per token less than uniform attention's under J1. The out-of-domain
+   judge (GPT-2), the length-matched reading and the unprompted set all agree in sign. Length,
+   end rate and variety do not change, so this is not shorter or blander text.
+2. **Most of the generation gain is distance.** Learned distance bands alone (B) give 0.39 of
+   BC's 0.46 on J1 (85%). Content adds a further 0.07, which does not count here. This repeats the
+   select-loss finding of ATTENTION-LEARN-002 (85% of the 10k gain from four distance biases) in a
+   different measurement.
+3. **BC and the one-head transformer cannot be separated in generation.** On select, BC trails
+   TF-ATT-1 by 0.175 bits. In generation, J1 puts BC 0.07 behind and J2 puts it 0.16 ahead. Both
+   intervals include 0, and the registered sign rule is not met. The four-head transformer is
+   clearly ahead of both on J1, by about 0.8 bits.
+4. **The judges respect the ordering.** J1 ranks the arms exactly as select does, and the unigram
+   floor sits far below every arm (13.16 on J1).
+
+## Limits
+
+- **Every model is sentence-level.** Continuity across sentences, and keeping a character from one
+  sentence to the next, was not measured and cannot be with these models (registered in advance).
+- **The readouts are early-stopped and unpenalised** (ATTENTION-SCALE-001). LEARNING-CURVE-001
+  section 7 qualifies their sizes at about 0.05 bits on select. If a penalised readout replaces
+  them, this experiment is re-run, not patched.
+- **The judges are judges.** J1 is a 4-layer transformer trained on the same data. J2 is out of
+  domain and reads lowercase, space-separated text. Neither is a reading by a person; the blind
+  set is for that.
+- **These are development results:** dev 0-999 prompts, one sampling temperature, 100 prompts.
+  confirm5 is sealed.

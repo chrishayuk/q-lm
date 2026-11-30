@@ -424,7 +424,7 @@ def score():
     # ordering (reading 4)
     select = {"U": 4.8069, "B": 4.6790, "BC": 4.6474, "TF-ATT-1": 4.472, "TF-ATT-4": 4.176}
     j1 = {g: (lambda p: p[0].sum() / p[1].sum())(pooled(n, "P", "J1")) for g, n in group.items() if g != UNI}
-    rs = np.argsort(np.argsort([select[g] for g in group])), np.argsort(np.argsort([j1[g] for g in group]))
+    rs = np.argsort(np.argsort([select[g] for g in j1])), np.argsort(np.argsort([j1[g] for g in j1]))  # the five arms; UNI is a floor, not ranked
     d2 = float(((rs[0] - rs[1]) ** 2).sum())
     res["readings"]["ordering"] = {"select": select, "J1": j1, "spearman": 1 - 6 * d2 / (5 * (25 - 1))}
     # guard (section 5)
