@@ -105,6 +105,19 @@ because the new sizes have no checkpoint readout to warm-start from.
   3. **W = 0, full BC:** at 10k, d = 32, the complete BC alternating trajectory from W = 0 (up to
      3 rounds) must be admissible and reproduce BC-10k (5.2574) within 0.005. Equal starting
      readouts do not guarantee equal alternating learning.
+  - **Checks 2 and 3 FAILED (2026-11-30T07:16Z); stage 1 was not started**
+    (`docs/tables/lcurve/check-10k-d32.{json,log}`).
+    - The representations were identical to F1-10k's (gap 0), and native and numpy agreed to
+      4e-14.
+    - U from W = 0 scored 5.3916 (+0.055 against the warm start); BC scored 5.2110 (−0.046). Both
+      were admissible.
+    - **Cause:** every readout fit overfits (dev reaches a minimum, then rises). The unpenalised ML
+      readout is regularised only by early stopping, so its result depends on the optimisation
+      path from its start. At 10k the effect is about 0.05 bits, the size of the threshold.
+    - BC − U itself moved: −0.180 here, against −0.080 in ATTENTION-LEARN-003.
+    - BC's 5.2110 is **not a new result**: initialisation was not a registered choice, and
+      choosing it by select would be selection on the report split.
+    - A revision is needed before stage 1 (section 7).
 
 **Notation:** N_rep is the sentences the representations are built from; N_att and N_ro are the
 sentences the attention and readout are fitted on.
@@ -285,3 +298,24 @@ stage 3 at 10k → 100k, then stage 3 at 1k → 10k, then stage 4.
 5. **No parameter transplant** across representations.
 6. **Representation pressure** is a diagnostic only.
 7. **No plateau is read as capacity** without the optimisation and regularisation checks.
+
+## 7. Revision needed (open, 2026-11-30)
+
+The readout rule must be made independent of its starting point before a learning curve over N
+can mean anything. An early-stopping point that depends on the path cannot be compared across
+sizes.
+
+**Proposed:** replace the early-stopped ML readout with an L2-penalised ML readout fitted to
+convergence. Its objective is strictly convex, so the optimum is unique and independent of the
+start.
+- λ is chosen on dev 0-999 from a fixed grid at each N.
+- The penalty applies to the weights, not the bias row.
+
+**Qualification for the revision:** at 10k, d = 32, U from W = 0 and from the warm start must reach
+the same dev and select within 1e-3 at the chosen λ. BC's alternating steps would then use the
+penalised readout throughout.
+
+**Consequence for earlier results:** every ATTENTION-* contrast used early-stopped readouts with a
+shared warm start rule, so each one was matched within its experiment. Their sizes, however, are
+now known to depend on that rule at the 0.05-bit level. This qualifies ATTENTION-LEARN-001 to 003
+and ATTENTION-SCALE-001, without reversing their directions.

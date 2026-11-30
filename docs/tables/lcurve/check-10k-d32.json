@@ -1,0 +1,310 @@
+{
+ "arms": {
+  "U": {
+   "complete": true,
+   "admissible": true,
+   "readout": {
+    "dev_fit_start": 13.0577,
+    "dev_fit_bits": 5.388442770968671,
+    "best_iter": 100,
+    "stop": "early stopping (dev 0-999)",
+    "trajectory": [
+     "0: 13.0577",
+     "10: 7.5900",
+     "20: 6.1382",
+     "30: 5.7734",
+     "40: 5.5900",
+     "50: 5.5199",
+     "60: 5.4587",
+     "70: 5.4150",
+     "80: 5.4025",
+     "90: 5.3897",
+     "100: 5.3884",
+     "110: 5.4038",
+     "120: 5.4006",
+     "130: 5.3918"
+    ],
+    "seconds": 208.46922206878662,
+    "train_positions": 140582,
+    "inputs": 64,
+    "maxiter": 1000,
+    "train_evals": 137,
+    "dev_evals": 14,
+    "dev_positions": 14199,
+    "seconds_total": 208.84103298187256,
+    "cpu_seconds": 2834.081431,
+    "positions_presented": 19458520,
+    "flops_est": 43744055076120
+   },
+   "select": {
+    "bits": 5.391632018480564,
+    "pos 0-1": 5.851488561158764,
+    "pos 2-4": 5.375076702083303,
+    "pos 5-9": 5.529643177852304,
+    "pos 10+": 5.004467115893821,
+    "freq top50": 3.4490554093339596,
+    "freq 51-500": 7.408524761311386,
+    "freq rarer": 13.465890143658621,
+    "freq END": 0.14344407006307158,
+    "retrieval-eligible": 3.7979624388775455,
+    "not eligible": 5.490508372869172
+   },
+   "engine": {
+    "checkpoint": "ckpt/lcurve/check-10k-d32-U",
+    "engine_max_token_gap": 6.970674037987123e-13
+   },
+   "peak_rss_gb": 3.220717568
+  },
+  "BC": {
+   "complete": true,
+   "admissible": true,
+   "chosen_round": 3,
+   "rounds": [
+    {
+     "attention": {
+      "dev_bits": 5.335909934222336,
+      "best_iter": 40,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 5.3884",
+       "10: 5.3416",
+       "20: 5.3368",
+       "30: 5.3365",
+       "40: 5.3359",
+       "50: 5.3363",
+       "60: 5.3364",
+       "70: 5.3367"
+      ],
+      "seconds": 122.91246008872986,
+      "cpu_seconds": 1152.4161779999995,
+      "train_evals": 80,
+      "dev_evals": 8,
+      "positions_presented": 11360152,
+      "flops_est": 19517532279680,
+      "profile": {
+       "attention_s": 27.4469997882843,
+       "vocab_s": 78.32006978988647,
+       "gradient_s": 17.056241989135742,
+       "optimiser_and_python_overhead_s": 0.08914852142333984
+      }
+     },
+     "readout": {
+      "dev_fit_start": 5.3359,
+      "dev_fit_bits": 5.2279794150134435,
+      "best_iter": 70,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 5.3359",
+       "10: 5.3141",
+       "20: 5.2914",
+       "30: 5.2711",
+       "40: 5.2601",
+       "50: 5.2416",
+       "60: 5.2291",
+       "70: 5.2280",
+       "80: 5.2372",
+       "90: 5.2469",
+       "100: 5.2819"
+      ],
+      "seconds": 168.5148961544037,
+      "train_positions": 140582,
+      "inputs": 64,
+      "maxiter": 1000,
+      "train_evals": 104,
+      "dev_evals": 11,
+      "dev_positions": 14199,
+      "seconds_total": 168.8852858543396,
+      "cpu_seconds": 2331.989885,
+      "positions_presented": 14776717,
+      "flops_est": 33213249858810
+     },
+     "dev_bits": 5.2279794150134435,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    },
+    {
+     "attention": {
+      "dev_bits": 5.219085473585213,
+      "best_iter": 30,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 5.2280",
+       "10: 5.2215",
+       "20: 5.2195",
+       "30: 5.2191",
+       "40: 5.2193",
+       "50: 5.2197",
+       "60: 5.2197"
+      ],
+      "seconds": 113.02953505516052,
+      "cpu_seconds": 1122.006992999999,
+      "train_evals": 65,
+      "dev_evals": 7,
+      "positions_presented": 9237223,
+      "flops_est": 15866200564340,
+      "profile": {
+       "attention_s": 22.287338972091675,
+       "vocab_s": 76.70684695243835,
+       "gradient_s": 13.962507963180542,
+       "optimiser_and_python_overhead_s": 0.07284116744995117
+      }
+     },
+     "readout": {
+      "dev_fit_start": 5.2191,
+      "dev_fit_bits": 5.200172309858853,
+      "best_iter": 20,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 5.2191",
+       "10: 5.2142",
+       "20: 5.2002",
+       "30: 5.2050",
+       "40: 5.2187",
+       "50: 5.2354"
+      ],
+      "seconds": 88.07951521873474,
+      "train_positions": 140582,
+      "inputs": 64,
+      "maxiter": 1000,
+      "train_evals": 54,
+      "dev_evals": 6,
+      "dev_positions": 14199,
+      "seconds_total": 88.44666504859924,
+      "cpu_seconds": 1226.7671629999995,
+      "positions_presented": 7676622,
+      "flops_est": 17250055654860
+     },
+     "dev_bits": 5.200172309858853,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    },
+    {
+     "attention": {
+      "dev_bits": 5.200172309858853,
+      "best_iter": 0,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 5.2002",
+       "10: 5.2015",
+       "20: 5.2016",
+       "30: 5.2018"
+      ],
+      "seconds": 53.641884088516235,
+      "cpu_seconds": 524.0714780000017,
+      "train_evals": 32,
+      "dev_evals": 4,
+      "positions_presented": 4555420,
+      "flops_est": 7820141851232,
+      "profile": {
+       "attention_s": 10.96513819694519,
+       "vocab_s": 35.59620451927185,
+       "gradient_s": 7.044595956802368,
+       "optimiser_and_python_overhead_s": 0.03594541549682617
+      }
+     },
+     "readout": {
+      "dev_fit_start": 5.2002,
+      "dev_fit_bits": 5.198875100656549,
+      "best_iter": 10,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 5.2002",
+       "10: 5.1989",
+       "20: 5.2010",
+       "30: 5.2247",
+       "40: 5.2394"
+      ],
+      "seconds": 68.70260095596313,
+      "train_positions": 140582,
+      "inputs": 64,
+      "maxiter": 1000,
+      "train_evals": 43,
+      "dev_evals": 5,
+      "dev_positions": 14199,
+      "seconds_total": 69.06962895393372,
+      "cpu_seconds": 955.5560000000005,
+      "positions_presented": 6116021,
+      "flops_est": 13739787249090
+     },
+     "dev_bits": 5.198875100656549,
+     "outcomes": [
+      "early stopping",
+      "early stopping"
+     ]
+    }
+   ],
+   "parity": {
+    "nll_rel_diff": 5.185065058612153e-16,
+    "grad_max_rel_diff": 4.063780497163715e-14,
+    "seconds": 11.816674709320068
+   },
+   "select": {
+    "bits": 5.211044844405882,
+    "pos 0-1": 5.779156738926407,
+    "pos 2-4": 5.236662029683208,
+    "pos 5-9": 5.329478076183072,
+    "pos 10+": 4.754522947052479,
+    "freq top50": 3.345872352375681,
+    "freq 51-500": 7.112683108893925,
+    "freq rarer": 13.064221377808341,
+    "freq END": 0.14713533384818367,
+    "retrieval-eligible": 3.7047631429507937,
+    "not eligible": 5.30449937552597
+   },
+   "engine": {
+    "checkpoint": "ckpt/lcurve/check-10k-d32-BC",
+    "engine_max_token_gap": 7.016609515630989e-13
+   },
+   "representation_pressure": {
+    "embedding_mean_norm": 8.084100954033154,
+    "read_mean_norm": 8.019519477980943
+   },
+   "peak_rss_gb": 3.778265088
+  }
+ },
+ "cell": {
+  "tag": "check-10k-d32",
+  "d": 32,
+  "N_rep": 10000,
+  "N_att": 10000,
+  "N_ro": 10000,
+  "representations": "data-ts/embed-10000-svd-32.npz",
+  "representation_check": {
+   "checkpoint": "ckpt/fblock-F1-10k",
+   "ein_max_abs_diff": 0.0,
+   "eq1_max_abs_diff": 0.0
+  },
+  "att_positions": 140582,
+  "ro_positions": 140582,
+  "att_pairs": 949466,
+  "unique_sentences": 10000,
+  "unique_tokens": 140582
+ },
+ "rules": {
+  "readout_start": "W = 0",
+  "readout_maxiter": 1000,
+  "attention_maxiter": 200,
+  "rounds": 3
+ },
+ "execution": {
+  "engine_revision": "55878d820adee3124fdada4b9ca41b8f3b226a83",
+  "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+  "engine_module_sha256": "15585bbd0d650fe3a8b3b7945cbcb31c61490881ca2264df55db3e4db1d6f5c2",
+  "research_revision": {
+   "commit": "ece5ab5bb5cb562ae47450432db95d7f85f41033",
+   "dirty": false
+  },
+  "backends": {
+   "attention-step vocabulary forward and credit": "native Rust (qlm.linear_nll_grad_input / linear_nll)",
+   "attention scores and parameter gradient": "numpy",
+   "readout fitting": "native Rust (qlm.linear_nll_grad / linear_nll)",
+   "select scoring": "numpy, cross-checked through the engine from a checkpoint",
+   "optimiser": "scipy L-BFGS-B"
+  }
+ },
+ "finished": "2026-11-30T07:16:04Z"
+}

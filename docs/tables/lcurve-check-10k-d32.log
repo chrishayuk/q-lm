@@ -1,0 +1,16 @@
+=== LEARNING-CURVE-001 cell check-10k-d32 at 2026-11-30T07:02:00Z: d 32, N_rep 10000, N_att 10000, N_ro 10000; arms ['U', 'BC']; 4.97 h to the deadline; representations data-ts/embed-10000-svd-32.npz; equal to ckpt/fblock-F1-10k (ein 0.0e+00)
+pairs: att 949466 over 140582 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 949466 over 140582 positions; 0s; peak RSS 0.31 GB
+  U readout readout refit (64 inputs): dev 0-999 13.0577 -> 5.3884 (best at 100); early stopping (dev 0-999); 208s
+U: select 5.3916; dev 5.3884; early stopping (dev 0-999); 209s
+BC: native vs numpy at the start: {'nll_rel_diff': 5.185065058612153e-16, 'grad_max_rel_diff': 4.063780497163715e-14, 'seconds': 11.816674709320068}
+  BC round 1 attention step: dev 5.3884 -> 5.3359 (best at 40); early stopping (dev 0-999); 0: 5.3884; 10: 5.3416; 20: 5.3368; 30: 5.3365; 40: 5.3359; 50: 5.3363; 60: 5.3364; 70: 5.3367; 123s wall, 1152s CPU; 80 train evals; peak RSS 3.63 GB
+  BC round 1 readout readout refit (64 inputs): dev 0-999 5.3359 -> 5.2280 (best at 70); early stopping (dev 0-999); 169s
+BC round 1: dev 5.2280; outcomes ['early stopping', 'early stopping']; 289 min left
+  BC round 2 attention step: dev 5.2280 -> 5.2191 (best at 30); early stopping (dev 0-999); 0: 5.2280; 10: 5.2215; 20: 5.2195; 30: 5.2191; 40: 5.2193; 50: 5.2197; 60: 5.2197; 113s wall, 1122s CPU; 65 train evals; peak RSS 3.70 GB
+  BC round 2 readout readout refit (64 inputs): dev 0-999 5.2191 -> 5.2002 (best at 20); early stopping (dev 0-999); 88s
+BC round 2: dev 5.2002; outcomes ['early stopping', 'early stopping']; 286 min left
+  BC round 3 attention step: dev 5.2002 -> 5.2002 (best at 0); early stopping (dev 0-999); 0: 5.2002; 10: 5.2015; 20: 5.2016; 30: 5.2018; 54s wall, 524s CPU; 32 train evals; peak RSS 3.75 GB
+  BC round 3 readout readout refit (64 inputs): dev 0-999 5.2002 -> 5.1989 (best at 10); early stopping (dev 0-999); 69s
+BC round 3: dev 5.1989; outcomes ['early stopping', 'early stopping']; 284 min left
+BC: select 5.2110 (round 3; admissible True); pressure {'embedding_mean_norm': 8.084100954033154, 'read_mean_norm': 8.019519477980943}
+written docs/tables/lcurve/check-10k-d32.json
