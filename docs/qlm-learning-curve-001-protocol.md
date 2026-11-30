@@ -455,3 +455,103 @@ in each cell's total learning cost.
   bias row.
 - At zero penalty it reduces exactly to the unpenalised kernel, and it is deterministic.
 - A numpy reference parity check on real 10k states is part of the qualification run.
+
+### 7.4 Advisor decision: option (c), and the registered search (2026-11-30, before any qualification run)
+
+**Decision:** option (c). Weight and bias penalties are both strictly positive, and both are chosen
+on dev 0-999. The finding that an unrestricted unseen-class bias has no finite optimum is accepted.
+This supersedes the 7.2 options and completes 7.3.
+
+**Search** (`v6/pread.py`):
+- **Grid:** {1, 1e-1, …, 1e-6} on each axis.
+- **Order:** each sweep runs in descending λ, and each fit warm-starts from the fit at the next
+  larger λ in the same sweep. Each optimum is unique, so the start affects only time, not the
+  result; the qualification tests this.
+- **Sweep 1:** λ_w over the grid at the registered initial **λ_b = 1e-4**.
+- **Sweep 2:** λ_b over the grid at the chosen λ_w.
+- **Sweep 3:** λ_w over the grid again at the chosen λ_b (the interaction check). Its choice is
+  final, and any change from sweep 1 is reported.
+- **Choice:** only complete fits may be chosen. Choose by dev 0-999 bits; a tie within 1e-4 goes to
+  the larger λ.
+- **Extensions:** if the choice is at a grid end, extend that axis by one decade. At most two
+  extensions per axis and direction. A choice still at the end after that is reported as such.
+- **Budget:** at most 60 fits per cell, plus the cell's deadline. If the search exhausts the budget,
+  the cell is incomplete.
+- **Not guaranteed optimal:** coordinate-wise selection is not claimed to find the global optimum
+  over (λ_w, λ_b). A full 2-D grid is used only if the coordinate search proves unstable, which the
+  qualification below checks.
+- **Cost:** every fit's wall time, CPU time, evaluations and positions presented are summed into
+  the cell's cost.
+
+**Use in BC and U (frozen):**
+- At each N, (λ_w, λ_b) is chosen once, on U's states (uniform attention).
+- The same pair is used for U's readout and for every readout step of BC's alternating rounds. It
+  is never re-chosen per round or per arm.
+- This keeps BC − U a comparison at one regularisation. The attention step's objective is unchanged:
+  the penalty does not depend on the attention parameters.
+- Every readout fit, in every arm, starts from W = 0, except where the qualification registers
+  otherwise.
+
+**Qualifications at 10k, d = 32** (`v6/ro_qual.py`), replacing the BC item of 7.3:
+1. **Reference parity:** the native penalised objective and gradient against a numpy implementation
+   on the real 10k states, at the chosen pair (relative 1e-10 for the objective, 1e-8 for the
+   gradient).
+2. **Readout start-independence** (the 7.3 criteria), at the chosen pair. Starts:
+   - W = 0;
+   - the warm start, `ckpt/fblock-F1-10k`'s readout (FBLOCK's Gaussian start, then early-stopped
+     ML), which is the start of checks 2-3.
+3. **Uniform repeated refit:** U's readout is refitted 3 times in a row, each from the previous
+   solution. Select must change by ≤ 1e-4 and the objective by ≤ 1e-9 relative.
+4. **BC coupled-process qualification.** With a unique readout optimum, BC's readout start cannot
+   matter, which makes the 7.3 BC item vacuous. What remains path-dependent is the **attention
+   step**, which still stops early on dev. BC is therefore run twice, both with penalised readouts
+   at the chosen pair:
+   - from uniform attention (p = 0);
+   - from a registered perturbation of the learned entries: N(0, 0.1²), seed 1.
+
+   It passes if the chosen-round dev and select agree within 0.005 bits. The chosen rounds and the
+   learned parameters are reported. A failure is reported as a finding (the coupled process is
+   path-dependent); the curve then fixes p = 0 as the registered start for every N.
+5. **Coordinate-search stability:**
+   - the search is run from W = 0 at sweep starts;
+   - its chosen pair's dev is compared with the neighbouring grid points of a 3 × 3 block around
+     it.
+   
+   If a neighbour beats it by more than 1e-4 dev bits, the coordinate search is unstable and the
+   full grid is used.
+
+**Learning-curve diagnostics**, for Q-LM and the transformer on identical token populations. Each is
+reported on select at every N:
+1. Overall bits.
+2. **Seen-target and unseen-target bits:** "unseen" means a target class with no occurrence in that
+   cell's readout-training sentences. Both their means and their contributions to the overall mean
+   are reported.
+3. **The fixed common set:** select tokens whose target occurs in the first 1,000 training sentences
+   (the smallest corpus). It is the same token population at every N and for every model.
+4. **Mean probability mass on unseen classes,** Σ over unseen c of p_c, averaged over select
+   positions.
+5. **A smoothed unigram baseline at every N:** a Lidstone p(c) = (n_c + a) / (n + aV), with a chosen
+   on dev 0-999 from {1e-3, 3e-3, …, 10}, scored on the same populations.
+
+The transformer must be scored per token on the same select tokens and the same 8,526-class
+vocabulary, and its unseen and common sets are defined from the same sentences. That is verified in
+stage 2 before any comparison.
+
+**Conduct note:** one timing probe was run before this registration: two fits at 10k, at
+(λ_w, λ_b) = (1e-3, 1e-4) and (1e-5, 1e-4), from W = 0, with dev printed. It measured iterations
+and time only. It chose nothing, and its dev values are not used.
+- **Probe result:** both fits were complete.
+  - (1e-3, 1e-4): 120 iterations, 165 s, dev 6.894.
+  - (1e-5, 1e-4): 380 iterations, 705 s, dev 5.408.
+  - Small λ is the slow end. The whole qualification is estimated at 5-6 hours on 12 cores.
+
+**Readout starts inside the qualification:**
+- The search, the W = 0 fit and the block fits start as registered above.
+- BC's readout steps start from the previous round's W, and the repeated refits from the
+  previous solution. That is valid only because the start-independence qualification (2) runs
+  first: the runner stops if it fails.
+- The same rule then applies to the learning curve, where U fits from W = 0 and later readout steps
+  start from the previous solution.
+
+**Preserved:** checks 2-3 (failed), their tables and their checkpoints are kept unchanged. The BC
+5.2110 is not promoted.
