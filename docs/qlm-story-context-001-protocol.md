@@ -230,3 +230,8 @@ labelled as such, before the Q-LM arms exist.
   - Section 2's pair counts (20.0M ST, 1.47M S) counted keys including the current word. Under `lcurve.py`'s `pairs()` convention (keys before the current word) they are 19.62M with END keys (18.21M words only) against 1.28M. The budget gate passes either way (peak 1.42 GB).
   - **Note for step 4:** `attend()` builds (pairs × 17) float64 temporaries, about 2.67 GB each, several at once. The Q-LM step must block it, or use the native path, to stay inside the 6 GB gate.
   - The cut last story (6684) has no story-end token, since it does not end in the data.
+- **2026-11-30T23:39Z, reading 0 restated before any reading exists (owner).** Independently trained S and ST models need not agree on a story's first sentence: their parameters differ. So the sanity gate becomes an **execution-equivalence test on the same checkpoint**:
+  - **0a (gate).** For every ST checkpoint (transformer, and later Q-LM), score each story's first-sentence tokens two ways: within its chunk (ST execution), and as an isolated sentence (S execution).
+    - Transformers must agree to within MPS numerical noise: max per-token difference ≤ 1e-4 bits, mean ≤ 1e-5. Q-LM must agree exactly (native, deterministic).
+    - A failure means leakage or a boundary bug. That arm is investigated before anything else is reported.
+  - **0b (descriptive).** ST − S on sentence index 1 between the independently trained models, with intervals. This is the effect of the training regime alone. Readings 1 and 3 are reported beside it, and as differences from it (index ≥ 2 minus index 1). That separates context use from regime.
