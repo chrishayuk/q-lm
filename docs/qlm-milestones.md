@@ -12,6 +12,13 @@
    mechanism that moves milestone 1 should also be checked on generated stories, with the
    generation harness and judging used before.
 
+3. **Rate of learning** (added 2026-11-30; the primary research objective). Match or exceed the
+   transformer's gain per tenfold increase in data, while keeping Q-LM's small-data advantage.
+   - Today: Q-LM's original gain per tenfold is about half TF-ATT-1's at both steps (1.04 against
+     1.86, then 0.48 against 0.94).
+   - Parity at a single size is a by-product.
+   - Protocol: `docs/qlm-learning-curve-001-protocol.md`.
+
 Where each experiment stands against these:
 - `docs/results/structure-001.md`;
 - `docs/results/context-001.md`;
