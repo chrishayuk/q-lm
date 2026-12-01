@@ -173,7 +173,7 @@ def run(name, lam_r):
     W, Wc, _ = readout(arm, th, None)  # U's readout in this arm's coordinates (attention uniform, no offsets)
     train0, dev0 = train_bits(arm, th, W), pread.dev_bits(qlm, arm.forward(th, DATA["fit"])[0], yf, W)
     chk = fd_check(arm, th + 0.01 * np.random.default_rng(6).standard_normal(arm.n), W)
-    assert chk["rel"] < 1e-5, chk
+    assert chk["rel"] < 1e-5 or abs(chk["directional_fd"] - chk["analytic"]) < 1e-9, chk  # relative, or absolute when the derivative is tiny
     rounds = []
     for rd in (1, 2, 3):
         t0 = time.time()

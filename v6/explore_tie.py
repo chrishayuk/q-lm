@@ -73,7 +73,7 @@ for arm, (p, wpath) in ARMS.items():
     base = {"dev": pread.dev_bits(qlm, Xf, yf, W0), "select": d0["bits"], "retrieval_eligible": float(tok0[e.groups["retrieval-eligible"]].mean())}
     res.setdefault(arm, {"untied": base})
     e.log(f"[TIE] {arm} untied: {base}")
-    for lt in (1e-5, 1e-4, 1e-3, 1e-2):
+    for lt in (1e-5, 3e-5, 1e-4):  # overnight: 1e-3 already clearly worse overall (+0.105); 1e-2 skipped
         key = f"lam_t {lt:.0e}"
         if key in res[arm]:
             continue

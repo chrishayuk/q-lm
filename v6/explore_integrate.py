@@ -14,6 +14,12 @@ Gates start at g = 1 (exactly N0) and are learned by local credit (the readout's
 read) with the readout frozen, L2 1e-3, L-BFGS-B to convergence; alternating with the readout, 3 rounds,
 round chosen on dev 0-999 among admissible chains. Reports: overall, retrieval-eligible, not-eligible, novel
 bigrams, common set, each against N0 under the same attention, with story-bootstrap intervals.
+
+FINDING (overnight): G1 and G2 learned a mean gate of about 1.48 and overfit. A gate that scales the whole read
+lets the readout use a smaller W_R for the same effect, so it sidesteps the readout's L2 penalty. G1n / G2n
+remove that route: g = exp(a) / mean over TRAINING positions of exp(a) (mean exactly 1 on training; the training
+constant is reused on dev and select), so only the selection BETWEEN positions is learned. Their selection
+includes round 0 (no gate, = N0).
 Results: docs/tables/explore/integrate-1k.json."""
 import json, math, os, sys, time
 
@@ -62,14 +68,20 @@ def X_of(kind, ec, r, z, th=None):
     return np.ascontiguousarray(np.hstack([ec, g[:, None] * r]))
 
 
+NORM = {}  # kind -> the training mean of exp(a) for the normalised gates
+
+
 def gate(kind, ec, z, th):
-    F = np.hstack([ec, np.ones((len(ec), 1))]) if kind == "G1" else z
+    F = np.hstack([ec, np.ones((len(ec), 1))]) if kind in ("G1", "G1n") else z
+    if kind in ("G1n", "G2n"):
+        a = F @ th
+        return np.exp(a) / NORM.get(kind, 1.0), F, None
     t = np.tanh(F @ th)
     return 1.0 + t, F, 1.0 - t * t
 
 
 def nth(kind):
-    return D + 1 if kind == "G1" else D + 4
+    return D + 1 if kind in ("G1", "G1n") else D + 4
 
 
 def readout(X, Wc):
@@ -93,8 +105,19 @@ def run(att_name, p, kind):
         W, Wc, _ = readout(X_of(kind, *P["ro"], th), None)
         ec, r, z = P["ro"]
         rounds = []
+        normed = kind in ("G1n", "G2n")
+        F0 = np.hstack([ec, np.ones((len(ec), 1))]) if kind in ("G1", "G1n") else z
         for rd in (1, 2, 3):
             def fg(x):
+                if normed:
+                    ea = np.exp(F0 @ x)
+                    pr = ea / ea.sum()
+                    g = len(ea) * pr  # mean exactly 1 over training positions
+                    X = np.ascontiguousarray(np.hstack([ec, g[:, None] * r]))
+                    f, gx = qlm.linear_nll_grad_input(X, yr, W, D, 2 * D)
+                    c = (np.asarray(gx) * r).sum(1)  # d f / d g_i (mean-scaled)
+                    da = c * g - pr * float((c * g).sum())  # through the normalisation
+                    return f + 0.5 * LG * float(x @ x), F0.T @ da + LG * x
                 g, F, dg = gate(kind, ec, z, x)
                 X = np.ascontiguousarray(np.hstack([ec, g[:, None] * r]))
                 f, gx = qlm.linear_nll_grad_input(X, yr, W, D, 2 * D)
@@ -102,6 +125,8 @@ def run(att_name, p, kind):
                 return f + 0.5 * LG * float(x @ x), F.T @ dgate + LG * x
             o = minimize(fg, th, jac=True, method="L-BFGS-B", options={"maxiter": 300, "gtol": 1e-7})
             th = o.x
+            if normed:
+                NORM[kind] = float(np.exp(F0 @ th).mean())
             W, Wc, rb = readout(X_of(kind, *P["ro"], th), Wc)
             dev = pread.dev_bits(qlm, X_of(kind, *P["fit"], th), yf, W)
             gsel = gate(kind, P["sel"][0], P["sel"][2], th)[0]
@@ -114,7 +139,16 @@ def run(att_name, p, kind):
             e.log(f"[INT] {key}: NO ADMISSIBLE ROUND")
             return
         ch = min(ok, key=lambda i: rounds[i]["dev"])
+        if normed:
+            n0 = json.load(open(RES)).get(f"{att_name} N0", {}).get("dev")
+            if n0 is not None and n0 <= rounds[ch]["dev"]:
+                res[key] = {"admissible": True, "chosen_round": 0, "note": "round 0 (no gate) has the best dev", "rounds": rounds, "dev_N0": n0}
+                save()
+                e.log(f"[INT] {key}: round 0 (no gate) chosen on dev ({n0:.4f} <= {rounds[ch]['dev']:.4f}); per round {[round(x['dev'], 4) for x in rounds]}")
+                return
         th = np.array(rounds[ch]["theta"])
+        if normed:
+            NORM[kind] = float(np.exp(F0 @ th).mean())
         # refit the chosen round's readout deterministically from the chosen gate (exact, start-independent)
         W, _, rb = readout(X_of(kind, *P["ro"], th), None)
         tok = pread.diagnostics(X_of(kind, *P["sel"], th), ys, W, POPS["unseen"], POPS["common"])[0]
@@ -132,7 +166,7 @@ def run(att_name, p, kind):
 
 ATT = {"U": np.zeros(NP), "BC": np.load("runs/explore/attreg-BC-1e-02-1e-03-r1-p.npy")}
 for att_name in ("U", "BC"):
-    for kind in ("N0", "N1", "N2", "G1", "G2"):
+    for kind in ("N0", "N1", "N2", "G1", "G2", "G1n", "G2n"):
         run(att_name, ATT[att_name], kind)
 res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 save()

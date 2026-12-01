@@ -313,6 +313,7 @@ def fit_pre(qlm, X, y, V1, lw, lb, center=True, scale=True, sqrtm=True, W0c=None
     Dd = X.shape[1]
     shape = (Dd + 1, Vc)
     nev = [0]
+    LWV = np.broadcast_to(np.asarray(lw, dtype=np.float64), (Dd,)).copy()  # one weight penalty per input row (scalar = uniform)
 
     def unpack(th):
         T = th.reshape(shape)
@@ -327,9 +328,9 @@ def fit_pre(qlm, X, y, V1, lw, lb, center=True, scale=True, sqrtm=True, W0c=None
         g = np.array(g)
         b2 = bt - a @ Wp - off  # the bias's deviation from its offset, in the original coordinates
         Wo = Wp / s[:, None]
-        f += 0.5 * lw * float((Wo * Wo * mult).sum()) + 0.5 * lb * float((b2 * b2 * mult).sum())
+        f += 0.5 * float((LWV[:, None] * Wo * Wo * mult).sum()) + 0.5 * lb * float((b2 * b2 * mult).sum())
         gb_pen = lb * mult * b2
-        g[:-1] += lw * mult * Wo / s[:, None] - np.outer(a, gb_pen)
+        g[:-1] += LWV[:, None] * mult * Wo / s[:, None] - np.outer(a, gb_pen)
         g[-1] += gb_pen
         g *= r  # chain rule through the sqrt(m) rescaling
         return f, g.ravel()
@@ -357,9 +358,13 @@ def fit_pre(qlm, X, y, V1, lw, lb, center=True, scale=True, sqrtm=True, W0c=None
         W[:-1, un] = Wo[:, -1:]
         W[-1, un] = b2[-1] - off[-1]
     t1 = time.time()
-    f_full, g_full = qlm.linear_nll_grad_l2(X, y, np.ascontiguousarray(W), lw, lb)
-    gmax = float(np.abs(np.asarray(g_full)).max())
-    rec = {"lam_w": lw, "lam_b": lb, "precondition": {"center": center, "scale": scale, "sqrtm": sqrtm}, "objective": float(f_full), "grad_max": gmax,
+    f_full, g_full = qlm.linear_nll_grad(X, y, np.ascontiguousarray(W))
+    g_full = np.array(g_full)
+    f_full += 0.5 * float((LWV[:, None] * W[:-1] ** 2).sum()) + 0.5 * lb * float((W[-1] ** 2).sum())
+    g_full[:-1] += LWV[:, None] * W[:-1]
+    g_full[-1] += lb * W[-1]
+    gmax = float(np.abs(g_full).max())
+    rec = {"lam_w": lw if np.isscalar(lw) else list(map(float, np.unique(LWV))), "lam_b": lb, "precondition": {"center": center, "scale": scale, "sqrtm": sqrtm}, "objective": float(f_full), "grad_max": gmax,
            "collapsed_classes": Vc, "unseen_merged": int(m), "stop": str(res.message), "iterations": int(res.nit),
            "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0], "positions_presented": nev[0] * len(y),
            "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}

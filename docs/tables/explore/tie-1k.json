@@ -1,0 +1,312 @@
+{
+ "note": "EXPLORATORY",
+ "U": {
+  "untied": {
+   "dev": 5.957567611217988,
+   "select": 6.2721951612966125,
+   "retrieval_eligible": 4.388193736905308
+  },
+  "lam_t 1e-05": {
+   "objective": 2.91535271737384,
+   "grad_max": 8.769668162385687e-08,
+   "iterations": 250,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 148.7726731300354,
+   "beta": 2.2421391406988223,
+   "dev": 5.957511347043382,
+   "select": {
+    "bits": 6.2738995676524425,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.285737286555295,
+    "seen_contribution": 4.86026251251284,
+    "unseen_bits": 17.56182633582412,
+    "unseen_contribution": 1.4136370551396025,
+    "common_set_bits": 5.285737286555295,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.038429182523420376
+   },
+   "retrieval_eligible": 4.334080809273056,
+   "minus_untied": {
+    "diff": 0.001704406355829973,
+    "ci95": [
+     -0.00014995413763840945,
+     0.003531324332126733
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": -0.0008121268628266354,
+     "pos 2-4": 0.001090717924912892,
+     "pos 5-9": 0.0043747870368249075,
+     "pos 10+": 0.0005389977735182273,
+     "freq top50": -0.0008678193296954448,
+     "freq 51-500": 0.002063489039517527,
+     "freq rarer": 0.015093781826379736,
+     "freq END": -0.0011041388160938496,
+     "retrieval-eligible": -0.054112927632251874,
+     "not eligible": 0.005167492159229483
+    }
+   }
+  },
+  "lam_t 1e-04": {
+   "objective": 3.1425658664927196,
+   "grad_max": 8.375313627504433e-08,
+   "iterations": 481,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 241.7968728542328,
+   "beta": 1.641166205400697,
+   "dev": 6.005343355078364,
+   "select": {
+    "bits": 6.289263435859358,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.309177356686906,
+    "seen_contribution": 4.881815777076539,
+    "unseen_bits": 17.48493453142058,
+    "unseen_contribution": 1.4074476587828204,
+    "common_set_bits": 5.309177356686906,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.040561276737455826
+   },
+   "retrieval_eligible": 4.263415361956431,
+   "minus_untied": {
+    "diff": 0.01706827456274742,
+    "ci95": [
+     -5.261689567712355e-05,
+     0.034243183962545616
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": 0.03137099722906157,
+     "pos 2-4": -0.0438143106053027,
+     "pos 5-9": 0.050518919746637504,
+     "pos 10+": 0.020322914744889724,
+     "freq top50": -0.0006718311999899947,
+     "freq 51-500": 0.07550501183517377,
+     "freq rarer": -0.003920205040789321,
+     "freq END": -0.03256103285073292,
+     "retrieval-eligible": -0.12477837494887714,
+     "not eligible": 0.025868894067225718
+    }
+   }
+  },
+  "lam_t 1e-03": {
+   "objective": 3.2283401030781755,
+   "grad_max": 9.885499285677834e-08,
+   "iterations": 749,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 368.989089012146,
+   "beta": 1.496179938994925,
+   "dev": 6.11374758621187,
+   "select": {
+    "bits": 6.377156667427784,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.402999966486812,
+    "seen_contribution": 4.968086147417585,
+    "unseen_bits": 17.505095581202603,
+    "unseen_contribution": 1.4090705200101998,
+    "common_set_bits": 5.402999966486812,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.040451539600733596
+   },
+   "retrieval_eligible": 4.309507245684873,
+   "minus_untied": {
+    "diff": 0.10496150613117328,
+    "ci95": [
+     0.07909140483253928,
+     0.13166749699005878
+    ],
+    "counts": true,
+    "by_group": {
+     "pos 0-1": 0.0631618808308807,
+     "pos 2-4": 0.1148954459425302,
+     "pos 5-9": 0.15078456136991347,
+     "pos 10+": 0.06794661307377624,
+     "freq top50": 0.10986245292869322,
+     "freq 51-500": 0.16770325298818947,
+     "freq rarer": 0.030388273239388794,
+     "freq END": -0.03969441884086318,
+     "retrieval-eligible": -0.07868649122043499,
+     "not eligible": 0.11635561486067479
+    }
+   }
+  },
+  "lam_t 3e-05": {
+   "objective": 3.047361276568222,
+   "grad_max": 7.981738075368865e-08,
+   "iterations": 363,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 206.72366189956665,
+   "beta": 1.909497434265574,
+   "dev": 5.9602287087053725,
+   "select": {
+    "bits": 6.259702611027607,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.2765711758644,
+    "seen_contribution": 4.851834226776842,
+    "unseen_bits": 17.49016126736121,
+    "unseen_contribution": 1.407868384250765,
+    "common_set_bits": 5.2765711758644,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.040125897666980805
+   },
+   "retrieval_eligible": 4.288205255745204,
+   "minus_untied": {
+    "diff": -0.012492550269005018,
+    "ci95": [
+     -0.022350107971689365,
+     -0.0026168346315272968
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": 0.009868064590319069,
+     "pos 2-4": -0.07878471007499185,
+     "pos 5-9": 0.008661939446196018,
+     "pos 10+": 0.004563207225170393,
+     "freq top50": -0.018115922722384888,
+     "freq 51-500": 0.004758409813383344,
+     "freq rarer": -0.022179143001734593,
+     "freq END": -0.019358121293068048,
+     "retrieval-eligible": -0.0999884811601037,
+     "not eligible": -0.007064023062942354
+    }
+   }
+  }
+ },
+ "BC": {
+  "untied": {
+   "dev": 5.937897271541944,
+   "select": 6.261508657469191,
+   "retrieval_eligible": 4.4492668479730115
+  },
+  "lam_t 1e-05": {
+   "objective": 2.8323579143507556,
+   "grad_max": 9.865612154791594e-08,
+   "iterations": 233,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 117.16076111793518,
+   "beta": 2.26812828472931,
+   "dev": 5.938875298778369,
+   "select": {
+    "bits": 6.264299235677168,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.275427298651468,
+    "seen_contribution": 4.850782425819751,
+    "unseen_bits": 17.560332510548562,
+    "unseen_contribution": 1.4135168098574178,
+    "common_set_bits": 5.275427298651468,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.038811541148691925
+   },
+   "retrieval_eligible": 4.399241081676881,
+   "minus_untied": {
+    "diff": 0.002790578207976585,
+    "ci95": [
+     0.000910922219420881,
+     0.004690676216725265
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": -0.0002056907682022606,
+     "pos 2-4": 0.0027997140484458463,
+     "pos 5-9": 0.005016308261041761,
+     "pos 10+": 0.0018848172543336717,
+     "freq top50": 0.00019975596311231744,
+     "freq 51-500": 0.003251303296317103,
+     "freq rarer": 0.0169116689119649,
+     "freq END": -0.0013095775393508833,
+     "retrieval-eligible": -0.050025766296130744,
+     "not eligible": 0.0060674730320591265
+    }
+   }
+  },
+  "lam_t 3e-05": {
+   "objective": 2.9943076062770815,
+   "grad_max": 7.809715419859428e-08,
+   "iterations": 450,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 232.87534999847412,
+   "beta": 2.0471284607362814,
+   "dev": 5.936342883005914,
+   "select": {
+    "bits": 6.241789878589894,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.258088359856235,
+    "seen_contribution": 4.834839182774438,
+    "unseen_bits": 17.478760685526787,
+    "unseen_contribution": 1.406950695815456,
+    "common_set_bits": 5.258088359856235,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.040393885870222426
+   },
+   "retrieval_eligible": 4.331881358249989,
+   "minus_untied": {
+    "diff": -0.019718778879297495,
+    "ci95": [
+     -0.030973294141261865,
+     -0.008376798993905596
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": 0.00984402664655333,
+     "pos 2-4": -0.10173485678007145,
+     "pos 5-9": -0.004587261576045524,
+     "pos 10+": 0.012759277931852912,
+     "freq top50": -0.026376520896759542,
+     "freq 51-500": -0.0048847625490232496,
+     "freq rarer": -0.024894569024611114,
+     "freq END": -0.017495183139056958,
+     "retrieval-eligible": -0.11738548972302267,
+     "not eligible": -0.01365922397723341
+    }
+   }
+  },
+  "lam_t 1e-04": {
+   "objective": 3.112952791485336,
+   "grad_max": 9.044220160933528e-08,
+   "iterations": 377,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "complete": true,
+   "seconds": 204.27672600746155,
+   "beta": 1.8311461134104343,
+   "dev": 5.983683413743282,
+   "select": {
+    "bits": 6.2711802173709845,
+    "unseen_target_share": 0.08049487724724531,
+    "seen_bits": 5.290532056250471,
+    "seen_contribution": 4.8646713278099725,
+    "unseen_bits": 17.473272059796148,
+    "unseen_contribution": 1.406508889561012,
+    "common_set_bits": 5.290532056250471,
+    "common_set_tokens": 23783,
+    "unseen_mass": 0.04070191884991663
+   },
+   "retrieval_eligible": 4.280722943881024,
+   "minus_untied": {
+    "diff": 0.00967155990179269,
+    "ci95": [
+     -0.010154544666279323,
+     0.029884785122079087
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": 0.03167503508223765,
+     "pos 2-4": -0.07593906475087353,
+     "pos 5-9": 0.0347792408590372,
+     "pos 10+": 0.03784815931229938,
+     "freq top50": -0.017839045468179392,
+     "freq 51-500": 0.07936355053142835,
+     "freq rarer": 0.0006880175530224707,
+     "freq END": -0.028541402403047155,
+     "retrieval-eligible": -0.16854390409198833,
+     "not eligible": 0.02072861689836833
+    }
+   }
+  }
+ },
+ "finished": "2026-12-01T00:49:27Z"
+}
