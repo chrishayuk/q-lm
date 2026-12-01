@@ -62,7 +62,7 @@ def dev_bits(qlm, Xf, yf, W):
     return qlm.linear_nll(np.ascontiguousarray(Xf), np.asarray(yf, dtype=np.int64), np.ascontiguousarray(W)) / math.log(2)
 
 
-def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True):
+def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True, native=False):
     """The registered coordinate-wise search (section 7.4):
     1. lam_w over GRID (descending, warm-started) at lam_b = LAM_B0; choose by dev;
     2. lam_b over GRID at the chosen lam_w; choose;
@@ -75,6 +75,8 @@ def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True
     global optimum over the pair."""
     fits, cache = [], {}
     budget = {"fits": 0}
+    if store:
+        os.makedirs(store, exist_ok=True)
 
     V1 = W0.shape[1]
 
@@ -94,7 +96,9 @@ def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True
         if budget["fits"] >= MAX_FITS:
             raise RuntimeError("search budget (fits) exhausted")
         budget["fits"] += 1
-        if collapsed:
+        if native:  # the same exact collapsed objective and coordinates, through the engine (theta carries a beta slot)
+            W, _, Wc, rec = fit_grouped_native(qlm, X, y, V1, lw, lb, W0c=Wstart, deadline=deadline)
+        elif collapsed:
             W, Wc, rec = fit_pre(qlm, X, y, V1, lw, lb, center=False, scale=False, sqrtm=True, W0c=Wstart, deadline=deadline)
         else:
             W, rec = fit(qlm, X, y, Wstart if Wstart is not None else np.zeros_like(W0), lw, lb, deadline)
@@ -103,6 +107,7 @@ def search(qlm, X, y, Xf, yf, W0, log, deadline=None, store=None, collapsed=True
             raise RuntimeError("deadline during the lambda search")
         rec["dev_bits"] = dev_bits(qlm, Xf, yf, W)
         rec["dev_evals"] = 1
+        rec["lam_w"], rec["lam_b"] = lw, lb
         if stem:
             np.save(stem + "-W.npy", W)
             if collapsed:
@@ -511,4 +516,94 @@ def fit_tied_grouped(qlm, X, y, V1, P, lc, lt, lb, beta_free=True, sqrtm=True, W
            "grouped_classes": Vc, "unseen": len(un), "unseen_groups": G, "stop": str(res.message), "iterations": int(res.nit),
            "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0],
            "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
+    return np.ascontiguousarray(W), beta, res.x, rec
+
+
+def to_collapsed(W, y, V1, sqrtm=True):
+    """The fit_pre (center=False, scale=False) coordinates of a full W whose unseen-class columns are equal
+    (as every collapsed solution's are; W = 0 trivially). Used to warm-start a collapsed fit from a full W.
+    Exact when the unseen columns are equal; otherwise their mean is used and the start is only approximate."""
+    seen = np.bincount(np.asarray(y), minlength=V1) > 0
+    S, un = np.flatnonzero(seen), np.flatnonzero(~seen)
+    cols = [W[:, S]]
+    if len(un):
+        cols.append(W[:, un].mean(1, keepdims=True) * (math.sqrt(len(un)) if sqrtm else 1.0))
+    return np.ascontiguousarray(np.hstack(cols))
+
+
+def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL):
+    """THE NATIVE READOUT FIT (2026-12-01): every penalised readout (uniform, per-block, soft-tied) through the
+    engine's qlm.linear_grouped_tied_nll_grad (qlm main bab53ad); the optimiser (SciPy L-BFGS-B) and the class
+    grouping stay in Python.
+        f(W, beta) = mean NLL + sum_r lam_rows[r]/2 |W_r - beta P_r|^2 + lb/2 |b|^2
+    X is N x F (no bias column); W is (F + 1) x V1; lam_rows has F entries (a scalar is broadcast); prior P is
+    F x V1 or None (None: untied, beta = 0). Exact grouping as fit_tied_grouped: classes unseen in y with
+    identical prior columns merge (with no prior, every unseen class merges: fit_pre's collapse). sqrt(m)
+    rescaling. Completeness is judged on the FULL, ungrouped objective, also computed natively.
+    Returns (W full, beta, theta, record); theta = grouped coordinates with beta appended (a warm start)."""
+    t0, c0 = time.time(), cpu()
+    X = np.ascontiguousarray(X, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int64)
+    F = X.shape[1]
+    LR = np.ascontiguousarray(np.broadcast_to(np.asarray(lam_rows, dtype=np.float64), (F,)))
+    tied = prior is not None
+    if tied:
+        prior = np.ascontiguousarray(prior, dtype=np.float64)
+        assert prior.shape == (F, V1)
+    seen = np.bincount(y, minlength=V1) > 0
+    S, un = np.flatnonzero(seen), np.flatnonzero(~seen)
+    if len(un) and tied:
+        _, first, inv = np.unique(np.ascontiguousarray(prior[:, un].T), axis=0, return_index=True, return_inverse=True)
+        inv, G = np.asarray(inv).ravel(), len(first)
+    elif len(un):
+        first, inv, G = np.zeros(1, int), np.zeros(len(un), int), 1
+    else:
+        first, inv, G = np.zeros(0, int), np.zeros(0, int), 0
+    Vc = len(S) + G
+    remap = np.full(V1, -1)
+    remap[S] = np.arange(len(S))
+    yc = remap[y]
+    mult = np.ones(Vc)
+    if G:
+        mult[len(S):] = np.bincount(inv, minlength=G)
+    Pc = np.ascontiguousarray(np.hstack([prior[:, S], prior[:, un[first]]]) if G else prior[:, S]) if tied else None
+    shape = (F + 1, Vc)
+    nW = (F + 1) * Vc
+    nev = [0]
+
+    def fg(th):
+        nev[0] += 1
+        beta = float(th[nW]) if (tied and beta_free) else 0.0
+        f, g, gb = qlm.linear_grouped_tied_nll_grad(X, yc, np.ascontiguousarray(th[:nW].reshape(shape)), mult, LR, lb, Pc, beta, True)
+        return f, np.concatenate([np.asarray(g).ravel(), [gb if (tied and beta_free) else 0.0]])
+
+    class Deadline(Exception):
+        pass
+
+    def cb(_):
+        if deadline is not None and time.time() > deadline:
+            raise Deadline
+
+    th0 = np.zeros(nW + 1) if W0c is None else np.asarray(W0c, dtype=np.float64).ravel()
+    if th0.size == nW:  # a start in fit_pre's coordinates (no beta slot): the same coordinates
+        th0 = np.r_[th0, 0.0]
+    try:
+        res = minimize(fg, th0, jac=True, method="L-BFGS-B", callback=cb,
+                       options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
+    except Deadline:
+        return None, None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+    T = res.x[:nW].reshape(shape)
+    beta = float(res.x[nW]) if (tied and beta_free) else 0.0
+    Wg = T / np.sqrt(mult)  # the member's own parameters (the kernel adds ln m to the logit bias internally)
+    W = np.empty((F + 1, V1))
+    W[:, S] = Wg[:, :len(S)]
+    if G:
+        W[:, un] = Wg[:, len(S) + inv]
+    t1 = time.time()
+    f_full, g_full, gb_full = qlm.linear_grouped_tied_nll_grad(X, y, np.ascontiguousarray(W), np.ones(V1), LR, lb, prior, beta, True)
+    gmax = max(float(np.abs(np.asarray(g_full)).max()), abs(gb_full) if (tied and beta_free) else 0.0)
+    rec = {"backend": f"native qlm.linear_grouped_tied_nll_grad ({qlm.__file__})", "lam_rows": sorted(set(map(float, LR))), "lam_b": lb, "tied": tied,
+           "beta_free": bool(tied and beta_free), "beta": beta, "objective": float(f_full), "grad_max": gmax, "grouped_classes": Vc, "unseen": len(un),
+           "unseen_groups": G, "stop": str(res.message), "iterations": int(res.nit), "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK),
+           "train_evals": nev[0], "positions_presented": nev[0] * len(y), "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
     return np.ascontiguousarray(W), beta, res.x, rec

@@ -311,8 +311,11 @@ def fit_readout(p, W0, tag):
     t0, c0 = time.time(), cpu()
     Xtr, Xf = states(DATA["ro"], p), states(DATA["fit"], p)
     if args.readout == "pen":
-        W, rb = pread.fit(qlm, Xtr, DATA["ro"]["y"], W0, LAM[0], LAM[1], deadline=DEADLINE)
+        # the exact sqrt(m) collapsed fit (same objective; completeness judged on the full objective), 2026-12-01
+        W, _, rb = pread.fit_pre(qlm, Xtr, DATA["ro"]["y"], V + 1, LAM[0], LAM[1], center=False, scale=False, sqrtm=True,
+                                 W0c=pread.to_collapsed(W0, DATA["ro"]["y"], V + 1), deadline=DEADLINE)
         if W is None:
+            W, rb = W0, dict(rb, iterations=0)
             return W0, dict(rb, dev_fit_bits=None, seconds_total=time.time() - t0, positions_presented=rb["train_evals"] * DATA["ro"]["n"],
                             flops_est=rb["train_evals"] * flops_ro_eval(DATA["ro"]["n"], True))
         rb["dev_fit_bits"] = pread.dev_bits(qlm, Xf, DATA["fit"]["y"], W)
@@ -399,7 +402,7 @@ if args.readout == "pen":
         p0_ = np.zeros(NP)
         try:
             LAM, _, out_ = pread.search(qlm, states(DATA["ro"], p0_), DATA["ro"]["y"], states(DATA["fit"], p0_), DATA["fit"]["y"],
-                                        np.zeros((2 * D + 1, V + 1)), e.log, deadline=DEADLINE)
+                                        np.zeros((2 * D + 1, V + 1)), e.log, deadline=DEADLINE, store=f"{OUT}/search")
         except RuntimeError as ex:
             res["lambda_search"] = {"complete": False, "error": str(ex)}
             save()
