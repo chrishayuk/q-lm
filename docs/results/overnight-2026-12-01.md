@@ -42,6 +42,9 @@
      −0.053 at 10k.
    - The 1k read-block penalty does **not** carry over: at 10k, 3 × λ_w on the read block is +0.016
      worse.
+   - **Distance carries most of the matched gain at 10k** (B − U −0.049, about 92%). Content adds −0.004,
+     concentrated on recall (−0.013).
+   - Tying keeps its recall-specific effect at 10k: retrieval −0.013, overall neutral.
 
 ## 2. Transformer capability checklist (updated)
 
@@ -147,6 +150,8 @@ The correction is e + A·relu(Pe): P is fixed and random (64 × 32), A is learne
 | **penalised U** | **5.2464** | −0.091 against early-stopped U |
 | **penalised BC**, one round (λ_M 1e-2, λ_q 1e-3) | **5.1936** | **BC − U −0.053 [−0.061, −0.045], counts** |
 | penalised BC, read block 3 × λ_w | 5.2099 | +0.016 against BC with the uniform penalty |
+| penalised B (distance only), one round | 5.1979 | B − U −0.049 [−0.056, −0.041]; **BC − B −0.0043 [−0.0054, −0.0032]** (retrieval −0.013) |
+| penalised BC, soft-tied (λ_t = λ_w, β 2.70) | 5.1942 | tied − untied: overall +0.0006 (n.s.); **retrieval −0.013 [−0.019, −0.008]** |
 | TF-ATT-1 / TF-ATT-4 (6k steps, one run each) | 5.410 / 5.202 | |
 
 BC − U by subgroup:
@@ -163,9 +168,8 @@ BC − U by subgroup:
 - Both reproduce through the engine, with a per-token gap of 1.1e-12 (`v6/derive_overnight.py`).
 
 **10k:** penalised BC, one round, uniform penalty (λ_w 1e-6, λ_b 1e-5). Select 5.1936.
-- Saved as `runs/explore/t10-BC-p.npy` and `t10-BC-W.npy`.
-- Not yet checkpointed: there's no F1-10k base at these representations with this readout. A derive
-  from `ckpt/fblock-F1-10k` is the same procedure as at 1k, and is next.
+- **Checkpoint `ckpt/explore-10k-BC-pen`:** derived from `ckpt/fblock-F1-10k` (identical representations).
+  The engine reproduces select 5.193625, with a per-token gap of 7.3e-13.
 
 ## 6. Negative results and weakened hypotheses
 
