@@ -70,6 +70,9 @@ def probe(ck, text, arm, node):
 
 
 def main():
+    for k in [k for k, v in MODELS.items() if not os.path.exists(v)]:
+        log(f"model {k} ({MODELS[k]}) not available yet: skipped in this run")
+        MODELS.pop(k)
     cnt = collections.Counter(w for l in open("data-ts/train-100000.txt").readlines()[:10000] for w in l.split())
     allnames = [n for n in json.load(open("data-ts/story001/lexicons.json"))["names"] if n not in {"the", "mr", "blue"}]
     names = [n for n in allnames if cnt[n] > 0]
@@ -114,6 +117,8 @@ def main():
     assert worst < 1e-6
     res["checks"] = {"cli_vs_numpy_worst": worst}
     for a, b_ in (("tied", "untied"), ("tied", "shuffled"), ("shuffled", "untied")):
+        if a not in MODELS or b_ not in MODELS:
+            continue
         for arm in ARMS:
             d = np.array(res["per_name"][f"{a} {arm}"]) - np.array(res["per_name"][f"{b_} {arm}"])
             bs = d[idx].mean(1)

@@ -1,0 +1,83 @@
+{
+ "note": "EXPLORATORY (2026-12-01): the 10k soft-tied readouts on the overnight penalised BC attention",
+ "tied": {
+  "lam_c": 1e-06,
+  "lam_t": 1e-06,
+  "lam_b": 1e-05,
+  "beta_free": true,
+  "beta": 2.7080457163988663,
+  "objective": 3.3215795548755747,
+  "grad_max": 7.837772458249613e-08,
+  "grouped_classes": 3790,
+  "unseen": 4737,
+  "unseen_groups": 1,
+  "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 1352,
+  "complete": true,
+  "train_evals": 1409,
+  "full_check_seconds": 1.6735548973083496,
+  "seconds": 1272.7798590660095,
+  "cpu_seconds": 13499.672673,
+  "dev": 5.178376150492208,
+  "select": 5.194239501138074,
+  "vs_untied": {
+   "overall": {
+    "diff": 0.0006146873073958948,
+    "ci95": [
+     -0.0006479923790166289,
+     0.0018360159645706955
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": 0.0008656411665893957,
+     "pos 2-4": 0.0016819983682217557,
+     "pos 5-9": 0.00022075275111584766,
+     "pos 10+": 7.384569383280943e-05,
+     "freq top50": 0.0003671432444390677,
+     "freq 51-500": -0.0025767174068652885,
+     "freq rarer": 0.00983245167980669,
+     "freq END": 5.4253118760387304e-05,
+     "retrieval-eligible": -0.013121306242582037,
+     "not eligible": 0.0014669122500753995
+    }
+   },
+   "retrieval_eligible": {
+    "diff": -0.013121306242582039,
+    "ci95": [
+     -0.01898662609018341,
+     -0.007995779873002323
+    ],
+    "tokens": 1511
+   },
+   "not_eligible": {
+    "diff": 0.0014669122500753995,
+    "ci95": [
+     0.00017657265186766765,
+     0.0027293407123881335
+    ],
+    "tokens": 24354
+   },
+   "novel_bigram": {
+    "diff": 0.003212958731861651,
+    "ci95": [
+     -0.0025955807453238735,
+     0.008851582718987032
+    ],
+    "tokens": 3198
+   },
+   "common_set": {
+    "diff": -0.0010062118594915575,
+    "ci95": [
+     -0.0018610897016372553,
+     -0.00017102279270405876
+    ],
+    "tokens": 23783
+   }
+  },
+  "vs_overnight_full_vocab": {
+   "select_ref": 5.194235837163305,
+   "max_token_gap": 0.003021127758227493
+  },
+  "engine_max_token_gap": 6.998845947236987e-13
+ }
+}

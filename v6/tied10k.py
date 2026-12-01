@@ -15,7 +15,9 @@ sys.argv = ["lcurve.py", "--tag", "explore-pen-10k", "--d", "32", "--rep", "1000
 G = {"__file__": os.path.join(HERE, "lcurve.py"), "__name__": "lcurve_defs"}
 exec(compile(open(os.path.join(HERE, "lcurve.py")).read().split("\nst = json.load(open(STATE))")[0], os.path.join(HERE, "lcurve.py"), "exec"), G)
 sys.path.insert(0, HERE)
-import ckpt, pread, xdiag  # noqa: E402
+import ckpt, native, pread, xdiag  # noqa: E402
+
+native.install(G)  # Rust-first: native attention states
 
 qlm, e, DATA, states, V, D, EMB0 = (G[k] for k in ("qlm", "e", "DATA", "states", "V", "D", "EMB"))
 V1 = V + 1
@@ -30,11 +32,14 @@ p = np.load("runs/explore/t10-BC-p.npy")
 X = {k: states(DATA[k], p) for k in ("ro", "fit", "sel")}
 tokB = np.load("runs/explore/t10-BC.tok.npy")
 RES = "docs/tables/explore/tied10k.json"
-res = {"note": __doc__.split("\n")[0]}
+res = json.load(open(RES)) if os.path.exists(RES) else {"note": __doc__.split("\n")[0]}  # resumable: done priors are skipped
 q1 = 17
 M, bb, qb = p[:q1 * q1].reshape(q1, q1), p[q1 * q1:q1 * q1 + 4], p[q1 * q1 + 4:].reshape(4, q1)
 for name, prior in (("tied", ET), ("shuffled", PS)):
-    W, beta, _, rec = pread.fit_tied_grouped(qlm, X["ro"], yr, V1, prior, 1e-6, 1e-6, 1e-5)
+    if name in res:
+        continue
+    # native (2026-12-01): the engine's tied kernel via pread.fit_grouped_native; same objective as fit_tied_grouped
+    W, beta, _, rec = pread.fit_grouped_native(qlm, X["ro"], yr, V1, 1e-6, 1e-5, prior=np.vstack([np.zeros((D, V1)), prior]), beta_free=True)
     tok = pread.diagnostics(X["sel"], ys, W, POPS["unseen"], POPS["common"])[0]
     rec.update(dev=pread.dev_bits(qlm, X["fit"], yf, W), select=float(tok.mean()), vs_untied=xdiag.report(e, tok, tokB, POPS, ys))
     if name == "tied":
