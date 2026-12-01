@@ -671,9 +671,9 @@ penalised result stays exploratory.
 **Run tag:** `qual-10k-d32-r2` (`v6/ro_qual2.py`). The 2026-11-30 partial run `qual-10k-d32` is kept
 and superseded.
 
-### 7.6 Amendment: the 100k qualification (DRAFT 2026-12-01, not frozen; for review before any qualification run)
+### 7.6 Amendment: the 100k qualification (2026-12-01, before any qualification run)
 
-**Status:** DRAFT. Frozen only after the research session's review. It amends 7.4, 7.5 and 7.5.1 for
+**Status:** FROZEN at this commit, after the research session's review. It is not run today. It amends 7.4, 7.5 and 7.5.1 for
 N = 100k: everything there holds unless it is changed here. It is the 100k qualification that
 NAME-RECALL-003's prerequisite 1 waits for.
 
@@ -693,8 +693,11 @@ and it is the primary 100k comparison.
 - So 100k dev and select are **not blind** for this configuration. The qualification establishes that
   the rule is well defined, complete and start-independent at 100k; its select numbers are
   descriptive. Only confirm5 (sealed) is a blind test.
-- The path below is registered now, before any qualification fit, and is followed mechanically. Its
-  λ_b start (1e-5) is informed by the 10k exploration and is stated as such; sweep 2 tests it.
+- Today's run also fitted arms BCh and Bh (the historical round-3 attention under the penalised
+  readout). They are exploratory precedents, like the λ path, and are not used by 7.6.
+- The path below is registered now, before any qualification fit, and is followed mechanically.
+- Its λ_b start is 1e-5, not 7.4's 1e-4, because 1e-5 was the 10k exploratory choice. 1e-4 is
+  still tested in sweep 2.
 
 **Why a shorter path:** measured per-fit cost at 100k (10 threads, loaded machine) is about 1 h at
 λ_w = 1e-6 (963 iterations, 3,482 s) and 1.7 h at 3e-7 (1,483 iterations, 6,079 s). A full 7.4-style
@@ -707,8 +710,11 @@ stopping rule, and it relies on the observed shape (dev falls, then rises, as λ
   - **Stopping rule:** stop after the first complete fit whose dev 0-999 is worse than the best so
     far by more than 1e-4 bits. The best so far is then the choice.
   - Ties within 1e-4 go to the larger λ.
-  - If the path reaches 3e-8 without stopping, the choice is reported as at the edge.
-  - An incomplete fit stops the sweep and is reported; it cannot be chosen.
+  - **Edge rule:** if the best so far is the last point fitted, the sweep continues one more step
+    beyond it before choosing. If the path reaches 3e-8 without stopping, the choice is reported as
+    at the edge.
+  - An incomplete fit counts as "not worse": it does not stop the sweep, it is reported, and it
+    cannot be chosen. A fit that fails to converge cannot end the sweep.
 - **Sweep 2, λ_b** at the chosen λ_w over {1e-4, 1e-5, 1e-6} (1e-5 already fitted in sweep 1), each
   warm-started from the sweep-1 solution. If 1e-6 is chosen, extend once to 1e-7.
 - **Sweep 3 (only if λ_b changes):** refit the two half-decade λ_w neighbours of the choice at the new
@@ -721,8 +727,11 @@ stopping rule, and it relies on the observed shape (dev falls, then rises, as λ
   amendment and judged complete under it.
 - **Optimiser and completeness:** as 7.5 (exact √m collapsed fit, native `pread.fit_grouped_native`)
   and 7.5.1: complete only if it stops for convergence and ‖∇f‖∞ ≤ 1e-5 on the **full, ungrouped**
-  objective. Per-row preconditioning (`precond="row"`) may be used if it has been shown to reach
-  the same optimum at 10k; it changes only the coordinates, and parity check 1 is run with it.
+  objective.
+- **Per-row preconditioning** (`precond="row"`) changes only the coordinates. It may be used only if
+  the 10k untied measurement shows it reaching the unscaled fit's optimum (objective within 1e-9, the
+  same completion criterion), as in `v6/check_precond.py`. If it is used, every fit record carries
+  `precond`, and parity check 1 is run with it.
 
 **Checks at the chosen pair (replace 7.4's checks 1-5 at 100k):**
 1. **Reference parity:** native objective and gradient against numpy on the real 100k (m15) states,
@@ -740,18 +749,28 @@ stopping rule, and it relies on the observed shape (dev falls, then rises, as λ
    3) and the λ_b neighbours (sweep 2) must not beat the choice by more than 1e-4 dev bits.
    - Diagonal neighbours are not fitted at 100k; that is a stated limit.
 5. **BC and B:** as 7.5 item 3-4 (up to 3 alternating rounds from p = 0, λ_M = 1e-2, λ_q = 1e-3, the
-   round chosen on dev, round 0 included), at the chosen pair. Readout steps warm-start from the
-   previous round's W, which check 2 permits.
+   round chosen on dev, round 0 included), at the chosen pair. 7.6 re-learns attention itself.
+   Readout steps warm-start from the previous round's W, which check 2 permits.
+   - Round 0 is uniform attention (p = 0), as at 10k, so the same rule holds at every N.
+   - The historical round-3 attention (BC-100k, and B's) is refitted under the chosen pair and
+     recomputed inside 7.6 as a **descriptive reference arm** (BCh, Bh). It is not round 0 of the
+     registered chain and is not used for any choice.
    - The 7.4 perturbation run (seed 1) is **not** repeated at 100k; if it fails at 10k, the 100k BC
      is reported with that caveat.
 
 **Transformer comparison:** as 7.5 item 6 and 7.5.1 (δ = 0.05, per seed and against the seed mean;
 "comparable" unless the criteria are met; retrieval-eligible tokens reported separately and never
 described as identity copying), on the 100k select tokens.
-- It requires TF-ATT-4 (and TF-ATT-1) at 100k, seeds 1-3, scored per token on the same select tokens
-  and the same vocabulary. TODO (research session): state which 100k transformer seeds exist.
-- With fewer than 3 seeds, no non-inferiority or equivalence statement is made, and the wording is
-  "comparable" at most.
+- **References, fixed in advance:** the per-token select dumps for 100k, seeds 1-3:
+  - TF-ATT-1: `data-ts/llama-L1-nomlp-H1-sel-100000-s{1,2,3}.tok.npy` (totals 4.4739, 4.4956,
+    4.4455; mean 4.4717, range 0.050);
+  - TF-ATT-4: `data-ts/llama-L1-nomlp-sel-100000-s{1,2,3}.tok.npy` (totals 4.1843, 4.1800,
+    4.1645; mean 4.1763, range 0.020).
+  - Three seeds of each exist, so 7.5.1's per-seed criteria apply in full.
+  - The TF-ATT-4 24k-step seeds (`llama-L1-nomlp-st24000-…`) are a secondary reference only, and
+    no criterion is applied against them.
+- Each dump is checked to score the same select tokens on the same vocabulary before any
+  comparison.
 
 **Fixed-λ control (7.3):** the 10k-qualified pair, applied at 100k with U and BC, once the 10k
 qualification (paused) has chosen it. Until then this control is reported as pending.
@@ -769,13 +788,17 @@ no λ is chosen on it.
 **Pass and fail:** as 7.4. If any check fails, that is reported as a finding and the 100k penalised
 result stays exploratory.
 
-**Estimated cost** (from today's timings, 10 threads, loaded machine; large λ assumed faster):
-- search: 6-9 fits in a typical stop, about 5-8 h;
-- checks 2-3: 2 cold or perturbed fits plus warm refits, about 3-4 h;
-- BC and B, 3 rounds each: about 5-7 h;
+**Estimated cost** (machine-dependent, measured at 10 threads under contention: load about 24 on
+16 cores):
+- search: large-λ fits (1e-4 to 1e-5) take under 20 min warm down the path; 1e-6 took 58 min warm
+  and 3e-7 took 101 min. About 5-8 h for a typical stop;
+- checks 2-3: the cold θ = 0 fit at the chosen pair about 1.5-2 h, the perturbed start similar,
+  plus warm refits: about 3-4 h;
+- BC and B: each round is one attention step plus one readout fit, about 1.2-1.5 h, so 3 rounds ×
+  2 arms is about 8 h, plus the BCh and Bh reference refits;
 - tied secondary: 4 grouped fits, about 3-5 h (partial collapse makes these larger than at 10k);
 - full-100k readout: not estimated until one fit is timed; run last.
-- **Total: about 16-24 h before the full-100k arm.** Run in stages with checkpoints; the search and
+- **Total: about 16-24 h before the full-100k arm** (machine-dependent). Run in stages with checkpoints; the search and
   checks 1-3 come first, and nothing later runs if they fail.
 
 **Outputs:** `docs/tables/lcurve/qual-100k-m15.json` (resumable from `runs/lcurve/qual-100k-m15/`);
