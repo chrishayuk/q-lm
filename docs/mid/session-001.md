@@ -216,12 +216,13 @@ pre-trained on 1k, 10k and 100k sentences (lr+base, n = 100):
 | no base (lr) | 0.00 | 0.17 | 0.57 |
 
 - **For entity grounding, yes: monotone and large.**
-- For phrasing, no. Weaker bases *hurt* (0.32 and 0.50 against 0.57 with no base), and the 100k
-  base only stops hurting.
-- So the early answer to the programme's question is: better language modelling improves
-  *what counts as a thing*, but not *what a verb does to a quantity*. At least, not through
-  frozen input embeddings at this scale.
-- The base's contextual states are tested in §2.6.
+- For phrasing, as measured here, no: weaker bases *hurt* (0.32 and 0.50 against 0.57 with no
+  base), and the 100k base only stops hurting.
+- **Superseded by §2.7.** These are single held-out sets and a learner that also sees word
+  identities. Measured over 16 family partitions with a learner that reads the base *instead of*
+  word identities, phrasing grounding does rise monotonically with pre-training data (0.32 / 0.46 /
+  0.57). The conclusion above, that pre-training helps entities but not operations, does not
+  stand.
 
 ### 2.5 Phrasing repair, and retention
 
@@ -415,15 +416,22 @@ by construction.
    about *frame selection*, not arithmetic.
 2. **Sample efficiency:** 50 stories for a 17-frame vocabulary with fixed phrasings. That is a
    claim about this closed task, not about mathematics in general.
-3. **The bottleneck is lexical semantics of change.**
-   - Which way a verb moves a quantity (less/more, owned/lost, took/gave) is what fails.
-   - Distributional embeddings from 100k TinyStories sentences do not encode it; they encode role
-     similarity.
-   - Entity identity they do encode, and it improves monotonically with pre-training data.
-   - The base's contextual states do not beat its input embeddings for this (§2.7). The useful
-     thing the base gives is a representation that lets the learner *ignore word identity*:
-     +0.24 over word features.
-4. **No architectural superiority is claimed.** The matched comparisons here are learner against
+3. **Pre-training helps mid-training, if mid-training reads the base rather than word identities.**
+   - With base v1's input embeddings in place of words, held-out phrasings go from 0.33 to 0.57
+     (§2.7).
+   - That rises monotonically with the base's pre-training data, 1k → 10k → 100k (0.32 → 0.46 →
+     0.57), with no plateau yet.
+   - Entity grounding shows the same pattern (0.17 → 0.71 → 1.00).
+   - This is the first evidence for the programme's question, and it says better pre-training
+     *does* transfer to mid-training here. It concerns embeddings only.
+4. **The remaining bottleneck is the lexical semantics of change.**
+   - Which way a verb moves a quantity (less/more, owned/lost, took/gave), and whether it changes it
+     at all (kept, owned), fails in every arm.
+   - Distributional embeddings from 100k TinyStories sentences put antonyms together.
+   - The base's contextual states, as a sentence mean, do not beat its input embeddings (§2.7).
+5. **Methodology:** single held-out phrasing sets gave three contradictory rankings. Only the
+   family-partition design (§2.7) gave stable conclusions.
+6. **No architectural superiority is claimed.** The matched comparisons here are learner against
    learner over the same primitives. There is no transformer arm.
 
 ## 4. Next direction
