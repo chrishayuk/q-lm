@@ -44,10 +44,13 @@ bottleneck, not distance alone." That is the outcome by the registered rule. But
 1. **Distance is not the bottleneck.** Removing it doubles the attention on the earlier name, but
    the specific boost does not change (A1 − A0 +0.026, n.s.).
 2. **Perfect routing gives a weak, marginal identity push** (+0.44 logits).
-3. **The value channel loses most of what the read could carry.** Reading the name's own word
-   vector gives +0.44. A read aligned with what the prediction table needs gives +4.69. The gap
-   (+4.26) is the value representation's loss. The static word vector carries "name-like" far
-   more than "which name".
+3. **Most of what the read channel could carry is not delivered by the actual value.** Reading the
+   name's own word vector gives +0.44. A read aligned with what the prediction table needs gives
+   +4.69. The gap is +4.26.
+   - This does **not** establish whether identity is missing from the static word vectors, or
+     present but poorly decoded by the current readout. A3b shows headroom in the read channel
+     under this readout. It says nothing about which side loses the identity.
+   - Stage 2 (a readout refit) and learned value representations separate the two.
 
 ## The confirmation run, and why it can't confirm A2
 
@@ -68,12 +71,17 @@ weights, and forcing the route removes even that.
   properties of the pair (current word, name) alone.
 - The protocol's confirmation design assumed frame-dependent arms. That assumption was wrong for
   A2 and A3, and is recorded here as a design error, not a confirmation.
+- **For future confirmations:** use fresh names and, where the query word is fixed by design,
+  different query words (not only "named"), as well as fresh frames. Check in advance which inputs
+  each arm actually depends on.
 
 ## What it means for the next mechanism
 
-Identity-specific recall in this block is limited first by **what is read**, not where it looks.
-- A value that carries identity in the readout's terms (A3b's direction) would do it.
-- Static word vectors largely don't.
+Under the existing values and readout, **perfect routing gives little identity-specific recall**.
+- Where it looks is not the main limit.
+- Whether the limit is in the values, the readout, or how they fit together is open.
+- Nothing here shows that more than one operation or layer is necessary. A single operation with
+  learned values, or a refitted readout, is not ruled out.
 
 This points at value representations (a learned value projection, or values that are not the
 word's own static vector), and at contextual representations, as the next mechanisms to test.
