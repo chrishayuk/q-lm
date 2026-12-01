@@ -670,3 +670,114 @@ penalised result stays exploratory.
 
 **Run tag:** `qual-10k-d32-r2` (`v6/ro_qual2.py`). The 2026-11-30 partial run `qual-10k-d32` is kept
 and superseded.
+
+### 7.6 Amendment: the 100k qualification (DRAFT 2026-12-01, not frozen; for review before any qualification run)
+
+**Status:** DRAFT. Frozen only after the research session's review. It amends 7.4, 7.5 and 7.5.1 for
+N = 100k: everything there holds unless it is changed here. It is the 100k qualification that
+NAME-RECALL-003's prerequisite 1 waits for.
+
+**Configuration qualified (m15):** d = 64; the representation on 100k; attention learned on the 15k
+fitting subset; **the readout fitted on the same 15k subset**. This is today's run's configuration,
+and it is the primary 100k comparison.
+- Full-100k readout fitting is measured separately (below) and is not part of pass or fail.
+- With 15k readout rows, the √m collapse is partial: words seen in the 100k representation corpus
+  but absent from the 15k readout rows have distinct non-zero priors and stay explicit in the tied
+  fit. The untied fit still merges every unseen class.
+- Readout-seen names for NAME-RECALL-003 are counted in these 15k rows.
+
+**Conduct, stated in advance:**
+- Today's exploratory 100k run (`v6/day100k.py`, m15, EXPLORATORY) consulted dev 0-999 at λ_b = 1e-5:
+  λ_w 1e-5 → 5.0989, 1e-6 → 4.8523, 3e-7 → 4.8746; and it read select (penalised U 4.7613, against
+  the historical early-stopped U refit3 at 4.7547).
+- So 100k dev and select are **not blind** for this configuration. The qualification establishes that
+  the rule is well defined, complete and start-independent at 100k; its select numbers are
+  descriptive. Only confirm5 (sealed) is a blind test.
+- The path below is registered now, before any qualification fit, and is followed mechanically. Its
+  λ_b start (1e-5) is informed by the 10k exploration and is stated as such; sweep 2 tests it.
+
+**Why a shorter path:** measured per-fit cost at 100k (10 threads, loaded machine) is about 1 h at
+λ_w = 1e-6 (963 iterations, 3,482 s) and 1.7 h at 3e-7 (1,483 iterations, 6,079 s). A full 7.4-style
+search is 10 hours or more before any check. So the search is a registered half-decade path with a
+stopping rule, and it relies on the observed shape (dev falls, then rises, as λ_w decreases).
+
+**Search (replaces 7.4's search at 100k):**
+- **Sweep 1, λ_w** at λ_b = 1e-5, descending over {1e-4, 3e-5, 1e-5, 3e-6, 1e-6, 3e-7, 1e-7,
+  3e-8}, each fit warm-started from the previous one.
+  - **Stopping rule:** stop after the first complete fit whose dev 0-999 is worse than the best so
+    far by more than 1e-4 bits. The best so far is then the choice.
+  - Ties within 1e-4 go to the larger λ.
+  - If the path reaches 3e-8 without stopping, the choice is reported as at the edge.
+  - An incomplete fit stops the sweep and is reported; it cannot be chosen.
+- **Sweep 2, λ_b** at the chosen λ_w over {1e-4, 1e-5, 1e-6} (1e-5 already fitted in sweep 1), each
+  warm-started from the sweep-1 solution. If 1e-6 is chosen, extend once to 1e-7.
+- **Sweep 3 (only if λ_b changes):** refit the two half-decade λ_w neighbours of the choice at the new
+  λ_b. If either beats the choice by more than 1e-4, move to it and repeat once. A second move is
+  reported as instability.
+- **Budget:** at most 16 fits, plus the cell's deadline.
+- **Reuse of today's fits:** today's exploratory solutions (λ_b = 1e-5; λ_w 1e-5, 1e-6, 3e-7) may
+  be used as **warm starts** for the same λ, because each optimum is unique (7.4) and start
+  independence is checked below. Every value used for a choice comes from a fit run under this
+  amendment and judged complete under it.
+- **Optimiser and completeness:** as 7.5 (exact √m collapsed fit, native `pread.fit_grouped_native`)
+  and 7.5.1: complete only if it stops for convergence and ‖∇f‖∞ ≤ 1e-5 on the **full, ungrouped**
+  objective. Per-row preconditioning (`precond="row"`) may be used if it has been shown to reach
+  the same optimum at 10k; it changes only the coordinates, and parity check 1 is run with it.
+
+**Checks at the chosen pair (replace 7.4's checks 1-5 at 100k):**
+1. **Reference parity:** native objective and gradient against numpy on the real 100k (m15) states,
+   as 7.4 check 1 (one evaluation each, minutes).
+2. **Start independence (7.5.1's compatible starts), reduced to two:**
+   - θ = 0 (the cold fit);
+   - the converged solution plus 0.5 × its standard deviation of perturbation, seed 2.
+
+   They are compared with the search's warm-started solution by the 7.3 criteria on the full
+   objective. The small random start (seed 1) is dropped at 100k for cost; at 1k and 10k it agreed
+   with θ = 0 (recorded there).
+3. **Repeated refit:** 3 refits from the chosen solution (warm, expected to take few iterations), as
+   7.4 check 3.
+4. **Coordinate stability:** comes from the search itself. The half-decade λ_w neighbours (sweep 1 or
+   3) and the λ_b neighbours (sweep 2) must not beat the choice by more than 1e-4 dev bits.
+   - Diagonal neighbours are not fitted at 100k; that is a stated limit.
+5. **BC and B:** as 7.5 item 3-4 (up to 3 alternating rounds from p = 0, λ_M = 1e-2, λ_q = 1e-3, the
+   round chosen on dev, round 0 included), at the chosen pair. Readout steps warm-start from the
+   previous round's W, which check 2 permits.
+   - The 7.4 perturbation run (seed 1) is **not** repeated at 100k; if it fails at 10k, the 100k BC
+     is reported with that caveat.
+
+**Transformer comparison:** as 7.5 item 6 and 7.5.1 (δ = 0.05, per seed and against the seed mean;
+"comparable" unless the criteria are met; retrieval-eligible tokens reported separately and never
+described as identity copying), on the 100k select tokens.
+- It requires TF-ATT-4 (and TF-ATT-1) at 100k, seeds 1-3, scored per token on the same select tokens
+  and the same vocabulary. TODO (research session): state which 100k transformer seeds exist.
+- With fewer than 3 seeds, no non-inferiority or equivalence statement is made, and the wording is
+  "comparable" at most.
+
+**Fixed-λ control (7.3):** the 10k-qualified pair, applied at 100k with U and BC, once the 10k
+qualification (paused) has chosen it. Until then this control is reported as pending.
+
+**Tied readout (registered secondary, as 7.5 item 7):** on the qualified untied BC-100k attention,
+λ_t ∈ {1, 3} × λ_w chosen on dev; controls untied (β = 0, the same λ_t; the tie term replaces the
+read block's L2 penalty) and shuffled (`np.random.default_rng(4)` over the 15k readout-seen words).
+These are the three readouts NAME-RECALL-003 uses.
+
+**Full-100k readout fitting (separate, descriptive):** U and the qualified BC attention, with the
+readout fitted on all 100k sentences at the chosen pair (no new search), and at the fixed-λ pair when
+available. Cost, completeness and dev/select are reported beside m15. Not part of pass or fail, and
+no λ is chosen on it.
+
+**Pass and fail:** as 7.4. If any check fails, that is reported as a finding and the 100k penalised
+result stays exploratory.
+
+**Estimated cost** (from today's timings, 10 threads, loaded machine; large λ assumed faster):
+- search: 6-9 fits in a typical stop, about 5-8 h;
+- checks 2-3: 2 cold or perturbed fits plus warm refits, about 3-4 h;
+- BC and B, 3 rounds each: about 5-7 h;
+- tied secondary: 4 grouped fits, about 3-5 h (partial collapse makes these larger than at 10k);
+- full-100k readout: not estimated until one fit is timed; run last.
+- **Total: about 16-24 h before the full-100k arm.** Run in stages with checkpoints; the search and
+  checks 1-3 come first, and nothing later runs if they fail.
+
+**Outputs:** `docs/tables/lcurve/qual-100k-m15.json` (resumable from `runs/lcurve/qual-100k-m15/`);
+`docs/results/learning-curve-001-qual-100k.md`. Today's `day100k` results are kept unchanged and
+labelled exploratory.
