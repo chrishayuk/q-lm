@@ -1,0 +1,202 @@
+{
+ "note": "EXPLORATORY (contextual session 2026-12-01 20:32Z-22:32Z; CONTEXTUAL-REPRESENTATION / CONTEXTUAL-TRANSFORM",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 140582,
+    "pairs": 949466,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.3125999197042542e-14,
+    "seconds": 3.8548758029937744
+   },
+   "fit": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 8.008772118322344e-16,
+    "seconds": 0.3828847408294678
+   },
+   "sel": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.05586099624633789
+   }
+  }
+ },
+ "arms": {
+  "H1": {
+   "inputs": 96,
+   "train": 4.166971320923468,
+   "dev": 5.069034361929743,
+   "select": 5.088546249195767,
+   "complete": true,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 964,
+   "seconds": 2449.7573370933533,
+   "cpu_seconds": 13910.457412,
+   "vs_K0": {
+    "overall": {
+     "diff": -0.10507891403343705,
+     "ci95": [
+      -0.11952227113022537,
+      -0.09113831952854003
+     ],
+     "counts": true,
+     "by_group": {
+      "pos 0-1": -0.15736600498109443,
+      "pos 2-4": -0.10563702120896562,
+      "pos 5-9": -0.08925028252449495,
+      "pos 10+": -0.09448958261179947,
+      "freq top50": -0.14081499731733388,
+      "freq 51-500": -0.11442121268971571,
+      "freq rarer": 0.018813587550482527,
+      "freq END": -0.0034970555051370726,
+      "retrieval-eligible": -0.1427883916795884,
+      "not eligible": -0.10273929751363191
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.1427883916795884,
+     "ci95": [
+      -0.20324499069291282,
+      -0.08625891977214371
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": -0.1027392975136319,
+     "ci95": [
+      -0.11835731981719848,
+      -0.08787420681868575
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": 0.23223212813094607,
+     "ci95": [
+      0.15021412409743007,
+      0.31730083148523464
+     ],
+     "tokens": 3198
+    },
+    "common_set": {
+     "diff": -0.11776868213816441,
+     "ci95": [
+      -0.13230094022887529,
+      -0.10407338153029655
+     ],
+     "tokens": 23783
+    },
+    "early_pos_le4": {
+     "diff": -0.12640962788384918,
+     "ci95": [
+      -0.14440898868512755,
+      -0.11078231765676703
+     ],
+     "tokens": 9961
+    },
+    "late_pos_gt4": {
+     "diff": -0.09171905232166926,
+     "ci95": [
+      -0.11105293233400407,
+      -0.07206968848839387
+     ],
+     "tokens": 15904
+    }
+   }
+  },
+  "H1s": {
+   "inputs": 96,
+   "train": 4.294870107499923,
+   "dev": 5.117846280189377,
+   "select": 5.147503773447247,
+   "complete": true,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "iterations": 991,
+   "seconds": 2789.356645822525,
+   "cpu_seconds": 15120.565045000001,
+   "vs_K0": {
+    "overall": {
+     "diff": -0.04612138978195862,
+     "ci95": [
+      -0.0550079894892907,
+      -0.03700127239680141
+     ],
+     "counts": false,
+     "by_group": {
+      "pos 0-1": -0.10887750935982886,
+      "pos 2-4": -0.0360573385153824,
+      "pos 5-9": -0.02399161072591384,
+      "pos 10+": -0.04546470085080258,
+      "freq top50": -0.08365175395619066,
+      "freq 51-500": -0.05189947194062594,
+      "freq rarer": 0.11640149436524132,
+      "freq END": -0.0007627736407815966,
+      "retrieval-eligible": -0.07217242951211306,
+      "not eligible": -0.044505100013039214
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.07217242951211306,
+     "ci95": [
+      -0.10891315223305108,
+      -0.037728074291890804
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": -0.044505100013039214,
+     "ci95": [
+      -0.05403181284165831,
+      -0.03476702731002554
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": 0.22976018808584608,
+     "ci95": [
+      0.17323548578254994,
+      0.2886455211784073
+     ],
+     "tokens": 3198
+    },
+    "common_set": {
+     "diff": -0.06032060423132756,
+     "ci95": [
+      -0.06848711344050529,
+      -0.0519578489373483
+     ],
+     "tokens": 23783
+    },
+    "early_pos_le4": {
+     "diff": -0.06529945109221062,
+     "ci95": [
+      -0.07849349666465956,
+      -0.05282162732141092
+     ],
+     "tokens": 9961
+    },
+    "late_pos_gt4": {
+     "diff": -0.0341097783187154,
+     "ci95": [
+      -0.04547205727956346,
+      -0.021800138225561
+     ],
+     "tokens": 15904
+    }
+   }
+  }
+ },
+ "prefix_invariance_max_abs_diff": {
+  "H1": 0.0,
+  "H2": 0.0,
+  "state [e; r]": 0.0
+ }
+}
