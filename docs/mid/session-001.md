@@ -36,6 +36,9 @@ An answer-as-token control gets 2–4% at every size, and 0% on large or fractio
     [+0.46, +0.57], 16/16 partitions).
   - Word-feature learners get *worse* with more data; `emb` gets better.
   - Adding base embeddings to word features gains only +0.06.
+- **More pre-training gives better grounding.** For that learner, held-out phrasing accuracy rises
+  monotonically with the sentences behind the base's embeddings: 0.32 (1k), 0.46 (10k), 0.57 (100k).
+  Each step is credible; 100k beats 1k in 16/16 partitions. It has not levelled off.
 - **The base's contextual (attention) state does not beat its input embeddings** as used here (a
   sentence mean): −0.06 [−0.11, −0.02].
 - **The base also lets the learner recognise names it has never seen as entities:** 0% without
@@ -363,6 +366,31 @@ At n = 100, every difference includes 0.
 4. Trained phrasings are 100% at n = 1000 for every arm, so nothing here trades in-distribution
    accuracy, beyond the 50-against-250 sample cost of dropping word identities.
 
+**Does more pre-training give better grounding? (21:34Z, the same 16 partitions)**
+
+`emb` and `lr+base` were re-run with the input embeddings of the F1 checkpoints pre-trained on 1k
+and 10k sentences (`tables/session001/families-basequality.txt`). Held-out families:
+
+| base embeddings (pre-training sentences) | 1k | 10k | 100k (= base v1) |
+|---|---|---|---|
+| emb, n = 100 | 0.34 | 0.42 | 0.50 |
+| emb, n = 1000 | 0.32 | 0.46 | **0.57** |
+| lr+base, n = 1000 | 0.30 | 0.35 | 0.39 |
+| slots (no base features; entity detection only), n = 1000 | 0.05 | 0.05 | 0.06 |
+
+Paired, for emb at n = 1000:
+- 10k − 1k: +0.15 [+0.08, +0.22];
+- 100k − 10k: **+0.11** [+0.06, +0.16];
+- 100k − 1k: +0.25 [+0.18, +0.32], 16/16 partitions.
+
+**For a learner that reads the base instead of word identities, grounding unseen phrasings of
+operations improves monotonically with the base's pre-training data,** and has not levelled off at
+100k.
+
+What was varied is precise: the amount of data behind the SVD input embeddings. It is not a better
+language model at the same data, nor the attention or readout. Pre-training's own select bits for
+these checkpoints are not compared here.
+
 ### 2.8 Controls
 
 **Answer-as-token** (the "learn the answer by prediction" control at this scale): 2–4% on
@@ -435,6 +463,7 @@ python3 mid/run001.py ... --arms lr,lr+ctx,ctx,read,emb ...                     
 python3 mid/families.py OUT.json --partitions 16 --sizes 100,1000 --test-n 400   # §2.7
 python3 mid/fam_summary.py OUT.json                                              # §2.7 tables
 python3 mid/families.py OUT2.json --partitions 16 --sizes 100,1000 --test-n 400 --arms slots,emb   # §2.7 control
+python3 mid/families.py OUT3.json --base ckpt/fblock-F1-1k --partitions 16 --sizes 100,1000 --test-n 400 --arms emb,lr+base,slots  # §2.7 base quality (also F1-10k)
 python3 mid/summarise.py OUT.json acc                                            # tables
 ```
 

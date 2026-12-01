@@ -75,10 +75,14 @@ def main():
     ap.add_argument("--sizes", default="100,250")
     ap.add_argument("--arms", default="nb,nb+base,lr,lr+base,emb,ctx,read")
     ap.add_argument("--test-n", type=int, default=400)
+    ap.add_argument("--base", default="", help="another checkpoint dir (base-quality probe)")
     a = ap.parse_args()
-    base = Base()
+    if a.base:
+        base = Base(a.base, expect=json.load(open(os.path.join(a.base, "manifest.json")))["checkpoint_id"])
+    else:
+        base = Base()
     ev, qs = pools()
-    res = dict(base=base.id, families={**{k: len(v) for k, v in ev.items()}, **{"Q:" + k: len(v) for k, v in qs.items()}},
+    res = dict(base=base.id, base_path=a.base or "ckpt/day-100k-BC-pen", families={**{k: len(v) for k, v in ev.items()}, **{"Q:" + k: len(v) for k, v in qs.items()}},
                argv=sys.argv, rows=[])
     t0 = time.time()
     for part in range(a.partitions):

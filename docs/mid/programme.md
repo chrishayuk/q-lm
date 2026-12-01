@@ -32,6 +32,7 @@ wait for pre-training to reach parity with transformers.
 |---|---|---|---|
 | select bits/token (pre-training's number) | 4.6527 (exploratory) | | |
 | *(probe, embeddings only)* unseen names at 1k / 10k / 100k pre-training sentences | 0.17 / 0.71 / 1.00 | | |
+| *(probe, embeddings only)* held-out phrasing families, emb n = 1000, at 1k / 10k / 100k | 0.32 / 0.46 / 0.57 | | |
 | MID-MATH-001: stories to reach 100% iid (lr / counting) | 50 / 250 | | |
 | exact answer, held-out phrasing families (16 partitions), n = 1000: emb / read / lr / slots-only | 0.57 / 0.51 / 0.33 / 0.06 (session-001 §2.7) | | |
 | exact answer, unseen names, lr+base, n = 100 | 1.00 (no base: 0.00) | | |
@@ -40,6 +41,11 @@ wait for pre-training to reach parity with transformers.
 
 The open question behind the matrix: does better language modelling give better reasoning, or are
 the two substantially independent?
+
+**First evidence (session 001, §2.7).** For a mid-training learner that reads the base instead of
+word identities, grounding operations in unseen phrasings improves monotonically with the base's
+pre-training data (1k → 10k → 100k sentences), with no plateau yet. It is measured on input
+embeddings only.
 
 ## Log
 
