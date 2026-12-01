@@ -1,0 +1,15 @@
+emb n=1000, 16 partitions: 3694 wrong sentences
+  681 (18%)  gold change/x         -> compare/x         e.g. soon , E1 had <Q> times as many toys as she had before .
+  545 (15%)  gold set              -> change/-          e.g. there were <Q> shells in E1 's box .
+  443 (12%)  gold set              -> change/x          e.g. at first , E1 had <Q> rocks .
+  367 (10%)  gold none             -> set               e.g. E1 was <Q> years old .
+  251 (7%)  gold change/-         -> change/+          e.g. E1 gave <Q> cookies to a bird .
+  234 (6%)  gold change/-         -> set               e.g. a dog ate <Q> of E1 's shells .
+  144 (4%)  gold compare/-        -> compare/+         e.g. E1 had <Q> less balls than E2 .
+  143 (4%)  gold none             -> change/-          e.g. E1 counted <Q> clouds .
+  136 (4%)  gold transfer/E2      -> transfer/E1       e.g. E1 took <Q> toys from E2 .
+  126 (3%)  gold change/+         -> transfer/E1       e.g. then E1 's dad brought her <Q> more toys .
+   99 (3%)  gold transfer/E2      -> compare/-         e.g. E1 was given <Q> cookies by E2 .
+   76 (2%)  gold change/-         -> ask_have          e.g. a dog ate <Q> of E1 's stickers .
+   62 (2%)  gold ask_share        -> set               e.g. E1 put all his rocks into <Q> boxes with the same number in each . how many rocks were in each box ?
+   60 (2%)  gold change/+         -> ask_share         e.g. E1 's mom gave her <Q> more balls .

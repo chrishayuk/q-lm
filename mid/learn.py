@@ -387,3 +387,174 @@ class Arm:
         ans, envs, err = execute(bound)
         return dict(answer=None if ans is None else str(ans), frames=preds, envs=envs, error=err,
                     ents=[sorted(e) for _, e, _ in abstr])
+
+
+# ------------------------------------------------------------------ factored events (MID-SEMANTIC/BIND-001)
+OPN = {"add": "+", "sub": "-", "mul": "x"}
+NPO = {v: k for k, v in OPN.items()}
+
+
+def factorise(fr):
+    """Gold frame (json) -> factors {type, dir, src}. Inverse of `compile_factors` on every frame seen."""
+    f = json.loads(fr)
+    if not f:
+        return dict(type="none")
+    if f[0][0] == "ANS":
+        d, op, a = f[0]
+        return dict(type={"copy": "ask_have", "add": "ask_total", "sub": "ask_diff", "div": "ask_share"}[op])
+    if len(f) == 3:
+        return dict(type="half", src=f[0][2][0])
+    if len(f) == 2:
+        return dict(type="transfer", src=f[0][0])
+    d, op, a = f[0]
+    if op == "copy":
+        return dict(type="set")
+    if op == "mul" and a[0].startswith("Q"):
+        return dict(type="groups")
+    if a[0] == d:
+        return dict(type="change", dir=OPN[op])
+    return dict(type="compare", dir=OPN[op])
+
+
+def compile_factors(fac, has_q):
+    t = fac["type"]
+    amt = "Q1" if has_q else "K2"
+    if t == "none":
+        return []
+    if t == "set":
+        return [["E1", "copy", ["Q1"]]]
+    if t == "groups":
+        return [["E1", "mul", ["Q1", "Q2"]]]
+    if t in ("change", "compare"):
+        ref = "E1" if t == "change" else "E2"
+        return [["E1", NPO[fac["dir"]], [ref, amt]]]
+    s = fac.get("src", "E1"); o = "E2" if s == "E1" else "E1"
+    if t == "transfer":
+        return [[s, "sub", [s, "Q1"]], [o, "add", [o, "Q1"]]]
+    if t == "half":
+        return [["_h", "div", [s, "K2"]], [s, "sub", [s, "_h"]], [o, "add", [o, "_h"]]]
+    return [{"ask_have": ["ANS", "copy", ["E1"]], "ask_total": ["ANS", "add", ["E1", "E2"]],
+             "ask_diff": ["ANS", "sub", ["E1", "E2"]], "ask_share": ["ANS", "div", ["E1", "Q1"]]}[t]]
+
+
+class FacArm(Arm):
+    """Factored event learner: one classifier per factor (type; direction for change/compare; source
+    for transfer/half), each over the same features as the frame arm it mirrors ("fac-emb" = emb
+    features, "fac-lr" = word features), compiled to an executable frame."""
+
+    def fit(self, problems):
+        t0 = time.process_time()
+        self.ents = gold_entities(problems)
+        self.seen = set(t for p in problems for u in p["units"] for t in u.split())
+        self.ent_cands = sorted(w for w in self.ents if self.base and self.base.has(w))
+        self.non_cands = sorted(w for w in self.seen - self.ents if self.base and self.base.has(w) and parse_num(w) is None)
+        X, F = [], []
+        for p in problems:
+            for toks, _, _, fr in gold_frames(p, self.is_ent_train):
+                X.append(toks); F.append(factorise(fr))
+        mk = lambda: LR(base=self.base, bag=False) if self.kind == "fac-emb" else LR(base=None)
+        self.heads = {}
+        for name, keep in (("type", lambda f: True), ("dir", lambda f: "dir" in f), ("src", lambda f: "src" in f)):
+            idx = [i for i, f in enumerate(F) if keep(f)]
+            if idx:
+                self.heads[name] = mk().fit([X[i] for i in idx], [F[i][name] for i in idx])
+        self.train_frames = set(json.dumps(compile_factors(f, True)) for f in F)
+        self.fit_cpu = time.process_time() - t0
+        return self
+
+    def is_ent(self, tok):
+        if tok in self.ents:
+            return True
+        if tok in self.seen or self.base is None or self.kind == "fac-lr":  # match the mirrored arm (lr)
+            return False
+        e = self.base.nearest(tok, self.ent_cands); n = self.base.nearest(tok, self.non_cands)
+        return e is not None and float(self.base.vec(tok) @ self.base.vec(e)) > float(self.base.vec(tok) @ self.base.vec(n))
+
+    def solve(self, p):
+        qids = unit_qs(p["units"])
+        qvals, g = {}, 0
+        for u in p["units"]:
+            for tok in u.split():
+                v = parse_num(tok)
+                if v is not None:
+                    qvals[g] = v; g += 1
+        abstr = [abstract(u, qids[i], self.is_ent) for i, u in enumerate(p["units"])]
+        toks = [t for t, _, _ in abstr]
+        typ = self.heads["type"].predict_many(toks)
+        dirs = self.heads["dir"].predict_many(toks) if "dir" in self.heads else ["+"] * len(toks)
+        srcs = self.heads["src"].predict_many(toks) if "src" in self.heads else ["E1"] * len(toks)
+        facs, frames, bound = [], [], []
+        for (tk, emap, qmap), t, d, s in zip(abstr, typ, dirs, srcs):
+            fac = dict(type=t)
+            if t in ("change", "compare"):
+                fac["dir"] = d
+            if t in ("transfer", "half"):
+                fac["src"] = s
+            fr = compile_factors(fac, "<Q>" in tk)
+            facs.append(fac); frames.append(json.dumps(fr)); bound.append((fr, emap, qmap, qvals))
+        ans, envs, err = execute(bound)
+        return dict(answer=None if ans is None else str(ans), frames=frames, envs=envs, error=err,
+                    ents=[sorted(e) for _, e, _ in abstr], factors=facs)
+
+
+# ------------------------------------------------------------------ state-checked decoding (session 001, 21:53Z)
+def frame_valid(fr, emap, qmap, defined):
+    """A frame type-checks if every slot it names is bound in this sentence and every variable it
+    reads is already defined in the story state. No knowledge beyond the executor's own rules."""
+    es, qs = set(emap.values()), set(qmap.values())
+    local = set()
+    for d, op, args in fr:
+        for a in args:
+            if a.startswith("Q") and a not in qs:
+                return False
+            if a.startswith("E"):
+                if a not in es:
+                    return False
+                if [k for k, v in emap.items() if v == a][0] not in defined:
+                    return False
+            if a == "_h" and "_h" not in local:
+                return False
+        if d.startswith("E") and d not in es:
+            return False
+        local.add(d)
+    return True
+
+
+class CheckedArm(Arm):
+    """`emb+chk` / `lr+chk`: the frame classifier of `emb` / `lr`, decoded by taking the most probable
+    training frame that type-checks against the sentence's slots and the state so far."""
+
+    def __init__(self, kind, base=None):
+        super().__init__(kind.replace("+chk", ""), base)
+        self.label = kind
+
+    def solve(self, p):
+        qids = unit_qs(p["units"])
+        qvals, g = {}, 0
+        for u in p["units"]:
+            for tok in u.split():
+                v = parse_num(tok)
+                if v is not None:
+                    qvals[g] = v; g += 1
+        abstr = [abstract(u, qids[i], self.is_ent) for i, u in enumerate(p["units"])]
+        clf = self.clf
+        toks = [self.map_unseen(t) for t, _, _ in abstr]
+        if clf.const is not None:
+            ranked = [[clf.const]] * len(toks)
+        else:
+            P = clf.m.predict_proba(clf._x(toks)[:, : clf.m.coef_.shape[1]])
+            ranked = [list(clf.m.classes_[np.argsort(-row)]) for row in P]
+        defined, frames, bound, fallback = set(), [], [], 0
+        for (tk, emap, qmap), cands in zip(abstr, ranked):
+            choice = next((c for c in cands if frame_valid(json.loads(c), emap, qmap, defined)), None)
+            if choice is None:
+                choice = cands[0]; fallback += 1
+            fr = json.loads(choice)
+            inv = {v: k for k, v in emap.items()}
+            for d, _, _ in fr:
+                if d.startswith("E"):
+                    defined.add(inv[d])
+            frames.append(choice); bound.append((fr, emap, qmap, qvals))
+        ans, envs, err = execute(bound)
+        return dict(answer=None if ans is None else str(ans), frames=frames, envs=envs, error=err,
+                    ents=[sorted(e) for _, e, _ in abstr], fallback=fallback)

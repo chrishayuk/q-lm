@@ -33,6 +33,7 @@ wait for pre-training to reach parity with transformers.
 | select bits/token (pre-training's number) | 4.6527 (exploratory) | | |
 | *(probe, embeddings only)* unseen names at 1k / 10k / 100k pre-training sentences | 0.17 / 0.71 / 1.00 | | |
 | *(probe, embeddings only)* held-out phrasing families, emb n = 1000, at 1k / 10k / 100k | 0.32 / 0.46 / 0.57 | | |
+| *(probe)* the same with state-checked decoding (session-002) | 0.54 / 0.63 / 0.77 | | |
 | MID-MATH-001: stories to reach 100% iid (lr / counting) | 50 / 250 | | |
 | exact answer, held-out phrasing families (16 partitions), n = 1000: emb / read / lr / slots-only | 0.57 / 0.51 / 0.33 / 0.06 (session-001 §2.7) | | |
 | exact answer, unseen names, lr+base, n = 100 | 1.00 (no base: 0.00) | | |
@@ -49,4 +50,7 @@ embeddings only.
 
 ## Log
 
-- [session-001.md](session-001.md): autonomous session, 2026-12-01 20:30Z to 22:30Z.
+- [session-001.md](session-001.md): autonomous session, 2026-12-01 20:50Z to 21:45Z. Exact
+  frames, composition, numbers; phrasing generalisation; base quality.
+- [session-002.md](session-002.md): 21:45Z to 22:30Z. Factored events (negative); decoding checked
+  against state (+0.20).

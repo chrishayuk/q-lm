@@ -1,0 +1,34 @@
+
+acc (held-out families, 16 partitions)
+  lr         n=100: 0.477 [0.29,0.65]   n=1000: 0.329 [0.01,0.64]
+  fac-lr     n=100: 0.250 [0.00,0.51]   n=1000: 0.244 [0.00,0.58]
+
+trace (held-out families, 16 partitions)
+  lr         n=100: 0.441 [0.25,0.59]   n=1000: 0.305 [0.01,0.60]
+  fac-lr     n=100: 0.232 [0.00,0.47]   n=1000: 0.227 [0.00,0.53]
+
+type (held-out families, 16 partitions)
+  lr         n=100: 0.834 [0.78,0.90]   n=1000: 0.787 [0.65,0.90]
+  fac-lr     n=100: 0.768 [0.67,0.85]   n=1000: 0.768 [0.68,0.87]
+
+dir (held-out families, 16 partitions)
+  lr         n=100: 0.904 [0.84,1.00]   n=1000: 0.917 [0.84,1.00]
+  fac-lr     n=100: 0.942 [0.84,1.00]   n=1000: 0.936 [0.85,1.00]
+
+dir_given_type (held-out families, 16 partitions)
+  lr         n=100: 0.974 [0.92,1.00]   n=1000: 0.974 [0.91,1.00]
+  fac-lr     n=100: 0.973 [0.92,1.00]   n=1000: 0.970 [0.94,1.00]
+
+src_given_type (held-out families, 16 partitions)
+  lr         n=100: 0.801 [0.33,1.00]   n=1000: 0.794 [0.21,1.00]
+  fac-lr     n=100: 0.743 [0.37,1.00]   n=1000: 0.765 [0.21,1.00]
+
+paired differences (partition bootstrap 95%)
+  acc             n=100   fac-lr   - lr   -0.226 [-0.284, -0.168] wins 1/16
+  acc             n=1000  fac-lr   - lr   -0.085 [-0.151, -0.027] wins 4/16
+  dir             n=100   fac-lr   - lr   +0.038 [+0.023, +0.055] wins 14/16
+  dir             n=1000  fac-lr   - lr   +0.019 [+0.008, +0.030] wins 10/16
+  src_given_type  n=100   fac-lr   - lr   -0.058 [-0.112, -0.004] wins 5/16
+  src_given_type  n=1000  fac-lr   - lr   -0.029 [-0.075, +0.003] wins 1/16
+  type            n=100   fac-lr   - lr   -0.066 [-0.089, -0.043] wins 2/16
+  type            n=1000  fac-lr   - lr   -0.020 [-0.049, +0.008] wins 7/16

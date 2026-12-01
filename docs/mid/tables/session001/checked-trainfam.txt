@@ -1,0 +1,5 @@
+TRAINED phrasing families (fresh stories), 16 partitions: exact answer mean [min,max]
+  emb       n=100: 0.960 [0.87,1.00]  n=1000: 1.000 [1.00,1.00]
+  emb+chk   n=100: 0.967 [0.87,1.00]  n=1000: 1.000 [1.00,1.00]
+  lr        n=100: 0.987 [0.96,1.00]  n=1000: 1.000 [1.00,1.00]
+  lr+chk    n=100: 0.991 [0.96,1.00]  n=1000: 1.000 [1.00,1.00]
