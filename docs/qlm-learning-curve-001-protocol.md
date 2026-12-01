@@ -555,3 +555,84 @@ and time only. It chose nothing, and its dev values are not used.
 
 **Preserved:** checks 2-3 (failed), their tables and their checkpoints are kept unchanged. The BC
 5.2110 is not promoted.
+
+### 7.5 Amendment: the 10k qualification as it will run (2026-12-01, before any qualification run)
+
+**Status:** FROZEN at this commit, at the advisor's instruction ("prepare and freeze the 10k
+qualification protocol"). It amends 7.4 and does not replace it: everything in 7.4 holds unless it is
+changed here. It is not yet authorised to run (no multi-hour runs this morning).
+
+**Why amend:**
+- The overnight exploration (`docs/results/overnight-2026-12-01.md`, EXPLORATORY) fitted penalised
+  readouts at 10k. It consulted dev 0-999 and read select for λ_w ∈ {1e-5, 3e-6, 1e-6} and λ_b ∈ {1e-5,
+  1e-6}, and its λ_w choice was at its grid edge.
+- The 4-head transformer comparison has since been read against every seed
+  (`docs/tables/explore/tf-seed-compare.json`).
+
+**Conduct, stated in advance:**
+- The qualification's choices are made by the registered 7.4 search. No overnight value is used as a
+  choice or a start.
+- 10k select is therefore **not blind**: it has been read for closely related configurations. The
+  qualification establishes that the rule is well defined, reproducible and start-independent. Its
+  select numbers are descriptive, and only confirm5 (sealed) is a blind test.
+
+**Changes to 7.4:**
+1. **The fit:**
+   - Every untied penalised fit uses the exact √m collapsed fit (`pread.fit_native`, engine
+     `linear_grouped_nll_grad_l2`, rescale on).
+   - It is the same objective in a change of variables, so 7.4's criteria are unchanged.
+   - Completeness is judged on the full, ungrouped objective (‖∇f‖∞ ≤ 1e-5).
+   - Check 1 (reference parity) is run for this kernel.
+2. **The grid below 1e-6 is 7.4's extension rule, made explicit:**
+   - if λ_w is chosen at 1e-6, sweeps extend to 1e-7 and then 1e-8 (at most two extensions);
+   - the same for λ_b;
+   - a choice still at 1e-8 is reported as at the edge.
+   - With the overnight trend, an extension is expected. It is not a reason to stop.
+3. **BC:**
+   - up to 3 alternating rounds from p = 0, the round chosen on dev among admissible rounds, round 0
+     included;
+   - attention step: L2 λ_M = 1e-2 on M, λ_q = 1e-3 on qb, L-BFGS-B to convergence. These are the
+     overnight 1k values, fixed in advance and not tuned at 10k.
+   - The 7.4 perturbation run (seed 1) is unchanged.
+4. **B (distance only)** is added: the same rounds with only the band biases learned. It gives
+   BC − B (content) and B − U (distance), as sequential contrasts, not a unique decomposition.
+5. **No per-block readout penalty:**
+   - The overnight read-block penalty is exploratory: it helped at 1k and hurt at 3× at 10k.
+   - The qualified readout uses one λ_w on all weight rows.
+6. **Transformer comparison:**
+   - TF-ATT-1 and TF-ATT-4 at 10k, seeds 1-3, on the 25,865 select tokens. Reported per seed, as a
+     seed mean, and against the seed range.
+   - Uses BLOCK-PARITY-001's frozen story bootstrap and its counting rule: the interval excludes 0,
+     |size| ≥ 0.05, beyond the seed range.
+   - **Wording rule:**
+     - if the interval against the seed mean spans 0 and the difference is inside the seed range, the
+       result is called "comparable", never "ahead", "parity" or "equivalent";
+     - "better" or "worse" requires the counting rule.
+   - Retrieval-eligible and not-eligible tokens are reported separately. Retrieval-eligible prediction
+     is not described as identity copying.
+7. **Tied readout: a registered secondary.** It is not part of pass or fail.
+   - The objective: f = mean NLL + λ_w/2 ‖W_C‖² + λ_t/2 ‖W_R − β Eᵀ‖² + λ_b/2 ‖b‖², with β free.
+   - Fitted exactly with `pread.fit_tied_grouped`. Classes unseen in the readout's training rows
+     that have identical prior columns are merged, as an exact reduction.
+   - On the qualified BC's attention:
+     - λ_t ∈ {1, 3} × λ_w, chosen on dev 0-999;
+     - controls at the chosen λ_t: untied (β = 0, the same λ_t) and a shuffled prior (columns
+       permuted among seen words, `np.random.default_rng(4)`);
+     - reported overall and on retrieval-eligible tokens.
+
+**Pass and fail:** as 7.4. If any of checks 1-5 fails, that is reported as a finding, and the 10k
+penalised result stays exploratory.
+
+**Outputs:**
+- `docs/tables/lcurve/qual-10k-d32.json` (stages written atomically, resumable from
+  `runs/lcurve/qual-10k-d32/`);
+- `docs/results/learning-curve-001-qual-10k.md`.
+- The 2026-11-30 partial run (stopped at the advisor's instruction, before any stage completed) is
+  superseded and kept.
+
+**Estimated cost** (from the overnight timings: 700-1,080 s per small-λ fit, 1 s per iteration):
+- search: about 25 fits, 3-4 h;
+- checks 2, 3 and 5: about 12 fits, 2-3 h;
+- BC and B, with 3 rounds and the perturbation run: 2-3 h;
+- the tied secondary: 4 fits, about 1 h with the grouped fit.
+- **Total: about 8-11 h on 12 cores.** Run in stages with checkpoints, overnight or in agreed blocks.

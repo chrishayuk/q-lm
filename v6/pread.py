@@ -422,3 +422,93 @@ def fit_native(qlm, X, y, V1, lw, lb, W0c=None, deadline=None, maxiter=MAXITER, 
            "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0], "positions_presented": nev[0] * len(y),
            "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
     return np.ascontiguousarray(W), T, rec
+
+
+def fit_tied_grouped(qlm, X, y, V1, P, lc, lt, lb, beta_free=True, sqrtm=True, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL):
+    """The soft-tied readout, fitted exactly on a grouped class set.
+        f(W, beta) = mean NLL + lc/2 |W_C|^2 + lt/2 |W_R - beta P|^2 + lb/2 |b|^2
+    X rows are [e(cur) (D); read (D)]; W is (2D + 1) x V1 (W_C, W_R, bias); P is D x V1 (the prior, E^T).
+    EXACT GROUPING (2026-12-01): for fixed beta the objective is strictly convex in W, and classes unseen
+    in y with IDENTICAL prior columns are exchangeable, so their columns are equal at the optimum; they
+    merge (logit + ln m, penalties x m). Unseen classes with distinct priors stay separate. beta_free=False
+    is the untied-same-penalty control. Completeness is judged on the FULL, ungrouped objective.
+    Returns (W full, beta, theta in grouped coordinates, record)."""
+    t0, c0 = time.time(), cpu()
+    X = np.ascontiguousarray(X, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int64)
+    D = P.shape[0]
+    assert X.shape[1] == 2 * D and P.shape[1] == V1
+    seen = np.bincount(y, minlength=V1) > 0
+    S, un = np.flatnonzero(seen), np.flatnonzero(~seen)
+    if len(un):
+        _, first, inv = np.unique(np.ascontiguousarray(P[:, un].T), axis=0, return_index=True, return_inverse=True)
+        inv = np.asarray(inv).ravel()
+        G = len(first)
+    else:
+        first, inv, G = np.zeros(0, int), np.zeros(0, int), 0
+    Vc = len(S) + G
+    remap = np.full(V1, -1)
+    remap[S] = np.arange(len(S))
+    yc = remap[y]
+    mult = np.ones(Vc)
+    if G:
+        mult[len(S):] = np.bincount(inv, minlength=G)
+    off = np.log(mult)
+    Pc = np.hstack([P[:, S], P[:, un[first]]]) if G else P[:, S].copy()
+    r = 1.0 / np.sqrt(mult) if sqrtm else np.ones(Vc)
+    shape = (2 * D + 1, Vc)
+    nW = 2 * D * Vc + Vc
+    nev = [0]
+
+    def fg(th):
+        nev[0] += 1
+        T = th[:nW].reshape(shape)
+        beta = th[nW] if beta_free else 0.0
+        Wp = T[:-1] * r
+        bt = T[-1] * r + off
+        f, g = qlm.linear_nll_grad(X, yc, np.ascontiguousarray(np.vstack([Wp, bt])))
+        g = np.array(g)
+        C, R, b2 = Wp[:D], Wp[D:] - beta * Pc, bt - off
+        f += 0.5 * float((mult * (lc * (C * C).sum(0) + lt * (R * R).sum(0) + lb * b2 * b2)).sum())
+        g[:D] += lc * mult * C
+        g[D:2 * D] += lt * mult * R
+        g[-1] += lb * mult * b2
+        g *= r
+        gb = -lt * float((mult * (R * Pc).sum(0)).sum()) if beta_free else 0.0
+        return f, np.concatenate([g.ravel(), [gb]])
+
+    class Deadline(Exception):
+        pass
+
+    def cb(_):
+        if deadline is not None and time.time() > deadline:
+            raise Deadline
+
+    th0 = np.zeros(nW + 1) if W0c is None else W0c.ravel()
+    try:
+        res = minimize(fg, th0, jac=True, method="L-BFGS-B", callback=cb,
+                       options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
+    except Deadline:
+        return None, None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+    T = res.x[:nW].reshape(shape)
+    beta = float(res.x[nW]) if beta_free else 0.0
+    Wg = np.vstack([T[:-1] * r, T[-1] * r])  # bias without the offset = the member's own bias
+    W = np.empty((2 * D + 1, V1))
+    W[:, S] = Wg[:, :len(S)]
+    if G:
+        W[:, un] = Wg[:, len(S) + inv]
+    t1 = time.time()
+    f_full, g_full = qlm.linear_nll_grad(X, y, np.ascontiguousarray(W))
+    g_full = np.array(g_full)
+    R = W[D:2 * D] - beta * P
+    f_full += 0.5 * lc * float((W[:D] ** 2).sum()) + 0.5 * lt * float((R ** 2).sum()) + 0.5 * lb * float((W[-1] ** 2).sum())
+    g_full[:D] += lc * W[:D]
+    g_full[D:2 * D] += lt * R
+    g_full[-1] += lb * W[-1]
+    gb_full = -lt * float((R * P).sum()) if beta_free else 0.0
+    gmax = max(float(np.abs(g_full).max()), abs(gb_full))
+    rec = {"lam_c": lc, "lam_t": lt, "lam_b": lb, "beta_free": beta_free, "beta": beta, "objective": float(f_full), "grad_max": gmax,
+           "grouped_classes": Vc, "unseen": len(un), "unseen_groups": G, "stop": str(res.message), "iterations": int(res.nit),
+           "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0],
+           "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
+    return np.ascontiguousarray(W), beta, res.x, rec
