@@ -35,6 +35,14 @@ An answer-as-token control gets 2–4% at every size, and 0% on large or fractio
 - 20 to 50 stories that use the new phrasings repair them (94–100%) without hurting the phrasings
   already learned.
 
+**Contextual states of the frozen base** (engine `BlockModel`, §2.6), used *without* word
+identities:
+- On `templates2` they reach 0.70–0.73, against 0.48–0.53 for input embeddings.
+- On `templates` they add nothing over input embeddings (0.42 against 0.44).
+- They fix every structural phrasing (groups, division into boxes, a distractor's other object).
+- What remains wrong everywhere is the verb's effect on a quantity: "less" read as more, "kept" and
+  "owned" read as *lose*, "took … from" read as *give*.
+
 ## 1. Setup
 
 **Programme and base:**
@@ -94,7 +102,7 @@ An answer-as-token control gets 2–4% at every size, and 0% on large or fractio
 - the transformer arms: CPU was shared with pre-training (13 of 16 cores), and the GPU arms were
   out of scope for the time;
 - "frozen base without mid-training" scoring the answer with its readout. Only its ceiling was
-  measured (§2.6).
+  measured (§2.7).
 
 ## 2. Results
 
@@ -203,7 +211,7 @@ pre-trained on 1k, 10k and 100k sentences (lr+base, n = 100):
 - So the early answer to the programme's question is: better language modelling improves
   *what counts as a thing*, but not *what a verb does to a quantity*. At least, not through
   frozen input embeddings at this scale.
-- The base's contextual (attention) states are untested.
+- The base's contextual states are tested in §2.6.
 
 ### 2.5 Phrasing repair, and retention
 
@@ -226,7 +234,46 @@ on the rest of `templates`, on `templates2` (still unseen) and on `iid`:
   third, unseen set (+0.10 for lr+base over lr; +0.27 for nb+base over nb). Base value may grow
   with phrasing diversity.
 
-### 2.6 Controls
+### 2.6 Contextual base states (added 21:10Z, after the first report draft)
+
+These arms were added after the first draft. They were scored on the same sealed splits with no
+tuning: one configuration, logistic C = 10 as everywhere else.
+- Base v1 runs through the engine (`qlm.BlockModel`, main bab53ad), one sentence at a time.
+- Its 128-wide state at each token is the input embedding plus the attention read. The arm takes
+  the mean over the sentence.
+- `ctx`: state + E/Q slot pattern, no word identities.
+- `read`: the attention-read half only.
+- `emb`, the control: mean *input* embedding + slot pattern; no words, no context.
+- `lr+ctx`: word features + state.
+
+| arm | templates n=100 | templates n=1000 | templates2 n=100 | templates2 n=1000 | iid n=50 |
+|---|---|---|---|---|---|
+| lr (word features) | 0.17 | 0.11 | 0.57 [0.55,0.60] | 0.53 [0.48,0.60] | 1.00 |
+| lr+ctx | 0.16 | 0.11 | 0.59 | 0.52 | 1.00 |
+| emb (input embedding, no words) | **0.44** [0.43,0.46] | **0.43** | 0.48 [0.47,0.49] | 0.53 [0.53,0.53] | 0.85 |
+| ctx (contextual state, no words) | 0.41 [0.37,0.44] | 0.33 | 0.64 [0.55,0.72] | 0.68 [0.65,0.72] | 0.95 |
+| read (attention read only) | 0.42 [0.41,0.44] | 0.34 | **0.70** [0.64,0.78] | **0.73** [0.70,0.75] | 0.89 |
+
+- **Word identities hurt transfer.** When they are present (lr, lr+ctx), the learner keys on the
+  training verbs and ignores everything else. Adding the state to them changes nothing.
+- **Without word identities, the two phrasing sets disagree on what context adds.**
+  - On `templates`, context adds nothing over input embeddings.
+  - On `templates2`, the attention read beats input embeddings by +0.22 (n = 100) and +0.20
+    (n = 1000), with seed ranges that do not overlap.
+  - So the contextual states carry *some* operation-relevant structure that the embeddings do not,
+    but not on every phrasing set. With two sets and three seeds this is a lead, not a finding.
+- **The cost is in-distribution sample efficiency.** Without word identities, 100% needs about 250
+  stories instead of 50.
+- **What context fixes and what it does not** (`ctx`, n = 1000, `templates`):
+  - Fixed: groups ("each box had"), division into boxes, the "friends at the park" distractor, and
+    "times the O that E2 had". All are 100%.
+  - Still wrong: "less" (read as add), "took … from" (roles swapped; also outside the frame
+    inventory), and the state verbs "kept" (0/211) and "owned" (87/207). Both state verbs are read
+    as *subtract*.
+  - Every remaining failure is the verb's effect on the quantity: its sign, or whether it changes
+    the quantity at all.
+
+### 2.7 Controls
 
 **Answer-as-token** (the "learn the answer by prediction" control at this scale): 2–4% on
 integer splits, 0% on fractions and on numbers above 10³, flat in n.
@@ -255,13 +302,17 @@ by construction.
    - Distributional embeddings from 100k TinyStories sentences do not encode it; they encode role
      similarity.
    - Entity identity they do encode, and it improves monotonically with pre-training data.
+   - The base's contextual states help with construction (groups, division, distractors) but not
+     with the verb's effect on a quantity (§2.6).
 4. **No architectural superiority is claimed.** The matched comparisons here are learner against
    learner over the same primitives. There is no transformer arm.
 
 ## 4. Next direction
 
-1. **Contextual base states, not just `ein`.** Re-run §2.4 with base v1's attention block
-   features. That is the fair test of "does the frozen LM ground operations".
+1. **Contextual base states: started (§2.6).**
+   - Next, a third phrasing set to settle the disagreement between `templates` and `templates2`.
+   - Then per-token states at the verb, not a sentence mean.
+   - Then the same arms on base v2 when pre-training produces one.
 2. **Learn the direction of change from the base's predictions, not its embeddings.** For example,
    use what the LM expects to happen to a count after a verb ("she ___ 3 of her apples, so she had
    fewer"). This needs a probing set written in story language.
@@ -287,6 +338,7 @@ python3 mid/run001.py ... --base ckpt/fblock-F1-1k ...                          
 python3 mid/adapt.py data-mid/math001 OUT.json                                   # §2.5
 python3 mid/diag_templates.py data-mid/math001 templates lr+base 1000             # §2.4(b)
 python3 mid/frame_ceiling.py data-mid/math001                                     # ceiling
+python3 mid/run001.py ... --arms lr,lr+ctx,ctx,read,emb ...                      # §2.6 (needs the qlm engine at bab53ad)
 python3 mid/summarise.py OUT.json acc                                            # tables
 ```
 

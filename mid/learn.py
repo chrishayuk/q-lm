@@ -23,6 +23,11 @@ Arms:
               and base entity detection
   lr          logistic regression over the same features
   lr+base     lr plus the mean base embedding of the sentence's words, and base entity detection
+  lr+ctx      lr plus the mean CONTEXTUAL state of the frozen base (engine BlockModel: embedding |
+              attention read, 128) over the sentence; base entity detection
+  ctx         contextual state plus the E/Q slot pattern only: no word identities
+  read        as ctx, with only the attention-read half of the state
+  emb         control for ctx: mean INPUT embedding (ein) plus the slot pattern; no words, no context
   tok         answer-as-token control: the answer string predicted as a class from the story's
               bag of words (it can only emit answers seen in training)
 """
@@ -39,6 +44,7 @@ from mathstories import parse_num  # noqa: E402
 
 BASE_V1 = os.path.join(ROOT, "ckpt", "day-100k-BC-pen")
 BASE_V1_ID = "a6ebad5b481a1346d3e5baf683a9b7336e5d88302908d293012a20098cfbc2c7"
+ENGINE = os.path.expanduser("~/chris-source/qlm-engine-track/target/pyrepr")  # qlm main bab53ad
 
 
 # ------------------------------------------------------------------ base
@@ -51,9 +57,25 @@ class Base:
         man, arrays, vocab = ckpt.load(path, verify=True)  # verifies the id and every array's sha256
         assert man["checkpoint_id"] == expect, man["checkpoint_id"]
         self.id = man["checkpoint_id"]
+        self.path = path
         self.idx = {w: i for i, w in enumerate(vocab)}
         ein = arrays["ein"]
         self.E = ein / (np.linalg.norm(ein, axis=1, keepdims=True) + 1e-12)
+
+    def ctx(self, unit):
+        """Mean contextual state (engine qlm.BlockModel, 128 = embedding | attention read) of one unit,
+        run as its own sentence + END. Words outside the base vocabulary (large numerals) are given
+        as the token "3", since numbers are read by the typed reader, not by the base."""
+        cache = self.__dict__.setdefault("_ctx", {})
+        if unit not in cache:
+            if not hasattr(self, "_bm"):
+                sys.path.insert(0, ENGINE)
+                import qlm
+                self._bm = qlm.BlockModel(self.path)
+            ids = [self.idx.get(t, self.idx["3"]) for t in unit.split()] + [len(self.idx)]
+            st = np.asarray(self._bm.run(ids)["states"])[:-1]
+            cache[unit] = st.mean(0)
+        return cache[unit]
 
     def has(self, w):
         return w in self.idx
@@ -205,13 +227,15 @@ class NB:
 
 
 class LR:
-    def __init__(self, base=None, C=10.0):
-        self.base, self.C = base, C
+    def __init__(self, base=None, C=10.0, ctx=None, bag=True):
+        self.base, self.C, self.ctx, self.bag = base, C, ctx, bag
 
     def _x(self, toks_list, fit=False):
         from scipy.sparse import csr_matrix, hstack
         rows, cols, vals = [], [], []
         for i, toks in enumerate(toks_list):
+            if not self.bag:  # slot pattern only: the order of E/Q slots, no words
+                toks = [t for t in toks if t == "<Q>" or (t[0] == "E" and t[1:].isdigit())]
             for t, m in feats(toks).items():
                 j = self.fidx.get(t)
                 if j is None and fit:
@@ -226,10 +250,16 @@ class LR:
                 if vs:
                     E[i] = np.mean(vs, axis=0)
             X = hstack([X, csr_matrix(E)]).tocsr()
+        if self.ctx is not None:
+            C = np.stack([self.base.ctx(u) for u in self._units])
+            if self.ctx == "read":  # the attention-read half only (states are embedding | read)
+                C = C[:, C.shape[1] // 2:]
+            X = hstack([X, csr_matrix(C)]).tocsr()
         return X
 
-    def fit(self, toks_list, y):
+    def fit(self, toks_list, y, units=None):
         from sklearn.linear_model import LogisticRegression
+        self._units = units
         self.fidx = {}
         X = self._x(toks_list, fit=True)
         self.const = y[0] if len(set(y)) == 1 else None
@@ -237,7 +267,8 @@ class LR:
             self.m = LogisticRegression(C=self.C, max_iter=3000).fit(X, y)
         return self
 
-    def predict_many(self, toks_list):
+    def predict_many(self, toks_list, units=None):
+        self._units = units
         if self.const is not None:
             return [self.const] * len(toks_list)
         X = self._x(toks_list)
@@ -262,17 +293,24 @@ class Arm:
             self.tok = NB(alpha=0.1).fit([Counter(t for u in p["units"] for t in u.split()) for p in problems],
                                          [p["answer"] for p in problems])
         else:
-            X, y = [], []
+            X, y, U = [], [], []
             for p in problems:
-                for toks, _, _, fr in gold_frames(p, self.is_ent_train):
-                    X.append(toks); y.append(fr)
+                for (toks, _, _, fr), u in zip(gold_frames(p, self.is_ent_train), p["units"]):
+                    X.append(toks); y.append(fr); U.append(u)
             self.train_frames = set(y)
             self.wcands = sorted(w for w in set(t for x in X for t in x)
                                  if self.base and self.base.has(w))
-            if self.kind.startswith("nb"):
+            if self.kind in ("lr+ctx", "ctx", "read"):
+                part = {"read": "read"}.get(self.kind, "all")
+                self.clf = LR(base=self.base, ctx=part, bag=self.kind == "lr+ctx").fit(X, y, units=U)
+            elif self.kind == "emb":  # control: mean INPUT embedding + slot pattern, no words, no context
+                self.clf = LR(base=self.base, bag=False).fit(X, y)
+            elif self.kind.startswith("nb"):
                 self.clf = NB().fit([feats(x) for x in X], y)
             elif self.kind.startswith("lr"):
                 self.clf = LR(base=self.base if self.kind == "lr+base" else None).fit(X, y)
+            elif self.kind in ("lr+ctx", "ctx"):
+                pass
         self.fit_cpu = time.process_time() - t0
         return self
 
@@ -282,7 +320,7 @@ class Arm:
     def is_ent(self, tok):
         if tok in self.ents:
             return True
-        if tok in self.seen or self.base is None or not self.kind.endswith("base"):
+        if tok in self.seen or self.base is None or not (self.kind.endswith("base") or self.kind in ("lr+ctx", "ctx", "read", "emb")):
             return False
         # unseen token: nearest seen base word, entity or not
         e = self.base.nearest(tok, self.ent_cands)
@@ -324,6 +362,8 @@ class Arm:
             abstr = [(g[0], g[1], g[2]) for g in gold]
         elif self.kind.startswith("nb"):
             preds = [self.clf.predict(feats(self.map_unseen(t))) for t, _, _ in abstr]
+        elif "ctx" in self.kind or self.kind == "read":
+            preds = self.clf.predict_many([t for t, _, _ in abstr], units=p["units"])
         else:
             preds = self.clf.predict_many([self.map_unseen(t) for t, _, _ in abstr])
         for (toks, emap, qmap), fr in zip(abstr, preds):
