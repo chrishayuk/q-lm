@@ -58,7 +58,7 @@ def main():
                    frozenset("\n".join(p["lines"]) for p in pool))
         for n in [int(x) for x in a.sizes.split(",")]:
             for kind in a.arms.split(","):
-                cls = FacArm if kind.startswith("fac") else CheckedArm if kind.endswith("+chk") else Arm
+                cls = FacArm if kind.startswith("fac") else CheckedArm if "+chk" in kind else Arm
                 arm = cls(kind, base).fit(pool[:n])
                 m = evaluate(arm, test)
                 m.update(factor_acc(arm, test))

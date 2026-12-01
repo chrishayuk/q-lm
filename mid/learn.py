@@ -498,23 +498,29 @@ class FacArm(Arm):
 
 
 # ------------------------------------------------------------------ state-checked decoding (session 001, 21:53Z)
-def frame_valid(fr, emap, qmap, defined):
+def frame_valid(fr, emap, qmap, defined, mode="both"):
     """A frame type-checks if every slot it names is bound in this sentence and every variable it
-    reads is already defined in the story state. No knowledge beyond the executor's own rules."""
+    reads is already defined in the story state. No knowledge beyond the executor's own rules.
+    mode (ablation, session 003): "both"; "slot" = sentence binding only (no story state);
+    "def" = story-state definedness only (slots the sentence lacks are not rejected)."""
     es, qs = set(emap.values()), set(qmap.values())
+    slot, dfn = mode in ("both", "slot"), mode in ("both", "def")
     local = set()
     for d, op, args in fr:
         for a in args:
             if a.startswith("Q") and a not in qs:
-                return False
+                if slot:
+                    return False
             if a.startswith("E"):
                 if a not in es:
-                    return False
-                if [k for k, v in emap.items() if v == a][0] not in defined:
+                    if slot:
+                        return False
+                    continue
+                if dfn and [k for k, v in emap.items() if v == a][0] not in defined:
                     return False
             if a == "_h" and "_h" not in local:
                 return False
-        if d.startswith("E") and d not in es:
+        if d.startswith("E") and d not in es and slot:
             return False
         local.add(d)
     return True
@@ -525,8 +531,9 @@ class CheckedArm(Arm):
     training frame that type-checks against the sentence's slots and the state so far."""
 
     def __init__(self, kind, base=None):
-        super().__init__(kind.replace("+chk", ""), base)
-        self.label = kind
+        base_kind, _, mode = kind.partition("+chk")
+        super().__init__(base_kind, base)
+        self.label, self.mode = kind, mode or "both"
 
     def solve(self, p):
         qids = unit_qs(p["units"])
@@ -546,13 +553,13 @@ class CheckedArm(Arm):
             ranked = [list(clf.m.classes_[np.argsort(-row)]) for row in P]
         defined, frames, bound, fallback = set(), [], [], 0
         for (tk, emap, qmap), cands in zip(abstr, ranked):
-            choice = next((c for c in cands if frame_valid(json.loads(c), emap, qmap, defined)), None)
+            choice = next((c for c in cands if frame_valid(json.loads(c), emap, qmap, defined, self.mode)), None)
             if choice is None:
                 choice = cands[0]; fallback += 1
             fr = json.loads(choice)
             inv = {v: k for k, v in emap.items()}
             for d, _, _ in fr:
-                if d.startswith("E"):
+                if d.startswith("E") and d in inv:
                     defined.add(inv[d])
             frames.append(choice); bound.append((fr, emap, qmap, qvals))
         ans, envs, err = execute(bound)

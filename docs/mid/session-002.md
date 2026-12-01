@@ -19,8 +19,9 @@ Autonomous session, 21:45Z to 22:30Z. **Status: EXPLORATORY.**
      type, direction is already 93–97% right. MID-SEMANTIC-001's premise does not hold here.
 2. **The largest error class was interpretations that cannot execute.** Of emb's held-out errors at
    n = 1000:
-   - 18% read "… as she had before" as a comparison with a second entity that the sentence does
-     not contain;
+   - 18% read "… as she had before" as a comparison with a second entity. **Corrected (23:15Z,
+     §3.1):** the entity detector marks "she" as an entity, so the slot is bound; the frame reads an
+     entity whose count was never defined;
    - 27% read a first mention ("there were Q shells in E1 's box", "at first , E1 had Q rocks") as
      a *change* to a count that does not yet exist.
 3. **Decoding against the computational state fixes much of this.** The fix takes the classifier's
@@ -93,8 +94,8 @@ Type confusions of emb at n = 1000, pooled over 16 partitions: 3,694 wrong sente
 | 4% | transfer E2 → transfer E1 | "E1 took Q toys from E2 ." |
 
 - Direction errors (7% + 4%) are a minority.
-- The two largest classes choose frames that cannot run: a second entity the sentence lacks, or a
-  change to an undefined count.
+- The two largest classes choose frames that cannot run: they read a count that was never defined
+  (a spurious entity such as "she", or a change before any count exists).
 
 ## 3. Decoding checked against state
 
@@ -152,6 +153,39 @@ For emb+chk at n = 1000:
 
 The two gains are roughly additive. The state check adds about +0.2 at every base, and pre-training
 adds about +0.24 with or without the check. Neither has levelled off.
+
+### 3.1 Ablation: sentence binding or story state? (23:15Z, after the session)
+
+`frame_valid` has two parts. `+chkslot` keeps only the sentence-binding test; `+chkdef` keeps only
+the story-state definedness test. The partitions and n = 1000 are as in §3
+(`tables/session001/checked-ablation.json`).
+
+| | exact | trace | right answer, wrong trace |
+|---|---|---|---|
+| emb | 0.571 | 0.538 | 0.033 |
+| emb+chkslot | 0.571 | 0.538 | 0.033 |
+| emb+chkdef | 0.772 | 0.632 | 0.140 |
+| emb+chk | 0.772 | 0.632 | 0.140 |
+| slots (no semantics) | 0.057 | 0.000 | 0.057 |
+| slots+chk | 0.081 | 0.000 | 0.081 |
+| lr+chkslot | 0.357 | 0.329 | 0.028 |
+| lr+chkdef | 0.536 | 0.499 | 0.037 |
+
+- **The whole emb gain comes from story-state definedness.** The slot test never changes an emb
+  decision: 0/16 partitions differ, and emb+chk − emb+chkdef is exactly 0.
+  - So the §2 account of the 18% class was wrong. The sentence does contain a second "entity": the
+    detector marks "she", "he" or "dad" as one (209 of 6,571 held-out sentences in partitions 0–3).
+    The state check rejects it because that entity never had a count.
+  - For lr the slot test does contribute: lr+chk 0.588, lr+chkdef 0.536.
+- **What the veto fixes** (emb, partitions 0–3): 420 sentence decisions changed, 398 to the gold
+  frame, 0 from right to wrong.
+  - 177 of the fixes (44%) reject a frame that reads a spurious entity. The state check is doing
+    coreference work: a never-introduced "she" cannot be a source.
+  - 221 (56%) are set-versus-change.
+- **The state alone does not interpret.** slots+chk is 0.081; emb+chk − slots+chk is +0.69, 16/16.
+  The state filters semantic candidates; it does not replace them.
+- **The check raises lucky answers.** Right answer with a wrong trace rises from 3.3% to 14.0%.
+  Trace (0.632) remains the honest number.
 
 ## 4. What this means for the programme
 
