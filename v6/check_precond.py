@@ -41,6 +41,7 @@ for name, p, LR, LB, prior in MODELS[CELL]:
     # a warm-start round trip: the scaled fit restarted from its own (unscaled-coordinate) theta stops at once
     _, _, _, rw = pread.fit_grouped_native(qlm, X, yr, V1, LR, LB, prior=prior, beta_free=prior is not None, W0c=th1, precond="row")
     cell["models"][name] = {"none": r0, "row": r1, "objective_diff": r1["objective"] - r0["objective"],
+                            "objective_rel_diff": (r1["objective"] - r0["objective"]) / abs(r0["objective"]),  # LEARNING-CURVE-001 7.6.1: relative
                             "W_max_rel_diff": float(np.abs(W1 - W0).max() / np.abs(W0).max()),
                             "iterations_ratio": r1["iterations"] / max(r0["iterations"], 1), "warm_roundtrip_iterations": rw["iterations"]}
     e.log(f"[precond {CELL}] {name}: objective diff {cell['models'][name]['objective_diff']:+.2e}; W rel diff {cell['models'][name]['W_max_rel_diff']:.1e}; "

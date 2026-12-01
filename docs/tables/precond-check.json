@@ -54,7 +54,8 @@
     "objective_diff": -3.1658675681001114e-11,
     "W_max_rel_diff": 6.8488676912738e-05,
     "iterations_ratio": 1.905775075987842,
-    "warm_roundtrip_iterations": 0
+    "warm_roundtrip_iterations": 0,
+    "objective_rel_diff": -1.0848162204737445e-11
    },
    "BC coop tied": {
     "none": {
@@ -110,7 +111,68 @@
     "objective_diff": 1.6611734210414397e-10,
     "W_max_rel_diff": 6.756636494320703e-05,
     "iterations_ratio": 1.344988344988345,
-    "warm_roundtrip_iterations": 0
+    "warm_roundtrip_iterations": 0,
+    "objective_rel_diff": 5.5859009187710686e-11
+   }
+  }
+ },
+ "10k": {
+  "backend": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "models": {
+   "BC pen (t10-BC)": {
+    "none": {
+     "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+     "lam_rows": [
+      1e-06
+     ],
+     "lam_b": 1e-05,
+     "tied": false,
+     "precond": "none",
+     "beta_free": false,
+     "beta": 0.0,
+     "objective": 3.3236974921698943,
+     "grad_max": 8.520222185399466e-08,
+     "grouped_classes": 3790,
+     "unseen": 4737,
+     "unseen_groups": 1,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "iterations": 1020,
+     "complete": true,
+     "train_evals": 1068,
+     "positions_presented": 150141576,
+     "full_check_seconds": 7.275418043136597,
+     "seconds": 3119.4735929965973,
+     "cpu_seconds": 11450.464091
+    },
+    "row": {
+     "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+     "lam_rows": [
+      1e-06
+     ],
+     "lam_b": 1e-05,
+     "tied": false,
+     "precond": "row",
+     "beta_free": false,
+     "beta": 0.0,
+     "objective": 3.323697490917854,
+     "grad_max": 4.9856103720533496e-08,
+     "grouped_classes": 3790,
+     "unseen": 4737,
+     "unseen_groups": 1,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "iterations": 939,
+     "complete": true,
+     "train_evals": 976,
+     "positions_presented": 137208032,
+     "full_check_seconds": 6.749760866165161,
+     "seconds": 3086.9189460277557,
+     "cpu_seconds": 10843.138028999998
+    },
+    "objective_diff": -1.252040249255515e-09,
+    "W_max_rel_diff": 9.37470584196566e-05,
+    "iterations_ratio": 0.9205882352941176,
+    "warm_roundtrip_iterations": 0,
+    "objective_rel_diff": -3.767010241470903e-10
    }
   }
  }
