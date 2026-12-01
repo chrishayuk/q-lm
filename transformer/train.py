@@ -114,6 +114,21 @@ if STORY:  # STORY-CONTEXT-001 ST (docs/qlm-story-context-001-protocol.md, secti
     random.shuffle(stories)  # the holdback is drawn by story: a tenth of the stories (at least ten)
     hold = set(stories[: max(10, len(stories) // 10)])
     valid, train = [c for c in train_chunks if c[0] in hold], [c for c in train_chunks if c[0] not in hold]
+    # structural checks (STORY-CONTEXT-001 step 3): START before every sentence and never END as an input;
+    # targets with story-end removed are exactly the sentences' words and END in order; holdback by story
+    for path, sents_, chs in ((f"{DIR}/story001/train-{N}-chunks.tsv", read(f"{DIR}/train-{N}.txt"), train_chunks),
+                              (f"{DIR}/story001/select-chunks.tsv", read(f"{DIR}/dev.txt"), held)):
+        rows = [list(map(int, l.split("\t"))) for l in open(path) if not l.startswith("#")]
+        for (story, first, n, _, se, tr), (_, x, y, si) in zip(rows, chs):
+            assert len(x) == len(y) == len(si) <= MAX_LEN and x[0] == BOS and EOS not in x and SEND not in x
+            assert all(x[p] == BOS for p in range(1, len(y)) if y[p - 1] == EOS), "START must follow every END"
+            assert all(x[p] == y[p - 1] for p in range(1, len(y)) if y[p - 1] != EOS), "inputs are the previous target"
+            want = [index[w] for s_ in sents_[first : first + n] for w in s_ + ["END"]]
+            assert tr or [t for t in y if t != SEND] == want, "targets are the chunk's words and ENDs"
+            assert y.count(SEND) == se and (not se or (y[-1] == SEND and x[-1] == BOS)), "story-end: last, START as input"
+    assert not ({c[0] for c in valid} & {c[0] for c in train}) and len(valid) + len(train) == len(train_chunks), "holdback by story"
+    assert sum(sum(1 for t in c[2] if t != SEND) for c in held) == 25781, "the story-level select tokens"
+    print(f"ST checks passed: {len(train_chunks)} chunks ({len(train)} train, {len(valid)} holdback from {len(hold)} stories), {len(held)} select chunks")
 
 
 def encode(s):

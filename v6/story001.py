@@ -36,7 +36,8 @@ N_TRAIN, MAX_LEN, FIT_STORIES = 100000, 256, 917
 SEL, PROMPT = (1000, 3000), (0, 1000)
 BANDS = (1, 3, 7)
 LOG = {"data": "docs/tables/story001-step1.log", "pairs": "docs/tables/story001-step1.log",
-       "plan": "docs/tables/story001-step3.log", "score": "docs/tables/story001-step3.log"}
+       "plan": "docs/tables/story001-step3.log", "score": "docs/tables/story001-step3.log",
+       "diag": "docs/tables/story001-step3.log"}
 CMD = sys.argv[1] if len(sys.argv) > 1 else ""
 FEMALE = ["girl", "woman", "mom", "mommy", "mother", "princess", "queen", "sister", "grandma", "lady"]
 MALE = ["boy", "man", "dad", "daddy", "father", "prince", "king", "brother", "grandpa"]
@@ -436,8 +437,38 @@ def ratio_boot(a, b, rng, reps=10000):
     (ba, ta), (bb, tb) = a, b
     n = len(ba)
     idx = rng.integers(0, n, size=(reps, n))
-    d = ba[idx].sum(1) / ta[idx].sum(1) - bb[idx].sum(1) / tb[idx].sum(1)
+    with np.errstate(invalid="ignore", divide="ignore"):  # a resample can hold no token of a small group: dropped (amendment 2026-12-01T00:05Z)
+        d = ba[idx].sum(1) / ta[idx].sum(1) - bb[idx].sum(1) / tb[idx].sum(1)
     point = ba.sum() / ta.sum() - bb.sum() / tb.sum()
+    EMPTY.append(int(np.isnan(d).sum()))
+    lo, hi = np.nanpercentile(d, [2.5, 97.5])
+    return float(point), float(lo), float(hi)
+
+
+EMPTY = []
+
+
+def load_tf_any(gen001, name, heads, extra, device):
+    """A TF-ATT checkpoint through GENERATION-001's loader; extra=1 for ST's story-end class."""
+    import torch
+
+    gen001.vocab.extend(["<STORY_END>"] * extra)
+    try:
+        m = gen001.TF(1, heads, "mlp")
+    finally:
+        del gen001.vocab[len(gen001.vocab) - extra:]
+    m.load_state_dict(torch.load(f"{DIR}/{name}.pt", map_location="cpu"), strict=True)
+    return m.to(device).eval()
+
+
+def net_boot(st_g, s_g, st_1, s_1, rng, reps=10000):
+    """(ST - S on a group) - (ST - S at sentence index 1), resampling stories once for all four."""
+    r = lambda p, i: p[0][i].sum(-1) / p[1][i].sum(-1)  # noqa: E731
+    n = len(st_g[0])
+    idx = rng.integers(0, n, size=(reps, n))
+    d = (r(st_g, idx) - r(s_g, idx)) - (r(st_1, idx) - r(s_1, idx))
+    allidx = np.arange(n)
+    point = (r(st_g, allidx) - r(s_g, allidx)) - (r(st_1, allidx) - r(s_1, allidx))
     lo, hi = np.percentile(d, [2.5, 97.5])
     return float(point), float(lo), float(hi)
 
@@ -460,7 +491,7 @@ def score():
     # S: the saved per-token dumps over dev 1000-2999 (each sentence in isolation), sliced to the select stories
     off = np.cumsum([0] + [len(dev[i]) + 1 for i in range(*SEL)])
     take = np.concatenate([np.arange(off[i - SEL[0]], off[i - SEL[0] + 1]) for i in sel_lines])
-    bits = {}
+    bits, gate0a = {}, {}
     for fam, (stem, heads) in TF.items():
         for seed in SEEDS:
             s_name, st_name = f"{stem}-sel-100000-s{seed}", f"{stem}-story-b{batch}-st{steps}-sel-100000-s{seed}"
@@ -472,9 +503,26 @@ def score():
             st_dump = -np.load(f"{DIR}/{st_name}.tok.npy")
             assert len(st_dump) == len(s_dump) == len(meta["line"]), (len(st_dump), len(s_dump))
             bits[(fam, seed, "S")], bits[(fam, seed, "ST")] = s_dump, st_dump
+            # reading 0a (amendment 2026-11-30T23:39Z): the same ST checkpoint on each story's first sentence,
+            # within its chunk (the saved ST dump) and as an isolated sentence (S execution)
+            stm = load_tf_any(gen001, st_name, heads, 1, gen001.device)
+            firsts = [i for i in sel_lines if meta["sent_index"][meta["line"] == i][0] == 1]
+            iso = np.concatenate(gen001.tf_token_bits(stm, [dev[i] for i in firsts]))
+            within = st_dump[np.isin(meta["line"], firsts)]
+            assert len(iso) == len(within)
+            g0 = {"max": float(np.abs(iso - within).max()), "mean": float(np.abs(iso - within).mean()), "tokens": len(iso), "sentences": len(firsts)}
+            g0["pass"] = g0["max"] <= 1e-4 and g0["mean"] <= 1e-5
+            gate0a[f"{fam}-s{seed}"] = g0
+            log(f"reading 0a {fam} s{seed}: first sentences ({len(firsts)}, {len(iso)} tokens) within the chunk vs alone, same checkpoint: "
+                f"max {g0['max']:.1e}, mean {g0['mean']:.1e} bits: {'PASS' if g0['pass'] else 'FAIL'}")
             log(f"{fam} s{seed}: S {s_dump.mean():.4f} (re-scored alone: max gap {gap:.1e}), ST {st_dump.mean():.4f} bits/token over {len(st_dump)} tokens")
             out.setdefault("per_arm", {})[f"{fam}-s{seed}"] = {"S": float(s_dump.mean()), "ST": float(st_dump.mean()), "S_rescore_max_gap": gap,
                                                               "S_name": s_name, "ST_name": st_name}
+    out["reading_0a"] = gate0a
+    if not all(g["pass"] for g in gate0a.values()):
+        json.dump(out, open(STEP3, "w"), indent=1)
+        log(f"reading 0a FAILED for {[k for k, g in gate0a.items() if not g['pass']]}: no further reading is computed; investigate first")
+        return
     stories = np.unique(meta["story"])
     sidx = np.searchsorted(stories, meta["story"])
     si, cls = meta["sent_index"], meta["cls"]
@@ -515,7 +563,7 @@ def score():
                 a, b = pool("ST"), pool("S")
                 pt, lo, hi = ratio_boot(a, b, rng)
                 key = fam if len(seeds) == 3 else f"{fam}-s{seeds[0]}"
-                res[g][key] = {"S": float(b[0].sum() / b[1].sum()), "ST": float(a[0].sum() / a[1].sum()), "ST-S": pt, "ci95": [lo, hi],
+                res[g][key] = {"S": float(b[0].sum() / b[1].sum()), "ST": float(a[0].sum() / a[1].sum()), "ST-S": pt, "ci95": [lo, hi], "empty_resamples": EMPTY[-1],
                                "counts": bool((lo > 0 or hi < 0) and abs(pt) >= 0.05)}
                 if len(seeds) == 3 or g == "index 1":
                     log(f"{g} ({int(mask.sum())} tokens) {key}: S {res[g][key]['S']:.4f}, ST {res[g][key]['ST']:.4f}, ST - S {pt:+.4f} [{lo:+.4f}, {hi:+.4f}]"
@@ -526,13 +574,109 @@ def score():
             for v in res[g].values():
                 if isinstance(v, dict) and res[g]["tokens"] < 100:
                     v["counts"] = False
-    sanity = {k: abs(v["ST-S"]) <= 0.05 for k, v in res["index 1"].items() if k != "tokens"}
-    res["sanity_index_1_within_0.05"] = sanity
-    log(f"reading 0 (sanity, |ST - S| <= 0.05 at sentence index 1): {'PASS' if all(sanity.values()) else 'FAIL'} {sanity}")
-    out["interim"] = {"label": "INTERIM: transformer readings 0, 1, 3 only; Q-LM arms not yet fitted", "bootstrap": "paired over the 121 stories, 95%, 10,000 resamples, seeds pooled per family",
+    # readings 1 and 3 net of 0b (the index-1 training-regime effect): (ST - S on the group) - (ST - S at index 1)
+    m1 = groups["index 1"]
+    for g, mask in groups.items():
+        if g in ("index 1", "all", "END") or g.startswith("reading 6"):
+            continue
+        res[g]["net_of_0b"] = {}
+        for fam in TF:
+            pool = lambda c, mk: tuple(sum(x) for x in zip(*(per_story(bits[(fam, s, c)], mk) for s in SEEDS)))  # noqa: E731
+            pt, lo, hi = net_boot(pool("ST", mask), pool("S", mask), pool("ST", m1), pool("S", m1), rng)
+            res[g]["net_of_0b"][fam] = {"diff": pt, "ci95": [lo, hi], "counts": bool((lo > 0 or hi < 0) and abs(pt) >= 0.05)}
+            log(f"{g} net of 0b, {fam}: {pt:+.4f} [{lo:+.4f}, {hi:+.4f}]" + (" counts" if res[g]["net_of_0b"][fam]["counts"] else ""))
+    out["interim"] = {"label": "INTERIM: transformer readings 0a, 0b, 1, 3, 6 only; Q-LM arms not yet fitted",
+                      "order": "0a gate first; 0b = 'index 1' ST - S (descriptive); readings 1 and 3 as registered and net of 0b", "bootstrap": "paired over the 121 stories, 95%, 10,000 resamples, seeds pooled per family",
                       "readings": res}
     json.dump(out, open(STEP3, "w"), indent=1)
     log(f"score done ({time.time() - t0:.0f}s)")
+
+
+def diag():
+    """Reading 0 investigation (sentence index 1): causality, the ST model on sentences in isolation,
+    and where in the first sentence the difference sits. CPU, one thread."""
+    import torch
+    import torch.nn.functional as F
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    torch.set_num_threads(1)
+    fam, seed = sys.argv[2], int(sys.argv[3])
+    stem, heads = TF[fam]
+    plan_ = json.load(open(STEP3))["plan"]["ST"]
+    vocab = ["<PAD>", "<S>", "END"] + [w for w in open(f"{DIR}/vocab.txt").read().split() if w != "END"]
+
+    sys.path.insert(0, os.path.join(HERE, "v6"))
+    import gen001
+
+    load = lambda name, extra: load_tf_any(gen001, name, heads, extra, "cpu")  # noqa: E731
+
+    st = load(f"{stem}-story-b{plan_['batch']}-st{plan_['steps']}-sel-100000-s{seed}", 1)
+    sm = load(f"{stem}-sel-100000-s{seed}", 0)
+    index = {w: i for i, w in enumerate(vocab)}
+    SEND = len(vocab)
+
+    def cost(m, x, y):
+        with torch.no_grad():
+            lg = m(torch.tensor([x]))[0].double()
+        lg[:, 0] = lg[:, 1] = float("-inf")
+        return (-F.log_softmax(lg, -1).gather(-1, torch.tensor(y)[:, None])[:, 0] / math.log(2)).numpy()
+
+    dev = read(f"{DIR}/dev.txt")
+    chunks = [list(map(int, l.split("\t"))) for l in open(f"{OUT}/select-chunks.tsv").read().splitlines()[1:]]
+    seqs = [st_sequence(dev, c) for c in chunks]
+    enc = lambda ws: [index[w] if w in index else SEND for w in ws]  # noqa: E731
+    # 1. causality: replace everything from a cut point on with random tokens; earlier costs must not move
+    rng = np.random.default_rng(0)
+    worst = 0.0
+    for x, y in seqs[:30]:
+        x, y = enc(x), enc(y)
+        cut = len(x) // 2
+        x2 = x[:cut] + list(rng.integers(3, len(vocab), len(x) - cut))
+        worst = max(worst, float(np.abs(cost(st, x, y)[:cut] - cost(st, x2, y)[:cut]).max()))
+    log(f"diag {fam}-s{seed}: causality: max change in costs before the cut when everything after it is randomised: {worst:.2e} (30 chunks)")
+    # 2. every select sentence alone ([START] + words -> words + END), under ST and S
+    meta = dict(np.load(f"{OUT}/select-tokens.npz"))
+    lines = sorted(set(meta["line"].tolist()))
+    si_line = {int(l): int(k) for l, k in zip(meta["line"], meta["sent_index"])}
+    first_in_chunk = {c[1] for c in chunks}
+    alone = {"ST": {}, "S": {}}
+    for name, m in (("ST", st), ("S", sm)):
+        for l in lines:
+            s_ = dev[l]
+            alone[name][l] = cost(m, enc(["<S>"] + s_), enc(s_ + ["END"]))
+    in_chunk = []
+    for (x, y) in seqs:
+        c_ = cost(st, enc(x), enc(y))
+        in_chunk.append(c_[np.array(y) != "<STORY_END>"])
+    in_chunk = np.concatenate(in_chunk)
+    rows = {}
+    for lab, sel_ in (("index 1", lambda l: si_line[l] == 1), ("index >= 2, first in its chunk", lambda l: si_line[l] >= 2 and l in first_in_chunk),
+                      ("index >= 2", lambda l: si_line[l] >= 2), ("index 2", lambda l: si_line[l] == 2), ("index 6+", lambda l: si_line[l] >= 6)):
+        ls = [l for l in lines if sel_(l)]
+        mask = np.isin(meta["line"], ls)
+        rows[lab] = {"sentences": len(ls), "tokens": int(mask.sum()), "ST in chunk": float(in_chunk[mask].mean()),
+                     "ST alone": float(np.concatenate([alone["ST"][l] for l in ls]).mean()),
+                     "S alone": float(np.concatenate([alone["S"][l] for l in ls]).mean())}
+        log(f"diag {fam}-s{seed}: {lab} ({len(ls)} sentences, {int(mask.sum())} tokens): ST in its chunk {rows[lab]['ST in chunk']:.4f}, "
+            f"ST on the sentence alone {rows[lab]['ST alone']:.4f}, S alone {rows[lab]['S alone']:.4f}")
+    # 3. index-1 cost by position in the sentence; how formulaic story openings are
+    ones = [l for l in lines if si_line[l] == 1]
+    bypos = {p_: (float(np.mean([alone["S"][l][p_] for l in ones if len(alone["S"][l]) > p_])), float(np.mean([alone["ST"][l][p_] for l in ones if len(alone["ST"][l]) > p_])))
+             for p_ in range(8)}
+    log(f"diag {fam}-s{seed}: index 1 by position (S alone, ST alone): " + ", ".join(f"{p_} {a:.2f}/{b:.2f}" for p_, (a, b) in bypos.items()))
+    opens = collections.Counter(" ".join(dev[l][:4]) for l in ones).most_common(3)
+    tr_open = collections.Counter()
+    sents = read(f"{DIR}/train.txt")[:N_TRAIN]
+    sid = [int(l) for l in open(f"{DIR}/train.txt.story")][:N_TRAIN]
+    firsts = [i for i in range(N_TRAIN) if i == 0 or sid[i] != sid[i - 1]]
+    share = lambda idx: sum(1 for i in idx if sents[i][:4] == ["once", "upon", "a", "time"]) / len(idx)  # noqa: E731
+    log(f"diag: select first sentences' commonest openings {opens}; train: 'once upon a time' opens {share(firsts):.1%} of first sentences, "
+        f"{sum(1 for s_ in sents if s_[:4] == ['once', 'upon', 'a', 'time']) / N_TRAIN:.1%} of all sentences")
+    out = json.load(open(STEP3))
+    out.setdefault("diag_reading0", {})[f"{fam}-s{seed}"] = {"causality_max_change": worst, "rows": rows,
+                                                            "index1_by_position_S_ST_alone": bypos, "select_first_sentence_openings": opens,
+                                                            "train_once_upon_a_time_share_first_sentences": share(firsts)}
+    json.dump(out, open(STEP3, "w"), indent=1)
 
 
 if __name__ == "__main__":
@@ -544,5 +688,7 @@ if __name__ == "__main__":
         plan()
     elif CMD == "score":
         score()
+    elif CMD == "diag":
+        diag()
     else:
         sys.exit(__doc__)

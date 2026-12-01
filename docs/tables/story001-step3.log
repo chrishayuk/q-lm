@@ -21,3 +21,240 @@
 2026-11-30T23:33:24Z CPU equivalence retry (head train.py, 400 steps, 1 thread; transformers imported before forcing CPU) start
 2026-11-30T23:34:39Z CPU equivalence (head) end (exit 0)
 2026-11-30T23:34:54Z bit-identity: FAIL on MPS (saved 7.301959468; reruns 7.301976518 modified, 7.301962301 unmodified 0bd48f3, 7.301951897 modified; no run reproduces the saved .tok.npy, max diff 1.3e-3 to 2.0e-3). CPU, 400 steps: modified and unmodified byte-identical. Stopped before any ST run.
+2026-11-30T23:36:11Z ST training (runs/story001/tf_st.sh, six models) start
+2026-11-30T23:36:11Z train TF-ATT-1-s1 ST (STORY=1 BATCH=5, 5891 steps) start
+2026-11-30T23:39:40Z train TF-ATT-1-s1 end (exit 0): bits by sentence index: 1 1.4786, 2 3.9482, 3-5 4.4688, 6+ 4.9276 data-ts/llama-L1-nomlp-H1-story-b5-st5891-sel-100000-s1: held 4.5517 deeper nan deeper-seen nan bits/token; 1157632 parameters; 179 s on mps 
+2026-11-30T23:39:40Z train TF-ATT-1-s2 ST (STORY=1 BATCH=5, 5891 steps) start
+2026-11-30T23:41:42Z diag TF-ATT-1-s1: causality: max change in costs before the cut when everything after it is randomised: 0.00e+00 (30 chunks)
+2026-11-30T23:41:47Z diag TF-ATT-1-s1: index 1 (121 sentences, 1678 tokens): ST in its chunk 1.4786, ST on the sentence alone 1.4786, S alone 1.6063
+2026-11-30T23:41:47Z diag TF-ATT-1-s1: index >= 2, first in its chunk (24 sentences, 278 tokens): ST in its chunk 5.7192, ST on the sentence alone 5.7192, S alone 4.6308
+2026-11-30T23:41:47Z diag TF-ATT-1-s1: index >= 2 (1872 sentences, 24103 tokens): ST in its chunk 4.7657, ST on the sentence alone 5.6430, S alone 4.6739
+2026-11-30T23:41:47Z diag TF-ATT-1-s1: index 2 (121 sentences, 1488 tokens): ST in its chunk 3.9482, ST on the sentence alone 5.2021, S alone 4.1994
+2026-11-30T23:41:47Z diag TF-ATT-1-s1: index 6+ (1390 sentences, 17286 tokens): ST in its chunk 4.9276, ST on the sentence alone 5.7913, S alone 4.7984
+2026-11-30T23:41:47Z diag TF-ATT-1-s1: index 1 by position (S alone, ST alone): 0 4.41/1.56, 1 0.56/0.84, 2 0.51/0.71, 3 0.74/0.81, 4 1.32/1.16, 5 0.47/0.58, 6 0.49/0.68, 7 0.68/0.76
+2026-11-30T23:41:47Z diag: select first sentences' commonest openings [('once upon a time', 106), ('anna and ben were', 2), ('tom was a troubled', 1)]; train: 'once upon a time' opens 62.5% of first sentences, 4.2% of all sentences
+2026-11-30T23:43:34Z train TF-ATT-1-s2 end (exit 0): bits by sentence index: 1 1.5267, 2 3.9071, 3-5 4.4333, 6+ 4.9080 data-ts/llama-L1-nomlp-H1-story-b5-st5891-sel-100000-s2: held 4.5320 deeper nan deeper-seen nan bits/token; 1157632 parameters; 153 s on mps 
+2026-11-30T23:43:34Z train TF-ATT-1-s3 ST (STORY=1 BATCH=5, 5891 steps) start
+2026-11-30T23:48:56Z train TF-ATT-1-s3 end (exit 0): bits by sentence index: 1 1.5373, 2 3.9190, 3-5 4.4626, 6+ 4.9267 data-ts/llama-L1-nomlp-H1-story-b5-st5891-sel-100000-s3: held 4.5520 deeper nan deeper-seen nan bits/token; 1157632 parameters; 223 s on mps 
+2026-11-30T23:48:56Z train TF-ATT-4-s1 ST (STORY=1 BATCH=5, 5891 steps) start
+2026-11-30T23:53:18Z train TF-ATT-4-s1 end (exit 0): bits by sentence index: 1 1.2860, 2 3.5651, 3-5 4.0907, 6+ 4.5704 data-ts/llama-L1-nomlp-story-b5-st5891-sel-100000-s1: held 4.1994 deeper nan deeper-seen nan bits/token; 1157632 parameters; 217 s on mps 
+2026-11-30T23:53:18Z train TF-ATT-4-s2 ST (STORY=1 BATCH=5, 5891 steps) start
+2026-11-30T23:58:14Z train TF-ATT-4-s2 end (exit 0): bits by sentence index: 1 1.2596, 2 3.4847, 3-5 4.0615, 6+ 4.5357 data-ts/llama-L1-nomlp-story-b5-st5891-sel-100000-s2: held 4.1638 deeper nan deeper-seen nan bits/token; 1157632 parameters; 240 s on mps 
+2026-11-30T23:58:14Z train TF-ATT-4-s3 ST (STORY=1 BATCH=5, 5891 steps) start
+2026-12-01T00:03:05Z train TF-ATT-4-s3 end (exit 0): bits by sentence index: 1 1.2635, 2 3.4982, 3-5 4.0520, 6+ 4.5246 data-ts/llama-L1-nomlp-story-b5-st5891-sel-100000-s3: held 4.1554 deeper nan deeper-seen nan bits/token; 1157632 parameters; 249 s on mps 
+2026-12-01T00:03:05Z ST training end
+2026-12-01T00:03:12Z === STORY-CONTEXT-001 step 3 score: S and ST transformers on the story-level select tokens (INTERIM: readings 0, 1, 3)
+2026-12-01T00:03:23Z reading 0a TF-ATT-1 s1: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:03:23Z TF-ATT-1 s1: S 4.4742 (re-scored alone: max gap 0.0e+00), ST 4.5517 bits/token over 25781 tokens
+2026-12-01T00:03:31Z reading 0a TF-ATT-1 s2: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:03:31Z TF-ATT-1 s2: S 4.4961 (re-scored alone: max gap 0.0e+00), ST 4.5320 bits/token over 25781 tokens
+2026-12-01T00:03:38Z reading 0a TF-ATT-1 s3: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:03:38Z TF-ATT-1 s3: S 4.4458 (re-scored alone: max gap 0.0e+00), ST 4.5520 bits/token over 25781 tokens
+2026-12-01T00:03:46Z reading 0a TF-ATT-4 s1: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:03:46Z TF-ATT-4 s1: S 4.1850 (re-scored alone: max gap 0.0e+00), ST 4.1994 bits/token over 25781 tokens
+2026-12-01T00:03:54Z reading 0a TF-ATT-4 s2: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:03:54Z TF-ATT-4 s2: S 4.1807 (re-scored alone: max gap 0.0e+00), ST 4.1638 bits/token over 25781 tokens
+2026-12-01T00:04:02Z reading 0a TF-ATT-4 s3: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:04:02Z TF-ATT-4 s3: S 4.1652 (re-scored alone: max gap 0.0e+00), ST 4.1554 bits/token over 25781 tokens
+2026-12-01T00:04:02Z name lexicon's flagged 'the': {'name tokens': 1808, "of which 'the'": 888}
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-1: S 1.6034, ST 1.5142, ST - S -0.0892 [-0.1326, -0.0389] counts
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-1-s1: S 1.6063, ST 1.4786, ST - S -0.1277 [-0.1679, -0.0821] counts
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-1-s2: S 1.6124, ST 1.5267, ST - S -0.0858 [-0.1364, -0.0294] counts
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-1-s3: S 1.5914, ST 1.5373, ST - S -0.0541 [-0.1152, +0.0132]
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-4: S 1.4750, ST 1.2697, ST - S -0.2053 [-0.2310, -0.1782] counts
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-4-s1: S 1.4823, ST 1.2860, ST - S -0.1963 [-0.2319, -0.1580] counts
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-4-s2: S 1.4885, ST 1.2596, ST - S -0.2288 [-0.2576, -0.2008] counts
+2026-12-01T00:04:02Z index 1 (1678 tokens) TF-ATT-4-s3: S 1.4542, ST 1.2635, ST - S -0.1908 [-0.2207, -0.1589] counts
+2026-12-01T00:04:02Z index >= 2 (24103 tokens) TF-ATT-1: S 4.6718, ST 4.7563, ST - S +0.0845 [+0.0562, +0.1120] counts
+2026-12-01T00:04:03Z index >= 2 (24103 tokens) TF-ATT-4: S 4.3651, ST 4.3750, ST - S +0.0099 [-0.0213, +0.0382]
+2026-12-01T00:04:03Z index 2 (1488 tokens) TF-ATT-1: S 4.1963, ST 3.9247, ST - S -0.2715 [-0.3516, -0.1917] counts
+2026-12-01T00:04:03Z index 2 (1488 tokens) TF-ATT-4: S 3.8410, ST 3.5160, ST - S -0.3250 [-0.3960, -0.2560] counts
+2026-12-01T00:04:03Z index 3-5 (5329 tokens) TF-ATT-1: S 4.4034, ST 4.4549, ST - S +0.0515 [+0.0146, +0.0879] counts
+2026-12-01T00:04:03Z index 3-5 (5329 tokens) TF-ATT-4: S 4.0898, ST 4.0680, ST - S -0.0217 [-0.0602, +0.0140]
+2026-12-01T00:04:03Z index 6+ (17286 tokens) TF-ATT-1: S 4.7954, ST 4.9208, ST - S +0.1253 [+0.0949, +0.1556] counts
+2026-12-01T00:04:03Z index 6+ (17286 tokens) TF-ATT-4: S 4.4950, ST 4.5436, ST - S +0.0485 [+0.0118, +0.0836]
+2026-12-01T00:04:03Z (a) same sentence (1511 tokens) TF-ATT-1: S 3.1740, ST 3.0504, ST - S -0.1236 [-0.2273, -0.0293] counts
+2026-12-01T00:04:03Z (a) same sentence (1511 tokens) TF-ATT-4: S 2.6565, ST 2.6937, ST - S +0.0373 [-0.0220, +0.0967]
+2026-12-01T00:04:04Z (b) earlier sentence only (10943 tokens) TF-ATT-1: S 4.0918, ST 3.9459, ST - S -0.1459 [-0.1915, -0.0971] counts
+2026-12-01T00:04:04Z (b) earlier sentence only (10943 tokens) TF-ATT-4: S 3.8622, ST 3.6061, ST - S -0.2561 [-0.2972, -0.2150] counts
+2026-12-01T00:04:04Z (c) new (11334 tokens) TF-ATT-1: S 5.7739, ST 6.0946, ST - S +0.3207 [+0.2785, +0.3609] counts
+2026-12-01T00:04:04Z (c) new (11334 tokens) TF-ATT-4: S 5.3947, ST 5.6222, ST - S +0.2275 [+0.1887, +0.2668] counts
+2026-12-01T00:04:04Z (b) at index >= 2 (10943 tokens) TF-ATT-1: S 4.0918, ST 3.9459, ST - S -0.1459 [-0.1913, -0.0975] counts
+2026-12-01T00:04:04Z (b) at index >= 2 (10943 tokens) TF-ATT-4: S 3.8622, ST 3.6061, ST - S -0.2561 [-0.2976, -0.2154] counts
+2026-12-01T00:04:04Z END (1993 tokens) TF-ATT-1: S 0.1409, ST 0.1584, ST - S +0.0175 [+0.0028, +0.0332]
+2026-12-01T00:04:04Z END (1993 tokens) TF-ATT-4: S 0.1328, ST 0.1644, ST - S +0.0316 [+0.0192, +0.0450]
+2026-12-01T00:04:04Z names, in an earlier sentence (1468 tokens) TF-ATT-1: S 4.7205, ST 3.8109, ST - S -0.9096 [-1.1210, -0.7170] counts
+2026-12-01T00:04:05Z names, in an earlier sentence (1468 tokens) TF-ATT-4: S 4.5896, ST 3.5129, ST - S -1.0767 [-1.2930, -0.8826] counts
+2026-12-01T00:04:05Z names, first mention (325 tokens) TF-ATT-1: S 3.7528, ST 4.0613, ST - S +0.3084 [+0.1558, +0.4495] counts
+2026-12-01T00:04:05Z names, first mention (325 tokens) TF-ATT-4: S 3.3020, ST 3.6683, ST - S +0.3663 [+0.2386, +0.4860] counts
+2026-12-01T00:04:05Z all (25781 tokens) TF-ATT-1: S 4.4720, ST 4.5452, ST - S +0.0732 [+0.0451, +0.1007] counts
+2026-12-01T00:04:05Z all (25781 tokens) TF-ATT-4: S 4.1770, ST 4.1729, ST - S -0.0041 [-0.0327, +0.0226]
+2026-12-01T00:04:05Z names, in an earlier sentence (with 'the') (1468 tokens) TF-ATT-1: S 4.7205, ST 3.8109, ST - S -0.9096 [-1.1248, -0.7206] counts
+2026-12-01T00:04:05Z names, in an earlier sentence (with 'the') (1468 tokens) TF-ATT-4: S 4.5896, ST 3.5129, ST - S -1.0767 [-1.2930, -0.8819] counts
+2026-12-01T00:04:05Z names, first mention (with 'the') (325 tokens) TF-ATT-1: S 3.7528, ST 4.0613, ST - S +0.3084 [+0.1549, +0.4488] counts
+2026-12-01T00:04:05Z names, first mention (with 'the') (325 tokens) TF-ATT-4: S 3.3020, ST 3.6683, ST - S +0.3663 [+0.2393, +0.4865] counts
+2026-12-01T00:04:05Z reading 6 k=0 (with 'the') (208 tokens) TF-ATT-1: S 2.9008, ST 2.7329, ST - S -0.1680 [-0.3474, +0.0061]
+2026-12-01T00:04:06Z reading 6 k=0 (with 'the') (208 tokens) TF-ATT-4: S 2.7081, ST 2.5519, ST - S -0.1562 [-0.3378, +0.0175]
+2026-12-01T00:04:06Z reading 6 k=1 (with 'the') (584 tokens) TF-ATT-1: S 4.7756, ST 3.5311, ST - S -1.2445 [-1.5554, -0.9563] counts
+2026-12-01T00:04:06Z reading 6 k=1 (with 'the') (584 tokens) TF-ATT-4: S 4.6970, ST 3.2974, ST - S -1.3996 [-1.7131, -1.0983] counts
+2026-12-01T00:04:06Z reading 6 k=2 (with 'the') (323 tokens) TF-ATT-1: S 5.1998, ST 4.0024, ST - S -1.1975 [-1.4686, -0.9515] counts
+2026-12-01T00:04:06Z reading 6 k=2 (with 'the') (323 tokens) TF-ATT-4: S 5.1734, ST 3.7183, ST - S -1.4551 [-1.7195, -1.2013] counts
+2026-12-01T00:04:06Z reading 6 k=3-4 (with 'the') (221 tokens) TF-ATT-1: S 4.9489, ST 4.2192, ST - S -0.7297 [-1.0643, -0.3997] counts
+2026-12-01T00:04:06Z reading 6 k=3-4 (with 'the') (221 tokens) TF-ATT-4: S 4.8553, ST 3.8692, ST - S -0.9861 [-1.2401, -0.7411] counts
+2026-12-01T00:04:06Z reading 6 k=5-9 (with 'the') (120 tokens) TF-ATT-1: S 5.2068, ST 5.0129, ST - S -0.1939 [-0.3718, +0.0457]
+2026-12-01T00:04:06Z reading 6 k=5-9 (with 'the') (120 tokens) TF-ATT-4: S 4.7952, ST 4.4055, ST - S -0.3897 [-0.6940, -0.0647] counts
+2026-12-01T00:04:07Z reading 6 k=10+ (with 'the') (27 tokens) TF-ATT-1: S 6.2028, ST 6.2787, ST - S +0.0759 [-0.5171, +0.8358]
+2026-12-01T00:04:07Z reading 6 k=10+ (with 'the') (27 tokens) TF-ATT-4: S 5.2470, ST 5.4656, ST - S +0.2186 [-0.2113, +0.7795]
+2026-12-01T00:04:07Z names, in an earlier sentence (without 'the') (735 tokens) TF-ATT-1: S 6.8698, ST 4.8636, ST - S -2.0062 [-2.3657, -1.6729] counts
+2026-12-01T00:04:07Z names, in an earlier sentence (without 'the') (735 tokens) TF-ATT-4: S 6.6570, ST 4.3471, ST - S -2.3099 [-2.6317, -1.9918] counts
+2026-12-01T00:04:07Z names, first mention (without 'the') (185 tokens) TF-ATT-1: S 5.1616, ST 5.2641, ST - S +0.1026 [-0.1588, +0.3418]
+2026-12-01T00:04:07Z names, first mention (without 'the') (185 tokens) TF-ATT-4: S 4.3974, ST 4.6179, ST - S +0.2206 [+0.0110, +0.4100] counts
+2026-12-01T00:04:07Z reading 6 k=0 (without 'the') (21 tokens) TF-ATT-1: S 7.1026, ST 4.8681, ST - S -2.2345 [-3.0190, -1.4559] counts
+2026-12-01T00:04:07Z reading 6 k=0 (without 'the') (21 tokens) TF-ATT-4: S 6.9383, ST 4.7329, ST - S -2.2054 [-2.9418, -1.3966] counts
+2026-12-01T00:04:07Z reading 6 k=1 (without 'the') (283 tokens) TF-ATT-1: S 7.1179, ST 4.4109, ST - S -2.7070 [-3.1251, -2.2878] counts
+2026-12-01T00:04:07Z reading 6 k=1 (without 'the') (283 tokens) TF-ATT-4: S 6.9942, ST 3.9979, ST - S -2.9963 [-3.3763, -2.6120] counts
+2026-12-01T00:04:08Z reading 6 k=2 (without 'the') (196 tokens) TF-ATT-1: S 6.8041, ST 4.7159, ST - S -2.0882 [-2.4181, -1.7665] counts
+2026-12-01T00:04:08Z reading 6 k=2 (without 'the') (196 tokens) TF-ATT-4: S 6.7291, ST 4.2568, ST - S -2.4723 [-2.7628, -2.1995] counts
+2026-12-01T00:04:08Z reading 6 k=3-4 (without 'the') (133 tokens) TF-ATT-1: S 6.4739, ST 4.8287, ST - S -1.6452 [-2.0076, -1.3103] counts
+2026-12-01T00:04:08Z reading 6 k=3-4 (without 'the') (133 tokens) TF-ATT-4: S 6.2508, ST 4.2501, ST - S -2.0007 [-2.3242, -1.6975] counts
+2026-12-01T00:04:08Z reading 6 k=5-9 (without 'the') (78 tokens) TF-ATT-1: S 6.8137, ST 6.3888, ST - S -0.4249 [-0.6907, -0.1098] counts
+2026-12-01T00:04:08Z reading 6 k=5-9 (without 'the') (78 tokens) TF-ATT-4: S 6.2019, ST 5.4846, ST - S -0.7173 [-1.1668, -0.2880] counts
+2026-12-01T00:04:08Z reading 6 k=10+ (without 'the') (24 tokens) TF-ATT-1: S 6.6538, ST 6.6406, ST - S -0.0132 [-0.6296, +0.7130]
+2026-12-01T00:04:08Z reading 6 k=10+ (without 'the') (24 tokens) TF-ATT-4: S 5.5758, ST 5.7045, ST - S +0.1287 [+nan, +nan]
+2026-12-01T00:04:08Z index >= 2 net of 0b, TF-ATT-1: +0.1737 [+0.1245, +0.2187] counts
+2026-12-01T00:04:08Z index >= 2 net of 0b, TF-ATT-4: +0.2152 [+0.1697, +0.2573] counts
+2026-12-01T00:04:08Z index 2 net of 0b, TF-ATT-1: -0.1823 [-0.2619, -0.1048] counts
+2026-12-01T00:04:09Z index 2 net of 0b, TF-ATT-4: -0.1197 [-0.1890, -0.0519] counts
+2026-12-01T00:04:09Z index 3-5 net of 0b, TF-ATT-1: +0.1407 [+0.0791, +0.1980] counts
+2026-12-01T00:04:09Z index 3-5 net of 0b, TF-ATT-4: +0.1836 [+0.1364, +0.2287] counts
+2026-12-01T00:04:09Z index 6+ net of 0b, TF-ATT-1: +0.2145 [+0.1576, +0.2677] counts
+2026-12-01T00:04:09Z index 6+ net of 0b, TF-ATT-4: +0.2538 [+0.2003, +0.3030] counts
+2026-12-01T00:04:09Z (a) same sentence net of 0b, TF-ATT-1: -0.0344 [-0.1524, +0.0723]
+2026-12-01T00:04:09Z (a) same sentence net of 0b, TF-ATT-4: +0.2426 [+0.1773, +0.3092] counts
+2026-12-01T00:04:09Z (b) earlier sentence only net of 0b, TF-ATT-1: -0.0567 [-0.1157, +0.0022]
+2026-12-01T00:04:09Z (b) earlier sentence only net of 0b, TF-ATT-4: -0.0508 [-0.1053, +0.0017]
+2026-12-01T00:04:09Z (c) new net of 0b, TF-ATT-1: +0.4099 [+0.3749, +0.4439] counts
+2026-12-01T00:04:09Z (c) new net of 0b, TF-ATT-4: +0.4328 [+0.3896, +0.4723] counts
+2026-12-01T00:04:09Z (b) at index >= 2 net of 0b, TF-ATT-1: -0.0567 [-0.1170, +0.0028]
+2026-12-01T00:04:09Z (b) at index >= 2 net of 0b, TF-ATT-4: -0.0508 [-0.1053, +0.0032]
+2026-12-01T00:04:09Z names, in an earlier sentence net of 0b, TF-ATT-1: -0.8204 [-1.0118, -0.6556] counts
+2026-12-01T00:04:09Z names, in an earlier sentence net of 0b, TF-ATT-4: -0.8714 [-1.0794, -0.6907] counts
+2026-12-01T00:04:09Z names, first mention net of 0b, TF-ATT-1: +0.3976 [+0.2686, +0.5176] counts
+2026-12-01T00:04:09Z names, first mention net of 0b, TF-ATT-4: +0.5716 [+0.4566, +0.6798] counts
+2026-12-01T00:04:09Z names, in an earlier sentence (with 'the') net of 0b, TF-ATT-1: -0.8204 [-1.0091, -0.6483] counts
+2026-12-01T00:04:09Z names, in an earlier sentence (with 'the') net of 0b, TF-ATT-4: -0.8714 [-1.0852, -0.6885] counts
+2026-12-01T00:04:09Z names, first mention (with 'the') net of 0b, TF-ATT-1: +0.3976 [+0.2669, +0.5164] counts
+2026-12-01T00:04:09Z names, first mention (with 'the') net of 0b, TF-ATT-4: +0.5716 [+0.4585, +0.6841] counts
+2026-12-01T00:04:09Z names, in an earlier sentence (without 'the') net of 0b, TF-ATT-1: -1.9170 [-2.2420, -1.6133] counts
+2026-12-01T00:04:09Z names, in an earlier sentence (without 'the') net of 0b, TF-ATT-4: -2.1046 [-2.4210, -1.8041] counts
+2026-12-01T00:04:10Z names, first mention (without 'the') net of 0b, TF-ATT-1: +0.1918 [-0.0393, +0.3999]
+2026-12-01T00:04:10Z names, first mention (without 'the') net of 0b, TF-ATT-4: +0.4259 [+0.2333, +0.6047] counts
+2026-12-01T00:04:10Z score done (57s)
+2026-12-01T00:04:33Z amendment: ratio_boot gave a NaN interval for reading 6 k=10+ (without 'the'), TF-ATT-4 (24 tokens; resamples with no token); resamples without tokens are now dropped and counted; rerun of score (same RNG draws, no other number changes)
+2026-12-01T00:04:35Z === STORY-CONTEXT-001 step 3 score: S and ST transformers on the story-level select tokens (INTERIM: readings 0, 1, 3)
+2026-12-01T00:04:49Z reading 0a TF-ATT-1 s1: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:04:49Z TF-ATT-1 s1: S 4.4742 (re-scored alone: max gap 0.0e+00), ST 4.5517 bits/token over 25781 tokens
+2026-12-01T00:04:58Z reading 0a TF-ATT-1 s2: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:04:58Z TF-ATT-1 s2: S 4.4961 (re-scored alone: max gap 0.0e+00), ST 4.5320 bits/token over 25781 tokens
+2026-12-01T00:05:07Z reading 0a TF-ATT-1 s3: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:05:07Z TF-ATT-1 s3: S 4.4458 (re-scored alone: max gap 0.0e+00), ST 4.5520 bits/token over 25781 tokens
+2026-12-01T00:05:15Z reading 0a TF-ATT-4 s1: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:05:15Z TF-ATT-4 s1: S 4.1850 (re-scored alone: max gap 0.0e+00), ST 4.1994 bits/token over 25781 tokens
+2026-12-01T00:05:24Z reading 0a TF-ATT-4 s2: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:05:24Z TF-ATT-4 s2: S 4.1807 (re-scored alone: max gap 0.0e+00), ST 4.1638 bits/token over 25781 tokens
+2026-12-01T00:05:32Z reading 0a TF-ATT-4 s3: first sentences (121, 1678 tokens) within the chunk vs alone, same checkpoint: max 0.0e+00, mean 0.0e+00 bits: PASS
+2026-12-01T00:05:32Z TF-ATT-4 s3: S 4.1652 (re-scored alone: max gap 0.0e+00), ST 4.1554 bits/token over 25781 tokens
+2026-12-01T00:05:32Z name lexicon's flagged 'the': {'name tokens': 1808, "of which 'the'": 888}
+2026-12-01T00:05:32Z index 1 (1678 tokens) TF-ATT-1: S 1.6034, ST 1.5142, ST - S -0.0892 [-0.1326, -0.0389] counts
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-1-s1: S 1.6063, ST 1.4786, ST - S -0.1277 [-0.1679, -0.0821] counts
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-1-s2: S 1.6124, ST 1.5267, ST - S -0.0858 [-0.1364, -0.0294] counts
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-1-s3: S 1.5914, ST 1.5373, ST - S -0.0541 [-0.1152, +0.0132]
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-4: S 1.4750, ST 1.2697, ST - S -0.2053 [-0.2310, -0.1782] counts
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-4-s1: S 1.4823, ST 1.2860, ST - S -0.1963 [-0.2319, -0.1580] counts
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-4-s2: S 1.4885, ST 1.2596, ST - S -0.2288 [-0.2576, -0.2008] counts
+2026-12-01T00:05:33Z index 1 (1678 tokens) TF-ATT-4-s3: S 1.4542, ST 1.2635, ST - S -0.1908 [-0.2207, -0.1589] counts
+2026-12-01T00:05:33Z index >= 2 (24103 tokens) TF-ATT-1: S 4.6718, ST 4.7563, ST - S +0.0845 [+0.0562, +0.1120] counts
+2026-12-01T00:05:33Z index >= 2 (24103 tokens) TF-ATT-4: S 4.3651, ST 4.3750, ST - S +0.0099 [-0.0213, +0.0382]
+2026-12-01T00:05:33Z index 2 (1488 tokens) TF-ATT-1: S 4.1963, ST 3.9247, ST - S -0.2715 [-0.3516, -0.1917] counts
+2026-12-01T00:05:33Z index 2 (1488 tokens) TF-ATT-4: S 3.8410, ST 3.5160, ST - S -0.3250 [-0.3960, -0.2560] counts
+2026-12-01T00:05:33Z index 3-5 (5329 tokens) TF-ATT-1: S 4.4034, ST 4.4549, ST - S +0.0515 [+0.0146, +0.0879] counts
+2026-12-01T00:05:33Z index 3-5 (5329 tokens) TF-ATT-4: S 4.0898, ST 4.0680, ST - S -0.0217 [-0.0602, +0.0140]
+2026-12-01T00:05:33Z index 6+ (17286 tokens) TF-ATT-1: S 4.7954, ST 4.9208, ST - S +0.1253 [+0.0949, +0.1556] counts
+2026-12-01T00:05:33Z index 6+ (17286 tokens) TF-ATT-4: S 4.4950, ST 4.5436, ST - S +0.0485 [+0.0118, +0.0836]
+2026-12-01T00:05:33Z (a) same sentence (1511 tokens) TF-ATT-1: S 3.1740, ST 3.0504, ST - S -0.1236 [-0.2273, -0.0293] counts
+2026-12-01T00:05:33Z (a) same sentence (1511 tokens) TF-ATT-4: S 2.6565, ST 2.6937, ST - S +0.0373 [-0.0220, +0.0967]
+2026-12-01T00:05:34Z (b) earlier sentence only (10943 tokens) TF-ATT-1: S 4.0918, ST 3.9459, ST - S -0.1459 [-0.1915, -0.0971] counts
+2026-12-01T00:05:34Z (b) earlier sentence only (10943 tokens) TF-ATT-4: S 3.8622, ST 3.6061, ST - S -0.2561 [-0.2972, -0.2150] counts
+2026-12-01T00:05:34Z (c) new (11334 tokens) TF-ATT-1: S 5.7739, ST 6.0946, ST - S +0.3207 [+0.2785, +0.3609] counts
+2026-12-01T00:05:34Z (c) new (11334 tokens) TF-ATT-4: S 5.3947, ST 5.6222, ST - S +0.2275 [+0.1887, +0.2668] counts
+2026-12-01T00:05:34Z (b) at index >= 2 (10943 tokens) TF-ATT-1: S 4.0918, ST 3.9459, ST - S -0.1459 [-0.1913, -0.0975] counts
+2026-12-01T00:05:34Z (b) at index >= 2 (10943 tokens) TF-ATT-4: S 3.8622, ST 3.6061, ST - S -0.2561 [-0.2976, -0.2154] counts
+2026-12-01T00:05:34Z END (1993 tokens) TF-ATT-1: S 0.1409, ST 0.1584, ST - S +0.0175 [+0.0028, +0.0332]
+2026-12-01T00:05:34Z END (1993 tokens) TF-ATT-4: S 0.1328, ST 0.1644, ST - S +0.0316 [+0.0192, +0.0450]
+2026-12-01T00:05:34Z names, in an earlier sentence (1468 tokens) TF-ATT-1: S 4.7205, ST 3.8109, ST - S -0.9096 [-1.1210, -0.7170] counts
+2026-12-01T00:05:34Z names, in an earlier sentence (1468 tokens) TF-ATT-4: S 4.5896, ST 3.5129, ST - S -1.0767 [-1.2930, -0.8826] counts
+2026-12-01T00:05:35Z names, first mention (325 tokens) TF-ATT-1: S 3.7528, ST 4.0613, ST - S +0.3084 [+0.1558, +0.4495] counts
+2026-12-01T00:05:35Z names, first mention (325 tokens) TF-ATT-4: S 3.3020, ST 3.6683, ST - S +0.3663 [+0.2386, +0.4860] counts
+2026-12-01T00:05:35Z all (25781 tokens) TF-ATT-1: S 4.4720, ST 4.5452, ST - S +0.0732 [+0.0451, +0.1007] counts
+2026-12-01T00:05:35Z all (25781 tokens) TF-ATT-4: S 4.1770, ST 4.1729, ST - S -0.0041 [-0.0327, +0.0226]
+2026-12-01T00:05:35Z names, in an earlier sentence (with 'the') (1468 tokens) TF-ATT-1: S 4.7205, ST 3.8109, ST - S -0.9096 [-1.1248, -0.7206] counts
+2026-12-01T00:05:35Z names, in an earlier sentence (with 'the') (1468 tokens) TF-ATT-4: S 4.5896, ST 3.5129, ST - S -1.0767 [-1.2930, -0.8819] counts
+2026-12-01T00:05:35Z names, first mention (with 'the') (325 tokens) TF-ATT-1: S 3.7528, ST 4.0613, ST - S +0.3084 [+0.1549, +0.4488] counts
+2026-12-01T00:05:35Z names, first mention (with 'the') (325 tokens) TF-ATT-4: S 3.3020, ST 3.6683, ST - S +0.3663 [+0.2393, +0.4865] counts
+2026-12-01T00:05:35Z reading 6 k=0 (with 'the') (208 tokens) TF-ATT-1: S 2.9008, ST 2.7329, ST - S -0.1680 [-0.3474, +0.0061]
+2026-12-01T00:05:36Z reading 6 k=0 (with 'the') (208 tokens) TF-ATT-4: S 2.7081, ST 2.5519, ST - S -0.1562 [-0.3378, +0.0175]
+2026-12-01T00:05:36Z reading 6 k=1 (with 'the') (584 tokens) TF-ATT-1: S 4.7756, ST 3.5311, ST - S -1.2445 [-1.5554, -0.9563] counts
+2026-12-01T00:05:36Z reading 6 k=1 (with 'the') (584 tokens) TF-ATT-4: S 4.6970, ST 3.2974, ST - S -1.3996 [-1.7131, -1.0983] counts
+2026-12-01T00:05:36Z reading 6 k=2 (with 'the') (323 tokens) TF-ATT-1: S 5.1998, ST 4.0024, ST - S -1.1975 [-1.4686, -0.9515] counts
+2026-12-01T00:05:36Z reading 6 k=2 (with 'the') (323 tokens) TF-ATT-4: S 5.1734, ST 3.7183, ST - S -1.4551 [-1.7195, -1.2013] counts
+2026-12-01T00:05:36Z reading 6 k=3-4 (with 'the') (221 tokens) TF-ATT-1: S 4.9489, ST 4.2192, ST - S -0.7297 [-1.0643, -0.3997] counts
+2026-12-01T00:05:36Z reading 6 k=3-4 (with 'the') (221 tokens) TF-ATT-4: S 4.8553, ST 3.8692, ST - S -0.9861 [-1.2401, -0.7411] counts
+2026-12-01T00:05:36Z reading 6 k=5-9 (with 'the') (120 tokens) TF-ATT-1: S 5.2068, ST 5.0129, ST - S -0.1939 [-0.3718, +0.0457]
+2026-12-01T00:05:37Z reading 6 k=5-9 (with 'the') (120 tokens) TF-ATT-4: S 4.7952, ST 4.4055, ST - S -0.3897 [-0.6940, -0.0647] counts
+2026-12-01T00:05:37Z reading 6 k=10+ (with 'the') (27 tokens) TF-ATT-1: S 6.2028, ST 6.2787, ST - S +0.0759 [-0.5171, +0.8358]
+2026-12-01T00:05:37Z reading 6 k=10+ (with 'the') (27 tokens) TF-ATT-4: S 5.2470, ST 5.4656, ST - S +0.2186 [-0.2113, +0.7795]
+2026-12-01T00:05:37Z names, in an earlier sentence (without 'the') (735 tokens) TF-ATT-1: S 6.8698, ST 4.8636, ST - S -2.0062 [-2.3657, -1.6729] counts
+2026-12-01T00:05:37Z names, in an earlier sentence (without 'the') (735 tokens) TF-ATT-4: S 6.6570, ST 4.3471, ST - S -2.3099 [-2.6317, -1.9918] counts
+2026-12-01T00:05:37Z names, first mention (without 'the') (185 tokens) TF-ATT-1: S 5.1616, ST 5.2641, ST - S +0.1026 [-0.1588, +0.3418]
+2026-12-01T00:05:37Z names, first mention (without 'the') (185 tokens) TF-ATT-4: S 4.3974, ST 4.6179, ST - S +0.2206 [+0.0110, +0.4100] counts
+2026-12-01T00:05:37Z reading 6 k=0 (without 'the') (21 tokens) TF-ATT-1: S 7.1026, ST 4.8681, ST - S -2.2345 [-3.0190, -1.4559] counts
+2026-12-01T00:05:37Z reading 6 k=0 (without 'the') (21 tokens) TF-ATT-4: S 6.9383, ST 4.7329, ST - S -2.2054 [-2.9418, -1.3966] counts
+2026-12-01T00:05:38Z reading 6 k=1 (without 'the') (283 tokens) TF-ATT-1: S 7.1179, ST 4.4109, ST - S -2.7070 [-3.1251, -2.2878] counts
+2026-12-01T00:05:38Z reading 6 k=1 (without 'the') (283 tokens) TF-ATT-4: S 6.9942, ST 3.9979, ST - S -2.9963 [-3.3763, -2.6120] counts
+2026-12-01T00:05:38Z reading 6 k=2 (without 'the') (196 tokens) TF-ATT-1: S 6.8041, ST 4.7159, ST - S -2.0882 [-2.4181, -1.7665] counts
+2026-12-01T00:05:38Z reading 6 k=2 (without 'the') (196 tokens) TF-ATT-4: S 6.7291, ST 4.2568, ST - S -2.4723 [-2.7628, -2.1995] counts
+2026-12-01T00:05:38Z reading 6 k=3-4 (without 'the') (133 tokens) TF-ATT-1: S 6.4739, ST 4.8287, ST - S -1.6452 [-2.0076, -1.3103] counts
+2026-12-01T00:05:38Z reading 6 k=3-4 (without 'the') (133 tokens) TF-ATT-4: S 6.2508, ST 4.2501, ST - S -2.0007 [-2.3242, -1.6975] counts
+2026-12-01T00:05:38Z reading 6 k=5-9 (without 'the') (78 tokens) TF-ATT-1: S 6.8137, ST 6.3888, ST - S -0.4249 [-0.6907, -0.1098] counts
+2026-12-01T00:05:38Z reading 6 k=5-9 (without 'the') (78 tokens) TF-ATT-4: S 6.2019, ST 5.4846, ST - S -0.7173 [-1.1668, -0.2880] counts
+2026-12-01T00:05:38Z reading 6 k=10+ (without 'the') (24 tokens) TF-ATT-1: S 6.6538, ST 6.6406, ST - S -0.0132 [-0.6296, +0.7130]
+2026-12-01T00:05:38Z reading 6 k=10+ (without 'the') (24 tokens) TF-ATT-4: S 5.5758, ST 5.7045, ST - S +0.1287 [-0.3388, +0.6717]
+2026-12-01T00:05:39Z index >= 2 net of 0b, TF-ATT-1: +0.1737 [+0.1245, +0.2187] counts
+2026-12-01T00:05:39Z index >= 2 net of 0b, TF-ATT-4: +0.2152 [+0.1697, +0.2573] counts
+2026-12-01T00:05:39Z index 2 net of 0b, TF-ATT-1: -0.1823 [-0.2619, -0.1048] counts
+2026-12-01T00:05:39Z index 2 net of 0b, TF-ATT-4: -0.1197 [-0.1890, -0.0519] counts
+2026-12-01T00:05:39Z index 3-5 net of 0b, TF-ATT-1: +0.1407 [+0.0791, +0.1980] counts
+2026-12-01T00:05:39Z index 3-5 net of 0b, TF-ATT-4: +0.1836 [+0.1364, +0.2287] counts
+2026-12-01T00:05:39Z index 6+ net of 0b, TF-ATT-1: +0.2145 [+0.1576, +0.2677] counts
+2026-12-01T00:05:39Z index 6+ net of 0b, TF-ATT-4: +0.2538 [+0.2003, +0.3030] counts
+2026-12-01T00:05:39Z (a) same sentence net of 0b, TF-ATT-1: -0.0344 [-0.1524, +0.0723]
+2026-12-01T00:05:39Z (a) same sentence net of 0b, TF-ATT-4: +0.2426 [+0.1773, +0.3092] counts
+2026-12-01T00:05:39Z (b) earlier sentence only net of 0b, TF-ATT-1: -0.0567 [-0.1157, +0.0022]
+2026-12-01T00:05:39Z (b) earlier sentence only net of 0b, TF-ATT-4: -0.0508 [-0.1053, +0.0017]
+2026-12-01T00:05:39Z (c) new net of 0b, TF-ATT-1: +0.4099 [+0.3749, +0.4439] counts
+2026-12-01T00:05:39Z (c) new net of 0b, TF-ATT-4: +0.4328 [+0.3896, +0.4723] counts
+2026-12-01T00:05:39Z (b) at index >= 2 net of 0b, TF-ATT-1: -0.0567 [-0.1170, +0.0028]
+2026-12-01T00:05:39Z (b) at index >= 2 net of 0b, TF-ATT-4: -0.0508 [-0.1053, +0.0032]
+2026-12-01T00:05:39Z names, in an earlier sentence net of 0b, TF-ATT-1: -0.8204 [-1.0118, -0.6556] counts
+2026-12-01T00:05:39Z names, in an earlier sentence net of 0b, TF-ATT-4: -0.8714 [-1.0794, -0.6907] counts
+2026-12-01T00:05:39Z names, first mention net of 0b, TF-ATT-1: +0.3976 [+0.2686, +0.5176] counts
+2026-12-01T00:05:39Z names, first mention net of 0b, TF-ATT-4: +0.5716 [+0.4566, +0.6798] counts
+2026-12-01T00:05:39Z names, in an earlier sentence (with 'the') net of 0b, TF-ATT-1: -0.8204 [-1.0091, -0.6483] counts
+2026-12-01T00:05:39Z names, in an earlier sentence (with 'the') net of 0b, TF-ATT-4: -0.8714 [-1.0852, -0.6885] counts
+2026-12-01T00:05:39Z names, first mention (with 'the') net of 0b, TF-ATT-1: +0.3976 [+0.2669, +0.5164] counts
+2026-12-01T00:05:39Z names, first mention (with 'the') net of 0b, TF-ATT-4: +0.5716 [+0.4585, +0.6841] counts
+2026-12-01T00:05:39Z names, in an earlier sentence (without 'the') net of 0b, TF-ATT-1: -1.9170 [-2.2420, -1.6133] counts
+2026-12-01T00:05:40Z names, in an earlier sentence (without 'the') net of 0b, TF-ATT-4: -2.1046 [-2.4210, -1.8041] counts
+2026-12-01T00:05:40Z names, first mention (without 'the') net of 0b, TF-ATT-1: +0.1918 [-0.0393, +0.3999]
+2026-12-01T00:05:40Z names, first mention (without 'the') net of 0b, TF-ATT-4: +0.4259 [+0.2333, +0.6047] counts
+2026-12-01T00:05:40Z score done (65s)
