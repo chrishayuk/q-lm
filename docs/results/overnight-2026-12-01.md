@@ -210,8 +210,10 @@ BC − U by subgroup:
 3. **Tying at 10k and 100k** for recall, measured on name recall (NAME-RECALL) and story context. Its
    effect is on recall, not on the overall mean.
 4. **Read-block penalty:** treat it as a per-N hyperparameter. It helps at 1k and hurts at 3× at 10k.
-5. **Methodology:** with dev 0-999 alone (about 14k tokens), choices worth about 0.01 bits or less don't
-   carry over to select. Twice tonight a small dev gain coincided with a select loss. Future protocols
-   should require select-independent confirmation, or a second selection split, before accepting small
-   gains.
+5. **Methodology** (`v6/explore_devsel.py`, `devsel-1k.json`): across 45 of tonight's 1k configurations, dev
+   0-999 and select differences correlate at r = 0.98, and their signs agree 93% of the time.
+   - Every dev gain of at least 0.015 bits also improved select (11 of 11), at about half the size.
+   - Dev gains under 0.015 carried over only 3 times in 5.
+   - So treat dev gains under about 0.015 as unresolved at 1k, and expect select gains around half the
+     size of the dev gain.
 6. **Engine:** a native kernel for the tied objective with a prior (it can't use the class collapse).

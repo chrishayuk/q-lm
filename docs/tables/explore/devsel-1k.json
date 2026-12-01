@@ -1,0 +1,287 @@
+{
+ "n": 45,
+ "pearson": 0.9798503122723398,
+ "sign_agreement": 0.9333333333333333,
+ "small_dev_gains": {
+  "rule": "0 > d_dev > -0.015",
+  "n": 5,
+  "select_also_better": 3
+ },
+ "large_dev_gains": {
+  "rule": "d_dev <= -0.015",
+  "n": 11,
+  "select_also_better": 11
+ },
+ "points": [
+  {
+   "source": "repr",
+   "config": "R0 lam_r 0e+00",
+   "d_dev": -0.018551624348033258,
+   "d_sel": -0.008826443786992044
+  },
+  {
+   "source": "repr",
+   "config": "R1 lam_r 0e+00",
+   "d_dev": -0.01598488922203334,
+   "d_sel": -0.0065034033202877595
+  },
+  {
+   "source": "repr",
+   "config": "R3 lam_r 1e-02",
+   "d_dev": -0.018112409158848486,
+   "d_sel": -0.007132059545344127
+  },
+  {
+   "source": "repr",
+   "config": "R5 lam_r 1e-02",
+   "d_dev": 0.023938286284831634,
+   "d_sel": 0.04683238596257322
+  },
+  {
+   "source": "repr",
+   "config": "R5 lam_r 1e-03",
+   "d_dev": 0.16877064115941032,
+   "d_sel": 0.1994610984610654
+  },
+  {
+   "source": "repr",
+   "config": "R5 lam_r 1e-01",
+   "d_dev": -0.017485799831823634,
+   "d_sel": -0.005075646323461136
+  },
+  {
+   "source": "repr",
+   "config": "R5u lam_r 1e-01",
+   "d_dev": 0.001270846767121192,
+   "d_sel": 0.004988083064684901
+  },
+  {
+   "source": "repr",
+   "config": "R5u lam_r 1e-02",
+   "d_dev": 0.04046214767070033,
+   "d_sel": 0.05503185262369392
+  },
+  {
+   "source": "repr",
+   "config": "R4 lam_r 1e-01",
+   "d_dev": -0.01916752991959303,
+   "d_sel": -0.005718872334051994
+  },
+  {
+   "source": "repr",
+   "config": "R4 lam_r 1e-02",
+   "d_dev": 0.004301026303511257,
+   "d_sel": 0.037595248224849165
+  },
+  {
+   "source": "attreg",
+   "config": "B lam_M 0e+00 lam_q 1e-02",
+   "d_dev": -0.015051892615058904,
+   "d_sel": -0.008435937274389183
+  },
+  {
+   "source": "attreg",
+   "config": "B lam_M 0e+00 lam_q 1e-03",
+   "d_dev": -0.02007949468654946,
+   "d_sel": -0.010323625243512602
+  },
+  {
+   "source": "attreg",
+   "config": "B lam_M 0e+00 lam_q 1e-04",
+   "d_dev": -0.019801401420584952,
+   "d_sel": -0.009081431783748428
+  },
+  {
+   "source": "attreg",
+   "config": "B lam_M 0e+00 lam_q 1e-05",
+   "d_dev": -0.019931735774459725,
+   "d_sel": -0.009032405907650976
+  },
+  {
+   "source": "attreg",
+   "config": "BC lam_M 1e-02 lam_q 1e-03",
+   "d_dev": -0.019670339676044257,
+   "d_sel": -0.010686503827421312
+  },
+  {
+   "source": "attreg",
+   "config": "BC lam_M 1e-03 lam_q 1e-03",
+   "d_dev": -0.018550963627395944,
+   "d_sel": -0.008826480261409309
+  },
+  {
+   "source": "integrate",
+   "config": "U N1",
+   "d_dev": 0.07280231819720218,
+   "d_sel": 0.09483804414565977
+  },
+  {
+   "source": "integrate",
+   "config": "U N2",
+   "d_dev": -2.8698102782165336e-05,
+   "d_sel": 0.012490336997976748
+  },
+  {
+   "source": "integrate",
+   "config": "U G1",
+   "d_dev": 0.052789658962580255,
+   "d_sel": 0.06941900347662511
+  },
+  {
+   "source": "integrate",
+   "config": "U G2",
+   "d_dev": 0.04957727858682581,
+   "d_sel": 0.06504519570339973
+  },
+  {
+   "source": "integrate",
+   "config": "BC N1",
+   "d_dev": 0.0847541566886818,
+   "d_sel": 0.10653543706102742
+  },
+  {
+   "source": "integrate",
+   "config": "BC N2",
+   "d_dev": 0.004034619173946652,
+   "d_sel": 0.01417253423249143
+  },
+  {
+   "source": "integrate",
+   "config": "BC G1",
+   "d_dev": 0.0714051629879533,
+   "d_sel": 0.08986664466608829
+  },
+  {
+   "source": "integrate",
+   "config": "BC G2",
+   "d_dev": 0.0642410456393927,
+   "d_sel": 0.08271797350277854
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 1e-05 lam_R 3e-05",
+   "d_dev": 0.0029115729054369766,
+   "d_sel": -0.01334981418837522
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 1e-05 lam_R 1e-04",
+   "d_dev": 0.047602771157380985,
+   "d_sel": 0.016660113375092322
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 1e-05 lam_R 3e-04",
+   "d_dev": 0.10243406660215548,
+   "d_sel": 0.06047528520850243
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 1e-05 lam_R 1e-03",
+   "d_dev": 0.15524742570081784,
+   "d_sel": 0.10543171001809704
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 3e-06 lam_R 1e-05",
+   "d_dev": 0.19908584087696912,
+   "d_sel": 0.21840065952936527
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 3e-06 lam_R 3e-05",
+   "d_dev": 0.20442301687796594,
+   "d_sel": 0.20846115400407683
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 3e-06 lam_R 1e-04",
+   "d_dev": 0.24901104997582024,
+   "d_sel": 0.23850329814495907
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 3e-06 lam_R 3e-04",
+   "d_dev": 0.3033213301099096,
+   "d_sel": 0.28193048637875506
+  },
+  {
+   "source": "blockpen",
+   "config": "U lam_C 3e-06 lam_R 1e-03",
+   "d_dev": 0.355634967920496,
+   "d_sel": 0.32658497244186435
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 1e-05 lam_R 3e-05",
+   "d_dev": -0.002214312439822841,
+   "d_sel": -0.02157635363049515
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 1e-05 lam_R 1e-04",
+   "d_dev": 0.044794685793749345,
+   "d_sel": 0.008482937874158658
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 1e-05 lam_R 3e-04",
+   "d_dev": 0.10506400615015288,
+   "d_sel": 0.05626569079277299
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 1e-05 lam_R 1e-03",
+   "d_dev": 0.1657294957054063,
+   "d_sel": 0.1078756994534471
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 3e-06 lam_R 1e-05",
+   "d_dev": 0.2000173074373146,
+   "d_sel": 0.2186099612204231
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 3e-06 lam_R 3e-05",
+   "d_dev": 0.20043152709445877,
+   "d_sel": 0.20097584612215602
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 3e-06 lam_R 1e-04",
+   "d_dev": 0.24675477651104938,
+   "d_sel": 0.23067674720035036
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 3e-06 lam_R 3e-04",
+   "d_dev": 0.30615122414854845,
+   "d_sel": 0.27778746120167774
+  },
+  {
+   "source": "blockpen",
+   "config": "BC lam_C 3e-06 lam_R 1e-03",
+   "d_dev": 0.36619633785543826,
+   "d_sel": 0.3290379342352816
+  },
+  {
+   "source": "shared",
+   "config": "BCcoop SV lam_A 1e-02",
+   "d_dev": -0.01089923857143038,
+   "d_sel": -0.0005060105019492056
+  },
+  {
+   "source": "shared",
+   "config": "U SV lam_A 1e-02",
+   "d_dev": -0.01387354981509148,
+   "d_sel": -0.001847780882432204
+  },
+  {
+   "source": "shared",
+   "config": "U SV lam_A 1e-03",
+   "d_dev": -0.005043001831099403,
+   "d_sel": 0.020111550331216144
+  }
+ ]
+}
