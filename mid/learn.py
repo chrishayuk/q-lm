@@ -1,0 +1,333 @@
+"""QLM-MID-MATH-001 learners: sentence -> operation frame, executed exactly over typed state.
+
+Pipeline for one problem (every arm shares steps 1, 2 and 5; arms differ in 3 and 4):
+  1. typed reader (SUPPLIED primitive): digit strings and the words zero..ten become exact integers
+     (Q slots, numbered by order inside the sentence);
+  2. entity detection (LEARNED): a token is an entity if training programs used it as a variable;
+     an unseen token is an entity if its nearest seen token in base v1's `ein` space is one
+     (base arms only; without the base an unseen token is never an entity);
+  3. abstraction: entities -> E1, E2 by first occurrence in the sentence, quantities -> Q;
+  4. frame selection (LEARNED): abstracted sentence -> frame, a list of steps over slots, e.g.
+     [E1 := sub(E1, Q1); E2 := add(E2, Q1)] for "a gave n o to b";
+  5. execution (SUPPLIED): frames instantiated with the sentence's bindings, applied in order to a
+     dict of exact Fractions; the frame with dst ANS gives the answer.
+
+The composition of sentences is done by step 5, the sequential executor: it is architecture, not
+learned. What the depth and composition tests measure is whether per-sentence frames learned from
+short stories stay correct in longer and unseen combinations.
+
+Arms:
+  oracle      gold frames (checks the executor and the abstraction)
+  nb          counting (naive Bayes over unigrams and bigrams of the abstracted sentence)
+  nb+base     nb, with unseen words replaced by their nearest seen word in base v1 `ein` space,
+              and base entity detection
+  lr          logistic regression over the same features
+  lr+base     lr plus the mean base embedding of the sentence's words, and base entity detection
+  tok         answer-as-token control: the answer string predicted as a class from the story's
+              bag of words (it can only emit answers seen in training)
+"""
+import json, math, os, random, sys, time
+from collections import Counter, defaultdict
+from fractions import Fraction
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from mathstories import parse_num  # noqa: E402
+
+BASE_V1 = os.path.join(ROOT, "ckpt", "day-100k-BC-pen")
+BASE_V1_ID = "a6ebad5b481a1346d3e5baf683a9b7336e5d88302908d293012a20098cfbc2c7"
+
+
+# ------------------------------------------------------------------ base
+class Base:
+    """Read-only view of a frozen base: vocabulary and input embeddings (`ein`) only."""
+
+    def __init__(self, path=BASE_V1, expect=BASE_V1_ID):
+        sys.path.insert(0, os.path.join(ROOT, "v6"))
+        import ckpt  # the pre-training loader; verifies every array's sha256
+        man, arrays, vocab = ckpt.load(path, verify=True)  # verifies the id and every array's sha256
+        assert man["checkpoint_id"] == expect, man["checkpoint_id"]
+        self.id = man["checkpoint_id"]
+        self.idx = {w: i for i, w in enumerate(vocab)}
+        ein = arrays["ein"]
+        self.E = ein / (np.linalg.norm(ein, axis=1, keepdims=True) + 1e-12)
+
+    def has(self, w):
+        return w in self.idx
+
+    def vec(self, w):
+        return self.E[self.idx[w]]
+
+    def nearest(self, w, cands):
+        """Nearest of `cands` (words in the base vocab) to w by cosine; None if w is not in the base."""
+        if w not in self.idx or not cands:
+            return None
+        key = (w, id(cands), len(cands))
+        cache = self.__dict__.setdefault("_nn", {})
+        if key not in cache:
+            mk = (id(cands), len(cands))
+            mats = self.__dict__.setdefault("_mats", {})
+            if mk not in mats:
+                mats[mk] = (cands, np.stack([self.vec(c) for c in cands]))
+            cache[key] = cands[int(np.argmax(mats[mk][1] @ self.vec(w)))]
+        return cache[key]
+
+
+# ------------------------------------------------------------------ problems -> units
+def load(path):
+    return [json.loads(l) for l in open(path)]
+
+
+def unit_qs(units):
+    """Global quantity mention ids per unit, in textual order (the same reader as the generator)."""
+    out, g = [], 0
+    for u in units:
+        ids = []
+        for tok in u.split():
+            if parse_num(tok) is not None:
+                ids.append(g); g += 1
+        out.append(ids)
+    return out
+
+
+def gold_entities(problems):
+    ents = set()
+    for p in problems:
+        for d, op, args in p["program"]:
+            if d not in ("ANS", "_h"):
+                ents.add(d)
+    return ents
+
+
+def abstract(unit, qids, is_ent):
+    """Abstracted tokens, entity slot map (name -> E1..), quantity slot map (global id -> Q1..)."""
+    toks, emap, qmap, qi = [], {}, {}, 0
+    for tok in unit.split():
+        if parse_num(tok) is not None:
+            qmap[qids[qi]] = f"Q{qi + 1}"; qi += 1
+            toks.append("<Q>")
+        elif is_ent(tok):
+            if tok not in emap:
+                emap[tok] = f"E{len(emap) + 1}"
+            toks.append(emap[tok])
+        else:
+            toks.append(tok)
+    return toks, emap, qmap
+
+
+def gold_frames(p, is_ent):
+    """Per-unit gold frame (as a canonical string) and its abstraction, from the program."""
+    qids = unit_qs(p["units"])
+    steps = defaultdict(list)
+    for (d, op, args), u in zip(p["program"], p["step_unit"]):
+        steps[u].append((d, op, args))
+    out = []
+    for u, text in enumerate(p["units"]):
+        toks, emap, qmap = abstract(text, qids[u], is_ent)
+        fr = []
+        for d, op, args in steps.get(u, []):
+            def s(x):
+                t, v = x
+                if t == "q":
+                    return qmap.get(v, "Q?")
+                if t == "k":
+                    return f"K{v}"
+                return emap.get(v, v if v in ("_h",) else "E?")
+            dd = d if d in ("ANS", "_h") else emap.get(d, "E?")
+            fr.append([dd, op, [s(a) for a in args]])
+        out.append((toks, emap, qmap, json.dumps(fr)))
+    return out
+
+
+def execute(frames_bound):
+    """frames_bound: per unit, (frame list, emap, qmap, qvals). Returns (answer or None, envs, error)."""
+    env, envs = {}, []
+    try:
+        for fr, emap, qmap, qvals in frames_bound:
+            inv_e = {v: k for k, v in emap.items()}
+            inv_q = {v: k for k, v in qmap.items()}
+
+            def val(x):
+                if x.startswith("Q"):
+                    return Fraction(qvals[inv_q[x]])
+                if x.startswith("K"):
+                    return Fraction(int(x[1:]))
+                if x == "_h":
+                    return env["_h"]
+                return env[inv_e[x]]
+            for d, op, args in fr:
+                xs = [val(a) for a in args]
+                r = {"copy": lambda: xs[0], "add": lambda: xs[0] + xs[1], "sub": lambda: xs[0] - xs[1],
+                     "mul": lambda: xs[0] * xs[1], "div": lambda: xs[0] / xs[1]}[op]()
+                key = d if d in ("ANS", "_h") else inv_e[d]
+                env[key] = r
+            envs.append({k: v for k, v in env.items() if k not in ("_h",)})
+    except (KeyError, ZeroDivisionError, IndexError) as e:
+        return None, envs, type(e).__name__
+    return env.get("ANS"), envs, None
+
+
+# ------------------------------------------------------------------ features and classifiers
+def feats(toks):
+    f = Counter(toks)
+    f.update(f"{a}|{b}" for a, b in zip(["^"] + toks, toks + ["$"]))
+    return f
+
+
+class NB:
+    def __init__(self, alpha=0.5):
+        self.alpha = alpha
+
+    def fit(self, X, y):
+        self.cls = Counter(y)
+        self.fc = defaultdict(Counter)
+        self.tot = Counter()
+        for f, c in zip(X, y):
+            self.fc[c].update(f); self.tot[c] += sum(f.values())
+        self.vocab = set(k for c in self.fc for k in self.fc[c])
+        return self
+
+    def predict(self, f):
+        best, bs = None, -1e300
+        V = len(self.vocab) + 1
+        n = sum(self.cls.values())
+        for c, k in self.cls.items():
+            s = math.log(k / n)
+            for t, m in f.items():
+                if t in self.vocab:
+                    s += m * math.log((self.fc[c][t] + self.alpha) / (self.tot[c] + self.alpha * V))
+            if s > bs:
+                best, bs = c, s
+        return best
+
+
+class LR:
+    def __init__(self, base=None, C=10.0):
+        self.base, self.C = base, C
+
+    def _x(self, toks_list, fit=False):
+        from scipy.sparse import csr_matrix, hstack
+        rows, cols, vals = [], [], []
+        for i, toks in enumerate(toks_list):
+            for t, m in feats(toks).items():
+                j = self.fidx.get(t)
+                if j is None and fit:
+                    j = self.fidx[t] = len(self.fidx)
+                if j is not None:
+                    rows.append(i); cols.append(j); vals.append(m)
+        X = csr_matrix((vals, (rows, cols)), shape=(len(toks_list), max(1, len(self.fidx))))
+        if self.base is not None:
+            E = np.zeros((len(toks_list), self.base.E.shape[1]))
+            for i, toks in enumerate(toks_list):
+                vs = [self.base.vec(t) for t in toks if self.base.has(t)]
+                if vs:
+                    E[i] = np.mean(vs, axis=0)
+            X = hstack([X, csr_matrix(E)]).tocsr()
+        return X
+
+    def fit(self, toks_list, y):
+        from sklearn.linear_model import LogisticRegression
+        self.fidx = {}
+        X = self._x(toks_list, fit=True)
+        self.const = y[0] if len(set(y)) == 1 else None
+        if self.const is None:
+            self.m = LogisticRegression(C=self.C, max_iter=3000).fit(X, y)
+        return self
+
+    def predict_many(self, toks_list):
+        if self.const is not None:
+            return [self.const] * len(toks_list)
+        X = self._x(toks_list)
+        X = X[:, : self.m.coef_.shape[1]] if X.shape[1] > self.m.coef_.shape[1] else X
+        return list(self.m.predict(X))
+
+
+# ------------------------------------------------------------------ an arm, end to end
+class Arm:
+    def __init__(self, kind, base=None):
+        self.kind, self.base = kind, base
+
+    def fit(self, problems):
+        t0 = time.process_time()
+        self.ents = gold_entities(problems)
+        seen_tokens = Counter(t for p in problems for u in p["units"] for t in u.split())
+        self.seen = set(seen_tokens)
+        self.ent_cands = sorted(w for w in self.ents if self.base and self.base.has(w))
+        self.non_cands = sorted(w for w in self.seen - self.ents
+                                if self.base and self.base.has(w) and parse_num(w) is None)
+        if self.kind == "tok":
+            self.tok = NB(alpha=0.1).fit([Counter(t for u in p["units"] for t in u.split()) for p in problems],
+                                         [p["answer"] for p in problems])
+        else:
+            X, y = [], []
+            for p in problems:
+                for toks, _, _, fr in gold_frames(p, self.is_ent_train):
+                    X.append(toks); y.append(fr)
+            self.train_frames = set(y)
+            self.wcands = sorted(w for w in set(t for x in X for t in x)
+                                 if self.base and self.base.has(w))
+            if self.kind.startswith("nb"):
+                self.clf = NB().fit([feats(x) for x in X], y)
+            elif self.kind.startswith("lr"):
+                self.clf = LR(base=self.base if self.kind == "lr+base" else None).fit(X, y)
+        self.fit_cpu = time.process_time() - t0
+        return self
+
+    def is_ent_train(self, tok):
+        return tok in self.ents
+
+    def is_ent(self, tok):
+        if tok in self.ents:
+            return True
+        if tok in self.seen or self.base is None or not self.kind.endswith("base"):
+            return False
+        # unseen token: nearest seen base word, entity or not
+        e = self.base.nearest(tok, self.ent_cands)
+        n = self.base.nearest(tok, self.non_cands)
+        if e is None:
+            return False
+        return float(self.base.vec(tok) @ self.base.vec(e)) > float(self.base.vec(tok) @ self.base.vec(n))
+
+    def map_unseen(self, toks):
+        if not self.kind.endswith("base"):
+            return toks
+        out = []
+        for t in toks:
+            if t in self.seen or t.startswith("E") and t[1:].isdigit() or t == "<Q>":
+                out.append(t)
+            else:
+                nn = self.base.nearest(t, self.wcands)
+                out.append(nn if nn is not None else t)
+        return out
+
+    def solve(self, p):
+        """Returns dict: answer, per-unit predicted frames, envs, error."""
+        if self.kind == "tok":
+            a = self.tok.predict(Counter(t for u in p["units"] for t in u.split()))
+            return dict(answer=a, frames=None, error=None)
+        qids = unit_qs(p["units"])
+        qvals = {}
+        g = 0
+        for u in p["units"]:
+            for tok in u.split():
+                v = parse_num(tok)
+                if v is not None:
+                    qvals[g] = v; g += 1
+        bound, preds = [], []
+        abstr = [abstract(u, qids[i], self.is_ent) for i, u in enumerate(p["units"])]
+        if self.kind == "oracle":
+            gold = gold_frames(p, lambda t: t in gold_entities([p]))
+            preds = [g[3] for g in gold]
+            abstr = [(g[0], g[1], g[2]) for g in gold]
+        elif self.kind.startswith("nb"):
+            preds = [self.clf.predict(feats(self.map_unseen(t))) for t, _, _ in abstr]
+        else:
+            preds = self.clf.predict_many([self.map_unseen(t) for t, _, _ in abstr])
+        for (toks, emap, qmap), fr in zip(abstr, preds):
+            bound.append((json.loads(fr), emap, qmap, qvals))
+        ans, envs, err = execute(bound)
+        return dict(answer=None if ans is None else str(ans), frames=preds, envs=envs, error=err,
+                    ents=[sorted(e) for _, e, _ in abstr])

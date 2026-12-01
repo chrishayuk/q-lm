@@ -70,6 +70,29 @@ Q = {
               ["{a} put all {ps} {o} into {n} boxes with the same number in each . how many {o} were in each box ?"]),
 }
 
+
+# Second held-out phrasing set, written and sealed BEFORE any per-template diagnosis of "templates"
+# (session 001, 20:58Z). Used only to score mechanisms designed after that diagnosis.
+T2 = {
+    "init": ["{a} started with {n} {o} .", "{a} had a bag of {n} {o} ."],
+    "init_groups": ["{a} had {n} jars , with {m} {o} in every jar ."],
+    "add": ["{a} won {n} more {o} .", "{a} bought {n} more {o} at the store ."],
+    "sub": ["{a} sold {n} of {ps} {o} .", "{a} threw away {n} {o} ."],
+    "transfer": ["{a} handed {n} {o} to {b} .", "{b} got {n} {o} from {a} ."],
+    "scale": ["after the party , {a} had {f} as many {o} as before ."],
+    "half_transfer": ["{a} let {b} have half of {ps} {o} ."],
+    "cmp_more": ["{b} had {n} {o} more than {a} did ."],
+    "cmp_fewer": ["{b} had {n} fewer {o} than {a} did ."],
+    "cmp_times": ["{b} had {f} as many {o} as {a} did ."],
+    "distractor": ["{a} counted {n} clouds ."],
+}
+Q2 = {
+    "have": ["how many {o} does {a} have left ?"],
+    "total": ["how many {o} do {a} and {b} have together ?"],
+    "diff": ["how many more {o} does {a} have compared to {b} ?"],
+    "share": ["{a} gave all {ps} {o} to {n} friends , the same number to each . how many {o} did each friend get ?"],
+}
+
 # ---------------------------------------------------------------- splits
 # train: train templates, train names/objects, operands 1..12, 1-2 events after setup, integer
 # results, distractors at 10%. Every other split changes one axis.
@@ -83,6 +106,7 @@ SPLITS = {
     "num1e12":    dict(lo=10**6, hi=10**12),
     "num1e30":    dict(lo=10**12, hi=10**30),
     "templates":  dict(held_templates=True),                     # unseen phrasings of the same ops
+    "templates2": dict(held_templates=2),                        # a second, later-sealed phrasing set
     "lexical":    dict(held_lexicon=True),                       # unseen names and objects
     "depth":      dict(events=(3, 6)),                           # longer chains than any in train
     "distract":   dict(p_distract=1.0, n_distract=(2, 3)),       # irrelevant quantities
@@ -184,6 +208,8 @@ class Builder:
         self.qn = 0  # quantity mentions so far
 
     def tmpl(self, table, kind):
+        if self.cfg["held_templates"] == 2:
+            return self.rng.choice((T2 if table is T else Q2)[kind])
         tr, held = table[kind]
         return self.rng.choice(held if self.cfg["held_templates"] else tr)
 
@@ -371,20 +397,26 @@ def simulate_states(events):
 
 
 SIZES = {"train": 5000, "train1": 5000, "iid": 1000, "num1e3": 500, "num1e6": 500, "num1e12": 500, "num1e30": 500, "numbers": 1000, "templates": 1000, "lexical": 1000, "depth": 1000,
-         "distract": 1000, "rational": 1000}
+         "distract": 1000, "rational": 1000, "templates2": 1000}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--only", default="")
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     train = generate("train", SIZES["train"], args.seed)
     train1 = generate("train1", SIZES["train1"], args.seed)
     excl = frozenset(p["sha256"] for p in train + train1)
     manifest = dict(generator="mid/mathstories.py", seed=args.seed, splits={})
+    if args.only:
+        old = json.load(open(os.path.join(args.outdir, "manifest.json")))
+        manifest["splits"] = old["splits"]
     for split in SIZES:
+        if args.only and split != args.only:
+            continue
         data = train if split == "train" else train1 if split == "train1" else generate(split, SIZES[split], args.seed, excl)
         path = os.path.join(args.outdir, f"{split}.jsonl")
         with open(path, "w") as f:
