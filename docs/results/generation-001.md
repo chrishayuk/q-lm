@@ -95,3 +95,41 @@ U > B > BC > TF-ATT-1 > TF-ATT-4.
   set is for that.
 - **These are development results:** dev 0-999 prompts, one sampling temperature, 100 prompts.
   confirm5 is sealed.
+
+## Amendment 1: a refit-matched U (2026-12-01)
+
+**Registered before it was run** (protocol Amendments; commit 5c80940). U is regenerated from
+`ckpt/fblock-F1-100k-att-uniformU-refit3`: uniform attention, with its readout refitted three more
+times, matching B's and BC's rounds. Its select score is 4.7547; the CLI reproduces it (4.754680).
+Same prompts, seeds and sampling. Every other arm's outputs are reused byte for byte, since they
+are deterministic and unchanged.
+
+Generation ran 2026-12-01T00:17:39Z–00:17:56Z and scoring 00:18:00Z–00:20:39Z
+(`docs/tables/gen001-amend1.{json,log}`; outputs in `docs/stories/gen001-amend1/`).
+
+| reading (P; J1 counts at an interval excluding 0 and ≥ 0.05) | original (1-fit U) | **Amendment 1 (refit-matched U)** | J2 | J1-10 | E (J1 / J2) |
+|---|---|---|---|---|---|
+| BC − U | −0.459 [−0.683, −0.228], counts | **−0.334 [−0.536, −0.130], counts** | −0.234 [−0.381, −0.085] | −0.381 | −0.313 / +0.058 |
+| B − U | −0.388 [−0.625, −0.146], counts | **−0.263 [−0.478, −0.046], counts** | −0.153 [−0.317, +0.018] | −0.357 | −0.369 / −0.173 |
+| BC − B | −0.071 (n.s.) | −0.071 (n.s.; unchanged) | −0.082 | −0.024 | |
+| BC − TF-ATT-1 | +0.068 (does not count; the judges disagree) | unchanged | −0.159 | −0.008 | |
+
+**Other readings:**
+- The ordering on J1 still matches select (Spearman 1.0, with U at 4.7547).
+- No guard triggered. Against U, distinct-2 differences are +0.001 and +0.008, and end-rate
+  differences −0.003 and 0.
+- The refit-matched U writes no longer, no more varied, and no differently ending text than the
+  1-fit U.
+
+**What changes:**
+- **Learned attention still improves generated sentences over uniform attention once refits are
+  matched.** It's smaller than first reported: −0.33 against −0.46 bits per token on J1. GPT-2
+  and the length-matched reading agree.
+- About a quarter of the originally reported generation gain was extra readout optimisation.
+- Distance-only bands (B) give −0.26 of BC's −0.33 on J1, about 79%. That is a ratio of matched
+  contrasts, not a registered reading. B − U on J2 has an interval including 0.
+- On the unprompted set, BC − U on J2 reverses sign (+0.058). This is descriptive; the E set is a
+  robustness check.
+
+**Qualification that stands:** the early-stopped readout rule (about 0.05 bits, path-dependent).
+The penalised-rule versions remain future work.
