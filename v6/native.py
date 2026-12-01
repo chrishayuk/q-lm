@@ -61,3 +61,38 @@ def install(G, splits=("att", "ro", "fit", "sel"), check=True):
     G["NATIVE_MANIFEST"] = man
     e.log(f"[native] attention through qlm.AttentionStep ({qlm.__file__}); parity {man['parity']}")
     return man
+
+
+def _sha(path, cache={}):
+    import hashlib
+    if path not in cache:
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        cache[path] = h.hexdigest()
+    return cache[path]
+
+
+def config_hash(G, extra):
+    """A hash of everything a cached result depends on: the engine binary, the representation file, the training
+    text, the cell (d, N_rep, N_att, N_ro) and the caller's objective/configuration (`extra`, JSON-serialisable).
+    Runners store it and refuse to resume from results written under a different one."""
+    import hashlib, json as _json
+    args = G["args"]
+    spec = {"engine_sha256": _sha(G["qlm"].__file__), "representations": _sha(G["EMBF"]), "train_text": _sha("data-ts/train-100000.txt"),
+            "dev_text": _sha("data-ts/dev.txt"), "cell": [args.d, args.rep, args.att, args.ro], "extra": extra}
+    return hashlib.sha256(_json.dumps(spec, sort_keys=True, default=str).encode()).hexdigest(), spec
+
+
+def check_resume(res, G, extra, log):
+    """Set or verify res['config']; exit (code 5) on a mismatch rather than reuse results from another configuration."""
+    h, spec = config_hash(G, extra)
+    if "config" not in res:
+        res["config"] = {"hash": h, "spec": spec}
+        return h
+    if res["config"]["hash"] != h:
+        log(f"RESUME REFUSED: cached results were written under config {res['config']['hash'][:12]}, this run is {h[:12]}; "
+            f"differences: {[k for k in spec if spec[k] != res['config']['spec'].get(k)]}")
+        raise SystemExit(5)
+    return h

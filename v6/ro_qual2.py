@@ -53,6 +53,10 @@ def save():
 
 log = e.log
 V1 = V + 1
+CONFIG = {"script": "ro_qual2 r2", "objective": "mean NLL + lam_w/2|W|^2 + lam_b/2|b|^2 (exact sqrt(m) collapsed, native)", "grid": list(pread.GRID),
+          "lam_b0": pread.LAM_B0, "max_ext": pread.MAX_EXT, "tie": pread.TIE, "gtol": pread.GTOL, "ftol": pread.FTOL, "gmax_ok": pread.GMAX_OK,
+          "attention_step": "L2 lam_M 1e-2, lam_q 1e-3, L-BFGS-B maxiter 300 gtol 1e-7", "rounds": 3}
+native.check_resume(res, G, CONFIG, log)
 IM = np.r_[np.ones(Q1 * Q1), np.zeros(4 + 4 * Q1)].astype(bool)
 IQ = np.r_[np.zeros(Q1 * Q1 + 4), np.ones(4 * Q1)].astype(bool)
 yr, yf, ys = DATA["ro"]["y"], DATA["fit"]["y"], DATA["sel"]["y"]
@@ -222,8 +226,19 @@ def att_step(p, W, kind):
         f, g = loss_grad(q, DATA["att"], W)
         return f + 0.5 * float((lam * x * x).sum()), g[free] + lam * x
 
+    class Stop(Exception):
+        pass
+
+    def cb(_):
+        if time.time() > DEADLINE - 60:
+            raise Stop
+
     t0 = time.time()
-    o = minimize(fg, p[free], jac=True, method="L-BFGS-B", options={"maxiter": 300, "gtol": 1e-7})
+    try:
+        o = minimize(fg, p[free], jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": 300, "gtol": 1e-7})
+    except Stop:
+        save()
+        raise SystemExit("deadline inside an attention step (completed rounds are kept; resumable)")
     q = p.copy()
     q[free] = o.x
     return q, {"converged": "CONVERGENCE" in str(o.message), "iterations": int(o.nit), "stop": str(o.message), "seconds": time.time() - t0}
@@ -260,8 +275,16 @@ def learn(name, kind, pstart):
 
 B0 = stage("BC-p0", lambda: learn("BC-p0", "BC", p0))
 B1 = stage("BC-pert", lambda: learn("BC-pert", "BC", 0.1 * np.random.default_rng(1).standard_normal(NP) * (IM | IQ)))
-BQ = stage("BC-compare", lambda: (lambda c: {"compare": c, "pass": c["dev_diff"] <= 0.005 and c["select_diff"] <= 0.005})(
-    {"dev_diff": abs(B0["dev_bits"] - B1["dev_bits"]), "select_diff": abs(B0["select_bits"] - B1["select_bits"]), "chosen_rounds": [B0["chosen_round"], B1["chosen_round"]]}))
+def do_bccmp():
+    # advisor correction (2026-12-01 08:17Z): both chains must be admissible AND choose a learned round; two chains
+    # that both fall back to round 0 (uniform) agree trivially and do not establish start-independence
+    c = {"dev_diff": abs(B0["dev_bits"] - B1["dev_bits"]), "select_diff": abs(B0["select_bits"] - B1["select_bits"]),
+         "chosen_rounds": [B0["chosen_round"], B1["chosen_round"]], "admissible_rounds": [B0["admissible_rounds"], B1["admissible_rounds"]]}
+    learned = B0["chosen_round"] > 0 and B1["chosen_round"] > 0
+    return {"compare": c, "both_learned_and_admissible": learned, "pass": learned and c["dev_diff"] <= 0.005 and c["select_diff"] <= 0.005}
+
+
+BQ = stage("BC-compare", do_bccmp)
 log(f"[BC qualification] {BQ}")
 BB = stage("B-p0", lambda: learn("B-p0", "B", p0))
 
@@ -312,6 +335,13 @@ def do_tf():
         return {"diff": float(d.mean()), "ci95": [float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))],
                 "ci90": [float(np.quantile(bs, 0.05)), float(np.quantile(bs, 0.95))]}
 
+    def sub(d, m):
+        # subgroup: per-story sums over the subgroup's tokens, resampled, divided by the resampled subgroup count
+        ss = np.bincount(sidx, d * m, minlength=len(us))[BOOT].sum(1)
+        sc = np.bincount(sidx, m.astype(float), minlength=len(us))[BOOT].sum(1)
+        bs = ss / np.maximum(sc, 1)
+        return {"diff": float((d * m).sum() / m.sum()), "ci95": [float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))], "tokens": int(m.sum())}
+
     DELTA = 0.05
     out = {"delta": DELTA}
     for k, base in (("TF-ATT-4", "llama-L1-nomlp"), ("TF-ATT-1", "llama-L1-nomlp-H1")):
@@ -325,7 +355,7 @@ def do_tf():
             vs = {s: boot(q - b) for s, b in seeds.items()}
             allv = [vm] + list(vs.values())
             r = {"select": float(q.mean()), "vs_seed_mean": vm, "vs_seed": vs, "seed_totals": tot, "seed_range": rng_,
-                 "retrieval_eligible_vs_mean": boot((q - mean) * elig * len(elig) / elig.sum()),
+                 "retrieval_eligible_vs_mean": sub(q - mean, elig), "not_eligible_vs_mean": sub(q - mean, ~elig),
                  "non_inferior": all(v["ci95"][1] < DELTA for v in allv),
                  "equivalent_tost": all(-DELTA < v["ci90"][0] and v["ci90"][1] < DELTA for v in allv),
                  "better_by_counting_rule": vm["ci95"][1] < 0 and -vm["diff"] >= 0.05 and -vm["diff"] > rng_}

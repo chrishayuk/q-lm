@@ -44,6 +44,9 @@ RES = "docs/tables/day100k.json"
 res = json.load(open(RES)) if os.path.exists(RES) else {"note": "EXPLORATORY daytime programme 2026-12-01, workstream 3", "cell": "m15: d 64, N_rep 100k, N_att 15k, N_ro 15k"}
 save = lambda: (json.dump(res, open(RES + ".tmp", "w"), indent=1), os.replace(RES + ".tmp", RES))
 res.setdefault("manifests", []).append(dict(MANIFEST, started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), threads=os.environ.get("RAYON_NUM_THREADS")))
+native.check_resume(res, G, {"script": "day100k m15", "readout": "fit_grouped_native (exact sqrt(m) collapse)", "lam_grid_w": [1e-5, 3e-6, 1e-6, 3e-7, 1e-7],
+                             "lam_b": [1e-5, 1e-6], "attention_step": "L2 lam_M 1e-2, lam_q 1e-3 (B: qb only), L-BFGS-B maxiter 300 gtol 1e-7",
+                             "hist": "runs/attnscale/100k round 3", "rounds": qa.rounds}, e.log)
 yr, yf, ys = DATA["ro"]["y"], DATA["fit"]["y"], DATA["sel"]["y"]
 POPS = xdiag.populations(e, 15000, ys)
 IM = np.r_[np.ones(Q1 * Q1), np.zeros(4 + 4 * Q1)].astype(bool)
