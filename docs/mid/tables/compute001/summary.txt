@@ -1,0 +1,154 @@
+exact (mean over 3 seeds x 20 problems)
+task test              rules-induced        cmp-lr       cmp-mlp        raw-lr       raw-mlp       prev-lr
+rep_add train-range             1.00          1.00          1.00          1.00          1.00          0.00
+rep_add 100-1000                1.00          1.00          1.00          0.02          0.02          0.00
+fact train-range                1.00          1.00          1.00          1.00          1.00          0.00
+fact 20-100                     1.00          1.00          1.00          0.00          0.00          0.00
+gcd train-range                 1.00          1.00          1.00          1.00          1.00          0.00
+gcd 1e3-1e6                     1.00          1.00          1.00          0.00          0.00          0.00
+gcd 1e9-1e12                    1.00          1.00          1.00          0.00          0.00          0.00
+max train-range                 0.65          1.00          1.00          0.98          0.93          0.00
+max len 20                      0.63          1.00          1.00          0.00          0.05          0.00
+max len 100                     0.52          1.00          1.00          0.00          0.00          0.00
+hop train-range                 1.00          1.00          1.00          1.00          1.00          0.52
+hop 10-100                      1.00          1.00          1.00          0.98          1.00          0.05
+
+halt_on_time (mean over 3 seeds x 20 problems)
+task test              rules-induced        cmp-lr       cmp-mlp        raw-lr       raw-mlp       prev-lr
+rep_add train-range             1.00          1.00          1.00          1.00          1.00          0.00
+rep_add 100-1000                1.00          1.00          1.00          0.03          0.02          0.00
+fact train-range                1.00          1.00          1.00          1.00          1.00          0.00
+fact 20-100                     1.00          1.00          1.00          0.00          0.00          0.00
+gcd train-range                 1.00          1.00          1.00          1.00          1.00          0.00
+gcd 1e3-1e6                     1.00          1.00          1.00          0.00          0.00          0.00
+gcd 1e9-1e12                    1.00          1.00          1.00          0.00          0.00          0.00
+max train-range                 0.65          1.00          1.00          0.95          0.90          0.00
+max len 20                      0.63          1.00          1.00          0.00          0.02          0.00
+max len 100                     0.52          1.00          1.00          0.00          0.00          0.00
+hop train-range                 1.00          1.00          1.00          1.00          1.00          0.40
+hop 10-100                      1.00          1.00          1.00          0.98          1.00          0.00
+
+== induced rules, seed 0
+fact     after MUL|0|0|1      fit  123/123 held  14/14 ACCEPTED
+  [fact] after MUL|0|0|1: if always: R1 := SUB(R1, 1)
+fact     after None           fit    36/36 held    4/4 ACCEPTED
+  [fact] after start: if always: R0 := MUL(R0, R1)
+fact     after SUB|1|1|7      fit  123/123 held  14/14 ACCEPTED
+  [fact] after SUB|1|1|7: if R1 = R2: HALT
+  [fact] after SUB|1|1|7: if R1 > R2: R0 := MUL(R0, R1)
+gcd      after ADD|0|1|6      fit  126/126 held  14/14 ACCEPTED
+  [gcd] after ADD|0|1|6: if always: R1 := ADD(R2, 0)
+gcd      after ADD|1|2|6      fit  126/126 held  14/14 ACCEPTED
+  [gcd] after ADD|1|2|6: if R1 = R3: HALT
+  [gcd] after ADD|1|2|6: if R1 > R3: R2 := MOD(R0, R1)
+gcd      after MOD|2|0|1      fit  126/126 held  14/14 ACCEPTED
+  [gcd] after MOD|2|0|1: if always: R0 := ADD(R1, 0)
+gcd      after None           fit    36/36 held    4/4 ACCEPTED
+  [gcd] after start: if always: R2 := MOD(R0, R1)
+hop      after LOAD|0|0|0     fit    61/61 held    7/7 ACCEPTED
+  [hop] after LOAD|0|0|0: if always: R1 := SUB(R1, 1)
+hop      after None           fit    36/36 held    4/4 ACCEPTED
+  [hop] after start: if always: R0 := M[R0]
+hop      after SUB|1|1|7      fit    61/61 held    7/7 ACCEPTED
+  [hop] after SUB|1|1|7: if R1 = R2: HALT
+  [hop] after SUB|1|1|7: if R1 > R2: R0 := M[R0]
+max      after ADD|0|3|6      fit    67/67 held    8/8 ACCEPTED
+  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)
+max      after ADD|1|1|7      fit  132/132 held  15/15 ACCEPTED
+  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]
+  [max] after ADD|1|1|7: if R1 = R2: HALT
+max      after LOAD|3|1|0     fit  132/132 held  15/15 ACCEPTED
+  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)
+  [max] after LOAD|3|1|0: if R0 = R3: R1 := ADD(R1, 1)
+  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)
+max      after None           fit    36/36 held    4/4 ACCEPTED
+  [max] after start: if always: R3 := M[R1]
+rep_add  after ADD|0|0|2      fit  112/112 held  13/13 ACCEPTED
+  [rep_add] after ADD|0|0|2: if always: R1 := SUB(R1, 1)
+rep_add  after None           fit    36/36 held    4/4 ACCEPTED
+  [rep_add] after start: if always: R0 := ADD(R0, R2)
+rep_add  after SUB|1|1|7      fit  112/112 held  13/13 ACCEPTED
+  [rep_add] after SUB|1|1|7: if R1 = R3: HALT
+  [rep_add] after SUB|1|1|7: if R1 > R3: R0 := ADD(R0, R2)
+== induced rules, seed 1
+fact     after MUL|0|0|1      fit  117/117 held  13/13 ACCEPTED
+  [fact] after MUL|0|0|1: if always: R1 := SUB(R1, 1)
+fact     after None           fit    36/36 held    4/4 ACCEPTED
+  [fact] after start: if always: R0 := MUL(R0, R1)
+fact     after SUB|1|1|7      fit  117/117 held  13/13 ACCEPTED
+  [fact] after SUB|1|1|7: if R1 = R2: HALT
+  [fact] after SUB|1|1|7: if R1 > R2: R0 := MUL(R0, R1)
+gcd      after ADD|0|1|6      fit  126/126 held  15/15 ACCEPTED
+  [gcd] after ADD|0|1|6: if always: R1 := ADD(R2, 0)
+gcd      after ADD|1|2|6      fit  126/126 held  15/15 ACCEPTED
+  [gcd] after ADD|1|2|6: if R1 = R3: HALT
+  [gcd] after ADD|1|2|6: if R1 > R3: R2 := MOD(R0, R1)
+gcd      after MOD|2|0|1      fit  126/126 held  15/15 ACCEPTED
+  [gcd] after MOD|2|0|1: if always: R0 := ADD(R1, 0)
+gcd      after None           fit    36/36 held    4/4 ACCEPTED
+  [gcd] after start: if always: R2 := MOD(R0, R1)
+hop      after LOAD|0|0|0     fit    61/61 held    7/7 ACCEPTED
+  [hop] after LOAD|0|0|0: if always: R1 := SUB(R1, 1)
+hop      after None           fit    36/36 held    4/4 ACCEPTED
+  [hop] after start: if always: R0 := M[R0]
+hop      after SUB|1|1|7      fit    61/61 held    7/7 ACCEPTED
+  [hop] after SUB|1|1|7: if R1 = R2: HALT
+  [hop] after SUB|1|1|7: if R1 > R2: R0 := M[R0]
+max      after ADD|0|3|6      fit    70/70 held    8/8 ACCEPTED
+  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)
+max      after ADD|1|1|7      fit  129/129 held  15/15 ACCEPTED
+  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]
+  [max] after ADD|1|1|7: if R1 = R2: HALT
+max      after LOAD|3|1|0     fit  129/129 held  14/15 REJECTED
+  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)
+  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)
+max      after None           fit    36/36 held    4/4 ACCEPTED
+  [max] after start: if always: R3 := M[R1]
+rep_add  after ADD|0|0|2      fit  103/103 held  12/12 ACCEPTED
+  [rep_add] after ADD|0|0|2: if always: R1 := SUB(R1, 1)
+rep_add  after None           fit    36/36 held    4/4 ACCEPTED
+  [rep_add] after start: if always: R0 := ADD(R0, R2)
+rep_add  after SUB|1|1|7      fit  103/103 held  12/12 ACCEPTED
+  [rep_add] after SUB|1|1|7: if R1 = R3: HALT
+  [rep_add] after SUB|1|1|7: if R1 > R3: R0 := ADD(R0, R2)
+== induced rules, seed 2
+fact     after MUL|0|0|1      fit  123/123 held  14/14 ACCEPTED
+  [fact] after MUL|0|0|1: if always: R1 := SUB(R1, 1)
+fact     after None           fit    36/36 held    4/4 ACCEPTED
+  [fact] after start: if always: R0 := MUL(R0, R1)
+fact     after SUB|1|1|7      fit  123/123 held  14/14 ACCEPTED
+  [fact] after SUB|1|1|7: if R1 = R2: HALT
+  [fact] after SUB|1|1|7: if R1 > R2: R0 := MUL(R0, R1)
+gcd      after ADD|0|1|6      fit  116/116 held  13/13 ACCEPTED
+  [gcd] after ADD|0|1|6: if always: R1 := ADD(R2, 0)
+gcd      after ADD|1|2|6      fit  116/116 held  13/13 ACCEPTED
+  [gcd] after ADD|1|2|6: if R1 = R3: HALT
+  [gcd] after ADD|1|2|6: if R1 > R3: R2 := MOD(R0, R1)
+gcd      after MOD|2|0|1      fit  116/116 held  13/13 ACCEPTED
+  [gcd] after MOD|2|0|1: if always: R0 := ADD(R1, 0)
+gcd      after None           fit    36/36 held    4/4 ACCEPTED
+  [gcd] after start: if always: R2 := MOD(R0, R1)
+hop      after LOAD|0|0|0     fit    59/59 held    7/7 ACCEPTED
+  [hop] after LOAD|0|0|0: if always: R1 := SUB(R1, 1)
+hop      after None           fit    36/36 held    4/4 ACCEPTED
+  [hop] after start: if always: R0 := M[R0]
+hop      after SUB|1|1|7      fit    59/59 held    7/7 ACCEPTED
+  [hop] after SUB|1|1|7: if R1 = R2: HALT
+  [hop] after SUB|1|1|7: if R1 > R2: R0 := M[R0]
+max      after ADD|0|3|6      fit    70/70 held    8/8 ACCEPTED
+  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)
+max      after ADD|1|1|7      fit  122/122 held  14/14 ACCEPTED
+  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]
+  [max] after ADD|1|1|7: if R1 = R2: HALT
+max      after LOAD|3|1|0     fit  122/122 held  14/14 ACCEPTED
+  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)
+  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)
+max      after None           fit    36/36 held    4/4 ACCEPTED
+  [max] after start: if always: R3 := M[R1]
+rep_add  after ADD|0|0|2      fit  107/107 held  12/12 ACCEPTED
+  [rep_add] after ADD|0|0|2: if always: R1 := SUB(R1, 1)
+rep_add  after None           fit    36/36 held    4/4 ACCEPTED
+  [rep_add] after start: if always: R0 := ADD(R0, R2)
+rep_add  after SUB|1|1|7      fit  107/107 held  12/12 ACCEPTED
+  [rep_add] after SUB|1|1|7: if R1 = R3: HALT
+  [rep_add] after SUB|1|1|7: if R1 > R3: R0 := ADD(R0, R2)

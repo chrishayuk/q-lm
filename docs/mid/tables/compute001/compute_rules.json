@@ -1,0 +1,1085 @@
+{
+"argv": [
+"mid/compute_rules.py",
+"runs/mid/s003/compute_rules.json"
+],
+"rows": [
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "rep_add",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "rep_add",
+"test": "100-1000",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "fact",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "fact",
+"test": "20-100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "1e3-1e6",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "1e9-1e12",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "len 20",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "len 100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "hop",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 0,
+"obs": "rules",
+"model": "induced",
+"task": "hop",
+"test": "10-100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "rep_add",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "rep_add",
+"test": "100-1000",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "fact",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "fact",
+"test": "20-100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "1e3-1e6",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "1e9-1e12",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "train-range",
+"exact": 0.0,
+"halted": 0.0,
+"halt_on_time": 0.0,
+"no-rule": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "len 20",
+"exact": 0.0,
+"halted": 0.0,
+"halt_on_time": 0.0,
+"no-rule": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "len 100",
+"exact": 0.0,
+"halted": 0.0,
+"halt_on_time": 0.0,
+"no-rule": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "hop",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 1,
+"obs": "rules",
+"model": "induced",
+"task": "hop",
+"test": "10-100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "rep_add",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "rep_add",
+"test": "100-1000",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "fact",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "fact",
+"test": "20-100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "1e3-1e6",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "gcd",
+"test": "1e9-1e12",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "train-range",
+"exact": 0.95,
+"halted": 0.95,
+"halt_on_time": 0.95,
+"ok": 0.95,
+"unseen-cell": 0.05
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "len 20",
+"exact": 0.9,
+"halted": 0.9,
+"halt_on_time": 0.9,
+"unseen-cell": 0.1,
+"ok": 0.9
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "max",
+"test": "len 100",
+"exact": 0.55,
+"halted": 0.55,
+"halt_on_time": 0.55,
+"ok": 0.55,
+"unseen-cell": 0.45
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "hop",
+"test": "train-range",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+},
+{
+"seed": 2,
+"obs": "rules",
+"model": "induced",
+"task": "hop",
+"test": "10-100",
+"exact": 1.0,
+"halted": 1.0,
+"halt_on_time": 1.0,
+"ok": 1.0
+}
+],
+"rules": [
+[
+{
+"task": "fact",
+"prev": "MUL|0|0|1",
+"cond": [],
+"fit": "123/123",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [fact] after MUL|0|0|1: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "fact",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [fact] after start: if always: R0 := MUL(R0, R1)"
+]
+},
+{
+"task": "fact",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "123/123",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [fact] after SUB|1|1|7: if R1 = R2: HALT",
+"  [fact] after SUB|1|1|7: if R1 > R2: R0 := MUL(R0, R1)"
+]
+},
+{
+"task": "gcd",
+"prev": "ADD|0|1|6",
+"cond": [],
+"fit": "126/126",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [gcd] after ADD|0|1|6: if always: R1 := ADD(R2, 0)"
+]
+},
+{
+"task": "gcd",
+"prev": "ADD|1|2|6",
+"cond": [
+[
+"R1",
+"R3"
+]
+],
+"fit": "126/126",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [gcd] after ADD|1|2|6: if R1 = R3: HALT",
+"  [gcd] after ADD|1|2|6: if R1 > R3: R2 := MOD(R0, R1)"
+]
+},
+{
+"task": "gcd",
+"prev": "MOD|2|0|1",
+"cond": [],
+"fit": "126/126",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [gcd] after MOD|2|0|1: if always: R0 := ADD(R1, 0)"
+]
+},
+{
+"task": "gcd",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [gcd] after start: if always: R2 := MOD(R0, R1)"
+]
+},
+{
+"task": "hop",
+"prev": "LOAD|0|0|0",
+"cond": [],
+"fit": "61/61",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [hop] after LOAD|0|0|0: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "hop",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [hop] after start: if always: R0 := M[R0]"
+]
+},
+{
+"task": "hop",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "61/61",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [hop] after SUB|1|1|7: if R1 = R2: HALT",
+"  [hop] after SUB|1|1|7: if R1 > R2: R0 := M[R0]"
+]
+},
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"cond": [],
+"fit": "67/67",
+"held": "8/8",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "132/132",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"cond": [
+[
+"R0",
+"R3"
+]
+],
+"fit": "132/132",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 = R3: R1 := ADD(R1, 1)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+},
+{
+"task": "rep_add",
+"prev": "ADD|0|0|2",
+"cond": [],
+"fit": "112/112",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [rep_add] after ADD|0|0|2: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "rep_add",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [rep_add] after start: if always: R0 := ADD(R0, R2)"
+]
+},
+{
+"task": "rep_add",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R3"
+]
+],
+"fit": "112/112",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [rep_add] after SUB|1|1|7: if R1 = R3: HALT",
+"  [rep_add] after SUB|1|1|7: if R1 > R3: R0 := ADD(R0, R2)"
+]
+}
+],
+[
+{
+"task": "fact",
+"prev": "MUL|0|0|1",
+"cond": [],
+"fit": "117/117",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [fact] after MUL|0|0|1: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "fact",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [fact] after start: if always: R0 := MUL(R0, R1)"
+]
+},
+{
+"task": "fact",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "117/117",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [fact] after SUB|1|1|7: if R1 = R2: HALT",
+"  [fact] after SUB|1|1|7: if R1 > R2: R0 := MUL(R0, R1)"
+]
+},
+{
+"task": "gcd",
+"prev": "ADD|0|1|6",
+"cond": [],
+"fit": "126/126",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [gcd] after ADD|0|1|6: if always: R1 := ADD(R2, 0)"
+]
+},
+{
+"task": "gcd",
+"prev": "ADD|1|2|6",
+"cond": [
+[
+"R1",
+"R3"
+]
+],
+"fit": "126/126",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [gcd] after ADD|1|2|6: if R1 = R3: HALT",
+"  [gcd] after ADD|1|2|6: if R1 > R3: R2 := MOD(R0, R1)"
+]
+},
+{
+"task": "gcd",
+"prev": "MOD|2|0|1",
+"cond": [],
+"fit": "126/126",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [gcd] after MOD|2|0|1: if always: R0 := ADD(R1, 0)"
+]
+},
+{
+"task": "gcd",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [gcd] after start: if always: R2 := MOD(R0, R1)"
+]
+},
+{
+"task": "hop",
+"prev": "LOAD|0|0|0",
+"cond": [],
+"fit": "61/61",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [hop] after LOAD|0|0|0: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "hop",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [hop] after start: if always: R0 := M[R0]"
+]
+},
+{
+"task": "hop",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "61/61",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [hop] after SUB|1|1|7: if R1 = R2: HALT",
+"  [hop] after SUB|1|1|7: if R1 > R2: R0 := M[R0]"
+]
+},
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"cond": [],
+"fit": "70/70",
+"held": "8/8",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "129/129",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"cond": [
+[
+"R0",
+"R3"
+]
+],
+"fit": "129/129",
+"held": "14/15",
+"accepted": false,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+},
+{
+"task": "rep_add",
+"prev": "ADD|0|0|2",
+"cond": [],
+"fit": "103/103",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [rep_add] after ADD|0|0|2: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "rep_add",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [rep_add] after start: if always: R0 := ADD(R0, R2)"
+]
+},
+{
+"task": "rep_add",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R3"
+]
+],
+"fit": "103/103",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [rep_add] after SUB|1|1|7: if R1 = R3: HALT",
+"  [rep_add] after SUB|1|1|7: if R1 > R3: R0 := ADD(R0, R2)"
+]
+}
+],
+[
+{
+"task": "fact",
+"prev": "MUL|0|0|1",
+"cond": [],
+"fit": "123/123",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [fact] after MUL|0|0|1: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "fact",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [fact] after start: if always: R0 := MUL(R0, R1)"
+]
+},
+{
+"task": "fact",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "123/123",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [fact] after SUB|1|1|7: if R1 = R2: HALT",
+"  [fact] after SUB|1|1|7: if R1 > R2: R0 := MUL(R0, R1)"
+]
+},
+{
+"task": "gcd",
+"prev": "ADD|0|1|6",
+"cond": [],
+"fit": "116/116",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [gcd] after ADD|0|1|6: if always: R1 := ADD(R2, 0)"
+]
+},
+{
+"task": "gcd",
+"prev": "ADD|1|2|6",
+"cond": [
+[
+"R1",
+"R3"
+]
+],
+"fit": "116/116",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [gcd] after ADD|1|2|6: if R1 = R3: HALT",
+"  [gcd] after ADD|1|2|6: if R1 > R3: R2 := MOD(R0, R1)"
+]
+},
+{
+"task": "gcd",
+"prev": "MOD|2|0|1",
+"cond": [],
+"fit": "116/116",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [gcd] after MOD|2|0|1: if always: R0 := ADD(R1, 0)"
+]
+},
+{
+"task": "gcd",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [gcd] after start: if always: R2 := MOD(R0, R1)"
+]
+},
+{
+"task": "hop",
+"prev": "LOAD|0|0|0",
+"cond": [],
+"fit": "59/59",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [hop] after LOAD|0|0|0: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "hop",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [hop] after start: if always: R0 := M[R0]"
+]
+},
+{
+"task": "hop",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "59/59",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [hop] after SUB|1|1|7: if R1 = R2: HALT",
+"  [hop] after SUB|1|1|7: if R1 > R2: R0 := M[R0]"
+]
+},
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"cond": [],
+"fit": "70/70",
+"held": "8/8",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"cond": [
+[
+"R1",
+"R2"
+]
+],
+"fit": "122/122",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"cond": [
+[
+"R0",
+"R3"
+]
+],
+"fit": "122/122",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+},
+{
+"task": "rep_add",
+"prev": "ADD|0|0|2",
+"cond": [],
+"fit": "107/107",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [rep_add] after ADD|0|0|2: if always: R1 := SUB(R1, 1)"
+]
+},
+{
+"task": "rep_add",
+"prev": null,
+"cond": [],
+"fit": "36/36",
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [rep_add] after start: if always: R0 := ADD(R0, R2)"
+]
+},
+{
+"task": "rep_add",
+"prev": "SUB|1|1|7",
+"cond": [
+[
+"R1",
+"R3"
+]
+],
+"fit": "107/107",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [rep_add] after SUB|1|1|7: if R1 = R3: HALT",
+"  [rep_add] after SUB|1|1|7: if R1 > R3: R0 := ADD(R0, R2)"
+]
+}
+]
+]
+}
