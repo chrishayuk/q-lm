@@ -578,8 +578,9 @@ changed here. It is not yet authorised to run (no multi-hour runs this morning).
 
 **Changes to 7.4:**
 1. **The fit:**
-   - Every untied penalised fit uses the exact √m collapsed fit (`pread.fit_native`, engine
-     `linear_grouped_nll_grad_l2`, rescale on).
+   - Every untied penalised fit uses the exact √m collapsed fit: `pread.fit_pre` (center and scale off,
+     √m on), or its native twin `pread.fit_native` (engine `linear_grouped_nll_grad_l2`, rescale on).
+     They use the same coordinates and objective, and the parity check below compares them.
    - It is the same objective in a change of variables, so 7.4's criteria are unchanged.
    - Completeness is judged on the full, ungrouped objective (‖∇f‖∞ ≤ 1e-5).
    - Check 1 (reference parity) is run for this kernel.
@@ -636,3 +637,36 @@ penalised result stays exploratory.
 - BC and B, with 3 rounds and the perturbation run: 2-3 h;
 - the tied secondary: 4 fits, about 1 h with the grouped fit.
 - **Total: about 8-11 h on 12 cores.** Run in stages with checkpoints, overnight or in agreed blocks.
+
+#### 7.5.1 Addendum (2026-12-01 07:55Z, before any qualification run): starts, and the parity criterion
+
+**Starts (check 2):**
+- Run in the exact collapsed coordinates from three compatible starts, as in the 1k exploration
+  (`explore_starts.py`):
+  - θ = 0;
+  - small random N(0, 0.01²), seed 1;
+  - the converged solution plus 0.5 × its standard deviation of perturbation, seed 2.
+- Each is compared with the θ = 0 fit by the 7.3 criteria, on the full objective.
+- `ckpt/fblock-F1-10k`'s early-stopped readout is dropped as a start:
+  - its unseen-class columns differ, so it is not a point of the collapsed problem;
+  - at 1k such a start stopped L-BFGS on a line search, which is not a property of the objective.
+- Repeated refits (check 3) and the block (check 5) use the same exact fit, warm-started from the
+  chosen solution. The optimum is unique, so the start affects only time.
+
+**Comparison with TF-ATT-4: the criterion stated in advance.**
+- The margin is δ = 0.05 bits, the programme's existing research threshold (BLOCK-PARITY-001). It
+  was fixed before this analysis, not chosen for it.
+- The difference is d = Q-LM − the TF-ATT-4 seed mean, on select, with the frozen story bootstrap.
+- **Non-inferior** if the upper 95% bound of d is below +δ, against the seed mean AND against each
+  of the 3 seeds separately. This covers seed variation, which the bootstrap over a fixed seed mean
+  does not.
+- **Equivalent** if the 90% interval of d (TOST at 5%) lies within [−δ, +δ] against the seed mean
+  and each seed.
+- **Better** only under BLOCK-PARITY-001's counting rule.
+- Otherwise the result is "comparable" or "worse", as the intervals say.
+- **Caveat, stated in advance:** select has already been read for related 10k configurations
+  (overnight exploration and `tf-seed-compare.json`). So these are criteria on a non-blind split.
+  Only confirm5 can make them blind.
+
+**Run tag:** `qual-10k-d32-r2` (`v6/ro_qual2.py`). The 2026-11-30 partial run `qual-10k-d32` is kept
+and superseded.
