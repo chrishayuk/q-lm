@@ -27,11 +27,20 @@ correctly routed read of an earlier name into identity-specific recall of that n
 
 ## Prerequisites (the research session's)
 
-1. **The penalised readout is qualified** under its own registered rule.
+1. **The penalised readout is qualified at 100k** under a separate registered 100k qualification
+   protocol, which states its own λ_w and λ_b rule.
+   - That protocol does not exist yet.
+   - Today's 100k run (2026-12-01) is exploratory: it chose λ_w = 1e-6 from {1e-5, 1e-6, 3e-7}, with
+     λ_b fixed at 1e-5, and does not satisfy this prerequisite.
+   - 003 is not evaluated on any name-recall case until that qualification is complete.
 2. **Three 100k models, identical except for the readout:**
    - **untied:** the qualified penalised untied BC-100k, with β fixed at 0 and the same λ_t on the
      read block as the tied model (the overnight "untied, same penalty" control). When λ_t = λ_w it
      is the plain penalised readout;
+     - The tie term **replaces** the read block's L2 penalty; it is not added to it. The penalty is
+       Σ_r λ_r/2 ‖W_r − β P_r‖² over the rows, with P zero on the current-word block, so the read
+       block's λ is λ_t, not λ_w + λ_t.
+     - That is why the untied model at β = 0 equals the plain penalised readout when λ_t = λ_w.
    - **tied:** the same attention, with the soft-tie prior β Eᵀ on the read block and β free;
    - **shuffled:** the same attention, with the prior's columns permuted among the seen words, β free.
      - "Seen" means the word occurs as a target at least once in the readout's fitting rows.
@@ -90,6 +99,9 @@ So:
 - **the registered contrasts use only names seen in the readout's fitting rows** (at least one target
   occurrence);
 - unseen names are reported separately and descriptively;
+- the number of readout-seen names with fewer than 5 target occurrences is reported, with the H1 and
+  H3 contrasts restricted to them as a descriptive line. Rare names are where tying should matter
+  most;
 - if fewer than 20 confirmation names are seen, the confirmation is reported as underpowered and no
   contrast on it counts.
 
