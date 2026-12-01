@@ -1,0 +1,294 @@
+# Mid-training session 001: exact arithmetic from TinyStories-style problems (2026-12-01)
+
+Autonomous session, 20:50Z to 22:30Z. **Status: EXPLORATORY.** Three seeds per cell; ranges in
+brackets are seed min–max, not confidence intervals. No pre-training run, checkpoint or path was
+touched. Base v1 still verifies (`ckpt.load(verify=True)`, id `a6ebad5b…`) at the end of the
+session.
+
+## 0. In one paragraph
+
+Q-LM can learn, from **50 stories (logistic) or 250 (counting)**, to map each sentence of a story
+to an exact operation frame. A frame is a choice among add, subtract, multiply, divide or copy,
+plus a binding to the sentence's entities and quantities. Executed over exact integer and rational
+state, those frames answer 100% of held-out stories with:
+- numbers up to 10^30 (training numbers were 1 to 12);
+- exact fractional answers;
+- chains of 3 to 6 events (training had 1 or 2);
+- distracting quantities.
+
+When trained on one-event stories only, it answers 3-to-6-event chains at 100% from 100 stories.
+An answer-as-token control gets 2–4% at every size, and 0% on large or fractional answers.
+
+**But the composition and the exactness come from the architecture, not from learning.**
+- The executor is sequential and typed by design.
+- What is learned is a 17-way per-sentence frame choice. That choice transfers because it does
+  not depend on context.
+
+**Unseen phrasings of the same operations are the real failure.**
+- Every arm scores 10–30% on `templates`, and 50–60% at best on `templates2`.
+- Counting gets *worse* with more data.
+- The frozen base's word embeddings do not help with phrasings at all. They put "less" next to
+  "more", and "owned" next to "lost".
+- What the base does do is let the learner recognise **names it has never seen as entities**:
+  0% without it, 94–100% with it, rising from 0.17 to 0.71 to 1.00 as the embeddings' pre-training
+  data grows from 1k to 10k to 100k sentences.
+- 20 to 50 stories that use the new phrasings repair them (94–100%) without hurting the phrasings
+  already learned.
+
+## 1. Setup
+
+**Programme and base:**
+- Programme: [programme.md](programme.md).
+- Base: [bases.md](bases.md). Base v1 = `ckpt/day-100k-BC-pen`. This session reads only its `ein`
+  (input embeddings) and vocabulary.
+- That `ein` is byte-identical to `fblock-F1-100k`'s (sha `9afecfc3…`): base v1's attention and
+  readout are not used here.
+
+**Data:** `mid/mathstories.py`, seed 0, regenerated exactly with
+`python3 mid/mathstories.py data-mid/math001`.
+- Stories are in data-ts token format.
+- Each story's answer is computed twice, independently: by simulating the events and by running
+  the program on numbers read back out of the text. A story is kept only if the two agree.
+- That check caught a real ambiguity during development: in "four times as many", the word
+  "four" is a quantity mention.
+- Split hashes were committed before any fitting (`docs/mid/tables/math001-data-manifest.json`,
+  commit d63c691).
+- `templates2` was written and sealed (c21a778) *before* the per-template diagnosis of
+  `templates`.
+- Training stories are sampled from `train[:4000]`. `train[4000:]` is dev. No choice was made on a
+  held-out split.
+
+| split | differs from train by |
+|---|---|
+| iid | nothing (fresh stories) |
+| templates / templates2 | unseen phrasings of the same operations (two independent sets) |
+| lexical | unseen names and objects |
+| depth | 3 to 6 events (train 1 to 2) |
+| distract | 2 to 3 irrelevant quantities in every story |
+| rational | answers are non-integer fractions |
+| numbers, num1e3 … num1e30 | operands up to 10^9, …, 10^30 (train 1 to 12) |
+| train1 | training pool with exactly one event per story (for composition) |
+
+**Supplied, not learned** (each is a stated prior):
+1. the number reader: digit strings and the words zero to ten;
+2. the five exact operations over Python `Fraction`;
+3. the sequential executor, which applies each sentence's frame to persistent per-entity state.
+
+**Learned:**
+1. which tokens are entities;
+2. the frame for each sentence: operations, destinations and operand bindings over slots (E1, E2,
+   Q1, Q2, constants).
+
+**Arms** (`mid/learn.py`):
+
+| arm | frame learner | unseen words |
+|---|---|---|
+| oracle | gold frames | n/a |
+| nb | counting (naive Bayes over unigrams and bigrams of the abstracted sentence) | dropped; unseen tokens never entities |
+| nb+base | nb | mapped to the nearest seen word in base `ein` space; entity if nearer a seen entity |
+| lr | logistic regression, same features | dropped |
+| lr+base | lr + mean base embedding | entity detection as nb+base |
+| tok | answer predicted as a token (class) from the story's words | can only emit seen answers |
+
+**Not run:**
+- the transformer arms: CPU was shared with pre-training (13 of 16 cores), and the GPU arms were
+  out of scope for the time;
+- "frozen base without mid-training" scoring the answer with its readout. Only its ceiling was
+  measured (§2.6).
+
+## 2. Results
+
+Exact-answer accuracy, mean of 3 seeds, 500 held-out stories per split. Full tables are in
+`docs/mid/tables/session001/`.
+
+### 2.1 MID-MATH-001: operation grounding, learning curve
+
+| n training stories | 10 | 25 | 50 | 100 | 250 | 1000 |
+|---|---|---|---|---|---|---|
+| lr, iid | 0.45 | 0.90 | **1.00** | 1.00 | 1.00 | 1.00 |
+| lr+base, iid | 0.56 | 0.90 | 1.00 | 1.00 | 1.00 | 1.00 |
+| nb, iid | 0.37 | 0.70 | 0.91 | 0.95 | **1.00** | 1.00 |
+| tok (answer as token), iid | 0.02 | 0.03 | 0.03 | 0.02 | 0.03 | 0.03 |
+| oracle | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+- Trace correctness (every sentence's frame right, so every intermediate state exact) equals
+  answer accuracy within 0.01 on iid.
+- On `templates`, 2.5% of stories get the right answer from a wrong trace. Scoring answers alone
+  would overstate accuracy.
+
+**Cost.** Fitting takes 0.01 s (nb, n = 100) to 0.3 s (lr+base, n = 1000) of CPU. Solving takes
+0.4 to 1.4 ms per story. The model is a 17-frame table or classifier over about 10² features.
+
+### 2.2 MID-MATH-002: numbers
+
+From n = 50 (lr) or 250 (nb) on, **every number split is 1.000**: up to 10^9, 10^12 and 10^30, and
+exact fractions like `31/2`. The answer-token control is 0.000 on all of them.
+
+- This is by construction. Numbers enter as typed values, so magnitude cannot matter once frames
+  are right. Accuracy equals iid accuracy at every n.
+- What is shown is that nothing in frame selection depends on the numbers.
+- No parsing failures occurred. The reader is supplied and was not stressed: "twenty", "a dozen",
+  "1,000" and negative numbers are untested.
+
+### 2.3 MID-MATH-003: composition and depth
+
+**Train on one-event stories only (`train1`), test on 3-to-6-event chains:**
+
+| n | 10 | 25 | 50 | 100 | 250 |
+|---|---|---|---|---|---|
+| lr | 0.19 | 0.81 | 0.98 | **1.00** | 1.00 |
+| nb | 0.12 | 0.58 | 0.59 | 0.86 | **1.00** |
+
+**Add and subtract learned separately, composed untrained.** The training stories each contain one
+add *or* one subtract event; the test chains mix both. That gives 98% at n = 25 (lr+base) and
+100% at n = 100. The test has only 72 such chains, so this is a small result.
+
+**What this does and does not show.**
+- The composition is the executor's: state persists between sentences by design.
+- The finding is that frames learned in isolation are context-free enough to be chained. No frame
+  learned from short stories broke in long ones.
+- It is *not* evidence that composition itself was learned. A learner that had to discover
+  sequencing would be the real test (§4).
+
+### 2.4 MID-MATH-004: does the frozen TinyStories base support grounding?
+
+**(a) Unseen names and objects (`lexical`).**
+- Without the base: **0.000** at every n. Every failure is entity detection; the operations are
+  98–100% right.
+- With base v1: 0.94 (nb) and **1.00 (lr)** from n = 50.
+
+**(b) Unseen phrasings.**
+
+| | templates n=100 | templates n=1000 | templates2 n=100 | templates2 n=1000 |
+|---|---|---|---|---|
+| nb | 0.23 | 0.15 | 0.19 | 0.15 |
+| nb+base | 0.19 | 0.09 | 0.16 | 0.11 |
+| lr | 0.17 | 0.11 | 0.57 | 0.53 |
+| lr+base | 0.22 | 0.21 | 0.58 | 0.57 |
+
+- The base adds nothing to phrasing generalisation; for counting it subtracts.
+- Counting declines as data grows: the trained cues become more confident and override the
+  unfamiliar words.
+- About 80% of `templates` stories fail at operation selection, not binding. Each held-out
+  phrasing is either always right or always wrong (`mid/diag_templates.py`):
+
+| phrasing (held out) | read as |
+|---|---|
+| "E2 had Q less O than E1" | *add* (the base puts **less** nearest **more**, cos 0.58) |
+| "E1 owned Q O" | *subtract* (**owned** nearest **lost**) |
+| "E1 took Q O from E2" | transfer with giver and receiver swapped |
+| "E1 had Q boxes , and each box had Q O" | copy, not multiply |
+| "put … into Q boxes with the same number in each" | multiply, not divide |
+| "E1 had Q friends at the park" (a distractor) | initialise the story's count |
+| "dropped", "broke", "got", "kept", "a friend gave" | **right** (100%) |
+
+**The frame-inventory ceiling is not the cause.**
+- Only 3.7% of `templates` sentences (all "took … from") need a frame absent from training. That
+  caps story accuracy at 0.86 (`templates2`: 0.94, "got … from").
+- Observed accuracy is far below both.
+
+**(c) Does a better base give better grounding?** Swept over the embeddings of the F1 checkpoints
+pre-trained on 1k, 10k and 100k sentences (lr+base, n = 100):
+
+| base embeddings | lexical | templates | templates2 |
+|---|---|---|---|
+| 1k | 0.17 | 0.21 | 0.32 |
+| 10k | 0.71 | 0.41 | 0.50 |
+| 100k (= base v1) | **1.00** | 0.22 | 0.58 |
+| no base (lr) | 0.00 | 0.17 | 0.57 |
+
+- **For entity grounding, yes: monotone and large.**
+- For phrasing, no. Weaker bases *hurt* (0.32 and 0.50 against 0.57 with no base), and the 100k
+  base only stops hurting.
+- So the early answer to the programme's question is: better language modelling improves
+  *what counts as a thing*, but not *what a verb does to a quantity*. At least, not through
+  frozen input embeddings at this scale.
+- The base's contextual (attention) states are untested.
+
+### 2.5 Phrasing repair, and retention
+
+Stories from `templates` were added to the training set (k of them), then the learners were scored
+on the rest of `templates`, on `templates2` (still unseen) and on `iid`:
+
+| | k=0 | 5 | 20 | 50 |
+|---|---|---|---|---|
+| templates_rest, lr+base, n=1000 | 0.22 | 0.73 | **0.99** | 1.00 |
+| templates2, lr+base, n=1000 | 0.56 | 0.71 | 0.72 | 0.73 |
+| templates2, lr, n=1000 | 0.50 | 0.60 | 0.63 | 0.63 |
+| templates2, nb+base, n=100 | 0.20 | 0.43 | 0.58 | 0.69 |
+| templates2, nb, n=100 | 0.26 | 0.40 | 0.40 | 0.42 |
+| iid, lr / lr+base, any n | 1.00 | 1.00 | 1.00 | 1.00 |
+
+- 20 stories that use new phrasings repair them.
+- Trained phrasings are retained: lr stays at 100%; nb at n = 100 moves within 0.93–0.97, its
+  seed range.
+- **Lead (exploratory):** once the training phrasings are more varied, the base starts to help a
+  third, unseen set (+0.10 for lr+base over lr; +0.27 for nb+base over nb). Base value may grow
+  with phrasing diversity.
+
+### 2.6 Controls
+
+**Answer-as-token** (the "learn the answer by prediction" control at this scale): 2–4% on
+integer splits, 0% on fractions and on numbers above 10³, flat in n.
+
+**Frozen base v1, no mid-training.** Its vocabulary contains the answer as a single token for:
+- 45% of iid stories;
+- 23% of depth stories;
+- 0% of rational stories;
+- ≤ 1% of stories with numbers above 10³.
+
+That is a ceiling on what it could emit (`session001-base-answer-coverage.txt`), not a measured
+accuracy.
+
+**Retention of pre-trained capability.** The base is frozen and verified unchanged, so retention is
+by construction.
+
+## 3. What was learned
+
+1. **Separating meaning from computation works where it is easy to see.** Once frames are right,
+   magnitude, exactness and depth come free (§2.2, §2.3). The interesting results are therefore
+   about *frame selection*, not arithmetic.
+2. **Sample efficiency:** 50 stories for a 17-frame vocabulary with fixed phrasings. That is a
+   claim about this closed task, not about mathematics in general.
+3. **The bottleneck is lexical semantics of change.**
+   - Which way a verb moves a quantity (less/more, owned/lost, took/gave) is what fails.
+   - Distributional embeddings from 100k TinyStories sentences do not encode it; they encode role
+     similarity.
+   - Entity identity they do encode, and it improves monotonically with pre-training data.
+4. **No architectural superiority is claimed.** The matched comparisons here are learner against
+   learner over the same primitives. There is no transformer arm.
+
+## 4. Next direction
+
+1. **Contextual base states, not just `ein`.** Re-run §2.4 with base v1's attention block
+   features. That is the fair test of "does the frozen LM ground operations".
+2. **Learn the direction of change from the base's predictions, not its embeddings.** For example,
+   use what the LM expects to happen to a count after a verb ("she ___ 3 of her apples, so she had
+   fewer"). This needs a probing set written in story language.
+3. **Make composition a learned thing.**
+   - Remove the sequential executor's assumption that sentences apply in order.
+   - Include sentences that refer back ("the apples she had found"), so state must be addressed,
+     not just updated. This is MID-MATH-005 / MID-BIND.
+4. **Object typing.** The "friends at the park" failure is a binding failure: the quantity belongs
+   to a different object. Track a typed object per quantity.
+5. **Transformer with the same primitives** (arm 4 of the original plan). It should run on the GPU
+   when pre-training is not using it.
+6. **MID-MATH-006** (graph + arithmetic): not started. Gate it on items 1 and 3.
+
+## 5. Reproduce
+
+```sh
+python3 mid/mathstories.py data-mid/math001                      # all splits (hashes in tables/math001-data-manifest.json)
+python3 mid/run001.py data-mid/math001 OUT.json --seeds 3 --eval-n 500          # §2.1, 2.2, 2.4
+python3 mid/run001.py data-mid/math001 OUT.json --train train1 --seeds 3 --eval-n 500 \
+    --sizes 10,25,50,100,250 --arms oracle,nb,nb+base,lr,lr+base --splits iid,depth,distract   # §2.3
+python3 mid/run001.py ... --train train1 --filter addsub ...                     # §2.3, add/sub
+python3 mid/run001.py ... --base ckpt/fblock-F1-1k ...                           # §2.4(c)
+python3 mid/adapt.py data-mid/math001 OUT.json                                   # §2.5
+python3 mid/diag_templates.py data-mid/math001 templates lr+base 1000             # §2.4(b)
+python3 mid/frame_ceiling.py data-mid/math001                                     # ceiling
+python3 mid/summarise.py OUT.json acc                                            # tables
+```
+
+The exact commands, with their time bounds, are `docs/mid/tables/session001/go*.sh`. Everything
+ran single-threaded at nice 10 on CPU. The whole session's compute was a few CPU-minutes.

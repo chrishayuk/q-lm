@@ -1,0 +1,18 @@
+frames in train[:4000]: 17
+iid         sentences with an untrained frame 0.000; stories with one 0.000  (story-level ceiling 1.000)
+templates   sentences with an untrained frame 0.037; stories with one 0.140  (story-level ceiling 0.860)
+      E1 took <Q> toys from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 took <Q> cars from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 took <Q> apples from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 took <Q> rocks from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 took <Q> cookies from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 took <Q> balls from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+templates2  sentences with an untrained frame 0.016; stories with one 0.063  (story-level ceiling 0.937)
+      E1 got <Q> cookies from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 got <Q> toys from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 got <Q> rocks from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 got <Q> apples from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 got <Q> balls from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+      E1 got <Q> cars from E2 . -> [["E2", "sub", ["E2", "Q1"]], ["E1", "add", ["E1", "Q1"]]]
+lexical     sentences with an untrained frame 0.000; stories with one 0.000  (story-level ceiling 1.000)
+depth       sentences with an untrained frame 0.000; stories with one 0.000  (story-level ceiling 1.000)

@@ -1,0 +1,11 @@
+split       answers emittable by base v1 as a single token (digits or a number word)
+iid         0.451
+templates   0.473
+lexical     0.466
+depth       0.234
+distract    0.458
+rational    0.000
+num1e3      0.010
+num1e6      0.000
+num1e12     0.002
+num1e30     0.002

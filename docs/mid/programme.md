@@ -31,10 +31,12 @@ wait for pre-training to reach parity with transformers.
 | | base v1 | base v2 | base v3 |
 |---|---|---|---|
 | select bits/token (pre-training's number) | 4.6527 (exploratory) | | |
-| MID-MATH-001: exact answer, held-out templates, n = 100 | see results | | |
-| MID-MATH-001: exact answer, lexical, n = 100 | see results | | |
-| unseen depth | see results | | |
-| mid-training cost | see results | | |
+| *(probe, embeddings only)* unseen names at 1k / 10k / 100k pre-training sentences | 0.17 / 0.71 / 1.00 | | |
+| MID-MATH-001: stories to reach 100% iid (lr / counting) | 50 / 250 | | |
+| exact answer, unseen phrasings, lr+base, n = 100 (templates / templates2) | 0.22 / 0.58 (no base: 0.17 / 0.57) | | |
+| exact answer, unseen names, lr+base, n = 100 | 1.00 (no base: 0.00) | | |
+| unseen depth (3–6 events), trained on 1 event, lr, n = 100 | 1.00 | | |
+| mid-training cost (fit, lr+base, n = 1000) | 0.3 CPU-s | | |
 
 The open question behind the matrix: does better language modelling give better reasoning, or are
 the two substantially independent?

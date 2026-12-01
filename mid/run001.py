@@ -78,8 +78,13 @@ def main():
     ap.add_argument("--filter", default="")
     ap.add_argument("--splits", default=",".join(SPLITS))
     ap.add_argument("--eval-n", type=int, default=1000)
+    ap.add_argument("--base", default="", help="another checkpoint dir, for the base-quality probe")
     a = ap.parse_args()
-    base = Base()
+    if a.base:
+        bid = json.load(open(os.path.join(a.base, "manifest.json")))["checkpoint_id"]
+        base = Base(a.base, expect=bid)
+    else:
+        base = Base()
     pool_all = load(os.path.join(a.data, a.train + ".jsonl"))
     pool, dev = pool_all[:4000], pool_all[4000:]
     tests = {"dev": dev}
@@ -94,7 +99,7 @@ def main():
         tests["dev"] = dev
     tests = {k: v[: a.eval_n] for k, v in tests.items() if v}
     res = dict(base=base.id, data_manifest=hashlib.sha256(open(os.path.join(a.data, "manifest.json"), "rb").read()).hexdigest(),
-               train=a.train, filter=a.filter, pool=len(pool), split_sizes={k: len(v) for k, v in tests.items()},
+               base_path=a.base or "ckpt/day-100k-BC-pen", train=a.train, filter=a.filter, pool=len(pool), split_sizes={k: len(v) for k, v in tests.items()},
                argv=sys.argv, rows=[])
     t0 = time.time()
     for n in [int(x) for x in a.sizes.split(",")]:
