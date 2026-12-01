@@ -1,2 +1,5 @@
 ckpt/explore-1k-BCcoop: engine select 6.237675; numpy 6.237675; max per-token gap 1.1e-12
 ckpt/explore-1k-BCcoop-tied: engine select 6.239873; numpy 6.239873; max per-token gap 1.1e-12
+ckpt/explore-1k-BCcoop: engine select 6.237675; numpy 6.237675; max per-token gap 1.1e-12
+ckpt/explore-1k-BCcoop-tied: engine select 6.239873; numpy 6.239873; max per-token gap 1.1e-12
+ckpt/explore-10k-BC-pen: engine select 5.193625; numpy 5.193625; max per-token gap 7.3e-13
