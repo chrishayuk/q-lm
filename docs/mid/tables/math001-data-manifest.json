@@ -242,6 +242,26 @@
    "n": 1000,
    "sha256": "ae7bb0b7e911083cc688ed72f6163defc444c725d86429e499f1d0b935a4eeee"
   },
+  "templates3": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": 3,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "15d2d371daa900996d50de7a5ded245c818fd4f3fa33d9930d830ce6ddfc2455"
+  },
   "train": {
    "config": {
     "allow_rational": false,

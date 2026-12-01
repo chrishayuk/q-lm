@@ -93,6 +93,29 @@ Q2 = {
     "share": ["{a} gave all {ps} {o} to {n} friends , the same number to each . how many {o} did each friend get ?"],
 }
 
+
+# Third held-out phrasing set, written 21:18Z AFTER the templates/templates2 diagnoses (so possibly
+# biased by them), with each kind varied in both construction and verb; sealed before scoring.
+T3 = {
+    "init": ["at first , {a} had {n} {o} .", "in {a} 's room there were {n} {o} ."],
+    "init_groups": ["{a} made {n} piles of {o} , and there were {m} {o} in each pile ."],
+    "add": ["{a} found {n} more {o} in the garden .", "then {a} 's dad brought {ps} {n} more {o} ."],
+    "sub": ["{a} lost {n} of {ps} {o} in the park .", "a dog ate {n} of {a} 's {o} ."],
+    "transfer": ["{a} gave {n} of {ps} {o} to {b} .", "{b} was given {n} {o} by {a} ."],
+    "scale": ["soon , {a} had {f} as many {o} as {p} had before ."],
+    "half_transfer": ["{a} gave {b} half of all {ps} {o} ."],
+    "cmp_more": ["{b} had {n} more {o} than {a} had ."],
+    "cmp_fewer": ["{b} had {n} fewer {o} than {a} had ."],
+    "cmp_times": ["{b} had {f} as many {o} as {a} had ."],
+    "distractor": ["{a} had {n} hats in {ps} room ."],
+}
+Q3 = {
+    "have": ["how many {o} does {a} have ?"],
+    "total": ["how many {o} do {a} and {b} have now ?"],
+    "diff": ["how many more {o} does {a} have now than {b} ?"],
+    "share": ["{a} gave {ps} {o} to {n} friends so that each friend got the same number . how many {o} did each friend get ?"],
+}
+
 # ---------------------------------------------------------------- splits
 # train: train templates, train names/objects, operands 1..12, 1-2 events after setup, integer
 # results, distractors at 10%. Every other split changes one axis.
@@ -107,6 +130,7 @@ SPLITS = {
     "num1e30":    dict(lo=10**12, hi=10**30),
     "templates":  dict(held_templates=True),                     # unseen phrasings of the same ops
     "templates2": dict(held_templates=2),                        # a second, later-sealed phrasing set
+    "templates3": dict(held_templates=3),                        # a third (written after diagnosis)
     "lexical":    dict(held_lexicon=True),                       # unseen names and objects
     "depth":      dict(events=(3, 6)),                           # longer chains than any in train
     "distract":   dict(p_distract=1.0, n_distract=(2, 3)),       # irrelevant quantities
@@ -210,6 +234,8 @@ class Builder:
     def tmpl(self, table, kind):
         if self.cfg["held_templates"] == 2:
             return self.rng.choice((T2 if table is T else Q2)[kind])
+        if self.cfg["held_templates"] == 3:
+            return self.rng.choice((T3 if table is T else Q3)[kind])
         tr, held = table[kind]
         return self.rng.choice(held if self.cfg["held_templates"] else tr)
 
@@ -397,7 +423,7 @@ def simulate_states(events):
 
 
 SIZES = {"train": 5000, "train1": 5000, "iid": 1000, "num1e3": 500, "num1e6": 500, "num1e12": 500, "num1e30": 500, "numbers": 1000, "templates": 1000, "lexical": 1000, "depth": 1000,
-         "distract": 1000, "rational": 1000, "templates2": 1000}
+         "distract": 1000, "rational": 1000, "templates2": 1000, "templates3": 1000}
 
 
 def main():
