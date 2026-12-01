@@ -29,6 +29,8 @@ Arms:
   read        as ctx, with only the attention-read half of the state
   emb         control for ctx: mean INPUT embedding (ein) plus the slot pattern; no words, no context
   slots       control for emb: the slot pattern alone (base entity detection only)
+  readmax     slot pattern + mean (+) max over the sentence of the attention-read half of the state
+  embmax      matched control: slot pattern + mean (+) max of the embedding half of the state
   tok         answer-as-token control: the answer string predicted as a class from the story's
               bag of words (it can only emit answers seen in training)
 """
@@ -76,7 +78,15 @@ class Base:
             ids = [self.idx.get(t, self.idx["3"]) for t in unit.split()] + [len(self.idx)]
             st = np.asarray(self._bm.run(ids)["states"])[:-1]
             cache[unit] = st.mean(0)
+            self.__dict__.setdefault("_ctxmax", {})[unit] = st.max(0)
         return cache[unit]
+
+    def ctx_meanmax(self, unit, half):
+        """mean (+) max over the unit's tokens of one half of the contextual state: 'emb' or 'read'."""
+        m = self.ctx(unit); x = self._ctxmax[unit]
+        d = m.shape[0] // 2
+        sl = slice(0, d) if half == "emb" else slice(d, None)
+        return np.concatenate([m[sl], x[sl]])
 
     def has(self, w):
         return w in self.idx
@@ -252,6 +262,9 @@ class LR:
                     E[i] = np.mean(vs, axis=0)
             X = hstack([X, csr_matrix(E)]).tocsr()
         if self.ctx is not None:
+            if self.ctx in ("readmax", "embmax"):
+                C = np.stack([self.base.ctx_meanmax(u, self.ctx[:-3]) for u in self._units])
+                return hstack([X, csr_matrix(C)]).tocsr()
             C = np.stack([self.base.ctx(u) for u in self._units])
             if self.ctx == "read":  # the attention-read half only (states are embedding | read)
                 C = C[:, C.shape[1] // 2:]
@@ -301,8 +314,8 @@ class Arm:
             self.train_frames = set(y)
             self.wcands = sorted(w for w in set(t for x in X for t in x)
                                  if self.base and self.base.has(w))
-            if self.kind in ("lr+ctx", "ctx", "read"):
-                part = {"read": "read"}.get(self.kind, "all")
+            if self.kind in ("lr+ctx", "ctx", "read", "readmax", "embmax"):
+                part = {"read": "read", "readmax": "readmax", "embmax": "embmax"}.get(self.kind, "all")
                 self.clf = LR(base=self.base, ctx=part, bag=self.kind == "lr+ctx").fit(X, y, units=U)
             elif self.kind == "emb":  # control: mean INPUT embedding + slot pattern, no words, no context
                 self.clf = LR(base=self.base, bag=False).fit(X, y)
@@ -323,7 +336,7 @@ class Arm:
     def is_ent(self, tok):
         if tok in self.ents:
             return True
-        if tok in self.seen or self.base is None or not (self.kind.endswith("base") or self.kind in ("lr+ctx", "ctx", "read", "emb", "slots")):
+        if tok in self.seen or self.base is None or not (self.kind.endswith("base") or self.kind in ("lr+ctx", "ctx", "read", "emb", "slots", "readmax", "embmax")):
             return False
         # unseen token: nearest seen base word, entity or not
         e = self.base.nearest(tok, self.ent_cands)
@@ -365,7 +378,7 @@ class Arm:
             abstr = [(g[0], g[1], g[2]) for g in gold]
         elif self.kind.startswith("nb"):
             preds = [self.clf.predict(feats(self.map_unseen(t))) for t, _, _ in abstr]
-        elif "ctx" in self.kind or self.kind == "read":
+        elif "ctx" in self.kind or self.kind in ("read", "readmax", "embmax"):
             preds = self.clf.predict_many([t for t, _, _ in abstr], units=p["units"])
         else:
             preds = self.clf.predict_many([self.map_unseen(t) for t, _, _ in abstr])

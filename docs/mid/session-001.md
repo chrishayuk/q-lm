@@ -367,6 +367,29 @@ At n = 100, every difference includes 0.
 4. Trained phrasings are 100% at n = 1000 for every arm, so nothing here trades in-distribution
    accuracy, beyond the 50-against-250 sample cost of dropping word identities.
 
+**Pooling check (21:37Z).**
+
+The engine state at position t is [`ein`(token t−1) | attention read over tokens before t−1]
+(`v6/fblock.py` `states_batch`). `ctx` and `read` average these over the sentence's positions; the
+END position is dropped.
+
+Two pooled arms, mean ⊕ max over the sentence, each with the slot pattern:
+- `readmax`: the read half;
+- `embmax`: the embedding half, the matched control.
+
+| arm (held-out families) | n = 100 | n = 1000 |
+|---|---|---|
+| emb | 0.50 | 0.57 |
+| embmax | 0.47 | 0.44 |
+| read | 0.48 | 0.51 |
+| readmax | 0.43 | 0.43 |
+
+- readmax − embmax: −0.04 [−0.09, +0.00] at n = 100 and −0.01 [−0.07, +0.04] at n = 1000.
+- Max pooling hurts both halves.
+- Under either pooling there is **no evidence that base v1's attention read carries
+  operation information beyond its input embeddings.**
+- Per-token states at the verb remain untested.
+
 **Does more pre-training give better grounding? (21:34Z, the same 16 partitions)**
 
 `emb` and `lr+base` were re-run with the input embeddings of the F1 checkpoints pre-trained on 1k
