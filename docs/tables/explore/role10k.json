@@ -1,0 +1,65 @@
+{
+ "note": "EXPLORATORY (daytime programme 2026-12-01, workstream 4: occurrence-dependent representations).",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 140582,
+    "pairs": 949466,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.3125999197042542e-14,
+    "seconds": 26.30956792831421
+   },
+   "fit": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 8.008772118322344e-16,
+    "seconds": 2.494174003601074
+   },
+   "sel": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.2009289264678955
+   }
+  }
+ },
+ "config": {
+  "hash": "9a9847603a0ea969df4694797f21a710e5b6e4cd25511fbda29a0a02d9897270",
+  "spec": {
+   "engine_sha256": "5f3147add1c6f0b6e6e6056a792a5cf87e9f103aecd8dc0d3a9bc833a66eb42f",
+   "representations": "d02d465c7d7410cd39c5bf2c18fe66efb0e98e6b51b7f13647ff4ad10b226947",
+   "train_text": "5ad69c671fbb169c2bbbbf6b31eabed2d165af9a9c6627e63eeefdaacf397cf2",
+   "dev_text": "f15607e5f1b912ae7fac6cef623a221bbb60b2159111fd2cabfc82d438a5cccf",
+   "cell": [
+    32,
+    10000,
+    10000,
+    10000
+   ],
+   "extra": {
+    "script": "role10k v2",
+    "attention": "runs/explore/t10-BC-p.npy",
+    "hmm": "data-ts/hmm-10000-50.npz",
+    "proj": "SVD 32",
+    "readout": "fit_grouped_native lam_w 1e-6 lam_b 1e-5",
+    "shuffle_seed": 0
+   }
+  }
+ },
+ "K0": {
+  "inputs": 64,
+  "dev": 5.1779569724557,
+  "select": 5.193625163229205,
+  "complete": true,
+  "iterations": 1020,
+  "seconds": 16863.529641866684,
+  "cpu_seconds": 11782.712262
+ }
+}
