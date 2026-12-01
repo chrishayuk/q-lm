@@ -343,5 +343,157 @@
    }
   }
  },
- "B_choice": 0.001
+ "B_choice": 0.001,
+ "BC lam_M 1e-02 lam_q 1e-03": {
+  "rounds": [
+   {
+    "dev": 5.937897271541944,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 24,
+     "converged": true,
+     "seconds": 11.076581954956055
+    },
+    "readout_iterations": 276,
+    "readout_complete": true,
+    "norm_M": 0.5978122664631687,
+    "norm_qb": 1.7923924131256221
+   },
+   {
+    "dev": 5.971490757510396,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 27,
+     "converged": true,
+     "seconds": 17.230497121810913
+    },
+    "readout_iterations": 271,
+    "readout_complete": true,
+    "norm_M": 0.858126506553487,
+    "norm_qb": 3.4113379648898343
+   },
+   {
+    "dev": 6.031373291786267,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 26,
+     "converged": true,
+     "seconds": 13.275874853134155
+    },
+    "readout_iterations": 257,
+    "readout_complete": true,
+    "norm_M": 0.9432497647703554,
+    "norm_qb": 4.4572051580288665
+   }
+  ],
+  "chosen_round": 1,
+  "dev": 5.937897271541944,
+  "select": {
+   "bits": 6.261508657469191,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.275308708000494,
+   "seen_contribution": 4.8506733811086695,
+   "unseen_bits": 17.52701941549708,
+   "unseen_contribution": 1.4108352763605227,
+   "common_set_bits": 5.275308708000494,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.039551300378592426
+  },
+  "minus_U": {
+   "diff": -0.010686503827420523,
+   "ci95": [
+    -0.019592422763676537,
+    -0.0020811926285666574
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.003978021913230583,
+    "pos 2-4": 0.009450372603051949,
+    "pos 5-9": -0.0007775654258042114,
+    "pos 10+": -0.041404947918213066,
+    "freq top50": 0.004488499446417506,
+    "freq 51-500": -0.035607813374790714,
+    "freq rarer": -0.02308962527551706,
+    "freq END": -0.011530741082203463,
+    "retrieval-eligible": 0.061073111067703655,
+    "not eligible": -0.01513869969284438
+   }
+  }
+ },
+ "BC lam_M 1e-03 lam_q 1e-03": {
+  "rounds": [
+   {
+    "dev": 5.939016647590592,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 24,
+     "converged": true,
+     "seconds": 13.644793272018433
+    },
+    "readout_iterations": 283,
+    "readout_complete": true,
+    "norm_M": 2.5503315613658772,
+    "norm_qb": 1.7921851136759517
+   },
+   {
+    "dev": 5.9763472870411976,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 29,
+     "converged": true,
+     "seconds": 27.99933695793152
+    },
+    "readout_iterations": 271,
+    "readout_complete": true,
+    "norm_M": 3.737326141866072,
+    "norm_qb": 3.3425552776908214
+   },
+   {
+    "dev": 6.029231169928043,
+    "attention": {
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "iterations": 24,
+     "converged": true,
+     "seconds": 12.543445825576782
+    },
+    "readout_iterations": 271,
+    "readout_complete": true,
+    "norm_M": 4.228889640600617,
+    "norm_qb": 4.345722106155512
+   }
+  ],
+  "chosen_round": 1,
+  "dev": 5.939016647590592,
+  "select": {
+   "bits": 6.263368681035203,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.27744789013361,
+   "seen_contribution": 4.852640370038571,
+   "unseen_bits": 17.525690568649317,
+   "unseen_contribution": 1.4107283109966318,
+   "common_set_bits": 5.27744789013361,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.03966343484350989
+  },
+  "minus_U": {
+   "diff": -0.008826480261409496,
+   "ci95": [
+    -0.018815044472470042,
+    0.0008895841433368534
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.004975074808249657,
+    "pos 2-4": 0.015033610274900442,
+    "pos 5-9": 0.0011202565803400785,
+    "pos 10+": -0.041023928665292184,
+    "freq top50": 0.0055001550652006735,
+    "freq 51-500": -0.03229251564110257,
+    "freq rarer": -0.021930679857602386,
+    "freq END": -0.007807711954435833,
+    "retrieval-eligible": 0.06318948551412062,
+    "not eligible": -0.013294580954799741
+   }
+  }
+ }
 }

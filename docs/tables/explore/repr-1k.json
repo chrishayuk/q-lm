@@ -1,0 +1,308 @@
+{
+ "note": "EXPLORATORY",
+ "readout_lam": [
+  1e-05,
+  1e-05
+ ],
+ "lam_attention": 0.001,
+ "R0 lam_r 0e+00": {
+  "fd_check": {
+   "directional_fd": -0.0007680522662312227,
+   "analytic": -0.0007680521044699663,
+   "rel": 2.106123027300554e-07
+  },
+  "rounds": [
+   {
+    "dev": 5.939015986869955,
+    "train": 3.3893754111939725,
+    "step_converged": true,
+    "step_iterations": 24,
+    "step_seconds": 24.84138822555542,
+    "readout_complete": true,
+    "readout_iterations": 269,
+    "norm_attention": 3.117068904368441,
+    "norm_offsets": 0.0
+   },
+   {
+    "dev": 5.976348002002758,
+    "train": 3.2218496993541725,
+    "step_converged": true,
+    "step_iterations": 29,
+    "step_seconds": 17.139976978302002,
+    "readout_complete": true,
+    "readout_iterations": 270,
+    "norm_attention": 5.014009748092301,
+    "norm_offsets": 0.0
+   },
+   {
+    "dev": 6.02923181556063,
+    "train": 3.135917409231261,
+    "step_converged": true,
+    "step_iterations": 24,
+    "step_seconds": 16.895150184631348,
+    "readout_complete": true,
+    "readout_iterations": 260,
+    "norm_attention": 6.06374779172125,
+    "norm_offsets": 0.0
+   }
+  ],
+  "chosen_round": 1,
+  "admissible": true,
+  "dev": 5.939015986869955,
+  "select": {
+   "bits": 6.26336871750962,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.277447811025243,
+   "seen_contribution": 4.852640297298023,
+   "unseen_bits": 17.525691925443308,
+   "unseen_contribution": 1.4107284202115975,
+   "common_set_bits": 5.277447811025243,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.03966339961648176
+  },
+  "minus_U": {
+   "diff": -0.008826443786991956,
+   "ci95": [
+    -0.01881510797745155,
+    0.000889502020590496
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.0049697255108490206,
+    "pos 2-4": 0.015031532230721758,
+    "pos 5-9": 0.001118903444838437,
+    "pos 10+": -0.04102348653663925,
+    "freq top50": 0.005499182867756846,
+    "freq 51-500": -0.03229084168871341,
+    "freq rarer": -0.021929684681012463,
+    "freq END": -0.007807748628978384,
+    "retrieval-eligible": 0.06318492721428348,
+    "not eligible": -0.013294259405901667
+   }
+  },
+  "novel_bigrams": {
+   "tokens": 5375,
+   "bits": 10.225779843549356,
+   "U_bits": 10.232256247297215
+  },
+  "train_change": -0.17930603271991785,
+  "dev_change": -0.018551624348033258,
+  "seconds": 231.39433813095093
+ },
+ "R1 lam_r 0e+00": {
+  "fd_check": {
+   "directional_fd": -0.002284591649193146,
+   "analytic": -0.002284591438427421,
+   "rel": 9.22553162879556e-08
+  },
+  "rounds": [
+   {
+    "dev": 5.941582721995955,
+    "train": 3.374875780812358,
+    "step_converged": true,
+    "step_iterations": 23,
+    "step_seconds": 20.498825073242188,
+    "readout_complete": true,
+    "readout_iterations": 263,
+    "norm_attention": 4.052447849917177,
+    "norm_offsets": 0.0
+   },
+   {
+    "dev": 5.97644607719139,
+    "train": 3.2111517306887536,
+    "step_converged": true,
+    "step_iterations": 25,
+    "step_seconds": 21.269140005111694,
+    "readout_complete": true,
+    "readout_iterations": 276,
+    "norm_attention": 5.918463236226509,
+    "norm_offsets": 0.0
+   },
+   {
+    "dev": 6.022927928461998,
+    "train": 3.1305580588237705,
+    "step_converged": true,
+    "step_iterations": 22,
+    "step_seconds": 11.22022294998169,
+    "readout_complete": true,
+    "readout_iterations": 268,
+    "norm_attention": 6.700689916520474,
+    "norm_offsets": 0.0
+   }
+  ],
+  "chosen_round": 1,
+  "admissible": true,
+  "dev": 5.941582721995955,
+  "select": {
+   "bits": 6.265691757976325,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.280148160090689,
+   "seen_contribution": 4.855123282096921,
+   "unseen_bits": 17.523704912882227,
+   "unseen_contribution": 1.4105684758794044,
+   "common_set_bits": 5.280148160090689,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.03966116806354286
+  },
+  "minus_U": {
+   "diff": -0.006503403320286684,
+   "ci95": [
+    -0.016683946095874938,
+    0.003395251824938274
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.0050350631270377165,
+    "pos 2-4": 0.018834944562989703,
+    "pos 5-9": 0.0015237577501808104,
+    "pos 10+": -0.03645051795970996,
+    "freq top50": 0.009910210212244502,
+    "freq 51-500": -0.031959101166660626,
+    "freq rarer": -0.024080552747859,
+    "freq END": -0.006588739792038071,
+    "retrieval-eligible": 0.06117773084612497,
+    "not eligible": -0.01070255720570378
+   }
+  },
+  "novel_bigrams": {
+   "tokens": 5375,
+   "bits": 10.229193133056311,
+   "U_bits": 10.232256247297215
+  },
+  "train_change": -0.19380566310153213,
+  "dev_change": -0.01598488922203334,
+  "seconds": 216.34864711761475
+ },
+ "R3 lam_r 1e-02": {
+  "fd_check": {
+   "directional_fd": -0.00015500412064994862,
+   "analytic": -0.00015500408212730838,
+   "rel": 2.485265557826018e-07
+  },
+  "rounds": [
+   {
+    "dev": 5.93945520205914,
+    "train": 3.3571635115056697,
+    "step_converged": true,
+    "step_iterations": 64,
+    "step_seconds": 29.96400284767151,
+    "readout_complete": true,
+    "readout_iterations": 273,
+    "norm_attention": 4.104257840718821,
+    "norm_offsets": 0.9660039396564813
+   },
+   {
+    "dev": 5.982374784775957,
+    "train": 3.1741465949952885,
+    "step_converged": true,
+    "step_iterations": 57,
+    "step_seconds": 26.396278142929077,
+    "readout_complete": true,
+    "readout_iterations": 278,
+    "norm_attention": 6.1557379678227075,
+    "norm_offsets": 1.4658915995524515
+   },
+   {
+    "dev": 6.027950616553989,
+    "train": 3.0885398233822228,
+    "step_converged": true,
+    "step_iterations": 64,
+    "step_seconds": 28.58451199531555,
+    "readout_complete": true,
+    "readout_iterations": 249,
+    "norm_attention": 7.107561356404531,
+    "norm_offsets": 1.6969461256395697
+   }
+  ],
+  "chosen_round": 1,
+  "admissible": true,
+  "dev": 5.93945520205914,
+  "select": {
+   "bits": 6.265063101751268,
+   "unseen_target_share": 0.08049487724724531,
+   "seen_bits": 5.279830576661795,
+   "seen_contribution": 4.854831262507152,
+   "unseen_bits": 17.519522825191682,
+   "unseen_contribution": 1.4102318392441167,
+   "common_set_bits": 5.279830576661795,
+   "common_set_tokens": 23783,
+   "unseen_mass": 0.03989153774967877
+  },
+  "minus_U": {
+   "diff": -0.007132059545343653,
+   "ci95": [
+    -0.01798343237377204,
+    0.0033323526131268473
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": -0.007587844736557567,
+    "pos 2-4": 0.01957495850364255,
+    "pos 5-9": 0.0006837475789740537,
+    "pos 10+": -0.03690365438663842,
+    "freq top50": 0.01135810599908759,
+    "freq 51-500": -0.035372948768750655,
+    "freq rarer": -0.02836496411868248,
+    "freq END": -0.006661376430944548,
+    "retrieval-eligible": 0.050775890244398825,
+    "not eligible": -0.01072485383508254
+   }
+  },
+  "novel_bigrams": {
+   "tokens": 5375,
+   "bits": 10.221425281777131,
+   "U_bits": 10.232256247297215
+  },
+  "train_change": -0.2115179324082206,
+  "dev_change": -0.018112409158848486,
+  "seconds": 207.2793960571289,
+  "drift_mean_rel": 0.012088587445993478,
+  "rows_moved": 1220,
+  "eff_rank_base": 15.092677503648567,
+  "eff_rank_refined": 15.415657082597376
+ },
+ "R3 lam_r 1e-03": {
+  "fd_check": {
+   "directional_fd": -9.890359642383827e-05,
+   "analytic": -9.89035693781651e-05,
+   "rel": 2.7345490100393976e-07
+  },
+  "rounds": [
+   {
+    "dev": 6.0532986761863405,
+    "train": 3.052788042590363,
+    "step_converged": false,
+    "step_iterations": 300,
+    "step_seconds": 130.40681290626526,
+    "readout_complete": true,
+    "readout_iterations": 264,
+    "norm_attention": 8.24258782261952,
+    "norm_offsets": 10.373642010190293
+   },
+   {
+    "dev": 6.175307448460206,
+    "train": 2.8212804423618216,
+    "step_converged": true,
+    "step_iterations": 283,
+    "step_seconds": 154.8294279575348,
+    "readout_complete": true,
+    "readout_iterations": 248,
+    "norm_attention": 10.628260570343434,
+    "norm_offsets": 13.127315217409707
+   },
+   {
+    "dev": 6.244382532012189,
+    "train": 2.7302294673272134,
+    "step_converged": true,
+    "step_iterations": 299,
+    "step_seconds": 166.63635897636414,
+    "readout_complete": true,
+    "readout_iterations": 232,
+    "norm_attention": 11.699930048638556,
+    "norm_offsets": 14.398301205462413
+   }
+  ],
+  "chosen_round": null,
+  "admissible": false
+ }
+}

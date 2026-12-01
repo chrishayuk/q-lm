@@ -1,0 +1,14 @@
+=== LEARNING-CURVE-001 cell u100k-refit3 at 2026-11-30T23:49:53Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631896.17 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.44 GB
+[U3] gate: U-W.npy under these states reproduces U.tok.npy: max gap 1.9e-13; select 4.806928
+  U-100k refit 1 readout refit (128 inputs): dev 0-999 4.8813 -> 4.8532 (best at 40); early stopping (dev 0-999); 795s
+[U3] refit 1: {'dev': 4.853243565789132, 'select': 4.771330013247558, 'best_iter': 40, 'stop': 'early stopping (dev 0-999)', 'seconds': 794.8878383636475}
+  U-100k refit 2 readout refit (128 inputs): dev 0-999 4.8532 -> 4.8425 (best at 30); early stopping (dev 0-999); 402s
+[U3] refit 2: {'dev': 4.842520203905229, 'select': 4.757281418830796, 'best_iter': 30, 'stop': 'early stopping (dev 0-999)', 'seconds': 401.7277686595917}
+  U-100k refit 3 readout refit (128 inputs): dev 0-999 4.8425 -> 4.8414 (best at 10); early stopping (dev 0-999); 350s
+[U3] refit 3: {'dev': 4.841384728784711, 'select': 4.754680139319012, 'best_iter': 10, 'stop': 'early stopping (dev 0-999)', 'seconds': 350.28278398513794}
+[U3] BC - U(1 fit): -0.1595 [-0.1721, -0.1471] counts True
+[U3] BC - U(refit3): -0.1073 [-0.1212, -0.0935] counts True
+[U3] B - U(refit3): -0.0757 [-0.0885, -0.0634] counts True
+[U3] U(refit3) - U(1 fit): -0.0522 [-0.0585, -0.0460] counts True
+[U3] checkpoint ckpt/fblock-F1-100k-att-uniformU-refit3: engine gap 2.1e-13
