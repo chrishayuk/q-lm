@@ -20,6 +20,9 @@
    block, learned attention's matched gain at 1k grows from −0.011 to −0.022 at fixed attention.
    Re-learning attention against that readout ("cooperative" alternation) brings BC − U to
    **−0.035 [−0.043, −0.026]**, with novel bigrams at −0.063.
+   - **Correction (advisor review, 2026-12-01):** the untied cooperative BC is *worse* than U on
+     retrieval-eligible tokens (+0.031). Its gain is on novel bigrams and the common set. Only the tied
+     cooperative variant improves every measured subgroup (item 2).
 2. **Soft weight tying is a real identity mechanism, but neutral overall.** It pulls the read block
    towards βEᵀ. On retrieval-eligible tokens it gains **−0.054 (U) and −0.073 (BC) against an untied
    fit with the same penalty**, and −0.055 and −0.075 against a shuffled prior. So the aligned identity
@@ -38,8 +41,11 @@
      early-stopped BC (5.2574).
    - Penalised BC (one round) scores **5.1936**. BC − U is **−0.053 [−0.061, −0.045]**, which counts,
      and every subgroup improves.
-   - That is below TF-ATT-4's 5.202, which is descriptive only: exploratory, one transformer run at 6k
-     steps, readout penalties chosen on dev with λ_w at the grid edge.
+   - That is below TF-ATT-4's 5.202, which is descriptive only: exploratory, with readout penalties
+     chosen on dev and λ_w at the grid edge.
+   - **Correction:** 5.202 is TF-ATT-4's 3-seed mean (seeds 5.228, 5.180, 5.198; range 0.047), not one
+     run. Against the seed mean, BC − TF-ATT-4 is **−0.008 [−0.037, +0.018]**: statistically level, not
+     ahead. BC beats seed 1, loses to seed 2 (+0.013) and ties seed 3 (section 10).
    - Under the same penalised rule, the matched attention gain grows with data: about −0.01 at 1k,
      −0.053 at 10k.
    - The 1k read-block penalty does **not** carry over: at 10k, 3 × λ_w on the read block is +0.016
@@ -155,7 +161,7 @@ The correction is e + A·relu(Pe): P is fixed and random (64 × 32), A is learne
 | penalised B (distance only), one round | 5.1979 | B − U −0.049 [−0.056, −0.041]; **BC − B −0.0043 [−0.0054, −0.0032]** (retrieval −0.013) |
 | penalised BC, soft-tied (λ_t = λ_w, β 2.70) | 5.1942 | tied − untied: overall +0.0006 (n.s.); **retrieval −0.013 [−0.019, −0.008]** |
 | penalised BC, soft-tied (λ_t = 3 × λ_w, β 2.50) | 5.2093 | +0.016 against untied (the stronger read-block penalty again) |
-| TF-ATT-1 / TF-ATT-4 (6k steps, one run each) | 5.410 / 5.202 | |
+| TF-ATT-1 / TF-ATT-4 (6k steps, 3-seed means; corrected) | 5.410 / 5.202 | BC − TF-ATT-4 −0.008 [−0.037, +0.018]; level (section 10) |
 
 BC − U by subgroup:
 
@@ -217,6 +223,40 @@ BC − U by subgroup:
    0-999 and select differences correlate at r = 0.98, and their signs agree 93% of the time.
    - Every dev gain of at least 0.015 bits also improved select (11 of 11), at about half the size.
    - Dev gains under 0.015 carried over only 3 times in 5.
-   - So treat dev gains under about 0.015 as unresolved at 1k, and expect select gains around half the
-     size of the dev gain.
+   - **Correction (advisor review):** this is an exploratory observation, not a selection rule. The 45
+     configurations are related (shared attention, nested penalties), so they are not independent
+     tests, and both splits have been consulted repeatedly tonight. 0.015 was read off the same data
+     it describes; it would need a fresh set of configurations to be tested as a rule.
 6. **Engine:** a native kernel for the tied objective with a prior (it can't use the class collapse).
+
+## 10. Addendum (2026-12-01, after the advisor review): against every transformer seed
+
+READING ONLY: no fitting. Script `v6/tf_seed_compare.py`; table `docs/tables/explore/tf-seed-compare.json`.
+Select split, BLOCK-PARITY-001's frozen story bootstrap. The parity counting rule (interval excludes 0,
+size ≥ 0.05, beyond the seed range) is applied descriptively.
+
+| size | Q-LM arm | select | − TF-ATT-4 mean | − TF-ATT-1 mean | retrieval-eligible − TF-ATT-4 |
+|---|---|---|---|---|---|
+| 1k | BC cooperative | 6.2377 | **−0.361 [−0.400, −0.325]**, counts | −1.036, counts | −0.873 |
+| 1k | BC cooperative, tied | 6.2399 | −0.358, counts | −1.034, counts | −0.940 |
+| 10k | U penalised | 5.2464 | +0.044 [+0.015, +0.073] | −0.163, counts | −0.165 |
+| 10k | B penalised | 5.1979 | −0.004 [−0.033, +0.023] | −0.212, counts | −0.186 |
+| 10k | BC penalised | 5.1936 | **−0.008 [−0.037, +0.018]**, level | −0.216, counts | −0.199 [−0.333, −0.071] |
+| 10k | BC penalised, tied | 5.1942 | −0.008 [−0.037, +0.019], level | −0.215, counts | −0.212 |
+
+**Transformer seeds:**
+- TF-ATT-4: 1k 6.569, 6.541, 6.685 (range 0.144); 10k 5.228, 5.180, 5.198 (range 0.047).
+- TF-ATT-1: 1k 7.302, 7.292, 7.227; 10k 5.468, 5.422, 5.339 (range 0.129).
+
+**Readings:**
+- **10k is parity with TF-ATT-4, not a lead.** The interval spans 0, and the difference is a sixth of
+  the seed range. Per seed: −0.034 [−0.067, −0.002], +0.013 (n.s.), −0.004 (n.s.).
+- **1k is a counted lead** over both transformer references, by the parity rule.
+- **TF-ATT-1 is beaten at both sizes**, beyond its seed range.
+- **Q-LM is better on retrieval-eligible tokens at 10k** (−0.20 against TF-ATT-4, interval excluding 0).
+  These are only 1,511 of 25,865 tokens, so they move the total by about −0.012. On the other 24,354
+  tokens Q-LM and TF-ATT-4 are level (+0.003). Within-sentence recall is not where Q-LM trails at 10k.
+- The distance-only B is already level with TF-ATT-4 (−0.004).
+- All Q-LM arms are exploratory and were chosen on dev; the transformers were not tuned per size. This
+  is a reading, not the registered qualification.
+
