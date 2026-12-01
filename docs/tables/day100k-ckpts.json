@@ -1,0 +1,39 @@
+{
+ "ckpt/day-100k-U-pen": {
+  "arm": "U",
+  "select": 4.761286874796186,
+  "engine_select": 4.761286874796184,
+  "max_token_gap": 6.483702463810914e-13,
+  "source": "ckpt/fblock-F1-100k-att-uniformU-refit3"
+ },
+ "ckpt/day-100k-BC-pen": {
+  "arm": "BCh",
+  "select": 4.6527085339218255,
+  "engine_select": 4.6527085339218255,
+  "max_token_gap": 6.68593652664029e-13,
+  "source": "ckpt/fblock-F1-100k-att-learnBC"
+ },
+ "ckpt/day-100k-U-pen-T": {
+  "arm": "U / T* 0.9815",
+  "select": 4.758975473076825,
+  "engine_select": 4.758975473076833,
+  "source": "ckpt/fblock-F1-100k-att-uniformU-refit3"
+ },
+ "ckpt/day-100k-BC-pen-T": {
+  "arm": "BCh / T* 0.9833",
+  "select": 4.650536097035841,
+  "engine_select": 4.650536097035842,
+  "source": "ckpt/fblock-F1-100k-att-learnBC"
+ },
+ "ckpt/fblock-F1-100k-att-learnBC": {
+  "arm": "BC early-stopped (historical)",
+  "source": "ckpt/fblock-F1-100k-att-learnBC",
+  "select": 4.647407957179627
+ },
+ "ckpt/day-100k-histBC-T": {
+  "arm": "BC early-stopped (historical) / T* 1.0271",
+  "select": 4.646606925542215,
+  "engine_select": 4.64660692554221,
+  "source": "ckpt/fblock-F1-100k-att-learnBC"
+ }
+}

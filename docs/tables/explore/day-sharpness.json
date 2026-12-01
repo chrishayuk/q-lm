@@ -1,0 +1,54 @@
+{
+ "note": "READING ONLY (daytime 2026-12-01, workstream 6): why does the penalised 100k BC readout generate worse text than the",
+ "positions": 25865,
+ "BC early-stopped (historical readout)": {
+  "nll": 4.647407957179627,
+  "entropy": 4.531712433529935,
+  "entropy_minus_nll": -0.11569552364969224,
+  "top1_prob": 0.3615074052805,
+  "mass_on_readout_unseen": 0.0009140478351203803,
+  "mass_on_count_lt5": 0.018983627554527902,
+  "by_band": {
+   "target count 20-499": {
+    "nll": 6.736735861860728,
+    "entropy": 5.786956935638145,
+    "n": 7680
+   },
+   "target count < 20": {
+    "nll": 12.930725077767303,
+    "entropy": 6.514247114227807,
+    "n": 2061
+   },
+   "target count >= 500": {
+    "nll": 2.593453920124179,
+    "entropy": 3.6804173607744555,
+    "n": 16124
+   }
+  }
+ },
+ "BCh penalised (lam_w 1e-6, lam_b 1e-5)": {
+  "nll": 4.652708533921825,
+  "entropy": 4.846446986384186,
+  "entropy_minus_nll": 0.19373845246236146,
+  "top1_prob": 0.3519157905062034,
+  "mass_on_readout_unseen": 0.009529684092513908,
+  "mass_on_count_lt5": 0.028299524960119705,
+  "by_band": {
+   "target count 20-499": {
+    "nll": 6.732796700140415,
+    "entropy": 6.166454492120293,
+    "n": 7680
+   },
+   "target count < 20": {
+    "nll": 12.959747186951256,
+    "entropy": 7.015722944491443,
+    "n": 2061
+   },
+   "target count >= 500": {
+    "nll": 2.600123332951071,
+    "entropy": 3.9404351162705455,
+    "n": 16124
+   }
+  }
+ }
+}

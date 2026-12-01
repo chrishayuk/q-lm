@@ -1,0 +1,2 @@
+ckpt/day-100k-U-pen (U): engine select 4.761287; numpy 4.761287; max per-token gap 6.5e-13
+ckpt/day-100k-BC-pen (BCh): engine select 4.652709; numpy 4.652709; max per-token gap 6.7e-13

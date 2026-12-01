@@ -1,0 +1,543 @@
+{
+ "arms": {
+  "U": {
+   "P": {
+    "continuations": 400,
+    "tokens": 3742,
+    "mean_length": 9.355,
+    "end_rate": 0.9925,
+    "distinct_1": 0.2504008551576697,
+    "distinct_2": 0.743421052631579,
+    "repeated_bigram_rate": 0.006578947368421052,
+    "unk_rate": 0.0008017103153393907,
+    "J1_bits_per_token": 6.817604624210398,
+    "J1_first10_bits_per_token": 7.356956481958178,
+    "J2_bits_per_word": 9.362369030398844,
+    "self_bits_per_token": 4.984054951536539
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1121,
+    "mean_length": 11.21,
+    "end_rate": 1.0,
+    "distinct_1": 0.35325602140945583,
+    "distinct_2": 0.8432908912830558,
+    "repeated_bigram_rate": 0.004897159647404506,
+    "unk_rate": 0.001784121320249777,
+    "J1_bits_per_token": 6.7697973474162705,
+    "J1_first10_bits_per_token": 7.051578852176923,
+    "J2_bits_per_word": 9.822737834016001,
+    "self_bits_per_token": 5.042762964181385
+   }
+  },
+  "B": {
+   "P": {
+    "continuations": 400,
+    "tokens": 3671,
+    "mean_length": 9.1775,
+    "end_rate": 0.9975,
+    "distinct_1": 0.23099972759466086,
+    "distinct_2": 0.7337205747477835,
+    "repeated_bigram_rate": 0.003974319779883827,
+    "unk_rate": 0.0005448106782892945,
+    "J1_bits_per_token": 6.161008168197598,
+    "J1_first10_bits_per_token": 6.602442175914849,
+    "J2_bits_per_word": 8.772482638401344,
+    "self_bits_per_token": 4.524404477854523
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1241,
+    "mean_length": 12.41,
+    "end_rate": 1.0,
+    "distinct_1": 0.33682514101531025,
+    "distinct_2": 0.8001752848378615,
+    "repeated_bigram_rate": 0.007011393514460999,
+    "unk_rate": 0.0008058017727639,
+    "J1_bits_per_token": 6.186993853475641,
+    "J1_first10_bits_per_token": 6.562782965873051,
+    "J2_bits_per_word": 9.329814273447957,
+    "self_bits_per_token": 4.663157569038261
+   }
+  },
+  "BC": {
+   "P": {
+    "continuations": 400,
+    "tokens": 4138,
+    "mean_length": 10.345,
+    "end_rate": 0.995,
+    "distinct_1": 0.2346544224262929,
+    "distinct_2": 0.7274672372292057,
+    "repeated_bigram_rate": 0.002674511901577962,
+    "unk_rate": 0.0007249879168680521,
+    "J1_bits_per_token": 6.64796977028814,
+    "J1_first10_bits_per_token": 6.976904173018789,
+    "J2_bits_per_word": 9.130674502977705,
+    "self_bits_per_token": 4.961242875810589
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1218,
+    "mean_length": 12.18,
+    "end_rate": 0.98,
+    "distinct_1": 0.35385878489326766,
+    "distinct_2": 0.8479427549194991,
+    "repeated_bigram_rate": 0.008050089445438283,
+    "unk_rate": 0.0008210180623973727,
+    "J1_bits_per_token": 6.3524926108556565,
+    "J1_first10_bits_per_token": 6.585225760082527,
+    "J2_bits_per_word": 9.62244401876953,
+    "self_bits_per_token": 4.95044797147296
+   }
+  },
+  "TF-ATT-1-s1": {
+   "P": {
+    "continuations": 400,
+    "tokens": 4049,
+    "mean_length": 10.1225,
+    "end_rate": 1.0,
+    "distinct_1": 0.22474685107433934,
+    "distinct_2": 0.6990956426418197,
+    "repeated_bigram_rate": 0.004658810633050151,
+    "unk_rate": 0.0007409236848604594,
+    "J1_bits_per_token": 5.904185322978468,
+    "J1_first10_bits_per_token": 6.4651455503044675,
+    "J2_bits_per_word": 8.709156143158173,
+    "self_bits_per_token": 4.673033906451529
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1339,
+    "mean_length": 13.39,
+    "end_rate": 1.0,
+    "distinct_1": 0.339058999253174,
+    "distinct_2": 0.8288942695722357,
+    "repeated_bigram_rate": 0.002421307506053269,
+    "unk_rate": 0.0,
+    "J1_bits_per_token": 6.12961469674253,
+    "J1_first10_bits_per_token": 6.319744696118412,
+    "J2_bits_per_word": 9.308152998769424,
+    "self_bits_per_token": 4.922579777464343
+   }
+  },
+  "TF-ATT-1-s2": {
+   "P": {
+    "continuations": 400,
+    "tokens": 3946,
+    "mean_length": 9.865,
+    "end_rate": 0.9975,
+    "distinct_1": 0.23390775468829195,
+    "distinct_2": 0.7137619853355894,
+    "repeated_bigram_rate": 0.0022560631697687537,
+    "unk_rate": 0.0005068423720223011,
+    "J1_bits_per_token": 6.135161759290939,
+    "J1_first10_bits_per_token": 6.735154022837377,
+    "J2_bits_per_word": 8.953754396315695,
+    "self_bits_per_token": 4.819415797935693
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1301,
+    "mean_length": 13.01,
+    "end_rate": 0.99,
+    "distinct_1": 0.3366641045349731,
+    "distinct_2": 0.8126561199000832,
+    "repeated_bigram_rate": 0.005828476269775187,
+    "unk_rate": 0.0,
+    "J1_bits_per_token": 6.209635899583249,
+    "J1_first10_bits_per_token": 6.534640816400198,
+    "J2_bits_per_word": 9.235860445156453,
+    "self_bits_per_token": 4.979296940503676
+   }
+  },
+  "TF-ATT-1-s3": {
+   "P": {
+    "continuations": 400,
+    "tokens": 3882,
+    "mean_length": 9.705,
+    "end_rate": 1.0,
+    "distinct_1": 0.2403400309119011,
+    "distinct_2": 0.7337736932797243,
+    "repeated_bigram_rate": 0.002871912693854107,
+    "unk_rate": 0.0010303967027305513,
+    "J1_bits_per_token": 6.030499273513387,
+    "J1_first10_bits_per_token": 6.557857123826114,
+    "J2_bits_per_word": 8.889796600200064,
+    "self_bits_per_token": 4.770772433513794
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1255,
+    "mean_length": 12.55,
+    "end_rate": 1.0,
+    "distinct_1": 0.34183266932270917,
+    "distinct_2": 0.8251082251082251,
+    "repeated_bigram_rate": 0.0017316017316017316,
+    "unk_rate": 0.0015936254980079682,
+    "J1_bits_per_token": 6.049370754560416,
+    "J1_first10_bits_per_token": 6.3227521622438605,
+    "J2_bits_per_word": 9.567269551220225,
+    "self_bits_per_token": 4.9618745405199824
+   }
+  },
+  "TF-ATT-4-s1": {
+   "P": {
+    "continuations": 400,
+    "tokens": 3942,
+    "mean_length": 9.855,
+    "end_rate": 0.9975,
+    "distinct_1": 0.23160832064941653,
+    "distinct_2": 0.7190852625635235,
+    "repeated_bigram_rate": 0.0036702428006775835,
+    "unk_rate": 0.0002536783358701167,
+    "J1_bits_per_token": 5.237827682387829,
+    "J1_first10_bits_per_token": 5.642555742987738,
+    "J2_bits_per_word": 8.367822828943124,
+    "self_bits_per_token": 4.418363130032632
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1244,
+    "mean_length": 12.44,
+    "end_rate": 1.0,
+    "distinct_1": 0.34163987138263663,
+    "distinct_2": 0.8190559440559441,
+    "repeated_bigram_rate": 0.0017482517482517483,
+    "unk_rate": 0.0,
+    "J1_bits_per_token": 5.102108402745675,
+    "J1_first10_bits_per_token": 5.435470764988976,
+    "J2_bits_per_word": 8.767772406066317,
+    "self_bits_per_token": 4.460697202423393
+   }
+  },
+  "TF-ATT-4-s2": {
+   "P": {
+    "continuations": 400,
+    "tokens": 4117,
+    "mean_length": 10.2925,
+    "end_rate": 0.9975,
+    "distinct_1": 0.2305076512023318,
+    "distinct_2": 0.7075598601022329,
+    "repeated_bigram_rate": 0.002959375840731773,
+    "unk_rate": 0.00024289531212047608,
+    "J1_bits_per_token": 5.332549870958567,
+    "J1_first10_bits_per_token": 5.6921928237164074,
+    "J2_bits_per_word": 8.362218502286588,
+    "self_bits_per_token": 4.449847331024922
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1194,
+    "mean_length": 11.94,
+    "end_rate": 0.99,
+    "distinct_1": 0.35510887772194305,
+    "distinct_2": 0.8272394881170019,
+    "repeated_bigram_rate": 0.005484460694698354,
+    "unk_rate": 0.0,
+    "J1_bits_per_token": 5.3630345137105415,
+    "J1_first10_bits_per_token": 5.608667594908845,
+    "J2_bits_per_word": 8.866858050603334,
+    "self_bits_per_token": 4.588176259520961
+   }
+  },
+  "TF-ATT-4-s3": {
+   "P": {
+    "continuations": 400,
+    "tokens": 3871,
+    "mean_length": 9.6775,
+    "end_rate": 0.995,
+    "distinct_1": 0.24593128390596744,
+    "distinct_2": 0.7127628925381735,
+    "repeated_bigram_rate": 0.002881014116969173,
+    "unk_rate": 0.0005166623611469904,
+    "J1_bits_per_token": 5.344519729042002,
+    "J1_first10_bits_per_token": 5.783221748124135,
+    "J2_bits_per_word": 8.464794632503093,
+    "self_bits_per_token": 4.474527793159375
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1226,
+    "mean_length": 12.26,
+    "end_rate": 1.0,
+    "distinct_1": 0.34176182707993474,
+    "distinct_2": 0.8188277087033747,
+    "repeated_bigram_rate": 0.003552397868561279,
+    "unk_rate": 0.0016313213703099511,
+    "J1_bits_per_token": 5.605790785322573,
+    "J1_first10_bits_per_token": 5.882003908247604,
+    "J2_bits_per_word": 9.036116023046771,
+    "self_bits_per_token": 4.7580379521403895
+   }
+  },
+  "UNI": {
+   "P": {
+    "continuations": 400,
+    "tokens": 4868,
+    "mean_length": 12.17,
+    "end_rate": 0.9525,
+    "distinct_1": 0.2002875924404273,
+    "distinct_2": 0.8122775800711743,
+    "repeated_bigram_rate": 0.0026690391459074734,
+    "unk_rate": 0.0006162695152013147,
+    "J1_bits_per_token": 13.15970574442198,
+    "J1_first10_bits_per_token": 13.206990874401628,
+    "J2_bits_per_word": 11.618223332454148,
+    "self_bits_per_token": 8.000104251242643
+   },
+   "E": {
+    "continuations": 100,
+    "tokens": 1204,
+    "mean_length": 12.04,
+    "end_rate": 0.95,
+    "distinct_1": 0.34136212624584716,
+    "distinct_2": 0.9306930693069307,
+    "repeated_bigram_rate": 0.0027002700270027003,
+    "unk_rate": 0.0,
+    "J1_bits_per_token": 12.888225790212154,
+    "J1_first10_bits_per_token": 12.760320100970034,
+    "J2_bits_per_word": 11.71615300340196,
+    "self_bits_per_token": 8.01628140046321
+   }
+  }
+ },
+ "readings": {
+  "BC - U (J1, P)": {
+   "diff": -0.16963485392225675,
+   "ci95": [
+    -0.3882540639090422,
+    0.050139221155341356
+   ],
+   "counts": false,
+   "guard": {
+    "distinct_2": -0.015953815402373284,
+    "end_rate": 0.0024999999999999467,
+    "degenerate": false
+   }
+  },
+  "B - U (J1, P)": {
+   "diff": -0.6565964560127995,
+   "ci95": [
+    -0.8682032287496348,
+    -0.44325627144447505
+   ],
+   "counts": true,
+   "guard": {
+    "distinct_2": -0.009700477883795466,
+    "end_rate": 0.0050000000000000044,
+    "degenerate": false
+   }
+  },
+  "BC - B (J1, P)": {
+   "diff": 0.48696160209054273,
+   "ci95": [
+    0.28270848878927046,
+    0.6974156711579478
+   ],
+   "counts": true,
+   "guard": {
+    "distinct_2": -0.006253337518577817,
+    "end_rate": -0.0025000000000000577,
+    "degenerate": false
+   }
+  },
+  "BC - TF-ATT-1 (J1, P)": {
+   "diff": 0.6256696605271523,
+   "ci95": [
+    0.43335340326383454,
+    0.814226274548203
+   ],
+   "counts": true,
+   "judges_agree_in_sign": true,
+   "guard": {
+    "distinct_2": 0.011923463476828045,
+    "end_rate": -0.004166666666666652,
+    "degenerate": false
+   }
+  },
+  "BC - TF-ATT-1-s1 (J1, P)": {
+   "diff": 0.7437844473096717,
+   "ci95": [
+    0.5192169813040386,
+    0.9642933137371368
+   ],
+   "counts": true
+  },
+  "BC - TF-ATT-1-s2 (J1, P)": {
+   "diff": 0.5128080109971993,
+   "ci95": [
+    0.3042361886467756,
+    0.7199316857633826
+   ],
+   "counts": true
+  },
+  "BC - TF-ATT-1-s3 (J1, P)": {
+   "diff": 0.6174704967747529,
+   "ci95": [
+    0.39938510840473707,
+    0.8296683212888429
+   ],
+   "counts": true
+  },
+  "BC - U (J1, E)": {
+   "diff": -0.41730473656061395
+  },
+  "B - U (J1, E)": {
+   "diff": -0.5828034939406299
+  },
+  "BC - B (J1, E)": {
+   "diff": 0.16549875738001596
+  },
+  "BC - TF-ATT-1 (J1, E)": {
+   "diff": 0.2220912802742525
+  },
+  "BC - U (J2, P)": {
+   "diff": -0.2316945274211406,
+   "ci95": [
+    -0.40369986658930557,
+    -0.068214226809648
+   ],
+   "counts": false
+  },
+  "B - U (J2, P)": {
+   "diff": -0.5898863919974975,
+   "ci95": [
+    -0.7768516154583928,
+    -0.4047808775270638
+   ],
+   "counts": false
+  },
+  "BC - B (J2, P)": {
+   "diff": 0.3581918645763569,
+   "ci95": [
+    0.1962508911530629,
+    0.5242881736538797
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1 (J2, P)": {
+   "diff": 0.2812109622278651,
+   "ci95": [
+    0.10410698090315816,
+    0.44855872161285987
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1-s1 (J2, P)": {
+   "diff": 0.42151835981952956,
+   "ci95": [
+    0.23028363246398814,
+    0.6096825360376819
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1-s2 (J2, P)": {
+   "diff": 0.17692010666200808,
+   "ci95": [
+    -0.028489523754207453,
+    0.3805819140436225
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1-s3 (J2, P)": {
+   "diff": 0.24087790277763865,
+   "ci95": [
+    0.04197916544288005,
+    0.440174483690053
+   ],
+   "counts": false
+  },
+  "BC - U (J2, E)": {
+   "diff": -0.20029381524647505
+  },
+  "B - U (J2, E)": {
+   "diff": -0.49292356056804465
+  },
+  "BC - B (J2, E)": {
+   "diff": 0.2926297453215696
+  },
+  "BC - TF-ATT-1 (J2, E)": {
+   "diff": 0.25494861664316204
+  },
+  "BC - U (J1-10, P)": {
+   "diff": -0.3800523089393879,
+   "ci95": [
+    -0.610932794989559,
+    -0.1501595561481562
+   ],
+   "counts": false
+  },
+  "B - U (J1-10, P)": {
+   "diff": -0.7545143060433288,
+   "ci95": [
+    -0.984050673289098,
+    -0.5229600418093225
+   ],
+   "counts": false
+  },
+  "BC - B (J1-10, P)": {
+   "diff": 0.3744619971039409,
+   "ci95": [
+    0.134487897453054,
+    0.6168696274134465
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1 (J1-10, P)": {
+   "diff": 0.3904985737553579,
+   "ci95": [
+    0.19866521890531397,
+    0.5826824032209308
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1-s1 (J1-10, P)": {
+   "diff": 0.5117586227143223,
+   "ci95": [
+    0.2884632259194816,
+    0.7333636292661324
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1-s2 (J1-10, P)": {
+   "diff": 0.24175015018141277,
+   "ci95": [
+    0.013197901698345517,
+    0.4711543142472878
+   ],
+   "counts": false
+  },
+  "BC - TF-ATT-1-s3 (J1-10, P)": {
+   "diff": 0.41904704919267566,
+   "ci95": [
+    0.1804288497815543,
+    0.648274671084226
+   ],
+   "counts": false
+  },
+  "floor UNI (J1, P)": 13.159705744421984,
+  "floor UNI (J2, P)": 11.618223332454148,
+  "ordering": {
+   "select": {
+    "U": 4.761286874796186,
+    "B": 4.679,
+    "BC": 4.6527085339218255,
+    "TF-ATT-1": 4.472,
+    "TF-ATT-4": 4.176
+   },
+   "J1": {
+    "U": 6.8176046242103965,
+    "B": 6.161008168197597,
+    "BC": 6.64796977028814,
+    "TF-ATT-1": 6.022300109760987,
+    "TF-ATT-4": 5.305116555673835
+   },
+   "spearman": 0.9
+  }
+ },
+ "day_arms": {
+  "U": "ckpt/day-100k-U-pen",
+  "B": "ckpt/fblock-F1-100k-att-learnB",
+  "BC": "ckpt/day-100k-BC-pen"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "note": "EXPLORATORY (daytime 2026-12-01, workstream 6: a matched sampling control). The penalised 100k readouts are",
+ "U pen": {
+  "T_star": 0.9815042097637162,
+  "dev_T1": 4.852303652265979,
+  "dev_Tstar": 4.850950670675164,
+  "select_T1": 4.761286874796186,
+  "select_Tstar": 4.758975473076825,
+  "select_entropy_T1": 4.956276407818363,
+  "select_entropy_Tstar": 4.8119921969130734,
+  "engine_select": 4.758975473076833
+ },
+ "BCh pen": {
+  "T_star": 0.9832924480154783,
+  "dev_T1": 4.745312151948199,
+  "dev_Tstar": 4.7441998405592605,
+  "select_T1": 4.6527085339218255,
+  "select_Tstar": 4.650536097035841,
+  "select_entropy_T1": 4.846446986384186,
+  "select_entropy_Tstar": 4.715002131924516,
+  "engine_select": 4.650536097035842
+ },
+ "U refit3 early-stopped (historical)": {
+  "T_star": 1.024070089797981,
+  "dev_T1": 4.841384728784712,
+  "dev_Tstar": 4.839530841652142,
+  "select_T1": 4.754680139319012,
+  "select_Tstar": 4.753954981541329,
+  "select_entropy_T1": 4.648102279968104,
+  "select_entropy_Tstar": 4.799714712601813
+ },
+ "BC early-stopped (historical)": {
+  "T_star": 1.0270850549766823,
+  "dev_T1": 4.735177002915055,
+  "dev_Tstar": 4.732828204007357,
+  "select_T1": 4.647407957179627,
+  "select_Tstar": 4.646606925542215,
+  "select_entropy_T1": 4.531712433529935,
+  "select_entropy_Tstar": 4.7025540235012215,
+  "engine_select": 4.64660692554221
+ }
+}

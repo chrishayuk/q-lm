@@ -1,0 +1,422 @@
+{
+ "note": "EXPLORATORY daytime programme 2026-12-01, workstream 3",
+ "cell": "m15: d 64, N_rep 100k, N_att 15k, N_ro 15k",
+ "manifests": [
+  {
+   "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+   "attention": "native qlm.AttentionStep",
+   "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+   "optimiser": "SciPy L-BFGS-B (Python)",
+   "parity": {
+    "att": {
+     "states_max_abs_diff": 2.7755575615628914e-16,
+     "positions": 199474,
+     "pairs": 1281175,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 7.374201810674636e-15,
+     "seconds": 21.561840057373047
+    },
+    "fit": {
+     "states_max_abs_diff": 1.6653345369377348e-16,
+     "positions": 14199,
+     "pairs": 95751,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 1.8183504546334802e-15,
+     "seconds": 1.6569390296936035
+    },
+    "sel": {
+     "states_max_abs_diff": 1.6653345369377348e-16,
+     "positions": 25865,
+     "pairs": 160342,
+     "seconds": 0.2453019618988037
+    }
+   },
+   "started": "2026-12-01T07:52:36Z",
+   "threads": "8"
+  },
+  {
+   "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+   "attention": "native qlm.AttentionStep",
+   "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+   "optimiser": "SciPy L-BFGS-B (Python)",
+   "parity": {
+    "att": {
+     "states_max_abs_diff": 2.7755575615628914e-16,
+     "positions": 199474,
+     "pairs": 1281175,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 7.374201810674636e-15,
+     "seconds": 13.986298084259033
+    },
+    "fit": {
+     "states_max_abs_diff": 1.6653345369377348e-16,
+     "positions": 14199,
+     "pairs": 95751,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 1.8183504546334802e-15,
+     "seconds": 1.032938003540039
+    },
+    "sel": {
+     "states_max_abs_diff": 1.6653345369377348e-16,
+     "positions": 25865,
+     "pairs": 160342,
+     "seconds": 0.17776203155517578
+    }
+   },
+   "started": "2026-12-01T08:35:44Z",
+   "threads": "10"
+  }
+ ],
+ "lam_fits": {
+  "1e-05,1e-05": {
+   "dev": 5.0989010201657505,
+   "complete": true,
+   "iterations": 350,
+   "seconds": 2548.809952020645,
+   "cpu_seconds": 10892.812306000002
+  },
+  "1e-06,1e-05": {
+   "dev": 4.852303652265978,
+   "complete": true,
+   "iterations": 963,
+   "seconds": 3482.4643700122833,
+   "cpu_seconds": 28098.181234
+  },
+  "3e-07,1e-05": {
+   "dev": 4.874585690935717,
+   "complete": true,
+   "iterations": 1483,
+   "seconds": 6078.711555242538,
+   "cpu_seconds": 44504.25320299999
+  }
+ },
+ "config": {
+  "hash": "f1f895dce21ea365f1c2ec2baf0cf99b62a0ea76814bc5766ff5290f6ffb62bf",
+  "spec": {
+   "engine_sha256": "5f3147add1c6f0b6e6e6056a792a5cf87e9f103aecd8dc0d3a9bc833a66eb42f",
+   "representations": "50d4fbe8f73249c37d24f8633ab08f017afbf637faffcb74346aec5e1f5896a5",
+   "train_text": "5ad69c671fbb169c2bbbbf6b31eabed2d165af9a9c6627e63eeefdaacf397cf2",
+   "dev_text": "f15607e5f1b912ae7fac6cef623a221bbb60b2159111fd2cabfc82d438a5cccf",
+   "cell": [
+    64,
+    100000,
+    15000,
+    15000
+   ],
+   "extra": {
+    "script": "day100k m15",
+    "readout": "fit_grouped_native (exact sqrt(m) collapse)",
+    "lam_grid_w": [
+     1e-05,
+     1e-06,
+     3e-07
+    ],
+    "lam_b": [
+     1e-05
+    ],
+    "attention_step": "L2 lam_M 1e-2, lam_q 1e-3 (B: qb only), L-BFGS-B maxiter 300 gtol 1e-7",
+    "hist": "runs/attnscale/100k round 3",
+    "rounds": 3
+   }
+  }
+ },
+ "lam": [
+  1e-06,
+  1e-05
+ ],
+ "lam_at_grid_edge": false,
+ "lam_note": "EXPLORATORY shortened path (08:35Z): per-fit cost at 100k (~40+ min) makes the 5-point path too long for the day; lam_w over (1e-05, 1e-06, 3e-07) (stop at the first worse fit), lam_b fixed at 1e-5 (the 10k choice over 1e-6); not the 7.4 search",
+ "U": {
+  "select": 4.761286874796186,
+  "dev": 4.852303652265978,
+  "readout_complete": true,
+  "readout_iterations": 0,
+  "seconds": 11.708062887191772,
+  "cpu_seconds": 87.77788400001009,
+  "peak_rss_gb": 4.974247936,
+  "contrasts": {
+   "hist BC": {
+    "overall": {
+     "diff": 0.11387891761655915,
+     "ci95": [
+      0.08803874615030192,
+      0.13647179110086047
+     ],
+     "counts": true,
+     "by_group": {
+      "pos 0-1": 0.04310132460961182,
+      "pos 2-4": 0.03260438609590366,
+      "pos 5-9": 0.14329746350138572,
+      "pos 10+": 0.18329149881899107,
+      "freq top50": 0.07099206857124797,
+      "freq 51-500": 0.16510694220847053,
+      "freq rarer": 0.2648194489686534,
+      "freq END": 0.014426640742516298,
+      "retrieval-eligible": 0.09172779154452432,
+      "not eligible": 0.11525324427726558
+     }
+    },
+    "retrieval_eligible": {
+     "diff": 0.09172779154452432,
+     "ci95": [
+      0.044367752977636975,
+      0.13815523934410845
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": 0.11525324427726556,
+     "ci95": [
+      0.08833426510943361,
+      0.13866699902248508
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": 0.08031197293103857,
+     "ci95": [
+      0.01614189992247039,
+      0.14485317054331226
+     ],
+     "tokens": 2691
+    },
+    "common_set": {
+     "diff": 0.1105080408909261,
+     "ci95": [
+      0.09357719695434413,
+      0.12660761090769854
+     ],
+     "tokens": 23783
+    }
+   },
+   "hist B": {
+    "overall": {
+     "diff": 0.08230446803744364,
+     "ci95": [
+      0.05835907459695247,
+      0.10395429612769952
+     ],
+     "counts": true,
+     "by_group": {
+      "pos 0-1": 0.04286802346445181,
+      "pos 2-4": 0.009275001777241316,
+      "pos 5-9": 0.08833209135688763,
+      "pos 10+": 0.1546799837236605,
+      "freq top50": 0.04878087679361643,
+      "freq 51-500": 0.13363374114381238,
+      "freq rarer": 0.16749648536105413,
+      "freq END": 0.01294809232431202,
+      "retrieval-eligible": 0.0405167982155918,
+      "not eligible": 0.08489710863450442
+     }
+    },
+    "retrieval_eligible": {
+     "diff": 0.04051679821559181,
+     "ci95": [
+      -0.0029986542394978607,
+      0.08426938483797061
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": 0.08489710863450442,
+     "ci95": [
+      0.05994294397243352,
+      0.10772759960308972
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": 0.04440562722225207,
+     "ci95": [
+      -0.01562826321185789,
+      0.10342590858989407
+     ],
+     "tokens": 2691
+    },
+    "common_set": {
+     "diff": 0.08297951366624849,
+     "ci95": [
+      0.06714940565067916,
+      0.09912809579075386
+     ],
+     "tokens": 23783
+    }
+   }
+  }
+ },
+ "BCh": {
+  "select": 4.6527085339218255,
+  "dev": 4.745312151948199,
+  "readout_complete": true,
+  "readout_iterations": 867,
+  "seconds": 2721.7781932353973,
+  "cpu_seconds": 24389.53326000001,
+  "peak_rss_gb": 5.34192128,
+  "contrasts": {
+   "hist BC": {
+    "overall": {
+     "diff": 0.005300576742197779,
+     "ci95": [
+      -0.01287280688175189,
+      0.02150293659407119
+     ],
+     "counts": false,
+     "by_group": {
+      "pos 0-1": 0.032899668934930175,
+      "pos 2-4": -0.005600268876495974,
+      "pos 5-9": 0.013139096172627625,
+      "pos 10+": -0.009556425719479716,
+      "freq top50": 0.006980135930469114,
+      "freq 51-500": -0.007005690081242201,
+      "freq rarer": 0.02756993968793628,
+      "freq END": 0.004095095097543452,
+      "retrieval-eligible": -0.008885124253160733,
+      "not eligible": 0.00618070297213893
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.008885124253160733,
+     "ci95": [
+      -0.02640024647083885,
+      0.008654667000772834
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": 0.006180702972138927,
+     "ci95": [
+      -0.012921261676514199,
+      0.02325131274867766
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": -0.04965960311014957,
+     "ci95": [
+      -0.10565866887706302,
+      0.005381781364082013
+     ],
+     "tokens": 2691
+    },
+    "common_set": {
+     "diff": 0.00892161084652528,
+     "ci95": [
+      0.0002506775917413327,
+      0.016480963494206493
+     ],
+     "tokens": 23783
+    }
+   },
+   "hist B": {
+    "overall": {
+     "diff": -0.026273872836917705,
+     "ci95": [
+      -0.0432051513216948,
+      -0.01022072528400993
+     ],
+     "counts": false,
+     "by_group": {
+      "pos 0-1": 0.03266636778977017,
+      "pos 2-4": -0.02892965319515831,
+      "pos 5-9": -0.041826275971870455,
+      "pos 10+": -0.03816794081481024,
+      "freq top50": -0.015231055847162419,
+      "freq 51-500": -0.03847889114590035,
+      "freq rarer": -0.06975302391966298,
+      "freq END": 0.002616546679339173,
+      "retrieval-eligible": -0.06009611758209326,
+      "not eligible": -0.02417543267062222
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.060096117582093274,
+     "ci95": [
+      -0.08140939824444073,
+      -0.03898464638718672
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": -0.02417543267062222,
+     "ci95": [
+      -0.04222512298941806,
+      -0.007194395754343006
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": -0.08556594881893607,
+     "ci95": [
+      -0.14074958375245739,
+      -0.03158981493782304
+     ],
+     "tokens": 2691
+    },
+    "common_set": {
+     "diff": -0.018606916378152327,
+     "ci95": [
+      -0.026666101641283555,
+      -0.010733277688888923
+     ],
+     "tokens": 23783
+    }
+   },
+   "U pen": {
+    "overall": {
+     "diff": -0.10857834087436134,
+     "ci95": [
+      -0.12129519803639201,
+      -0.09632463105239744
+     ],
+     "counts": true,
+     "by_group": {
+      "pos 0-1": -0.010201655674681644,
+      "pos 2-4": -0.038204654972399624,
+      "pos 5-9": -0.13015836732875807,
+      "pos 10+": -0.19284792453847077,
+      "freq top50": -0.06401193264077885,
+      "freq 51-500": -0.17211263228971274,
+      "freq rarer": -0.2372495092807171,
+      "freq END": -0.010331545644972847,
+      "retrieval-eligible": -0.10061291579768505,
+      "not eligible": -0.10907254130512664
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.10061291579768505,
+     "ci95": [
+      -0.138104127991557,
+      -0.06270916277149935
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": -0.10907254130512664,
+     "ci95": [
+      -0.12191382404217063,
+      -0.09683225171447317
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": -0.12997157604118817,
+     "ci95": [
+      -0.15893209957176865,
+      -0.10179378720690217
+     ],
+     "tokens": 2691
+    },
+    "common_set": {
+     "diff": -0.10158643004440082,
+     "ci95": [
+      -0.1145839533378859,
+      -0.08936366866985074
+     ],
+     "tokens": 23783
+    }
+   }
+  },
+  "attention": "runs/attnscale/100k/BC-100k-round3-params.npy (ATTENTION-SCALE-001, early-stopped rule)"
+ }
+}

@@ -1,0 +1,14 @@
+=== LEARNING-CURVE-001 cell day-temp at 2026-12-01T12:08:06Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631883.86 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.43 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+[TEMP] U pen: T* 0.9815; dev 4.8523 -> 4.8510; select 4.7613 -> 4.7590; select entropy 4.956 -> 4.812
+[TEMP] BCh pen: T* 0.9833; dev 4.7453 -> 4.7442; select 4.6527 -> 4.6505; select entropy 4.846 -> 4.715
+[TEMP] U refit3 early-stopped (historical): T* 1.0241; dev 4.8414 -> 4.8395; select 4.7547 -> 4.7540; select entropy 4.648 -> 4.800
+[TEMP] BC early-stopped (historical): T* 1.0271; dev 4.7352 -> 4.7328; select 4.6474 -> 4.6466; select entropy 4.532 -> 4.703
+=== LEARNING-CURVE-001 cell day-temp at 2026-12-01T12:10:22Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631883.83 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.42 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+[TEMP] U pen: T* 0.9815; dev 4.8523 -> 4.8510; select 4.7613 -> 4.7590; select entropy 4.956 -> 4.812
+[TEMP] BCh pen: T* 0.9833; dev 4.7453 -> 4.7442; select 4.6527 -> 4.6505; select entropy 4.846 -> 4.715
+[TEMP] U refit3 early-stopped (historical): T* 1.0241; dev 4.8414 -> 4.8395; select 4.7547 -> 4.7540; select entropy 4.648 -> 4.800
+[TEMP] BC early-stopped (historical): T* 1.0271; dev 4.7352 -> 4.7328; select 4.6474 -> 4.6466; select entropy 4.532 -> 4.703

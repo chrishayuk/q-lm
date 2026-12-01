@@ -531,7 +531,7 @@ def to_collapsed(W, y, V1, sqrtm=True):
     return np.ascontiguousarray(np.hstack(cols))
 
 
-def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL, precond=None):
+def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL, precond=None, partial=False):
     """THE NATIVE READOUT FIT (2026-12-01): every penalised readout (uniform, per-block, soft-tied) through the
     engine's qlm.linear_grouped_tied_nll_grad (qlm main bab53ad); the optimiser (SciPy L-BFGS-B) and the class
     grouping stay in Python.
@@ -591,7 +591,10 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     class Deadline(Exception):
         pass
 
-    def cb(_):
+    last = [None, 0]
+
+    def cb(xk):
+        last[0], last[1] = xk.copy(), last[1] + 1
         if deadline is not None and time.time() > deadline:
             raise Deadline
 
@@ -604,7 +607,12 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
         res = minimize(fg, th0, jac=True, method="L-BFGS-B", callback=cb,
                        options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
     except Deadline:
-        return None, None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+        if not partial or last[0] is None:
+            return None, None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
+
+        class _R:  # partial=True: keep the last iterate (reported incomplete; descriptive use only)
+            x, message, nit = last[0], "BUDGET STOP (deadline): last iterate kept", last[1]
+        res = _R()
     T = res.x[:nW].reshape(shape) * rsc
     theta = np.r_[T.ravel(), res.x[nW:]]
     beta = float(res.x[nW]) if (tied and beta_free) else 0.0
