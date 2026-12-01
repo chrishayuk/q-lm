@@ -35,13 +35,18 @@ An answer-as-token control gets 2–4% at every size, and 0% on large or fractio
 - 20 to 50 stories that use the new phrasings repair them (94–100%) without hurting the phrasings
   already learned.
 
-**Contextual states of the frozen base** (engine `BlockModel`, §2.6), used *without* word
-identities:
-- On `templates2` they reach 0.70–0.73, against 0.48–0.53 for input embeddings.
-- On `templates` they add nothing over input embeddings (0.42 against 0.44).
-- They fix every structural phrasing (groups, division into boxes, a distractor's other object).
-- What remains wrong everywhere is the verb's effect on a quantity: "less" read as more, "kept" and
-  "owned" read as *lose*, "took … from" read as *give*.
+**Contextual states of the frozen base** (engine `BlockModel`, §2.6) are **not robust**.
+- Used without word identities, they lead on `templates2` (0.70–0.73 against 0.48–0.53 for input
+  embeddings).
+- They tie on `templates`.
+- They collapse on a third set, `templates3` (0.08–0.13), where logistic + base embeddings is best
+  (0.81).
+- **Three held-out phrasing sets give three different rankings of the arms.** Unseen-phrasing
+  accuracy here mostly measures how much a held-out set overlaps the training phrasings, not a
+  property of the representation.
+- The one consistent failure, in every arm and on every set, is the verb's effect on a quantity:
+  "less" read as more, "kept"/"owned" read as *lose*, and "took … from" / "was given … by" read as
+  *give*.
 
 ## 1. Setup
 
@@ -174,7 +179,8 @@ add *or* one subtract event; the test chains mix both. That gives 98% at n = 25 
 | lr | 0.17 | 0.11 | 0.57 | 0.53 |
 | lr+base | 0.22 | 0.21 | 0.58 | 0.57 |
 
-- The base adds nothing to phrasing generalisation; for counting it subtracts.
+- On these two sets the base adds nothing to phrasing generalisation, and for counting it
+  subtracts. On a third set (`templates3`, §2.6) it adds +0.13 to +0.17 for lr.
 - Counting declines as data grows: the trained cues become more confident and override the
   unfamiliar words.
 - About 80% of `templates` stories fail at operation selection, not binding. Each held-out
@@ -273,6 +279,39 @@ tuning: one configuration, logistic C = 10 as everywhere else.
   - Every remaining failure is the verb's effect on the quantity: its sign, or whether it changes
     the quantity at all.
 
+**A third phrasing set reverses the ranking.** `templates3` was written at 21:18Z, *after* the
+diagnoses above, so it may be biased by them. It varies every kind in both construction and verb,
+and was sealed (6995355) before scoring. Exact-answer accuracy:
+
+| arm | n=100 | n=250 | n=1000 |
+|---|---|---|---|
+| nb | 0.61 | 0.65 | 0.64 |
+| nb+base | 0.50 | 0.32 | 0.29 |
+| lr | 0.63 | 0.68 | 0.68 [0.68,0.68] |
+| **lr+base** | **0.81** | **0.84** | **0.81** [0.75,0.84] |
+| lr+ctx | 0.44 | 0.40 | 0.40 |
+| emb | 0.22 | 0.19 | 0.16 |
+| ctx | 0.13 | 0.08 | 0.08 |
+| read | 0.13 | 0.08 | 0.08 |
+
+- The contextual arms fail on added material. "at first , E1 had Q O" becomes *multiply* (0/232).
+  "in E1 's room there were Q O" becomes nothing (0/238). "as he had before" binds a second entity
+  that is not there (0/217), so execution fails.
+- The sentence-mean state with a bare slot pattern is brittle to anything that shifts the mean.
+- Word-feature arms handle these because `templates3` reuses the training verbs (found, lost, ate,
+  gave).
+- All arms still fail the passive "E1 was given Q O by E2" (its frame is outside the inventory) and
+  the distractor "had Q hats in his room".
+- Base v1's vocabulary has no "'s" token. It is fed as "3" in every split, training phrasings
+  included.
+
+**Reading across the three sets.**
+- The ordering of arms on unseen phrasings depends on which phrasings were held out. With three
+  sets, nothing about representations is established, except that word identities dominate
+  whenever they are present.
+- **The evaluation must change before the representation question can be asked.** It needs many
+  phrasing families (tens), scored leave-families-out, with a family-level bootstrap (§4).
+
 ### 2.7 Controls
 
 **Answer-as-token** (the "learn the answer by prediction" control at this scale): 2–4% on
@@ -302,17 +341,21 @@ by construction.
    - Distributional embeddings from 100k TinyStories sentences do not encode it; they encode role
      similarity.
    - Entity identity they do encode, and it improves monotonically with pre-training data.
-   - The base's contextual states help with construction (groups, division, distractors) but not
-     with the verb's effect on a quantity (§2.6).
+   - The base's contextual states help with some constructions on one phrasing set and collapse
+     on another (§2.6). Three sets are too few to rank representations.
 4. **No architectural superiority is claimed.** The matched comparisons here are learner against
    learner over the same primitives. There is no transformer arm.
 
 ## 4. Next direction
 
-1. **Contextual base states: started (§2.6).**
-   - Next, a third phrasing set to settle the disagreement between `templates` and `templates2`.
-   - Then per-token states at the verb, not a sentence mean.
-   - Then the same arms on base v2 when pre-training produces one.
+1. **Fix the evaluation first.**
+   - Build tens of phrasing families per operation, written or generated independently of the
+     analyst.
+   - Score leave-families-out with a family-level bootstrap.
+   - The three-set disagreement in §2.6 makes this the prerequisite for every representation
+     claim, including "does a better base ground better".
+   - Then re-run lr, lr+base, emb, ctx and read, plus per-token states at the verb in place of the
+     sentence mean.
 2. **Learn the direction of change from the base's predictions, not its embeddings.** For example,
    use what the LM expects to happen to a count after a verb ("she ___ 3 of her apples, so she had
    fewer"). This needs a probing set written in story language.
