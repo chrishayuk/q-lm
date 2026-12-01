@@ -1,4 +1,4 @@
-"""READING ONLY (2026-12-01): the overnight exploratory Q-LM arms against every transformer seed.
+"""READING ONLY (2026-12-01; 100k cell added in the daytime programme): the overnight exploratory Q-LM arms against every transformer seed.
 No fitting. Reads per-token select dumps (dev 1000-2999, 25,865 tokens, bits):
   Q-LM:  runs/explore/*.tok.npy (exploratory, chosen on dev 0-999)
   TF:    data-ts/llama-L1-nomlp[-H1]-sel-N-sS.tok.npy (TF-ATT-4 / TF-ATT-1, seeds 1-3; stored as log2 p, negated)
@@ -7,7 +7,7 @@ BLOCK-PARITY-001 story bootstrap (10,000 resamples, rng 0), overall and on retri
 The BLOCK-PARITY-001 counting rule (interval excludes 0, |size| >= 0.05, exceeds the seed range) is
 applied descriptively; nothing here is a qualified reading.
 Output: docs/tables/explore/tf-seed-compare.json."""
-import json
+import json, os
 
 import numpy as np
 
@@ -34,7 +34,11 @@ def boot(d, m):
 
 TF = {"TF-ATT-4": "llama-L1-nomlp", "TF-ATT-1": "llama-L1-nomlp-H1"}
 QLM = {1000: {"BC coop (block-penalised, cooperative)": "coop-3e-05", "BC coop tied": "combo-tied"},
-       10000: {"U penalised": "t10-U", "B penalised": "t10-B", "BC penalised": "t10-BC", "BC penalised tied": "t10-BC-tied-1"}}
+       10000: {"U penalised": "t10-U", "B penalised": "t10-B", "BC penalised": "t10-BC", "BC penalised tied": "t10-BC-tied-1"},
+       # daytime 2026-12-01 (v6/day100k.py, m15 cell; paths relative to runs/) and the historical early-stopped arms
+       100000: {"U refit3 (historical, early-stopped)": "../attnscale/100k/U-refit3", "BC (historical, early-stopped)": "../attnscale/100k/BC-100k",
+                "B (historical, early-stopped)": "../attnscale/100k/B-100k",
+                **{f"{a} (day, penalised)": f"../day100k/{a}" for a in ("U", "BCh", "Bh", "BC", "B")}}}
 ALL = np.ones(len(elig), bool)
 out = {"note": "READING ONLY; exploratory Q-LM arms against transformer seeds; select split, story bootstrap"}
 for n, arms in QLM.items():
@@ -46,6 +50,8 @@ for n, arms in QLM.items():
         cell[k] = {"seed_totals": tot, "seed_mean": float(np.mean(list(tot.values()))), "seed_range": max(tot.values()) - min(tot.values()),
                    "retrieval_seed_totals": {s: float(b[elig].mean()) for s, b in seeds.items()}}
     for name, f in arms.items():
+        if not os.path.exists(f"runs/explore/{f}.tok.npy"):
+            continue
         q = np.load(f"runs/explore/{f}.tok.npy")
         assert len(q) == 25865
         r = cell[name] = {"select": float(q.mean()), "retrieval": float(q[elig].mean())}
@@ -58,12 +64,14 @@ for n, arms in QLM.items():
             r[f"vs {k} per seed"] = {s: boot(q - b, ALL) for s, b in seeds.items()}
 json.dump(out, open("docs/tables/explore/tf-seed-compare.json", "w"), indent=1)
 
-for n in ("1000", "10000"):
+for n in ("1000", "10000", "100000"):
     c = out[n]
     for k in TF:
         print(f"{n} {k}: seeds {', '.join(f'{v:.4f}' for v in c[k]['seed_totals'].values())}; mean {c[k]['seed_mean']:.4f}; range {c[k]['seed_range']:.4f}; "
               f"retrieval {', '.join(f'{v:.3f}' for v in c[k]['retrieval_seed_totals'].values())}")
     for name in QLM[int(n)]:
+        if name not in c:
+            continue
         r = c[name]
         print(f"  {name}: select {r['select']:.4f}, retrieval {r['retrieval']:.4f}")
         for k in TF:

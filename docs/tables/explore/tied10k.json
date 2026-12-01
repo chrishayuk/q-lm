@@ -79,5 +79,85 @@
    "max_token_gap": 0.003021127758227493
   },
   "engine_max_token_gap": 6.998845947236987e-13
+ },
+ "shuffled": {
+  "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+  "lam_rows": [
+   1e-06
+  ],
+  "lam_b": 1e-05,
+  "tied": true,
+  "beta_free": true,
+  "beta": 0.7752763665591001,
+  "objective": 3.3235219084669083,
+  "grad_max": 9.360181475911289e-08,
+  "grouped_classes": 3790,
+  "unseen": 4737,
+  "unseen_groups": 1,
+  "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 1310,
+  "complete": true,
+  "train_evals": 1376,
+  "positions_presented": 193440832,
+  "full_check_seconds": 12.16711711883545,
+  "seconds": 12472.313649892807,
+  "cpu_seconds": 14912.154392,
+  "dev": 5.178388299049625,
+  "select": 5.193674206511566,
+  "vs_untied": {
+   "overall": {
+    "diff": 4.9392680888148514e-05,
+    "ci95": [
+     -0.00020788685429420104,
+     0.00030936476719831824
+    ],
+    "counts": false,
+    "by_group": {
+     "pos 0-1": 0.00011882638506886936,
+     "pos 2-4": 0.00038821357354870803,
+     "pos 5-9": -0.00017450357959064117,
+     "pos 10+": -5.915379859897644e-06,
+     "freq top50": -9.368716838680103e-05,
+     "freq 51-500": 5.51593619306448e-05,
+     "freq rarer": 0.0007540163237445202,
+     "freq END": 1.3186354464035803e-06,
+     "retrieval-eligible": -7.534643744061056e-05,
+     "not eligible": 5.713189447912966e-05
+    }
+   },
+   "retrieval_eligible": {
+    "diff": -7.534643744061057e-05,
+    "ci95": [
+     -0.0003765686538469337,
+     0.00022767391905413096
+    ],
+    "tokens": 1511
+   },
+   "not_eligible": {
+    "diff": 5.713189447912966e-05,
+    "ci95": [
+     -0.00021299749541004112,
+     0.0003308138502752312
+    ],
+    "tokens": 24354
+   },
+   "novel_bigram": {
+    "diff": -0.0017554678926795168,
+    "ci95": [
+     -0.0030139610116667495,
+     -0.0005157251095576673
+    ],
+    "tokens": 3198
+   },
+   "common_set": {
+    "diff": -0.00010043694078967929,
+    "ci95": [
+     -0.0002810980139920677,
+     7.575580528311009e-05
+    ],
+    "tokens": 23783
+   }
+  },
+  "engine_max_token_gap": 7.176481631177012e-13
  }
 }

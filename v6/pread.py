@@ -516,7 +516,7 @@ def fit_tied_grouped(qlm, X, y, V1, P, lc, lt, lb, beta_free=True, sqrtm=True, W
            "grouped_classes": Vc, "unseen": len(un), "unseen_groups": G, "stop": str(res.message), "iterations": int(res.nit),
            "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK), "train_evals": nev[0],
            "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
-    return np.ascontiguousarray(W), beta, res.x, rec
+    return np.ascontiguousarray(W), beta, theta, rec
 
 
 def to_collapsed(W, y, V1, sqrtm=True):
@@ -531,7 +531,7 @@ def to_collapsed(W, y, V1, sqrtm=True):
     return np.ascontiguousarray(np.hstack(cols))
 
 
-def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL):
+def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL, precond=None):
     """THE NATIVE READOUT FIT (2026-12-01): every penalised readout (uniform, per-block, soft-tied) through the
     engine's qlm.linear_grouped_tied_nll_grad (qlm main bab53ad); the optimiser (SciPy L-BFGS-B) and the class
     grouping stay in Python.
@@ -540,7 +540,10 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     F x V1 or None (None: untied, beta = 0). Exact grouping as fit_tied_grouped: classes unseen in y with
     identical prior columns merge (with no prior, every unseen class merges: fit_pre's collapse). sqrt(m)
     rescaling. Completeness is judged on the FULL, ungrouped objective, also computed natively.
-    Returns (W full, beta, theta, record); theta = grouped coordinates with beta appended (a warm start)."""
+    Returns (W full, beta, theta, record); theta = grouped coordinates with beta appended (a warm start).
+    precond="row" (the peer session's qlm PR #9, bench/tied_precond.py: -39% iterations on the 10k tied fit): the
+    optimiser sees V[k] = W[k] / s_k with s_k = 1/rms(X[:, k]); the kernel runs unchanged on X s, lam s^2, P / s (the
+    bias row is not scaled). The same objective and optimum in W; starts and theta stay in unscaled coordinates."""
     t0, c0 = time.time(), cpu()
     X = np.ascontiguousarray(X, dtype=np.float64)
     y = np.asarray(y, dtype=np.int64)
@@ -550,6 +553,12 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     if tied:
         prior = np.ascontiguousarray(prior, dtype=np.float64)
         assert prior.shape == (F, V1)
+    assert precond in (None, "row"), precond
+    sc = np.ones(F)
+    if precond == "row":
+        rms = np.sqrt((X ** 2).mean(0))
+        sc = np.where(rms > 0, 1.0 / np.where(rms > 0, rms, 1.0), 1.0)
+    Xk, LRk = (np.ascontiguousarray(X * sc), np.ascontiguousarray(LR * sc ** 2)) if precond else (X, LR)
     seen = np.bincount(y, minlength=V1) > 0
     S, un = np.flatnonzero(seen), np.flatnonzero(~seen)
     if len(un) and tied:
@@ -567,6 +576,8 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     if G:
         mult[len(S):] = np.bincount(inv, minlength=G)
     Pc = np.ascontiguousarray(np.hstack([prior[:, S], prior[:, un[first]]]) if G else prior[:, S]) if tied else None
+    Pk = np.ascontiguousarray(Pc / sc[:, None]) if (tied and precond) else Pc
+    rsc = np.r_[sc, 1.0][:, None]  # W rows = V rows * rsc (the bias row, last, unscaled)
     shape = (F + 1, Vc)
     nW = (F + 1) * Vc
     nev = [0]
@@ -574,7 +585,7 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     def fg(th):
         nev[0] += 1
         beta = float(th[nW]) if (tied and beta_free) else 0.0
-        f, g, gb = qlm.linear_grouped_tied_nll_grad(X, yc, np.ascontiguousarray(th[:nW].reshape(shape)), mult, LR, lb, Pc, beta, True)
+        f, g, gb = qlm.linear_grouped_tied_nll_grad(Xk, yc, np.ascontiguousarray(th[:nW].reshape(shape)), mult, LRk, lb, Pk, beta, True)
         return f, np.concatenate([np.asarray(g).ravel(), [gb if (tied and beta_free) else 0.0]])
 
     class Deadline(Exception):
@@ -587,12 +598,15 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     th0 = np.zeros(nW + 1) if W0c is None else np.asarray(W0c, dtype=np.float64).ravel()
     if th0.size == nW:  # a start in fit_pre's coordinates (no beta slot): the same coordinates
         th0 = np.r_[th0, 0.0]
+    if precond:
+        th0 = np.r_[(th0[:nW].reshape(shape) / rsc).ravel(), th0[nW:]]
     try:
         res = minimize(fg, th0, jac=True, method="L-BFGS-B", callback=cb,
                        options={"maxiter": maxiter, "maxcor": 20, "gtol": gtol, "ftol": FTOL, "maxfun": 2 * maxiter})
     except Deadline:
         return None, None, None, {"complete": False, "stop": "BUDGET STOP (deadline)", "seconds": time.time() - t0, "train_evals": nev[0]}
-    T = res.x[:nW].reshape(shape)
+    T = res.x[:nW].reshape(shape) * rsc
+    theta = np.r_[T.ravel(), res.x[nW:]]
     beta = float(res.x[nW]) if (tied and beta_free) else 0.0
     Wg = T / np.sqrt(mult)  # the member's own parameters (the kernel adds ln m to the logit bias internally)
     W = np.empty((F + 1, V1))
@@ -603,7 +617,7 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
     f_full, g_full, gb_full = qlm.linear_grouped_tied_nll_grad(X, y, np.ascontiguousarray(W), np.ones(V1), LR, lb, prior, beta, True)
     gmax = max(float(np.abs(np.asarray(g_full)).max()), abs(gb_full) if (tied and beta_free) else 0.0)
     rec = {"backend": f"native qlm.linear_grouped_tied_nll_grad ({qlm.__file__})", "lam_rows": sorted(set(map(float, LR))), "lam_b": lb, "tied": tied,
-           "beta_free": bool(tied and beta_free), "beta": beta, "objective": float(f_full), "grad_max": gmax, "grouped_classes": Vc, "unseen": len(un),
+           "precond": precond or "none", "beta_free": bool(tied and beta_free), "beta": beta, "objective": float(f_full), "grad_max": gmax, "grouped_classes": Vc, "unseen": len(un),
            "unseen_groups": G, "stop": str(res.message), "iterations": int(res.nit), "complete": bool("CONVERGENCE" in str(res.message) and gmax <= GMAX_OK),
            "train_evals": nev[0], "positions_presented": nev[0] * len(y), "full_check_seconds": time.time() - t1, "seconds": time.time() - t0, "cpu_seconds": cpu() - c0}
-    return np.ascontiguousarray(W), beta, res.x, rec
+    return np.ascontiguousarray(W), beta, theta, rec

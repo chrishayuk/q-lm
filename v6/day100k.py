@@ -44,8 +44,9 @@ RES = "docs/tables/day100k.json"
 res = json.load(open(RES)) if os.path.exists(RES) else {"note": "EXPLORATORY daytime programme 2026-12-01, workstream 3", "cell": "m15: d 64, N_rep 100k, N_att 15k, N_ro 15k"}
 save = lambda: (json.dump(res, open(RES + ".tmp", "w"), indent=1), os.replace(RES + ".tmp", RES))
 res.setdefault("manifests", []).append(dict(MANIFEST, started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), threads=os.environ.get("RAYON_NUM_THREADS")))
-native.check_resume(res, G, {"script": "day100k m15", "readout": "fit_grouped_native (exact sqrt(m) collapse)", "lam_grid_w": [1e-5, 3e-6, 1e-6, 3e-7, 1e-7],
-                             "lam_b": [1e-5, 1e-6], "attention_step": "L2 lam_M 1e-2, lam_q 1e-3 (B: qb only), L-BFGS-B maxiter 300 gtol 1e-7",
+LAMW_PATH, TRY_LB = (1e-5, 1e-6, 3e-7), False
+native.check_resume(res, G, {"script": "day100k m15", "readout": "fit_grouped_native (exact sqrt(m) collapse)", "lam_grid_w": list(LAMW_PATH),
+                             "lam_b": [1e-5], "attention_step": "L2 lam_M 1e-2, lam_q 1e-3 (B: qb only), L-BFGS-B maxiter 300 gtol 1e-7",
                              "hist": "runs/attnscale/100k round 3", "rounds": qa.rounds}, e.log)
 yr, yf, ys = DATA["ro"]["y"], DATA["fit"]["y"], DATA["sel"]["y"]
 POPS = xdiag.populations(e, 15000, ys)
@@ -86,7 +87,7 @@ if "lam" in stages and "lam" not in res:
     XU = {k: states(DATA[k], p0) for k in ("ro", "fit")}
     fits = res.setdefault("lam_fits", {})
     Wc, worse, best = None, 0, None
-    for lw in (1e-5, 3e-6, 1e-6, 3e-7, 1e-7):
+    for lw in LAMW_PATH:
         key = f"{lw:.0e},1e-05"
         if key not in fits:
             t0, c0 = time.time(), cpu()
@@ -101,11 +102,11 @@ if "lam" in stages and "lam" not in res:
             best, worse = key, 0
         else:
             worse += 1
-        if worse >= 2:
+        if worse >= 1:
             break
     lw = float(best.split(",")[0])
     key = f"{lw:.0e},1e-06"
-    if key not in fits:
+    if TRY_LB and key not in fits:
         t0 = time.time()
         W, Wc, r = fit(XU["ro"], lw, 1e-6, np.load(f"{OUT}/lam-{best}-Wc.npy"))
         np.save(f"{OUT}/lam-{key}-Wc.npy", Wc)
@@ -113,14 +114,16 @@ if "lam" in stages and "lam" not in res:
         log(f"[100k] lam_w {lw:.0e} lam_b 1e-06: dev {fits[key]['dev']:.4f}; complete {r['complete']}; {r['iterations']} it; {fits[key]['seconds']:.0f}s")
     ch = min((k for k, v in fits.items() if v["complete"] and float(k.split(",")[0]) == lw), key=lambda k: fits[k]["dev"])
     res["lam"] = [float(x) for x in ch.split(",")]
-    res["lam_at_grid_edge"] = lw in (1e-5, 1e-7)
+    res["lam_at_grid_edge"] = lw in (LAMW_PATH[0], LAMW_PATH[-1])
+    res["lam_note"] = ("EXPLORATORY shortened path (08:35Z): per-fit cost at 100k (~40+ min) makes the 5-point path too long for the day; "
+                       f"lam_w over {LAMW_PATH} (stop at the first worse fit), lam_b fixed at 1e-5 (the 10k choice over 1e-6); not the 7.4 search")
     save()
     log(f"[100k] readout penalties chosen on dev: lam_w {res['lam'][0]:.0e}, lam_b {res['lam'][1]:.0e}" + (" (AT THE GRID EDGE)" if res["lam_at_grid_edge"] else ""))
 if "lam" not in res:
     raise SystemExit("no readout penalties yet")
 LW, LB = res["lam"]
 LAMKEY = f"{LW:.0e},{LB:.0e}"
-REFS = {"hist U refit3": "runs/lcurve/u100k-refit3/U-refit3.tok.npy", "hist BC": "runs/attnscale/100k/BC-100k.tok.npy", "hist B": "runs/attnscale/100k/B-100k.tok.npy"}
+REFS = {"hist U refit3": "runs/attnscale/100k/U-refit3.tok.npy", "hist BC": "runs/attnscale/100k/BC-100k.tok.npy", "hist B": "runs/attnscale/100k/B-100k.tok.npy"}
 
 
 def arm_record(name, p, W, Wc, r, t0, c0, extra=None):

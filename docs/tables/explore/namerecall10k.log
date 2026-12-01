@@ -11,3 +11,24 @@
 2026-12-01T08:26:43Z tied - untied (A2): +0.3639 [+0.1663, +0.5647]
 2026-12-01T08:26:43Z tied - untied (A3b): -0.2220 [-0.2721, -0.1694]
 2026-12-01T08:26:43Z done
+2026-12-01T11:56:37Z NAME-RECALL 10k diagnostic: 44 names (dropped, unseen at 10k: alex bobby ducky lisa mittens remy rosie sammy tweetie tweety) x 5 frames x ['A0', 'A2', 'A3b'] x ['untied', 'tied', 'shuffled']
+2026-12-01T11:56:54Z untied A0: S +0.0025 [-0.1491, +0.1508]; top-name 0.023; mean p(N) 9.28e-03
+2026-12-01T11:57:12Z untied A2: S +0.0318 [-0.4651, +0.5632]; top-name 0.045; mean p(N) 1.78e-02
+2026-12-01T11:57:29Z untied A3b: S +6.5374 [+5.9181, +7.1413]; top-name 0.523; mean p(N) 4.11e-01
+2026-12-01T11:57:47Z tied A0: S +0.0252 [-0.1244, +0.1716]; top-name 0.023; mean p(N) 9.37e-03
+2026-12-01T11:58:05Z tied A2: S +0.3957 [-0.0415, +0.8459]; top-name 0.045; mean p(N) 1.97e-02
+2026-12-01T11:58:22Z tied A3b: S +6.3154 [+5.6930, +6.9314]; top-name 0.545; mean p(N) 4.11e-01
+2026-12-01T11:58:40Z shuffled A0: S +0.0032 [-0.1488, +0.1511]; top-name 0.023; mean p(N) 9.27e-03
+2026-12-01T11:58:59Z shuffled A2: S +0.0423 [-0.4534, +0.5708]; top-name 0.045; mean p(N) 1.78e-02
+2026-12-01T11:59:17Z shuffled A3b: S +6.5293 [+5.9101, +7.1373]; top-name 0.568; mean p(N) 4.14e-01
+2026-12-01T11:59:17Z CLI vs numpy worst gap 4.98e-07 (161s)
+2026-12-01T11:59:17Z tied - untied (A0): +0.0226 [+0.0069, +0.0397]
+2026-12-01T11:59:17Z tied - untied (A2): +0.3639 [+0.1663, +0.5647]
+2026-12-01T11:59:17Z tied - untied (A3b): -0.2220 [-0.2721, -0.1694]
+2026-12-01T11:59:17Z tied - shuffled (A0): +0.0219 [+0.0064, +0.0387]
+2026-12-01T11:59:17Z tied - shuffled (A2): +0.3534 [+0.1612, +0.5508]
+2026-12-01T11:59:17Z tied - shuffled (A3b): -0.2138 [-0.2676, -0.1567]
+2026-12-01T11:59:17Z shuffled - untied (A0): +0.0007 [-0.0032, +0.0051]
+2026-12-01T11:59:17Z shuffled - untied (A2): +0.0105 [-0.0098, +0.0344]
+2026-12-01T11:59:17Z shuffled - untied (A3b): -0.0082 [-0.0381, +0.0179]
+2026-12-01T11:59:17Z done

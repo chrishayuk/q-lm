@@ -1,0 +1,117 @@
+{
+ "1k": {
+  "backend": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "models": {
+   "U pen": {
+    "none": {
+     "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+     "lam_rows": [
+      1e-05
+     ],
+     "lam_b": 1e-05,
+     "tied": false,
+     "precond": "none",
+     "beta_free": false,
+     "beta": 0.0,
+     "objective": 2.918344608377594,
+     "grad_max": 7.959367672197656e-08,
+     "grouped_classes": 1222,
+     "unseen": 7305,
+     "unseen_groups": 1,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "iterations": 329,
+     "complete": true,
+     "train_evals": 347,
+     "positions_presented": 4901028,
+     "full_check_seconds": 1.023163080215454,
+     "seconds": 66.7890989780426,
+     "cpu_seconds": 126.054518
+    },
+    "row": {
+     "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+     "lam_rows": [
+      1e-05
+     ],
+     "lam_b": 1e-05,
+     "tied": false,
+     "precond": "row",
+     "beta_free": false,
+     "beta": 0.0,
+     "objective": 2.9183446083459352,
+     "grad_max": 8.353901883004401e-08,
+     "grouped_classes": 1222,
+     "unseen": 7305,
+     "unseen_groups": 1,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "iterations": 627,
+     "complete": true,
+     "train_evals": 653,
+     "positions_presented": 9222972,
+     "full_check_seconds": 1.124541997909546,
+     "seconds": 121.7194619178772,
+     "cpu_seconds": 228.653064
+    },
+    "objective_diff": -3.1658675681001114e-11,
+    "W_max_rel_diff": 6.8488676912738e-05,
+    "iterations_ratio": 1.905775075987842,
+    "warm_roundtrip_iterations": 0
+   },
+   "BC coop tied": {
+    "none": {
+     "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+     "lam_rows": [
+      1e-05,
+      3e-05
+     ],
+     "lam_b": 1e-05,
+     "tied": true,
+     "precond": "none",
+     "beta_free": true,
+     "beta": 1.9760397638678138,
+     "objective": 2.97386839687609,
+     "grad_max": 9.818708699539598e-08,
+     "grouped_classes": 1222,
+     "unseen": 7305,
+     "unseen_groups": 1,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "iterations": 429,
+     "complete": true,
+     "train_evals": 449,
+     "positions_presented": 6341676,
+     "full_check_seconds": 1.1706907749176025,
+     "seconds": 82.73808193206787,
+     "cpu_seconds": 155.23646200000002
+    },
+    "row": {
+     "backend": "native qlm.linear_grouped_tied_nll_grad (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so)",
+     "lam_rows": [
+      1e-05,
+      3e-05
+     ],
+     "lam_b": 1e-05,
+     "tied": true,
+     "precond": "row",
+     "beta_free": true,
+     "beta": 1.9761294988601807,
+     "objective": 2.9738683970422075,
+     "grad_max": 5.8372983627604067e-08,
+     "grouped_classes": 1222,
+     "unseen": 7305,
+     "unseen_groups": 1,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "iterations": 577,
+     "complete": true,
+     "train_evals": 600,
+     "positions_presented": 8474400,
+     "full_check_seconds": 1.1862080097198486,
+     "seconds": 110.72587990760803,
+     "cpu_seconds": 207.58832000000007
+    },
+    "objective_diff": 1.6611734210414397e-10,
+    "W_max_rel_diff": 6.756636494320703e-05,
+    "iterations_ratio": 1.344988344988345,
+    "warm_roundtrip_iterations": 0
+   }
+  }
+ }
+}

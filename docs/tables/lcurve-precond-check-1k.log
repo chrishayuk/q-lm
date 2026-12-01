@@ -1,0 +1,9 @@
+=== LEARNING-CURVE-001 cell precond-check-1k at 2026-12-01T11:45:49Z: d 32, N_rep 1000, N_att 1000, N_ro 1000; arms ['U']; 631884.24 h to the deadline; representations data-ts/embed-1000-svd-32.npz; equal to ckpt/fblock-F1-1k (ein 0.0e+00)
+pairs: att 95366 over 14124 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 95366 over 14124 positions; 0s; peak RSS 0.31 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {'att': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 14124, 'pairs': 95366, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 2.169897575191591e-15, 'seconds': 2.1213538646698}}
+[precond 1k] U pen none: objective 2.918344608378; |g| 8.0e-08; beta 0.00000; 329 it; 67s; complete True
+[precond 1k] U pen row: objective 2.918344608346; |g| 8.4e-08; beta 0.00000; 627 it; 122s; complete True
+[precond 1k] U pen: objective diff -3.17e-11; W rel diff 6.8e-05; iterations 627/329; warm round trip 0 it
+[precond 1k] BC coop tied none: objective 2.973868396876; |g| 9.8e-08; beta 1.97604; 429 it; 83s; complete True
+[precond 1k] BC coop tied row: objective 2.973868397042; |g| 5.8e-08; beta 1.97613; 577 it; 111s; complete True
+[precond 1k] BC coop tied: objective diff +1.66e-10; W rel diff 6.8e-05; iterations 577/429; warm round trip 0 it

@@ -39,10 +39,21 @@ QLM_ARMS = {
 }
 # Amendment 1 (docs/qlm-generation-001-protocol.md, Amendments): U replaced by the refit-matched
 # U-100k (three extra readout refits, attention uniform); everything else unchanged and reused.
-AMEND = os.environ.get("AMEND") == "1"
+AMEND = os.environ.get("AMEND") in ("1", "2")
+DAY = os.environ.get("AMEND") == "2"  # EXPLORATORY daytime programme 2026-12-01 (not a registered amendment)
+REGEN = {"U"}
 if AMEND:
     QLM_ARMS["U"] = "ckpt/fblock-F1-100k-att-uniformU-refit3"
     OUT, LOG = "docs/stories/gen001-amend1", "docs/tables/gen001-amend1.log"
+if DAY:
+    # the penalised-readout 100k models (v6/day100k.py, checkpointed by v6/derive_day.py) replace each Q-LM arm
+    # that has one; arms without one keep their gen001 / Amendment 1 checkpoint and reuse its outputs byte for byte
+    REGEN = set()
+    for _arm, _ck in (("U", "ckpt/day-100k-U-pen"), ("B", "ckpt/day-100k-B-pen"), ("BC", "ckpt/day-100k-BC-pen")):
+        if os.path.exists(_ck):
+            QLM_ARMS[_arm] = _ck
+            REGEN.add(_arm)
+    OUT, LOG = "docs/stories/gen-day-2026-12-01", "docs/tables/gen-day-2026-12-01.log"
 TF_ARMS = {f"TF-ATT-1-s{s}": (f"llama-L1-nomlp-H1-sel-100000-s{s}", 1, 1, "mlp") for s in (1, 2, 3)}
 TF_ARMS |= {f"TF-ATT-4-s{s}": (f"llama-L1-nomlp-sel-100000-s{s}", 1, 4, "mlp") for s in (1, 2, 3)}
 JUDGE = ("llama-100000-s1", 4, 4, "")  # J1
@@ -232,11 +243,12 @@ def generate():
     if AMEND:  # every arm but U is unchanged: reuse its recorded outputs byte for byte
         import shutil
         os.makedirs(OUT, exist_ok=True)
-        for fn in os.listdir("docs/stories/gen001"):
-            if not fn.startswith("U-") and fn.endswith((".txt", ".jsonl")) and not fn.startswith("blind"):
-                shutil.copyfile(f"docs/stories/gen001/{fn}", f"{OUT}/{fn}")
+        for src in (("docs/stories/gen001",) if not DAY else ("docs/stories/gen001", "docs/stories/gen001-amend1")):
+            for fn in os.listdir(src):
+                if fn.split("-")[0] not in REGEN and fn.endswith((".txt", ".jsonl")) and not fn.startswith("blind"):
+                    shutil.copyfile(f"{src}/{fn}", f"{OUT}/{fn}")
     for arm, ck in QLM_ARMS.items():
-        if AMEND and arm != "U":
+        if AMEND and arm not in REGEN:
             continue
         t0 = time.time()
         for kind, plist, n, seeds in (("P", P, PER_PROMPT, [SEED_P + i for i in range(len(P))]), ("E", [[]], N_EMPTY, [SEED_E])):
@@ -439,6 +451,10 @@ def score():
         res["readings"][f"floor {UNI} ({j}, P)"] = float((lambda p: p[0].sum() / p[1].sum())(pooled([UNI], "P", j)))
     # ordering (reading 4)
     select = {"U": 4.7547 if AMEND else 4.8069, "B": 4.6790, "BC": 4.6474, "TF-ATT-1": 4.472, "TF-ATT-4": 4.176}
+    if DAY:
+        res["day_arms"] = {a: QLM_ARMS[a] for a in QLM_ARMS}
+        for a in REGEN:
+            select[a] = json.load(open("docs/tables/day100k-ckpts.json"))[QLM_ARMS[a]]["select"]
     j1 = {g: (lambda p: p[0].sum() / p[1].sum())(pooled(n, "P", "J1")) for g, n in group.items() if g != UNI}
     rs = np.argsort(np.argsort([select[g] for g in j1])), np.argsort(np.argsort([j1[g] for g in j1]))  # the five arms; UNI is a floor, not ranked
     d2 = float(((rs[0] - rs[1]) ** 2).sum())
@@ -462,7 +478,7 @@ def score():
     with open(f"{OUT}/blind.txt", "w") as f:
         f.write("".join(f"{i + 1:3d}. {t}\n" for i, (_, t) in enumerate(blind)))
     json.dump({str(i + 1): g for i, (g, _) in enumerate(blind)}, open(f"{OUT}/blind-key.json", "w"), indent=0)
-    json.dump(res, open("docs/tables/gen001-amend1.json" if AMEND else "docs/tables/gen001.json", "w"), indent=1)
+    json.dump(res, open("docs/tables/gen-day-2026-12-01.json" if DAY else "docs/tables/gen001-amend1.json" if AMEND else "docs/tables/gen001.json", "w"), indent=1)
     log("score: done")
 
 
