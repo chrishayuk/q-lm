@@ -1,0 +1,266 @@
+{
+ "generator": "mid/mathstories.py",
+ "seed": 0,
+ "splits": {
+  "depth": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     3,
+     6
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "8f78fbf74637ab783df9ec7b98c4197440bb2a835022f8e6184e1c354c6460d9"
+  },
+  "distract": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     2,
+     3
+    ],
+    "p_distract": 1.0
+   },
+   "n": 1000,
+   "sha256": "92a3d41a61ac38d4c8d0af596378a90219946b338d3bc0239d1b259f7a874019"
+  },
+  "iid": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "597679592e4a4a4a00ed9fb235b93ade5fdfd6aca175f037723877afcf395fca"
+  },
+  "lexical": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": true,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "123476ffe21c713b6597d6d8e127458c3a4e582621647b0f41d3353797581f3e"
+  },
+  "num1e12": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 1000000000000,
+    "lo": 1000000,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 500,
+   "sha256": "29b4c0f895a70ad4c04aac6998987792a5ec2533142db995d18831fd8c92ae52"
+  },
+  "num1e3": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 1000,
+    "lo": 13,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 500,
+   "sha256": "e373484b3828417b2a5fbae6eeec14913f3868f7ce5d5de5bbd787d8fdb5482e"
+  },
+  "num1e30": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 1000000000000000000000000000000,
+    "lo": 1000000000000,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 500,
+   "sha256": "ec54a0bcd975ff8953b62f9816af317e9af815359d61085f6fb0a0cd60fea128"
+  },
+  "num1e6": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 1000000,
+    "lo": 1000,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 500,
+   "sha256": "66c682be60cfa218c3922fa824cc77963edf86fda34332152d28739335d8e645"
+  },
+  "numbers": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 1000000000,
+    "lo": 1000,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "344b5c20a1e1ff86b4488f8a39b89e2781c5edb51a898277364ea218c81487c3"
+  },
+  "rational": {
+   "config": {
+    "allow_rational": true,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "91ed07872691d37b64528306f4b256355a7bc86b5574401eaa499fea790887c9"
+  },
+  "templates": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": true,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 1000,
+   "sha256": "35138c80407616fc21ab5280c392d155a5efbe3ddcad326c5ab56a67b22182bb"
+  },
+  "train": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     2
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 5000,
+   "sha256": "f11a464903d6883e86eef604bfa4c5d6fbc20ec66f1e7e6811e3ecc05ca20c46"
+  },
+  "train1": {
+   "config": {
+    "allow_rational": false,
+    "events": [
+     1,
+     1
+    ],
+    "held_lexicon": false,
+    "held_templates": false,
+    "hi": 12,
+    "lo": 1,
+    "n_distract": [
+     1,
+     1
+    ],
+    "p_distract": 0.1
+   },
+   "n": 5000,
+   "sha256": "a85161095b95bbe967edbe4da42bc2391a7c8adc877db9910f2ecb2142667978"
+  }
+ }
+}
