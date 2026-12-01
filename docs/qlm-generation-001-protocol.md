@@ -163,3 +163,8 @@ with the arm, seed and prompt, and the distribution they come from is reported a
   in the five-arm rank correlation. Fix: rank only the five arms, as registered. No reading,
   threshold, judge, sample or seed changed. The scoring is deterministic, so the re-run reproduces
   the printed readings.
+- **2026-12-01T00:17Z, Amendment 1, registered before it was run: a refit-matched U.**
+  - **Why:** the original U arm had one readout fit, while B and BC had three rounds of refits. The research session's refit-matched U-100k (`ckpt/fblock-F1-100k-att-uniformU-refit3`; select 4.7547; `docs/tables/u100k-refit3.json`) removes that confound.
+  - **What changes:** U is regenerated from that checkpoint with the same prompts, seeds and sampling, and every reading is recomputed with it. B, BC, the transformers and the unigram are deterministic and unchanged, so their recorded outputs are reused byte for byte.
+  - **Outputs:** `docs/stories/gen001-amend1/` and `docs/tables/gen001-amend1.{json,log}`, with `AMEND=1` in `v6/gen001.py`.
+  - **The original results are not changed.** Readings 1 and 2 and the ordering are reported from Amendment 1 beside them. Thresholds, judges and guards are as registered.
