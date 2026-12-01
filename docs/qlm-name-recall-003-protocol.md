@@ -1,6 +1,6 @@
 # QLM-NAME-RECALL-003: does a readout tied to the word vectors decode the name the read carries?
 
-**Status:** DRAFT 2026-12-01, not frozen. It is frozen after the research session's review and before
+**Status:** DRAFT 2026-12-01, revised after the research session's review (items a–f), not frozen. It is frozen after the research session's review and before
 any tied or untied 100k model is evaluated on name-recall cases. It needs the penalised readout's
 qualification first (below).
 
@@ -29,15 +29,31 @@ correctly routed read of an earlier name into identity-specific recall of that n
 
 1. **The penalised readout is qualified** under its own registered rule.
 2. **Three 100k models, identical except for the readout:**
-   - **untied:** BC-100k's addressing, M and qb, with a penalised readout;
-   - **tied:** the same, with the soft-tie prior β Eᵀ on the read block;
-   - **shuffled:** the same, with the prior's word columns permuted, as in the overnight control.
+   - **untied:** the qualified penalised untied BC-100k, with β fixed at 0 and the same λ_t on the
+     read block as the tied model (the overnight "untied, same penalty" control). When λ_t = λ_w it
+     is the plain penalised readout;
+   - **tied:** the same attention, with the soft-tie prior β Eᵀ on the read block and β free;
+   - **shuffled:** the same attention, with the prior's columns permuted among the seen words, β free.
+     - "Seen" means the word occurs as a target at least once in the readout's fitting rows.
+     - The permutation is `np.random.default_rng(4).permutation(seen)`, as in the overnight control.
+     - Unseen columns are left unchanged.
+     - The seen set is written to the output table before any case is evaluated.
 
-   Attention (M, qb), the embeddings and the values are held fixed and shared, so every difference
-   between the models is in the readout.
-3. **The tie strength λ_t (and β) is chosen on dev bits by the qualified rule.** It is never chosen
-   on name-recall cases. The shuffled model uses the same λ_t.
-4. **Each checkpoint loads in `qlm block probe`,** and `inspect` records its id. Each one reproduces
+   Attention (M, qb) is the qualified penalised untied BC-100k's, shared by all three readouts and
+   never re-learned for a readout, because re-learning would confound H1 and H3. The embeddings and
+   the values are held fixed and shared as well, so every difference between the models is in the
+   readout.
+   - A tied model with attention re-learned for it (the "tied cooperative" fit) may be reported as a
+     descriptive arm. It is not part of any registered contrast.
+3. **The tie strength λ_t (and β) is chosen on dev bits by the qualified rule.**
+   - The grid includes at least {1, 3} × λ_w.
+   - λ_t is never chosen on name-recall cases.
+   - The untied and shuffled models use the chosen λ_t.
+4. **The readout's fitting rows are stated, and each name's count in them is reported.**
+   - The readouts are fitted either on the full 100k sentences or on the 15k fitting subset.
+   - Whichever is used, the number of times each development and confirmation name occurs as a
+     target in those rows is written to the output table before any case is evaluated.
+5. **Each checkpoint loads in `qlm block probe`,** and `inspect` records its id. Each one reproduces
    its recorded select bits through the engine.
 
 ## Arms (per model; inference only, through `qlm block probe` as in 002)
@@ -64,6 +80,19 @@ correctly routed read of an earlier name into identity-specific recall of that n
 - Each model's overall select bits and retrieval-eligible bits, from the qualification.
   - These keep a recall gain from being read as a general gain.
 
+**Readout-seen names.** A name that never occurs as a target in the readout's fitting rows makes
+H1 mechanical and H3 zero:
+- the untied model gives it the collapsed column shared by every unseen word;
+- the tied model gives it a column near β e_N;
+- the shuffle permutes only seen words, so it leaves that column alone.
+
+So:
+- **the registered contrasts use only names seen in the readout's fitting rows** (at least one target
+  occurrence);
+- unseen names are reported separately and descriptively;
+- if fewer than 20 confirmation names are seen, the confirmation is reported as underpowered and no
+  contrast on it counts.
+
 **Counting rule:** unchanged from 001 and 002. A contrast counts if its interval excludes 0 and its
 mean is at least 0.25 logits.
 
@@ -74,6 +103,9 @@ mean is at least 0.25 logits.
 - **H3 (control):** S_tied(A2) − S_shuffled(A2). Is it the aligned identity that helps, or the
   prior's scale?
 - **Descriptive only:** A3b − A2 for each model. How much of the read channel's headroom remains.
+  - Under tying, W_R ≈ β Eᵀ, so the oracle direction W_R[:, N] and the name's own vector e_N
+    nearly coincide, and A3b − A2 shrinks mechanically.
+  - A smaller A3b − A2 in the tied model is therefore not evidence of better decoding by itself.
 
 ## Interpretation, registered in advance
 
@@ -143,3 +175,5 @@ inputs that A2 and A3b depend on:
 - Single-sentence frames.
 - Static values only.
 - The tie strength comes from the qualification and is not tuned for names.
+- If the readouts are fitted on the 15k subset, rarer fresh names may be unseen in the readout
+  and fall out of the registered contrasts.
