@@ -804,3 +804,25 @@ result stays exploratory.
 **Outputs:** `docs/tables/lcurve/qual-100k-m15.json` (resumable from `runs/lcurve/qual-100k-m15/`);
 `docs/results/learning-curve-001-qual-100k.md`. Today's `day100k` results are kept unchanged and
 labelled exploratory.
+
+#### 7.6.1 Addendum (2026-12-01, before any 100k qualification run): per-row preconditioning
+
+**Measurements** (4 threads, cold from zero, λ_w = 1e-6, λ_b = 1e-5):
+- 10k untied BC readout (`v6/check_precond.py`, `docs/tables/precond-check.json`): unscaled 1,020
+  iterations and 3,119 s; scaled 939 iterations and 3,087 s. Same optimum (W within 9.4e-5
+  relative), and the scaled fit's objective is lower by 1.25e-9.
+- 1k: scaling costs iterations (U 627 against 329; cooperative tied BC 577 against 429).
+- 10k tied BC readout (λ_t = 1e-6; qlm `bench/tied_precond.py`): unscaled 1,648 iterations, scaled
+  1,001 (−39%), with the same optimum.
+
+**Changes to 7.6:**
+1. **The untied 100k search, its checks, and BC and B do not use preconditioning.** The gain is
+   marginal there (−8% at 10k).
+2. **Preconditioning may be used only for the tied secondary readouts** (tied, untied-same-penalty
+   and shuffled, the NAME-RECALL-003 readouts). It is then used for all three of them, and recorded
+   in every fit record.
+3. **Agreement criterion, made precise:** both fits must be complete under 7.5.1 (‖∇f‖∞ ≤ 1e-5 on
+   the full objective), and their objectives must agree within 1e-9 **relative**, as in 7.3, or the
+   scaled fit's objective must be lower.
+   - The 10k untied difference (1.25e-9 absolute on 3.3237, 3.8e-10 relative) passes.
+   - So does the 10k tied spread (1.2e-9 absolute on 3.3216).
