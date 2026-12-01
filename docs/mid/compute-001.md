@@ -112,20 +112,36 @@ Exact answer, halted correctly (`tables/compute001/summary.txt`):
   missing-cell problem bites.
 - **Exhaustive search scales.** It is fine for one or two literals, as in v3.
 
-## 5. Next (MID-COMPUTE)
+## 5. Next (MID-COMPUTE), as agreed after review (00:00Z)
 
-1. **Domain-preserving counterfactual states.** Randomise unused registers and the constant
-   placement in fitting traces, so that coincidental conditions are refuted by counterexample
-   rather than accepted. Then check formally whether a rule's halt test matches the intended one.
-2. **Rule generalisation.** Merge table cells that agree in action (anti-unification over
-   conditions), and refine on counterexamples, so an unseen "=" case is covered by a learned
-   "R0 ≥ R3".
-3. **Input/output-only learning.** Search for rule sets whose execution reproduces final answers,
-   with no traces. That is the discovery question, and v3.2's program search is the precedent.
-4. **Composition without retraining.** Acquire traverse, compare-and-keep and accumulate
-   separately, store them as named rule subgraphs, then ask for an unseen task (maximum, then
-   sorting) and search over compositions of acquired subgraphs before any new primitive rules.
-5. **Freeze the protocol before a confirmation run**, with fresh seeds and test ranges.
+The priority is the learning mechanism, not more algorithms.
+
+| experiment | objective |
+|---|---|
+| COMPUTE-002 | Rules that survive counterfactual register states: unused registers and constant placement randomised in fitting traces, so coincidental conditions ("R1 = R2" for "R1 = 0") are refuted by counterexample. |
+| COMPUTE-003 | Generalise and merge partially observed conditions: anti-unify table cells that agree in action, refine on counterexamples, so an unseen "=" cell is covered ("R0 ≥ R3"). |
+| COMPUTE-004 | Programs from input/output examples alone, by search over rule sets whose execution reproduces final answers. Precedent: v3.3 learned routing and stopping from composed input/output pairs, not traces. |
+| COMPUTE-005 | Variable roles inferred, not register identities: "accumulator := ADD(accumulator, operand)" rather than "R0 := ADD(R0, R2)", with the roles found by the learner, not supplied as labels. |
+| COMPUTE-006 | Discover reusable computational subgraphs (maintain state → transform → test → repeat or halt). |
+| COMPUTE-007 | Compose acquired programs without retraining: maximum, then sorting, from traverse + compare-and-keep + accumulate. |
+| COMPUTE-008 | Ground computational goals in TinyStories language (only after the above; the integration architecture is not assumed). |
+
+**Protocol changes before any confirmation run:**
+- Validation held back by whole traces, not individual transitions.
+- No step budget derived from the teacher: a fixed resource cap, with the steps used reported.
+- Boundary cases: zero iterations, empty lists, n = 0 and 1, gcd with 0, and different register
+  initialisations and layouts.
+- Protocol, seeds and test ranges frozen and committed before the run.
+
+**Measure compression as well as accuracy.** If multiplication, factorial, traversal and list
+processing are acquired separately, can the learner find the shared pattern (state, transform,
+condition, repeat or halt), store it once, and reuse it to acquire a fifth algorithm faster?
+Report the size of the stored rule base before and after, extending v3.2's result (programs
+replaced stored facts) to abstractions replacing stored programs.
+
+**Supplied in this pilot, to be removed or tested one at a time:** comparison observations, task
+ids, fixed register layouts, previous-action control state. Neural and classifier controllers stay
+as matched baselines only; the primary arm stays neural-free.
 
 ## 6. Reproduce
 
