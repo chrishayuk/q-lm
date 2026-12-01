@@ -219,8 +219,10 @@ def run(name, lam_r):
 
 run("R0", 0.0)
 run("R1", 0.0)
-for name in ("R3", "R5", "R5u", "R4"):
-    for lr in (1e-2, 1e-3, 1e-4):
+# overnight pruning (2026-12-01): weaker penalties are skipped once stronger ones already overfit; R3's weaker
+# penalties did not converge (recorded); R5 gets a stronger penalty instead of 1e-4
+for name, lrs in (("R3", (1e-2, 1e-3, 1e-4)), ("R5", (1e-1, 1e-2, 1e-3)), ("R5u", (1e-1, 1e-2)), ("R4", (1e-1, 1e-2))):
+    for lr in lrs:
         run(name, lr)
 res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 save()
