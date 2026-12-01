@@ -1,5 +1,7 @@
 # Overnight autonomous research, 2026-12-01 (00:34Z to 04:34Z): morning report
 
+**Finished:** every run completed by about 03:50Z. Nothing is running.
+
 **Status: EXPLORATORY.**
 - Every choice was made on dev 0-999. Select (dev 1000-2999) is reported for reading only; confirm5 is sealed.
 - Nothing here is a qualified finding. Subgroup intervals are 95% story bootstraps.
@@ -152,6 +154,7 @@ The correction is e + A·relu(Pe): P is fixed and random (64 × 32), A is learne
 | penalised BC, read block 3 × λ_w | 5.2099 | +0.016 against BC with the uniform penalty |
 | penalised B (distance only), one round | 5.1979 | B − U −0.049 [−0.056, −0.041]; **BC − B −0.0043 [−0.0054, −0.0032]** (retrieval −0.013) |
 | penalised BC, soft-tied (λ_t = λ_w, β 2.70) | 5.1942 | tied − untied: overall +0.0006 (n.s.); **retrieval −0.013 [−0.019, −0.008]** |
+| penalised BC, soft-tied (λ_t = 3 × λ_w, β 2.50) | 5.2093 | +0.016 against untied (the stronger read-block penalty again) |
 | TF-ATT-1 / TF-ATT-4 (6k steps, one run each) | 5.410 / 5.202 | |
 
 BC − U by subgroup:

@@ -1,0 +1,18 @@
+=== LEARNING-CURVE-001 cell explore-pen-10k at 2026-12-01T00:51:28Z: d 32, N_rep 10000, N_att 10000, N_ro 10000; arms ['U']; 631895.14 h to the deadline; representations data-ts/embed-10000-svd-32.npz; equal to ckpt/fblock-F1-10k (ein 0.0e+00)
+pairs: att 949466 over 140582 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 949466 over 140582 positions; 1s; peak RSS 0.35 GB
+[T10] lam_w 1e-05 lam_b 1e-05: dev 5.3697; complete True; 371 it; 701s
+[T10] lam_w 3e-06 lam_b 1e-05: dev 5.2541; complete True; 634 it; 834s
+[T10] lam_w 1e-06 lam_b 1e-05: dev 5.2378; complete True; 1061 it; 1078s
+[T10] lam_w 1e-06 lam_b 1e-06: dev 5.2426; complete True; 1016 it; 951s
+[T10] readout penalties lam_w 1e-06, lam_b 1e-05
+[T10] U: {'dev': 5.23776003019055, 'select': 5.246356081267687}
+[T10] BC: dev 5.1780; select 5.1936; vs U: overall -0.0527 [-0.0607, -0.0452]; retrieval -0.0332 [-0.0570, -0.0098]; not-eligible -0.0539 [-0.0620, -0.0464]; novel bigrams -0.0388 [-0.0616, -0.0172]; common -0.0512 [-0.0595, -0.0432]; 851s
+=== LEARNING-CURVE-001 cell explore-pen-10k at 2026-12-01T02:21:38Z: d 32, N_rep 10000, N_att 10000, N_ro 10000; arms ['U']; 631893.64 h to the deadline; representations data-ts/embed-10000-svd-32.npz; equal to ckpt/fblock-F1-10k (ein 0.0e+00)
+pairs: att 949466 over 140582 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 949466 over 140582 positions; 1s; peak RSS 0.34 GB
+[BP10] lam_R 3 x lam_w: dev 5.1992 (uniform penalty 5.1780); select 5.2099; vs BC uniform penalty: overall +0.0162 [+0.0103, +0.0222]; retrieval +0.0213 [+0.0107, +0.0316]; not-eligible +0.0159 [+0.0099, +0.0221]; novel bigrams -0.0039 [-0.0279, +0.0184]; common +0.0199 [+0.0140, +0.0258]; vs U: overall -0.0365 [-0.0418, -0.0311]; retrieval -0.0119 [-0.0316, +0.0083]; not-eligible -0.0380 [-0.0435, -0.0324]; novel bigrams -0.0427 [-0.0575, -0.0270]; common -0.0313 [-0.0365, -0.0261]; complete True; 1425s
+=== LEARNING-CURVE-001 cell explore-pen-10k at 2026-12-01T02:46:00Z: d 32, N_rep 10000, N_att 10000, N_ro 10000; arms ['U']; 631893.23 h to the deadline; representations data-ts/embed-10000-svd-32.npz; equal to ckpt/fblock-F1-10k (ein 0.0e+00)
+pairs: att 949466 over 140582 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 949466 over 140582 positions; 0s; peak RSS 0.35 GB
+[T10] BC tied lam_t 1 x lam_w: beta 2.702; dev 5.1784 (untied 5.1780); select 5.1942; vs untied BC: overall +0.0006 [-0.0007, +0.0018]; retrieval -0.0131 [-0.0189, -0.0080]; not-eligible +0.0015 [+0.0002, +0.0027]; novel bigrams +0.0032 [-0.0026, +0.0088]; common -0.0010 [-0.0019, -0.0002]; 1057 it; complete True; 2647s
+[B10] B: dev 5.1827; select 5.1979; vs U: overall -0.0485 [-0.0559, -0.0414]; retrieval -0.0202 [-0.0429, +0.0020]; not-eligible -0.0502 [-0.0579, -0.0431]; novel bigrams -0.0311 [-0.0510, -0.0118]; common -0.0469 [-0.0547, -0.0394]; BC - B: overall -0.0043 [-0.0054, -0.0032]; retrieval -0.0129 [-0.0168, -0.0092]; not-eligible -0.0037 [-0.0049, -0.0026]; novel bigrams -0.0077 [-0.0124, -0.0033]; common -0.0043 [-0.0054, -0.0032]; att conv True; readout complete True; 3010s
+[T10] BC tied lam_t 3 x lam_w: beta 2.499; dev 5.1983 (untied 5.1780); select 5.2093; vs untied BC: overall +0.0156 [+0.0101, +0.0215]; retrieval -0.0011 [-0.0166, +0.0118]; not-eligible +0.0167 [+0.0112, +0.0225]; novel bigrams -0.0016 [-0.0238, +0.0206]; common +0.0179 [+0.0121, +0.0238]; 1246 it; complete True; 2455s
+[T10] done
