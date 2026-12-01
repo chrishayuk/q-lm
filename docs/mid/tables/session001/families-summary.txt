@@ -1,0 +1,37 @@
+partitions: 16; families per kind: {'init': 9, 'init_groups': 4, 'add': 9, 'sub': 9, 'transfer': 7, 'scale': 4, 'half_transfer': 4, 'cmp_more': 4, 'cmp_fewer': 4, 'cmp_times': 4, 'distractor': 5, 'Q:have': 4, 'Q:total': 4, 'Q:diff': 4, 'Q:share': 4}
+
+heldfam: exact-answer accuracy, mean over partitions [min, max]
+arm                       n=100                n=1000
+nb            0.444 [0.21,0.60]     0.427 [0.08,0.65]
+nb+base       0.387 [0.08,0.60]     0.381 [0.09,0.61]
+lr            0.477 [0.29,0.65]     0.329 [0.01,0.64]
+lr+base       0.483 [0.22,0.81]     0.390 [0.03,0.63]
+emb           0.498 [0.35,0.77]     0.571 [0.43,0.78]
+ctx           0.483 [0.17,0.78]     0.512 [0.15,0.78]
+read          0.475 [0.17,0.78]     0.509 [0.15,0.78]
+
+trainfam: exact-answer accuracy, mean over partitions [min, max]
+arm                       n=100                n=1000
+nb            0.937 [0.86,0.99]     1.000 [1.00,1.00]
+nb+base       0.937 [0.86,0.99]     1.000 [1.00,1.00]
+lr            0.987 [0.96,1.00]     1.000 [1.00,1.00]
+lr+base       0.987 [0.96,1.00]     1.000 [1.00,1.00]
+emb           0.960 [0.87,1.00]     1.000 [1.00,1.00]
+ctx           0.975 [0.91,1.00]     1.000 [1.00,1.00]
+read          0.974 [0.91,1.00]     1.000 [1.00,1.00]
+
+heldfam paired differences (A - B), partition bootstrap 95%
+  n=100   lr+base  - lr       +0.006 [-0.055, +0.068]  wins 9/16
+  n=100   nb+base  - nb       -0.057 [-0.117, +0.001]  wins 5/16
+  n=100   emb      - lr       +0.022 [-0.058, +0.101]  wins 8/16
+  n=100   read     - emb      -0.024 [-0.069, +0.011]  wins 9/16
+  n=100   ctx      - emb      -0.016 [-0.065, +0.023]  wins 12/16
+  n=100   read     - lr+base  -0.008 [-0.113, +0.100]  wins 8/16
+  n=100   ctx      - lr+base  +0.000 [-0.100, +0.104]  wins 7/16
+  n=1000  lr+base  - lr       +0.061 [+0.001, +0.125]  wins 10/16
+  n=1000  nb+base  - nb       -0.046 [-0.099, +0.002]  wins 7/16
+  n=1000  emb      - lr       +0.242 [+0.120, +0.366]  wins 13/16
+  n=1000  read     - emb      -0.062 [-0.111, -0.020]  wins 5/16
+  n=1000  ctx      - emb      -0.058 [-0.112, -0.015]  wins 4/16
+  n=1000  read     - lr+base  +0.119 [+0.010, +0.227]  wins 10/16
+  n=1000  ctx      - lr+base  +0.123 [+0.021, +0.224]  wins 11/16

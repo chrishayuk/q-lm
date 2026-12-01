@@ -28,6 +28,7 @@ Arms:
   ctx         contextual state plus the E/Q slot pattern only: no word identities
   read        as ctx, with only the attention-read half of the state
   emb         control for ctx: mean INPUT embedding (ein) plus the slot pattern; no words, no context
+  slots       control for emb: the slot pattern alone (base entity detection only)
   tok         answer-as-token control: the answer string predicted as a class from the story's
               bag of words (it can only emit answers seen in training)
 """
@@ -305,6 +306,8 @@ class Arm:
                 self.clf = LR(base=self.base, ctx=part, bag=self.kind == "lr+ctx").fit(X, y, units=U)
             elif self.kind == "emb":  # control: mean INPUT embedding + slot pattern, no words, no context
                 self.clf = LR(base=self.base, bag=False).fit(X, y)
+            elif self.kind == "slots":  # control for emb: the E/Q slot pattern alone (no words, no base)
+                self.clf = LR(base=None, bag=False).fit(X, y)
             elif self.kind.startswith("nb"):
                 self.clf = NB().fit([feats(x) for x in X], y)
             elif self.kind.startswith("lr"):
@@ -320,7 +323,7 @@ class Arm:
     def is_ent(self, tok):
         if tok in self.ents:
             return True
-        if tok in self.seen or self.base is None or not (self.kind.endswith("base") or self.kind in ("lr+ctx", "ctx", "read", "emb")):
+        if tok in self.seen or self.base is None or not (self.kind.endswith("base") or self.kind in ("lr+ctx", "ctx", "read", "emb", "slots")):
             return False
         # unseen token: nearest seen base word, entity or not
         e = self.base.nearest(tok, self.ent_cands)

@@ -33,7 +33,7 @@ wait for pre-training to reach parity with transformers.
 | select bits/token (pre-training's number) | 4.6527 (exploratory) | | |
 | *(probe, embeddings only)* unseen names at 1k / 10k / 100k pre-training sentences | 0.17 / 0.71 / 1.00 | | |
 | MID-MATH-001: stories to reach 100% iid (lr / counting) | 50 / 250 | | |
-| exact answer, unseen phrasings, lr+base, n = 100 (templates / templates2 / templates3) | 0.22 / 0.58 / 0.81 (no base: 0.17 / 0.57 / 0.63); rankings differ by set, see session-001 §2.6 | | |
+| exact answer, held-out phrasing families (16 partitions), n = 1000: emb / read / lr / slots-only | 0.57 / 0.51 / 0.33 / 0.06 (session-001 §2.7) | | |
 | exact answer, unseen names, lr+base, n = 100 | 1.00 (no base: 0.00) | | |
 | unseen depth (3–6 events), trained on 1 event, lr, n = 100 | 1.00 | | |
 | mid-training cost (fit, lr+base, n = 1000) | 0.3 CPU-s | | |

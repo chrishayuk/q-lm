@@ -25,28 +25,29 @@ An answer-as-token control gets 2–4% at every size, and 0% on large or fractio
   not depend on context.
 
 **Unseen phrasings of the same operations are the real failure.**
-- Every arm scores 10–30% on `templates`, and 50–60% at best on `templates2`.
-- Counting gets *worse* with more data.
-- The frozen base's word embeddings do not help with phrasings at all. They put "less" next to
-  "more", and "owned" next to "lost".
-- What the base does do is let the learner recognise **names it has never seen as entities**:
-  0% without it, 94–100% with it, rising from 0.17 to 0.71 to 1.00 as the embeddings' pre-training
-  data grows from 1k to 10k to 100k sentences.
+- Measured over 16 leave-families-out partitions (§2.7), accuracy is about 0.5. It swings from 0.01
+  to 0.81 depending on which phrasings are held out. Single held-out sets mislead: three sets gave
+  three different rankings (§2.4, §2.6).
+- **The frozen base helps here only when it replaces word identities, not when it is added to
+  them.**
+  - A learner given only base v1's input embeddings plus the slot pattern (`emb`) scores 0.57 at
+    n = 1000.
+  - Word features score 0.33 (+0.24 [+0.12, +0.37]), and the slot pattern alone 0.06 (+0.51
+    [+0.46, +0.57], 16/16 partitions).
+  - Word-feature learners get *worse* with more data; `emb` gets better.
+  - Adding base embeddings to word features gains only +0.06.
+- **The base's contextual (attention) state does not beat its input embeddings** as used here (a
+  sentence mean): −0.06 [−0.11, −0.02].
+- **The base also lets the learner recognise names it has never seen as entities:** 0% without
+  it, 94–100% with it. This rises from 0.17 to 0.71 to 1.00 as the embeddings' pre-training data
+  grows from 1k to 10k to 100k sentences.
+- **The one consistent failure,** in every arm and on every set, is the verb's effect on a
+  quantity:
+  - "less" read as more (the base puts **less** next to **more**);
+  - "kept"/"owned" read as *lose*;
+  - "took … from" / "was given … by" read as *give*.
 - 20 to 50 stories that use the new phrasings repair them (94–100%) without hurting the phrasings
   already learned.
-
-**Contextual states of the frozen base** (engine `BlockModel`, §2.6) are **not robust**.
-- Used without word identities, they lead on `templates2` (0.70–0.73 against 0.48–0.53 for input
-  embeddings).
-- They tie on `templates`.
-- They collapse on a third set, `templates3` (0.08–0.13), where logistic + base embeddings is best
-  (0.81).
-- **Three held-out phrasing sets give three different rankings of the arms.** Unseen-phrasing
-  accuracy here mostly measures how much a held-out set overlaps the training phrasings, not a
-  property of the representation.
-- The one consistent failure, in every arm and on every set, is the verb's effect on a quantity:
-  "less" read as more, "kept"/"owned" read as *lose*, and "took … from" / "was given … by" read as
-  *give*.
 
 ## 1. Setup
 
@@ -107,7 +108,7 @@ An answer-as-token control gets 2–4% at every size, and 0% on large or fractio
 - the transformer arms: CPU was shared with pre-training (13 of 16 cores), and the GPU arms were
   out of scope for the time;
 - "frozen base without mid-training" scoring the answer with its readout. Only its ceiling was
-  measured (§2.7).
+  measured (§2.8).
 
 ## 2. Results
 
@@ -312,7 +313,57 @@ and was sealed (6995355) before scoring. Exact-answer accuracy:
 - **The evaluation must change before the representation question can be asked.** It needs many
   phrasing families (tens), scored leave-families-out, with a family-level bootstrap (§4).
 
-### 2.7 Controls
+### 2.7 Leave-families-out (21:25Z): the phrasing question with a distribution, not three sets
+
+`mid/families.py` pools every phrasing family of every kind: 4 to 9 per event kind and 4 per
+question kind, from the train phrasings, `templates`, `templates2` and `templates3`.
+- In each of 16 random partitions, each kind's families are split in half. Training stories (1,000
+  generated, the first n used) use one half; 400 test stories use the other.
+- Arms are paired within a partition.
+- **Caveats.** Partitions share families, so they are not independent and the partition-bootstrap
+  intervals below are optimistic. All the families were seen by the analyst before this design.
+
+| arm | held-out families, n=100 | n=1000 | trained families, n=1000 |
+|---|---|---|---|
+| nb | 0.44 [0.21,0.60] | 0.43 [0.08,0.65] | 1.00 |
+| nb+base | 0.39 | 0.38 | 1.00 |
+| lr | 0.48 [0.29,0.65] | 0.33 [0.01,0.64] | 1.00 |
+| lr+base | 0.48 | 0.39 | 1.00 |
+| **emb** (input embedding + slot pattern, no words) | **0.50** [0.35,0.77] | **0.57** [0.43,0.78] | 1.00 |
+| ctx (contextual state + slot pattern) | 0.48 | 0.51 [0.15,0.78] | 1.00 |
+| read (attention read + slot pattern) | 0.48 | 0.51 | 1.00 |
+
+Mean over partitions [min, max]. Paired differences at n = 1000 (partition bootstrap 95%,
+`tables/session001/families-summary.txt`):
+
+| comparison | difference |
+|---|---|
+| emb − lr: drop word identities | **+0.24** [+0.12, +0.37], 13/16 partitions |
+| emb − slots: what the base embeddings carry (slots = slot pattern only, no words, no base; 0.06 held out, 0.09 trained) | **+0.51** [+0.46, +0.57], 16/16 |
+| lr+base − lr: add base embeddings to word features | +0.06 [+0.00, +0.13] |
+| nb+base − nb | −0.05 [−0.10, +0.00] |
+| read − emb: contextual read against input embedding | **−0.06** [−0.11, −0.02] |
+| ctx − emb | −0.06 [−0.11, −0.02] |
+
+At n = 100, every difference includes 0.
+
+**What this settles, as far as this design can:**
+1. **Phrasing generalisation is about 0.5 and varies enormously with which phrasings are held
+   out** (0.01 to 0.81). Single held-out sets (§2.4, §2.6) were samples from that spread.
+2. **Word identities are the main obstacle, and the base's embeddings are what replaces them.**
+   - Learners that see word identities get worse with more data (lr 0.48 → 0.33).
+   - Learners that see only the frozen base's input embeddings get better (emb 0.50 → 0.57).
+   - The slot pattern alone gives 0.06, so the embeddings carry the operation information. This
+     is the one sizeable, consistent effect.
+   - `slots` was added at 21:33Z as the control for `emb`, on the same deterministic partitions.
+     `emb` reproduced exactly.
+3. **The frozen base's contextual state does not beat its input embeddings** as used here (a
+   sentence mean). It is slightly worse at n = 1000. §2.6's `templates2` lead was a property of
+   that set.
+4. Trained phrasings are 100% at n = 1000 for every arm, so nothing here trades in-distribution
+   accuracy, beyond the 50-against-250 sample cost of dropping word identities.
+
+### 2.8 Controls
 
 **Answer-as-token** (the "learn the answer by prediction" control at this scale): 2–4% on
 integer splits, 0% on fractions and on numbers above 10³, flat in n.
@@ -341,21 +392,20 @@ by construction.
    - Distributional embeddings from 100k TinyStories sentences do not encode it; they encode role
      similarity.
    - Entity identity they do encode, and it improves monotonically with pre-training data.
-   - The base's contextual states help with some constructions on one phrasing set and collapse
-     on another (§2.6). Three sets are too few to rank representations.
+   - The base's contextual states do not beat its input embeddings for this (§2.7). The useful
+     thing the base gives is a representation that lets the learner *ignore word identity*:
+     +0.24 over word features.
 4. **No architectural superiority is claimed.** The matched comparisons here are learner against
    learner over the same primitives. There is no transformer arm.
 
 ## 4. Next direction
 
-1. **Fix the evaluation first.**
-   - Build tens of phrasing families per operation, written or generated independently of the
-     analyst.
-   - Score leave-families-out with a family-level bootstrap.
-   - The three-set disagreement in §2.6 makes this the prerequisite for every representation
-     claim, including "does a better base ground better".
-   - Then re-run lr, lr+base, emb, ctx and read, plus per-token states at the verb in place of the
-     sentence mean.
+1. **Evaluation: started (§2.7). Make it independent of the analyst.**
+   - Generate phrasing families with a process the analyst does not write (e.g. a paraphrase
+     source sealed before use).
+   - Use more families per kind, and partitions with disjoint test families, for honest intervals.
+   - Pool per-token states at the verb, not the sentence mean, before concluding that context adds
+     nothing.
 2. **Learn the direction of change from the base's predictions, not its embeddings.** For example,
    use what the LM expects to happen to a count after a verb ("she ___ 3 of her apples, so she had
    fewer"). This needs a probing set written in story language.
@@ -382,6 +432,9 @@ python3 mid/adapt.py data-mid/math001 OUT.json                                  
 python3 mid/diag_templates.py data-mid/math001 templates lr+base 1000             # §2.4(b)
 python3 mid/frame_ceiling.py data-mid/math001                                     # ceiling
 python3 mid/run001.py ... --arms lr,lr+ctx,ctx,read,emb ...                      # §2.6 (needs the qlm engine at bab53ad)
+python3 mid/families.py OUT.json --partitions 16 --sizes 100,1000 --test-n 400   # §2.7
+python3 mid/fam_summary.py OUT.json                                              # §2.7 tables
+python3 mid/families.py OUT2.json --partitions 16 --sizes 100,1000 --test-n 400 --arms slots,emb   # §2.7 control
 python3 mid/summarise.py OUT.json acc                                            # tables
 ```
 
