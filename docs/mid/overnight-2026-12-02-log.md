@@ -16,3 +16,7 @@
 - 01:51 COMPUTE-004: sum (3 nodes), hop (3), max (3, branching) solved from I/O; exact at 100-1000. Library-building job (inc_sum, double_diff) launched.
 - 02:01 pow UNSOLVED (MUL bit-blasting; sat at k=3/4 but overfit, then unknown). inc_sum, double_diff acquired (1.8s, 4.0s). COMPUTE-006 launched (seed 0).
 - 02:14 gcd SOLVED from I/O (3 nodes, 8 examples, 778s): a correct non-Euclid mod+subtract hybrid; exact on all 59x59 small pairs; 1/20 budget exhaustion at 1e12 (resource, not wrong). pow_noMUL/none UNSOLVED 738s. COMPUTE-007 launched.
+- 02:50 COMPUTE-007 run 1: tri none 7.9s / abstraction 0.4s / control 8.0s; sum_plus unsolved in all arms (k=4 times out). Run 2 launched: tri, square, pow2 x seeds 0-2.
+- 03:45 COMPUTE-007 run 2: tri abstraction 4-20x faster (3/3), square mixed (abstraction forces 3 nodes), pow2 abstraction solves where none fails (seed 0) or 8x faster (seed 1), control never helps. COMPUTE-006 restarted (c): library probing + out-of-range sentinel.
+- 04:18 Engine: trace-memory bound enforced (qlm-step Budget.trace_bits), 52 tests pass, branch engine/trace-bound (stacked on PR #10, no PR opened).
+- 04:51 Lean: acquired multiplication program PROVED correct for all n (Nat), k (Int) (mid/lean/MulByAdd.lean, core Lean 4.36, no sorry); transcription checked against raw encoding.

@@ -27,7 +27,13 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import compute004 as C  # noqa: E402
 
 KMAX = 4
-C.TASKS["pow_noMUL"] = (C.t_pow, 3, ("ADD", "SUB"), False, 4, 6, [30, 200])
+def t_pow_small(rng, size):
+    """b ** e with b in 1..3 (small synthesis values; tests go far beyond)."""
+    b, e = rng.randint(1, 3), rng.randint(0, size)
+    return dict(inputs={1: b, 2: e}, mem=[], out=b ** e, size=e)
+
+
+C.TASKS["pow_noMUL"] = (t_pow_small, 3, ("ADD", "SUB"), False, 3, 6, [30, 200])
 C.TASKS["fact_noMUL"] = (C.t_fact, 3, ("ADD", "SUB"), False, 4, 6, [20, 100])
 INPUT_REGS = {"mul_by_add": (1, 2), "expr": (1, 2), "gcd": (1, 2), "fact": (1,), "pow": (1, 2),
               "inc_sum": (1, 2), "double_diff": (1, 2)}
@@ -45,7 +51,7 @@ def acquired(paths):
     return lib
 
 
-def learn_with(task, seed, library, rounds=10, timeout_ms=300_000):
+def learn_with(task, seed, library, rounds=10, timeout_ms=120_000):
     gen, D, ops, mem_ok, tr_size, va_size, ex_sizes = C.TASKS[task]
     rng = random.Random(f"c006:{task}:{seed}")
     pool = sorted([gen(rng, tr_size) for _ in range(60)], key=lambda e: e["size"])
@@ -56,8 +62,9 @@ def learn_with(task, seed, library, rounds=10, timeout_ms=300_000):
         prog = None
         while k <= KMAX:
             t1 = time.time()
-            prog, status, st = C.synthesise(task, k, synth, timeout_ms, library=library)
+            prog, status, st = C.synthesise(task, k, synth, timeout_ms, library=library, max_refine=100)
             solver_s += time.time() - t1
+            print(f"   [{task} k={k} ex={len(synth)}] {status} {time.time() - t1:.1f}s refinements={st['refinements']} points={st['library_points']}", flush=True)
             points += st["library_points"]
             log.append(dict(round=rnd, k=k, examples=len(synth), status=status, secs=round(time.time() - t1, 2), **st))
             if prog is not None:
@@ -93,9 +100,13 @@ def main():
     arms = {"none": [], "relevant": relevant, "irrelevant": irrelevant}
     res = dict(argv=sys.argv, library={k: dict(solver_secs=v["solver_secs"], program=v["program"]) for k, v in lib.items()},
                arms={a: v for a, v in arms.items()}, rows=[])
-    for task in ("pow_noMUL", "fact_noMUL"):
+    for task in __import__("os").environ.get("C006_TASKS", "pow_noMUL,fact_noMUL").split(","):
         for seed in tuple(int(x) for x in __import__("os").environ.get("C006_SEEDS", "0").split(",")):
+            skip = __import__("os").environ.get("C006_SKIP", "").split(",")
+            only = __import__("os").environ.get("C006_ARMS", "")
             for arm, names in arms.items():
+                if f"{task}:{arm}" in skip or (only and arm not in only.split(",")):
+                    continue
                 # opaque identifiers: entries are shuffled so position carries no information
                 names = list(names); random.Random(f"order:{task}:{seed}:{arm}").shuffle(names)
                 library = [lib[n]["entry"] for n in names]

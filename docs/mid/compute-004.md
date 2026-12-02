@@ -89,6 +89,19 @@ GCD              n0: R0 := R2;            then n1
    query hit the 300 s limit once a counterexample is added. Both find over-fitted 2–4 node
    programs early, which the counterexamples then refute.
 
+## Formal verification of one acquired program
+
+`mid/lean/MulByAdd.lean`:
+- **What it does.** It transcribes the acquired multiplication program node for node. This was
+  checked against its raw encoding `[['SUB',1,1,4,1,3,[2,1,1]], ['ADD',0,0,2,1,3,[0,2,0]]]`, where
+  register 3 is the constant 0 and register 4 the constant 1.
+- **The theorem, in core Lean 4.36 with no `sorry`:** from R0 = r0, R1 = n and R2 = k it halts
+  with R0 = r0 + n·k, for every natural n, every integer k and every step budget ≥ 2n + 1. From
+  the task's start (R0 = 0) it therefore computes n·k.
+- **Strength of the claim.** This is a proof for all inputs, stronger than the 20 sampled tests,
+  and its domain (any integer k) is wider than the task's (k in 1–9). It covers this one program
+  only. The other acquired programs are tested, not proved.
+
 ## Supplied versus learned
 
 | supplied | learned |

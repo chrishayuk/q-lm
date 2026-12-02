@@ -1,0 +1,296 @@
+{
+"argv": [
+"mid/compute007.py",
+"runs/mid/overnight/c004-mul_by_add.json",
+"runs/mid/overnight/c004-expr.json",
+"runs/mid/overnight/c004-lib.json",
+"runs/mid/overnight/compute007.json"
+],
+"shared": [
+[
+[
+"SUB",
+"x0",
+"x0",
+"1",
+"x0",
+"0",
+"HALT",
+"y0",
+"y0"
+],
+[
+"hop",
+"max",
+"mul_by_add"
+]
+]
+],
+"n_patterns": 20,
+"rows": [
+{
+"solved": true,
+"k": 2,
+"examples_used": 4,
+"rounds": 1,
+"program": [
+"n0: R2 := ADD(1, R2); then R1<0: n1; =: HALT; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<R2: n1; =: HALT; >: n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 4,
+"status": "unsat",
+"secs": 0.14
+},
+{
+"round": 0,
+"k": 2,
+"examples": 4,
+"status": "sat",
+"secs": 7.81
+}
+],
+"solver_secs": 7.9,
+"task": "tri",
+"seed": 0,
+"arm": "none"
+},
+{
+"solved": true,
+"k": 2,
+"examples_used": 4,
+"rounds": 1,
+"program": [
+"n0: R0 := ADD(R0, R1); then R1<R2: HALT; =: HALT; >: n1",
+"n1: R1 := SUB(R1, 1); then R1<0: HALT; =: n0; >: n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 4,
+"status": "unsat",
+"secs": 0.12
+},
+{
+"round": 0,
+"k": 2,
+"examples": 4,
+"status": "sat",
+"secs": 0.32
+}
+],
+"solver_secs": 0.4,
+"task": "tri",
+"seed": 0,
+"arm": "abstraction"
+},
+{
+"solved": true,
+"k": 3,
+"examples_used": 4,
+"rounds": 1,
+"program": [
+"n0: R2 := SUB(R1, 1); then R1<0: n1; =: HALT; >: n2",
+"n1: R1 := ADD(0, R2); then n0",
+"n2: R0 := ADD(R0, R1); then R1<0: n2; =: n0; >: n1"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 4,
+"status": "unsat",
+"secs": 0.12
+},
+{
+"round": 0,
+"k": 2,
+"examples": 4,
+"status": "unsat",
+"secs": 0.74
+},
+{
+"round": 0,
+"k": 3,
+"examples": 4,
+"status": "sat",
+"secs": 7.14
+}
+],
+"solver_secs": 8.0,
+"task": "tri",
+"seed": 0,
+"arm": "control"
+},
+{
+"solved": false,
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 3,
+"status": "unsat",
+"secs": 0.11
+},
+{
+"round": 0,
+"k": 2,
+"examples": 3,
+"status": "unsat",
+"secs": 14.74
+},
+{
+"round": 0,
+"k": 3,
+"examples": 3,
+"status": "unknown",
+"secs": 300.09
+},
+{
+"round": 0,
+"k": 4,
+"examples": 3,
+"status": "sat",
+"secs": 21.93
+},
+{
+"round": 1,
+"k": 4,
+"examples": 4,
+"status": "unknown",
+"secs": 300.16
+}
+],
+"solver_secs": 637.0,
+"task": "sum_plus",
+"seed": 0,
+"arm": "none"
+},
+{
+"solved": false,
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 3,
+"status": "unsat",
+"secs": 0.25
+},
+{
+"round": 0,
+"k": 2,
+"examples": 3,
+"status": "unsat",
+"secs": 0.98
+},
+{
+"round": 0,
+"k": 3,
+"examples": 3,
+"status": "unknown",
+"secs": 300.16
+},
+{
+"round": 0,
+"k": 4,
+"examples": 3,
+"status": "sat",
+"secs": 49.03
+},
+{
+"round": 1,
+"k": 4,
+"examples": 4,
+"status": "unknown",
+"secs": 300.16
+}
+],
+"solver_secs": 650.6,
+"task": "sum_plus",
+"seed": 0,
+"arm": "abstraction"
+},
+{
+"solved": false,
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 3,
+"status": "unsat",
+"secs": 0.17
+},
+{
+"round": 0,
+"k": 2,
+"examples": 3,
+"status": "unsat",
+"secs": 1.28
+},
+{
+"round": 0,
+"k": 3,
+"examples": 3,
+"status": "unknown",
+"secs": 300.14
+},
+{
+"round": 0,
+"k": 4,
+"examples": 3,
+"status": "sat",
+"secs": 257.58
+},
+{
+"round": 1,
+"k": 4,
+"examples": 4,
+"status": "unknown",
+"secs": 300.19
+}
+],
+"solver_secs": 859.4,
+"task": "sum_plus",
+"seed": 0,
+"arm": "control"
+}
+],
+"abstraction": [
+"SUB",
+"x0",
+"x0",
+"1",
+"x0",
+"0",
+"HALT",
+"y0",
+"y0"
+],
+"control": [
+"ADD",
+"x0",
+"0",
+"x1",
+"*",
+"*",
+"y0",
+"y0",
+"y0"
+]
+}

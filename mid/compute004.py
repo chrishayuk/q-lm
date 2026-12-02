@@ -35,6 +35,7 @@ import z3
 
 W = 12                      # bit-vector width; reset per synthesis call from the examples' magnitudes
 BOUND = 1 << (W - 3)        # values must stay within +-BOUND during synthesis (no wrap-around)
+PROBE = 33                  # library entries are probed on arguments 0..PROBE-1 before search
 OPS_ALL = ("ADD", "SUB", "MUL", "QUOT", "MOD")
 REL = ("<", "=", ">")
 
@@ -263,6 +264,16 @@ def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max
         s.add(pc == HALT, regs[0] == bv(ex["out"]))
     stats = dict(refinements=0, library_points=0)
     known = set()
+    # the learner probes its own library on small arguments first (values only; it owns these programs)
+    for j, lib in enumerate(library):
+        for x in range(PROBE):
+            for y in range(PROBE):
+                v = call_library(lib, x, y)
+                # out-of-range or failed values become a sentinel that the overflow constraint
+                # forbids, so no program can rely on them
+                s.add(F[j](bv(x), bv(y)) == (bv(v) if v is not None and -BOUND < v < BOUND else bv(BOUND)))
+                known.add((j, x, y))
+    stats["probe_points"] = len(known)
     for _ in range(max_refine):
         r = s.check()
         if r != z3.sat:
@@ -284,7 +295,7 @@ def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max
             return None, "refine-stuck", stats
         for j, x, y, v in new:
             known.add((j, x, y))
-            s.add(F[j](bv(x), bv(y)) == bv(max(-BOUND + 1, min(BOUND - 1, v)) if v is not None else BOUND - 1))
+            s.add(F[j](bv(x), bv(y)) == (bv(v) if v is not None and -BOUND < v < BOUND else bv(BOUND)))
         stats["refinements"] += 1
         stats["library_points"] = len(known)
     return None, "refine-limit", stats

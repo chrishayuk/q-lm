@@ -32,6 +32,18 @@ def t_sum_plus(rng, size):
     return dict(inputs={2: L}, mem=xs, out=sum(x + 1 for x in xs), size=L)
 
 
+def t_pow2(rng, size):
+    n = rng.randint(0, size)
+    return dict(inputs={1: n}, mem=[], out=2 ** n, size=n)
+
+
+def t_square(rng, size):
+    n = rng.randint(0, size)
+    return dict(inputs={1: n}, mem=[], out=n * n, size=n)
+
+
+C.TASKS["pow2"] = (t_pow2, 3, ("ADD", "SUB"), False, 4, 7, [30, 200])
+C.TASKS["square"] = (t_square, 3, ("ADD", "SUB"), False, 4, 7, [100, 1000])
 C.TASKS["tri"] = (t_tri, 3, ("ADD", "SUB"), False, 4, 7, [100, 1000])
 C.TASKS["sum_plus"] = (t_sum_plus, 3, ("ADD", "SUB"), True, 3, 6, [100, 1000])
 
@@ -169,7 +181,8 @@ def main():
     control = next((p for p, t in single if p[0] in ("ADD", "SUB") and "HALT" not in p[6:]), single[0][0])
     res["abstraction"], res["control"] = list(abstraction), list(control)
     arms = {"none": None, "abstraction": constraint_for(abstraction), "control": constraint_for(control)}
-    for task in ("tri", "sum_plus"):
+    tasks = __import__("os").environ.get("C007_TASKS", "tri,sum_plus").split(",")
+    for task in tasks:
         for seed in tuple(int(x) for x in __import__("os").environ.get("C007_SEEDS", "0").split(",")):
             for arm, extra in arms.items():
                 r = learn_with(task, seed, extra)
