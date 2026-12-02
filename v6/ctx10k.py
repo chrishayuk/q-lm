@@ -194,6 +194,8 @@ for arm in ARMS:
     if arm in res["arms"] and os.path.exists(f"{PFX}{arm}-W.npy"):  # resume an incomplete fit from its last iterate
         W0 = np.load(f"{PFX}{arm}-W.npy")
         res["arms"][arm]["resumed_from_partial"] = res["arms"][arm].get("iterations")
+    elif bl == ["H1"] and os.path.exists(f"{PFX}H1@10-W.npy") and arm != "H1@10":  # same features: start from H1@10's solution
+        W0 = np.load(f"{PFX}H1@10-W.npy")
     elif bl == ["H1"] and os.path.exists(f"{PFX}H1-W.npy"):  # same features as H1: start from its solution
         W0 = np.load(f"{PFX}H1-W.npy")
     else:

@@ -42,7 +42,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "v5"))
 import native  # noqa: E402
 
-MAN = native.install(G, splits=("fit", "sel", "ro") if CELL == "10k" else ("fit", "sel"), check=False)
+MAN = native.install(G, splits=("fit", "sel", "ro"), check=False)
 e, DATA, V, D, states = (G[k] for k in ("e", "DATA", "V", "D", "states"))
 END, V1 = V, V + 1
 vocab = [w for w, _ in sorted(e.vocab.items(), key=lambda kv: kv[1])] if isinstance(e.vocab, dict) else list(e.vocab)
@@ -82,6 +82,28 @@ def logits_models():
     else:
         p, W = np.load("runs/day100k/BCh-p.npy"), np.load("runs/day100k/BCh40-W.npy")
         out["BCh40"] = lambda k: np.hstack([states(DATA[k], p), np.ones((DATA[k]["n"], 1))]) @ W
+        import hmm as hmmmod, qexp
+        H = hmmmod.HMM.load("data-ts/hmm-100000-50.npz", qexp.core.wid)
+        L = np.log(np.maximum(H.A @ H.E, 1e-300))
+        L -= L.mean(0, keepdims=True)
+        U_, S_, _ = np.linalg.svd(L, full_matrices=False)
+        P = U_[:, :32] * S_[:32]
+        XBro = states(DATA["ro"], p)
+        base_rms = float(np.sqrt((XBro ** 2).mean(0)).mean())
+
+        def roles(seqs):
+            r = []
+            for s_ in seqs:
+                post = np.asarray(H.forward(s_)[0])
+                r.extend([post[t - 1] if t > 0 else np.zeros(H.E.shape[0]) for t in range(len(s_))])
+            return np.asarray(r) @ P
+
+        Rro = roles(e.train[:15000])
+        mu = Rro.mean(0)
+        scl = base_rms / float(np.sqrt(((Rro - mu) ** 2).mean(0)).mean())
+        W1 = np.load("runs/explore/ctx100k-H1@10-W.npy")
+        SRC = {"fit": e.fit, "sel": e.sel}
+        out["H1@10"] = lambda k: np.hstack([states(DATA[k], p), (roles(SRC[k]) - mu) * scl, np.ones((DATA[k]["n"], 1))]) @ W1
     return out
 
 
