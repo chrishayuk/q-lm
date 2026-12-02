@@ -8,3 +8,10 @@
 
 ## Timeline
 - 00:58 Start. Proposed the split of files and CPU to esoteric-f0.
+- 01:02 COMPUTE-003 done (85f5976). Starting COMPUTE-004 (I/O-only acquisition).
+- 01:17 COMPUTE-004: z3 bit-vector search over k-node rule graphs, CEGIS; two jobs launched (seed 0).
+- 01:26 COMPUTE-004 relaunched: QF_BV encoding, symmetry breaking, 300s per k, 4 diverse start examples. Engine: enforced trace bound written (uncompiled).
+- 01:27 COMPUTE-004: mul_by_add (ops ADD/SUB only) DISCOVERED from 4 I/O examples, 2 nodes, 83.5s; exact at n=100 and n=1000.
+- 01:43 COMPUTE-004: expr solved (4 nodes, 807s); fact UNSOLVED (k=2..4 unknown at 300s after 1 counterexample). COMPUTE-005 (rebind by bijection search): direct 0.00-0.17 on permuted layouts (1.00 only where the task is symmetric), rebind 1.00 with 1-3 I/O queries, extrapolation exact; relearn reference 83.5s / 807s.
+- 01:51 COMPUTE-004: sum (3 nodes), hop (3), max (3, branching) solved from I/O; exact at 100-1000. Library-building job (inc_sum, double_diff) launched.
+- 02:01 pow UNSOLVED (MUL bit-blasting; sat at k=3/4 but overfit, then unknown). inc_sum, double_diff acquired (1.8s, 4.0s). COMPUTE-006 launched (seed 0).

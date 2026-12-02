@@ -1,0 +1,896 @@
+{
+"argv": [
+"mid/compute005.py",
+"runs/mid/overnight/c004-mul_by_add.json",
+"runs/mid/overnight/c004-expr.json",
+"runs/mid/overnight/c004-lib.json",
+"runs/mid/overnight/compute005.json"
+],
+"rows": [
+{
+"task": "mul_by_add",
+"layout": [
+0,
+2,
+1
+],
+"direct": 1.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+0,
+1,
+2
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 83.5,
+"examples": 4
+}
+},
+{
+"task": "mul_by_add",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.01,
+"survivors": 2,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 83.5,
+"examples": 4
+}
+},
+{
+"task": "mul_by_add",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 83.5,
+"examples": 4
+}
+},
+{
+"task": "mul_by_add",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.125,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.01,
+"survivors": 2,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 83.5,
+"examples": 4
+}
+},
+{
+"task": "mul_by_add",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.15,
+"rebind": 1.0,
+"rebind_queries": 3,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 83.5,
+"examples": 4
+}
+},
+{
+"task": "expr",
+"layout": [
+0,
+2,
+1
+],
+"direct": 0.175,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+0,
+2,
+1
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 807.4,
+"examples": 5
+}
+},
+{
+"task": "expr",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 807.4,
+"examples": 5
+}
+},
+{
+"task": "expr",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+2,
+0
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 807.4,
+"examples": 5
+}
+},
+{
+"task": "expr",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 807.4,
+"examples": 5
+}
+},
+{
+"task": "expr",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+1,
+0
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 807.4,
+"examples": 5
+}
+},
+{
+"task": "sum",
+"layout": [
+0,
+2,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 3,
+"rebind_secs": 0.01,
+"survivors": 1,
+"binding": [
+0,
+2,
+1
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 276.8,
+"examples": 6
+}
+},
+{
+"task": "sum",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.175,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.01,
+"survivors": 1,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 276.8,
+"examples": 6
+}
+},
+{
+"task": "sum",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.15,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.01,
+"survivors": 1,
+"binding": [
+1,
+2,
+0
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 276.8,
+"examples": 6
+}
+},
+{
+"task": "sum",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.01,
+"survivors": 1,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 276.8,
+"examples": 6
+}
+},
+{
+"task": "sum",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.01,
+"survivors": 1,
+"binding": [
+2,
+1,
+0
+],
+"extrapolation": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 276.8,
+"examples": 6
+}
+},
+{
+"task": "hop",
+"layout": [
+0,
+2,
+1
+],
+"direct": 0.15,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+0,
+2,
+1
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 313.5,
+"examples": 12
+}
+},
+{
+"task": "hop",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.2,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 313.5,
+"examples": 12
+}
+},
+{
+"task": "hop",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.175,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+2,
+0
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 313.5,
+"examples": 12
+}
+},
+{
+"task": "hop",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 313.5,
+"examples": 12
+}
+},
+{
+"task": "hop",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+1,
+0
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 313.5,
+"examples": 12
+}
+},
+{
+"task": "max",
+"layout": [
+0,
+2,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+0,
+2,
+1
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 110.2,
+"examples": 5
+}
+},
+{
+"task": "max",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.475,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 110.2,
+"examples": 5
+}
+},
+{
+"task": "max",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 6,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+2,
+0
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 110.2,
+"examples": 5
+}
+},
+{
+"task": "max",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 110.2,
+"examples": 5
+}
+},
+{
+"task": "max",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+1,
+0
+],
+"extrapolation": {
+"size 100": 1.0
+},
+"relearn_reference": {
+"solver_secs": 110.2,
+"examples": 5
+}
+},
+{
+"task": "inc_sum",
+"layout": [
+0,
+2,
+1
+],
+"direct": 1.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+0,
+1,
+2
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 1.8,
+"examples": 4
+}
+},
+{
+"task": "inc_sum",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 1.8,
+"examples": 4
+}
+},
+{
+"task": "inc_sum",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 1.8,
+"examples": 4
+}
+},
+{
+"task": "inc_sum",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 1.8,
+"examples": 4
+}
+},
+{
+"task": "inc_sum",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.0,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 2,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 1.8,
+"examples": 4
+}
+},
+{
+"task": "double_diff",
+"layout": [
+0,
+2,
+1
+],
+"direct": 0.075,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+0,
+2,
+1
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 4.0,
+"examples": 4
+}
+},
+{
+"task": "double_diff",
+"layout": [
+1,
+0,
+2
+],
+"direct": 0.025,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+0,
+2
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 4.0,
+"examples": 4
+}
+},
+{
+"task": "double_diff",
+"layout": [
+1,
+2,
+0
+],
+"direct": 0.075,
+"rebind": 1.0,
+"rebind_queries": 2,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+1,
+2,
+0
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 4.0,
+"examples": 4
+}
+},
+{
+"task": "double_diff",
+"layout": [
+2,
+0,
+1
+],
+"direct": 0.05,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+0,
+1
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 4.0,
+"examples": 4
+}
+},
+{
+"task": "double_diff",
+"layout": [
+2,
+1,
+0
+],
+"direct": 0.075,
+"rebind": 1.0,
+"rebind_queries": 1,
+"rebind_secs": 0.0,
+"survivors": 1,
+"binding": [
+2,
+1,
+0
+],
+"extrapolation": {
+"size 1000000": 1.0
+},
+"relearn_reference": {
+"solver_secs": 4.0,
+"examples": 4
+}
+}
+]
+}
