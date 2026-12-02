@@ -101,7 +101,9 @@ Review and open naming issues: `docs/architecture/review-2026-12-02.md`.
     that now implements it. A prototype is a parity reference, not an implementation of QLM.
   - the Z3 reference learner; Lean proofs;
   - comparators (`transformer/`) and judges (`tools/`).
-  - Historical files are not moved: recorded commands must keep working.
+  - No Rust here: engine code and Rust experiments live in `qlm` (the grammar learners moved
+    there as `qlm-grammar` on 2026-12-02).
+  - Historical Python files are not moved: recorded commands must keep working.
 - **Porting:** port established mechanisms only. Qualify against the Python reference (parity),
   then call the engine from new experiments rather than the Python copy.
 - **Tests:** every engine mechanism has tests of its contract, error cases and limits, plus parity

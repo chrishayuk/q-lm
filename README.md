@@ -56,13 +56,18 @@ sentences, and measured on:
 
 ## Running it
 
+The grammar learners are the `qlm-grammar` crate of the engine, `qlm` (moved from this repository
+on 2026-12-02; its binary was `qlm` here; commands recorded in older documents ran it from this
+repository's root, up to commit 0aeb3c9). Build it in a `qlm` checkout, then run from here:
+
 ```sh
-cargo build --release
-./target/release/qlm data data              # the corpus split, subsets, deeper test, vocabulary
+cargo build --release -p qlm-grammar        # in ~/chris-source/qlm
+G=~/chris-source/qlm/target/release/qlm-grammar
+$G data data                                # the corpus split, subsets, deeper test, vocabulary
 for s in 1 2 3; do for n in 100 1000 10000 105138; do python3 transformer/train.py data $n 6000 $s; done; done
-./target/release/qlm report data            # every model, as a table
-./target/release/qlm em data 10000          # inside–outside, round by round
-./target/release/qlm mdl data 10000         # pruning by expected rule count
+$G report data                              # every model, as a table
+$G em data 10000                            # inside–outside, round by round
+$G mdl data 10000                           # pruning by expected rule count
 python3 transformer/bench.py data 10000 1   # transformer cost per next token
 ```
 
