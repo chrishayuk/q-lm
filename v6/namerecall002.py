@@ -3,6 +3,8 @@ BC-100k, through `qlm block probe` (qlm main 5f12ee9), each arm also recomputed 
 numpy from the checkpoint's arrays. One thread.
 
     python3 v6/namerecall002.py
+Prototype status: experiment harness; NAME-RECALL-002 through `qlm block probe`, recomputed in numpy; uses
+qlm-cli::block (CLI `qlm block`).
 """
 import json, os, subprocess, time
 

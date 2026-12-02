@@ -8,6 +8,7 @@ then one or two further whole stories whose lengths sum to the remainder. No
 story is truncated and every block ends at a story boundary.
 
     python3 -I tools/sel_prep.py
+Prototype status: data preparation; builds the selection stories (data-ts-sel); no qlm engine use.
 """
 tr = open("data-ts/train.txt").read().split("\n")[:346098]
 ids = [int(x) for x in open("data-ts/train.txt.story")]

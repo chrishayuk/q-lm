@@ -2,6 +2,7 @@
 engine, loading it from disk, reproduces the scores recorded for that configuration.
 
     <qlm venv python> -E -P -u v6/derive_attention.py SRC OUT RECORDED_TOK.npy '{"selection": ...}'
+Prototype status: experiment harness; checkpoint derivation and engine verification; uses qlm-block::model.
 """
 import json, math, os, sys
 

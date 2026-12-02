@@ -3,6 +3,8 @@ prefix-window diagnostics on the qualified F1 checkpoints. Nothing is trained: r
 addressing and readout are the checkpoint's; only the routing rule's budget or window changes.
 
     <qlm venv python> -E -P -u v6/context001.py SIZE      # 1k | 10k | 100k
+Prototype status: experiment harness; CONTEXT-001 stage 1: read budget and prefix window (qlm-block::route,
+attention); uses qlm-block::model.
 """
 import json, sys
 

@@ -4,6 +4,8 @@ tau in {tau0/4, tau0/2, 2 tau0, 4 tau0}; tau chosen on dev 0-999 (tau0 = N-soft 
 tau0); select scored only for the chosen tau.
 
     <qlm venv python> -E -P -u v6/attngap_d.py
+Prototype status: experiment harness; ATTENTION-GAP-001 D: softmax score scale (qlm-block::attention); uses
+qlm-block::model.
 """
 import json, math, os, sys, time
 

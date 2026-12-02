@@ -3,6 +3,7 @@ corpus order with END, through the native engine (QLM-BLOCK-PARITY-001). Qualifi
 engine's own summed evaluation. Writes OUT.tok.npy (float64).
 
     <qlm venv python> -E -P -u v6/tokdump.py CKPT DIR N OUT
+Prototype status: shared utility; per-token select dumps of a checkpoint; uses qlm-block::model.
 """
 import hashlib, math, os, sys
 

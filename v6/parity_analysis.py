@@ -24,6 +24,8 @@ select-split tokens in corpus order.
                       controls and trigger evaluation; appends only the control entries
     <qlm venv python> -E -P -u v6/parity_analysis.py --pipeline 1k  # pipeline check: 1k only, no
                       record, results not printed (pass/fail of admission, contrasts and validation)
+Prototype status: analysis or report; BLOCK-PARITY-001 frozen comparisons (reads transformer .pt sizes only); no qlm
+engine use.
 """
 import collections, glob, hashlib, json, math, os, re, subprocess, sys, time
 

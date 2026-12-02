@@ -8,6 +8,8 @@ Reports per phenomenon (accuracy: the grammatical member more probable; mean mar
 and agreement accuracy by dependency distance.
 
     .venv-gpt2/bin/python -E -P tools/mp_score.py qlm:NAME=DUMP ... llama:NAME ...
+Prototype status: comparator or judge (neural, evaluation only); minimal-pair scoring; Llama models are comparators;
+no qlm engine use.
 """
 import collections, json, math, sys
 

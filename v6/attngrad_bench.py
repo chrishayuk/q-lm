@@ -7,6 +7,8 @@ engine (qlm.linear_nll_grad_input). The attention (scores, softmax, read) and it
 gradient stay as in the reference, so parity isolates the native part.
 
     <qlm venv python> -E -P -u v6/attngrad_bench.py
+Prototype status: experiment harness; parity and speed check: native attention-step loss and gradient against
+v6/attnscale.py's loss_grad; uses qlm-decode::linear.
 """
 import json, math, os, sys, time
 

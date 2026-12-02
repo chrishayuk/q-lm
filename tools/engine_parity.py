@@ -8,7 +8,9 @@ Per cell (10k, 100k), on the readout's own fixed attention parameters and weight
   - HMM roles: the engine's qlm.Hmm.forward against v5/hmm.py (the reference the role features use) on 300 select
     sentences.
 Usage: QLM_REPR=<dir> python3 tools/engine_parity.py run <tag> 10k|100k
-       python3 tools/engine_parity.py compare <tagA> <tagB>"""
+       python3 tools/engine_parity.py compare <tagA> <tagB>
+Prototype status: experiment harness; engine-build parity: native attention (against v6/lcurve.py), readout bits,
+qlm.Hmm against v5/hmm.py; uses qlm-block::learn_attn, qlm-decode::linear, qlm-train::hmm."""
 import os, sys
 
 import numpy as np

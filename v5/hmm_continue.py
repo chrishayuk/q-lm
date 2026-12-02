@@ -5,6 +5,7 @@ parameters (v2's first class model, plus an end state). With --run DIR, progress
 watched from outside (v2/runlog.py).
 
     <qlm venv python> v5/hmm_continue.py DIR N IN.npz|init ITERS OUT.npz [--run DIR]
+Prototype status: experiment harness; Baum-Welch training runs on the engine HMM; uses qlm-train::hmm.
 """
 import math, os, sys, time
 

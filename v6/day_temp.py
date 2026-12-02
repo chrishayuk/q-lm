@@ -6,7 +6,9 @@ NLL, and reported on select. Checkpoints ckpt/day-100k-{U,BC}-pen-T (W / T*, eve
 ckpt/day-100k-{U,BC}-pen) are written for generation (gen001 AMEND=2 DAYT=1) and checked through the engine.
 The historical early-stopped readouts' T* are reported for comparison; the historical BC also gets
 ckpt/day-100k-histBC-T (its own readout / T*), the matched sampling control.
-Output: docs/tables/explore/day-temp.json; index entries in docs/tables/day100k-ckpts.json."""
+Output: docs/tables/explore/day-temp.json; index entries in docs/tables/day100k-ckpts.json.
+Prototype status: experiment harness; dev-fitted readout temperature W / T; uses qlm-block::learn_attn,
+qlm-block::model, qlm-decode::linear."""
 import json, math, os, sys
 
 import numpy as np

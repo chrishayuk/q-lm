@@ -4,6 +4,7 @@ words outside data-ts/vocab.txt as <unk>.
 
     python3 -I tools/ts_prep.py PARQUET_DIR SPLIT FIRST LAST OUT    (stories FIRST..LAST-1)
 Writes OUT (sentences) and OUT.story (story index per sentence).
+Prototype status: data preparation; data-ts preprocessing for TinyStories stories; no qlm engine use.
 """
 import glob, re, sys
 import pyarrow.parquet as pq

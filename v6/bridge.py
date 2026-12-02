@@ -42,6 +42,8 @@ The verb-quantity failure family is the held-out sentences built from the phrasi
 Mechanisms: PPMI-SVD, EM-trained HMM forward posteriors, a fixed SVD projection, bilinear softmax attention reads,
 logistic regression. No hidden layers, no MLP, no random features.
     OMP_NUM_THREADS=3 nice -n 10 python3 v6/bridge.py OUT.json [--partitions 16] [--sizes 1000] [--arms ...]
+Prototype status: experiment harness; SEMANTIC-BRIDGE-001: frozen-base features; logistic probes are evaluation
+only; uses qlm-block::model.
 """
 import argparse, json, os, re, sys, time
 from collections import Counter, defaultdict

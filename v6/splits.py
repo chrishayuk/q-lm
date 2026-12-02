@@ -5,6 +5,7 @@ and with the pre-registered exclusion applied (stories whose exact text appears 
 earlier validation). Returns (sentences, story ids). Call it only at the protocol's confirmation
 step. check_confirm5() verifies hashes and counts the admitted sentences from the story-id file
 alone, without opening the sentences.
+Prototype status: shared utility; sealed evaluation splits (confirm5); no qlm engine use.
 """
 import hashlib, json, os
 

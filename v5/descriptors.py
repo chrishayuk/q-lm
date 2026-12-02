@@ -17,6 +17,8 @@ descriptor (cst, base_id, map_id, table, dense, override_tokens, override_values
     sum_b alpha_b log(BETA / (N2_b + BETA)), with overrides at the union of the reads'
     supports.
 Same values as the dense code (`v5/loglinear.py` comps_at), up to floating-point order.
+Prototype status: shared utility; structured evidence features (5-gram, class models, HMM) for the native signed
+decoder; uses qlm-decode::signed.
 """
 import numpy as np
 

@@ -11,6 +11,8 @@ from runs/lcurve/qual-10k-d32/):
   BC-pert   the same from a registered perturbation of the learned entries (N(0, 0.1^2), seed 1)
   diag      the registered diagnostics on select for U and both BC runs, and the unigram baseline
 Usage: python v6/ro_qual.py --deadline 2026-12-01T03:00:00Z
+Prototype status: experiment harness; penalised readout qualification at 10k; uses qlm-cli::block (CLI `qlm block`),
+qlm-decode::linear.
 """
 import argparse, json, math, os, sys, time
 

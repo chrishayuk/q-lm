@@ -1,7 +1,8 @@
 """EXPLORATORY overnight (10k, d = 32): the read-block penalty at 10k. Uses explore_tie10k.py's readout penalties
 (lam_w, lam_b) and its BC attention (one round); refits BC's readout untied with lam_C = lam_w and lam_R in
 {3 lam_w, 10 lam_w} (exact sqrt(m) collapsed fits), chosen on dev; reports against BC with the uniform penalty
-and against U. Results: docs/tables/explore/blockpen-10k.json."""
+and against U. Results: docs/tables/explore/blockpen-10k.json.
+Prototype status: experiment harness; per-block readout penalties at 10k; uses qlm-decode::linear."""
 import json, os, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

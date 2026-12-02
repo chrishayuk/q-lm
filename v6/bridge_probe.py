@@ -28,6 +28,7 @@ BIND-pron "{a} and {b} went to the park , and {p} found {n} {o} ." with names of
          transfer. Representations: E10, E100, K2, H1 (occurrence, at each mention), read at the pronoun.
          Controls: position only; lexical name-identity x pronoun conjunctions.
     OMP_NUM_THREADS=1 nice -n 10 python3 v6/bridge_probe.py OUT.json
+Prototype status: analysis or report; logistic probes over frozen features (evaluation only); no qlm engine use.
 """
 import json, os, random, sys, time
 

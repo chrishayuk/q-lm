@@ -9,6 +9,8 @@ word already occurred earlier in the story (Q-LM's story components can use that
 sentence-level transformer cannot).
 
     python3 -I tools/sentence_diag.py DIR N QLM_DUMP
+Prototype status: comparator or judge (neural, evaluation only); per-token Q-LM against a sentence-level Llama
+baseline; no qlm engine use.
 """
 import collections, json, math, os, sys
 

@@ -6,7 +6,8 @@ and check the engine reproduces their per-token select scores (max gap < 1e-8).
                         ckpt/fblock-F1-100k-att-learnBC) under the penalised readout
   ckpt/day-100k-B-pen   the same for B (source ckpt/fblock-F1-100k-att-learnB)
 
-Only arms day100k has finished are written. Index: docs/tables/day100k-ckpts.json (select, source arm, gap)."""
+Only arms day100k has finished are written. Index: docs/tables/day100k-ckpts.json (select, source arm, gap).
+Prototype status: experiment harness; checkpoint derivation and engine verification; uses qlm-block::model."""
 import json, math, os, sys
 
 import numpy as np

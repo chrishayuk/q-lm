@@ -3,6 +3,8 @@ set (C1) and self / START candidates (C2), with Q-LM's own scores, the same refi
 revision 1 warm start.
 
     <qlm venv python> -E -P -u v6/attngap_c.py
+Prototype status: experiment harness; ATTENTION-GAP-001 C: weighting and candidate sets (qlm-block::attention); uses
+qlm-block::model.
 """
 import json, math, os, sys, time
 

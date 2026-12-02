@@ -8,7 +8,9 @@ Attention fixed: U (uniform) and the cooperative BC (round 1, learned against th
 Readout: the block penalty (lam_C 1e-5, lam_R 3e-5, lam_b 1e-5; exact sqrt(m) collapsed fit). A is learned by
 local credit with the readout frozen (L2 lam_A, L-BFGS-B to convergence), alternating with the readout, 3
 rounds; chosen on dev including round 0 (A = 0, the reference). lam_A in {1e-2, 1e-3}.
-Results: docs/tables/explore/shared-1k.json."""
+Results: docs/tables/explore/shared-1k.json.
+Prototype status: mechanism prototype; shared ReLU corrections e + A relu(P e) (excluded by AGENTS.md: a shallow
+neural network) -> not ported; parity: none."""
 import json, os, sys, time
 
 import numpy as np

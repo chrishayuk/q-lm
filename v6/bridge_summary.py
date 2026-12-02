@@ -3,6 +3,7 @@ partition-bootstrap 95% intervals (10,000 resamples of partitions; partitions sh
 optimistic, as in mid session 001), the verb-quantity failure family, the presence probes, and a reproduction check
 against mid's recorded per-partition `emb` results.
     python3 v6/bridge_summary.py OUT.json IN1.json [IN2.json ...]
+Prototype status: analysis or report; summary of v6/bridge.py runs; no qlm engine use.
 """
 import json, sys
 from collections import defaultdict

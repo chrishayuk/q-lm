@@ -6,7 +6,9 @@ unchanged, so BCh40 - BCh (15k) is the contribution of readout fitting exposure 
 40k matches BLOCK-PARITY-001's F3 40k readout reference. Warm start: BCh's full W collapsed to the 40k seen set
 (the optimum is unique; the start only saves time). If the day deadline arrives first, the last iterate is kept
 and reported INCOMPLETE (descriptive only).
-Results: docs/tables/day100k-ro40k.json; arrays runs/day100k/BCh40-*."""
+Results: docs/tables/day100k-ro40k.json; arrays runs/day100k/BCh40-*.
+Prototype status: experiment harness; 100k readout fitted on more sentences; uses qlm-block::learn_attn,
+qlm-decode::linear."""
 import json, os, resource, sys, time
 
 import numpy as np

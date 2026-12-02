@@ -11,6 +11,7 @@ training sentences 0-4999, weighted least squares, the same ridge); its decision
 T2r1's cycle 1.
 
     <qlm venv python> -E -P -u v6/t2diag.py CKPT DIR N [--fit-sents 5000] [--expect-t0 B] [--expect-p B] [--expect-shuf B] [--only D1,D2,D3,D4]
+Prototype status: analysis or report; T2 diagnostics D1-D4 on the engine; uses qlm-block::model.
 """
 import argparse, hashlib, json, math, os, sys, time
 

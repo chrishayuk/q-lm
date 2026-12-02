@@ -3,6 +3,7 @@ whole select split, by position band, through the engine. Also applies the stric
 rule: an arm is read only if every step up to its chosen round is admissible.
 
     <qlm venv python> -E -P -u v6/attnlearn_stats.py
+Prototype status: analysis or report; attention statistics per arm; uses qlm-block::model.
 """
 import json, os, sys
 

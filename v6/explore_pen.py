@@ -9,6 +9,7 @@ Choices are made on dev 0-999; select is reported for reading only.
   E  repeated refit x 3
   F  convergence tolerance: gtol 1e-5 and 1e-6 against 1e-7
   G  BC, 3 rounds: penalised readout at the dev-best pair, and the early-stopped rule, each with its U
+Prototype status: experiment harness; penalised readout exploration at 1k; uses qlm-decode::linear.
 """
 import json, math, os, sys, time
 

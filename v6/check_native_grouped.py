@@ -1,5 +1,7 @@
 """Parity of the native grouped objective (dev build) with the Python sqrt(m) fit at 1k, U states.
-Usage: PYTHONPATH=v6:<dev pyrepr> python3 v6/check_native_grouped.py. Writes docs/tables/explore/native-grouped-1k.json."""
+Usage: PYTHONPATH=v6:<dev pyrepr> python3 v6/check_native_grouped.py. Writes docs/tables/explore/native-grouped-1k.json.
+Prototype status: experiment harness; parity check: native grouped objective against pread.py's Python fit; uses
+qlm-decode::linear."""
 import json, os, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -12,7 +12,9 @@ Arms (matched procedure):
   A0   the same attention step with B fixed at 0 (p only): the procedure control
   CA   p and B, occurrence roles
   CAs  p and B, roles permuted among occurrences of the same word (same parameters; occurrence identity destroyed)
-Usage: python3 v6/ctx_addr10k.py [arms]. Results: docs/tables/explore/ctx-addr10k.json."""
+Usage: python3 v6/ctx_addr10k.py [arms]. Results: docs/tables/explore/ctx-addr10k.json.
+Prototype status: mechanism prototype; contextual addressing: role-role term rho_q B rho_k in the attention score ->
+not ported; parity: none."""
 import json, math, os, sys, time
 
 import numpy as np

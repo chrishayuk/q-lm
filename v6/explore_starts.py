@@ -1,7 +1,8 @@
 """EXPLORATORY: start independence of the penalised readout at 1k (lam_w, lam_b = the grid's dev-best), full
 8,526-class objective, from three compatible starts: the early-stopped U readout (from W = 0), small random
 weights N(0, 0.01^2), and the converged solution plus a perturbation of 0.5 x its weights' standard deviation
-(seed 2). Each is compared with the full fit from W = 0 (explore_pen.py item D). docs/tables/explore/starts-1k.json."""
+(seed 2). Each is compared with the full fit from W = 0 (explore_pen.py item D). docs/tables/explore/starts-1k.json.
+Prototype status: experiment harness; start independence of the penalised readout; uses qlm-decode::linear."""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

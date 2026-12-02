@@ -1,5 +1,6 @@
 """Overnight methodology check: across tonight's 1k configurations, does a dev 0-999 difference predict the select
-difference against the same reference (each experiment's own baseline)? docs/tables/explore/devsel-1k.json."""
+difference against the same reference (each experiment's own baseline)? docs/tables/explore/devsel-1k.json.
+Prototype status: analysis or report; does dev predict select; no qlm engine use."""
 import json
 import numpy as np
 pts = []

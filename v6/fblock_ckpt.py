@@ -9,6 +9,8 @@ exact), states, memory selections (exact), log-probabilities, and select-split b
 1000-2999). For memory-dependent values the reference's own floor is measured (its distance form
 against an exact (u - k)^2 evaluation) and the tolerance is max(1e-12, 10x floor), as in the
 engine's parity contract.
+Prototype status: experiment harness; fits v6/fblock.py once and checkpoints it; --qualify-engine; uses
+qlm-block::model.
 """
 import json, math, os, sys, time
 

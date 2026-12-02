@@ -18,6 +18,8 @@ Conventions (registered in the protocol, section 1):
 - the story cut at the 100,000 boundary (story 6684) is kept, cut. It does not end in the data, so
   its final chunk carries no story-end token;
 - a sentence too long for a chunk alone is its own chunk, truncated to 256 targets, and counted.
+Prototype status: comparator or judge (neural, evaluation only); STORY-CONTEXT-001 data split and transformer
+readings; no qlm engine use.
 """
 import os
 

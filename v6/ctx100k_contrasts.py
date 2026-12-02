@@ -1,6 +1,7 @@
 """READING ONLY (overnight 2026-12-02): paired story-bootstrap contrasts for the 100k role arms of v6/ctx10k.py
 (CTXCELL=100k: BCh attention, 15k readout, the 100k HMM; runs/explore/ctx100k-*.tok.npy) against each other and BCh
-(runs/day100k/BCh.tok.npy) and BCh40 (runs/day100k/BCh40.tok.npy). Output: docs/tables/explore/ctx100k-contrasts.json."""
+(runs/day100k/BCh.tok.npy) and BCh40 (runs/day100k/BCh40.tok.npy). Output: docs/tables/explore/ctx100k-contrasts.json.
+Prototype status: analysis or report; paired contrasts of the 100k role arms; no qlm engine use."""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

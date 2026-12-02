@@ -4,6 +4,8 @@ share of positions whose selected memory keys differ (compared by key coordinate
 renumbers keys), and the memory output's change. Not a result: a qualification measurement.
 
     <qlm venv python> -E -P -u v6/memcompare.py CKPT_V1 CKPT_V2 DIR N
+Prototype status: experiment harness; qualification: memory semantics v1 against v2 (qlm-block::memory); uses
+qlm-block::model.
 """
 import json, math, os, sys
 

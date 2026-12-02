@@ -6,6 +6,8 @@ read's evidence supports the generated token (C2[(a, b)][y] > 0). Reported for n
 contexts, and for break and non-break tokens.
 
     <qlm venv python> -E -P v5/s2_coverage.py DIR N ARM SEQUENCES.txt TOKENS.jsonl
+Prototype status: analysis or report; what S2-joint's attention found, joined with judge break marks; no qlm engine
+use.
 """
 import collections, json, os, re, sys
 

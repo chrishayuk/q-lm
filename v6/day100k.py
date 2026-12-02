@@ -17,6 +17,8 @@ Every arm reports select bits, story-bootstrap contrasts (overall, retrieval-eli
 bigrams, common set) against U and against the historical arm, wall and CPU time and peak memory.
 Arrays: runs/day100k/; results: docs/tables/day100k.json; log: the qexp log (lcurve-day100k-m15).
     python3 v6/day100k.py [--stages lam,U,BCh,Bh,BC,B]
+Prototype status: experiment harness; penalised learning rule at 100k; uses qlm-block::learn_attn,
+qlm-decode::linear.
 """
 import argparse, json, os, resource, sys, time
 

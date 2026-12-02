@@ -1,6 +1,7 @@
 """Shared diagnostics for the exploratory 1k experiments (overnight 2026-12-01): token populations and a
 story-bootstrap interval for subgroup differences. All populations are defined from the training sentences
-of the cell and the select split, identically for every arm."""
+of the cell and the select split, identically for every arm.
+Prototype status: shared utility; token populations and story-bootstrap intervals; no qlm engine use."""
 import numpy as np
 
 

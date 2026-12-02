@@ -24,6 +24,8 @@ Inputs: generate.py outputs ("## story k" sections; each sentence split on . ! ?
 sample files (one sentence per line, as transformer/train.py writes).
 
     .venv-gpt2/bin/python -E -P tools/gram_proxy.py DIR FILE [FILE ...]
+Prototype status: comparator or judge (neural, evaluation only); Llama judge: generated-sentence quality proxy; no
+qlm engine use.
 """
 import json, math, re, sys
 

@@ -9,7 +9,8 @@ Reported: mean bits change against the unmodified H1 (story bootstrap) overall a
 Targeted pair swaps: 3000 random pairs (i, j) of select occurrences of the same current word with different next
 tokens. Giving i the role of j: change in log2 p(y_i) and in log2 p(y_j) at i (does the prediction move towards j's
 usage?), and the Jensen-Shannon distance between i's distribution and j's, before and after.
-Illustrative: the 'play' and 'can' pairs of docs/tables/explore/ctx-examples.md. Output: docs/tables/explore/ctx-swap.json."""
+Illustrative: the 'play' and 'can' pairs of docs/tables/explore/ctx-examples.md. Output: docs/tables/explore/ctx-swap.json.
+Prototype status: analysis or report; no-fit role interventions on the H1 readout; uses qlm-block::model."""
 import json, os, sys
 
 import numpy as np

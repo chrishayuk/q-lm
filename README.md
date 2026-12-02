@@ -231,6 +231,8 @@ A mechanism moves into the engine once it is established. It is qualified agains
 reference (parity tests), after which new experiments call the engine. Rules for agents:
 [AGENTS.md](AGENTS.md). Current review of crates and naming:
 [docs/architecture/review-2026-12-02.md](docs/architecture/review-2026-12-02.md).
+Which Python file prototypes which engine module, and what is not ported:
+[docs/architecture/prototype-inventory.md](docs/architecture/prototype-inventory.md).
 
 ## Direction
 

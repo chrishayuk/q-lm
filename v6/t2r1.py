@@ -20,6 +20,9 @@ Control: --shuffle SEED (targets permuted across pairs before each refit; weight
 Confirmation: dev 9000-10999 (fresh for revision 1), read once with --confirm.
 
     <qlm venv python> -E -P -u v6/t2r1.py DIR N --embed EMB.npz [--cycles 4] [--fit-sents 5000] [--shuffle SEED] [--qualify] [--confirm] [--gen N --gen-path P]
+Prototype status: mechanism prototype; matched-slot routing and same-slot utility measurement -> qlm-block::route
+(Policy::Matched), qlm-block::trace (slot_sweep, replay); the T2r1 relevance refit is not ported; parity: reference
+for engine python/tests/test_block_parity.py.
 """
 import math, os, sys, time
 

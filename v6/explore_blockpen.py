@@ -4,7 +4,9 @@ the current-word block W_C, not from the tie. Here, untied and exact (sqrt(m) co
 uniform across classes, so unseen classes stay interchangeable): lam_C (rows of e(cur)) in {3e-6, 1e-5},
 lam_R (rows of the read) in {1e-5, 3e-5, 1e-4, 3e-4, 1e-3}, lam_b 1e-5; U and BC (the 1k regularised BC,
 attention fixed). Chosen on dev 0-999 per arm. Reports against the uniform-penalty readout (1e-5 everywhere) of
-the same arm, with subgroup intervals. Results: docs/tables/explore/blockpen-1k.json."""
+the same arm, with subgroup intervals. Results: docs/tables/explore/blockpen-1k.json.
+Prototype status: experiment harness; per-block readout penalties (lam_rows in qlm-decode::linear); uses
+qlm-decode::linear."""
 import json, os, sys, time
 
 import numpy as np

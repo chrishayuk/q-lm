@@ -6,6 +6,7 @@ first 11,000 development sentences, so confirm3 (11,000 onward) cannot
 reach the fit or select splits.
 
     python3 -I tools/check_story_leak.py
+Prototype status: analysis or report; leakage checks of v2/composite.py's story-local components; no qlm engine use.
 """
 import random, sys
 sys.argv = ["composite.py", "data-ts", "1000", "--arm", "A", "--story", "cache,bicache,tricache,rcache95,rcache99,bind,wg=w:ss+p1:ss,wgid=w:w:succ,wgconj=w:w:succ/c"]

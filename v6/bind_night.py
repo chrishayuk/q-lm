@@ -22,7 +22,9 @@ BIND_CLASSES=emb 64 k-means classes of the PPMI-SVD word vectors for the class-p
 trigger feeds it (stop, stopmax, stoplast = previous sentence only); BIND_SIGNED=1 keep negative PMI (no clipping).
 Prototype status (AGENTS.md): Python prototypes for discovery only; no qlm module implements these mechanisms. The
 attention and readout come from the qlm engine (.so, recorded in the table's "engine" field).
-Usage: python3 v6/bind_night.py 10k|100k [A B C D]. Output docs/tables/explore/bind-night-<cell>.json."""
+Usage: python3 v6/bind_night.py 10k|100k [A B C D]. Output docs/tables/explore/bind-night-<cell>.json.
+Prototype status: mechanism prototype; binding: max-PMI and recency-weighted triggers, identity pointer-read
+mixture, learned copy pointer -> not ported; parity: none."""
 import json, math, os, sys, time
 
 import numpy as np

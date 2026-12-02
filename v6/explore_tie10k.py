@@ -7,7 +7,8 @@
 3. Tying on BC (and U if time): the full-vocabulary objective with lam_t/2 |W_R - beta E^T|^2 replacing
    lam_w/2 |W_R|^2, lam_t in {lam_w, 3 lam_w}, warm-started from the untied solution; chosen on dev.
 Reports select, retrieval-eligible, novel bigrams, common set with story-bootstrap intervals.
-Results: docs/tables/explore/tie-10k.json (written after every step)."""
+Results: docs/tables/explore/tie-10k.json (written after every step).
+Prototype status: experiment harness; soft read-channel tying at 10k; uses qlm-decode::linear."""
 import json, math, os, sys, time
 
 import numpy as np

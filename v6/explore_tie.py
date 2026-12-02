@@ -12,7 +12,10 @@ columns differ), so fits use the full 8,526-class objective, warm-started from t
 Attention is held fixed: U (uniform) and BC (the 1k regularised diagnostic's BC, lam_M 1e-2, lam_q 1e-3, round 1).
 lam_t in {1e-5, 1e-4, 1e-3, 1e-2}, chosen on dev 0-999 per attention arm. Select for reading only, with the
 retrieval-eligible group (targets already in the sentence), where an identity path should matter.
-Results: docs/tables/explore/tie-1k.json."""
+Results: docs/tables/explore/tie-1k.json.
+Prototype status: mechanism prototype; soft read-channel tying: W_R penalised towards beta E^T, full vocabulary ->
+qlm-decode::linear (linear_grouped_tied_nll_grad); parity: its full-vocabulary fits are the reference values of
+v6/check_tied_grouped.py."""
 import json, math, os, sys, time
 
 import numpy as np

@@ -5,7 +5,9 @@ checkpointed for the NAME-RECALL diagnostic. lam_w = lam_t = 1e-6, lam_b = 1e-5 
   shuffled   prior columns permuted among words seen in the readout rows (np.random.default_rng(4)), beta free
 The untied model is ckpt/explore-10k-BC-pen (beta = 0 at the same penalty, since lam_t = lam_w).
 Checks: tied select against the overnight full-vocabulary fit (runs/explore/t10-BC-tied-1.tok.npy, 5.1942);
-engine reproduction of each checkpoint. Results: docs/tables/explore/tied10k.json."""
+engine reproduction of each checkpoint. Results: docs/tables/explore/tied10k.json.
+Prototype status: experiment harness; 10k soft-tied readouts, checkpointed; uses qlm-block::learn_attn,
+qlm-block::model, qlm-decode::linear."""
 import json, math, os, sys
 
 import numpy as np

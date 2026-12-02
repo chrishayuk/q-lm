@@ -11,7 +11,9 @@ Names: the 54 lexicon names minus the 10 that never occur in the 10k corpus (zer
 readout class): 44 names, used both as targets and as the comparison set.
 S = read(N) - mean read(other names); bootstrap over names (frames averaged within a name; 10,000, seed 0).
 Every probe through `qlm block probe` is checked against an independent numpy computation (< 1e-6).
-Output: docs/tables/explore/namerecall10k.{json,log}."""
+Output: docs/tables/explore/namerecall10k.{json,log}.
+Prototype status: experiment harness; soft-tied readout identity recall diagnostic; uses qlm-cli::block (CLI `qlm
+block`)."""
 import collections, json, os, subprocess, time
 
 os.environ["OMP_NUM_THREADS"] = os.environ["VECLIB_MAXIMUM_THREADS"] = "1"

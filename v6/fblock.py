@@ -19,6 +19,9 @@ closed-form statistical estimation, fitted on the outputs of the stages it consu
 Arms: F0 [e_cur]; F1 [e_cur; r]; F2 [e_cur; f(e_cur)]; F3 [e_cur; r; f([e_cur; r])]; --random.
 
     <qlm venv python> -E -P -u v6/fblock.py DIR N --arm F3 --embed EMB.npz [--random] [--generate 1000 --gen-out P] [--qualify]
+Prototype status: mechanism prototype; FBLOCK block: band addressing, damped routing, weighted read, k-means memory,
+linear readout -> qlm-block (model and its stage modules); its fitting is not ported; parity: reference for engine
+python/tests/test_block_parity.py.
 """
 import json, math, os, sys, time
 

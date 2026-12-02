@@ -3,6 +3,8 @@ against a one-head transformer, then the normalisation (N-unit, N-soft) and util
 U-tf-unit, U-tf-top4) arms, each with the matched readout refit.
 
     <qlm venv python> -E -P -u v6/attngap.py
+Prototype status: experiment harness; ATTENTION-GAP-001: attention normalisation and utility arms
+(qlm-block::attention); uses qlm-block::model.
 """
 import json, math, os, sys, time
 

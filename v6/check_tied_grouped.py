@@ -2,7 +2,9 @@
 vocabulary tied fits at 1k (docs/tables/explore/tie-ctrl-1k.json): objective, beta, dev, and the FULL
 ungrouped gradient at the expanded solution (by convexity, a full gradient <= 1e-5 means it is the optimum).
 Also a toy with distinct non-zero unseen priors (no merging possible) against a direct full fit.
-Results: docs/tables/explore/tied-grouped-check.json."""
+Results: docs/tables/explore/tied-grouped-check.json.
+Prototype status: experiment harness; check: exact grouped tied readout against full-vocabulary tied fits; uses
+qlm-decode::linear."""
 import json, os, sys, time
 
 import numpy as np

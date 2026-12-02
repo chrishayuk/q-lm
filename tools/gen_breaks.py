@@ -8,6 +8,8 @@ costing more than BREAK bits is a break.
 - the most frequent break contexts.
 
     .venv-gpt2/bin/python -E -P tools/gen_breaks.py dev:1000 FILE [FILE ...]   (dev:K = K real held-out sentences)
+Prototype status: comparator or judge (neural, evaluation only); Llama judge: break marks in generated sentences; no
+qlm engine use.
 """
 import collections, json, math, os, re, sys
 

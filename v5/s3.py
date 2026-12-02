@@ -15,6 +15,8 @@ stored as sorted (key, next token) codes with counts.
 
 `descriptor` gives the native decoder's structured form (a constant background plus sparse
 overrides); `dense` is an independent dense reference for parity.
+Prototype status: mechanism prototype; S3 rewrite rules: counted conjunction features on the current node, backed
+off -> not ported; parity: none (its own dense reference against its descriptor form).
 """
 import numpy as np
 

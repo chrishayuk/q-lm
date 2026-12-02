@@ -3,6 +3,8 @@ scored candidates normalise but are not read) and E-uniform (1/n over every earl
 N-soft at D's chosen tau.
 
     <qlm venv python> -E -P -u v6/attngap_e.py
+Prototype status: experiment harness; ATTENTION-GAP-001 E: E-zero and E-uniform weighting (qlm-block::attention);
+uses qlm-block::model.
 """
 import json, math, os, sys, time
 

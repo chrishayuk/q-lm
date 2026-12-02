@@ -8,7 +8,9 @@ for these arms (P set: 100 prompts x 4 continuations):
   Upen-Tc    penalised U at T* 0.982                              (ckpt/day-100k-U-pen-T)
   TF-ATT-1   seeds 1-3 at temperature 1                           (gen001's outputs, reused)
 T* minimises dev 0-999 NLL (v6/day_temp.py). Readings: paired prompt bootstrap (gen001.ratio_boot, rng 0).
-Output: docs/tables/gen-temp-2026-12-01.json; samples docs/stories/gen-temp-2026-12-01/ (with a blind set)."""
+Output: docs/tables/gen-temp-2026-12-01.json; samples docs/stories/gen-temp-2026-12-01/ (with a blind set).
+Prototype status: comparator or judge (neural, evaluation only); matched sampling control; judges J1 and J2; uses
+qlm-cli::block (CLI `qlm block`)."""
 import json, os, random, shutil, sys, time
 
 os.environ.setdefault("AMEND", "")

@@ -6,6 +6,7 @@ data-ts-mp/ so composite.py scores the pair sentences:
 - then real development sentences up to 7,500 lines (the admission gate samples 3000-7000).
 
     python3 -I tools/minimal_pairs.py
+Prototype status: data preparation; minimal-pair templates and data-ts-mp layout; no qlm engine use.
 """
 import itertools, json, os
 

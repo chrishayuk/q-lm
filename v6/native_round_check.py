@@ -6,6 +6,8 @@ Same start (relevance 0, U-100k's readout), data (first 15,000 sentences), mask 
 definitions are executed from v6/attnscale.py unchanged, with only loss_grad replaced.
 
     <qlm venv python> -E -P -u v6/native_round_check.py
+Prototype status: experiment harness; check: one BC-100k round on the native vocabulary path against the recorded
+run; uses qlm-block::model, qlm-decode::linear.
 """
 import json, math, os, sys, time
 

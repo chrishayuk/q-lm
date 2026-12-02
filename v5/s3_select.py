@@ -10,6 +10,8 @@ only on the union U of the supports, plus one aggregate row for the rest (mass 1
 offset 0).
 
     <qlm venv python> -E -P -u v5/s3_select.py data-ts 100000 --arm V --keys K --buckets --weights S2M.npy [--parity]
+Prototype status: experiment harness; cross-fitted selection of S3 rules on the signed decoder; uses
+qlm-decode::signed.
 """
 import itertools, math, os, sys, time
 

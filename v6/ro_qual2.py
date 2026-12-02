@@ -18,6 +18,8 @@ Stages, each written atomically to docs/tables/lcurve/qual-10k-d32-r2.json and r
             equivalence at delta 0.05 against the seed mean AND each seed; BLOCK-PARITY-001's counting rule
   tied      the registered secondary (7.5 item 7) on BC-p0's chosen attention
 Usage: python v6/ro_qual2.py [--stop-after STAGE]
+Prototype status: experiment harness; penalised readout qualification at 10k on the native path; uses
+qlm-block::learn_attn, qlm-cli::block (CLI `qlm block`), qlm-decode::linear.
 """
 import argparse, json, math, os, sys, time
 

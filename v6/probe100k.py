@@ -3,7 +3,8 @@ at 100k, d = 64, uniform attention (U's states), for the 15k readout rows (the m
 set) and the full 100k rows. Exact sqrt(m) collapsed kernel (qlm.linear_grouped_nll_grad_l2, rescale on) at
 lam = 1e-6 from theta = 0. Chooses nothing; no dev or select bits are computed.
     python3 v6/probe100k.py RO      (RO = 15000 or 100000)
-Output appended to docs/tables/probe100k.json."""
+Output appended to docs/tables/probe100k.json.
+Prototype status: analysis or report; timing probe of the readout objective at 100k; uses qlm-decode::linear."""
 import json, os, resource, sys, time
 
 import numpy as np

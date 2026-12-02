@@ -2,7 +2,9 @@
 reaches the same optimum as the unscaled fit. Cold from zero, both arms, on the 1k U (untied, uniform penalty),
 the 1k cooperative BC tied readout and, with a warm-start round trip, the 10k penalised BC (untied). Reports
 objective, max |W| difference relative to max |W|, iterations and seconds. Results: docs/tables/precond-check.json.
-Usage: python3 v6/check_precond.py 1k|10k"""
+Usage: python3 v6/check_precond.py 1k|10k
+Prototype status: experiment harness; check: row-preconditioned native fit reaches the same optimum; uses
+qlm-block::learn_attn, qlm-decode::linear."""
 import json, os, sys
 
 import numpy as np

@@ -2,7 +2,10 @@
 install(G) replaces lcurve's numpy attention (states, loss_grad) with the engine's qlm.AttentionStep, one per
 data split, after asserting parity against the numpy reference on that split at a seeded random point
 (states 1e-12 abs; loss 1e-10 rel; gradient 1e-8 rel). It refuses an engine without AttentionStep and never
-falls back to numpy. Returns a manifest of the backends to record in every experiment's results."""
+falls back to numpy. Returns a manifest of the backends to record in every experiment's results.
+Prototype status: shared utility; installs the native learning path into v6/lcurve.py's definitions, after a parity
+check; uses qlm-block::learn_attn, qlm-decode::linear; parity: its install check against v6/lcurve.py's numpy
+reference."""
 import time
 
 import numpy as np

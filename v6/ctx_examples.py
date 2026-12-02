@@ -2,7 +2,8 @@
 For a few frequent words, two select-split occurrences of the SAME word whose causal HMM role posteriors differ most:
 the prefix, the top roles, and the next-token predictions under K0 (static current word, the 10k penalised BC) and
 H1 (+ the occurrence role). Also: the share of the H1 feature's variance that is within-word (occurrence-specific)
-rather than between-word. Output: docs/tables/explore/ctx-examples.json and docs/tables/explore/ctx-examples.md."""
+rather than between-word. Output: docs/tables/explore/ctx-examples.json and docs/tables/explore/ctx-examples.md.
+Prototype status: analysis or report; mechanistic examples of the occurrence role; uses qlm-block::model."""
 import json, os, sys
 
 import numpy as np

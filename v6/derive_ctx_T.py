@@ -4,7 +4,8 @@ native engine (BlockModel.states, role block included; build QLM_REPR = the engi
 743e45d); T* minimises dev 0-999 bits of [x, 1] W / T; ckpt/ctx10k-<arm>-T holds W / T* (everything else as the source
 checkpoint) and is checked through the engine against the numpy reference on select (max per-token gap < 1e-8).
 Usage: python3 v6/derive_ctx_T.py ARM [ARM...].
-Index: docs/tables/ctx10k-ckpts.json, key "temperature"."""
+Index: docs/tables/ctx10k-ckpts.json, key "temperature".
+Prototype status: experiment harness; dev-fitted temperatures for role-block checkpoints; uses qlm-block::model."""
 import json, math, os, sys
 
 import numpy as np

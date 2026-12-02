@@ -1,8 +1,12 @@
 """AGENTS.md audit aid: no module on a Q-LM model path imports a neural-network framework or loads neural weights.
 Framework independence does NOT establish architectural compliance (see AGENTS.md); this only catches dependencies.
 Model path: v5/hmm.py, v6/ (except the listed comparator/judge scripts), and the engine's Rust crates.
-Usage: python3 tools/check_arch.py [engine_dir]; exits 1 on a violation."""
-import os, re, sys
+Usage: python3 tools/check_arch.py [engine_dir]; exits 1 on a violation.
+Also checks that every v5/, v6/ and tools/ Python file's module docstring has a `Prototype status:` line
+(AGENTS.md, code placement; inventory: docs/architecture/prototype-inventory.md).
+Prototype status: analysis or report; audit: neural dependencies on the model path; prototype-status tags; no qlm
+engine use."""
+import ast, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm"))
@@ -24,4 +28,14 @@ if os.path.isdir(ENGINE):
             if f == "Cargo.toml" and RS.search(open(os.path.join(dp, f)).read()):
                 bad.append(os.path.relpath(os.path.join(dp, f), ENGINE))
 print("neural dependencies on the Q-LM model path:", bad or "none")
-sys.exit(1 if bad else 0)
+# every prototype, harness, analysis, comparator and utility names its role and engine module (AGENTS.md)
+TAG = re.compile(r"^Prototype status: ", re.M)
+untagged = []
+for d in ("v5", "v6", "tools"):
+    for f in sorted(os.listdir(os.path.join(ROOT, d))):
+        if f.endswith(".py"):
+            doc = ast.get_docstring(ast.parse(open(os.path.join(ROOT, d, f)).read()), clean=False)
+            if not doc or not TAG.search(doc):
+                untagged.append(f"{d}/{f}")
+print("Python files without a 'Prototype status:' line in the module docstring:", untagged or "none")
+sys.exit(1 if bad or untagged else 0)

@@ -7,6 +7,7 @@ the range, sentence and story counts, excluded story ids, and sha256 of every fi
 sentences themselves are never printed or scored here.
 
     <python with pyarrow> -I tools/c5_seal.py PARQUET_DIR [FIRST LAST]
+Prototype status: data preparation; builds and seals confirm5; no qlm engine use.
 """
 import glob, hashlib, json, os, subprocess, sys, time
 

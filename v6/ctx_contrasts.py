@@ -1,5 +1,6 @@
 """READING ONLY (contextual session 2026-12-01): paired story-bootstrap contrasts between the completed arms of
-v6/ctx10k.py and v6/ctx_addr10k.py (select split, per-token bits). Output: docs/tables/explore/ctx-contrasts.json."""
+v6/ctx10k.py and v6/ctx_addr10k.py (select split, per-token bits). Output: docs/tables/explore/ctx-contrasts.json.
+Prototype status: analysis or report; paired contrasts of the 10k contextual arms; no qlm engine use."""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

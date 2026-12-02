@@ -3,7 +3,9 @@ SCALE-001's U-100k had one readout fit; B and BC had three rounds, each refittin
 W. Here U's readout (runs/attnscale/100k/U-W.npy) is refitted three more times, each from the previous W, with
 attention uniform, by the same rule (qexp.fit_linear, maxiter 300, dev 0-999 early stopping) on the same 15k
 fitting sentences. Gate first: the states must reproduce U.tok.npy exactly. Writes
-docs/tables/u100k-refit3.json and checkpoints ckpt/fblock-F1-100k-att-uniformU-refit3 (engine reproduces select)."""
+docs/tables/u100k-refit3.json and checkpoints ckpt/fblock-F1-100k-att-uniformU-refit3 (engine reproduces select).
+Prototype status: experiment harness; refit-matched uniform-attention control; uses qlm-block::model,
+qlm-decode::linear."""
 import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

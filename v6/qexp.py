@@ -6,6 +6,7 @@
   report); confirm5 is not read.
 - The select-split breakdown groups and story bootstrap of QLM-BLOCK-PARITY-001.
 - FBLOCK's ML readout rule (refit), and per-token scoring with read counts.
+Prototype status: shared utility; engine loader, scoring and the early-stopped readout fit; uses qlm-decode::linear.
 """
 import collections, hashlib, json, math, os, subprocess, sys, time
 

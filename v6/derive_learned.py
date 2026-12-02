@@ -3,6 +3,7 @@ the arm's chosen round) and check that the engine, loading it from disk, reprodu
 select scores.
 
     <qlm venv python> -E -P -u v6/derive_learned.py SRC OUT PARAMS.npy W.npy RECORDED_TOK.npy NOTE
+Prototype status: experiment harness; checkpoint derivation and engine verification; uses qlm-block::model.
 """
 import math, os, sys
 

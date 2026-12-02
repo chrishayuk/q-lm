@@ -10,6 +10,7 @@ A name is a word that follows "named" at least 3 times in the training data (def
 not a list). Sentences are split on . ! ?
 
     python3 -I tools/story_metrics.py DATA_DIR FILE [FILE ...]
+Prototype status: analysis or report; automatic story measures of generated text; no qlm engine use.
 """
 import collections, re, sys
 

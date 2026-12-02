@@ -9,6 +9,8 @@ Training-time ablations (models trained without attention or FFN) answer a diffe
 they come from transformer/train.py with ABLATE.
 
     .venv-gpt2/bin/python -E -P tools/tf_ablate.py DIR N LAYERS
+Prototype status: comparator or judge (neural, evaluation only); inference-time ablations of a trained Llama
+baseline; no qlm engine use.
 """
 import json, math, sys
 

@@ -7,7 +7,9 @@ Judges (evaluation only, never training): J1 = the 4-layer Llama llama-100000-s1
 J2 = GPT-2 small (bits per word). Text statistics: distinct-2, mean length, END rate, and the share of continuations
 that repeat a bigram. Readings: paired prompt bootstrap (gen001.ratio_boot, rng 0); TF arms pool their 3 seeds.
 Usage: python3 v6/gen_night.py 100k|10k. Output docs/stories/gen-night-<cell>/ (with a blind set, key separate) and
-docs/tables/gen-night-<cell>.json."""
+docs/tables/gen-night-<cell>.json.
+Prototype status: comparator or judge (neural, evaluation only); matched generation with calibrated temperatures;
+transformers and judges; uses qlm-cli::block (CLI `qlm block`)."""
 import json, os, random, shutil, sys, time
 
 os.environ.setdefault("AMEND", "")

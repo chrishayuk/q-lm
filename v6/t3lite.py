@@ -19,6 +19,8 @@ axis move of the same size instead (the acceptance pattern is read from a T3-lit
 Development 7000-8999 is read only with --confirm, once, at the end.
 
     <qlm venv python> -E -P -u v6/t3lite.py DIR N --embed EMB.npz [--cycles 5] [--delta 0.1] [--random SEED --accept LOG.json] [--confirm]
+Prototype status: mechanism prototype; T3-lite embedding moves from measured interventions through the frozen
+readout -> not ported; parity: none.
 """
 import json, math, os, sys, time
 

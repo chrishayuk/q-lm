@@ -18,6 +18,8 @@ Arrays (V words; END = V, START = V + 1; V1 = V + 1 output classes):
     keys  (K, 2d), vals (K, d), tau (1,)   the key-value memory (F2/F3 only)
     key_counts (K,)                        memory semantics v2 only: training positions per key
     w     (D + 1, V1)         the linear-softmax readout (last row the bias), D = d x blocks
+Prototype status: shared utility; Python writer and reader of the qlm-format checkpoint format (Rust:
+qlm_format::write, Checkpoint::open); parity: engine python/tests/test_block_parity.py loads its checkpoints.
 """
 import hashlib, json, os, subprocess, time
 

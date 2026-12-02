@@ -3,6 +3,8 @@ earlier name specifically, or names in general? Uses the qlm CLI's `block explai
 own decomposition), one thread.
 
     python3 v6/namerecall001.py
+Prototype status: experiment harness; NAME-RECALL-001 through `qlm block explain` (qlm-block::explain); uses
+qlm-cli::block (CLI `qlm block`).
 """
 import json, os, re, subprocess, time
 

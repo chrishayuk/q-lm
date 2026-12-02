@@ -2,6 +2,8 @@
 the F1 readout, against static controls, each with the same readout refit.
 
     <qlm venv python> -E -P -u v6/role001.py SIZE      # 10k first
+Prototype status: mechanism prototype; causal HMM occurrence roles as extra readout inputs (early-stopped readout)
+-> qlm-block::role (engine reference: v6/ctx10k.py); parity: none (v6/ctx10k.py is the reference).
 """
 import json, math, os, sys, time
 

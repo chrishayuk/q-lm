@@ -2,7 +2,9 @@
 transformer reference (TF-ATT-1 / TF-ATT-4, seeds 1-3, at 10k and 100k sentences), fit one temperature T* on dev 0-999
 (the fit split; never select or confirm5) by minimising dev bits per token (END included, as gen001's tf_token_bits), and
 report dev bits at T = 1 and T*, plus mean predictive entropy - NLL (dispersion). The Q-LM readouts' T* are in
-docs/tables/explore/day-temp.json and docs/tables/day100k-ckpts.json. Output: docs/tables/explore/tf-temp.json."""
+docs/tables/explore/day-temp.json and docs/tables/day100k-ckpts.json. Output: docs/tables/explore/tf-temp.json.
+Prototype status: comparator or judge (neural, evaluation only); transformer references' own temperature
+calibration; no qlm engine use."""
 import json, math, os, sys
 
 import numpy as np

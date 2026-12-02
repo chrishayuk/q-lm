@@ -1,5 +1,6 @@
 """LEARNING-CURVE-001 section 7.2: classes unseen in training at each N, and what unseen-target
-tokens cost the 10k readouts of checks 2-3 (warm start vs W = 0). Log: docs/tables/lcurve-unseen.log."""
+tokens cost the 10k readouts of checks 2-3 (warm start vs W = 0). Log: docs/tables/lcurve-unseen.log.
+Prototype status: analysis or report; unseen classes and their cost; uses qlm-block::model."""
 import os, sys
 import numpy as np
 

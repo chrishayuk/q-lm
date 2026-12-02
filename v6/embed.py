@@ -11,6 +11,8 @@ Saved to DIR/embed-N-METHOD-D.npz (matrix: V x d, rows indexed by word id).
 
 --svd-only skips NMF and sparse (the SVD output is unchanged) and writes the build's wall clock,
 CPU time and PPMI size to DIR/embed-N-svd-D.cost.json (LEARNING-CURVE-001).
+Prototype status: mechanism prototype; static word embeddings: PPMI with context smoothing, truncated SVD, NMF,
+sparse codes -> not ported (qlm-block::embed only holds a given embedding matrix); parity: none.
 """
 import os, sys, time
 

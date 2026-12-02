@@ -5,6 +5,8 @@ Checked: every feature row; log-likelihood, gradient and Hessian at a fixed weig
 fitted weights of one bucket; the next-token distribution (the sampler's).
 
     <qlm venv python> -E -P v5/test_decode_parity.py DIR N [composite options] [--block ARM]
+Prototype status: experiment harness; parity check of qlm.Decoder against v5/loglinear.py's dense method; uses
+qlm-decode::signed.
 """
 import math, os, sys, time
 

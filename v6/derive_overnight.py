@@ -1,6 +1,7 @@
 """Checkpoint the overnight 1k models and check the engine reproduces their per-token select scores (exploratory).
   ckpt/explore-1k-BCcoop        cooperative BC (attention learned against the block-penalised readout), untied
-  ckpt/explore-1k-BCcoop-tied   the same attention, soft-tied readout (lam_t = lam_R = 3e-5)"""
+  ckpt/explore-1k-BCcoop-tied   the same attention, soft-tied readout (lam_t = lam_R = 3e-5)
+Prototype status: experiment harness; checkpoint derivation and engine verification; uses qlm-block::model."""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

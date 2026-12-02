@@ -8,6 +8,8 @@ fixed judges.
 
 One CPU thread (the host's LEARNING-CURVE-001 work has priority); transformers on MPS. Steps
 heavier than a few seconds log their UTC start and end to docs/tables/gen001.log.
+Prototype status: comparator or judge (neural, evaluation only); GENERATION-001: Q-LM generation and transformer
+references, fixed judges; uses qlm-cli::block (CLI `qlm block`).
 """
 import os
 

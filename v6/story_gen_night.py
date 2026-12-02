@@ -12,7 +12,9 @@ Measures (fixed lexicons from data-ts/story001/lexicons.json; measurement only):
 name, the share of generated sentences that mention it (name persistence) and that introduce a different lexicon name;
 the share mentioning a pronoun; distinct-2 over the story; J1 bits per token of each generated sentence (the sentence
 judge; sentence quality only). Raw stories and a blind set (key separate). No hand-coded story rules in any model.
-Output: docs/stories/story-night/ and docs/tables/story-gen-night.json."""
+Output: docs/stories/story-night/ and docs/tables/story-gen-night.json.
+Prototype status: comparator or judge (neural, evaluation only); multi-sentence story generation; transformer
+references; uses qlm-block::model, qlm-cli::block (CLI `qlm block`)."""
 import json, math, os, random, subprocess, sys
 
 os.environ.setdefault("AMEND", "")

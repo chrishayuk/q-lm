@@ -3,6 +3,8 @@ Q-LM's own threshold route fixes each position's slot count and weights (rank or
 candidates fill the slots changes: recency, random, or the transformer head's ranking.
 
     <qlm venv python> -E -P -u v6/attngap_b.py
+Prototype status: experiment harness; ATTENTION-GAP-001 B: matched selection (qlm-block::route); uses
+qlm-block::model.
 """
 import json, math, os, sys, time
 

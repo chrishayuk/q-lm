@@ -19,7 +19,10 @@ local (the readout's credit to its input, carried through the read and scores), 
 Measures: dev, select, seen / unseen / fixed common set, novel bigrams (select tokens whose (current word,
 target) pair never occurs in training, both words seen), training NLL change against dev change, offset drift
 (mean |offset| / |base| over moved rows), effective rank (exp entropy of singular values) of the refined
-vectors over seen words, cost. Results: docs/tables/explore/repr-1k.json."""
+vectors over seen words, cost. Results: docs/tables/explore/repr-1k.json.
+Prototype status: mechanism prototype; per-word addressing, input and value offsets learned by local credit with
+attention -> not ported (qlm-block::repr is a different procedure: value tables by graph walk, routes frozen);
+parity: none."""
 import json, math, os, sys, time
 
 import numpy as np

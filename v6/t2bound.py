@@ -7,6 +7,7 @@ gain of the substitution itself; one selective replacement per position, only if
 positive), with g's realised gain by key frequency. No fit-sentence data; no confirmation set.
 
     <qlm venv python> -E -P -u v6/t2bound.py CKPT DIR N
+Prototype status: analysis or report; T2 diagnostic D5c: information against estimation; uses qlm-block::model.
 """
 import hashlib, json, math, os, sys, time
 

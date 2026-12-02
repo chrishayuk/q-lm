@@ -5,7 +5,9 @@ stopping); 3 alternating rounds, the round chosen on dev 0-999.
   B:  qb learned (68), lam_q in {1e-2, 1e-3, 1e-4, 1e-5}
   BC: M + qb learned (357), lam_M in {1e-2, 1e-3, 1e-4, 1e-5} at B's dev-chosen lam_q
 Reference: U (one penalised readout fit; refits change nothing under this rule). Select reported for reading
-only. Results: docs/tables/explore/attreg-1k.json (written after every configuration)."""
+only. Results: docs/tables/explore/attreg-1k.json (written after every configuration).
+Prototype status: experiment harness; regularised attention steps (L2 on M, qb) with the penalised readout; uses
+qlm-decode::linear."""
 import json, math, os, sys, time
 
 import numpy as np

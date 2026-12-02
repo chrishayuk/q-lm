@@ -6,7 +6,8 @@ Reports per-seed totals, seed range, and Q-LM minus the seed mean and minus each
 BLOCK-PARITY-001 story bootstrap (10,000 resamples, rng 0), overall and on retrieval-eligible tokens.
 The BLOCK-PARITY-001 counting rule (interval excludes 0, |size| >= 0.05, exceeds the seed range) is
 applied descriptively; nothing here is a qualified reading.
-Output: docs/tables/explore/tf-seed-compare.json."""
+Output: docs/tables/explore/tf-seed-compare.json.
+Prototype status: analysis or report; Q-LM arms against every transformer seed; no qlm engine use."""
 import json, os
 
 import numpy as np

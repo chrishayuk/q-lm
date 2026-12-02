@@ -15,6 +15,8 @@ Controls (dist4, randmass) select reads by position or at random (v5/s2.py's rul
 the same decoder. cur: the current-word feature only, with no reads (it isolates the reads'
 contribution from the extra current-word evidence). The relevance R and the counts P(y | a, b), P(y | a) are S2.0's
 (cross-fitted relevance, v5/s2.py).
+Prototype status: experiment harness; S2-joint: S2's relevance run as a working-graph content operation (lift 1 +
+R); uses qlm-graph.
 """
 import math, os, sys
 

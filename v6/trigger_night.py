@@ -26,7 +26,9 @@ gives the readout a direct, inspectable copy channel from story memory. Stopword
 Models: 10k K0 and H1@10 (v6/ctx10k.py features), 100k BCh40 (runs/day100k/BCh40-W.npy, BCh attention).
 Readings: paired story bootstrap (10,000 resamples, seed 0): overall; sentence index >= 2; tokens whose word occurred
 only in an earlier sentence (class b); names from an earlier sentence ("the" excluded); first sentences (must be 0).
-Usage: python3 v6/cache_night.py 10k|100k. Output: docs/tables/explore/trigger-night-<cell>.json."""
+Usage: python3 v6/cache_night.py 10k|100k. Output: docs/tables/explore/trigger-night-<cell>.json.
+Prototype status: mechanism prototype; story trigger model: PMI cross-sentence word associations on top of the cache
+-> not ported; parity: none."""
 import json, math, os, sys
 
 import numpy as np

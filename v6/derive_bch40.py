@@ -1,7 +1,9 @@
 """EXPLORATORY (overnight 2026-12-02, generation diagnostics): checkpoint BCh40 (the BCh attention with its penalised
 readout refitted on 40k sentences; runs/day100k/BCh40-W.npy, select 4.5517) as ckpt/day-100k-BCh40-pen, check the engine
 reproduces its per-token select bits (max gap < 1e-8), fit its temperature T* on dev 0-999 (W / T, v6/day_temp.py's
-method) and write ckpt/day-100k-BCh40-pen-T. Index entries in docs/tables/day100k-ckpts.json."""
+method) and write ckpt/day-100k-BCh40-pen-T. Index entries in docs/tables/day100k-ckpts.json.
+Prototype status: experiment harness; checkpoint derivation and engine verification; uses qlm-block::learn_attn,
+qlm-block::model, qlm-decode::linear."""
 import json, math, os, sys
 
 import numpy as np

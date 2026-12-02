@@ -9,6 +9,7 @@ that cannot be aligned is marked -1, not guessed. "<unk>" (an
 out-of-vocabulary word) matches 1 to 40 characters.
 
     .venv-gpt2/bin/python -I tools/story_ids.py PARQUET_DIR data-ts train.txt:train dev.txt:validation
+Prototype status: data preparation; recovers story boundaries for data-ts; no qlm engine use.
 """
 import glob, re, sys
 import pyarrow.parquet as pq

@@ -15,6 +15,8 @@ One cycle:
 Control: --shuffle SEED (v_j permuted across pairs before each refit).
 
     <qlm venv python> -E -P -u v6/t2.py DIR N --embed EMB.npz [--cycles 4] [--fit-sents 5000] [--shuffle SEED] [--qualify] [--confirm]
+Prototype status: mechanism prototype; T2 route learning from measured read utility (least-squares relevance refit)
+-> not ported (the engine provides slot_sweep/replay in qlm-block::trace); parity: none.
 """
 import math, os, sys, time
 

@@ -9,7 +9,9 @@ Each model with and without the same 2-parameter cache (content / stopword boost
 fitted on the protocol's dev 0-999 chunks for that model). Evaluated on the protocol's select chunk tokens
 (data-ts/story001/select-tokens.npz). Parity: S without cache must reproduce the saved per-token select dumps
 (data-ts/llama*-sel-100000-s*.tok.npy) on these tokens. Paired story-bootstrap contrasts against Q-LM BCh40 with and
-without the cache (runs/explore/cache-night-100k-BCh40.npy). Output: docs/tables/explore/tf-trigger-night.json."""
+without the cache (runs/explore/cache-night-100k-BCh40.npy). Output: docs/tables/explore/tf-trigger-night.json.
+Prototype status: comparator or judge (neural, evaluation only); story cache and triggers applied to the transformer
+references; uses qlm-block::model."""
 import collections, json, math, os, sys
 
 os.environ.setdefault("AMEND", "")

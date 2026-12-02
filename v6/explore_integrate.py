@@ -20,7 +20,9 @@ lets the readout use a smaller W_R for the same effect, so it sidesteps the read
 remove that route: g = exp(a) / mean over TRAINING positions of exp(a) (mean exactly 1 on training; the training
 constant is reused on dev and select), so only the selection BETWEEN positions is learned. Their selection
 includes round 0 (no gate, = N0).
-Results: docs/tables/explore/integrate-1k.json."""
+Results: docs/tables/explore/integrate-1k.json.
+Prototype status: mechanism prototype; read integration: normalised read, read norm, learned tanh gates G1/G2
+(archived negative result) -> not ported; parity: none."""
 import json, math, os, sys, time
 
 import numpy as np

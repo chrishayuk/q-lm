@@ -11,6 +11,8 @@ Words only at the boundaries:
    (background plus sparse overrides), into the signed decoder.
 
 Controls: ctl = "random" (random embeddings of the same shape), "nohist" (h = 0), "noread" (r = 0).
+Prototype status: mechanism prototype; E2c v0 block: decayed history state, read embeddings, k-means codebooks
+decoded by the signed decoder -> not ported (superseded by v6/fblock.py); parity: none.
 """
 import time
 

@@ -21,7 +21,10 @@ Family "transform" (contextual transformation of the current word by the read):
 Family "combo": arms named by '+' (e.g. H1+T1), from the blocks above.
 New blocks are centred and scaled (constants from the readout split) to the base inputs' mean column RMS.
 Prefix invariance is tested per family: features recomputed on truncated sentences must equal the full-sentence ones.
-Usage: python3 v6/ctx10k.py roles|transform|combo [arms...]. Results: docs/tables/explore/ctx10k-<family>.json."""
+Usage: python3 v6/ctx10k.py roles|transform|combo [arms...]. Results: docs/tables/explore/ctx10k-<family>.json.
+Prototype status: mechanism prototype; contextual inputs: roles H1 (occurrence), K2 (static), H2/K4 (read roles);
+T1/T1q/T2 interactions; T3/T3s random features (excluded, never run) -> H1, K2: qlm-block::role; the others are not
+ported; parity: reference for v6/derive_ctx.py, v6/derive_ctx100k.py."""
 import json, os, sys, time
 
 import numpy as np

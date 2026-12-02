@@ -6,6 +6,7 @@ yields at T0's matched slots (ranked, and replace-only). Shared checkpoint, nati
 training run; no confirmation set read.
 
     <qlm venv python> -E -P -u v6/t2pred.py CKPT DIR N [--fit-sents 5000] [--k 5]
+Prototype status: analysis or report; T2 diagnostic D5: what predicts useful routing; uses qlm-block::model.
 """
 import argparse, hashlib, json, math, os, sys, time
 

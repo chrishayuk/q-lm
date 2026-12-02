@@ -2,6 +2,8 @@
 mixtures of per-token predictions on the select split.
 
     python3 -I -u v6/structure001.py
+Prototype status: analysis or report; cross-fitted probability-space mixtures of per-token predictions (not ported);
+no qlm engine use.
 """
 import collections, json, math, os
 

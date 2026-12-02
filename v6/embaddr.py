@@ -7,6 +7,9 @@ fitted by weighted least squares to S2's cross-fitted relevance, the positive pa
 sentences, decoder counts on half A; weight = the pair's count), with 20% of pairs held out to
 report the fit. The read is still the addressed word, decoded by S2's counts; only *how nodes are
 found* changes. Addressing follows S2's rule: the top TOP earlier nodes with r > 0, alpha = r / (sum r + 1).
+Prototype status: mechanism prototype; bilinear feature-addressed relevance [e_a, 1]^T M [e_k, 1], fitted by
+weighted least squares -> bilinear addressing now in qlm-block::address (FBLOCK form); this fit is not ported;
+parity: none.
 """
 import math, os, sys
 

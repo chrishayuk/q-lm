@@ -19,7 +19,9 @@ read is the sentence-level read (S) unless stated ("+ST read": the protocol's cr
 Also reported: the HMM alone as a predictor (per-token bits of pred_t) under the three recursions.
 Bootstrap: paired over the 121 select stories, 95%, 10,000 resamples (seed 0).
     RAYON_NUM_THREADS=4 OMP_NUM_THREADS=2 nice -n 10 python3 v6/storyctx_hmm.py
-Output: docs/tables/explore/storyctx-hmm.json."""
+Output: docs/tables/explore/storyctx-hmm.json.
+Prototype status: mechanism prototype; HMM forward-state carry-over across sentence boundaries -> not ported
+(qlm-block::role restarts the filter at each sentence); parity: none."""
 import collections, json, math, os, sys, time
 
 import numpy as np
