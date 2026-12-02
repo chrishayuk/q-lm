@@ -12,11 +12,11 @@ import xdiag  # noqa: E402
 e, DATA = G["e"], G["DATA"]
 ys = DATA["sel"]["y"]
 POPS = xdiag.populations(e, 15000, ys)
-T = {"BCh": "runs/day100k/BCh.tok.npy", "BCh40": "runs/day100k/BCh40.tok.npy", "H1@10": "runs/explore/ctx100k-H1@10.tok.npy", "K2@10": "runs/explore/ctx100k-K2@10.tok.npy"}
+T = {"BCh": "runs/day100k/BCh.tok.npy", "BCh40": "runs/day100k/BCh40.tok.npy", "H1@10": "runs/explore/ctx100k-H1@10.tok.npy", "K2@10": "runs/explore/ctx100k-K2@10.tok.npy", "H1@3": "runs/explore/ctx100k-H1@3.tok.npy"}
 tok = {a: np.load(p) for a, p in T.items()}
 pos_t = np.concatenate([np.arange(len(s)) for s in e.sel])
 out = {"note": __doc__.split("\n")[0], "select": {a: float(v.mean()) for a, v in tok.items()}}
-for a, b in (("H1@10", "K2@10"), ("H1@10", "BCh"), ("K2@10", "BCh"), ("H1@10", "BCh40")):
+for a, b in (("H1@10", "K2@10"), ("H1@10", "BCh"), ("K2@10", "BCh"), ("H1@10", "BCh40"), ("H1@3", "BCh"), ("H1@3", "BCh40"), ("H1@3", "K2@10"), ("H1@3", "H1@10")):
     r = xdiag.report(e, tok[a], tok[b], POPS, ys)
     r["early_pos_le4"] = xdiag.sub_contrast(e, tok[a], tok[b], pos_t <= 4)
     r["late_pos_gt4"] = xdiag.sub_contrast(e, tok[a], tok[b], pos_t > 4)
