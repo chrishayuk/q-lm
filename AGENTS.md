@@ -77,6 +77,33 @@ Do not claim that Q-LM cannot be represented as a neural network: many statistic
 neural-network notation. The distinction is how the mechanisms are constructed, how knowledge is represented, and
 how parameters are learned.
 
+## Architecture and code placement (adopted 2026-12-02)
+
+Rust holds the machinery, model state holds what is learned, Python discovers and evaluates.
+Engine layout and rules: the engine repository's `README.md` and `AGENTS.md` (chrishayuk/qlm).
+Review and open naming issues: `docs/architecture/review-2026-12-02.md`.
+
+- **Engine (Rust):** qualified, general mechanisms only. Two tracks:
+  - the language model: `qlm-block`, `qlm-graph`, `qlm-train`, `qlm-decode`;
+  - computation: `qlm-alu` → `qlm-store` → `qlm-step` → `qlm-program` (what an acquired program
+    is) → `qlm-synth` (how programs are acquired).
+  - Shared: `qlm-format`, `qlm-metrics`. Avoid crate proliferation: modules first.
+- **Knowledge is data.** Never write an acquired algorithm, task or learned summary as code. Record
+  where any summary came from (supplied, inferred, formally verified).
+- **This repository:**
+  - experiments, generators, benchmarks and analysis;
+  - reference implementations of mechanisms (each docstring names the engine module it
+    prototypes, or that now implements it);
+  - the Z3 reference learner; Lean proofs;
+  - comparators (`transformer/`) and judges (`tools/`).
+  - Historical files are not moved: recorded commands must keep working.
+- **Porting:** port established mechanisms only. Qualify against the Python reference (parity),
+  then call the engine from new experiments rather than the Python copy.
+- **Tests:** every engine mechanism has tests of its contract, error cases and limits, plus parity
+  or property tests where a reference exists.
+- **Files and names:** small files (aim under ~500 lines). Names say what something does, and no
+  name means two things.
+
 ## Standing research rules
 
 - **Splits:** keep confirm5 sealed. Make choices on dev 0-999 only; select is for reading, and repeated

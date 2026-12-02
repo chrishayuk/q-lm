@@ -201,13 +201,28 @@ writes it with no dependencies.
 
 ### The native engine
 
-`qlm` (a separate repository, `chris-source/qlm`, not yet published) runs the working graph, lift counting and the HMM
-natively, with Python bindings.
-- The working graph is bit-identical to `v4/wgraph.py` (with `TIE = "node"`).
-- The HMM matches `v5/hmm.py` to 1e-12.
-- Parallel runs are 16 to 64 times faster.
+`qlm` (a separate repository, GitHub `chrishayuk/qlm`) runs Q-LM natively, with Python bindings.
+- **Language model:** the working graph (bit-identical to `v4/wgraph.py`), the HMM (matches
+  `v5/hmm.py` to 1e-12), and the embedding-native block (matches `v6/fblock.py` to 1e-12).
+- **Computation:** an exact machine (`qlm-alu`, `qlm-store`, `qlm-step`) and acquired programs as
+  data (`qlm-program`). The rules and programs acquired in `mid/` run on it with exact parity,
+  intermediate states included. Acquisition from examples (`qlm-synth`) is being ported.
 
 `v5/hmm_continue.py` trains the HMM with it.
+
+## Architecture and where code goes
+
+| layer | where | what |
+|---|---|---|
+| machinery: qualified mechanisms | the Rust engine (`qlm`) | language-model stages, statistical learning, the exact machine, program representation and acquisition |
+| knowledge: what a model learns | data: checkpoints (`ckpt/`, local), acquired programs, rule sets | loaded and stored, never written as code |
+| research layer | this repository | experiments, task generators and benchmarks, analysis, reference implementations of mechanisms not yet ported, the Z3 reference learner, Lean proofs (`mid/lean/`) |
+| comparators and judges | `transformer/`, `tools/` | neural baselines and external evaluation only; never on a Q-LM model path |
+
+A mechanism moves into the engine once it is established. It is qualified against the Python
+reference (parity tests), after which new experiments call the engine. Rules for agents:
+[AGENTS.md](AGENTS.md). Current review of crates and naming:
+[docs/architecture/review-2026-12-02.md](docs/architecture/review-2026-12-02.md).
 
 ## Direction
 
