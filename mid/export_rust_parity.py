@@ -13,6 +13,10 @@ Mapping (Python machine -> engine):
 - a rule's label is "<task>:<previous action>" (the Python control state), next label likewise;
 - a (task, control state) with no accepted rule, or a table cell never seen, has no rule:
   Python reports "no-rule" / "unseen-cell", the engine NoRule. Both are written as "norule".
+Intermediate-state parity: each problem also carries FNV-1a-64 (hex) of the register states after
+every executed action (HALT included), one line "v0,v1,...,v7\n" per action, in decimal. The engine
+rebuilds the same lines from its trace.
+
 Python's step budget (4 x teacher steps + 20) is exported per problem: a budget independent of the
 learner, fixed by the protocol of MID-COMPUTE-001, and counted the same way (HALT is a step).
 """
@@ -23,6 +27,14 @@ from compute_machine import NR, ONE, TASKS, TESTS, TRAIN, Z, make, teacher_steps
 from compute_rules import Rules  # noqa: E402
 
 REL = {"<": "<", "=": "=", ">": ">"}
+
+
+def fnv1a64(data: bytes) -> str:
+    h = 0xCBF29CE484222325
+    for b in data:
+        h ^= b
+        h = (h * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"
 
 
 def rule_lines(R):
@@ -58,7 +70,9 @@ def main():
                     ex = make(task, rng, lo, hi)
                     ts = teacher_steps(task, ex)
                     budget = 4 * ts + 20
-                    r = R.run(task, ex, budget)
+                    states = []
+                    r = R.run(task, ex, budget, on_step=lambda regs: states.append(",".join(map(str, regs)) + "\n"))
+                    digest = fnv1a64("".join(states).encode())
                     regs = list(ex["regs"]) + [0] * (NR - len(ex["regs"]))
                     regs[Z], regs[ONE] = 0, 1
                     if r["halted"]:
@@ -67,7 +81,7 @@ def main():
                         kind = {"no-rule": "norule", "unseen-cell": "norule", "budget": "budget", "arith": "arith"}[r["error"]]
                         expect = f"{kind} {r['steps']}"
                     lines.append(f"PROBLEM {seed} {task} {name.replace(' ', '_')} {k} {budget} {','.join(map(str, regs))} "
-                                 f"{','.join(map(str, ex['mem'])) or '-'} {expect}")
+                                 f"{','.join(map(str, ex['mem'])) or '-'} {digest} {len(states)} {expect}")
     open(sys.argv[1], "w").write("\n".join(lines) + "\n")
 
 

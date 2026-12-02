@@ -93,7 +93,9 @@ class Rules:
                 self.rules[(task, prev)] = (cond, table)
         return self
 
-    def run(self, task, ex, budget):
+    def run(self, task, ex, budget, on_step=None):
+        """on_step(registers) is called after every executed action, HALT included (observation
+        only: it cannot change the run)."""
         M = Machine(ex["regs"], ex["mem"]); prev = None
         for t in range(budget):
             rule = self.rules.get((task, prev))
@@ -105,11 +107,15 @@ class Rules:
                 return dict(ans=None, steps=t + 1, halted=False, error="unseen-cell")
             a = unkey(a)
             if a == HALT:
+                if on_step:
+                    on_step(list(M.r))
                 return dict(ans=M.r[0], steps=t + 1, halted=True)
             try:
                 M.step(a)
             except ArithmeticError:
                 return dict(ans=None, steps=t + 1, halted=False, error="arith")
+            if on_step:
+                on_step(list(M.r))
             prev = act_key(a)
         return dict(ans=M.r[0], steps=budget, halted=False, error="budget")
 
