@@ -1,0 +1,3639 @@
+{
+"argv": [
+"mid/compute003.py",
+"runs/mid/overnight/compute003-natural.json",
+"natural"
+],
+"learner_domain": "natural",
+"rows": [
+{
+"seed": 0,
+"task": "max",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.95,
+"ok": 0.95,
+"unseen-cell": 0.05
+},
+"len 20": {
+"exact": 0.775,
+"ok": 0.775,
+"unseen-cell": 0.225
+},
+"len 100": {
+"exact": 0.35,
+"unseen-cell": 0.65,
+"ok": 0.35
+}
+}
+},
+{
+"seed": 0,
+"task": "max",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "max",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "max",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "max",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "max",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_ge",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 0.45,
+"unseen-cell": 0.55
+},
+"len 20": {
+"exact": 0.55,
+"ok": 0.55,
+"unseen-cell": 0.45
+},
+"len 100": {
+"exact": 0.2,
+"ok": 0.2,
+"unseen-cell": 0.8
+}
+}
+},
+{
+"seed": 0,
+"task": "count_ge",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.2,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_ge",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_ge",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_ge",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_ge",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 59,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_gt",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 0.525,
+"unseen-cell": 0.475
+},
+"len 20": {
+"exact": 0.425,
+"unseen-cell": 0.575,
+"ok": 0.425
+},
+"len 100": {
+"exact": 0.175,
+"unseen-cell": 0.825,
+"ok": 0.175
+}
+}
+},
+{
+"seed": 0,
+"task": "count_gt",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.175,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_gt",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_gt",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_gt",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_gt",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_eq",
+"arm": "none",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.15,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_eq",
+"arm": "merge",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.15,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_eq",
+"arm": "active",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.15,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_eq",
+"arm": "verify",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.15,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_eq",
+"arm": "refine",
+"holes": 1,
+"stats": {
+"queries": 10,
+"refinement_candidates": 0,
+"falsified": true,
+"rejected": true
+},
+"tests": {
+"len 2-5": {
+"abstain": 1.0
+},
+"len 20": {
+"abstain": 1.0
+},
+"len 100": {
+"abstain": 1.0
+}
+}
+},
+{
+"seed": 0,
+"task": "count_eq",
+"arm": "random",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.15,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "max",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.875,
+"ok": 0.875,
+"unseen-cell": 0.125
+},
+"len 100": {
+"exact": 0.425,
+"unseen-cell": 0.575,
+"ok": 0.425
+}
+}
+},
+{
+"seed": 1,
+"task": "max",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "max",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "max",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "max",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "max",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_ge",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"unseen-cell": 0.475,
+"ok": 0.525
+},
+"len 20": {
+"exact": 0.375,
+"ok": 0.375,
+"unseen-cell": 0.625
+},
+"len 100": {
+"exact": 0.2,
+"unseen-cell": 0.8,
+"ok": 0.2
+}
+}
+},
+{
+"seed": 1,
+"task": "count_ge",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_ge",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_ge",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_ge",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_ge",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_gt",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.375,
+"unseen-cell": 0.625,
+"ok": 0.375
+},
+"len 20": {
+"exact": 0.425,
+"unseen-cell": 0.575,
+"ok": 0.425
+},
+"len 100": {
+"exact": 0.25,
+"ok": 0.25,
+"unseen-cell": 0.75
+}
+}
+},
+{
+"seed": 1,
+"task": "count_gt",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.375,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.25,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_gt",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_gt",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_gt",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_gt",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 15,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_eq",
+"arm": "none",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.3,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.3,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_eq",
+"arm": "merge",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.3,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.3,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_eq",
+"arm": "active",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.3,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.3,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_eq",
+"arm": "verify",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.3,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.3,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_eq",
+"arm": "refine",
+"holes": 1,
+"stats": {
+"queries": 10,
+"refinement_candidates": 0,
+"falsified": true,
+"rejected": true
+},
+"tests": {
+"len 2-5": {
+"abstain": 1.0
+},
+"len 20": {
+"abstain": 1.0
+},
+"len 100": {
+"abstain": 1.0
+}
+}
+},
+{
+"seed": 1,
+"task": "count_eq",
+"arm": "random",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.3,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.475,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.3,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "max",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.975,
+"ok": 0.975,
+"unseen-cell": 0.025
+},
+"len 20": {
+"exact": 0.825,
+"ok": 0.825,
+"unseen-cell": 0.175
+},
+"len 100": {
+"exact": 0.2,
+"ok": 0.2,
+"unseen-cell": 0.8
+}
+}
+},
+{
+"seed": 2,
+"task": "max",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "max",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "max",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "max",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "max",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_ge",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.425,
+"unseen-cell": 0.575,
+"ok": 0.425
+},
+"len 20": {
+"exact": 0.4,
+"unseen-cell": 0.6,
+"ok": 0.4
+},
+"len 100": {
+"exact": 0.125,
+"ok": 0.125,
+"unseen-cell": 0.875
+}
+}
+},
+{
+"seed": 2,
+"task": "count_ge",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.4,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.125,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_ge",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_ge",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_ge",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_ge",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 7,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_gt",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.5,
+"unseen-cell": 0.5,
+"ok": 0.5
+},
+"len 20": {
+"exact": 0.4,
+"ok": 0.4,
+"unseen-cell": 0.6
+},
+"len 100": {
+"exact": 0.175,
+"unseen-cell": 0.825,
+"ok": 0.175
+}
+}
+},
+{
+"seed": 2,
+"task": "count_gt",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.5,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.4,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.175,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_gt",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_gt",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_gt",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_gt",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_eq",
+"arm": "none",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.575,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_eq",
+"arm": "merge",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.575,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_eq",
+"arm": "active",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.575,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_eq",
+"arm": "verify",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.575,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_eq",
+"arm": "refine",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.575,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 2,
+"task": "count_eq",
+"arm": "random",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.575,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "max",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.95,
+"ok": 0.95,
+"unseen-cell": 0.05
+},
+"len 20": {
+"exact": 0.75,
+"unseen-cell": 0.25,
+"ok": 0.75
+},
+"len 100": {
+"exact": 0.525,
+"ok": 0.525,
+"unseen-cell": 0.475
+}
+}
+},
+{
+"seed": 3,
+"task": "max",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "max",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "max",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "max",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "max",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_ge",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 0.45,
+"unseen-cell": 0.55
+},
+"len 20": {
+"exact": 0.375,
+"ok": 0.375,
+"unseen-cell": 0.625
+},
+"len 100": {
+"exact": 0.25,
+"unseen-cell": 0.75,
+"ok": 0.25
+}
+}
+},
+{
+"seed": 3,
+"task": "count_ge",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.45,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.375,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.25,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_ge",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_ge",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_ge",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_ge",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 3,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_gt",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.425,
+"ok": 0.425,
+"unseen-cell": 0.575
+},
+"len 20": {
+"exact": 0.375,
+"ok": 0.375,
+"unseen-cell": 0.625
+},
+"len 100": {
+"exact": 0.15,
+"ok": 0.15,
+"unseen-cell": 0.85
+}
+}
+},
+{
+"seed": 3,
+"task": "count_gt",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.375,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.15,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_gt",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_gt",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_gt",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_gt",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 6,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_eq",
+"arm": "none",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_eq",
+"arm": "merge",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_eq",
+"arm": "active",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_eq",
+"arm": "verify",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_eq",
+"arm": "refine",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 3,
+"task": "count_eq",
+"arm": "random",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.55,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.075,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "max",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.95,
+"ok": 0.95,
+"unseen-cell": 0.05
+},
+"len 20": {
+"exact": 0.875,
+"ok": 0.875,
+"unseen-cell": 0.125
+},
+"len 100": {
+"exact": 0.325,
+"unseen-cell": 0.675,
+"ok": 0.325
+}
+}
+},
+{
+"seed": 4,
+"task": "max",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "max",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "max",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "max",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 10,
+"survivors": 4,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "max",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 0,
+"survivors": 4,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_ge",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.475,
+"ok": 0.475,
+"unseen-cell": 0.525
+},
+"len 20": {
+"exact": 0.375,
+"unseen-cell": 0.625,
+"ok": 0.375
+},
+"len 100": {
+"exact": 0.325,
+"unseen-cell": 0.675,
+"ok": 0.325
+}
+}
+},
+{
+"seed": 4,
+"task": "count_ge",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_ge",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_ge",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_ge",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_ge",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 22,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_gt",
+"arm": "none",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.4,
+"unseen-cell": 0.6,
+"ok": 0.4
+},
+"len 20": {
+"exact": 0.2,
+"unseen-cell": 0.8,
+"ok": 0.2
+},
+"len 100": {
+"exact": 0.175,
+"unseen-cell": 0.825,
+"ok": 0.175
+}
+}
+},
+{
+"seed": 4,
+"task": "count_gt",
+"arm": "merge",
+"holes": 2,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.4,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.2,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.175,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_gt",
+"arm": "active",
+"holes": 2,
+"stats": {
+"queries": 1,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_gt",
+"arm": "verify",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_gt",
+"arm": "refine",
+"holes": 2,
+"stats": {
+"queries": 11,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_gt",
+"arm": "random",
+"holes": 2,
+"stats": {
+"queries": 6,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 20": {
+"exact": 1.0,
+"ok": 1.0
+},
+"len 100": {
+"exact": 1.0,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_eq",
+"arm": "none",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.1,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_eq",
+"arm": "merge",
+"holes": 1,
+"stats": {},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.1,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_eq",
+"arm": "active",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.1,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_eq",
+"arm": "verify",
+"holes": 1,
+"stats": {
+"queries": 10,
+"falsified": true,
+"rejected": true
+},
+"tests": {
+"len 2-5": {
+"abstain": 1.0
+},
+"len 20": {
+"abstain": 1.0
+},
+"len 100": {
+"abstain": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_eq",
+"arm": "refine",
+"holes": 1,
+"stats": {
+"queries": 10,
+"survivors": 2,
+"falsified": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.1,
+"ok": 1.0
+}
+}
+},
+{
+"seed": 4,
+"task": "count_eq",
+"arm": "random",
+"holes": 1,
+"stats": {
+"queries": 0,
+"survivors": 2,
+"rejected": false
+},
+"tests": {
+"len 2-5": {
+"exact": 0.525,
+"ok": 1.0
+},
+"len 20": {
+"exact": 0.425,
+"ok": 1.0
+},
+"len 100": {
+"exact": 0.1,
+"ok": 1.0
+}
+}
+}
+],
+"rules": {
+"max:0": [
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_ge:0": [
+{
+"task": "count_ge",
+"prev": "ADD|0|0|7",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": "ADD|1|1|7",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_ge] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_ge",
+"prev": "LOAD|3|1|0",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [count_ge] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_ge] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_ge] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_gt:0": [
+{
+"task": "count_gt",
+"prev": "ADD|0|0|7",
+"held": "11/11",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": "ADD|1|1|7",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_gt] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_gt",
+"prev": "LOAD|3|1|0",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_gt] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_gt] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_gt] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_eq:0": [
+{
+"task": "count_eq",
+"prev": "ADD|1|1|7",
+"held": "11/11",
+"accepted": true,
+"text": [
+"  [count_eq] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_eq] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_eq",
+"prev": "LOAD|3|1|0",
+"held": "11/11",
+"accepted": true,
+"text": [
+"  [count_eq] after LOAD|3|1|0: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_eq",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_eq] after start: if always: R3 := M[R1]"
+]
+}
+],
+"max:1": [
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"held": "8/8",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_ge:1": [
+{
+"task": "count_ge",
+"prev": "ADD|0|0|7",
+"held": "5/5",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": "ADD|1|1|7",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_ge] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_ge",
+"prev": "LOAD|3|1|0",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [count_ge] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_ge] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_ge] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_gt:1": [
+{
+"task": "count_gt",
+"prev": "ADD|0|0|7",
+"held": "10/10",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": "ADD|1|1|7",
+"held": "16/16",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_gt] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_gt",
+"prev": "LOAD|3|1|0",
+"held": "16/16",
+"accepted": true,
+"text": [
+"  [count_gt] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_gt] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_gt] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_eq:1": [
+{
+"task": "count_eq",
+"prev": "ADD|1|1|7",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_eq] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_eq] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_eq",
+"prev": "LOAD|3|1|0",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_eq] after LOAD|3|1|0: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_eq",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_eq] after start: if always: R3 := M[R1]"
+]
+}
+],
+"max:2": [
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_ge:2": [
+{
+"task": "count_ge",
+"prev": "ADD|0|0|7",
+"held": "11/11",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": "ADD|1|1|7",
+"held": "16/16",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_ge] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_ge",
+"prev": "LOAD|3|1|0",
+"held": "16/16",
+"accepted": true,
+"text": [
+"  [count_ge] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_ge] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_ge] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_gt:2": [
+{
+"task": "count_gt",
+"prev": "ADD|0|0|7",
+"held": "5/5",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": "ADD|1|1|7",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_gt] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_gt",
+"prev": "LOAD|3|1|0",
+"held": "12/12",
+"accepted": true,
+"text": [
+"  [count_gt] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_gt] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_gt] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_eq:2": [
+{
+"task": "count_eq",
+"prev": "ADD|1|1|7",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [count_eq] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_eq] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_eq",
+"prev": "LOAD|3|1|0",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [count_eq] after LOAD|3|1|0: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_eq",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_eq] after start: if always: R3 := M[R1]"
+]
+}
+],
+"max:3": [
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"held": "9/9",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_ge:3": [
+{
+"task": "count_ge",
+"prev": "ADD|0|0|7",
+"held": "2/2",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": "ADD|1|1|7",
+"held": "11/11",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_ge] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_ge",
+"prev": "LOAD|3|1|0",
+"held": "11/11",
+"accepted": true,
+"text": [
+"  [count_ge] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_ge] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_ge] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_gt:3": [
+{
+"task": "count_gt",
+"prev": "ADD|0|0|7",
+"held": "6/6",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": "ADD|1|1|7",
+"held": "19/19",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_gt] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_gt",
+"prev": "LOAD|3|1|0",
+"held": "19/19",
+"accepted": true,
+"text": [
+"  [count_gt] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_gt] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_gt] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_eq:3": [
+{
+"task": "count_eq",
+"prev": "ADD|1|1|7",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [count_eq] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_eq] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_eq",
+"prev": "LOAD|3|1|0",
+"held": "13/13",
+"accepted": true,
+"text": [
+"  [count_eq] after LOAD|3|1|0: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_eq",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_eq] after start: if always: R3 := M[R1]"
+]
+}
+],
+"max:4": [
+{
+"task": "max",
+"prev": "ADD|0|3|6",
+"held": "7/7",
+"accepted": true,
+"text": [
+"  [max] after ADD|0|3|6: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": "ADD|1|1|7",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [max] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "max",
+"prev": "LOAD|3|1|0",
+"held": "15/15",
+"accepted": true,
+"text": [
+"  [max] after LOAD|3|1|0: if R0 < R3: R0 := ADD(R3, 0)",
+"  [max] after LOAD|3|1|0: if R0 > R3: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "max",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [max] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_ge:4": [
+{
+"task": "count_ge",
+"prev": "ADD|0|0|7",
+"held": "9/9",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": "ADD|1|1|7",
+"held": "17/17",
+"accepted": true,
+"text": [
+"  [count_ge] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_ge] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_ge",
+"prev": "LOAD|3|1|0",
+"held": "17/17",
+"accepted": true,
+"text": [
+"  [count_ge] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_ge] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_ge",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_ge] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_gt:4": [
+{
+"task": "count_gt",
+"prev": "ADD|0|0|7",
+"held": "5/5",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|0|0|7: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": "ADD|1|1|7",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_gt] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_gt] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_gt",
+"prev": "LOAD|3|1|0",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_gt] after LOAD|3|1|0: if R3 < R4: R1 := ADD(R1, 1)",
+"  [count_gt] after LOAD|3|1|0: if R3 > R4: R0 := ADD(R0, 1)"
+]
+},
+{
+"task": "count_gt",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_gt] after start: if always: R3 := M[R1]"
+]
+}
+],
+"count_eq:4": [
+{
+"task": "count_eq",
+"prev": "ADD|1|1|7",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_eq] after ADD|1|1|7: if R1 < R2: R3 := M[R1]",
+"  [count_eq] after ADD|1|1|7: if R1 = R2: HALT"
+]
+},
+{
+"task": "count_eq",
+"prev": "LOAD|3|1|0",
+"held": "14/14",
+"accepted": true,
+"text": [
+"  [count_eq] after LOAD|3|1|0: if always: R1 := ADD(R1, 1)"
+]
+},
+{
+"task": "count_eq",
+"prev": null,
+"held": "4/4",
+"accepted": true,
+"text": [
+"  [count_eq] after start: if always: R3 := M[R1]"
+]
+}
+]
+}
+}
