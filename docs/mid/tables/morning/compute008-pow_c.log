@@ -1,0 +1,9 @@
+{'compose': ['n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1', 'n1: R0 := ADD(R0, R2); then R1<0: n0; =: HALT; >: n0'], 'control': ['n0: R2 := ADD(1, R2); then R1<0: n1; =: HALT; >: n1', 'n1: R0 := ADD(R0, R2); then R1<R2: n1; =: HALT; >: n0']}
+   [pow_c k=3 ex=4] sat 2.2s
+   [pow_c k=3 ex=5] sat 4.4s
+   [pow_c k=3 ex=6] unsat 11.9s
+   [pow_c k=4 ex=6] sat 13.7s
+   [pow_c k=4 ex=7] unknown 600.7s
+   [pow_c k=5 ex=7] unknown 602.5s
+   [pow_c k=6 ex=7] unknown 602.0s
+pow_c 0 compose UNSOLVED None None solver 1837.5s

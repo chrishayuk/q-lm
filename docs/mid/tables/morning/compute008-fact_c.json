@@ -1,0 +1,64 @@
+{
+"argv": [
+"mid/compute008.py",
+"docs/mid/tables/overnight/c004-mul_by_add.json",
+"docs/mid/tables/overnight/compute007b.json",
+"runs/mid/compute008-fact_c.json"
+],
+"libraries": {
+"compose": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n0; =: HALT; >: n0"
+],
+"control": [
+"n0: R2 := ADD(1, R2); then R1<0: n1; =: HALT; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<R2: n1; =: HALT; >: n0"
+]
+},
+"rows": [
+{
+"solved": false,
+"log": [
+{
+"round": 0,
+"k": 3,
+"examples": 4,
+"status": "unsat",
+"secs": 8.47
+},
+{
+"round": 0,
+"k": 4,
+"examples": 4,
+"status": "sat",
+"secs": 98.14
+},
+{
+"round": 1,
+"k": 4,
+"examples": 5,
+"status": "unknown",
+"secs": 600.83
+},
+{
+"round": 1,
+"k": 5,
+"examples": 5,
+"status": "unknown",
+"secs": 604.25
+},
+{
+"round": 1,
+"k": 6,
+"examples": 5,
+"status": "unknown",
+"secs": 602.34
+}
+],
+"solver_secs": 1914.0,
+"task": "fact_c",
+"seed": 0,
+"arm": "compose"
+}
+]
+}

@@ -78,3 +78,24 @@ embeddings only.
   traces; counterfactual robustness.
 - **Overnight 2026-12-02, 00:58Z to 05:58Z:** [overnight-2026-12-02.md](overnight-2026-12-02.md),
   covering compute-003 to compute-007 and the Lean proof.
+
+### 2026-12-02 morning (esoteric-35, 90 min): [morning-2026-12-02.md](morning-2026-12-02.md)
+
+- **ENGINE-PARITY-002.** All 29 I/O-acquired programs run unchanged on the Rust engine: 1,640
+  problems, 597,329 intermediate states identical, `verify_run` accepts every run (branch
+  `engine/parity-002`).
+- **Formal verification.**
+  - Acquired programs are transcribed into Lean automatically (generic semantics plus 580 guards
+    against the Python executor).
+  - 7 of 8 MID-COMPUTE-004 programs are proved correct, plus triangular numbers: multiplication,
+    list sum, list maximum, pointer chasing, GCD, a + b + 1, 2a − b. Not `expr`.
+  - The GCD proof's fuel bound explains its reported budget exhaustion.
+- **MID-COMPUTE-008** (composition by splicing an acquired graph): factorial and power unsolved.
+  They are representable, and the bottleneck is encoding long executions.
+
+| capability (MID-COMPUTE) | status |
+|---|---|
+| native execution of I/O-acquired programs | demonstrated (exact parity, all intermediate states) |
+| formal verification of acquired programs | 8 programs proved over generated definitions; 1 not |
+| hierarchical acquisition by composition | open: representable, not found by the current search |
+| abstraction selection | open (racing analysed post hoc only) |

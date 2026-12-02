@@ -1,0 +1,78 @@
+{
+"argv": [
+"mid/compute008.py",
+"docs/mid/tables/overnight/c004-mul_by_add.json",
+"docs/mid/tables/overnight/compute007b.json",
+"runs/mid/compute008-pow_c.json"
+],
+"libraries": {
+"compose": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n0; =: HALT; >: n0"
+],
+"control": [
+"n0: R2 := ADD(1, R2); then R1<0: n1; =: HALT; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<R2: n1; =: HALT; >: n0"
+]
+},
+"rows": [
+{
+"solved": false,
+"log": [
+{
+"round": 0,
+"k": 3,
+"examples": 4,
+"status": "sat",
+"secs": 2.23
+},
+{
+"round": 1,
+"k": 3,
+"examples": 5,
+"status": "sat",
+"secs": 4.41
+},
+{
+"round": 2,
+"k": 3,
+"examples": 6,
+"status": "unsat",
+"secs": 11.93
+},
+{
+"round": 2,
+"k": 4,
+"examples": 6,
+"status": "sat",
+"secs": 13.73
+},
+{
+"round": 3,
+"k": 4,
+"examples": 7,
+"status": "unknown",
+"secs": 600.69
+},
+{
+"round": 3,
+"k": 5,
+"examples": 7,
+"status": "unknown",
+"secs": 602.5
+},
+{
+"round": 3,
+"k": 6,
+"examples": 7,
+"status": "unknown",
+"secs": 602.04
+}
+],
+"solver_secs": 1837.5,
+"task": "pow_c",
+"seed": 0,
+"arm": "compose"
+}
+]
+}
