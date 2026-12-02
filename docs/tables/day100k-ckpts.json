@@ -35,5 +35,22 @@
   "select": 4.646606925542215,
   "engine_select": 4.64660692554221,
   "source": "ckpt/fblock-F1-100k-att-learnBC"
+ },
+ "ckpt/day-100k-BCh40-pen": {
+  "arm": "BCh40",
+  "select": 4.551671543320948,
+  "engine_select": 4.551671543320957,
+  "max_token_gap": 4.218916882514634e-13,
+  "source": "ckpt/fblock-F1-100k-att-learnBC"
+ },
+ "ckpt/day-100k-BCh40-pen-T": {
+  "arm": "BCh40 / T* 0.9554",
+  "select": 4.540922521627436,
+  "engine_select": 4.540922521627437,
+  "max_token_gap": 4.407932352457067e-13,
+  "source": "ckpt/fblock-F1-100k-att-learnBC",
+  "T_star": 0.9554303767760702,
+  "dev_T1": 4.639729908165138,
+  "dev_Tstar": 4.6314540806112845
  }
 }

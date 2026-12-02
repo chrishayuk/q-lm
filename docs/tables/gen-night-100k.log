@@ -1,0 +1,44 @@
+2026-12-02T01:04:34Z gen BCh40-T1 (ckpt/day-100k-BCh40-pen): 22s
+2026-12-02T01:04:55Z gen BCh40-Tc (ckpt/day-100k-BCh40-pen-T): 21s
+2026-12-02T01:05:31Z gen TF-ATT-1-Tc-s1 (llama-L1-nomlp-H1-sel-100000-s1, T 0.9777): 26s on mps
+2026-12-02T01:05:52Z gen TF-ATT-1-Tc-s2 (llama-L1-nomlp-H1-sel-100000-s2, T 0.9739): 21s on mps
+2026-12-02T01:06:14Z gen TF-ATT-1-Tc-s3 (llama-L1-nomlp-H1-sel-100000-s3, T 0.9643): 22s on mps
+2026-12-02T01:06:37Z gen TF-ATT-4-Tc-s1 (llama-L1-nomlp-sel-100000-s1, T 0.9804): 23s on mps
+2026-12-02T01:07:01Z gen TF-ATT-4-Tc-s2 (llama-L1-nomlp-sel-100000-s2, T 0.9728): 24s on mps
+2026-12-02T01:07:25Z gen TF-ATT-4-Tc-s3 (llama-L1-nomlp-sel-100000-s3, T 0.9705): 24s on mps
+2026-12-02T01:07:54Z BCh40-T1: J1 6.645; J2 9.164; distinct-2 0.727; mean length 9.86; repeats a bigram 0.030
+2026-12-02T01:08:10Z BCh40-Tc: J1 6.203; J2 8.724; distinct-2 0.709; mean length 9.15; repeats a bigram 0.033
+2026-12-02T01:08:28Z BC-T1: J1 6.090; J2 8.691; distinct-2 0.727; mean length 9.44; repeats a bigram 0.025
+2026-12-02T01:08:45Z BC-Tc: J1 6.434; J2 8.950; distinct-2 0.732; mean length 10.54; repeats a bigram 0.028
+2026-12-02T01:09:03Z BCpen-Tc: J1 6.405; J2 8.944; distinct-2 0.717; mean length 9.28; repeats a bigram 0.035
+2026-12-02T01:09:20Z TF-ATT-1-T1-s1: J1 5.904; J2 8.709; distinct-2 0.699; mean length 10.12; repeats a bigram 0.035
+2026-12-02T01:09:38Z TF-ATT-1-T1-s2: J1 6.135; J2 8.954; distinct-2 0.714; mean length 9.87; repeats a bigram 0.015
+2026-12-02T01:09:54Z TF-ATT-1-T1-s3: J1 6.030; J2 8.890; distinct-2 0.734; mean length 9.71; repeats a bigram 0.022
+2026-12-02T01:10:10Z TF-ATT-4-T1-s1: J1 5.238; J2 8.368; distinct-2 0.719; mean length 9.86; repeats a bigram 0.025
+2026-12-02T01:10:26Z TF-ATT-4-T1-s2: J1 5.333; J2 8.362; distinct-2 0.708; mean length 10.29; repeats a bigram 0.028
+2026-12-02T01:10:39Z TF-ATT-4-T1-s3: J1 5.345; J2 8.465; distinct-2 0.713; mean length 9.68; repeats a bigram 0.022
+2026-12-02T01:11:45Z TF-ATT-1-Tc-s1: J1 5.790; J2 8.677; distinct-2 0.697; mean length 10.04; repeats a bigram 0.033
+2026-12-02T01:12:00Z TF-ATT-1-Tc-s2: J1 5.785; J2 8.687; distinct-2 0.686; mean length 9.76; repeats a bigram 0.013
+2026-12-02T01:13:49Z TF-ATT-1-Tc-s3: J1 5.673; J2 8.632; distinct-2 0.707; mean length 9.40; repeats a bigram 0.025
+2026-12-02T01:16:21Z TF-ATT-4-Tc-s1: J1 5.044; J2 8.182; distinct-2 0.702; mean length 9.65; repeats a bigram 0.028
+2026-12-02T01:16:33Z TF-ATT-4-Tc-s2: J1 5.226; J2 8.286; distinct-2 0.694; mean length 9.97; repeats a bigram 0.025
+2026-12-02T01:16:45Z TF-ATT-4-Tc-s3: J1 5.093; J2 8.159; distinct-2 0.692; mean length 9.76; repeats a bigram 0.030
+2026-12-02T01:16:45Z BCh40-Tc - BC-Tc (J1): -0.2309 [-0.4492, -0.0179]
+2026-12-02T01:16:45Z BCh40-T1 - BC-T1 (J1): +0.5547 [+0.3172, +0.7906]
+2026-12-02T01:16:45Z BCh40-Tc - BCh40-T1 (J1): -0.4418 [-0.6601, -0.2299]
+2026-12-02T01:16:45Z BCh40-Tc - TF-ATT-1-Tc (J1): +0.4524 [+0.2675, +0.6376]
+2026-12-02T01:16:45Z BCh40-Tc - TF-ATT-4-Tc (J1): +1.0808 [+0.8827, +1.2804]
+2026-12-02T01:16:45Z BC-Tc - TF-ATT-1-Tc (J1): +0.6833 [+0.4591, +0.9096]
+2026-12-02T01:16:45Z TF-ATT-1-Tc - TF-ATT-1-T1 (J1): -0.2718 [-0.3446, -0.1999]
+2026-12-02T01:16:45Z TF-ATT-4-Tc - TF-ATT-4-T1 (J1): -0.1830 [-0.2693, -0.0912]
+2026-12-02T01:16:45Z BCh40-T1 - TF-ATT-1-T1 (J1): +0.6224 [+0.4267, +0.8142]
+2026-12-02T01:16:45Z BCh40-Tc - BC-Tc (J2): -0.2256 [-0.4193, -0.0389]
+2026-12-02T01:16:45Z BCh40-T1 - BC-T1 (J2): +0.4735 [+0.2739, +0.6719]
+2026-12-02T01:16:45Z BCh40-Tc - BCh40-T1 (J2): -0.4401 [-0.6399, -0.2428]
+2026-12-02T01:16:45Z BCh40-Tc - TF-ATT-1-Tc (J2): +0.0584 [-0.1192, +0.2390]
+2026-12-02T01:16:45Z BCh40-Tc - TF-ATT-4-Tc (J2): +0.5147 [+0.3144, +0.7132]
+2026-12-02T01:16:45Z BC-Tc - TF-ATT-1-Tc (J2): +0.2840 [+0.1120, +0.4545]
+2026-12-02T01:16:45Z TF-ATT-1-Tc - TF-ATT-1-T1 (J2): -0.1836 [-0.2482, -0.1193]
+2026-12-02T01:16:45Z TF-ATT-4-Tc - TF-ATT-4-T1 (J2): -0.1877 [-0.2598, -0.1148]
+2026-12-02T01:16:45Z BCh40-T1 - TF-ATT-1-T1 (J2): +0.3150 [+0.1317, +0.5024]
+2026-12-02T01:16:45Z done

@@ -12,11 +12,11 @@ e, DATA = G["e"], G["DATA"]
 ys = DATA["sel"]["y"]
 POPS = xdiag.populations(e, 10000, ys)
 T = {"K0": "runs/explore/role10k-K0.tok.npy", "CA": "runs/explore/ctx-addr10k-CA.tok.npy"}
-T |= {a: f"runs/explore/ctx10k-{a}.tok.npy" for a in ("H1", "H1s", "T1", "T1q")}
+T |= {a: f"runs/explore/ctx10k-{a}.tok.npy" for a in ("H1", "H1s", "T1", "T1q", "K2", "HD") if os.path.exists(f"runs/explore/ctx10k-{a}.tok.npy")}
 tok = {a: np.load(p) for a, p in T.items()}
 pos_t = np.concatenate([np.arange(len(s)) for s in e.sel])
 out = {"note": __doc__.split("\n")[0], "select": {a: float(v.mean()) for a, v in tok.items()}}
-for a, b in (("H1", "H1s"), ("H1s", "K0"), ("H1", "K0"), ("T1", "T1q"), ("T1", "K0"), ("T1q", "K0"), ("CA", "K0")):
+for a, b in (("H1", "H1s"), ("H1s", "K0"), ("H1", "K0"), ("T1", "T1q"), ("T1", "K0"), ("T1q", "K0"), ("CA", "K0"), ("H1", "K2"), ("K2", "K0"), ("H1s", "K2"), ("HD", "K0")):
     r = xdiag.report(e, tok[a], tok[b], POPS, ys)
     r["early_pos_le4"] = xdiag.sub_contrast(e, tok[a], tok[b], pos_t <= 4)
     r["late_pos_gt4"] = xdiag.sub_contrast(e, tok[a], tok[b], pos_t > 4)

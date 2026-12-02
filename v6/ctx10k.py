@@ -185,7 +185,10 @@ for arm in ARMS:
     X = {k: np.ascontiguousarray(np.hstack([XB[k]] + [BLK[k][b] for b in bl])) for k in C}
     F0, F = XB["ro"].shape[1], X["ro"].shape[1]
     LR = np.concatenate([np.full(F0, 1e-6)] + [np.full(BLK["ro"][b].shape[1], 1e-6 * m) for b, m in zip(bl, ml)])
-    if bl == ["H1"] and os.path.exists("runs/explore/ctx10k-H1-W.npy"):  # same features as H1: start from its solution
+    if arm in res["arms"] and os.path.exists(f"runs/explore/ctx10k-{arm}-W.npy"):  # resume an incomplete fit from its last iterate
+        W0 = np.load(f"runs/explore/ctx10k-{arm}-W.npy")
+        res["arms"][arm]["resumed_from_partial"] = res["arms"][arm].get("iterations")
+    elif bl == ["H1"] and os.path.exists("runs/explore/ctx10k-H1-W.npy"):  # same features as H1: start from its solution
         W0 = np.load("runs/explore/ctx10k-H1-W.npy")
     else:
         W0 = np.vstack([W_base[:F0], np.zeros((F - F0, V1)), W_base[F0:]])

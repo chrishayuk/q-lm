@@ -1,0 +1,29 @@
+2026-12-02T01:27:52Z BCh40-reset: 82 stories
+2026-12-02T01:29:12Z BCh40-carry: 82 stories
+2026-12-02T01:29:47Z TF-ATT-1-S-reset-s1: 82 stories
+2026-12-02T01:30:20Z TF-ATT-1-S-carry-s1: 82 stories
+2026-12-02T01:31:04Z TF-ATT-1-ST-s1: 82 stories
+2026-12-02T01:31:30Z TF-ATT-1-S-reset-s2: 82 stories
+2026-12-02T01:32:09Z TF-ATT-1-S-carry-s2: 82 stories
+2026-12-02T01:32:42Z TF-ATT-1-ST-s2: 82 stories
+2026-12-02T01:33:05Z TF-ATT-1-S-reset-s3: 82 stories
+2026-12-02T01:33:26Z TF-ATT-1-S-carry-s3: 82 stories
+2026-12-02T01:34:04Z TF-ATT-1-ST-s3: 82 stories
+2026-12-02T01:34:33Z TF-ATT-4-S-reset-s1: 82 stories
+2026-12-02T01:35:11Z TF-ATT-4-S-carry-s1: 82 stories
+2026-12-02T01:35:50Z TF-ATT-4-ST-s1: 82 stories
+2026-12-02T01:36:17Z TF-ATT-4-S-reset-s2: 82 stories
+2026-12-02T01:36:44Z TF-ATT-4-S-carry-s2: 82 stories
+2026-12-02T01:37:19Z TF-ATT-4-ST-s2: 82 stories
+2026-12-02T01:37:44Z TF-ATT-4-S-reset-s3: 82 stories
+2026-12-02T01:38:08Z TF-ATT-4-S-carry-s3: 82 stories
+2026-12-02T01:38:47Z TF-ATT-4-ST-s3: 82 stories
+2026-12-02T01:39:38Z BCh40-reset: {"stories": 82, "stories_with_named_protagonist": 64, "name_persistence": 0.023, "introduces_other_name": 0.578, "mentions_pronoun": 0.476, "distinct_2": 0.982, "J1_bits_per_token": 6.183, "name_persistence_ci95": [0.0078125, 0.04296875]}
+2026-12-02T01:39:39Z BCh40-carry: {"stories": 82, "stories_with_named_protagonist": 64, "name_persistence": 0.0, "introduces_other_name": 0.004, "mentions_pronoun": 0.003, "distinct_2": 0.024, "J1_bits_per_token": 13.366, "name_persistence_ci95": [0.0, 0.0]}
+2026-12-02T01:39:42Z TF-ATT-1-S-reset: {"stories": 246, "stories_with_named_protagonist": 192, "name_persistence": 0.026, "introduces_other_name": 0.585, "mentions_pronoun": 0.556, "distinct_2": 0.982, "J1_bits_per_token": 5.92, "name_persistence_ci95": [0.015625, 0.037760416666666664]}
+2026-12-02T01:39:45Z TF-ATT-1-S-carry: {"stories": 246, "stories_with_named_protagonist": 192, "name_persistence": 0.03, "introduces_other_name": 0.492, "mentions_pronoun": 0.421, "distinct_2": 0.927, "J1_bits_per_token": 7.356, "name_persistence_ci95": [0.018229166666666668, 0.04296875]}
+2026-12-02T01:39:48Z TF-ATT-1-ST: {"stories": 246, "stories_with_named_protagonist": 192, "name_persistence": 0.156, "introduces_other_name": 0.491, "mentions_pronoun": 0.588, "distinct_2": 0.973, "J1_bits_per_token": 6.88, "name_persistence_ci95": [0.13151041666666666, 0.18359375]}
+2026-12-02T01:39:52Z TF-ATT-4-S-reset: {"stories": 246, "stories_with_named_protagonist": 192, "name_persistence": 0.025, "introduces_other_name": 0.581, "mentions_pronoun": 0.513, "distinct_2": 0.98, "J1_bits_per_token": 5.292, "name_persistence_ci95": [0.014322916666666666, 0.036458333333333336]}
+2026-12-02T01:39:55Z TF-ATT-4-S-carry: {"stories": 246, "stories_with_named_protagonist": 192, "name_persistence": 0.035, "introduces_other_name": 0.52, "mentions_pronoun": 0.31, "distinct_2": 0.95, "J1_bits_per_token": 6.774, "name_persistence_ci95": [0.022135416666666668, 0.048177083333333336]}
+2026-12-02T01:39:59Z TF-ATT-4-ST: {"stories": 246, "stories_with_named_protagonist": 192, "name_persistence": 0.154, "introduces_other_name": 0.495, "mentions_pronoun": 0.578, "distinct_2": 0.969, "J1_bits_per_token": 6.009, "name_persistence_ci95": [0.12890625, 0.1796875]}
+2026-12-02T01:39:59Z done

@@ -1,0 +1,166 @@
+"""EXPLORATORY (overnight 2026-12-02, QLM-GENERATION-DIAGNOSTIC, stories): can the models tell a multi-sentence story?
+Prompts: the first sentence of each of STORY-CONTEXT-001's 82 dev stories (data-ts/story001/prompts.tsv; dev 0-999).
+Each model writes 4 more sentences, one sample per story (seed 7000 + story).
+  Q-LM BCh40 (100k; ckpt/day-100k-BCh40-pen-T, dev T*), through the engine CLI:
+    reset   every new sentence starts afresh (an empty prompt): what a sentence-level model does by construction
+    carry   the story so far is the prompt (sentences joined as text; the CLI cannot express the END token inside a
+            prompt, so sentence boundaries are only the '.'): OUT OF DISTRIBUTION for a sentence-trained model
+  TF-ATT-1 / TF-ATT-4 sentence-trained (S, 100k, seeds 1-3, dev T*): reset, and carry in the ST format
+  TF-ATT-1 / TF-ATT-4 story-trained (ST, STORY-CONTEXT-001's llama-L1-nomlp{-H1}-story-b5-st5891-sel-100000-s1..3, T = 1)
+    in their own format ([START] before each sentence, END closes a sentence): the in-distribution story reference.
+Measures (fixed lexicons from data-ts/story001/lexicons.json; measurement only): if the first sentence names a lexicon
+name, the share of generated sentences that mention it (name persistence) and that introduce a different lexicon name;
+the share mentioning a pronoun; distinct-2 over the story; J1 bits per token of each generated sentence (the sentence
+judge; sentence quality only). Raw stories and a blind set (key separate). No hand-coded story rules in any model.
+Output: docs/stories/story-night/ and docs/tables/story-gen-night.json."""
+import json, os, random, subprocess, sys
+
+os.environ.setdefault("AMEND", "")
+sys.modules["torchvision"] = None
+sys.argv = [sys.argv[0]]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen001 as g  # noqa: E402
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
+
+OUT = "docs/stories/story-night"
+os.makedirs(OUT, exist_ok=True)
+g.LOG = "docs/tables/story-gen-night.log"
+dev = g.read(f"{g.DIR}/dev.txt")
+rows = [l.split("\t") for l in open("data-ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
+FIRST = [dev[int(r[1])] for r in rows]
+LEX = json.load(open("data-ts/story001/lexicons.json"))
+NAMES, PRON = set(LEX["names"]), set(LEX["pronouns"]["female"]) | set(LEX["pronouns"]["male"])
+TT = json.load(open("docs/tables/explore/tf-temp.json"))["arms"]
+NS, CAP = 4, 40
+
+
+def qlm_sentence(ck, prompt, seed):
+    args = [g.QLM, "block", "generate", ck, "--samples", "1", "--seed", str(seed), "--max", str(len(prompt) + CAP)]
+    if prompt:
+        args += ["--prompt", " ".join(prompt)]
+    toks = subprocess.run(args, capture_output=True, text=True, check=True).stdout.split()
+    assert toks[:len(prompt)] == prompt
+    return toks[len(prompt):]
+
+
+def qlm_story(ck, first, seed, carry):
+    story = [first]
+    for k in range(NS):
+        prompt = [w for s in story for w in s] if carry else []
+        story.append(qlm_sentence(ck, prompt, seed * 10 + k))
+    return story
+
+
+def load_any(name, heads, extra):
+    g.vocab.extend(["<STORY_END>"] * extra)
+    try:
+        m = g.TF(1, heads, "mlp")
+    finally:
+        del g.vocab[len(g.vocab) - extra:]
+    m.load_state_dict(torch.load(f"{g.DIR}/{name}.pt", map_location="cpu"), strict=True)
+    return m.to(g.device).eval()
+
+
+def tf_story(m, first, seed, T, carry):
+    """carry: [START] s1 [START] s2 ... (the ST format); reset: [START] + the new sentence only."""
+    gen = torch.Generator().manual_seed(seed)
+    story = [first]
+    with torch.no_grad():
+        for _ in range(NS):
+            ids = ([x for s in story for x in [g.BOS] + [g.index[w] for w in s]] if carry else []) + [g.BOS]
+            cont = []
+            while len(cont) < CAP:
+                lg = g.predict(m, torch.tensor([ids], device=g.device))[0, -1].float().cpu()[:len(g.vocab)]
+                nxt = torch.multinomial(F.softmax(lg / T, -1), 1, generator=gen).item()
+                if nxt == g.EOS:
+                    break
+                ids.append(nxt)
+                cont.append(g.vocab[nxt])
+            story.append(cont)
+    return story
+
+
+ARMS = {"BCh40-reset": ("qlm", False), "BCh40-carry": ("qlm", True)}
+for h in (1, 4):
+    for s in (1, 2, 3):
+        ARMS[f"TF-ATT-{h}-S-reset-s{s}"] = ("S", h, s, False)
+        ARMS[f"TF-ATT-{h}-S-carry-s{s}"] = ("S", h, s, True)
+        ARMS[f"TF-ATT-{h}-ST-s{s}"] = ("ST", h, s, True)
+stories = {}
+for a, spec in ARMS.items():
+    path = f"{OUT}/{a}.jsonl"
+    if os.path.exists(path):
+        stories[a] = [json.loads(l) for l in open(path)]
+        continue
+    out = []
+    if spec[0] == "qlm":
+        for i, f in enumerate(FIRST):
+            out.append(qlm_story("ckpt/day-100k-BCh40-pen-T", f, 7000 + i, spec[1]))
+    else:
+        kind, h, s, carry = spec
+        stem = f"llama-L1-nomlp{'-H1' if h == 1 else ''}"
+        name = f"{stem}-story-b5-st5891-sel-100000-s{s}" if kind == "ST" else f"{stem}-sel-100000-s{s}"
+        m = load_any(name, h, 1 if kind == "ST" else 0)
+        T = 1.0 if kind == "ST" else TT[f"TF-ATT-{h} 100000 s{s}"]["T_star"]
+        for i, f in enumerate(FIRST):
+            out.append(tf_story(m, f, 7000 + i, T, carry))
+    with open(path, "w") as fh:
+        for st in out:
+            fh.write(json.dumps(st) + "\n")
+    stories[a] = out
+    g.log(f"{a}: {len(out)} stories")
+
+judge = g.load_tf(g.JUDGE)
+
+
+def measures(sts):
+    persist, other, pron, d2, j1b, j1n, named = [], [], [], [], 0.0, 0, 0
+    recs = []
+    for st in sts:
+        first, gen_ = st[0], st[1:]
+        nm = [w for w in first if w in NAMES]
+        for s in gen_:
+            recs.append({"prompt": [], "cont": s, "stopped": "end" if len(s) < CAP else "cap"})
+        if nm:
+            named += 1
+            persist += [nm[0] in s for s in gen_]
+            other += [any(w in NAMES and w not in nm for w in s) for s in gen_]
+        pron += [any(w in PRON for w in s) for s in gen_]
+        words = [w for s in gen_ for w in s]
+        bg = list(zip(words, words[1:]))
+        d2.append(len(set(bg)) / max(len(bg), 1))
+    jc = g.j1_costs(judge, recs)
+    sc = g.j1_bits(jc, recs)
+    j1b, j1n = sum(b for b, _ in sc), sum(n for _, n in sc)
+    return {"stories": len(sts), "stories_with_named_protagonist": named, "name_persistence": float(np.mean(persist)) if persist else None,
+            "introduces_other_name": float(np.mean(other)) if other else None, "mentions_pronoun": float(np.mean(pron)),
+            "distinct_2": float(np.mean(d2)), "J1_bits_per_token": j1b / max(j1n, 1), "_persist": persist}
+
+
+res = {"note": __doc__.split("\n")[0], "arms": {}}
+groups = {"BCh40-reset": ["BCh40-reset"], "BCh40-carry": ["BCh40-carry"]}
+for h in (1, 4):
+    for kind in ("S-reset", "S-carry", "ST"):
+        groups[f"TF-ATT-{h}-{kind}"] = [f"TF-ATT-{h}-{kind}-s{s}" for s in (1, 2, 3)]
+for gname, members in groups.items():
+    sts = [st for a in members for st in stories[a]]
+    r = measures(sts)
+    p = np.asarray(r.pop("_persist"), float)
+    if len(p):
+        bs = [p[np.random.default_rng(k).integers(0, len(p), len(p))].mean() for k in range(2000)]
+        r["name_persistence_ci95"] = [float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))]
+    res["arms"][gname] = r
+    g.log(f"{gname}: " + json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()}))
+rb = random.Random(42)
+blind = []
+for gname in ("BCh40-carry", "BCh40-reset", "TF-ATT-1-ST", "TF-ATT-4-ST", "TF-ATT-1-S-carry"):
+    pool = [st for a in groups[gname] for st in stories[a]]
+    for st in rb.sample(pool, 6):
+        blind.append((gname, " / ".join(" ".join(s) for s in st)))
+rb.shuffle(blind)
+open(f"{OUT}/blind.txt", "w").write("".join(f"{i + 1:3d}. {t}\n\n" for i, (_, t) in enumerate(blind)))
+json.dump({str(i + 1): a for i, (a, _) in enumerate(blind)}, open(f"{OUT}/blind-key.json", "w"), indent=0)
+json.dump(res, open("docs/tables/story-gen-night.json", "w"), indent=1)
+g.log("done")

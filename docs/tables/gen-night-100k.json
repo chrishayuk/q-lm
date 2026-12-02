@@ -1,0 +1,367 @@
+{
+ "note": "EXPLORATORY (overnight 2026-12-02, QLM-GENERATION-DIAGNOSTIC): matched sentence-continuation generation with",
+ "cell": "100k",
+ "arms": {
+  "BCh40-T1": {
+   "continuations": 400,
+   "tokens": 3944,
+   "mean_length": 9.86,
+   "end_rate": 0.99,
+   "distinct_1": 0.23985801217038538,
+   "distinct_2": 0.7273752466873414,
+   "repeated_bigram_rate": 0.0039469974626444885,
+   "unk_rate": 0.0002535496957403651,
+   "J1_bits_per_token": 6.644687724863635,
+   "J2_bits_per_word": 9.164436119212263,
+   "repeats_a_bigram": 0.03
+  },
+  "BCh40-Tc": {
+   "continuations": 400,
+   "tokens": 3660,
+   "mean_length": 9.15,
+   "end_rate": 1.0,
+   "distinct_1": 0.23169398907103825,
+   "distinct_2": 0.7087676272225628,
+   "repeated_bigram_rate": 0.005211526670754138,
+   "unk_rate": 0.000273224043715847,
+   "J1_bits_per_token": 6.202933782957549,
+   "J2_bits_per_word": 8.724321797358959,
+   "repeats_a_bigram": 0.0325
+  },
+  "BC-T1": {
+   "continuations": 400,
+   "tokens": 3776,
+   "mean_length": 9.44,
+   "end_rate": 0.995,
+   "distinct_1": 0.2288135593220339,
+   "distinct_2": 0.7269766064554338,
+   "repeated_bigram_rate": 0.002961208172934557,
+   "unk_rate": 0.0,
+   "J1_bits_per_token": 6.0900196938962985,
+   "J2_bits_per_word": 8.690969580337615,
+   "repeats_a_bigram": 0.025
+  },
+  "BC-Tc": {
+   "continuations": 400,
+   "tokens": 4216,
+   "mean_length": 10.54,
+   "end_rate": 0.995,
+   "distinct_1": 0.2317362428842505,
+   "distinct_2": 0.7321802935010482,
+   "repeated_bigram_rate": 0.0034067085953878406,
+   "unk_rate": 0.0007115749525616698,
+   "J1_bits_per_token": 6.433872333718778,
+   "J2_bits_per_word": 8.949915590617657,
+   "repeats_a_bigram": 0.0275
+  },
+  "BCpen-Tc": {
+   "continuations": 400,
+   "tokens": 3710,
+   "mean_length": 9.275,
+   "end_rate": 0.99,
+   "distinct_1": 0.23908355795148248,
+   "distinct_2": 0.717391304347826,
+   "repeated_bigram_rate": 0.005132850241545894,
+   "unk_rate": 0.0005390835579514825,
+   "J1_bits_per_token": 6.404502946199123,
+   "J2_bits_per_word": 8.944099115366939,
+   "repeats_a_bigram": 0.035
+  },
+  "TF-ATT-1-T1-s1": {
+   "continuations": 400,
+   "tokens": 4049,
+   "mean_length": 10.1225,
+   "end_rate": 1.0,
+   "distinct_1": 0.22474685107433934,
+   "distinct_2": 0.6990956426418197,
+   "repeated_bigram_rate": 0.004658810633050151,
+   "unk_rate": 0.0007409236848604594,
+   "J1_bits_per_token": 5.904185322978468,
+   "J2_bits_per_word": 8.709156143158173,
+   "repeats_a_bigram": 0.035
+  },
+  "TF-ATT-1-T1-s2": {
+   "continuations": 400,
+   "tokens": 3946,
+   "mean_length": 9.865,
+   "end_rate": 0.9975,
+   "distinct_1": 0.23390775468829195,
+   "distinct_2": 0.7137619853355894,
+   "repeated_bigram_rate": 0.0022560631697687537,
+   "unk_rate": 0.0005068423720223011,
+   "J1_bits_per_token": 6.135161759290939,
+   "J2_bits_per_word": 8.953754396315695,
+   "repeats_a_bigram": 0.015
+  },
+  "TF-ATT-1-T1-s3": {
+   "continuations": 400,
+   "tokens": 3882,
+   "mean_length": 9.705,
+   "end_rate": 1.0,
+   "distinct_1": 0.2403400309119011,
+   "distinct_2": 0.7337736932797243,
+   "repeated_bigram_rate": 0.002871912693854107,
+   "unk_rate": 0.0010303967027305513,
+   "J1_bits_per_token": 6.030499273513387,
+   "J2_bits_per_word": 8.889796600200064,
+   "repeats_a_bigram": 0.0225
+  },
+  "TF-ATT-4-T1-s1": {
+   "continuations": 400,
+   "tokens": 3942,
+   "mean_length": 9.855,
+   "end_rate": 0.9975,
+   "distinct_1": 0.23160832064941653,
+   "distinct_2": 0.7190852625635235,
+   "repeated_bigram_rate": 0.0036702428006775835,
+   "unk_rate": 0.0002536783358701167,
+   "J1_bits_per_token": 5.237827682387829,
+   "J2_bits_per_word": 8.367822828943124,
+   "repeats_a_bigram": 0.025
+  },
+  "TF-ATT-4-T1-s2": {
+   "continuations": 400,
+   "tokens": 4117,
+   "mean_length": 10.2925,
+   "end_rate": 0.9975,
+   "distinct_1": 0.2305076512023318,
+   "distinct_2": 0.7075598601022329,
+   "repeated_bigram_rate": 0.002959375840731773,
+   "unk_rate": 0.00024289531212047608,
+   "J1_bits_per_token": 5.332549870958567,
+   "J2_bits_per_word": 8.362218502286588,
+   "repeats_a_bigram": 0.0275
+  },
+  "TF-ATT-4-T1-s3": {
+   "continuations": 400,
+   "tokens": 3871,
+   "mean_length": 9.6775,
+   "end_rate": 0.995,
+   "distinct_1": 0.24593128390596744,
+   "distinct_2": 0.7127628925381735,
+   "repeated_bigram_rate": 0.002881014116969173,
+   "unk_rate": 0.0005166623611469904,
+   "J1_bits_per_token": 5.344519729042002,
+   "J2_bits_per_word": 8.464794632503093,
+   "repeats_a_bigram": 0.0225
+  },
+  "TF-ATT-1-Tc-s1": {
+   "continuations": 400,
+   "tokens": 4018,
+   "mean_length": 10.045,
+   "end_rate": 0.9975,
+   "distinct_1": 0.22200099552015928,
+   "distinct_2": 0.6967938087341072,
+   "repeated_bigram_rate": 0.0041459369817578775,
+   "unk_rate": 0.0007466401194624191,
+   "J1_bits_per_token": 5.789930118958841,
+   "J2_bits_per_word": 8.677443546198655,
+   "repeats_a_bigram": 0.0325
+  },
+  "TF-ATT-1-Tc-s2": {
+   "continuations": 400,
+   "tokens": 3902,
+   "mean_length": 9.755,
+   "end_rate": 1.0,
+   "distinct_1": 0.22142491030240902,
+   "distinct_2": 0.6856082238720731,
+   "repeated_bigram_rate": 0.0014277555682467161,
+   "unk_rate": 0.00025627883136852895,
+   "J1_bits_per_token": 5.785051002148089,
+   "J2_bits_per_word": 8.686913701282469,
+   "repeats_a_bigram": 0.0125
+  },
+  "TF-ATT-1-Tc-s3": {
+   "continuations": 400,
+   "tokens": 3762,
+   "mean_length": 9.405,
+   "end_rate": 1.0,
+   "distinct_1": 0.22700691121743755,
+   "distinct_2": 0.7070196311719215,
+   "repeated_bigram_rate": 0.00297441998810232,
+   "unk_rate": 0.001063264221158958,
+   "J1_bits_per_token": 5.673012530206968,
+   "J2_bits_per_word": 8.631800776380926,
+   "repeats_a_bigram": 0.025
+  },
+  "TF-ATT-4-Tc-s1": {
+   "continuations": 400,
+   "tokens": 3862,
+   "mean_length": 9.655,
+   "end_rate": 1.0,
+   "distinct_1": 0.22656654583117555,
+   "distinct_2": 0.7021952628538417,
+   "repeated_bigram_rate": 0.0031773541305603697,
+   "unk_rate": 0.0005178663904712584,
+   "J1_bits_per_token": 5.044457366714405,
+   "J2_bits_per_word": 8.182358545124044,
+   "repeats_a_bigram": 0.0275
+  },
+  "TF-ATT-4-Tc-s2": {
+   "continuations": 400,
+   "tokens": 3989,
+   "mean_length": 9.9725,
+   "end_rate": 0.995,
+   "distinct_1": 0.2308849335673101,
+   "distinct_2": 0.6935079409306213,
+   "repeated_bigram_rate": 0.0027862914460852605,
+   "unk_rate": 0.000250689395838556,
+   "J1_bits_per_token": 5.22630110931468,
+   "J2_bits_per_word": 8.285639399661633,
+   "repeats_a_bigram": 0.025
+  },
+  "TF-ATT-4-Tc-s3": {
+   "continuations": 400,
+   "tokens": 3902,
+   "mean_length": 9.755,
+   "end_rate": 0.995,
+   "distinct_1": 0.23295745771399282,
+   "distinct_2": 0.692175899486008,
+   "repeated_bigram_rate": 0.0034266133637921186,
+   "unk_rate": 0.0005125576627370579,
+   "J1_bits_per_token": 5.092704286327142,
+   "J2_bits_per_word": 8.1588451996817,
+   "repeats_a_bigram": 0.03
+  }
+ },
+ "readings": {
+  "BCh40-Tc - BC-Tc (J1)": {
+   "diff": -0.23093855076122782,
+   "ci95": [
+    -0.4491693492390953,
+    -0.017850852803160677
+   ]
+  },
+  "BCh40-T1 - BC-T1 (J1)": {
+   "diff": 0.5546680309673375,
+   "ci95": [
+    0.3171959181380633,
+    0.7905698045412056
+   ]
+  },
+  "BCh40-Tc - BCh40-T1 (J1)": {
+   "diff": -0.44175394190608497,
+   "ci95": [
+    -0.6600782418274216,
+    -0.22991564245630375
+   ]
+  },
+  "BCh40-Tc - TF-ATT-1-Tc (J1)": {
+   "diff": 0.4524106172558442,
+   "ci95": [
+    0.2674590045968291,
+    0.6375560499094014
+   ]
+  },
+  "BCh40-Tc - TF-ATT-4-Tc (J1)": {
+   "diff": 1.080848008402989,
+   "ci95": [
+    0.8826971467686042,
+    1.280372414447378
+   ]
+  },
+  "BC-Tc - TF-ATT-1-Tc (J1)": {
+   "diff": 0.683349168017072,
+   "ci95": [
+    0.4591171232777518,
+    0.9096059186507985
+   ]
+  },
+  "TF-ATT-1-Tc - TF-ATT-1-T1 (J1)": {
+   "diff": -0.27177694405928143,
+   "ci95": [
+    -0.3446301661278678,
+    -0.19986625004052952
+   ]
+  },
+  "TF-ATT-4-Tc - TF-ATT-4-T1 (J1)": {
+   "diff": -0.18303078111927373,
+   "ci95": [
+    -0.2693059823863505,
+    -0.09119180398939908
+   ]
+  },
+  "BCh40-T1 - TF-ATT-1-T1 (J1)": {
+   "diff": 0.6223876151026477,
+   "ci95": [
+    0.42667018140242746,
+    0.8142085669612054
+   ]
+  },
+  "BCh40-Tc - BC-Tc (J2)": {
+   "diff": -0.22559379325869777,
+   "ci95": [
+    -0.41926477787056954,
+    -0.03894062391861177
+   ]
+  },
+  "BCh40-T1 - BC-T1 (J2)": {
+   "diff": 0.47346653887464996,
+   "ci95": [
+    0.2739427794286947,
+    0.6719327571142667
+   ]
+  },
+  "BCh40-Tc - BCh40-T1 (J2)": {
+   "diff": -0.44011432185330257,
+   "ci95": [
+    -0.6399251306450349,
+    -0.242796969644654
+   ]
+  },
+  "BCh40-Tc - TF-ATT-1-Tc (J2)": {
+   "diff": 0.05841356659578345,
+   "ci95": [
+    -0.11917476459135998,
+    0.23904360620085877
+   ]
+  },
+  "BCh40-Tc - TF-ATT-4-Tc (J2)": {
+   "diff": 0.5147158894480182,
+   "ci95": [
+    0.3143905077763993,
+    0.7132256317207643
+   ]
+  },
+  "BC-Tc - TF-ATT-1-Tc (J2)": {
+   "diff": 0.2840073598544812,
+   "ci95": [
+    0.11203126205028635,
+    0.4544658826221855
+   ]
+  },
+  "TF-ATT-1-Tc - TF-ATT-1-T1 (J2)": {
+   "diff": -0.18355530998666048,
+   "ci95": [
+    -0.24820951088323046,
+    -0.11930996067124308
+   ]
+  },
+  "TF-ATT-4-Tc - TF-ATT-4-T1 (J2)": {
+   "diff": -0.18774792176442823,
+   "ci95": [
+    -0.2598448905224823,
+    -0.11477272822058009
+   ]
+  },
+  "BCh40-T1 - TF-ATT-1-T1 (J2)": {
+   "diff": 0.31497257846242555,
+   "ci95": [
+    0.1316525624127974,
+    0.5024100183341043
+   ]
+  }
+ },
+ "checkpoints": {
+  "BCh40-T1": "ckpt/day-100k-BCh40-pen",
+  "BCh40-Tc": "ckpt/day-100k-BCh40-pen-T"
+ },
+ "tf_temperatures": {
+  "TF-ATT-1-Tc-s1": 0.9776533362160057,
+  "TF-ATT-1-Tc-s2": 0.9739207454315278,
+  "TF-ATT-1-Tc-s3": 0.9643062149042718,
+  "TF-ATT-4-Tc-s1": 0.9803866151904986,
+  "TF-ATT-4-Tc-s2": 0.972797037181492,
+  "TF-ATT-4-Tc-s3": 0.9704801074482224
+ }
+}
