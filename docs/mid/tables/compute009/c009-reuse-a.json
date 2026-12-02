@@ -1,0 +1,2102 @@
+{
+"argv": [
+"mid/compute009.py",
+"runs/mid/c009-reuse-a.json",
+"mul_by_add",
+"sum",
+"max",
+"hop",
+"gcd"
+],
+"order": "reuse_first",
+"engine": "/Users/christopherhay/chris-source/qlm-compute/target/release/qlm-synth",
+"engine_rev": "2ba0be2",
+"rows": [
+{
+"task": "mul_by_add",
+"seed": 0,
+"found": true,
+"secs": 0.03,
+"wall": 0.18,
+"examples_used": 4,
+"queries": [
+{
+"examples": 4,
+"expansions": 344,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1492
+},
+{
+"examples": 4,
+"expansions": 90620,
+"nodes": 2,
+"status": "found",
+"steps": 349115
+}
+],
+"k": 2,
+"program": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n3; =: HALT; >: n0"
+],
+"rules": [
+"IF start THEN APPLY SUB r1 r1 r4 GOTO n0",
+"IF n0 [r1 < r3] THEN HALT GOTO halt",
+"IF n0 [r1 = r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n0 [r1 > r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n1 [r1 = r3] THEN HALT GOTO halt",
+"IF n1 [r1 > r3] THEN APPLY SUB r1 r1 r4 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "mul_by_add",
+"seed": 1,
+"found": true,
+"secs": 0.03,
+"wall": 0.03,
+"examples_used": 5,
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1462
+},
+{
+"examples": 4,
+"expansions": 3136,
+"nodes": 2,
+"status": "found",
+"steps": 13704
+},
+{
+"examples": 5,
+"expansions": 82738,
+"nodes": 2,
+"status": "found",
+"steps": 344674
+}
+],
+"k": 2,
+"program": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n3; =: HALT; >: n0"
+],
+"rules": [
+"IF start THEN APPLY SUB r1 r1 r4 GOTO n0",
+"IF n0 [r1 < r3] THEN HALT GOTO halt",
+"IF n0 [r1 = r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n0 [r1 > r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n1 [r1 = r3] THEN HALT GOTO halt",
+"IF n1 [r1 > r3] THEN APPLY SUB r1 r1 r4 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "mul_by_add",
+"seed": 2,
+"found": true,
+"secs": 0.03,
+"wall": 0.03,
+"examples_used": 4,
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1471
+},
+{
+"examples": 4,
+"expansions": 84492,
+"nodes": 2,
+"status": "found",
+"steps": 329611
+}
+],
+"k": 2,
+"program": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n3; =: HALT; >: n0"
+],
+"rules": [
+"IF start THEN APPLY SUB r1 r1 r4 GOTO n0",
+"IF n0 [r1 < r3] THEN HALT GOTO halt",
+"IF n0 [r1 = r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n0 [r1 > r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n1 [r1 = r3] THEN HALT GOTO halt",
+"IF n1 [r1 > r3] THEN APPLY SUB r1 r1 r4 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "mul_by_add",
+"seed": 3,
+"found": true,
+"secs": 0.03,
+"wall": 0.03,
+"examples_used": 4,
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1467
+},
+{
+"examples": 4,
+"expansions": 85675,
+"nodes": 2,
+"status": "found",
+"steps": 320618
+}
+],
+"k": 2,
+"program": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n3; =: HALT; >: n0"
+],
+"rules": [
+"IF start THEN APPLY SUB r1 r1 r4 GOTO n0",
+"IF n0 [r1 < r3] THEN HALT GOTO halt",
+"IF n0 [r1 = r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n0 [r1 > r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n1 [r1 = r3] THEN HALT GOTO halt",
+"IF n1 [r1 > r3] THEN APPLY SUB r1 r1 r4 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "mul_by_add",
+"seed": 4,
+"found": true,
+"secs": 0.05,
+"wall": 0.05,
+"examples_used": 5,
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1456
+},
+{
+"examples": 4,
+"expansions": 79449,
+"nodes": 2,
+"status": "found",
+"steps": 300413
+},
+{
+"examples": 5,
+"expansions": 82299,
+"nodes": 2,
+"status": "found",
+"steps": 314569
+}
+],
+"k": 2,
+"program": [
+"n0: R1 := SUB(R1, 1); then R1<0: HALT; =: n1; >: n1",
+"n1: R0 := ADD(R0, R2); then R1<0: n3; =: HALT; >: n0"
+],
+"rules": [
+"IF start THEN APPLY SUB r1 r1 r4 GOTO n0",
+"IF n0 [r1 < r3] THEN HALT GOTO halt",
+"IF n0 [r1 = r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n0 [r1 > r3] THEN APPLY ADD r0 r0 r2 GOTO n1",
+"IF n1 [r1 = r3] THEN HALT GOTO halt",
+"IF n1 [r1 > r3] THEN APPLY SUB r1 r1 r4 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "sum",
+"seed": 0,
+"found": true,
+"secs": 1.21,
+"wall": 1.21,
+"examples_used": 5,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 73678,
+"nodes": 2,
+"status": "exhausted",
+"steps": 362862
+},
+{
+"examples": 3,
+"expansions": 20997,
+"nodes": 3,
+"status": "found",
+"steps": 72243
+},
+{
+"examples": 4,
+"expansions": 1895440,
+"nodes": 3,
+"status": "found",
+"steps": 5923600
+},
+{
+"examples": 5,
+"expansions": 1894457,
+"nodes": 3,
+"status": "found",
+"steps": 6201741
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: HALT; =: n2; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n0; =: n0; >: n2",
+"n2: R1 := M[R2]; then R2<1: n1; =: n1; >: n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 < r3] THEN HALT GOTO halt",
+"IF n0 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 = r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r2 < r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 = r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 > r4] THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "sum",
+"seed": 1,
+"found": true,
+"secs": 0.78,
+"wall": 0.78,
+"examples_used": 4,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 73796,
+"nodes": 2,
+"status": "exhausted",
+"steps": 363311
+},
+{
+"examples": 3,
+"expansions": 709172,
+"nodes": 3,
+"status": "found",
+"steps": 2485364
+},
+{
+"examples": 4,
+"expansions": 1893116,
+"nodes": 3,
+"status": "found",
+"steps": 6226954
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: HALT; =: n2; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n0; =: n0; >: n2",
+"n2: R1 := M[R2]; then R2<1: n1; =: n1; >: n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 < r3] THEN HALT GOTO halt",
+"IF n0 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 = r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r2 < r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 = r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 > r4] THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "sum",
+"seed": 2,
+"found": true,
+"secs": 0.91,
+"wall": 0.91,
+"examples_used": 5,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 74730,
+"nodes": 2,
+"status": "exhausted",
+"steps": 367599
+},
+{
+"examples": 3,
+"expansions": 42463,
+"nodes": 3,
+"status": "found",
+"steps": 175424
+},
+{
+"examples": 4,
+"expansions": 831165,
+"nodes": 3,
+"status": "found",
+"steps": 3046051
+},
+{
+"examples": 5,
+"expansions": 1935632,
+"nodes": 3,
+"status": "found",
+"steps": 6615402
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: HALT; =: n2; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n0; =: n0; >: n2",
+"n2: R1 := M[R2]; then R2<1: n1; =: n1; >: n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 < r3] THEN HALT GOTO halt",
+"IF n0 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 = r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r2 < r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 = r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 > r4] THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "sum",
+"seed": 3,
+"found": true,
+"secs": 2.05,
+"wall": 2.06,
+"examples_used": 7,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 73547,
+"nodes": 2,
+"status": "exhausted",
+"steps": 361518
+},
+{
+"examples": 3,
+"expansions": 32286,
+"nodes": 3,
+"status": "found",
+"steps": 116749
+},
+{
+"examples": 4,
+"expansions": 794370,
+"nodes": 3,
+"status": "found",
+"steps": 2931330
+},
+{
+"examples": 5,
+"expansions": 1249175,
+"nodes": 3,
+"status": "found",
+"steps": 4489015
+},
+{
+"examples": 6,
+"expansions": 1871452,
+"nodes": 3,
+"status": "found",
+"steps": 7064408
+},
+{
+"examples": 7,
+"expansions": 1869942,
+"nodes": 3,
+"status": "found",
+"steps": 7326882
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: HALT; =: n2; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n0; =: n0; >: n2",
+"n2: R1 := M[R2]; then R2<1: n1; =: n1; >: n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 < r3] THEN HALT GOTO halt",
+"IF n0 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 = r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r2 < r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 = r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 > r4] THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "sum",
+"seed": 4,
+"found": true,
+"secs": 2.01,
+"wall": 2.02,
+"examples_used": 6,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 73230,
+"nodes": 2,
+"status": "exhausted",
+"steps": 361555
+},
+{
+"examples": 3,
+"expansions": 681447,
+"nodes": 3,
+"status": "found",
+"steps": 2328333
+},
+{
+"examples": 4,
+"expansions": 1867594,
+"nodes": 3,
+"status": "found",
+"steps": 6171714
+},
+{
+"examples": 5,
+"expansions": 1867317,
+"nodes": 3,
+"status": "found",
+"steps": 6440971
+},
+{
+"examples": 6,
+"expansions": 1867138,
+"nodes": 3,
+"status": "found",
+"steps": 6711951
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: HALT; =: n2; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n0; =: n0; >: n2",
+"n2: R1 := M[R2]; then R2<1: n1; =: n1; >: n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 < r3] THEN HALT GOTO halt",
+"IF n0 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 = r3] THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r2 < r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 = r4] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n2 [r2 > r4] THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+}
+},
+{
+"task": "max",
+"seed": 0,
+"found": true,
+"secs": 13.86,
+"wall": 13.86,
+"examples_used": 7,
+"queries": [
+{
+"examples": 3,
+"expansions": 228,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 74595,
+"nodes": 2,
+"status": "exhausted",
+"steps": 363278
+},
+{
+"examples": 3,
+"expansions": 537173,
+"nodes": 3,
+"status": "found",
+"steps": 1757949
+},
+{
+"examples": 4,
+"expansions": 8552494,
+"nodes": 3,
+"status": "found",
+"steps": 26080952
+},
+{
+"examples": 5,
+"expansions": 9339776,
+"nodes": 3,
+"status": "found",
+"steps": 29888012
+},
+{
+"examples": 6,
+"expansions": 9350745,
+"nodes": 3,
+"status": "found",
+"steps": 31124425
+},
+{
+"examples": 7,
+"expansions": 9350581,
+"nodes": 3,
+"status": "found",
+"steps": 32319419
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R1, 0); then n1",
+"n1: R2 := SUB(R2, 1); then R2<0: HALT; =: n2; >: n2",
+"n2: R1 := M[R2]; then R0<R1: n0; =: n0; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n0 THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN HALT GOTO halt",
+"IF n1 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r0 < r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 = r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 > r1] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "max",
+"seed": 1,
+"found": true,
+"secs": 8.69,
+"wall": 8.69,
+"examples_used": 6,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 34500,
+"nodes": 2,
+"status": "found",
+"steps": 172437
+},
+{
+"examples": 4,
+"expansions": 72838,
+"nodes": 2,
+"status": "exhausted",
+"steps": 369130
+},
+{
+"examples": 4,
+"expansions": 8478236,
+"nodes": 3,
+"status": "found",
+"steps": 25927594
+},
+{
+"examples": 5,
+"expansions": 9235110,
+"nodes": 3,
+"status": "found",
+"steps": 29531940
+},
+{
+"examples": 6,
+"expansions": 9245910,
+"nodes": 3,
+"status": "found",
+"steps": 30751142
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R1, 0); then n1",
+"n1: R2 := SUB(R2, 1); then R2<0: HALT; =: n2; >: n2",
+"n2: R1 := M[R2]; then R0<R1: n0; =: n4; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n0 THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN HALT GOTO halt",
+"IF n1 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r0 < r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 > r1] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 0.55
+}
+},
+{
+"task": "max",
+"seed": 2,
+"found": true,
+"secs": 12.2,
+"wall": 12.21,
+"examples_used": 7,
+"queries": [
+{
+"examples": 3,
+"expansions": 228,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 61103,
+"nodes": 2,
+"status": "found",
+"steps": 297847
+},
+{
+"examples": 4,
+"expansions": 74307,
+"nodes": 2,
+"status": "exhausted",
+"steps": 370011
+},
+{
+"examples": 4,
+"expansions": 8549910,
+"nodes": 3,
+"status": "found",
+"steps": 26067980
+},
+{
+"examples": 5,
+"expansions": 9336940,
+"nodes": 3,
+"status": "found",
+"steps": 29872753
+},
+{
+"examples": 6,
+"expansions": 9347897,
+"nodes": 3,
+"status": "found",
+"steps": 31106788
+},
+{
+"examples": 7,
+"expansions": 9347890,
+"nodes": 3,
+"status": "found",
+"steps": 32300693
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R1, 0); then n1",
+"n1: R2 := SUB(R2, 1); then R2<0: HALT; =: n2; >: n2",
+"n2: R1 := M[R2]; then R0<R1: n0; =: n0; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n0 THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN HALT GOTO halt",
+"IF n1 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r0 < r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 = r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 > r1] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "max",
+"seed": 3,
+"found": true,
+"secs": 21.86,
+"wall": 21.86,
+"examples_used": 10,
+"queries": [
+{
+"examples": 3,
+"expansions": 198,
+"nodes": 1,
+"status": "found",
+"steps": 1192
+},
+{
+"examples": 4,
+"expansions": 228,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1417
+},
+{
+"examples": 4,
+"expansions": 74313,
+"nodes": 2,
+"status": "exhausted",
+"steps": 370533
+},
+{
+"examples": 4,
+"expansions": 6881971,
+"nodes": 3,
+"status": "found",
+"steps": 20884158
+},
+{
+"examples": 5,
+"expansions": 6881934,
+"nodes": 3,
+"status": "found",
+"steps": 21766637
+},
+{
+"examples": 6,
+"expansions": 8552901,
+"nodes": 3,
+"status": "found",
+"steps": 28372256
+},
+{
+"examples": 7,
+"expansions": 8552232,
+"nodes": 3,
+"status": "found",
+"steps": 29461153
+},
+{
+"examples": 8,
+"expansions": 9337097,
+"nodes": 3,
+"status": "found",
+"steps": 33583621
+},
+{
+"examples": 9,
+"expansions": 9348122,
+"nodes": 3,
+"status": "found",
+"steps": 34821225
+},
+{
+"examples": 10,
+"expansions": 9348123,
+"nodes": 3,
+"status": "found",
+"steps": 36010930
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R1, 0); then n1",
+"n1: R2 := SUB(R2, 1); then R2<0: HALT; =: n2; >: n2",
+"n2: R1 := M[R2]; then R0<R1: n0; =: n0; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n0 THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN HALT GOTO halt",
+"IF n1 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r0 < r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 = r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 > r1] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "max",
+"seed": 4,
+"found": true,
+"secs": 15.28,
+"wall": 15.29,
+"examples_used": 8,
+"queries": [
+{
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1314
+},
+{
+"examples": 3,
+"expansions": 37528,
+"nodes": 2,
+"status": "found",
+"steps": 187431
+},
+{
+"examples": 4,
+"expansions": 73102,
+"nodes": 2,
+"status": "exhausted",
+"steps": 370316
+},
+{
+"examples": 4,
+"expansions": 8511991,
+"nodes": 3,
+"status": "found",
+"steps": 26075320
+},
+{
+"examples": 5,
+"expansions": 8511636,
+"nodes": 3,
+"status": "found",
+"steps": 27173331
+},
+{
+"examples": 6,
+"expansions": 9293948,
+"nodes": 3,
+"status": "found",
+"steps": 31073314
+},
+{
+"examples": 7,
+"expansions": 9304758,
+"nodes": 3,
+"status": "found",
+"steps": 32318216
+},
+{
+"examples": 8,
+"expansions": 9304759,
+"nodes": 3,
+"status": "found",
+"steps": 33527198
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R1, 0); then n1",
+"n1: R2 := SUB(R2, 1); then R2<0: HALT; =: n2; >: n2",
+"n2: R1 := M[R2]; then R0<R1: n0; =: n0; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n0 THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN HALT GOTO halt",
+"IF n1 [r2 = r3] THEN READ r1 r2 GOTO n2",
+"IF n1 [r2 > r3] THEN READ r1 r2 GOTO n2",
+"IF n2 [r0 < r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 = r1] THEN APPLY ADD r0 r1 r3 GOTO n0",
+"IF n2 [r0 > r1] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "hop",
+"seed": 0,
+"found": true,
+"secs": 1.49,
+"wall": 1.5,
+"examples_used": 12,
+"queries": [
+{
+"examples": 4,
+"expansions": 248,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1124
+},
+{
+"examples": 4,
+"expansions": 20331,
+"nodes": 2,
+"status": "found",
+"steps": 66600
+},
+{
+"examples": 5,
+"expansions": 35998,
+"nodes": 2,
+"status": "found",
+"steps": 117838
+},
+{
+"examples": 6,
+"expansions": 86080,
+"nodes": 2,
+"status": "found",
+"steps": 273484
+},
+{
+"examples": 7,
+"expansions": 96043,
+"nodes": 2,
+"status": "exhausted",
+"steps": 332483
+},
+{
+"examples": 7,
+"expansions": 11354,
+"nodes": 3,
+"status": "found",
+"steps": 45072
+},
+{
+"examples": 8,
+"expansions": 62895,
+"nodes": 3,
+"status": "found",
+"steps": 212988
+},
+{
+"examples": 9,
+"expansions": 570491,
+"nodes": 3,
+"status": "found",
+"steps": 1691726
+},
+{
+"examples": 10,
+"expansions": 700492,
+"nodes": 3,
+"status": "found",
+"steps": 2325864
+},
+{
+"examples": 11,
+"expansions": 970102,
+"nodes": 3,
+"status": "found",
+"steps": 3512788
+},
+{
+"examples": 12,
+"expansions": 966498,
+"nodes": 3,
+"status": "found",
+"steps": 3563984
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: n4; =: HALT; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n2; =: n1; >: n2",
+"n2: R0 := M[R0]; then R2<0: HALT; =: n4; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 = r3] THEN HALT GOTO halt",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN READ r0 r0 GOTO n2",
+"IF n1 [r2 = r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 > r3] THEN READ r0 r0 GOTO n2",
+"IF n2 [r2 < r3] THEN HALT GOTO halt",
+"IF n2 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "hop",
+"seed": 1,
+"found": true,
+"secs": 0.92,
+"wall": 0.92,
+"examples_used": 12,
+"queries": [
+{
+"examples": 4,
+"expansions": 248,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1125
+},
+{
+"examples": 4,
+"expansions": 83896,
+"nodes": 2,
+"status": "found",
+"steps": 255179
+},
+{
+"examples": 5,
+"expansions": 93513,
+"nodes": 2,
+"status": "exhausted",
+"steps": 289191
+},
+{
+"examples": 5,
+"expansions": 138,
+"nodes": 3,
+"status": "found",
+"steps": 400
+},
+{
+"examples": 6,
+"expansions": 5778,
+"nodes": 3,
+"status": "found",
+"steps": 20837
+},
+{
+"examples": 7,
+"expansions": 6227,
+"nodes": 3,
+"status": "found",
+"steps": 22930
+},
+{
+"examples": 8,
+"expansions": 6165,
+"nodes": 3,
+"status": "found",
+"steps": 22807
+},
+{
+"examples": 9,
+"expansions": 9989,
+"nodes": 3,
+"status": "found",
+"steps": 45552
+},
+{
+"examples": 10,
+"expansions": 9933,
+"nodes": 3,
+"status": "found",
+"steps": 46584
+},
+{
+"examples": 11,
+"expansions": 922344,
+"nodes": 3,
+"status": "found",
+"steps": 3488029
+},
+{
+"examples": 12,
+"expansions": 956755,
+"nodes": 3,
+"status": "found",
+"steps": 3764720
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: n4; =: HALT; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n2; =: n1; >: n2",
+"n2: R0 := M[R0]; then R2<0: HALT; =: n4; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 = r3] THEN HALT GOTO halt",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN READ r0 r0 GOTO n2",
+"IF n1 [r2 = r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 > r3] THEN READ r0 r0 GOTO n2",
+"IF n2 [r2 < r3] THEN HALT GOTO halt",
+"IF n2 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "hop",
+"seed": 2,
+"found": true,
+"secs": 12.03,
+"wall": 12.03,
+"examples_used": 16,
+"queries": [
+{
+"examples": 4,
+"expansions": 202,
+"nodes": 1,
+"status": "found",
+"steps": 944
+},
+{
+"examples": 5,
+"expansions": 425,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1901
+},
+{
+"examples": 5,
+"expansions": 2437,
+"nodes": 2,
+"status": "found",
+"steps": 10720
+},
+{
+"examples": 6,
+"expansions": 83775,
+"nodes": 2,
+"status": "found",
+"steps": 363443
+},
+{
+"examples": 7,
+"expansions": 209222,
+"nodes": 2,
+"status": "exhausted",
+"steps": 924928
+},
+{
+"examples": 7,
+"expansions": 541313,
+"nodes": 3,
+"status": "found",
+"steps": 1902010
+},
+{
+"examples": 8,
+"expansions": 552715,
+"nodes": 3,
+"status": "found",
+"steps": 1952055
+},
+{
+"examples": 9,
+"expansions": 661272,
+"nodes": 3,
+"status": "found",
+"steps": 2392898
+},
+{
+"examples": 10,
+"expansions": 2862876,
+"nodes": 3,
+"status": "found",
+"steps": 11685691
+},
+{
+"examples": 11,
+"expansions": 2879226,
+"nodes": 3,
+"status": "found",
+"steps": 12545468
+},
+{
+"examples": 12,
+"expansions": 3106807,
+"nodes": 3,
+"status": "found",
+"steps": 14268847
+},
+{
+"examples": 13,
+"expansions": 3088172,
+"nodes": 3,
+"status": "found",
+"steps": 14608069
+},
+{
+"examples": 14,
+"expansions": 3061316,
+"nodes": 3,
+"status": "found",
+"steps": 14650175
+},
+{
+"examples": 15,
+"expansions": 3050706,
+"nodes": 3,
+"status": "found",
+"steps": 15011322
+},
+{
+"examples": 16,
+"expansions": 3305299,
+"nodes": 3,
+"status": "found",
+"steps": 16525350
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: n4; =: HALT; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n2; =: n1; >: n2",
+"n2: R0 := M[R0]; then R2<0: HALT; =: n4; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 = r3] THEN HALT GOTO halt",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN READ r0 r0 GOTO n2",
+"IF n1 [r2 = r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 > r3] THEN READ r0 r0 GOTO n2",
+"IF n2 [r2 < r3] THEN HALT GOTO halt",
+"IF n2 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "hop",
+"seed": 3,
+"found": true,
+"secs": 5.57,
+"wall": 5.57,
+"examples_used": 12,
+"queries": [
+{
+"examples": 4,
+"expansions": 433,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2031
+},
+{
+"examples": 4,
+"expansions": 634,
+"nodes": 2,
+"status": "found",
+"steps": 2899
+},
+{
+"examples": 5,
+"expansions": 2734,
+"nodes": 2,
+"status": "found",
+"steps": 12140
+},
+{
+"examples": 6,
+"expansions": 2644,
+"nodes": 2,
+"status": "found",
+"steps": 11734
+},
+{
+"examples": 7,
+"expansions": 2634,
+"nodes": 2,
+"status": "found",
+"steps": 11900
+},
+{
+"examples": 8,
+"expansions": 184086,
+"nodes": 2,
+"status": "exhausted",
+"steps": 843027
+},
+{
+"examples": 8,
+"expansions": 596707,
+"nodes": 3,
+"status": "found",
+"steps": 2355800
+},
+{
+"examples": 9,
+"expansions": 2521473,
+"nodes": 3,
+"status": "found",
+"steps": 10622717
+},
+{
+"examples": 10,
+"expansions": 2795631,
+"nodes": 3,
+"status": "found",
+"steps": 11887818
+},
+{
+"examples": 11,
+"expansions": 3020613,
+"nodes": 3,
+"status": "found",
+"steps": 12887171
+},
+{
+"examples": 12,
+"expansions": 3020067,
+"nodes": 3,
+"status": "found",
+"steps": 13014498
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: n4; =: HALT; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n2; =: n1; >: n2",
+"n2: R0 := M[R0]; then R2<0: HALT; =: n4; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 = r3] THEN HALT GOTO halt",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN READ r0 r0 GOTO n2",
+"IF n1 [r2 = r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 > r3] THEN READ r0 r0 GOTO n2",
+"IF n2 [r2 < r3] THEN HALT GOTO halt",
+"IF n2 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "hop",
+"seed": 4,
+"found": true,
+"secs": 2.82,
+"wall": 2.82,
+"examples_used": 11,
+"queries": [
+{
+"examples": 4,
+"expansions": 242,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1125
+},
+{
+"examples": 4,
+"expansions": 3788,
+"nodes": 2,
+"status": "found",
+"steps": 13500
+},
+{
+"examples": 5,
+"expansions": 11587,
+"nodes": 2,
+"status": "found",
+"steps": 37667
+},
+{
+"examples": 6,
+"expansions": 11324,
+"nodes": 2,
+"status": "found",
+"steps": 38671
+},
+{
+"examples": 7,
+"expansions": 99162,
+"nodes": 2,
+"status": "exhausted",
+"steps": 333816
+},
+{
+"examples": 7,
+"expansions": 1307165,
+"nodes": 3,
+"status": "found",
+"steps": 4464439
+},
+{
+"examples": 8,
+"expansions": 1387498,
+"nodes": 3,
+"status": "found",
+"steps": 5106435
+},
+{
+"examples": 9,
+"expansions": 1431173,
+"nodes": 3,
+"status": "found",
+"steps": 5438116
+},
+{
+"examples": 10,
+"expansions": 1379596,
+"nodes": 3,
+"status": "found",
+"steps": 5374279
+},
+{
+"examples": 11,
+"expansions": 1340018,
+"nodes": 3,
+"status": "found",
+"steps": 5295293
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: n4; =: HALT; >: n1",
+"n1: R2 := SUB(R2, 1); then R2<0: n2; =: n1; >: n2",
+"n2: R0 := M[R0]; then R2<0: HALT; =: n4; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r2 = r3] THEN HALT GOTO halt",
+"IF n0 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 < r3] THEN READ r0 r0 GOTO n2",
+"IF n1 [r2 = r3] THEN APPLY SUB r2 r2 r4 GOTO n1",
+"IF n1 [r2 > r3] THEN READ r0 r0 GOTO n2",
+"IF n2 [r2 < r3] THEN HALT GOTO halt",
+"IF n2 [r2 > r3] THEN APPLY SUB r2 r2 r4 GOTO n1"
+],
+"tests": {
+"size 100": 1.0
+}
+},
+{
+"task": "gcd",
+"seed": 0,
+"found": true,
+"secs": 5.79,
+"wall": 5.79,
+"examples_used": 12,
+"queries": [
+{
+"examples": 4,
+"expansions": 312,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2429
+},
+{
+"examples": 4,
+"expansions": 884,
+"nodes": 2,
+"status": "found",
+"steps": 7742
+},
+{
+"examples": 5,
+"expansions": 3523,
+"nodes": 2,
+"status": "found",
+"steps": 40471
+},
+{
+"examples": 6,
+"expansions": 3517,
+"nodes": 2,
+"status": "found",
+"steps": 40825
+},
+{
+"examples": 7,
+"expansions": 18210,
+"nodes": 2,
+"status": "found",
+"steps": 192453
+},
+{
+"examples": 8,
+"expansions": 161155,
+"nodes": 2,
+"status": "found",
+"steps": 1499140
+},
+{
+"examples": 9,
+"expansions": 174955,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1618405
+},
+{
+"examples": 9,
+"expansions": 2547044,
+"nodes": 3,
+"status": "found",
+"steps": 26340859
+},
+{
+"examples": 10,
+"expansions": 2534142,
+"nodes": 3,
+"status": "found",
+"steps": 26487614
+},
+{
+"examples": 11,
+"expansions": 2560672,
+"nodes": 3,
+"status": "found",
+"steps": 27379030
+},
+{
+"examples": 12,
+"expansions": 2809420,
+"nodes": 3,
+"status": "found",
+"steps": 32063381
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R0<R2: n2; =: HALT; >: n1",
+"n1: R0 := SUB(R0, R2); then R0<1: n4; =: HALT; >: n2",
+"n2: R2 := MOD(R2, R0); then R2<0: n4; =: HALT; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r0 < r2] THEN APPLY MOD r2 r2 r0 GOTO n2",
+"IF n0 [r0 = r2] THEN HALT GOTO halt",
+"IF n0 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1",
+"IF n1 [r0 = r4] THEN HALT GOTO halt",
+"IF n1 [r0 > r4] THEN APPLY MOD r2 r2 r0 GOTO n2",
+"IF n2 [r2 = r3] THEN HALT GOTO halt",
+"IF n2 [r2 > r3] THEN APPLY SUB r0 r0 r2 GOTO n1"
+],
+"tests": {
+"size 1000000": 1.0,
+"size 1000000000000": 1.0
+}
+},
+{
+"task": "gcd",
+"seed": 1,
+"found": true,
+"secs": 7.16,
+"wall": 7.16,
+"examples_used": 11,
+"queries": [
+{
+"examples": 3,
+"expansions": 299,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3015
+},
+{
+"examples": 3,
+"expansions": 1349,
+"nodes": 2,
+"status": "found",
+"steps": 17136
+},
+{
+"examples": 4,
+"expansions": 7653,
+"nodes": 2,
+"status": "found",
+"steps": 95126
+},
+{
+"examples": 5,
+"expansions": 17589,
+"nodes": 2,
+"status": "found",
+"steps": 208281
+},
+{
+"examples": 6,
+"expansions": 139219,
+"nodes": 2,
+"status": "found",
+"steps": 1678333
+},
+{
+"examples": 7,
+"expansions": 154833,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1883683
+},
+{
+"examples": 7,
+"expansions": 945107,
+"nodes": 3,
+"status": "found",
+"steps": 11331749
+},
+{
+"examples": 8,
+"expansions": 2611342,
+"nodes": 3,
+"status": "found",
+"steps": 31289054
+},
+{
+"examples": 9,
+"expansions": 2663017,
+"nodes": 3,
+"status": "found",
+"steps": 32816323
+},
+{
+"examples": 10,
+"expansions": 2994501,
+"nodes": 3,
+"status": "found",
+"steps": 39061145
+},
+{
+"examples": 11,
+"expansions": 3326425,
+"nodes": 3,
+"status": "found",
+"steps": 45789706
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R0<R2: n1; =: HALT; >: n1",
+"n1: R1 := SUB(R2, R0); then R2<0: n4; =: HALT; >: n2",
+"n2: R2 := MOD(R0, R2); then n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r0 < r2] THEN APPLY SUB r1 r2 r0 GOTO n1",
+"IF n0 [r0 = r2] THEN HALT GOTO halt",
+"IF n0 [r0 > r2] THEN APPLY SUB r1 r2 r0 GOTO n1",
+"IF n1 [r2 = r3] THEN HALT GOTO halt",
+"IF n1 [r2 > r3] THEN APPLY MOD r2 r0 r2 GOTO n2",
+"IF n2 THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 1000000": 1.0,
+"size 1000000000000": 1.0
+}
+},
+{
+"task": "gcd",
+"seed": 2,
+"found": true,
+"secs": 17.47,
+"wall": 17.48,
+"examples_used": 13,
+"queries": [
+{
+"examples": 3,
+"expansions": 308,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3112
+},
+{
+"examples": 3,
+"expansions": 1698,
+"nodes": 2,
+"status": "found",
+"steps": 19860
+},
+{
+"examples": 4,
+"expansions": 1700,
+"nodes": 2,
+"status": "found",
+"steps": 20096
+},
+{
+"examples": 5,
+"expansions": 1991,
+"nodes": 2,
+"status": "found",
+"steps": 23813
+},
+{
+"examples": 6,
+"expansions": 19901,
+"nodes": 2,
+"status": "found",
+"steps": 241469
+},
+{
+"examples": 7,
+"expansions": 167875,
+"nodes": 2,
+"status": "exhausted",
+"steps": 2022051
+},
+{
+"examples": 7,
+"expansions": 2782612,
+"nodes": 3,
+"status": "found",
+"steps": 34094875
+},
+{
+"examples": 8,
+"expansions": 2825223,
+"nodes": 3,
+"status": "found",
+"steps": 35892410
+},
+{
+"examples": 9,
+"expansions": 2876843,
+"nodes": 3,
+"status": "found",
+"steps": 37049487
+},
+{
+"examples": 10,
+"expansions": 5337562,
+"nodes": 3,
+"status": "found",
+"steps": 68901208
+},
+{
+"examples": 11,
+"expansions": 5349709,
+"nodes": 3,
+"status": "found",
+"steps": 70173591
+},
+{
+"examples": 12,
+"expansions": 5291273,
+"nodes": 3,
+"status": "found",
+"steps": 69979665
+},
+{
+"examples": 13,
+"expansions": 5255737,
+"nodes": 3,
+"status": "found",
+"steps": 70710344
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R0<R2: n2; =: HALT; >: n1",
+"n1: R0 := SUB(R0, R2); then R0<R2: n2; =: HALT; >: n1",
+"n2: R2 := SUB(R2, R0); then R0<R2: n2; =: HALT; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r0 < r2] THEN APPLY SUB r2 r2 r0 GOTO n2",
+"IF n0 [r0 = r2] THEN HALT GOTO halt",
+"IF n0 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1",
+"IF n1 [r0 < r2] THEN APPLY SUB r2 r2 r0 GOTO n2",
+"IF n1 [r0 = r2] THEN HALT GOTO halt",
+"IF n1 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1",
+"IF n2 [r0 < r2] THEN APPLY SUB r2 r2 r0 GOTO n2",
+"IF n2 [r0 = r2] THEN HALT GOTO halt",
+"IF n2 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1"
+],
+"tests": {
+"size 1000000": 1.0,
+"size 1000000000000": 0.95
+}
+},
+{
+"task": "gcd",
+"seed": 3,
+"found": true,
+"secs": 7.63,
+"wall": 7.63,
+"examples_used": 12,
+"queries": [
+{
+"examples": 3,
+"expansions": 313,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3310
+},
+{
+"examples": 3,
+"expansions": 64,
+"nodes": 2,
+"status": "found",
+"steps": 721
+},
+{
+"examples": 4,
+"expansions": 10203,
+"nodes": 2,
+"status": "found",
+"steps": 125645
+},
+{
+"examples": 5,
+"expansions": 11208,
+"nodes": 2,
+"status": "found",
+"steps": 140319
+},
+{
+"examples": 6,
+"expansions": 145913,
+"nodes": 2,
+"status": "found",
+"steps": 1784099
+},
+{
+"examples": 7,
+"expansions": 164609,
+"nodes": 2,
+"status": "exhausted",
+"steps": 2006584
+},
+{
+"examples": 7,
+"expansions": 92215,
+"nodes": 3,
+"status": "found",
+"steps": 1170982
+},
+{
+"examples": 8,
+"expansions": 2350054,
+"nodes": 3,
+"status": "found",
+"steps": 29555064
+},
+{
+"examples": 9,
+"expansions": 2447334,
+"nodes": 3,
+"status": "found",
+"steps": 31951026
+},
+{
+"examples": 10,
+"expansions": 2437467,
+"nodes": 3,
+"status": "found",
+"steps": 32598738
+},
+{
+"examples": 11,
+"expansions": 2709736,
+"nodes": 3,
+"status": "found",
+"steps": 38553179
+},
+{
+"examples": 12,
+"expansions": 3142075,
+"nodes": 3,
+"status": "found",
+"steps": 48298633
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R0<1: n4; =: HALT; >: n1",
+"n1: R1 := SUB(R2, R0); then R2<0: n4; =: HALT; >: n2",
+"n2: R2 := MOD(R0, R2); then n0"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r0 = r4] THEN HALT GOTO halt",
+"IF n0 [r0 > r4] THEN APPLY SUB r1 r2 r0 GOTO n1",
+"IF n1 [r2 = r3] THEN HALT GOTO halt",
+"IF n1 [r2 > r3] THEN APPLY MOD r2 r0 r2 GOTO n2",
+"IF n2 THEN APPLY ADD r0 r0 r1 GOTO n0"
+],
+"tests": {
+"size 1000000": 1.0,
+"size 1000000000000": 1.0
+}
+},
+{
+"task": "gcd",
+"seed": 4,
+"found": true,
+"secs": 3.85,
+"wall": 3.85,
+"examples_used": 11,
+"queries": [
+{
+"examples": 3,
+"expansions": 309,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3134
+},
+{
+"examples": 3,
+"expansions": 97,
+"nodes": 2,
+"status": "found",
+"steps": 1207
+},
+{
+"examples": 4,
+"expansions": 1014,
+"nodes": 2,
+"status": "found",
+"steps": 11927
+},
+{
+"examples": 5,
+"expansions": 2374,
+"nodes": 2,
+"status": "found",
+"steps": 30238
+},
+{
+"examples": 6,
+"expansions": 3685,
+"nodes": 2,
+"status": "found",
+"steps": 46032
+},
+{
+"examples": 7,
+"expansions": 21499,
+"nodes": 2,
+"status": "found",
+"steps": 262313
+},
+{
+"examples": 8,
+"expansions": 151173,
+"nodes": 2,
+"status": "found",
+"steps": 1903936
+},
+{
+"examples": 9,
+"expansions": 151033,
+"nodes": 2,
+"status": "found",
+"steps": 1948250
+},
+{
+"examples": 10,
+"expansions": 167644,
+"nodes": 2,
+"status": "exhausted",
+"steps": 2180843
+},
+{
+"examples": 10,
+"expansions": 3026969,
+"nodes": 3,
+"status": "found",
+"steps": 39004394
+},
+{
+"examples": 11,
+"expansions": 3299356,
+"nodes": 3,
+"status": "found",
+"steps": 44806394
+}
+],
+"k": 3,
+"program": [
+"n0: R0 := ADD(R0, R1); then R0<R2: n2; =: HALT; >: n1",
+"n1: R0 := SUB(R0, R2); then R0<R2: n2; =: HALT; >: n1",
+"n2: R2 := SUB(R2, R0); then R0<R2: n2; =: HALT; >: n1"
+],
+"rules": [
+"IF start THEN APPLY ADD r0 r0 r1 GOTO n0",
+"IF n0 [r0 < r2] THEN APPLY SUB r2 r2 r0 GOTO n2",
+"IF n0 [r0 = r2] THEN HALT GOTO halt",
+"IF n0 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1",
+"IF n1 [r0 < r2] THEN APPLY SUB r2 r2 r0 GOTO n2",
+"IF n1 [r0 = r2] THEN HALT GOTO halt",
+"IF n1 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1",
+"IF n2 [r0 < r2] THEN APPLY SUB r2 r2 r0 GOTO n2",
+"IF n2 [r0 = r2] THEN HALT GOTO halt",
+"IF n2 [r0 > r2] THEN APPLY SUB r0 r0 r2 GOTO n1"
+],
+"tests": {
+"size 1000000": 1.0,
+"size 1000000000000": 1.0
+}
+}
+]
+}
