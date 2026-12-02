@@ -87,8 +87,8 @@ embeddings only.
 - **Formal verification.**
   - Acquired programs are transcribed into Lean automatically (generic semantics plus 580 guards
     against the Python executor).
-  - 7 of 8 MID-COMPUTE-004 programs are proved correct, plus triangular numbers: multiplication,
-    list sum, list maximum, pointer chasing, GCD, a + b + 1, 2a − b. Not `expr`.
+  - All 8 MID-COMPUTE-004 programs are proved correct, plus triangular numbers: multiplication,
+    list sum, list maximum, pointer chasing, GCD, and the three formulas.
   - The GCD proof's fuel bound explains its reported budget exhaustion.
 - **MID-COMPUTE-008** (composition by splicing an acquired graph): factorial and power unsolved.
   They are representable, and the bottleneck is encoding long executions.
@@ -96,6 +96,6 @@ embeddings only.
 | capability (MID-COMPUTE) | status |
 |---|---|
 | native execution of I/O-acquired programs | demonstrated (exact parity, all intermediate states) |
-| formal verification of acquired programs | 8 programs proved over generated definitions; 1 not |
+| formal verification of acquired programs | all 9 attempted proved over generated definitions (8/8 from MID-COMPUTE-004, plus triangular numbers) |
 | hierarchical acquisition by composition | open: representable, not found by the current search |
 | abstraction selection | open (racing analysed post hoc only) |
