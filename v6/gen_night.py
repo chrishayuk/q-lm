@@ -25,13 +25,16 @@ g.OUT, g.LOG = f"docs/stories/gen-night-{CELL}", f"docs/tables/gen-night-{CELL}.
 os.makedirs(g.OUT, exist_ok=True)
 TT = json.load(open("docs/tables/explore/tf-temp.json"))["arms"]
 if CELL == "100k":
-    QLM = {"BCh40-T1": "ckpt/day-100k-BCh40-pen", "BCh40-Tc": "ckpt/day-100k-BCh40-pen-T"}
+    QLM = {"BCh40-T1": "ckpt/day-100k-BCh40-pen", "BCh40-Tc": "ckpt/day-100k-BCh40-pen-T",
+           "H1@10-T1": "ckpt/ctx100k-H1@10", "H1@10-Tc": "ckpt/ctx100k-H1@10-T", "K2@10-T1": "ckpt/ctx100k-K2@10", "K2@10-Tc": "ckpt/ctx100k-K2@10-T"}
     REUSE = {"BC-T1": "docs/stories/gen001/BC", "BC-Tc": "docs/stories/gen-temp-2026-12-01/BC-Tc", "BCpen-Tc": "docs/stories/gen-temp-2026-12-01/BCpen-Tc"}
     REUSE |= {f"TF-ATT-{h}-T1-s{s}": f"docs/stories/gen001/TF-ATT-{h}-s{s}" for h in (1, 4) for s in (1, 2, 3)}
     TFNEW = {f"TF-ATT-{h}-Tc-s{s}": (h, s) for h in (1, 4) for s in (1, 2, 3)}
     PAIRS = [("BCh40-Tc", "BC-Tc"), ("BCh40-T1", "BC-T1"), ("BCh40-Tc", "BCh40-T1"), ("BCh40-Tc", "TF-ATT-1-Tc"), ("BCh40-Tc", "TF-ATT-4-Tc"),
-             ("BC-Tc", "TF-ATT-1-Tc"), ("TF-ATT-1-Tc", "TF-ATT-1-T1"), ("TF-ATT-4-Tc", "TF-ATT-4-T1"), ("BCh40-T1", "TF-ATT-1-T1")]
-    BLIND = ["BCh40-Tc", "BC-Tc", "TF-ATT-1-Tc-s1", "TF-ATT-4-Tc-s1"]
+             ("BC-Tc", "TF-ATT-1-Tc"), ("TF-ATT-1-Tc", "TF-ATT-1-T1"), ("TF-ATT-4-Tc", "TF-ATT-4-T1"), ("BCh40-T1", "TF-ATT-1-T1"),
+             ("H1@10-Tc", "BCh40-Tc"), ("H1@10-Tc", "K2@10-Tc"), ("H1@10-Tc", "TF-ATT-1-Tc"), ("H1@10-T1", "TF-ATT-1-T1"), ("H1@10-Tc", "TF-ATT-4-Tc"),
+             ("H1@10-T1", "K2@10-T1"), ("H1@10-Tc", "BC-Tc")]
+    BLIND = ["H1@10-Tc", "BCh40-Tc", "BC-Tc", "TF-ATT-1-Tc-s1", "TF-ATT-4-Tc-s1"]
 else:
     idx = json.load(open("docs/tables/ctx10k-ckpts.json"))
     QLM = {}

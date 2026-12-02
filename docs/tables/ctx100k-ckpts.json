@@ -1,0 +1,67 @@
+{
+ "note": "EXPLORATORY (overnight 2026-12-02): engine checkpoints of the 100k contextual-role arms of v6/ctx10k.py",
+ "engine": {
+  "module": "/Users/christopherhay/chris-source/qlm-ctx/target/pyrepr/qlm.so",
+  "binary": "/Users/christopherhay/chris-source/qlm-ctx/target/release/qlm",
+  "module_sha256": "b252047b289461d41049898b2486a5443b0591768c82df65fe2479d40983d2a9",
+  "binary_sha256": "a3c87c062978bc6f2cdc289452f4803ef85bf0d230d13229df7e06e1798b8c20",
+  "native_manifest": {
+   "engine_module": "/Users/christopherhay/chris-source/qlm-ctx/target/pyrepr/qlm.so",
+   "attention": "native qlm.AttentionStep",
+   "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+   "optimiser": "SciPy L-BFGS-B (Python)",
+   "parity": {
+    "ro": {
+     "states_max_abs_diff": 2.7755575615628914e-16,
+     "positions": 199474,
+     "pairs": 1281175,
+     "seconds": 0.9045059680938721
+    },
+    "fit": {
+     "states_max_abs_diff": 1.6653345369377348e-16,
+     "positions": 14199,
+     "pairs": 95751,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 2.370813133881475e-15,
+     "seconds": 0.523655891418457
+    },
+    "sel": {
+     "states_max_abs_diff": 1.6653345369377348e-16,
+     "positions": 25865,
+     "pairs": 160342,
+     "seconds": 0.0987691879272461
+    }
+   }
+  }
+ },
+ "checkpoints": {
+  "H1@10": {
+   "path": "ckpt/ctx100k-H1@10",
+   "role": "occurrence",
+   "select_numpy": 4.55042324352967,
+   "select_engine": 4.550423243529679,
+   "select_max_token_abs_diff": 6.444081379619604e-13,
+   "role_feature_max_abs_diff": 3.9968028886505635e-15,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "T_star": 0.9841763889542963,
+   "checkpoint_T": "ckpt/ctx100k-H1@10-T",
+   "dev_T1": 4.636854479882476,
+   "dev_Tstar": 4.63587757240887,
+   "select_Tstar": 4.548594762968332
+  },
+  "K2@10": {
+   "path": "ckpt/ctx100k-K2@10",
+   "role": "static",
+   "select_numpy": 4.613586027993984,
+   "select_engine": 4.613586027993971,
+   "select_max_token_abs_diff": 6.469390995134106e-13,
+   "role_feature_max_abs_diff": 2.220446049250313e-16,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "T_star": 0.9839745041967125,
+   "checkpoint_T": "ckpt/ctx100k-K2@10-T",
+   "dev_T1": 4.708495164200426,
+   "dev_Tstar": 4.707481629402775,
+   "select_Tstar": 4.611564717112895
+  }
+ }
+}
