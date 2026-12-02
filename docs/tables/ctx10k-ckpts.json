@@ -1,0 +1,160 @@
+{
+ "note": "EXPLORATORY (overnight 2026-12-02): engine checkpoints of the 10k contextual-role models of v6/ctx10k.py, and",
+ "engine": {
+  "module": "/Users/christopherhay/chris-source/qlm-ctx/target/pyrepr/qlm.so",
+  "binary": "/Users/christopherhay/chris-source/qlm-ctx/target/release/qlm",
+  "module_sha256": "b252047b289461d41049898b2486a5443b0591768c82df65fe2479d40983d2a9",
+  "binary_sha256": "0d456d81f4377e946758517b11feafc621909ad63d9189f2d5311c870f8be831",
+  "native_manifest": {
+   "engine_module": "/Users/christopherhay/chris-source/qlm-ctx/target/pyrepr/qlm.so",
+   "attention": "native qlm.AttentionStep",
+   "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+   "optimiser": "SciPy L-BFGS-B (Python)",
+   "parity": {
+    "ro": {
+     "states_max_abs_diff": 2.220446049250313e-16,
+     "positions": 140582,
+     "pairs": 949466,
+     "seconds": 0.9838962554931641
+    },
+    "sel": {
+     "states_max_abs_diff": 2.220446049250313e-16,
+     "positions": 25865,
+     "pairs": 160342,
+     "seconds": 0.17989134788513184
+    }
+   }
+  },
+  "revision": {
+   "branch": "engine/ctx-roles",
+   "commit": "a1affc7",
+   "merged": "chrishayuk/qlm#11 merge 743e45d (main)",
+   "cargo_test_release": "92 passed, 0 failed"
+  }
+ },
+ "checkpoints": {
+  "K0": {
+   "path": "ckpt/ctx10k-K0",
+   "checkpoint_id": "afd674323d5a08c39fe5a3478a94243bfc3478022236822298983c3f8562953d",
+   "role": null,
+   "width": 64,
+   "select_numpy": 5.193624813830677,
+   "select_engine": 5.193624813830677,
+   "select_max_token_abs_diff": 7.318590178329032e-13,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "one day the little girl was very kind and strong .",
+    "molly so impressed !",
+    "the next time , a little boy named ."
+   ],
+   "seconds": 47.34607481956482
+  },
+  "H1": {
+   "path": "ckpt/ctx10k-H1",
+   "checkpoint_id": "b85424354a1641b706531f6d694236357d39542543068a79ae302bc34e784491",
+   "role": "occurrence",
+   "width": 96,
+   "select_numpy": 5.088546249195767,
+   "select_engine": 5.088546249195775,
+   "select_max_token_abs_diff": 7.147823999353875e-13,
+   "role_feature_max_abs_diff": 4.218847493575595e-15,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "one day the leash , the surprise named jane was holding her hive .",
+    "from then on her teddies !",
+    "once there was a little girl ."
+   ],
+   "seconds": 74.03747010231018
+  },
+  "H1@10": {
+   "path": "ckpt/ctx10k-H1@10",
+   "checkpoint_id": "f6fd4bbe0934dede77bf7fe57357095ee44853872b2abd2187d282559a2729ac",
+   "role": "occurrence",
+   "width": 96,
+   "select_numpy": 5.080087250084088,
+   "select_engine": 5.080087250084084,
+   "select_max_token_abs_diff": 7.052136652418994e-13,
+   "role_feature_max_abs_diff": 4.218847493575595e-15,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "one day the little girl was very important lap are nice .",
+    "one day , she was screws to be a hippo .",
+    "after now his anna wound the mouse felt finished , i know what was scary and smiled ."
+   ],
+   "seconds": 79.4377920627594
+  },
+  "K2": {
+   "path": "ckpt/ctx10k-K2",
+   "checkpoint_id": "27b1d4ce5f7b267994812506c6a10923aa36bde33d7547cddcf44e2ca1eed7bd",
+   "role": "static",
+   "width": 96,
+   "select_numpy": 5.105722789837151,
+   "select_engine": 5.10572278983716,
+   "select_max_token_abs_diff": 7.163020177003432e-13,
+   "role_feature_max_abs_diff": 4.440892098500626e-16,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "one day the little girl was very infants decided to have it ever difficult .",
+    "she was so sad , because she could fly , lily saw a zipped inside the harbor .",
+    "one day ."
+   ],
+   "seconds": 91.07056593894958
+  }
+ },
+ "regression_vs_bab53ad": {
+  "base_binary": "/private/tmp/claude-501/-Users-christopherhay-chris-source-esoteric/206ed9a0-0efb-4435-a36b-fe5c5c0aeb07/scratchpad/base/qlm",
+  "base_binary_sha256": "7c525c76a26e5a535105cd16599790c7072a84ac8cbad13a26dba9e4e430ab64",
+  "base_module": "/private/tmp/claude-501/-Users-christopherhay-chris-source-esoteric/206ed9a0-0efb-4435-a36b-fe5c5c0aeb07/scratchpad/baserepr",
+  "sentences_python": 500,
+  "checkpoints": {
+   "ckpt/fblock-F1-10k": {
+    "cli_score_identical": true,
+    "cli_session_identical": true,
+    "cli_generate_identical": true,
+    "cli_inspect_identical_lines": true,
+    "python_logp_identical": true,
+    "python_states_identical": true
+   },
+   "ckpt/day-100k-BC-pen": {
+    "cli_score_identical": true,
+    "cli_session_identical": true,
+    "cli_generate_identical": true,
+    "cli_inspect_identical_lines": true,
+    "python_logp_identical": true,
+    "python_states_identical": true
+   },
+   "ckpt/explore-10k-BC-pen": {
+    "cli_score_identical": true,
+    "cli_session_identical": true,
+    "cli_generate_identical": true,
+    "cli_inspect_identical_lines": true,
+    "python_logp_identical": true,
+    "python_states_identical": true
+   },
+   "ckpt/fblock-F3-10k-m2": {
+    "cli_score_identical": true,
+    "cli_session_identical": true,
+    "cli_generate_identical": true,
+    "cli_inspect_identical_lines": true,
+    "python_logp_identical": true,
+    "python_states_identical": true
+   }
+  }
+ }
+}
