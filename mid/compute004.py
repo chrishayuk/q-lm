@@ -201,12 +201,17 @@ def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max
     # earlier node), which removes relabellings of the same graph
     for j in range(1, k):
         s.add(z3.Or([nx[i][c] == j for i in range(j) for c in range(3)]))
-        # canonical forms (symmetry breaking only): commutative operands ordered; LOAD ignores b
-        for j, o in enumerate(ops):
+    # canonical forms (symmetry breaking only): commutative operands ordered; LOAD ignores b.
+    # Applied to EVERY node. (Before 2026-12-02 commit "compute004: canonical forms on every
+    # node", a loop-variable slip applied them only to node k-1 and not at all for k = 1: less
+    # symmetry removed, no solution excluded. All MID-COMPUTE-004..008 results were produced
+    # before this fix.)
+    for i in range(k):
+        for oi, o in enumerate(ops):
             if o in ("ADD", "MUL"):
-                s.add(z3.Implies(op[i] == j, z3.ULE(a[i], b[i])))
+                s.add(z3.Implies(op[i] == oi, z3.ULE(a[i], b[i])))
             if o == "LOAD":
-                s.add(z3.Implies(op[i] == j, b[i] == 0))
+                s.add(z3.Implies(op[i] == oi, b[i] == 0))
     HALT = k
     if extra is not None:  # extra constraints over the program's choice variables (MID-COMPUTE-007)
         extra(s, dict(k=k, D=D, M=M, ops=ops, pairs=pairs, op=op, dst=dst, a=a, b=b, pr=pr, nx=nx, HALT=HALT))
