@@ -27,6 +27,45 @@
     0.0
    ]
   },
+  "BCh40-cache": {
+   "stories": 82,
+   "stories_with_named_protagonist": 64,
+   "name_persistence": 0.03515625,
+   "introduces_other_name": 0.48046875,
+   "mentions_pronoun": 0.4298780487804878,
+   "distinct_2": 0.9718765248772853,
+   "J1_bits_per_token": 6.07999030361237,
+   "name_persistence_ci95": [
+    0.015625,
+    0.05859375
+   ]
+  },
+  "H1@10-cache": {
+   "stories": 82,
+   "stories_with_named_protagonist": 64,
+   "name_persistence": 0.03515625,
+   "introduces_other_name": 0.5546875,
+   "mentions_pronoun": 0.4451219512195122,
+   "distinct_2": 0.9709800883236586,
+   "J1_bits_per_token": 6.511281501298288,
+   "name_persistence_ci95": [
+    0.015625,
+    0.05859375
+   ]
+  },
+  "H1@10-reset": {
+   "stories": 82,
+   "stories_with_named_protagonist": 64,
+   "name_persistence": 0.00390625,
+   "introduces_other_name": 0.6171875,
+   "mentions_pronoun": 0.4603658536585366,
+   "distinct_2": 0.9779409365339522,
+   "J1_bits_per_token": 6.904150362651503,
+   "name_persistence_ci95": [
+    0.0,
+    0.01171875
+   ]
+  },
   "TF-ATT-1-S-reset": {
    "stories": 246,
    "stories_with_named_protagonist": 192,

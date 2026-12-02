@@ -15,21 +15,15 @@
      "states_max_abs_diff": 2.220446049250313e-16,
      "positions": 140582,
      "pairs": 949466,
-     "seconds": 0.8275561332702637
+     "seconds": 0.427217960357666
     },
     "sel": {
      "states_max_abs_diff": 2.220446049250313e-16,
      "positions": 25865,
      "pairs": 160342,
-     "seconds": 0.1352529525756836
+     "seconds": 0.05653214454650879
     }
    }
-  },
-  "revision": {
-   "branch": "engine/ctx-roles",
-   "commit": "a1affc7",
-   "merged": "chrishayuk/qlm#11 merge 743e45d (main)",
-   "cargo_test_release": "92 passed, 0 failed"
   }
  },
  "checkpoints": {
@@ -51,7 +45,7 @@
     "molly so impressed !",
     "the next time , a little boy named ."
    ],
-   "seconds": 25.663024187088013
+   "seconds": 13.240600109100342
   },
   "H1": {
    "path": "ckpt/ctx10k-H1",
@@ -72,7 +66,7 @@
     "from then on her teddies !",
     "once there was a little girl ."
    ],
-   "seconds": 19.874176025390625
+   "seconds": 19.123756170272827
   },
   "H1@10": {
    "path": "ckpt/ctx10k-H1@10",
@@ -93,7 +87,7 @@
     "one day , she was screws to be a hippo .",
     "after now his anna wound the mouse felt finished , i know what was scary and smiled ."
    ],
-   "seconds": 23.73234272003174
+   "seconds": 18.598639965057373
   },
   "K2": {
    "path": "ckpt/ctx10k-K2",
@@ -114,32 +108,10 @@
     "she was so sad , because she could fly , lily saw a zipped inside the harbor .",
     "one day ."
    ],
-   "seconds": 16.891836166381836
+   "seconds": 17.65252184867859
   },
-  "H1@30": {
-   "path": "ckpt/ctx10k-H1@30",
-   "checkpoint_id": "b498b5a899854af29ef7bfe0f97f6e75a22ed2754c7dfefd0575fb1e895c1371",
-   "role": "occurrence",
-   "width": 96,
-   "select_numpy": 5.099637969396594,
-   "select_engine": 5.099637969396591,
-   "select_max_token_abs_diff": 7.389644451905042e-13,
-   "role_feature_max_abs_diff": 4.218847493575595e-15,
-   "prefix_invariance_max_abs_diff": 0.0,
-   "prefix_invariance_sentences": 300,
-   "cli_tokens": 25865,
-   "incremental_vs_full_max_abs_diff": 0.0,
-   "cli_vs_python_binding_max_abs_diff": 0.0,
-   "generate_seed1": [
-    "one day the little girl was very important lesson that it was long .",
-    "from then on his swinging and bright fork !",
-    "after projects his bike with joy ."
-   ],
-   "seconds": 21.404501914978027,
-   "readout_fit_note": "ctx10k dev fit stopped at its session deadline (complete False; docs/tables/lcurve-ctx10k-dev.log): the checkpoint holds the saved partial readout"
-  },
-  "K2@10": {
-   "path": "ckpt/ctx10k-K2@10",
+  "K2@10-partial": {
+   "path": "ckpt/ctx10k-K2@10-partial",
    "checkpoint_id": "da71b906347515079ce225901d990b6f34d46d18a3a61dfd8c38dd520624e06e",
    "role": "static",
    "width": 96,
@@ -158,7 +130,73 @@
     "she was so sad , because she could fly , lily says , \u00e2 \u20ac \u0153 let ' s mom might say the owl said close ."
    ],
    "seconds": 17.15864610671997,
-   "readout_fit_note": "ctx10k dev fit stopped at its session deadline (complete False; docs/tables/lcurve-ctx10k-dev.log): the checkpoint holds the saved partial readout"
+   "readout_fit_note": "ctx10k dev fit stopped at its session deadline (complete False; docs/tables/lcurve-ctx10k-dev.log): the checkpoint holds the saved partial readout",
+   "note": "readout from the fit stopped at its 01:38Z deadline (complete False); superseded by the resumed, complete fit"
+  },
+  "H1@30-partial": {
+   "path": "ckpt/ctx10k-H1@30-partial",
+   "checkpoint_id": "b498b5a899854af29ef7bfe0f97f6e75a22ed2754c7dfefd0575fb1e895c1371",
+   "role": "occurrence",
+   "width": 96,
+   "select_numpy": 5.099637969396594,
+   "select_engine": 5.099637969396591,
+   "select_max_token_abs_diff": 7.389644451905042e-13,
+   "role_feature_max_abs_diff": 4.218847493575595e-15,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "one day the little girl was very important lesson that it was long .",
+    "from then on his swinging and bright fork !",
+    "after projects his bike with joy ."
+   ],
+   "seconds": 21.404501914978027,
+   "readout_fit_note": "ctx10k dev fit stopped at its session deadline (complete False; docs/tables/lcurve-ctx10k-dev.log): the checkpoint holds the saved partial readout",
+   "note": "readout from the fit stopped at its 01:38Z deadline (complete False); superseded by the resumed, complete fit"
+  },
+  "H1@30": {
+   "path": "ckpt/ctx10k-H1@30",
+   "checkpoint_id": "e8f3adefa4b12e2fa0eab5109bf629b7469beec4253eefbfff92c66b1bb4ddfb",
+   "role": "occurrence",
+   "width": 96,
+   "select_numpy": 5.099638998772906,
+   "select_engine": 5.099638998772905,
+   "select_max_token_abs_diff": 7.229772336359019e-13,
+   "role_feature_max_abs_diff": 4.218847493575595e-15,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "one day the little girl was very important lesson that it was long .",
+    "from then on his swinging and bright fork !",
+    "after produced his bike with joy ."
+   ],
+   "seconds": 18.604547023773193
+  },
+  "K2@10": {
+   "path": "ckpt/ctx10k-K2@10",
+   "checkpoint_id": "fe76a2536bb84302954c4a7cbf2163adaff4ec184c5030967a9d1e781c022c52",
+   "role": "static",
+   "width": 96,
+   "select_numpy": 5.1114927168379705,
+   "select_engine": 5.111492716837983,
+   "select_max_token_abs_diff": 7.336353746723034e-13,
+   "role_feature_max_abs_diff": 4.440892098500626e-16,
+   "prefix_invariance_max_abs_diff": 0.0,
+   "prefix_invariance_sentences": 300,
+   "cli_tokens": 25865,
+   "incremental_vs_full_max_abs_diff": 0.0,
+   "cli_vs_python_binding_max_abs_diff": 0.0,
+   "generate_seed1": [
+    "other out to make loud smaller and quickly .",
+    "john smiled and said .",
+    "she was so sad , because she could fly , lily says , \u00e2 \u20ac \u0153 let ' s mom midst something times and then said , nobody took the"
+   ],
+   "seconds": 17.263520002365112
   }
  },
  "regression_vs_bab53ad": {
@@ -199,6 +237,63 @@
     "python_logp_identical": true,
     "python_states_identical": true
    }
+  }
+ },
+ "temperature": {
+  "K0": {
+   "checkpoint": "ckpt/ctx10k-K0-T",
+   "T_star": 1.004950619879766,
+   "dev_T1": 5.177957033468376,
+   "dev_Tstar": 5.177862148104089,
+   "select_T1": 5.193624813830677,
+   "select_Tstar": 5.193247354227075,
+   "engine_select_Tstar": 5.193247354227078,
+   "max_token_gap": 7.039438476574844e-13,
+   "source_complete_fit": true
+  },
+  "H1": {
+   "checkpoint": "ckpt/ctx10k-H1-T",
+   "T_star": 1.0372664508090474,
+   "dev_T1": 5.069034361929741,
+   "dev_Tstar": 5.06405303413214,
+   "select_T1": 5.088546249195768,
+   "select_Tstar": 5.081676670173576,
+   "engine_select_Tstar": 5.081676670173577,
+   "max_token_gap": 6.998845947236987e-13,
+   "source_complete_fit": true
+  },
+  "H1@10": {
+   "checkpoint": "ckpt/ctx10k-H1@10-T",
+   "T_star": 1.0098675665087233,
+   "dev_T1": 5.061680031909708,
+   "dev_Tstar": 5.061308855853938,
+   "select_T1": 5.080087250084088,
+   "select_Tstar": 5.079193821549366,
+   "engine_select_Tstar": 5.079193821549368,
+   "max_token_gap": 7.283063041541027e-13,
+   "source_complete_fit": true
+  },
+  "K2": {
+   "checkpoint": "ckpt/ctx10k-K2-T",
+   "T_star": 1.0256354828249246,
+   "dev_T1": 5.083160622954702,
+   "dev_Tstar": 5.08076415592357,
+   "select_T1": 5.105722789837152,
+   "select_Tstar": 5.10173208732694,
+   "engine_select_Tstar": 5.101732087326931,
+   "max_token_gap": 7.369278798297074e-13,
+   "source_complete_fit": true
+  },
+  "K2@10": {
+   "checkpoint": "ckpt/ctx10k-K2@10-T",
+   "T_star": 1.0053219110713654,
+   "dev_T1": 5.091075145470964,
+   "dev_Tstar": 5.090966136617708,
+   "select_T1": 5.1114927168379705,
+   "select_Tstar": 5.111057036726034,
+   "engine_select_Tstar": 5.111057036726032,
+   "max_token_gap": 7.396305790052793e-13,
+   "source_complete_fit": true
   }
  }
 }

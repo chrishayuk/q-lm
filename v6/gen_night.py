@@ -34,13 +34,18 @@ if CELL == "100k":
     BLIND = ["BCh40-Tc", "BC-Tc", "TF-ATT-1-Tc-s1", "TF-ATT-4-Tc-s1"]
 else:
     idx = json.load(open("docs/tables/ctx10k-ckpts.json"))
-    QLM = {a: idx[a]["checkpoint"] for a in idx if isinstance(idx[a], dict) and "checkpoint" in idx[a] and os.path.isdir(idx[a]["checkpoint"])}
+    QLM = {}
+    for arm in os.environ.get("CTX_ARMS", "K0 H1@10 K2").split():
+        QLM[f"{arm}-T1"] = "ckpt/" + os.path.basename(idx["checkpoints"][arm]["path"]) if "path" in idx["checkpoints"][arm] else f"ckpt/ctx10k-{arm}"
+        QLM[f"{arm}-Tc"] = idx["temperature"][arm]["checkpoint"]
     REUSE = {}
     TFNEW = {f"TF-ATT-{h}-{t}-s{s}": (h, s) for h in (1, 4) for s in (1, 2, 3) for t in ("T1", "Tc")}
     have = set(QLM)
-    PAIRS = [(a, b) for a, b in (("H1@10-Tc", "K0-Tc"), ("H1@10-Tc", "K2@10-Tc"), ("K2@10-Tc", "K0-Tc"), ("H1@10-Tc", "TF-ATT-4-Tc"),
+    PAIRS = [(a, b) for a, b in (("H1@10-Tc", "K0-Tc"), ("H1@10-Tc", "K2-Tc"), ("K2-Tc", "K0-Tc"), ("H1@10-Tc", "TF-ATT-4-Tc"),
                                  ("H1@10-Tc", "TF-ATT-1-Tc"), ("K0-Tc", "TF-ATT-4-Tc"), ("H1@10-T1", "H1@10-Tc"), ("TF-ATT-1-Tc", "TF-ATT-1-T1"),
-                                 ("TF-ATT-4-Tc", "TF-ATT-4-T1"))
+                                 ("TF-ATT-4-Tc", "TF-ATT-4-T1"),
+                                 ("H1@10-Tc", "K2@10-Tc"), ("H1@10-T1", "K2@10-T1"), ("H1@10-T1", "TF-ATT-4-T1"), ("H1@10-T1", "TF-ATT-1-T1"),
+                                 ("K0-T1", "TF-ATT-4-T1"), ("H1@10-Tc", "TF-ATT-4-T1"))
              if all((x in have) or x.startswith("TF") for x in (a, b))]
     BLIND = [a for a in ("H1@10-Tc", "K2@10-Tc", "K0-Tc") if a in have] + ["TF-ATT-1-Tc-s1", "TF-ATT-4-Tc-s1"]
 for a, src in REUSE.items():

@@ -1,0 +1,64 @@
+{
+ "note": "EXPLORATORY (overnight 2026-12-02): a story CACHE as an explicit associative memory, the classical statistical",
+ "cell": "100k",
+ "models": {
+  "BCh40": {
+   "beta_content": 3.063565882142609,
+   "beta_stop": 0.3173686898204764,
+   "dev_bits_no_cache": 4.640673343364152,
+   "dev_bits_cache": 4.3716053969842665,
+   "select_bits_no_cache": 4.552459056559137,
+   "select_bits_cache": 4.342926898667517,
+   "change": {
+    "overall": {
+     "diff": -0.20953215789162094,
+     "ci95": [
+      -0.22972369977646617,
+      -0.1888268208477263
+     ],
+     "tokens": 25781
+    },
+    "sentence index >= 2": {
+     "diff": -0.22411934458797161,
+     "ci95": [
+      -0.2453432598779677,
+      -0.20246793051505413
+     ],
+     "tokens": 24103
+    },
+    "first sentence (must be 0)": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "tokens": 1678
+    },
+    "word only in an earlier sentence (class b)": {
+     "diff": -0.7102973375245699,
+     "ci95": [
+      -0.7531177834355017,
+      -0.6684733518796098
+     ],
+     "tokens": 10943
+    },
+    "names from an earlier sentence (without 'the')": {
+     "diff": -1.5405614223126343,
+     "ci95": [
+      -2.0110047165978995,
+      -1.1049477298327464
+     ],
+     "tokens": 735
+    },
+    "first mentions (class 3)": {
+     "diff": 0.230897196561875,
+     "ci95": [
+      0.21655624676684299,
+      0.24526942430399806
+     ],
+     "tokens": 11334
+    }
+   }
+  }
+ }
+}

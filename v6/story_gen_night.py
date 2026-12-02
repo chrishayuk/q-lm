@@ -82,7 +82,57 @@ def tf_story(m, first, seed, T, carry):
     return story
 
 
+def qlm_cache_story(ck, beta, first, seed, cell):
+    """Q-LM + story cache: every sentence starts afresh at START (sentence-level block, native engine states via
+    BlockModel.states), and the readout's logits gain beta_c / beta_s * log(1 + n_w) for words w in the story's earlier
+    sentences (v6/cache_night.py's mechanism; beta fitted there on dev 0-999 with T = 1; here applied to the dev-T*
+    readout). Sampling in numpy from the engine's states."""
+    import ckpt as ck_
+    if ck not in _CK:
+        man, arr, voc = ck_.load(ck)
+        _CK[ck] = (qexp_qlm.BlockModel(ck), arr["w"], voc)
+    mc, W, voc = _CK[ck]
+    widx = {w: i for i, w in enumerate(voc)}
+    END_ = len(voc)
+    stop = np.array([(w in LEX_STOP) or not any(c.isalpha() for c in w) for w in voc] + [True])
+    rng = np.random.default_rng(seed)
+    story, hist = [first], {}
+    for w in first:
+        if w in widx:
+            hist[widx[w]] = hist.get(widx[w], 0) + 1
+    for _ in range(NS):
+        ids = []
+        while len(ids) < CAP:
+            X, _ = mc.states([ids + [END_]])
+            z = np.r_[np.asarray(X)[-1], 1.0] @ W
+            if hist:
+                ws = np.fromiter(hist.keys(), int, len(hist))
+                z[ws] += np.where(stop[ws], beta[1], beta[0]) * np.log1p(np.fromiter(hist.values(), float, len(hist)))
+            z -= z.max()
+            pr = np.exp(z)
+            pr /= pr.sum()
+            nxt = int(rng.choice(len(pr), p=pr))
+            if nxt == END_:
+                break
+            ids.append(nxt)
+        story.append([voc[i] for i in ids])
+        for i in ids:
+            hist[i] = hist.get(i, 0) + 1
+    return story
+
+
+_CK = {}
+LEX_STOP = set(LEX["stopwords"])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("QLM_REPR", os.path.expanduser("~/chris-source/qlm-ctx/target/pyrepr"))
+import qexp  # noqa: E402
+
+qexp_qlm = qexp.qlm
+CB = {c: json.load(open(f"docs/tables/explore/cache-night-{c}.json"))["models"] for c in ("10k", "100k")}
 ARMS = {"BCh40-reset": ("qlm", False), "BCh40-carry": ("qlm", True)}
+ARMS["BCh40-cache"] = ("qlmcache", "ckpt/day-100k-BCh40-pen-T", (CB["100k"]["BCh40"]["beta_content"], CB["100k"]["BCh40"]["beta_stop"]), "100k")
+ARMS["H1@10-cache"] = ("qlmcache", "ckpt/ctx10k-H1@10-T", (CB["10k"]["H1@10"]["beta_content"], CB["10k"]["H1@10"]["beta_stop"]), "10k")
+ARMS["H1@10-reset"] = ("qlmcache", "ckpt/ctx10k-H1@10-T", (0.0, 0.0), "10k")
 for h in (1, 4):
     for s in (1, 2, 3):
         ARMS[f"TF-ATT-{h}-S-reset-s{s}"] = ("S", h, s, False)
@@ -95,7 +145,10 @@ for a, spec in ARMS.items():
         stories[a] = [json.loads(l) for l in open(path)]
         continue
     out = []
-    if spec[0] == "qlm":
+    if spec[0] == "qlmcache":
+        for i, f in enumerate(FIRST):
+            out.append(qlm_cache_story(spec[1], spec[2], f, 7000 + i, spec[3]))
+    elif spec[0] == "qlm":
         for i, f in enumerate(FIRST):
             out.append(qlm_story("ckpt/day-100k-BCh40-pen-T", f, 7000 + i, spec[1]))
     else:
@@ -140,7 +193,7 @@ def measures(sts):
 
 
 res = {"note": __doc__.split("\n")[0], "arms": {}}
-groups = {"BCh40-reset": ["BCh40-reset"], "BCh40-carry": ["BCh40-carry"]}
+groups = {a: [a] for a in ("BCh40-reset", "BCh40-carry", "BCh40-cache", "H1@10-cache", "H1@10-reset")}
 for h in (1, 4):
     for kind in ("S-reset", "S-carry", "ST"):
         groups[f"TF-ATT-{h}-{kind}"] = [f"TF-ATT-{h}-{kind}-s{s}" for s in (1, 2, 3)]
@@ -155,7 +208,7 @@ for gname, members in groups.items():
     g.log(f"{gname}: " + json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()}))
 rb = random.Random(42)
 blind = []
-for gname in ("BCh40-carry", "BCh40-reset", "TF-ATT-1-ST", "TF-ATT-4-ST", "TF-ATT-1-S-carry"):
+for gname in ("BCh40-cache", "H1@10-cache", "BCh40-reset", "TF-ATT-1-ST", "TF-ATT-4-ST"):
     pool = [st for a in groups[gname] for st in stories[a]]
     for st in rb.sample(pool, 6):
         blind.append((gname, " / ".join(" ".join(s) for s in st)))
