@@ -1,0 +1,30 @@
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:16:33Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.72 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.42 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:20:10Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.66 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 3s; peak RSS 0.43 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:20:16Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.66 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 3s; peak RSS 0.43 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:24:47Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.59 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.44 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:30:41Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.49 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 2s; peak RSS 0.44 GB
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:30:41Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.49 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 2s; peak RSS 0.44 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:43:48Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.27 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.44 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:52:48Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.12 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.43 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T08:57:37Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631863.04 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.43 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+=== LEARNING-CURVE-001 cell bind-night-100k at 2026-12-02T09:03:31Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631862.94 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.43 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
