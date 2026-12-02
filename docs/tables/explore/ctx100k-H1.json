@@ -1,0 +1,178 @@
+{
+ "note": "EXPLORATORY (contextual session 2026-12-01 20:32Z-22:32Z; CONTEXTUAL-REPRESENTATION / CONTEXTUAL-TRANSFORM",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 199474,
+    "pairs": 1281175,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 7.374201810674636e-15,
+    "seconds": 7.627780914306641
+   },
+   "fit": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.8183504546334802e-15,
+    "seconds": 0.5401380062103271
+   },
+   "sel": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.10789895057678223
+   }
+  }
+ },
+ "arms": {
+  "H1": {
+   "inputs": 160,
+   "train": 4.073025336647603,
+   "dev": 4.60415997297666,
+   "select": 4.519388036434927,
+   "complete": false,
+   "stop": "BUDGET STOP (deadline): last iterate kept",
+   "iterations": 833,
+   "seconds": 1990.5632870197296,
+   "cpu_seconds": 24421.165096,
+   "vs_K0": {
+    "overall": {
+     "diff": -0.13332049748689803,
+     "ci95": [
+      -0.14246108796856316,
+      -0.12457018500154553
+     ],
+     "counts": true,
+     "by_group": {
+      "pos 0-1": -0.1202079206028532,
+      "pos 2-4": -0.13433998381598927,
+      "pos 5-9": -0.13563418938798188,
+      "pos 10+": -0.13691203747093214,
+      "freq top50": -0.13983534280281437,
+      "freq 51-500": -0.16351590727552562,
+      "freq rarer": -0.11913631664157584,
+      "freq END": -0.0030465649637876125,
+      "retrieval-eligible": -0.14019313885991708,
+      "not eligible": -0.13289409684985148
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.14019313885991705,
+     "ci95": [
+      -0.17119634130588526,
+      -0.10978242195753944
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": -0.13289409684985148,
+     "ci95": [
+      -0.14197942954102297,
+      -0.12413098153630203
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": -0.13372088893758233,
+     "ci95": [
+      -0.18228153488370644,
+      -0.08468722409408658
+     ],
+     "tokens": 2691
+    },
+    "common_set": {
+     "diff": -0.13617722072491473,
+     "ci95": [
+      -0.14523721173362303,
+      -0.1277501349033052
+     ],
+     "tokens": 23783
+    },
+    "early_pos_le4": {
+     "diff": -0.12866502619601697,
+     "ci95": [
+      -0.13854133772048566,
+      -0.11863277565029531
+     ],
+     "tokens": 9961
+    },
+    "late_pos_gt4": {
+     "diff": -0.13623631423290325,
+     "ci95": [
+      -0.14885115121602796,
+      -0.12397807911739714
+     ],
+     "tokens": 15904
+    }
+   }
+  }
+ },
+ "prefix_invariance_max_abs_diff": {
+  "H1": 0.0,
+  "state [e; r]": 0.0
+ },
+ "H1@10 - H1": {
+  "overall": {
+   "diff": 0.031035207094742476,
+   "ci95": [
+    0.026268177600805624,
+    0.035828819991403936
+   ],
+   "counts": false,
+   "by_group": {
+    "pos 0-1": 0.03601804423015257,
+    "pos 2-4": 0.02971158389915187,
+    "pos 5-9": 0.03010495437065291,
+    "pos 10+": 0.030472382800222644,
+    "freq top50": 0.021529987215122982,
+    "freq 51-500": 0.060620253692524495,
+    "freq rarer": 0.026052458739670825,
+    "freq END": 0.0013419853889487592,
+    "retrieval-eligible": 0.016615845603103908,
+    "not eligible": 0.031929830368696066
+   }
+  },
+  "retrieval_eligible": {
+   "diff": 0.016615845603103908,
+   "ci95": [
+    0.006211463188872459,
+    0.026870594850021683
+   ],
+   "tokens": 1511
+  },
+  "not_eligible": {
+   "diff": 0.031929830368696066,
+   "ci95": [
+    0.026982939122744985,
+    0.03686914117231547
+   ],
+   "tokens": 24354
+  },
+  "novel_bigram": {
+   "diff": -0.0114615546277532,
+   "ci95": [
+    -0.0468640070733915,
+    0.019479771550474336
+   ],
+   "tokens": 2691
+  },
+  "common_set": {
+   "diff": 0.03259352901528574,
+   "ci95": [
+    0.028257781726520912,
+    0.03695101934414418
+   ],
+   "tokens": 23783
+  }
+ },
+ "base_train_dev": {
+  "train": 4.287060432503894,
+  "dev": 4.745312151948199
+ }
+}
