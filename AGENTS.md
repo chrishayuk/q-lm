@@ -79,8 +79,10 @@ how parameters are learned.
 
 ## Architecture and code placement (adopted 2026-12-02)
 
-Rust holds the machinery, model state holds what is learned, Python discovers and evaluates.
-Engine layout and rules: the engine repository's `README.md` and `AGENTS.md` (chrishayuk/qlm).
+**`qlm` (chrishayuk/qlm, published) is the QLM engine, the implementation of QLM. This repository
+(`q-lm`) is experimentation only.** Rust holds the machinery, model state holds what is learned,
+and the experiments here discover and evaluate mechanisms. Engine layout and rules: `qlm`'s
+`README.md` and `AGENTS.md`.
 Review and open naming issues: `docs/architecture/review-2026-12-02.md`.
 
 - **Engine (Rust):** qualified, general mechanisms only. Two tracks:
@@ -92,8 +94,8 @@ Review and open naming issues: `docs/architecture/review-2026-12-02.md`.
   where any summary came from (supplied, inferred, formally verified).
 - **This repository:**
   - experiments, generators, benchmarks and analysis;
-  - reference implementations of mechanisms (each docstring names the engine module it
-    prototypes, or that now implements it);
+  - Python prototypes of mechanisms. Each docstring names the `qlm` module it prototypes, or
+    that now implements it. A prototype is a parity reference, not an implementation of QLM.
   - the Z3 reference learner; Lean proofs;
   - comparators (`transformer/`) and judges (`tools/`).
   - Historical files are not moved: recorded commands must keep working.
