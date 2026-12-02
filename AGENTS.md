@@ -2,6 +2,9 @@
 
 ## Architectural principles (adopted 2026-12-02)
 
+The canonical statement is in the engine's `AGENTS.md` (`qlm`). This copy applies to the experiments here; if
+the two differ, `qlm`'s governs.
+
 Q-LM is a statistical, graph-native language-model research programme. Its objective is to recover transformer
 capabilities through alternative computational and learning mechanisms, **not to recreate a conventional neural
 network using different libraries**. Framework independence (no PyTorch, JAX, TensorFlow, etc.) does not by itself
