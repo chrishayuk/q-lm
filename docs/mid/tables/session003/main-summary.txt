@@ -1,0 +1,180 @@
+
+=== clf=emb split=new_heldfam partitions=8 lam chosen=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+arm             acc  trace    eq1   eqcf  raweq  alive   unkP   unkR   conR     exp     ms
+hard-old      0.476  0.278  0.328  0.278  0.198  0.000    nan  0.000  0.000     6.1   1.07
+hard          0.432  0.163  0.289  0.236  0.196  0.000    nan  0.000  0.000     5.9   1.08
+greedy-sym    0.471  0.186  0.353  0.310  0.161  0.000  0.431  0.900  0.000     4.4   1.21
+beam-sym      0.468  0.184  0.349  0.306  0.162  0.263  0.415  0.905  0.000   442.2   6.90
+beam-det      0.461  0.172  0.360  0.313  0.148  0.275  0.632  0.267  0.000   442.2   6.98
+beam-pen      0.468  0.184  0.349  0.306  0.162  0.263  0.415  0.905  0.000   442.2   6.91
+by scenario (state-equivalent trace / acc):
+  hard-old     contra 0.00/0.00  late_resolved 0.00/0.41  late_unknown 0.00/0.15  now_ok 0.00/0.46  regular 0.73/0.77
+  hard         contra 0.00/0.00  late_resolved 0.00/0.37  late_unknown 0.00/0.14  now_ok 0.05/0.58  regular 0.60/0.64
+  greedy-sym   contra 0.00/0.00  late_resolved 0.22/0.33  late_unknown 0.48/0.89  now_ok 0.05/0.48  regular 0.48/0.53
+  beam-sym     contra 0.00/0.00  late_resolved 0.22/0.33  late_unknown 0.48/0.90  now_ok 0.04/0.47  regular 0.48/0.52
+  beam-det     contra 0.00/0.00  late_resolved 0.34/0.48  late_unknown 0.17/0.37  now_ok 0.04/0.52  regular 0.53/0.58
+  beam-pen     contra 0.00/0.00  late_resolved 0.22/0.33  late_unknown 0.48/0.90  now_ok 0.04/0.47  regular 0.48/0.52
+  beam-pen - hard [eqtrace]: +0.070 [+0.026, +0.116]  up 7/8, down 1/8
+  beam-pen - hard [acc]: +0.036 [-0.007, +0.076]  up 7/8, down 1/8
+  greedy-sym - hard [eqtrace]: +0.074 [+0.028, +0.121]  up 7/8, down 1/8
+  beam-sym - greedy-sym [eqtrace]: -0.004 [-0.008, -0.000]  up 1/8, down 4/8
+  beam-det - beam-sym [eqtrace]: +0.007 [-0.015, +0.032]  up 5/8, down 3/8
+  beam-pen - beam-sym [eqtrace]: +0.000 [+0.000, +0.000]  up 0/8, down 0/8
+  hard - hard-old [eqtrace]: -0.042 [-0.067, -0.012]  up 1/8, down 7/8
+  beam-pen - hard-old [eqtrace]: +0.028 [-0.028, +0.088]  up 5/8, down 3/8
+per-sentence gold-frame recall in classifier top-k:
+  all     @1 0.647  @2 0.817  @4 0.914  @8 0.996  @16 0.998
+  ent_ok  @1 0.675  @2 0.830  @4 0.925  @8 0.996  @16 0.997
+  share of sentences with correct entity detection 0.956
+beam-pen by width K: eq-trace / gold sequence alive in final beam / expansions / ms
+  K=1 0.308/0.185/9/1.3  K=2 0.308/0.268/31/1.7  K=4 0.306/0.349/115/3.1  K=8 0.306/0.447/442/6.9  K=16 0.306/0.551/965/13.1
+DIAGNOSTIC lambda sensitivity on this split (not used for selection), trace:
+  0.0: 0.306  0.5: 0.311  1.0: 0.319  2.0: 0.318  4.0: 0.284  8.0: 0.237
+
+=== clf=emb split=new_trainfam partitions=8 lam chosen=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+arm             acc  trace    eq1   eqcf  raweq  alive   unkP   unkR   conR     exp     ms
+hard-old      0.588  0.368  0.444  0.369  0.218  0.000    nan  0.000  0.000     5.3   1.11
+hard          0.656  0.516  0.516  0.516  0.141  0.000    nan  0.000  0.000     5.5   1.05
+greedy-sym    0.899  0.899  0.899  0.899  0.000  0.000  1.000  1.000  0.000     4.5   1.19
+beam-sym      0.899  0.899  0.899  0.899  0.000  0.000  1.000  1.000  0.000   445.1   6.61
+beam-det      0.804  0.804  0.804  0.804  0.000  0.095  1.000  0.189  0.000   445.1   6.67
+beam-pen      0.899  0.899  0.899  0.899  0.000  0.000  1.000  1.000  0.000   445.1   6.56
+by scenario (state-equivalent trace / acc):
+  hard-old     contra 0.00/0.00  late_resolved 0.00/0.48  late_unknown 0.00/0.17  now_ok 0.01/0.54  regular 1.00/1.00
+  hard         contra 0.00/0.00  late_resolved 0.00/0.48  late_unknown 0.00/0.17  now_ok 1.00/1.00  regular 1.00/1.00
+  greedy-sym   contra 0.00/0.00  late_resolved 1.00/1.00  late_unknown 1.00/1.00  now_ok 1.00/1.00  regular 1.00/1.00
+  beam-sym     contra 0.00/0.00  late_resolved 1.00/1.00  late_unknown 1.00/1.00  now_ok 1.00/1.00  regular 1.00/1.00
+  beam-det     contra 0.00/0.00  late_resolved 1.00/1.00  late_unknown 0.33/0.33  now_ok 1.00/1.00  regular 1.00/1.00
+  beam-pen     contra 0.00/0.00  late_resolved 1.00/1.00  late_unknown 1.00/1.00  now_ok 1.00/1.00  regular 1.00/1.00
+  beam-pen - hard [eqtrace]: +0.383 [+0.360, +0.404]  up 8/8, down 0/8
+  beam-pen - hard [acc]: +0.242 [+0.222, +0.262]  up 8/8, down 0/8
+  greedy-sym - hard [eqtrace]: +0.383 [+0.360, +0.404]  up 8/8, down 0/8
+  beam-sym - greedy-sym [eqtrace]: +0.000 [+0.000, +0.000]  up 0/8, down 0/8
+  beam-det - beam-sym [eqtrace]: -0.095 [-0.106, -0.083]  up 0/8, down 8/8
+  beam-pen - beam-sym [eqtrace]: +0.000 [+0.000, +0.000]  up 0/8, down 0/8
+  hard - hard-old [eqtrace]: +0.147 [+0.131, +0.164]  up 8/8, down 0/8
+  beam-pen - hard-old [eqtrace]: +0.530 [+0.510, +0.552]  up 8/8, down 0/8
+per-sentence gold-frame recall in classifier top-k:
+  all     @1 1.000  @2 1.000  @4 1.000  @8 1.000  @16 1.000
+  ent_ok  @1 1.000  @2 1.000  @4 1.000  @8 1.000  @16 1.000
+  share of sentences with correct entity detection 1.000
+beam-pen by width K: eq-trace / gold sequence alive in final beam / expansions / ms
+  K=1 0.899/0.899/9/1.2  K=2 0.899/0.899/31/1.7  K=4 0.899/0.899/115/2.8  K=8 0.899/0.899/445/6.5  K=16 0.899/0.899/970/12.3
+DIAGNOSTIC lambda sensitivity on this split (not used for selection), trace:
+  0.0: 0.899  0.5: 0.899  1.0: 0.899  2.0: 0.899  4.0: 0.880  8.0: 0.641
+
+=== clf=emb split=old_heldfam partitions=8 lam chosen=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+arm             acc  trace    eq1   eqcf  raweq  alive   unkP   unkR   conR     exp     ms
+hard-old      0.752  0.706  0.711  0.706  0.047  0.000    nan    nan    nan     4.6   1.07
+hard          0.626  0.390  0.586  0.577  0.049  0.000    nan    nan    nan     4.7   1.01
+greedy-sym    0.522  0.318  0.477  0.470  0.052  0.000  0.000    nan    nan     4.2   1.07
+beam-sym      0.518  0.316  0.475  0.467  0.051  0.345  0.000    nan    nan   413.2   6.65
+beam-det      0.571  0.354  0.524  0.517  0.055  0.307  0.000    nan    nan   413.2   6.62
+beam-pen      0.518  0.316  0.475  0.467  0.051  0.345  0.000    nan    nan   413.2   6.72
+by scenario (state-equivalent trace / acc):
+  hard-old     old 0.71/0.75
+  hard         old 0.58/0.63
+  greedy-sym   old 0.47/0.52
+  beam-sym     old 0.47/0.52
+  beam-det     old 0.52/0.57
+  beam-pen     old 0.47/0.52
+  beam-pen - hard [eqtrace]: -0.110 [-0.163, -0.057]  up 1/8, down 7/8
+  beam-pen - hard [acc]: -0.107 [-0.158, -0.057]  up 1/8, down 7/8
+  greedy-sym - hard [eqtrace]: -0.107 [-0.160, -0.054]  up 0/8, down 7/8
+  beam-sym - greedy-sym [eqtrace]: -0.003 [-0.007, -0.000]  up 1/8, down 4/8
+  beam-det - beam-sym [eqtrace]: +0.049 [+0.021, +0.083]  up 7/8, down 0/8
+  beam-pen - beam-sym [eqtrace]: +0.000 [+0.000, +0.000]  up 0/8, down 0/8
+  hard - hard-old [eqtrace]: -0.129 [-0.187, -0.067]  up 0/8, down 8/8
+  beam-pen - hard-old [eqtrace]: -0.238 [-0.291, -0.185]  up 0/8, down 8/8
+per-sentence gold-frame recall in classifier top-k:
+  all     @1 0.741  @2 0.868  @4 0.952  @8 0.994  @16 0.996
+  ent_ok  @1 0.761  @2 0.883  @4 0.967  @8 0.994  @16 0.996
+  share of sentences with correct entity detection 0.974
+beam-pen by width K: eq-trace / gold sequence alive in final beam / expansions / ms
+  K=1 0.468/0.316/8/1.1  K=2 0.469/0.436/29/1.6  K=4 0.468/0.552/107/2.9  K=8 0.467/0.661/413/6.6  K=16 0.467/0.748/895/12.2
+DIAGNOSTIC lambda sensitivity on this split (not used for selection), trace:
+  0.0: 0.467  0.5: 0.477  1.0: 0.489  2.0: 0.523  4.0: 0.535  8.0: 0.575
+
+=== clf=slots split=new_heldfam partitions=8 lam chosen=[0.5, 0.5, 0.5, 0.0, 0.5, 0.0, 0.5, 0.5]
+arm             acc  trace    eq1   eqcf  raweq  alive   unkP   unkR   conR     exp     ms
+hard          0.120  0.037  0.037  0.037  0.083  0.000    nan  0.000  0.000     6.4   1.07
+greedy-sym    0.129  0.022  0.022  0.022  0.107  0.000  0.158  0.738  0.000     4.3   1.38
+beam-sym      0.129  0.022  0.022  0.022  0.107  0.103  0.151  0.738  0.000   442.9   7.31
+beam-det      0.144  0.017  0.033  0.032  0.113  0.108  0.105  0.058  0.000   442.9   7.16
+beam-pen      0.119  0.031  0.031  0.031  0.088  0.103  0.106  0.090  0.000   442.9   6.68
+by scenario (state-equivalent trace / acc):
+  hard         contra 0.00/0.00  late_resolved 0.00/0.08  late_unknown 0.00/0.14  now_ok 0.00/0.11  regular 0.10/0.17
+  greedy-sym   contra 0.00/0.00  late_resolved 0.00/0.06  late_unknown 0.11/0.64  now_ok 0.00/0.07  regular 0.02/0.04
+  beam-sym     contra 0.00/0.00  late_resolved 0.00/0.06  late_unknown 0.11/0.64  now_ok 0.00/0.07  regular 0.02/0.04
+  beam-det     contra 0.00/0.00  late_resolved 0.06/0.23  late_unknown 0.06/0.17  now_ok 0.00/0.22  regular 0.03/0.09
+  beam-pen     contra 0.00/0.00  late_resolved 0.00/0.09  late_unknown 0.00/0.21  now_ok 0.00/0.09  regular 0.08/0.15
+  beam-pen - hard [eqtrace]: -0.006 [-0.015, -0.001]  up 0/8, down 5/8
+  beam-pen - hard [acc]: -0.000 [-0.021, +0.017]  up 4/8, down 4/8
+  greedy-sym - hard [eqtrace]: -0.015 [-0.029, -0.003]  up 1/8, down 5/8
+  beam-sym - greedy-sym [eqtrace]: +0.000 [+0.000, +0.000]  up 0/8, down 0/8
+  beam-det - beam-sym [eqtrace]: +0.009 [+0.003, +0.016]  up 5/8, down 1/8
+  beam-pen - beam-sym [eqtrace]: +0.009 [+0.002, +0.016]  up 4/8, down 2/8
+per-sentence gold-frame recall in classifier top-k:
+  all     @1 0.339  @2 0.629  @4 0.867  @8 0.956  @16 0.997
+  ent_ok  @1 0.355  @2 0.639  @4 0.881  @8 0.961  @16 0.997
+  share of sentences with correct entity detection 0.956
+beam-pen by width K: eq-trace / gold sequence alive in final beam / expansions / ms
+  K=1 0.031/0.031/9/1.2  K=2 0.031/0.060/31/1.7  K=4 0.031/0.086/115/2.8  K=8 0.031/0.134/443/7.0  K=16 0.031/0.207/965/12.5
+DIAGNOSTIC lambda sensitivity on this split (not used for selection), trace:
+  0.0: 0.022  0.5: 0.031  1.0: 0.031  2.0: 0.031  4.0: 0.032  8.0: 0.037
+
+=== clf=slots split=new_trainfam partitions=8 lam chosen=[0.5, 0.5, 0.5, 0.0, 0.5, 0.0, 0.5, 0.5]
+arm             acc  trace    eq1   eqcf  raweq  alive   unkP   unkR   conR     exp     ms
+hard          0.131  0.042  0.043  0.042  0.089  0.000    nan  0.000  0.000     5.2   1.12
+greedy-sym    0.140  0.031  0.033  0.031  0.109  0.000  0.101  0.732  0.000     4.4   1.26
+beam-sym      0.140  0.031  0.033  0.031  0.109  0.140  0.101  0.732  0.000   445.7   6.87
+beam-det      0.166  0.025  0.047  0.043  0.123  0.146  0.000  0.000  0.000   445.7   6.95
+beam-pen      0.127  0.039  0.041  0.039  0.088  0.131  0.018  0.003  0.000   445.7   6.70
+by scenario (state-equivalent trace / acc):
+  hard         contra 0.00/0.00  late_resolved 0.00/0.10  late_unknown 0.00/0.15  now_ok 0.00/0.10  regular 0.11/0.20
+  greedy-sym   contra 0.00/0.00  late_resolved 0.00/0.07  late_unknown 0.13/0.65  now_ok 0.00/0.08  regular 0.03/0.07
+  beam-sym     contra 0.00/0.00  late_resolved 0.00/0.07  late_unknown 0.13/0.65  now_ok 0.00/0.08  regular 0.03/0.07
+  beam-det     contra 0.00/0.00  late_resolved 0.07/0.28  late_unknown 0.06/0.13  now_ok 0.00/0.23  regular 0.04/0.13
+  beam-pen     contra 0.00/0.00  late_resolved 0.00/0.10  late_unknown 0.00/0.15  now_ok 0.00/0.10  regular 0.11/0.19
+  beam-pen - hard [eqtrace]: -0.002 [-0.005, -0.000]  up 0/8, down 4/8
+  beam-pen - hard [acc]: -0.004 [-0.006, -0.002]  up 0/8, down 6/8
+  greedy-sym - hard [eqtrace]: -0.011 [-0.021, -0.002]  up 1/8, down 4/8
+  beam-sym - greedy-sym [eqtrace]: +0.000 [+0.000, +0.000]  up 0/8, down 0/8
+  beam-det - beam-sym [eqtrace]: +0.012 [+0.003, +0.021]  up 4/8, down 0/8
+  beam-pen - beam-sym [eqtrace]: +0.008 [+0.000, +0.018]  up 4/8, down 1/8
+per-sentence gold-frame recall in classifier top-k:
+  all     @1 0.402  @2 0.664  @4 0.922  @8 1.000  @16 1.000
+  ent_ok  @1 0.402  @2 0.664  @4 0.922  @8 1.000  @16 1.000
+  share of sentences with correct entity detection 1.000
+beam-pen by width K: eq-trace / gold sequence alive in final beam / expansions / ms
+  K=1 0.039/0.039/9/1.1  K=2 0.039/0.074/31/1.7  K=4 0.039/0.106/115/2.8  K=8 0.039/0.170/446/6.7  K=16 0.039/0.277/970/12.3
+DIAGNOSTIC lambda sensitivity on this split (not used for selection), trace:
+  0.0: 0.031  0.5: 0.039  1.0: 0.039  2.0: 0.041  4.0: 0.042  8.0: 0.042
+
+=== clf=slots split=old_heldfam partitions=8 lam chosen=[0.5, 0.5, 0.5, 0.0, 0.5, 0.0, 0.5, 0.5]
+arm             acc  trace    eq1   eqcf  raweq  alive   unkP   unkR   conR     exp     ms
+hard          0.173  0.105  0.107  0.105  0.068  0.000    nan    nan    nan     6.0   1.06
+greedy-sym    0.036  0.014  0.015  0.014  0.022  0.000  0.000    nan    nan     4.1   1.22
+beam-sym      0.036  0.013  0.015  0.013  0.022  0.141  0.000    nan    nan   414.0   7.27
+beam-det      0.082  0.019  0.021  0.019  0.062  0.135  0.000    nan    nan   414.0   7.07
+beam-pen      0.148  0.085  0.087  0.085  0.063  0.106  0.000    nan    nan   414.0   6.94
+by scenario (state-equivalent trace / acc):
+  hard         old 0.10/0.17
+  greedy-sym   old 0.01/0.04
+  beam-sym     old 0.01/0.04
+  beam-det     old 0.02/0.08
+  beam-pen     old 0.09/0.15
+  beam-pen - hard [eqtrace]: -0.019 [-0.036, -0.006]  up 0/8, down 5/8
+  beam-pen - hard [acc]: -0.024 [-0.041, -0.010]  up 0/8, down 7/8
+  greedy-sym - hard [eqtrace]: -0.091 [-0.127, -0.048]  up 0/8, down 6/8
+  beam-sym - greedy-sym [eqtrace]: -0.000 [-0.001, +0.000]  up 0/8, down 1/8
+  beam-det - beam-sym [eqtrace]: +0.006 [+0.002, +0.010]  up 5/8, down 0/8
+  beam-pen - beam-sym [eqtrace]: +0.072 [+0.039, +0.099]  up 6/8, down 0/8
+per-sentence gold-frame recall in classifier top-k:
+  all     @1 0.404  @2 0.634  @4 0.800  @8 0.956  @16 0.994
+  ent_ok  @1 0.415  @2 0.642  @4 0.809  @8 0.963  @16 0.994
+  share of sentences with correct entity detection 0.974
+beam-pen by width K: eq-trace / gold sequence alive in final beam / expansions / ms
+  K=1 0.088/0.088/8/1.1  K=2 0.085/0.103/29/1.6  K=4 0.085/0.124/107/2.8  K=8 0.085/0.191/414/7.0  K=16 0.085/0.269/895/12.7
+DIAGNOSTIC lambda sensitivity on this split (not used for selection), trace:
+  0.0: 0.013  0.5: 0.085  1.0: 0.085  2.0: 0.087  4.0: 0.091  8.0: 0.105
