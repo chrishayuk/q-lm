@@ -34,7 +34,7 @@ def boot(d, m):
 
 TF = {"TF-ATT-4": "llama-L1-nomlp", "TF-ATT-1": "llama-L1-nomlp-H1"}
 QLM = {1000: {"BC coop (block-penalised, cooperative)": "coop-3e-05", "BC coop tied": "combo-tied"},
-       10000: {"U penalised": "t10-U", "B penalised": "t10-B", "BC penalised": "t10-BC", "BC penalised tied": "t10-BC-tied-1", "H1 occurrence role (ctx, exploratory)": "ctx10k-H1", "H1s shuffled-role control (ctx)": "ctx10k-H1s"},
+       10000: {"U penalised": "t10-U", "B penalised": "t10-B", "BC penalised": "t10-BC", "BC penalised tied": "t10-BC-tied-1", "H1 occurrence role (ctx, exploratory)": "ctx10k-H1", "H1s shuffled-role control (ctx)": "ctx10k-H1s", "H1@10 (ctx, dev-best)": "ctx10k-H1@10", "K2@10 static-role control": "ctx10k-K2@10"},
        # daytime 2026-12-01 (v6/day100k.py, m15 cell; paths relative to runs/) and the historical early-stopped arms
        100000: {"U refit3 (historical, early-stopped)": "../attnscale/100k/U-refit3", "BC (historical, early-stopped)": "../attnscale/100k/BC-100k",
                 "B (historical, early-stopped)": "../attnscale/100k/B-100k",

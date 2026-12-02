@@ -29,7 +29,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAM = sys.argv[1]
 ONLY = sys.argv[2:]
-sys.argv = ["lcurve.py", "--tag", f"ctx10k-{FAM}", "--d", "32", "--rep", "10000", "--att", "10000", "--ro", "10000", "--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
+CELL = os.environ.get("CTXCELL", "10k")  # 100k (overnight 2026-12-02): the BCh attention, 15k readout, the 100k HMM
+CFG = {"10k": dict(args=["--d", "32", "--rep", "10000", "--att", "10000", "--ro", "10000"], hmm="data-ts/hmm-10000-50.npz", p="runs/explore/t10-BC-p.npy",
+                   W="runs/explore/t10-BC-W.npy", k0="runs/explore/role10k-K0.tok.npy", nro=10000, pfx="runs/explore/ctx10k-"),
+       "100k": dict(args=["--d", "64", "--rep", "100000", "--att", "15000", "--ro", "15000"], hmm="data-ts/hmm-100000-50.npz", p="runs/day100k/BCh-p.npy",
+                    W="runs/day100k/BCh-W.npy", k0="runs/day100k/BCh.tok.npy", nro=15000, pfx="runs/explore/ctx100k-")}[CELL]
+PFX = CFG["pfx"]
+sys.argv = ["lcurve.py", "--tag", f"ctx{CELL}-{FAM}"] + CFG["args"] + ["--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
 G = {"__file__": os.path.join(HERE, "lcurve.py"), "__name__": "lcurve_defs"}
 exec(compile(open(os.path.join(HERE, "lcurve.py")).read().split("\nst = json.load(open(STATE))")[0], os.path.join(HERE, "lcurve.py"), "exec"), G)
 sys.path.insert(0, HERE)
@@ -44,17 +50,17 @@ states = G["states"]
 V1 = V + 1
 import qexp  # noqa: E402
 
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load(CFG["hmm"], qexp.core.wid)
 K = H.E.shape[0]
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)
 U_, S_, _ = np.linalg.svd(L, full_matrices=False)
 P = U_[:, :32] * S_[:32]
-p = np.load("runs/explore/t10-BC-p.npy")
-W_base = np.load("runs/explore/t10-BC-W.npy")
+p = np.load(CFG["p"])
+W_base = np.load(CFG["W"])
 yr, yf, ys = DATA["ro"]["y"], DATA["fit"]["y"], DATA["sel"]["y"]
-POPS = xdiag.populations(e, 10000, ys)
-SRC = {"ro": e.train[:10000], "fit": e.fit, "sel": e.sel}
+POPS = xdiag.populations(e, CFG["nro"], ys)
+SRC = {"ro": e.train[:CFG["nro"]], "fit": e.fit, "sel": e.sel}
 RES = os.environ.get("CTXRES", f"docs/tables/explore/ctx10k-{FAM}.json")
 res = json.load(open(RES)) if os.path.exists(RES) else {"note": __doc__.split("\n")[0], "manifest": MAN, "arms": {}}
 save = lambda: (json.dump(res, open(RES + ".tmp", "w"), indent=1), os.replace(RES + ".tmp", RES))
@@ -172,11 +178,11 @@ assert all(v < 1e-9 for v in pinv.values()), pinv
 res["prefix_invariance_max_abs_diff"] = pinv
 e.log(f"[CTX10k {FAM}] prefix invariance (300 select sentences, random cuts): {pinv}")
 
-toks = {"K0": np.load("runs/explore/role10k-K0.tok.npy")}
+toks = {"K0": np.load(CFG["k0"])}
 pos_t = np.concatenate([np.arange(len(s)) for s in e.sel])
 for arm in ARMS:
     if arm in res["arms"] and res["arms"][arm].get("complete"):
-        toks[arm] = np.load(f"runs/explore/ctx10k-{arm}.tok.npy")
+        toks[arm] = np.load(f"{PFX}{arm}.tok.npy")
         continue
     if time.time() > DEADLINE - 1200:
         e.log(f"[CTX10k {FAM}] {arm}: not started (under 20 min to the session deadline)")
@@ -185,17 +191,17 @@ for arm in ARMS:
     X = {k: np.ascontiguousarray(np.hstack([XB[k]] + [BLK[k][b] for b in bl])) for k in C}
     F0, F = XB["ro"].shape[1], X["ro"].shape[1]
     LR = np.concatenate([np.full(F0, 1e-6)] + [np.full(BLK["ro"][b].shape[1], 1e-6 * m) for b, m in zip(bl, ml)])
-    if arm in res["arms"] and os.path.exists(f"runs/explore/ctx10k-{arm}-W.npy"):  # resume an incomplete fit from its last iterate
-        W0 = np.load(f"runs/explore/ctx10k-{arm}-W.npy")
+    if arm in res["arms"] and os.path.exists(f"{PFX}{arm}-W.npy"):  # resume an incomplete fit from its last iterate
+        W0 = np.load(f"{PFX}{arm}-W.npy")
         res["arms"][arm]["resumed_from_partial"] = res["arms"][arm].get("iterations")
-    elif bl == ["H1"] and os.path.exists("runs/explore/ctx10k-H1-W.npy"):  # same features as H1: start from its solution
-        W0 = np.load("runs/explore/ctx10k-H1-W.npy")
+    elif bl == ["H1"] and os.path.exists(f"{PFX}H1-W.npy"):  # same features as H1: start from its solution
+        W0 = np.load(f"{PFX}H1-W.npy")
     else:
         W0 = np.vstack([W_base[:F0], np.zeros((F - F0, V1)), W_base[F0:]])
     W, _, _, rec = pread.fit_grouped_native(qlm, X["ro"], yr, V1, LR, 1e-5, W0c=pread.to_collapsed(W0, yr, V1), deadline=DEADLINE - 600, partial=True)
     tok = pread.diagnostics(X["sel"], ys, W, POPS["unseen"], POPS["common"])[0]
-    np.save(f"runs/explore/ctx10k-{arm}.tok.npy", tok)
-    np.save(f"runs/explore/ctx10k-{arm}-W.npy", W)
+    np.save(f"{PFX}{arm}.tok.npy", tok)
+    np.save(f"{PFX}{arm}-W.npy", W)
     toks[arm] = tok
     rep = xdiag.report(e, tok, toks["K0"], POPS, ys)
     rep["early_pos_le4"] = xdiag.sub_contrast(e, tok, toks["K0"], pos_t <= 4)
@@ -207,10 +213,10 @@ for arm in ARMS:
     e.log(f"[CTX10k {FAM}] {arm}: train {out['train']:.4f}; dev {out['dev']:.4f}; select {out['select']:.4f}; {rec['iterations']} it; complete {rec['complete']}; "
           f"{rec['seconds']:.0f}s; vs K0: {xdiag.line(rep)}; early {rep['early_pos_le4']['diff']:+.4f}; late {rep['late_pos_gt4']['diff']:+.4f}")
 for a, b in (("H1", "H1s"), ("H1", "K2"), ("H2", "K4"), ("T1", "T1q"), ("T3", "T3s"), ("T2", "T1"), ("HD", "HDs"), ("HD", "K2"), ("K2+HD", "K2"), ("H1@10", "H1"), ("HD", "H1"), ("K2+HD", "H1")):
-    if a not in toks and os.path.exists(f"runs/explore/ctx10k-{a}.tok.npy"):
-        toks[a] = np.load(f"runs/explore/ctx10k-{a}.tok.npy")
-    if b not in toks and os.path.exists(f"runs/explore/ctx10k-{b}.tok.npy"):
-        toks[b] = np.load(f"runs/explore/ctx10k-{b}.tok.npy")
+    if a not in toks and os.path.exists(f"{PFX}{a}.tok.npy"):
+        toks[a] = np.load(f"{PFX}{a}.tok.npy")
+    if b not in toks and os.path.exists(f"{PFX}{b}.tok.npy"):
+        toks[b] = np.load(f"{PFX}{b}.tok.npy")
     if a in toks and b in toks:
         res[f"{a} - {b}"] = xdiag.report(e, toks[a], toks[b], POPS, ys)
         e.log(f"[CTX10k {FAM}] {a} - {b}: {xdiag.line(res[f'{a} - {b}'])}")
