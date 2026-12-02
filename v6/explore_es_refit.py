@@ -1,7 +1,7 @@
 """EXPLORATORY: the uniform repeated-refit control for the EARLY-STOPPED rule at 1k. U's readout (from W = 0)
 is refitted 3 more times, each from the previous W, attention uniform, exactly as BC's rounds refit it.
 If select falls, part of early-stopped BC - U is extra readout optimisation. docs/tables/explore/es-refit-1k.json.
-Prototype status: experiment harness; repeated-refit control for the early-stopped rule; uses qlm-decode::linear."""
+Prototype status: experiment harness; repeated-refit control for the early-stopped rule; uses qlm-block::readout::linear."""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

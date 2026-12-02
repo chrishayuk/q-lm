@@ -1,7 +1,7 @@
 """EXPLORATORY: preconditioned collapsed readout fits at 1k, d = 32 (U states), against the plain collapsed
 fits of explore_pen.py's grid. Same objective; checks objective, KL, dev and the full gradient; wall clock.
 Results: docs/tables/explore/precond-1k.json.
-Prototype status: experiment harness; preconditioned collapsed readout fits; uses qlm-decode::linear."""
+Prototype status: experiment harness; preconditioned collapsed readout fits; uses qlm-block::readout::linear."""
 import json, os, sys, time
 
 import numpy as np

@@ -4,7 +4,7 @@ ungrouped gradient at the expanded solution (by convexity, a full gradient <= 1e
 Also a toy with distinct non-zero unseen priors (no merging possible) against a direct full fit.
 Results: docs/tables/explore/tied-grouped-check.json.
 Prototype status: experiment harness; check: exact grouped tied readout against full-vocabulary tied fits; uses
-qlm-decode::linear."""
+qlm-block::readout::linear."""
 import json, os, sys, time
 
 import numpy as np

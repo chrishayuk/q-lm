@@ -3,7 +3,7 @@ BC (learned against the block-penalised readout, lam_R 3e-5, round 1). Readout: 
 lam_R 3e-5, lam_b 1e-5), untied vs soft-tied (W_R penalised towards beta E^T instead of 0; beta learned; full
 vocabulary). Reports tied - untied (the tie's effect at matched penalty) and tied - U. docs/tables/explore/combo-1k.json.
 Prototype status: experiment harness; cooperative attention with the block-penalised, soft-tied readout; uses
-qlm-decode::linear."""
+qlm-block::readout::linear."""
 import json, os, sys
 import numpy as np
 from scipy.optimize import minimize

@@ -5,7 +5,7 @@ states and the attention loss/gradient; pread.fit_grouped_native for every reado
 against the saved per-token scores; at 1k also a cold fit from zero. Usage: python3 v6/check_native_path.py 1k|10k
 Results: docs/tables/native-path-check.json.
 Prototype status: experiment harness; check: the native learning path reproduces existing 1k and 10k results; uses
-qlm-block::learn_attn, qlm-decode::linear."""
+qlm-block::fit::attention, qlm-block::readout::linear."""
 import json, os, sys, time
 
 import numpy as np

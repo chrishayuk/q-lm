@@ -4,7 +4,7 @@ set) and the full 100k rows. Exact sqrt(m) collapsed kernel (qlm.linear_grouped_
 lam = 1e-6 from theta = 0. Chooses nothing; no dev or select bits are computed.
     python3 v6/probe100k.py RO      (RO = 15000 or 100000)
 Output appended to docs/tables/probe100k.json.
-Prototype status: analysis or report; timing probe of the readout objective at 100k; uses qlm-decode::linear."""
+Prototype status: analysis or report; timing probe of the readout objective at 100k; uses qlm-block::readout::linear."""
 import json, os, resource, sys, time
 
 import numpy as np

@@ -12,7 +12,7 @@ from runs/lcurve/qual-10k-d32/):
   diag      the registered diagnostics on select for U and both BC runs, and the unigram baseline
 Usage: python v6/ro_qual.py --deadline 2026-12-01T03:00:00Z
 Prototype status: experiment harness; penalised readout qualification at 10k; uses qlm-cli::block (CLI `qlm block`),
-qlm-decode::linear.
+qlm-block::readout::linear.
 """
 import argparse, json, math, os, sys, time
 

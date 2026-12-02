@@ -3,7 +3,7 @@ a hard wall-clock deadline, with resume, profiling and per-arm scoring.
 
     <qlm venv python> -E -P -u v6/attnscale.py
 Prototype status: mechanism prototype; learned attention at 100k: numpy attend/loss_grad (local attention credit) ->
-qlm-block::learn_attn (reference: v6/lcurve.py); native vocabulary path qlm-decode::linear; parity: its loss_grad is
+qlm-block::fit::attention (reference: v6/lcurve.py); native vocabulary path qlm-block::readout::linear; parity: its loss_grad is
 the reference of v6/attngrad_bench.py and v6/native_round_check.py.
 """
 import calendar, json, math, os, resource, sys, time

@@ -6,7 +6,7 @@
 Every cell gets the same readout refit (FBLOCK's ML rule from the checkpoint's W, early stopping
 on dev 0-999). Frozen and refitted scores are both reported; the 2x2 readings use the refits.
 Prototype status: experiment harness; CONTEXT-001 stage 2 x REPRESENTATION-001; uses qlm-block::model,
-qlm-block::repr.
+qlm-block::fit::values.
 """
 import json, math, os, sys, time
 

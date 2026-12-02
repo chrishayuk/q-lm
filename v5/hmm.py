@@ -10,7 +10,7 @@ the vocabulary and END, usable as a component by composite.py and generate.py.
 
     python3 -I -u v5/hmm.py DIR N ITERS OUT.npz
 Prototype status: mechanism prototype; HMM contextual roles: Baum-Welch EM by counting, forward posteriors ->
-qlm-train::hmm (qlm.Hmm); the forward filter also in qlm-block::role; parity: reference for engine
+qlm-block::hmm (qlm.Hmm); the forward filter also in qlm-block::role; parity: reference for engine
 python/tests/test_hmm_parity.py and tools/engine_parity.py.
 """
 import math, os, sys, time

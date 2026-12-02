@@ -8,7 +8,7 @@ gradient stay as in the reference, so parity isolates the native part.
 
     <qlm venv python> -E -P -u v6/attngrad_bench.py
 Prototype status: experiment harness; parity and speed check: native attention-step loss and gradient against
-v6/attnscale.py's loss_grad; uses qlm-decode::linear.
+v6/attnscale.py's loss_grad; uses qlm-block::readout::linear.
 """
 import json, math, os, sys, time
 

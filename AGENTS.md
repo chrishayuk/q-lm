@@ -89,7 +89,7 @@ and the experiments here discover and evaluate mechanisms. Engine layout and rul
 Review and open naming issues: `docs/architecture/review-2026-12-02.md`.
 
 - **Engine (Rust):** qualified, general mechanisms only. Two tracks:
-  - the language model: `qlm-block`, `qlm-graph`, `qlm-train`, `qlm-decode`;
+  - the language model: `qlm-block` (inference; `fit` for learning; HMM; readout), `qlm-graph` (working graph and its signed decoder);
   - computation: `qlm-alu` → `qlm-store` → `qlm-step` → `qlm-program` (what an acquired program
     is) → `qlm-synth` (how programs are acquired).
   - Shared: `qlm-format`, `qlm-metrics`. Avoid crate proliferation: modules first.

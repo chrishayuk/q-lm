@@ -6,7 +6,7 @@ temperature absorbed into (M, bb).
 
     <qlm venv python> -E -P -u v6/attnlearn.py
 Prototype status: mechanism prototype; ATTENTION-LEARN-001's local attention credit with a parameter mask ->
-qlm-block::learn_attn (ported from the successor v6/lcurve.py); parity: none (v6/lcurve.py is the reference).
+qlm-block::fit::attention (ported from the successor v6/lcurve.py); parity: none (v6/lcurve.py is the reference).
 """
 import json, math, os, sys, time
 

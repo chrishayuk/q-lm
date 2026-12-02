@@ -7,8 +7,8 @@ unchanged, so BCh40 - BCh (15k) is the contribution of readout fitting exposure 
 (the optimum is unique; the start only saves time). If the day deadline arrives first, the last iterate is kept
 and reported INCOMPLETE (descriptive only).
 Results: docs/tables/day100k-ro40k.json; arrays runs/day100k/BCh40-*.
-Prototype status: experiment harness; 100k readout fitted on more sentences; uses qlm-block::learn_attn,
-qlm-decode::linear."""
+Prototype status: experiment harness; 100k readout fitted on more sentences; uses qlm-block::fit::attention,
+qlm-block::readout::linear."""
 import json, os, resource, sys, time
 
 import numpy as np

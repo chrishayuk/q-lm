@@ -20,7 +20,7 @@ Every fit stops at the day deadline; resumption verifies a configuration hash (n
 Readout: pread.fit_grouped_native, lam_w 1e-6 on every weight row, lam_b 1e-5 (the 10k choice); exact.
 Report: dev 0-999, select, subgroup contrasts against K0 and the matched control. Results: docs/tables/explore/role10k.json.
 Prototype status: experiment harness; occurrence roles with the penalised readout on learned attention; uses
-qlm-block::learn_attn, qlm-block::model, qlm-decode::linear."""
+qlm-block::fit::attention, qlm-block::model, qlm-block::readout::linear."""
 import json, os, sys, time
 
 import numpy as np

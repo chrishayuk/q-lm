@@ -35,7 +35,7 @@ Bootstrap: paired over stories, 95%, 10,000 resamples (seed 0), ratio of sums as
     RAYON_NUM_THREADS=4 OMP_NUM_THREADS=2 nice -n 10 python3 v6/storyctx_pred.py 100k|10k
 Output: docs/tables/explore/storyctx-pred-<model>.json.
 Prototype status: experiment harness; sentence-trained blocks reading earlier sentences; numpy candidate-set
-variants (ST-noEND, ST-far, ST-prev) not ported; uses qlm-block::learn_attn, qlm-decode::linear."""
+variants (ST-noEND, ST-far, ST-prev) not ported; uses qlm-block::fit::attention, qlm-block::readout::linear."""
 import collections, json, math, os, sys, time
 
 import numpy as np

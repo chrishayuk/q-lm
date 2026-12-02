@@ -11,7 +11,7 @@ Run with the native engine (qlm.Hmm) on the training sentences:
    P(was) and P(were) (and is/are). Does the state carry number?
 
     <qlm venv python> v5/hmm_probe.py DIR N HMM.npz
-Prototype status: analysis or report; diagnostics of the HMM's contextual roles; uses qlm-train::hmm.
+Prototype status: analysis or report; diagnostics of the HMM's contextual roles; uses qlm-block::hmm.
 """
 import collections, math, os, random, sys
 

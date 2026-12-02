@@ -40,3 +40,23 @@ The default path, with no environment variables set, loads the new build and rep
   prerequisite.
 - **Separating learning from inference** in the engine.
 - **Prototype docstrings:** 77 of the 106 `v6` scripts do not yet name their qlm module.
+
+## Update: rebuilt after the language-model cleanup (qlm PR #12, main 5a5a412)
+
+PR #12 changed the engine's layout:
+- `qlm-train` and `qlm-decode` are removed.
+- The HMM is now `qlm-block::hmm`, the single forward filter, which the role block also uses.
+- Learning code is in `qlm-block::fit` (`attention`, `values`, `hmm`).
+- The readout objective is in `qlm-block::readout::linear`.
+- The signed decoder is in `qlm-graph::decoder`.
+- Provenance and intervention names replace trace and replay inside qlm-block.
+- The Python names and the CLI are unchanged.
+
+The canonical `target/pyrepr/qlm.so` and `target/release/qlm` were rebuilt from 5a5a412. Parity against the original
+builds is again bit-identical:
+- `engine_parity.py compare old main2` exits 0;
+- the select bits are 5.193624813831 and 4.551671543321;
+- CLI generation md5s are unchanged;
+- the engine's own suite passes 169 tests, plus its Python parity tests.
+
+The prototype-status tags and `docs/architecture/prototype-inventory.md` now use the new module paths.

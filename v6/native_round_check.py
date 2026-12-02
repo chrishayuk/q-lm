@@ -7,7 +7,7 @@ definitions are executed from v6/attnscale.py unchanged, with only loss_grad rep
 
     <qlm venv python> -E -P -u v6/native_round_check.py
 Prototype status: experiment harness; check: one BC-100k round on the native vocabulary path against the recorded
-run; uses qlm-block::model, qlm-decode::linear.
+run; uses qlm-block::model, qlm-block::readout::linear.
 """
 import json, math, os, sys, time
 

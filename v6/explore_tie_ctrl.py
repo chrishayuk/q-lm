@@ -18,7 +18,7 @@ CONTROLS (explore_tie_ctrl.py): at each arm's dev-chosen lam_t, (a) UNTIED: beta
 read-channel penalty lam_t on W_R (separates tying from changing the penalty); (b) SHUFFLED: the prior E^T with
 its columns permuted among seen words (seed 4), beta free (does the matching identity matter?). Retrieval-
 eligible subgroup differences get a story-bootstrap interval. Results: docs/tables/explore/tie-ctrl-1k.json.
-Prototype status: experiment harness; soft-tying controls; uses qlm-decode::linear."""
+Prototype status: experiment harness; soft-tying controls; uses qlm-block::readout::linear."""
 import json, math, os, sys, time
 
 import numpy as np

@@ -5,7 +5,7 @@ runs/explore/ctx100k-<arm>.tok.npy, feature parity, exact prefix invariance), pl
 (<ckpt>-T, W / T*) for generation. Base: ckpt/day-100k-BC-pen (BCh, penalised readout). Index: docs/tables/ctx100k-ckpts.json.
 Usage: python3 v6/derive_ctx100k.py
 Prototype status: experiment harness; 100k role-block checkpoints and parity of qlm-block::role with v6/ctx10k.py;
-uses qlm-block::learn_attn, qlm-block::model, qlm-cli::block (CLI `qlm block`), qlm-decode::linear."""
+uses qlm-block::fit::attention, qlm-block::model, qlm-cli::block (CLI `qlm block`), qlm-block::readout::linear."""
 import json, math, os, sys, time
 
 import numpy as np

@@ -3,8 +3,8 @@ early-stopped one at the same select bits? Both readouts sit on the SAME attenti
 so per position: NLL (bits), predictive entropy H (bits), top-1 probability, and the mass on classes unseen in the
 15k readout rows. A sharp-but-calibrated model has mean H close to mean NLL; H > NLL means over-dispersed.
 Also by target frequency band. Output: docs/tables/explore/day-sharpness.json.
-Prototype status: analysis or report; readout sharpness and dispersion; uses qlm-block::learn_attn,
-qlm-decode::linear."""
+Prototype status: analysis or report; readout sharpness and dispersion; uses qlm-block::fit::attention,
+qlm-block::readout::linear."""
 import json, os, sys
 
 import numpy as np

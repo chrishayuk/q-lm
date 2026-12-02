@@ -5,7 +5,7 @@ temperature absorbed into (M, bb).
 
     <qlm venv python> -E -P -u v6/attnlearn.py
 Prototype status: mechanism prototype; local attention credit through a frozen readout (dense softmax relevance M,
-bb), alternating with readout refits -> qlm-block::learn_attn (ported from the successor v6/lcurve.py); parity: none
+bb), alternating with readout refits -> qlm-block::fit::attention (ported from the successor v6/lcurve.py); parity: none
 (v6/lcurve.py is the reference).
 """
 import json, math, os, sys, time

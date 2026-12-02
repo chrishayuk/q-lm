@@ -11,7 +11,7 @@ stopping); 3 alternating rounds, the round chosen on dev 0-999.
 Reference: U (one penalised readout fit; refits change nothing under this rule). Select reported for reading
 only. Results: docs/tables/explore/attreg-1k.json (written after every configuration).
 Prototype status: experiment harness; cooperative attention learning against a block-penalised readout; uses
-qlm-decode::linear."""
+qlm-block::readout::linear."""
 import json, math, os, sys, time
 
 import numpy as np

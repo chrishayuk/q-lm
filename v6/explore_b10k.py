@@ -1,6 +1,6 @@
 """EXPLORATORY overnight (10k): distance-only B under the penalised rule, matched to explore_tie10k.py's BC (same
 readout penalties, one round from uniform, qb only, L2 1e-3, exact readout refit). docs/tables/explore/b-10k.json.
-Prototype status: experiment harness; distance-only attention under the penalised rule; uses qlm-decode::linear."""
+Prototype status: experiment harness; distance-only attention under the penalised rule; uses qlm-block::readout::linear."""
 import json, os, sys, time
 import numpy as np
 from scipy.optimize import minimize

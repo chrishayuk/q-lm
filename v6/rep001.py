@@ -11,8 +11,8 @@ Arms:
 
 Each walk sweep is scored on dev 0-999 and on select. The trajectory is reported; every choice is
 made on dev 0-999 only.
-Prototype status: experiment harness; REPRESENTATION-001A: value tables by graph walk (qlm-block::repr); uses
-qlm-block::model, qlm-block::repr.
+Prototype status: experiment harness; REPRESENTATION-001A: value tables by graph walk (qlm-block::fit::values); uses
+qlm-block::model, qlm-block::fit::values.
 """
 import json, math, os, sys, time
 

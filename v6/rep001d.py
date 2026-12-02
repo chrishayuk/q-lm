@@ -18,7 +18,7 @@ Arms (value v_j):
 
 Every choice is on dev 0-999. Select is printed only at the end of each stage.
 Prototype status: mechanism prototype; class-shared value corrections e_j + u_c(j) by the graph walk -> the walk is
-qlm-block::repr (qlm.ReadGraph); the class-shared parameterisation is not ported; parity: none.
+qlm-block::fit::values (qlm.ReadGraph); the class-shared parameterisation is not ported; parity: none.
 """
 import json, math, os, sys, time
 

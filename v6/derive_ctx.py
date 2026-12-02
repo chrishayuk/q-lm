@@ -31,7 +31,7 @@ Verification (select split; reading only, no choice is made from it):
 Usage: QLM_REPR=<engine module dir> QLM_BIN=<qlm binary> [QLM_BASE_BIN=.. QLM_BASE_REPR=..] python3 -u v6/derive_ctx.py
 Output: docs/tables/ctx10k-ckpts.json.
 Prototype status: experiment harness; role-block checkpoints and parity of qlm-block::role with v6/ctx10k.py; uses
-qlm-block::learn_attn, qlm-block::model, qlm-cli::block (CLI `qlm block`), qlm-decode::linear."""
+qlm-block::fit::attention, qlm-block::model, qlm-cli::block (CLI `qlm block`), qlm-block::readout::linear."""
 import hashlib, json, math, os, subprocess, sys, time
 
 import numpy as np

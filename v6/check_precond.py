@@ -4,7 +4,7 @@ the 1k cooperative BC tied readout and, with a warm-start round trip, the 10k pe
 objective, max |W| difference relative to max |W|, iterations and seconds. Results: docs/tables/precond-check.json.
 Usage: python3 v6/check_precond.py 1k|10k
 Prototype status: experiment harness; check: row-preconditioned native fit reaches the same optimum; uses
-qlm-block::learn_attn, qlm-decode::linear."""
+qlm-block::fit::attention, qlm-block::readout::linear."""
 import json, os, sys
 
 import numpy as np

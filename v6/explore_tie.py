@@ -14,7 +14,7 @@ lam_t in {1e-5, 1e-4, 1e-3, 1e-2}, chosen on dev 0-999 per attention arm. Select
 retrieval-eligible group (targets already in the sentence), where an identity path should matter.
 Results: docs/tables/explore/tie-1k.json.
 Prototype status: mechanism prototype; soft read-channel tying: W_R penalised towards beta E^T, full vocabulary ->
-qlm-decode::linear (linear_grouped_tied_nll_grad); parity: its full-vocabulary fits are the reference values of
+qlm-block::readout::linear (linear_grouped_tied_nll_grad); parity: its full-vocabulary fits are the reference values of
 v6/check_tied_grouped.py."""
 import json, math, os, sys, time
 

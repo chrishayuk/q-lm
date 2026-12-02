@@ -10,7 +10,7 @@ Per cell (10k, 100k), on the readout's own fixed attention parameters and weight
 Usage: QLM_REPR=<dir> python3 tools/engine_parity.py run <tag> 10k|100k
        python3 tools/engine_parity.py compare <tagA> <tagB>
 Prototype status: experiment harness; engine-build parity: native attention (against v6/lcurve.py), readout bits,
-qlm.Hmm against v5/hmm.py; uses qlm-block::learn_attn, qlm-decode::linear, qlm-train::hmm."""
+qlm.Hmm against v5/hmm.py; uses qlm-block::fit::attention, qlm-block::readout::linear, qlm-block::hmm."""
 import os, sys
 
 import numpy as np

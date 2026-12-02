@@ -5,7 +5,7 @@ minimiser exists and is unique. Fitted to numerical convergence (no dev early st
 kernel qlm.linear_nll_grad_l2. Dev 0-999 is used only to choose (lam_w, lam_b), by the registered
 coordinate-wise search. Every fit's cost is recorded and the search cost is summed.
 Prototype status: mechanism prototype; penalised readout: L2, grouped unseen classes (sqrt(m)), per-row block
-penalties, soft tying to beta E^T -> qlm-decode::linear (objective and gradient); L-BFGS, grouping and lambda search
+penalties, soft tying to beta E^T -> qlm-block::readout::linear (objective and gradient); L-BFGS, grouping and lambda search
 stay in Python; parity: reference for v6/check_native_grouped.py, v6/check_tied_grouped.py, v6/check_precond.py.
 """
 import json, math, os, resource, time

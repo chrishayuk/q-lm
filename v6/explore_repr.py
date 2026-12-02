@@ -21,7 +21,7 @@ target) pair never occurs in training, both words seen), training NLL change aga
 (mean |offset| / |base| over moved rows), effective rank (exp entropy of singular values) of the refined
 vectors over seen words, cost. Results: docs/tables/explore/repr-1k.json.
 Prototype status: mechanism prototype; per-word addressing, input and value offsets learned by local credit with
-attention -> not ported (qlm-block::repr is a different procedure: value tables by graph walk, routes frozen);
+attention -> not ported (qlm-block::fit::values is a different procedure: value tables by graph walk, routes frozen);
 parity: none."""
 import json, math, os, sys, time
 

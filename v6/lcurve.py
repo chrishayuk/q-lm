@@ -19,7 +19,7 @@ Mechanism and rules as in ATTENTION-SCALE-001, except two declared in the protoc
     <qlm venv python> -E -P -u v6/lcurve.py --tag T --d 64 --rep N --att N --ro N --deadline ISO \
         [--arms U,BC] [--frozen PARAMS.npy] [--rounds 3]
 Prototype status: mechanism prototype; attention step: bilinear band softmax attention, weighted read, local credit
-via a frozen readout -> qlm-block::learn_attn; readout objective qlm-decode::linear; parity: reference for
+via a frozen readout -> qlm-block::fit::attention; readout objective qlm-block::readout::linear; parity: reference for
 v6/native.py, tools/engine_parity.py, v6/check_native_path.py.
 """
 import argparse, calendar, hashlib, json, math, os, resource, subprocess, sys, time
