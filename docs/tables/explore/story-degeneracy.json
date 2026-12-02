@@ -1,0 +1,62 @@
+{
+ "BCh40-reset": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.0234375,
+  "n_sent": 256
+ },
+ "BCh40-cache": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.03515625,
+  "n_sent": 256
+ },
+ "BCh40-cachetrig": {
+  "degenerate_story_rate": 0.07317073170731707,
+  "name_persistence_nondegenerate": 0.1206896551724138,
+  "n_sent": 232
+ },
+ "H1@10-reset": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.00390625,
+  "n_sent": 256
+ },
+ "H1@10-cache": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.03515625,
+  "n_sent": 256
+ },
+ "H1@10-cachetrig": {
+  "degenerate_story_rate": 0.024390243902439025,
+  "name_persistence_nondegenerate": 0.11693548387096774,
+  "n_sent": 248
+ },
+ "TF-ATT-1-ST-s1": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.15625,
+  "n_sent": 256
+ },
+ "TF-ATT-1-ST-s2": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.14453125,
+  "n_sent": 256
+ },
+ "TF-ATT-1-ST-s3": {
+  "degenerate_story_rate": 0.012195121951219513,
+  "name_persistence_nondegenerate": 0.16796875,
+  "n_sent": 256
+ },
+ "TF-ATT-4-ST-s1": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.16015625,
+  "n_sent": 256
+ },
+ "TF-ATT-4-ST-s2": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.1484375,
+  "n_sent": 256
+ },
+ "TF-ATT-4-ST-s3": {
+  "degenerate_story_rate": 0.0,
+  "name_persistence_nondegenerate": 0.15234375,
+  "n_sent": 256
+ }
+}
