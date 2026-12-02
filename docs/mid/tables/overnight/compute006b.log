@@ -1,0 +1,18 @@
+acquired library candidates: {'mul_by_add': 83.5, 'gcd': 778.1, 'expr': 807.4, 'inc_sum': 1.8, 'double_diff': 4.0}
+   [pow_noMUL k=1 ex=5] sat 0.1s refinements=0 points=0
+   [pow_noMUL k=1 ex=6] sat 0.2s refinements=0 points=0
+   [pow_noMUL k=1 ex=7] unsat 2.3s refinements=1 points=510
+   [pow_noMUL k=2 ex=7] refine-stuck 15.5s refinements=3 points=509
+   [pow_noMUL k=3 ex=7] sat 9.9s refinements=2 points=506
+   [pow_noMUL k=3 ex=8] sat 27.1s refinements=4 points=510
+   [pow_noMUL k=3 ex=9] sat 462.4s refinements=19 points=537
+   [pow_noMUL k=3 ex=10] refine-stuck 1106.2s refinements=26 points=548
+   [pow_noMUL k=4 ex=10] refine-stuck 377.7s refinements=11 points=520
+pow_noMUL 0 relevant UNSOLVED None None solver 2001.6s lib cost 892.7s
+   [pow_noMUL k=1 ex=5] sat 0.4s refinements=2 points=514
+   [pow_noMUL k=1 ex=6] sat 0.3s refinements=1 points=513
+   [pow_noMUL k=1 ex=7] unsat 1.3s refinements=1 points=513
+   [pow_noMUL k=2 ex=7] sat 8.0s refinements=7 points=529
+   [pow_noMUL k=2 ex=8] refine-stuck 62.4s refinements=13 points=536
+   [pow_noMUL k=3 ex=8] sat 202.4s refinements=27 points=568
+   [pow_noMUL k=3 ex=9] refine-stuck 646.4s refinements=32 points=560

@@ -52,7 +52,7 @@ Solver seconds to acquire a program that is exact on 20 inputs at 100 and 1,000 
 | n² | 2 | 8.7 | 28.7 | 375.1 |
 | 2^n | 0 | — (808) | **23.6** | — (697) |
 | 2^n | 1 | 110.1 | **13.9** | — (781) |
-| 2^n | 2 | POW2_2 |
+| 2^n | 2 | not run (the night's time limit) | | |
 | sum of (x + 1) | 0 | — (637) | — (651) | — (859) |
 
 1. **The mined abstraction makes acquisition cheaper where the natural solution contains it.**

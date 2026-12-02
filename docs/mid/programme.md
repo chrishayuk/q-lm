@@ -25,6 +25,8 @@ wait for pre-training to reach parity with transformers.
 | MID-BIND | variable binding and persistent typed state |
 | MID-GRAPH | traversal of relationships over arbitrary distances |
 | MID-COMPOSE | graph traversal, mathematics and logic together |
+| MID-SEMANTICS | turning meaning into executable state (sessions 001–003) |
+| MID-COMPUTE | acquiring computational strategies on an exact machine, with no neural network and no predefined algorithms (compute-001 to 007) |
 
 ## Comparison matrix (filled as bases are added)
 
@@ -48,9 +50,31 @@ word identities, grounding operations in unseen phrasings improves monotonically
 pre-training data (1k → 10k → 100k sentences), with no plateau yet. It is measured on input
 embeddings only.
 
+## Capability matrix: MID-COMPUTE (2026-12-02, all pilots)
+
+| capability | status | evidence |
+|---|---|---|
+| exact ALU, store, step and rule engine (Rust) | built and qualified, PR #10 unmerged | 720/720 outcome and 94,452-state parity with Python |
+| control acquired from teacher traces | demonstrated | compute-001 |
+| robustness to irrelevant machine state | demonstrated, by better evidence | compute-002: 0.00–0.07 → 1.00 |
+| generalisation to unobserved cases | demonstrated with targeted queries; abstains on shared errors | compute-003 |
+| **programs acquired from input/output alone (no traces)** | **demonstrated, 8/10 tasks** (MUL tasks unsolved) | compute-004 |
+| formal correctness of an acquired program | 1 program proved (Lean) | `mid/lean/MulByAdd.lean` |
+| roles independent of register layout | demonstrated, re-binding from 1–6 examples | compute-005 |
+| **acquired abstraction speeds up later acquisition** | **demonstrated on 2 of 3 tasks**; control never helps | compute-007 |
+| reuse of acquired programs as black-box calls | inconclusive | compute-006 |
+| graph computation in the engine | not started | |
+| grounding in TinyStories | not started | |
+
 ## Log
 
 - [session-001.md](session-001.md): autonomous session, 2026-12-01 20:50Z to 21:45Z. Exact
   frames, composition, numbers; phrasing generalisation; base quality.
 - [session-002.md](session-002.md): 21:45Z to 22:30Z. Factored events (negative); decoding checked
   against state (+0.20).
+- [session-003.md](session-003.md): 23:28Z to about 00:30Z. Possible worlds and symbolic unknowns;
+  sealed independent stories; selection, not search, is the bottleneck.
+- [compute-001.md](compute-001.md) and [compute-002.md](compute-002.md): rule acquisition from
+  traces; counterfactual robustness.
+- **Overnight 2026-12-02, 00:58Z to 05:58Z:** [overnight-2026-12-02.md](overnight-2026-12-02.md),
+  covering compute-003 to compute-007 and the Lean proof.

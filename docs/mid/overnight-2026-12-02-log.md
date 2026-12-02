@@ -20,3 +20,4 @@
 - 03:45 COMPUTE-007 run 2: tri abstraction 4-20x faster (3/3), square mixed (abstraction forces 3 nodes), pow2 abstraction solves where none fails (seed 0) or 8x faster (seed 1), control never helps. COMPUTE-006 restarted (c): library probing + out-of-range sentinel.
 - 04:18 Engine: trace-memory bound enforced (qlm-step Budget.trace_bits), 52 tests pass, branch engine/trace-bound (stacked on PR #10, no PR opened).
 - 04:51 Lean: acquired multiplication program PROVED correct for all n (Nat), k (Int) (mid/lean/MulByAdd.lean, core Lean 4.36, no sorry); transcription checked against raw encoding.
+- 05:22 All MID jobs stopped. COMPUTE-006 inconclusive (arms cut off). Final report: overnight-2026-12-02.md. Resources released.
