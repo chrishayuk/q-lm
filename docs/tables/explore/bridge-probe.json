@@ -1,0 +1,421 @@
+{
+ "note": "SEMANTIC-BRIDGE-001 part 2 (EXPLORATORY): small ROLE / REL / BIND probes over frozen 10k (and 100k) features.",
+ "base10": "68e5d78db2a321bd19a56506bd84617b8c0ae793b2c60d6971e89890caffe980",
+ "base100": "a6ebad5b481a1346d3e5baf683a9b7336e5d88302908d293012a20098cfbc2c7",
+ "REL-obj": {
+  "constant (no features)": {
+   "loto": 0.5384615384615384,
+   "iid_heldnames": 0.5384615384615384,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.0,
+    "{b} got {n} {o} from {a} .": 0.0,
+    "{b} was given {n} {o} by {a} .": 0.0,
+    "{b} bought {n} {o} from {a} .": 0.0,
+    "{b} grabbed {n} {o} from {a} .": 0.0,
+    "{b} received {n} {o} from {a} .": 0.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 1.0,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "E10 name": {
+   "loto": 0.39487179487179486,
+   "iid_heldnames": 0.5230769230769231,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.2833333333333333,
+    "{b} got {n} {o} from {a} .": 0.0,
+    "{b} was given {n} {o} by {a} .": 0.25,
+    "{b} bought {n} {o} from {a} .": 0.35,
+    "{b} grabbed {n} {o} from {a} .": 0.26666666666666666,
+    "{b} received {n} {o} from {a} .": 0.25,
+    "{a} gave {n} {o} to {b} .": 0.6,
+    "{a} gave {b} {n} {o} .": 0.5,
+    "{a} brought {n} {o} to {b} .": 0.5,
+    "{a} handed {n} {o} to {b} .": 0.5333333333333333,
+    "{a} threw {n} {o} to {b} .": 0.38333333333333336,
+    "{a} shared {n} {o} with {b} .": 0.45,
+    "{a} passed {n} {o} to {b} .": 0.7666666666666667
+   }
+  },
+  "E100 name": {
+   "loto": 0.3371794871794872,
+   "iid_heldnames": 0.5038461538461538,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.21666666666666667,
+    "{b} got {n} {o} from {a} .": 0.1,
+    "{b} was given {n} {o} by {a} .": 0.0,
+    "{b} bought {n} {o} from {a} .": 0.18333333333333332,
+    "{b} grabbed {n} {o} from {a} .": 0.0,
+    "{b} received {n} {o} from {a} .": 0.31666666666666665,
+    "{a} gave {n} {o} to {b} .": 0.2833333333333333,
+    "{a} gave {b} {n} {o} .": 0.48333333333333334,
+    "{a} brought {n} {o} to {b} .": 0.8833333333333333,
+    "{a} handed {n} {o} to {b} .": 0.38333333333333336,
+    "{a} threw {n} {o} to {b} .": 0.4166666666666667,
+    "{a} shared {n} {o} with {b} .": 0.6,
+    "{a} passed {n} {o} to {b} .": 0.5166666666666667
+   }
+  },
+  "K2 name": {
+   "loto": 0.40512820512820513,
+   "iid_heldnames": 0.5102564102564102,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.5833333333333334,
+    "{b} got {n} {o} from {a} .": 0.55,
+    "{b} was given {n} {o} by {a} .": 0.5333333333333333,
+    "{b} bought {n} {o} from {a} .": 0.4666666666666667,
+    "{b} grabbed {n} {o} from {a} .": 0.48333333333333334,
+    "{b} received {n} {o} from {a} .": 0.6,
+    "{a} gave {n} {o} to {b} .": 0.2,
+    "{a} gave {b} {n} {o} .": 0.31666666666666665,
+    "{a} brought {n} {o} to {b} .": 0.35,
+    "{a} handed {n} {o} to {b} .": 0.2833333333333333,
+    "{a} threw {n} {o} to {b} .": 0.16666666666666666,
+    "{a} shared {n} {o} with {b} .": 0.48333333333333334,
+    "{a} passed {n} {o} to {b} .": 0.25
+   }
+  },
+  "H1 name": {
+   "loto": 0.4987179487179487,
+   "iid_heldnames": 0.7205128205128205,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.5166666666666667,
+    "{b} got {n} {o} from {a} .": 0.45,
+    "{b} was given {n} {o} by {a} .": 0.4666666666666667,
+    "{b} bought {n} {o} from {a} .": 0.3333333333333333,
+    "{b} grabbed {n} {o} from {a} .": 0.55,
+    "{b} received {n} {o} from {a} .": 0.5666666666666667,
+    "{a} gave {n} {o} to {b} .": 0.5333333333333333,
+    "{a} gave {b} {n} {o} .": 0.7,
+    "{a} brought {n} {o} to {b} .": 0.5833333333333334,
+    "{a} handed {n} {o} to {b} .": 0.55,
+    "{a} threw {n} {o} to {b} .": 0.5,
+    "{a} shared {n} {o} with {b} .": 0.06666666666666667,
+    "{a} passed {n} {o} to {b} .": 0.6666666666666666
+   }
+  },
+  "read name": {
+   "loto": 0.9884615384615384,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 1.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.85,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "H1+read name": {
+   "loto": 0.958974358974359,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 1.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.4666666666666667,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "prefix-E10": {
+   "loto": 0.9794871794871794,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 1.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.7333333333333333,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "prefix-E100": {
+   "loto": 0.8500000000000001,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 0.05,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.0,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "prefix-bow": {
+   "loto": 0.9230769230769231,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 0.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 1.0,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  }
+ },
+ "REL-sent": {
+  "constant (no features)": {
+   "loto": 0.5384615384615384,
+   "iid_heldnames": 0.5384615384615384,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.0,
+    "{b} got {n} {o} from {a} .": 0.0,
+    "{b} was given {n} {o} by {a} .": 0.0,
+    "{b} bought {n} {o} from {a} .": 0.0,
+    "{b} grabbed {n} {o} from {a} .": 0.0,
+    "{b} received {n} {o} from {a} .": 0.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 1.0,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "mean E10": {
+   "loto": 0.991025641025641,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 1.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.8833333333333333,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "mean E100": {
+   "loto": 0.8987179487179487,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 0.6833333333333333,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.0,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "mean K2": {
+   "loto": 0.9358974358974359,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 0.6,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.5666666666666667,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "mean H1": {
+   "loto": 0.8512820512820513,
+   "iid_heldnames": 0.9987179487179487,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 0.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 0.9,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.16666666666666666,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "H1 final": {
+   "loto": 0.6141025641025641,
+   "iid_heldnames": 0.6256410256410256,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.18333333333333332,
+    "{b} got {n} {o} from {a} .": 0.21666666666666667,
+    "{b} was given {n} {o} by {a} .": 0.5166666666666667,
+    "{b} bought {n} {o} from {a} .": 0.11666666666666667,
+    "{b} grabbed {n} {o} from {a} .": 0.31666666666666665,
+    "{b} received {n} {o} from {a} .": 0.2833333333333333,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 0.7166666666666667,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.6333333333333333,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "read final": {
+   "loto": 0.9923076923076923,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 0.9833333333333333,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 1.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.9166666666666666,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "E10+H1 at names": {
+   "loto": 0.95,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 1.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 0.35,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  },
+  "bow": {
+   "loto": 0.9230769230769231,
+   "iid_heldnames": 1.0,
+   "per_template": {
+    "{b} took {n} {o} from {a} .": 1.0,
+    "{b} got {n} {o} from {a} .": 1.0,
+    "{b} was given {n} {o} by {a} .": 0.0,
+    "{b} bought {n} {o} from {a} .": 1.0,
+    "{b} grabbed {n} {o} from {a} .": 1.0,
+    "{b} received {n} {o} from {a} .": 1.0,
+    "{a} gave {n} {o} to {b} .": 1.0,
+    "{a} gave {b} {n} {o} .": 1.0,
+    "{a} brought {n} {o} to {b} .": 1.0,
+    "{a} handed {n} {o} to {b} .": 1.0,
+    "{a} threw {n} {o} to {b} .": 1.0,
+    "{a} shared {n} {o} with {b} .": 1.0,
+    "{a} passed {n} {o} to {b} .": 1.0
+   }
+  }
+ },
+ "REL_templates": [
+  "{b} took {n} {o} from {a} .",
+  "{b} got {n} {o} from {a} .",
+  "{b} was given {n} {o} by {a} .",
+  "{b} bought {n} {o} from {a} .",
+  "{b} grabbed {n} {o} from {a} .",
+  "{b} received {n} {o} from {a} .",
+  "{a} gave {n} {o} to {b} .",
+  "{a} gave {b} {n} {o} .",
+  "{a} brought {n} {o} to {b} .",
+  "{a} handed {n} {o} to {b} .",
+  "{a} threw {n} {o} to {b} .",
+  "{a} shared {n} {o} with {b} .",
+  "{a} passed {n} {o} to {b} ."
+ ],
+ "BIND-pron": {
+  "position only": {
+   "train_names": 0.56,
+   "held_names": 0.4866666666666667
+  },
+  "E10": {
+   "train_names": 1.0,
+   "held_names": 0.5133333333333333
+  },
+  "E100": {
+   "train_names": 1.0,
+   "held_names": 0.81
+  },
+  "K2": {
+   "train_names": 1.0,
+   "held_names": 0.7633333333333333
+  },
+  "H1": {
+   "train_names": 0.7933333333333333,
+   "held_names": 0.6633333333333333
+  },
+  "lexical name x pronoun": {
+   "train_names": 1.0,
+   "held_names": 0.4866666666666667
+  },
+  "read@pron . E10(name) (no fit)": {
+   "train_names": 0.5433333333333333,
+   "held_names": 0.4766666666666667
+  }
+ },
+ "BIND_templates": [
+  "{a} and {b} went to the park , and {p} found {n} {o} .",
+  "{a} and {b} played in the garden . then {p} found {n} {o} .",
+  "{a} saw {b} at school , and {p} had {n} {o} .",
+  "{a} met {b} , and {p} picked {n} {o} ."
+ ]
+}

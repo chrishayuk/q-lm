@@ -1,0 +1,187 @@
+E10@100          0.420 [0.345,0.496] min 0.15 max 0.68 trace 0.373 unit 0.786 lab 0.786 (P=16)
+E10@1000         0.463 [0.381,0.551] min 0.17 max 0.76 trace 0.427 unit 0.813 lab 0.813 (P=16)
+E10+H1@100       0.487 [0.403,0.575] min 0.25 max 0.84 trace 0.438 unit 0.820 lab 0.820 (P=16)
+E10+H1@1000      0.503 [0.415,0.597] min 0.23 max 0.86 trace 0.467 unit 0.831 lab 0.831 (P=16)
+E10+H1+chk@1000  0.720 [0.666,0.773] min 0.52 max 0.90 trace 0.568 unit 0.889 lab 0.889 (P=16)
+E10+K2@100       0.489 [0.409,0.575] min 0.26 max 0.81 trace 0.441 unit 0.824 lab 0.824 (P=16)
+E10+K2@1000      0.492 [0.412,0.570] min 0.22 max 0.78 trace 0.456 unit 0.829 lab 0.829 (P=16)
+E10+K2+H1@100    0.485 [0.413,0.564] min 0.29 max 0.79 trace 0.431 unit 0.823 lab 0.823 (P=16)
+E10+K2+H1@1000   0.487 [0.410,0.562] min 0.17 max 0.79 trace 0.446 unit 0.827 lab 0.827 (P=16)
+E10+K2+chk@1000  0.710 [0.662,0.758] min 0.56 max 0.85 trace 0.560 unit 0.887 lab 0.887 (P=16)
+E10+chk@1000     0.629 [0.578,0.679] min 0.47 max 0.78 trace 0.492 unit 0.849 lab 0.849 (P=16)
+E10+rEnd@100     0.452 [0.386,0.521] min 0.24 max 0.74 trace 0.396 unit 0.804 lab 0.804 (P=16)
+E10+rEnd@1000    0.506 [0.422,0.589] min 0.22 max 0.80 trace 0.464 unit 0.831 lab 0.831 (P=16)
+E10+rEnd+chk@1000 0.666 [0.625,0.706] min 0.53 max 0.81 trace 0.514 unit 0.873 lab 0.873 (P=16)
+E10+rQ@100       0.390 [0.322,0.465] min 0.17 max 0.74 trace 0.338 unit 0.774 lab 0.774 (P=16)
+E10+rQ@1000      0.421 [0.342,0.506] min 0.17 max 0.78 trace 0.379 unit 0.794 lab 0.794 (P=16)
+E100@100         0.498 [0.444,0.558] min 0.35 max 0.77 trace 0.462 unit 0.824 lab 0.824 (P=16)
+E100@1000        0.571 [0.517,0.626] min 0.43 max 0.78 trace 0.538 unit 0.859 lab 0.859 (P=16)
+E100+H1h@100     0.509 [0.448,0.578] min 0.35 max 0.77 trace 0.475 unit 0.830 lab 0.830 (P=16)
+E100+H1h@1000    0.545 [0.480,0.611] min 0.34 max 0.79 trace 0.512 unit 0.846 lab 0.846 (P=16)
+E100+H1h+chk@100 0.743 [0.705,0.782] min 0.59 max 0.86 trace 0.601 unit 0.913 lab 0.913 (P=16)
+E100+H1h+chk@1000 0.776 [0.736,0.813] min 0.61 max 0.89 trace 0.629 unit 0.916 lab 0.916 (P=16)
+E100+K2h@100     0.513 [0.456,0.575] min 0.35 max 0.77 trace 0.478 unit 0.831 lab 0.831 (P=16)
+E100+K2h@1000    0.557 [0.495,0.621] min 0.35 max 0.79 trace 0.523 unit 0.851 lab 0.851 (P=16)
+E100+K2h+chk@100 0.741 [0.703,0.779] min 0.61 max 0.86 trace 0.593 unit 0.908 lab 0.908 (P=16)
+E100+K2h+chk@1000 0.773 [0.731,0.810] min 0.57 max 0.89 trace 0.624 unit 0.912 lab 0.912 (P=16)
+E100+chk@1000    0.772 [0.732,0.806] min 0.58 max 0.86 trace 0.632 unit 0.923 lab 0.923 (P=16)
+H1@100           0.356 [0.290,0.430] min 0.10 max 0.72 trace 0.314 unit 0.753 lab 0.753 (P=16)
+H1@1000          0.331 [0.263,0.407] min 0.05 max 0.74 trace 0.301 unit 0.750 lab 0.750 (P=16)
+K2@100           0.379 [0.320,0.447] min 0.17 max 0.74 trace 0.341 unit 0.774 lab 0.774 (P=16)
+K2@1000          0.365 [0.302,0.437] min 0.09 max 0.77 trace 0.336 unit 0.773 lab 0.773 (P=16)
+ctx10@100        0.460 [0.386,0.535] min 0.19 max 0.74 trace 0.403 unit 0.809 lab 0.809 (P=16)
+ctx10@1000       0.491 [0.410,0.574] min 0.22 max 0.77 trace 0.444 unit 0.825 lab 0.825 (P=16)
+read10@100       0.443 [0.368,0.520] min 0.13 max 0.73 trace 0.391 unit 0.799 lab 0.799 (P=16)
+read10@1000      0.476 [0.392,0.562] min 0.19 max 0.79 trace 0.434 unit 0.818 lab 0.818 (P=16)
+slots@100        0.058 [0.048,0.067] min 0.02 max 0.08 trace 0.003 unit 0.468 lab 0.468 (P=16)
+slots@1000       0.054 [0.045,0.063] min 0.02 max 0.08 trace 0.000 unit 0.467 lab 0.467 (P=16)
+word@100         0.477 [0.421,0.529] min 0.29 max 0.65 trace 0.441 unit 0.816 lab 0.817 (P=16)
+word@1000        0.329 [0.236,0.423] min 0.01 max 0.64 trace 0.305 unit 0.768 lab 0.768 (P=16)
+E10+H1 - E10 @100            +0.066 [+0.041,+0.090] wins 15/16
+E10+H1 - E10 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-1.00=-0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.74-0.36=+0.38(P5)  given-by: 0.23-0.10=+0.13(P7)
+E10+K2 - E10 @100            +0.069 [+0.050,+0.087] wins 15/16
+E10+K2 - E10 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-1.00=-0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.59-0.36=+0.23(P5)  given-by: 0.15-0.10=+0.05(P7)
+E10+H1 - E10+K2 @100         -0.003 [-0.020,+0.012] wins 8/16
+E10+H1 - E10+K2 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-0.98=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.74-0.59=+0.15(P5)  given-by: 0.23-0.15=+0.08(P7)
+E10+K2+H1 - E10+K2 @100      -0.004 [-0.026,+0.016] wins 8/16
+E10+K2+H1 - E10+K2 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.93-0.98=-0.04(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.62-0.59=+0.03(P5)  given-by: 0.17-0.15=+0.02(P7)
+E10+K2+H1 - E10 @100         +0.065 [+0.039,+0.090] wins 15/16
+E10+K2+H1 - E10 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.93-1.00=-0.07(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.62-0.36=+0.26(P5)  given-by: 0.17-0.10=+0.07(P7)
+H1 - K2 @100                 -0.023 [-0.052,+0.005] wins 6/16
+H1 - K2 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.46-0.32=+0.14(P10)  kept: 1.00-1.00=-0.00(P7)  took-from: 0.44-0.31=+0.13(P5)  given-by: 0.15-0.08=+0.07(P7)
+ctx10 - E10 @100             +0.040 [+0.017,+0.060] wins 14/16
+ctx10 - E10 @100 failure-unit-frame less: 0.05-0.00=+0.05(P9)  owned: 0.98-1.00=-0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.25-0.36=-0.11(P5)  given-by: 0.14-0.10=+0.04(P7)
+read10 - E10 @100            +0.022 [+0.002,+0.040] wins 12/16
+read10 - E10 @100 failure-unit-frame less: 0.05-0.00=+0.05(P9)  owned: 1.00-1.00=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.22-0.36=-0.14(P5)  given-by: 0.13-0.10=+0.03(P7)
+E10+rQ - E10 @100            -0.030 [-0.061,+0.000] wins 6/16
+E10+rQ - E10 @100 failure-unit-frame less: 0.01-0.00=+0.01(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 0.56-1.00=-0.44(P7)  took-from: 0.11-0.36=-0.25(P5)  given-by: 0.40-0.10=+0.30(P7)
+E10+rEnd - E10 @100          +0.032 [+0.013,+0.051] wins 11/16
+E10+rEnd - E10 @100 failure-unit-frame less: 0.05-0.00=+0.05(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.36-0.36=-0.00(P5)  given-by: 0.16-0.10=+0.06(P7)
+E100 - E10 @100              +0.078 [+0.043,+0.118] wins 14/16
+E100 - E10 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-1.00=-0.03(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.36=-0.16(P5)  given-by: 0.02-0.10=-0.08(P7)
+E100 - E10+H1 @100           +0.012 [-0.031,+0.057] wins 7/16
+E100 - E10+H1 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-0.98=-0.01(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.74=-0.54(P5)  given-by: 0.02-0.23=-0.21(P7)
+E100 - E10+K2 @100           +0.009 [-0.032,+0.053] wins 7/16
+E100 - E10+K2 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-0.98=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.59=-0.39(P5)  given-by: 0.02-0.15=-0.13(P7)
+E10 - word @100              -0.057 [-0.157,+0.046] wins 7/16
+E10 - word @100 failure-unit-frame less: 0.00-0.22=-0.22(P9)  owned: 1.00-0.72=+0.28(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.36-0.20=+0.16(P5)  given-by: 0.10-0.08=+0.02(P7)
+E10 - slots @100             +0.362 [+0.294,+0.433] wins 16/16
+E10 - slots @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.36-0.00=+0.36(P5)  given-by: 0.10-0.00=+0.10(P7)
+E10+H1 - word @100           +0.010 [-0.094,+0.116] wins 7/16
+E10+H1 - word @100 failure-unit-frame less: 0.00-0.22=-0.22(P9)  owned: 0.98-0.72=+0.26(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.74-0.20=+0.54(P5)  given-by: 0.23-0.08=+0.15(P7)
+E100+K2h - E100 @100         +0.015 [-0.000,+0.031] wins 10/16
+E100+K2h - E100 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.99-0.97=+0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.08-0.02=+0.07(P7)
+E100+H1h - E100 @100         +0.011 [-0.005,+0.027] wins 9/16
+E100+H1h - E100 @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.99-0.97=+0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.13-0.02=+0.12(P7)
+E100+H1h - E100+K2h @100     -0.004 [-0.016,+0.007] wins 9/16
+E100+H1h - E100+K2h @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.99-0.99=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.13-0.08=+0.05(P7)
+E100+H1h+chk - E100+K2h+chk @100 +0.002 [-0.012,+0.019] wins 6/16
+E100+H1h+chk - E100+K2h+chk @100 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.99-0.99=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.13-0.08=+0.05(P7)
+E10+H1 - E10 @1000           +0.040 [+0.018,+0.059] wins 14/16
+E10+H1 - E10 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-1.00=-0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.71-0.78=-0.06(P5)  given-by: 0.58-0.48=+0.11(P7)
+E10+K2 - E10 @1000           +0.028 [+0.010,+0.045] wins 13/16
+E10+K2 - E10 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.91-1.00=-0.09(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.68-0.78=-0.10(P5)  given-by: 0.30-0.48=-0.17(P7)
+E10+H1 - E10+K2 @1000        +0.011 [-0.006,+0.028] wins 10/16
+E10+H1 - E10+K2 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-0.91=+0.07(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.71-0.68=+0.03(P5)  given-by: 0.58-0.30=+0.28(P7)
+E10+K2+H1 - E10+K2 @1000     -0.005 [-0.022,+0.013] wins 6/16
+E10+K2+H1 - E10+K2 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.91-0.91=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.45-0.68=-0.23(P5)  given-by: 0.48-0.30=+0.18(P7)
+E10+K2+H1 - E10 @1000        +0.024 [-0.004,+0.051] wins 12/16
+E10+K2+H1 - E10 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.91-1.00=-0.09(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.45-0.78=-0.33(P5)  given-by: 0.48-0.48=+0.01(P7)
+H1 - K2 @1000                -0.034 [-0.064,-0.009] wins 3/16
+H1 - K2 @1000 failure-unit-frame less: 0.01-0.00=+0.01(P9)  owned: 0.24-0.04=+0.21(P10)  kept: 0.99-1.00=-0.01(P7)  took-from: 0.31-0.28=+0.03(P5)  given-by: 0.31-0.09=+0.22(P7)
+ctx10 - E10 @1000            +0.028 [-0.000,+0.051] wins 13/16
+ctx10 - E10 @1000 failure-unit-frame less: 0.04-0.00=+0.04(P9)  owned: 0.94-1.00=-0.06(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.51-0.78=-0.27(P5)  given-by: 0.55-0.48=+0.07(P7)
+read10 - E10 @1000           +0.013 [-0.009,+0.031] wins 12/16
+read10 - E10 @1000 failure-unit-frame less: 0.03-0.00=+0.03(P9)  owned: 0.97-1.00=-0.03(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.41-0.78=-0.37(P5)  given-by: 0.48-0.48=+0.00(P7)
+E10+rQ - E10 @1000           -0.043 [-0.079,-0.006] wins 6/16
+E10+rQ - E10 @1000 failure-unit-frame less: 0.03-0.00=+0.03(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 0.54-1.00=-0.46(P7)  took-from: 0.11-0.78=-0.66(P5)  given-by: 0.53-0.48=+0.05(P7)
+E10+rEnd - E10 @1000         +0.043 [+0.010,+0.077] wins 10/16
+E10+rEnd - E10 @1000 failure-unit-frame less: 0.06-0.00=+0.06(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.72-0.78=-0.05(P5)  given-by: 0.54-0.48=+0.06(P7)
+E100 - E10 @1000             +0.108 [+0.060,+0.164] wins 15/16
+E100 - E10 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-1.00=-0.02(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.78=-0.58(P5)  given-by: 0.11-0.48=-0.37(P7)
+E100 - E10+H1 @1000          +0.068 [+0.018,+0.124] wins 11/16
+E100 - E10+H1 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-0.98=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.71=-0.51(P5)  given-by: 0.11-0.58=-0.47(P7)
+E100 - E10+K2 @1000          +0.079 [+0.040,+0.125] wins 13/16
+E100 - E10+K2 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.98-0.91=+0.07(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.68=-0.48(P5)  given-by: 0.11-0.30=-0.19(P7)
+E10 - word @1000             +0.134 [-0.010,+0.279] wins 10/16
+E10 - word @1000 failure-unit-frame less: 0.00-0.37=-0.37(P9)  owned: 1.00-0.28=+0.72(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.78-0.20=+0.58(P5)  given-by: 0.48-0.24=+0.24(P7)
+E10 - slots @1000            +0.409 [+0.332,+0.488] wins 16/16
+E10 - slots @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.78-0.00=+0.78(P5)  given-by: 0.48-0.00=+0.48(P7)
+E10+H1 - word @1000          +0.174 [+0.024,+0.323] wins 10/16
+E10+H1 - word @1000 failure-unit-frame less: 0.00-0.37=-0.37(P9)  owned: 0.98-0.28=+0.70(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.71-0.20=+0.51(P5)  given-by: 0.58-0.24=+0.35(P7)
+E10+H1+chk - E10+chk @1000   +0.091 [+0.049,+0.126] wins 15/16
+E10+H1+chk - E10+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.68-0.67=+0.01(P5)  given-by: 0.57-0.38=+0.18(P7)
+E10+K2+chk - E10+chk @1000   +0.081 [+0.045,+0.115] wins 15/16
+E10+K2+chk - E10+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.64-0.67=-0.03(P5)  given-by: 0.28-0.38=-0.11(P7)
+E10+H1+chk - E10+K2+chk @1000 +0.010 [-0.004,+0.024] wins 10/16
+E10+H1+chk - E10+K2+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.68-0.64=+0.04(P5)  given-by: 0.57-0.28=+0.29(P7)
+E10+rEnd+chk - E10+chk @1000 +0.037 [+0.012,+0.063] wins 13/16
+E10+rEnd+chk - E10+chk @1000 failure-unit-frame less: 0.06-0.00=+0.06(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.66-0.67=-0.01(P5)  given-by: 0.48-0.38=+0.10(P7)
+E100+chk - E10+chk @1000     +0.143 [+0.101,+0.188] wins 16/16
+E100+chk - E10+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.67=-0.47(P5)  given-by: 0.10-0.38=-0.28(P7)
+E100+chk - E10+H1+chk @1000  +0.052 [+0.014,+0.092] wins 11/16
+E100+chk - E10+H1+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.68=-0.48(P5)  given-by: 0.10-0.57=-0.47(P7)
+E10+chk - E10 @1000          +0.166 [+0.111,+0.221] wins 14/16
+E10+chk - E10 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 1.00-1.00=+0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.67-0.78=-0.10(P5)  given-by: 0.38-0.48=-0.09(P7)
+E100+K2h - E100 @1000        -0.014 [-0.029,+0.001] wins 6/16
+E100+K2h - E100 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-0.98=-0.01(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.32-0.11=+0.21(P7)
+E100+H1h - E100 @1000        -0.026 [-0.044,-0.009] wins 7/16
+E100+H1h - E100 @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.96-0.98=-0.03(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.39-0.11=+0.28(P7)
+E100+H1h - E100+K2h @1000    -0.012 [-0.031,+0.003] wins 6/16
+E100+H1h - E100+K2h @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.96-0.97=-0.01(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.39-0.32=+0.07(P7)
+E100+K2h+chk - E100+chk @1000 +0.001 [-0.027,+0.024] wins 10/16
+E100+K2h+chk - E100+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-1.00=-0.03(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.32-0.10=+0.22(P7)
+E100+H1h+chk - E100+chk @1000 +0.004 [-0.019,+0.023] wins 8/16
+E100+H1h+chk - E100+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-1.00=-0.03(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.38-0.10=+0.28(P7)
+E100+H1h+chk - E100+K2h+chk @1000 +0.003 [-0.005,+0.013] wins 5/16
+E100+H1h+chk - E100+K2h+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-0.97=-0.00(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.20=+0.00(P5)  given-by: 0.38-0.32=+0.06(P7)
+E100+H1h+chk - E10+H1+chk @1000 +0.056 [+0.025,+0.090] wins 14/16
+E100+H1h+chk - E10+H1+chk @1000 failure-unit-frame less: 0.00-0.00=+0.00(P9)  owned: 0.97-1.00=-0.03(P10)  kept: 1.00-1.00=+0.00(P7)  took-from: 0.20-0.68=-0.48(P5)  given-by: 0.38-0.57=-0.19(P7)
+E10@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.39 lab 0.39 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.10 lab 0.10 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.52 lab 0.52 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.86 lab 0.86 inTrain 0.90 pred ['transfer:E2', 'transfer:E1']  given-by: frame 0.49 lab 0.49 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.92 lab 0.92 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+H1@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.98 lab 0.98 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.83 lab 0.83 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.23 lab 0.23 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.62 lab 0.62 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+H1@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.98 lab 0.98 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.78 lab 0.78 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.58 lab 0.58 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.91 lab 0.91 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+H1+chk@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+', 'set']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.75 lab 0.75 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.56 lab 0.56 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.87 lab 0.87 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+K2@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.98 lab 0.98 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.66 lab 0.66 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.15 lab 0.15 inTrain 0.82 pred ['compare:-', 'compare:+']  fewer: frame 0.65 lab 0.65 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+K2@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.91 lab 0.91 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.74 lab 0.74 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.32 lab 0.32 inTrain 0.82 pred ['compare:-', 'transfer:E2']  fewer: frame 0.93 lab 0.93 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+K2+H1@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.94 lab 0.94 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.68 lab 0.68 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.18 lab 0.18 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.72 lab 0.72 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+K2+H1@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.91 lab 0.91 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.44 lab 0.44 inTrain 0.90 pred ['compare:-', 'transfer:E2']  given-by: frame 0.48 lab 0.48 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.93 lab 0.93 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+K2+chk@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+', 'set']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.69 lab 0.69 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.29 lab 0.29 inTrain 0.82 pred ['compare:-', 'transfer:E2']  fewer: frame 0.88 lab 0.88 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+chk@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+', 'set']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.75 lab 0.75 inTrain 0.90 pred ['transfer:E2', 'transfer:E1']  given-by: frame 0.39 lab 0.39 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.85 lab 0.85 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+rEnd@100 less: frame 0.05 lab 0.05 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.38 lab 0.38 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.16 lab 0.16 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.49 lab 0.49 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+rEnd@1000 less: frame 0.06 lab 0.06 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.79 lab 0.79 inTrain 0.90 pred ['transfer:E2', 'transfer:E1']  given-by: frame 0.55 lab 0.55 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.82 lab 0.82 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+rEnd+chk@1000 less: frame 0.06 lab 0.06 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.72 lab 0.72 inTrain 0.90 pred ['transfer:E2', 'transfer:E1']  given-by: frame 0.50 lab 0.50 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.77 lab 0.77 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+rQ@100 less: frame 0.01 lab 0.01 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 0.59 lab 0.59 inTrain 1.00 pred ['set', 'change:+']  took-from: frame 0.09 lab 0.09 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.41 lab 0.41 inTrain 0.82 pred ['compare:+', 'transfer:E2']  fewer: frame 0.52 lab 0.52 inTrain 1.00 pred ['compare:-', 'compare:+']
+E10+rQ@1000 less: frame 0.03 lab 0.03 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 0.56 lab 0.56 inTrain 1.00 pred ['set', 'change:+']  took-from: frame 0.09 lab 0.09 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.53 lab 0.53 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.91 lab 0.91 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.97 lab 0.97 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.02 lab 0.02 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.83 lab 0.83 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.98 lab 0.98 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.11 lab 0.11 inTrain 0.82 pred ['compare:-', 'transfer:E2']  fewer: frame 1.00 lab 1.00 inTrain 1.00 pred ['compare:-']
+E100+H1h@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.99 lab 0.99 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.14 lab 0.14 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.86 lab 0.86 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100+H1h@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.95 lab 0.95 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.40 lab 0.40 inTrain 0.82 pred ['compare:+', 'transfer:E2']  fewer: frame 1.00 lab 1.00 inTrain 1.00 pred ['compare:-']
+E100+H1h+chk@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.99 lab 0.99 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.14 lab 0.14 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.86 lab 0.86 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100+H1h+chk@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.96 lab 0.96 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.39 lab 0.39 inTrain 0.82 pred ['compare:+', 'transfer:E2']  fewer: frame 0.98 lab 0.98 inTrain 1.00 pred ['compare:-', 'none']
+E100+K2h@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.99 lab 0.99 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.09 lab 0.09 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.83 lab 0.83 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100+K2h@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.97 lab 0.97 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.33 lab 0.33 inTrain 0.82 pred ['compare:+', 'transfer:E2']  fewer: frame 0.98 lab 0.98 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100+K2h+chk@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.99 lab 0.99 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.09 lab 0.09 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.83 lab 0.83 inTrain 1.00 pred ['compare:-', 'compare:+']
+E100+K2h+chk@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.97 lab 0.97 inTrain 1.00 pred ['set', 'none']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.33 lab 0.33 inTrain 0.82 pred ['compare:+', 'transfer:E2']  fewer: frame 0.97 lab 0.97 inTrain 1.00 pred ['compare:-', 'none']
+E100+chk@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.10 lab 0.10 inTrain 0.82 pred ['compare:-', 'transfer:E2']  fewer: frame 0.99 lab 0.99 inTrain 1.00 pred ['compare:-', 'none']
+H1@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.45 lab 0.45 inTrain 1.00 pred ['change:+', 'set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set', 'change:+']  took-from: frame 0.49 lab 0.49 inTrain 0.90 pred ['transfer:E2', 'compare:-']  given-by: frame 0.15 lab 0.15 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.19 lab 0.19 inTrain 1.00 pred ['compare:+', 'compare:-']
+H1@1000 less: frame 0.01 lab 0.01 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 0.24 lab 0.24 inTrain 1.00 pred ['change:+', 'set']  kept: frame 0.99 lab 0.99 inTrain 1.00 pred ['set', 'change:+']  took-from: frame 0.29 lab 0.29 inTrain 0.90 pred ['compare:-', 'transfer:E2']  given-by: frame 0.31 lab 0.31 inTrain 0.82 pred ['compare:+', 'transfer:E2']  fewer: frame 0.68 lab 0.68 inTrain 1.00 pred ['compare:-', 'compare:+']
+K2@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.33 lab 0.33 inTrain 1.00 pred ['change:-', 'set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.31 lab 0.31 inTrain 0.90 pred ['compare:-', 'transfer:E2']  given-by: frame 0.08 lab 0.08 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.42 lab 0.42 inTrain 1.00 pred ['compare:+', 'compare:-']
+K2@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 0.04 lab 0.04 inTrain 1.00 pred ['change:-', 'set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.25 lab 0.25 inTrain 0.90 pred ['compare:-', 'transfer:E2']  given-by: frame 0.09 lab 0.09 inTrain 0.82 pred ['compare:-', 'compare:+']  fewer: frame 0.87 lab 0.87 inTrain 1.00 pred ['compare:-', 'compare:+']
+ctx10@100 less: frame 0.06 lab 0.06 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 0.98 lab 0.98 inTrain 1.00 pred ['set', 'change:+']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.24 lab 0.24 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.15 lab 0.15 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.59 lab 0.59 inTrain 1.00 pred ['compare:-', 'compare:+']
+ctx10@1000 less: frame 0.04 lab 0.04 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 0.95 lab 0.95 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.52 lab 0.52 inTrain 0.90 pred ['transfer:E2', 'transfer:E1']  given-by: frame 0.56 lab 0.56 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.91 lab 0.91 inTrain 1.00 pred ['compare:-', 'compare:+']
+read10@100 less: frame 0.05 lab 0.05 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set', 'change:+']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.20 lab 0.20 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.14 lab 0.14 inTrain 0.82 pred ['compare:+', 'compare:-']  fewer: frame 0.55 lab 0.55 inTrain 1.00 pred ['compare:-', 'compare:+']
+read10@1000 less: frame 0.03 lab 0.03 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 0.97 lab 0.97 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.40 lab 0.40 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.49 lab 0.49 inTrain 0.82 pred ['transfer:E2', 'compare:-']  fewer: frame 0.93 lab 0.93 inTrain 1.00 pred ['compare:-', 'compare:+']
+slots@100 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+', 'compare:x']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.00 lab 0.00 inTrain 0.90 pred ['compare:+']  given-by: frame 0.00 lab 0.00 inTrain 0.82 pred ['compare:+', 'compare:x']  fewer: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+', 'compare:x']
+slots@1000 less: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']  owned: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.00 lab 0.00 inTrain 0.90 pred ['compare:+']  given-by: frame 0.00 lab 0.00 inTrain 0.82 pred ['compare:+']  fewer: frame 0.00 lab 0.00 inTrain 1.00 pred ['compare:+']
+word@100 less: frame 0.21 lab 0.21 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 0.70 lab 0.70 inTrain 1.00 pred ['set', 'change:-']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'set']  given-by: frame 0.08 lab 0.08 inTrain 0.82 pred ['transfer:E1', 'set']  fewer: frame 0.87 lab 0.87 inTrain 1.00 pred ['compare:-', 'compare:+']
+word@1000 less: frame 0.33 lab 0.33 inTrain 1.00 pred ['compare:+', 'compare:-']  owned: frame 0.26 lab 0.26 inTrain 1.00 pred ['change:-', 'set']  kept: frame 1.00 lab 1.00 inTrain 1.00 pred ['set']  took-from: frame 0.16 lab 0.16 inTrain 0.90 pred ['transfer:E1', 'transfer:E2']  given-by: frame 0.24 lab 0.24 inTrain 0.82 pred ['transfer:E1', 'transfer:E2']  fewer: frame 0.98 lab 0.98 inTrain 1.00 pred ['compare:-', 'compare:+']
+probe bow {'all': 1.0, 'partitions': 16, 'less': [144, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [87, 87], 'given-by': [117, 117], 'fewer': [387, 387]}
+probe slots {'all': 0.5137637251330747, 'partitions': 16, 'less': [0, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [0, 87], 'given-by': [0, 117], 'fewer': [0, 387]}
+probe E10 {'all': 0.9999620291616038, 'partitions': 16, 'less': [144, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [87, 87], 'given-by': [117, 117], 'fewer': [387, 387]}
+probe K2 {'all': 0.9986712847916024, 'partitions': 16, 'less': [116, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [87, 87], 'given-by': [117, 117], 'fewer': [387, 387]}
+probe H1 {'all': 0.9943177215768423, 'partitions': 16, 'less': [87, 144], 'owned': [860, 864], 'kept': [604, 604], 'took-from': [87, 87], 'given-by': [117, 117], 'fewer': [382, 387]}
+probe E10+H1 {'all': 0.9998859949858143, 'partitions': 16, 'less': [143, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [87, 87], 'given-by': [117, 117], 'fewer': [387, 387]}
+probe rQ {'all': 0.8802214224800449, 'partitions': 16, 'less': [4, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [85, 87], 'given-by': [117, 117], 'fewer': [19, 387]}
+probe E100 {'all': 1.0, 'partitions': 16, 'less': [144, 144], 'owned': [864, 864], 'kept': [604, 604], 'took-from': [87, 87], 'given-by': [117, 117], 'fewer': [387, 387]}
+repro {'E10@100': {'partitions': 16, 'max_abs_diff': 0.0}, 'E10@1000': {'partitions': 16, 'max_abs_diff': 0.0}, 'E100@100': {'partitions': 16, 'max_abs_diff': 0.0}, 'E100@1000': {'partitions': 16, 'max_abs_diff': 0.0}, 'word@100': {'partitions': 16, 'max_abs_diff': 0.0}, 'word@1000': {'partitions': 16, 'max_abs_diff': 0.0}, 'E10+chk@1000': {'partitions': 16, 'max_abs_diff': 0.0}, 'E100+chk@1000': {'partitions': 16, 'max_abs_diff': 0.0}}

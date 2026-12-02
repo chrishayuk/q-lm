@@ -1,0 +1,1283 @@
+{
+"note": "SEMANTIC-BRIDGE-001 (EXPLORATORY, overnight 2026-12-02): which frozen pre-training base grounds arithmetic phrasings?",
+"argv": [
+"v6/bridge.py",
+"runs/bridge/trainfam.json",
+"--partitions",
+"2",
+"--sizes",
+"1000",
+"--test-n",
+"200",
+"--probe",
+"",
+"--trainfam",
+"--arms",
+"E10,E10+K2,E10+H1,E10+rEnd,ctx10,E10+H1+chk"
+],
+"base10": "68e5d78db2a321bd19a56506bd84617b8c0ae793b2c60d6971e89890caffe980",
+"base100": "a6ebad5b481a1346d3e5baf683a9b7336e5d88302908d293012a20098cfbc2c7",
+"rows": [
+{
+"n": 1000,
+"acc": 0.78,
+"trace": 0.715,
+"unit_frame": 0.9210206561360875,
+"unit_lab": 0.9210206561360875,
+"fail": {
+"took-from": {
+"units": 13,
+"frame": 11,
+"lab": 11,
+"gold_in_train": 13,
+"pred:transfer:E2": 11,
+"gold:transfer:E2": 13,
+"stories": 12,
+"stories_correct": 9,
+"stories_trace": 7,
+"pred:transfer:E1": 2
+},
+"fewer": {
+"units": 20,
+"frame": 3,
+"lab": 3,
+"gold_in_train": 20,
+"pred:compare:+": 17,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 8,
+"stories_trace": 1,
+"pred:compare:-": 3
+},
+"owned": {
+"units": 29,
+"frame": 29,
+"lab": 29,
+"gold_in_train": 29,
+"pred:set": 29,
+"gold:set": 29,
+"stories": 28,
+"stories_correct": 24,
+"stories_trace": 23
+}
+},
+"arm": "E10",
+"partition": 0,
+"split": "heldfam",
+"sec": 5.0
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 28,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 28,
+"pred:set": 28,
+"gold:set": 28,
+"stories": 28,
+"stories_correct": 28,
+"stories_trace": 28
+},
+"fewer": {
+"units": 6,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 6,
+"pred:compare:-": 6,
+"gold:compare:-": 6,
+"stories": 6,
+"stories_correct": 6,
+"stories_trace": 6
+},
+"given-by": {
+"units": 10,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 10,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 10,
+"stories": 10,
+"stories_correct": 10,
+"stories_trace": 10
+},
+"less": {
+"units": 7,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 7,
+"pred:compare:-": 7,
+"gold:compare:-": 7,
+"stories": 7,
+"stories_correct": 7,
+"stories_trace": 7
+}
+},
+"arm": "E10",
+"partition": 0,
+"split": "trainfam",
+"sec": 5.2
+},
+{
+"n": 1000,
+"acc": 0.805,
+"trace": 0.76,
+"unit_frame": 0.93681652490887,
+"unit_lab": 0.93681652490887,
+"fail": {
+"took-from": {
+"units": 13,
+"frame": 8,
+"lab": 8,
+"gold_in_train": 13,
+"pred:transfer:E2": 8,
+"gold:transfer:E2": 13,
+"stories": 12,
+"stories_correct": 5,
+"stories_trace": 5,
+"pred:compare:-": 5
+},
+"fewer": {
+"units": 20,
+"frame": 5,
+"lab": 5,
+"gold_in_train": 20,
+"pred:compare:+": 15,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 9,
+"stories_trace": 3,
+"pred:compare:-": 5
+},
+"owned": {
+"units": 29,
+"frame": 16,
+"lab": 16,
+"gold_in_train": 29,
+"pred:change:-": 13,
+"gold:set": 29,
+"stories": 28,
+"stories_correct": 14,
+"stories_trace": 13,
+"pred:set": 16
+}
+},
+"arm": "E10+K2",
+"partition": 0,
+"split": "heldfam",
+"sec": 1.9
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 28,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 28,
+"pred:set": 28,
+"gold:set": 28,
+"stories": 28,
+"stories_correct": 28,
+"stories_trace": 28
+},
+"fewer": {
+"units": 6,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 6,
+"pred:compare:-": 6,
+"gold:compare:-": 6,
+"stories": 6,
+"stories_correct": 6,
+"stories_trace": 6
+},
+"given-by": {
+"units": 10,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 10,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 10,
+"stories": 10,
+"stories_correct": 10,
+"stories_trace": 10
+},
+"less": {
+"units": 7,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 7,
+"pred:compare:-": 7,
+"gold:compare:-": 7,
+"stories": 7,
+"stories_correct": 7,
+"stories_trace": 7
+}
+},
+"arm": "E10+K2",
+"partition": 0,
+"split": "trainfam",
+"sec": 2.1
+},
+{
+"n": 1000,
+"acc": 0.88,
+"trace": 0.84,
+"unit_frame": 0.9562575941676792,
+"unit_lab": 0.9562575941676792,
+"fail": {
+"took-from": {
+"units": 13,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 13,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 13,
+"stories": 12,
+"stories_correct": 8,
+"stories_trace": 8,
+"pred:compare:-": 3
+},
+"fewer": {
+"units": 20,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 20,
+"pred:compare:+": 13,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 10,
+"stories_trace": 5,
+"pred:compare:-": 7
+},
+"owned": {
+"units": 29,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 29,
+"pred:set": 28,
+"gold:set": 29,
+"stories": 28,
+"stories_correct": 26,
+"stories_trace": 25,
+"pred:change:-": 1
+}
+},
+"arm": "E10+H1",
+"partition": 0,
+"split": "heldfam",
+"sec": 2.2
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 28,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 28,
+"pred:set": 28,
+"gold:set": 28,
+"stories": 28,
+"stories_correct": 28,
+"stories_trace": 28
+},
+"fewer": {
+"units": 6,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 6,
+"pred:compare:-": 6,
+"gold:compare:-": 6,
+"stories": 6,
+"stories_correct": 6,
+"stories_trace": 6
+},
+"given-by": {
+"units": 10,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 10,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 10,
+"stories": 10,
+"stories_correct": 10,
+"stories_trace": 10
+},
+"less": {
+"units": 7,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 7,
+"pred:compare:-": 7,
+"gold:compare:-": 7,
+"stories": 7,
+"stories_correct": 7,
+"stories_trace": 7
+}
+},
+"arm": "E10+H1",
+"partition": 0,
+"split": "trainfam",
+"sec": 2.7
+},
+{
+"n": 1000,
+"acc": 0.73,
+"trace": 0.625,
+"unit_frame": 0.8967193195625759,
+"unit_lab": 0.8967193195625759,
+"fail": {
+"took-from": {
+"units": 13,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 13,
+"pred:transfer:E1": 7,
+"gold:transfer:E2": 13,
+"pred:transfer:E2": 6,
+"stories": 12,
+"stories_correct": 7,
+"stories_trace": 3
+},
+"fewer": {
+"units": 20,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 20,
+"pred:compare:+": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 6,
+"stories_trace": 0
+},
+"owned": {
+"units": 29,
+"frame": 29,
+"lab": 29,
+"gold_in_train": 29,
+"pred:set": 29,
+"gold:set": 29,
+"stories": 28,
+"stories_correct": 22,
+"stories_trace": 21
+}
+},
+"arm": "E10+rEnd",
+"partition": 0,
+"split": "heldfam",
+"sec": 15.4
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 28,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 28,
+"pred:set": 28,
+"gold:set": 28,
+"stories": 28,
+"stories_correct": 28,
+"stories_trace": 28
+},
+"fewer": {
+"units": 6,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 6,
+"pred:compare:-": 6,
+"gold:compare:-": 6,
+"stories": 6,
+"stories_correct": 6,
+"stories_trace": 6
+},
+"given-by": {
+"units": 10,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 10,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 10,
+"stories": 10,
+"stories_correct": 10,
+"stories_trace": 10
+},
+"less": {
+"units": 7,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 7,
+"pred:compare:-": 7,
+"gold:compare:-": 7,
+"stories": 7,
+"stories_correct": 7,
+"stories_trace": 7
+}
+},
+"arm": "E10+rEnd",
+"partition": 0,
+"split": "trainfam",
+"sec": 18.1
+},
+{
+"n": 1000,
+"acc": 0.785,
+"trace": 0.71,
+"unit_frame": 0.9198055893074119,
+"unit_lab": 0.9198055893074119,
+"fail": {
+"took-from": {
+"units": 13,
+"frame": 5,
+"lab": 5,
+"gold_in_train": 13,
+"pred:transfer:E1": 8,
+"gold:transfer:E2": 13,
+"pred:transfer:E2": 5,
+"stories": 12,
+"stories_correct": 6,
+"stories_trace": 2
+},
+"fewer": {
+"units": 20,
+"frame": 3,
+"lab": 3,
+"gold_in_train": 20,
+"pred:compare:-": 3,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 8,
+"stories_trace": 2,
+"pred:compare:+": 17
+},
+"owned": {
+"units": 29,
+"frame": 29,
+"lab": 29,
+"gold_in_train": 29,
+"pred:set": 29,
+"gold:set": 29,
+"stories": 28,
+"stories_correct": 25,
+"stories_trace": 24
+}
+},
+"arm": "ctx10",
+"partition": 0,
+"split": "heldfam",
+"sec": 208.3
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 28,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 28,
+"pred:set": 28,
+"gold:set": 28,
+"stories": 28,
+"stories_correct": 28,
+"stories_trace": 28
+},
+"fewer": {
+"units": 6,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 6,
+"pred:compare:-": 6,
+"gold:compare:-": 6,
+"stories": 6,
+"stories_correct": 6,
+"stories_trace": 6
+},
+"given-by": {
+"units": 10,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 10,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 10,
+"stories": 10,
+"stories_correct": 10,
+"stories_trace": 10
+},
+"less": {
+"units": 7,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 7,
+"pred:compare:-": 7,
+"gold:compare:-": 7,
+"stories": 7,
+"stories_correct": 7,
+"stories_trace": 7
+}
+},
+"arm": "ctx10",
+"partition": 0,
+"split": "trainfam",
+"sec": 243.0
+},
+{
+"n": 1000,
+"acc": 0.885,
+"trace": 0.845,
+"unit_frame": 0.9574726609963548,
+"unit_lab": 0.9574726609963548,
+"fail": {
+"took-from": {
+"units": 13,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 13,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 13,
+"stories": 12,
+"stories_correct": 8,
+"stories_trace": 8,
+"pred:compare:-": 3
+},
+"fewer": {
+"units": 20,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 20,
+"pred:compare:+": 13,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 10,
+"stories_trace": 5,
+"pred:compare:-": 7
+},
+"owned": {
+"units": 29,
+"frame": 29,
+"lab": 29,
+"gold_in_train": 29,
+"pred:set": 29,
+"gold:set": 29,
+"stories": 28,
+"stories_correct": 27,
+"stories_trace": 26
+}
+},
+"arm": "E10+H1+chk",
+"partition": 0,
+"split": "heldfam",
+"sec": 10.6
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 28,
+"frame": 28,
+"lab": 28,
+"gold_in_train": 28,
+"pred:set": 28,
+"gold:set": 28,
+"stories": 28,
+"stories_correct": 28,
+"stories_trace": 28
+},
+"fewer": {
+"units": 6,
+"frame": 6,
+"lab": 6,
+"gold_in_train": 6,
+"pred:compare:-": 6,
+"gold:compare:-": 6,
+"stories": 6,
+"stories_correct": 6,
+"stories_trace": 6
+},
+"given-by": {
+"units": 10,
+"frame": 10,
+"lab": 10,
+"gold_in_train": 10,
+"pred:transfer:E2": 10,
+"gold:transfer:E2": 10,
+"stories": 10,
+"stories_correct": 10,
+"stories_trace": 10
+},
+"less": {
+"units": 7,
+"frame": 7,
+"lab": 7,
+"gold_in_train": 7,
+"pred:compare:-": 7,
+"gold:compare:-": 7,
+"stories": 7,
+"stories_correct": 7,
+"stories_trace": 7
+}
+},
+"arm": "E10+H1+chk",
+"partition": 0,
+"split": "trainfam",
+"sec": 10.7
+},
+{
+"n": 1000,
+"acc": 0.48,
+"trace": 0.415,
+"unit_frame": 0.8118932038834952,
+"unit_lab": 0.8118932038834952,
+"fail": {
+"given-by": {
+"units": 9,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 9,
+"gold:transfer:E2": 9,
+"stories": 8,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"owned": {
+"units": 42,
+"frame": 42,
+"lab": 42,
+"gold_in_train": 42,
+"pred:set": 42,
+"gold:set": 42,
+"stories": 41,
+"stories_correct": 23,
+"stories_trace": 21
+},
+"fewer": {
+"units": 9,
+"frame": 9,
+"lab": 9,
+"gold_in_train": 9,
+"pred:compare:-": 9,
+"gold:compare:-": 9,
+"stories": 9,
+"stories_correct": 4,
+"stories_trace": 3
+},
+"less": {
+"units": 5,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 5,
+"pred:compare:+": 5,
+"gold:compare:-": 5,
+"stories": 5,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"took-from": {
+"units": 4,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 2,
+"gold:transfer:E2": 4,
+"stories": 4,
+"stories_correct": 1,
+"stories_trace": 0,
+"pred:transfer:E1": 2
+}
+},
+"arm": "E10",
+"partition": 1,
+"split": "heldfam",
+"sec": 0.4
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 36,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 36,
+"pred:set": 36,
+"gold:set": 36,
+"stories": 35,
+"stories_correct": 35,
+"stories_trace": 35
+},
+"fewer": {
+"units": 20,
+"frame": 20,
+"lab": 20,
+"gold_in_train": 20,
+"pred:compare:-": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 20,
+"stories_trace": 20
+}
+},
+"arm": "E10",
+"partition": 1,
+"split": "trainfam",
+"sec": 0.6
+},
+{
+"n": 1000,
+"acc": 0.555,
+"trace": 0.51,
+"unit_frame": 0.8434466019417476,
+"unit_lab": 0.8434466019417476,
+"fail": {
+"given-by": {
+"units": 9,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 9,
+"gold:transfer:E2": 9,
+"stories": 8,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"owned": {
+"units": 42,
+"frame": 39,
+"lab": 39,
+"gold_in_train": 42,
+"pred:set": 39,
+"gold:set": 42,
+"stories": 41,
+"stories_correct": 25,
+"stories_trace": 23,
+"pred:change:-": 3
+},
+"fewer": {
+"units": 9,
+"frame": 9,
+"lab": 9,
+"gold_in_train": 9,
+"pred:compare:-": 9,
+"gold:compare:-": 9,
+"stories": 9,
+"stories_correct": 4,
+"stories_trace": 4
+},
+"less": {
+"units": 5,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 5,
+"pred:compare:+": 5,
+"gold:compare:-": 5,
+"stories": 5,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"took-from": {
+"units": 4,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 4,
+"gold:transfer:E2": 4,
+"stories": 4,
+"stories_correct": 0,
+"stories_trace": 0
+}
+},
+"arm": "E10+K2",
+"partition": 1,
+"split": "heldfam",
+"sec": 0.8
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 36,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 36,
+"pred:set": 36,
+"gold:set": 36,
+"stories": 35,
+"stories_correct": 35,
+"stories_trace": 35
+},
+"fewer": {
+"units": 20,
+"frame": 20,
+"lab": 20,
+"gold_in_train": 20,
+"pred:compare:-": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 20,
+"stories_trace": 20
+}
+},
+"arm": "E10+K2",
+"partition": 1,
+"split": "trainfam",
+"sec": 0.9
+},
+{
+"n": 1000,
+"acc": 0.585,
+"trace": 0.54,
+"unit_frame": 0.8543689320388349,
+"unit_lab": 0.8543689320388349,
+"fail": {
+"given-by": {
+"units": 9,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:+": 3,
+"gold:transfer:E2": 9,
+"stories": 8,
+"stories_correct": 0,
+"stories_trace": 0,
+"pred:compare:-": 6
+},
+"owned": {
+"units": 42,
+"frame": 42,
+"lab": 42,
+"gold_in_train": 42,
+"pred:set": 42,
+"gold:set": 42,
+"stories": 41,
+"stories_correct": 30,
+"stories_trace": 29
+},
+"fewer": {
+"units": 9,
+"frame": 9,
+"lab": 9,
+"gold_in_train": 9,
+"pred:compare:-": 9,
+"gold:compare:-": 9,
+"stories": 9,
+"stories_correct": 5,
+"stories_trace": 5
+},
+"less": {
+"units": 5,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 5,
+"pred:compare:+": 5,
+"gold:compare:-": 5,
+"stories": 5,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"took-from": {
+"units": 4,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 4,
+"gold:transfer:E2": 4,
+"stories": 4,
+"stories_correct": 0,
+"stories_trace": 0
+}
+},
+"arm": "E10+H1",
+"partition": 1,
+"split": "heldfam",
+"sec": 1.0
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 36,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 36,
+"pred:set": 36,
+"gold:set": 36,
+"stories": 35,
+"stories_correct": 35,
+"stories_trace": 35
+},
+"fewer": {
+"units": 20,
+"frame": 20,
+"lab": 20,
+"gold_in_train": 20,
+"pred:compare:-": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 20,
+"stories_trace": 20
+}
+},
+"arm": "E10+H1",
+"partition": 1,
+"split": "trainfam",
+"sec": 1.2
+},
+{
+"n": 1000,
+"acc": 0.595,
+"trace": 0.535,
+"unit_frame": 0.8640776699029126,
+"unit_lab": 0.8640776699029126,
+"fail": {
+"given-by": {
+"units": 9,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:+": 3,
+"gold:transfer:E2": 9,
+"stories": 8,
+"stories_correct": 0,
+"stories_trace": 0,
+"pred:compare:-": 6
+},
+"owned": {
+"units": 42,
+"frame": 42,
+"lab": 42,
+"gold_in_train": 42,
+"pred:set": 42,
+"gold:set": 42,
+"stories": 41,
+"stories_correct": 30,
+"stories_trace": 28
+},
+"fewer": {
+"units": 9,
+"frame": 9,
+"lab": 9,
+"gold_in_train": 9,
+"pred:compare:-": 9,
+"gold:compare:-": 9,
+"stories": 9,
+"stories_correct": 5,
+"stories_trace": 4
+},
+"less": {
+"units": 5,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 5,
+"pred:compare:+": 5,
+"gold:compare:-": 5,
+"stories": 5,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"took-from": {
+"units": 4,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 2,
+"gold:transfer:E2": 4,
+"stories": 4,
+"stories_correct": 1,
+"stories_trace": 0,
+"pred:transfer:E1": 2
+}
+},
+"arm": "E10+rEnd",
+"partition": 1,
+"split": "heldfam",
+"sec": 6.3
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 36,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 36,
+"pred:set": 36,
+"gold:set": 36,
+"stories": 35,
+"stories_correct": 35,
+"stories_trace": 35
+},
+"fewer": {
+"units": 20,
+"frame": 20,
+"lab": 20,
+"gold_in_train": 20,
+"pred:compare:-": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 20,
+"stories_trace": 20
+}
+},
+"arm": "E10+rEnd",
+"partition": 1,
+"split": "trainfam",
+"sec": 7.3
+},
+{
+"n": 1000,
+"acc": 0.48,
+"trace": 0.445,
+"unit_frame": 0.8191747572815534,
+"unit_lab": 0.8191747572815534,
+"fail": {
+"given-by": {
+"units": 9,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:+": 4,
+"gold:transfer:E2": 9,
+"stories": 8,
+"stories_correct": 0,
+"stories_trace": 0,
+"pred:compare:-": 5
+},
+"owned": {
+"units": 42,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 42,
+"pred:none": 5,
+"gold:set": 42,
+"stories": 41,
+"stories_correct": 24,
+"stories_trace": 24,
+"pred:set": 36,
+"pred:change:-": 1
+},
+"fewer": {
+"units": 9,
+"frame": 9,
+"lab": 9,
+"gold_in_train": 9,
+"pred:compare:-": 9,
+"gold:compare:-": 9,
+"stories": 9,
+"stories_correct": 5,
+"stories_trace": 4
+},
+"less": {
+"units": 5,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 5,
+"pred:compare:+": 5,
+"gold:compare:-": 5,
+"stories": 5,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"took-from": {
+"units": 4,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:transfer:E1": 3,
+"gold:transfer:E2": 4,
+"stories": 4,
+"stories_correct": 1,
+"stories_trace": 0,
+"pred:compare:-": 1
+}
+},
+"arm": "ctx10",
+"partition": 1,
+"split": "heldfam",
+"sec": 6.7
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 36,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 36,
+"pred:set": 36,
+"gold:set": 36,
+"stories": 35,
+"stories_correct": 35,
+"stories_trace": 35
+},
+"fewer": {
+"units": 20,
+"frame": 20,
+"lab": 20,
+"gold_in_train": 20,
+"pred:compare:-": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 20,
+"stories_trace": 20
+}
+},
+"arm": "ctx10",
+"partition": 1,
+"split": "trainfam",
+"sec": 7.8
+},
+{
+"n": 1000,
+"acc": 0.645,
+"trace": 0.6,
+"unit_frame": 0.8543689320388349,
+"unit_lab": 0.8543689320388349,
+"fail": {
+"given-by": {
+"units": 9,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:+": 2,
+"gold:transfer:E2": 9,
+"stories": 8,
+"stories_correct": 0,
+"stories_trace": 0,
+"pred:compare:-": 6,
+"pred:set": 1
+},
+"owned": {
+"units": 42,
+"frame": 42,
+"lab": 42,
+"gold_in_train": 42,
+"pred:set": 42,
+"gold:set": 42,
+"stories": 41,
+"stories_correct": 30,
+"stories_trace": 29
+},
+"fewer": {
+"units": 9,
+"frame": 9,
+"lab": 9,
+"gold_in_train": 9,
+"pred:compare:-": 9,
+"gold:compare:-": 9,
+"stories": 9,
+"stories_correct": 5,
+"stories_trace": 5
+},
+"less": {
+"units": 5,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 5,
+"pred:compare:+": 5,
+"gold:compare:-": 5,
+"stories": 5,
+"stories_correct": 0,
+"stories_trace": 0
+},
+"took-from": {
+"units": 4,
+"frame": 0,
+"lab": 0,
+"gold_in_train": 0,
+"pred:compare:-": 4,
+"gold:transfer:E2": 4,
+"stories": 4,
+"stories_correct": 0,
+"stories_trace": 0
+}
+},
+"arm": "E10+H1+chk",
+"partition": 1,
+"split": "heldfam",
+"sec": 0.7
+},
+{
+"n": 1000,
+"acc": 1.0,
+"trace": 1.0,
+"unit_frame": 1.0,
+"unit_lab": 1.0,
+"fail": {
+"kept": {
+"units": 36,
+"frame": 36,
+"lab": 36,
+"gold_in_train": 36,
+"pred:set": 36,
+"gold:set": 36,
+"stories": 35,
+"stories_correct": 35,
+"stories_trace": 35
+},
+"fewer": {
+"units": 20,
+"frame": 20,
+"lab": 20,
+"gold_in_train": 20,
+"pred:compare:-": 20,
+"gold:compare:-": 20,
+"stories": 20,
+"stories_correct": 20,
+"stories_trace": 20
+}
+},
+"arm": "E10+H1+chk",
+"partition": 1,
+"split": "trainfam",
+"sec": 0.8
+}
+],
+"probes": []
+}
