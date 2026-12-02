@@ -11,7 +11,12 @@ frozen before it, so nothing here is a confirmation.
    gradient. It is Q-LM v3.3/v3.4's policy learner (`v3/policy.py`: a condition with few values,
    a table from each value to an action, ranked by examples reproduced, accepted on a held-back
    tenth) moved onto an exact machine. The classifier and MLP controllers are kept only as
-   baselines.
+   labelled comparators.
+   - Under AGENTS.md (2026-12-02), the MLP arms are **neural comparators**, excluded from the Q-LM
+     architecture. The logistic arms are log-linear (a permitted mechanism) but are comparators here.
+   - The primary arm's code (`mid/compute_rules.py`, `mid/compute_machine.py`) imports no learning
+     library at all. It learns by counting and search, with no gradient. That describes this arm
+     only; Q-LM as a whole is not gradient-free.
 2. **From about 40 traces per task, the rule learner produces readable programs** for repeated
    addition, factorial, Euclid's GCD, pointer-chasing and list maximum. The maximum needs a learned
    branch. The programs run exactly far beyond training: n up to 1,000 from n ≤ 5, factorial to 100
@@ -146,6 +151,6 @@ as matched baselines only; the primary arm stays neural-free.
 ## 6. Reproduce
 
 ```sh
-python3 mid/compute_rules.py OUT.json   # primary arm: induced rules (prints them)
-python3 mid/compute001.py OUT.json      # baselines: cmp/raw/prev × logistic/MLP
+python3 mid/compute_rules.py OUT.json   # primary arm: induced rules (prints them); machine in mid/compute_machine.py
+python3 mid/compute001.py OUT.json      # comparators: cmp/raw/prev × logistic/MLP (MLP = neural comparator)
 ```

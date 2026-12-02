@@ -21,7 +21,7 @@ import itertools, json, random, sys, time
 from collections import Counter, defaultdict
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from compute001 import (HALT, NR, ONE, TASKS, TESTS, TRAIN, Z, Machine, act_key, make,  # noqa: E402
+from compute_machine import (HALT, NR, ONE, TASKS, TESTS, TRAIN, Z, Machine, act_key, make,  # noqa: E402
                         teacher_steps, traces, unkey)
 
 PAIRS = [(i, j) for i in range(NR) for j in range(i + 1, NR)]
