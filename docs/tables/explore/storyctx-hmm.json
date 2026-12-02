@@ -1,0 +1,1685 @@
+{
+ "label": "EXPLORATORY / OUT-OF-DISTRIBUTION: sentence-trained H1@10 with the HMM forward state carried across sentences; NOT STORY-CONTEXT-001",
+ "doc": "EXPLORATORY / OUT-OF-DISTRIBUTION (night session 2026-12-02): HMM state carry-over across sentence boundaries\nfor the 10k H1@10 model. NOT a STORY-CONTEXT-001 result. No parameter is fitted: the HMM (data-ts/hmm-10000-50.npz,\nBaum-Welch on sentences), the 10k penalised BC attention (runs/explore/t10-BC-p.npy) and the H1@10 readout\n(runs/explore/ctx10k-H1@10-W.npy) are used exactly as saved; features and normalisation as v6/ctx10k.py (block H1:\nthe current word's causal occurrence role, the forward posterior after it, projected by ROLE-001's fixed P,\ncentred and scaled with constants from the 10k readout split).\n\nMechanism of the carry-over (the only change): the HMM forward recursion\n    pred_t = a_t E,   post_t = a_t * E[:, y_t] / Z,   a_{t+1} = post_t A,\nis normally restarted from pi at every sentence (role at t = post_{t-1}; the zero vector at t = 0). Variants, over\neach story chunk of the protocol's select set (data-ts/story001/select-chunks.tsv):\n  reset       restart from pi at every sentence (the training condition; reproduces the saved H1@10 scores)\n  carry-END   one recursion over the chunk's tokens, END included: after a sentence's END the next sentence starts\n              from post_END A (the HMM's own transition out of its end state)\n  carry-skip  one recursion over the chunk's words only: END is predicted but not absorbed, so the next sentence's\n              first word is read from post_lastword A\nIn all variants the role input at a sentence's first position stays the zero vector (as in training); the attention\nread is the sentence-level read (S) unless stated (\"+ST read\": the protocol's cross-sentence read, native path).\nAlso reported: the HMM alone as a predictor (per-token bits of pred_t) under the three recursions.\nBootstrap: paired over the 121 select stories, 95%, 10,000 resamples (seed 0).\n    RAYON_NUM_THREADS=4 OMP_NUM_THREADS=2 nice -n 10 python3 v6/storyctx_hmm.py\nOutput: docs/tables/explore/storyctx-hmm.json.",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "ro": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 140582,
+    "pairs": 949466,
+    "seconds": 1.2743349075317383
+   },
+   "sel": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.19642424583435059
+   }
+  }
+ },
+ "hmm_end_state_row": {
+  "argmax": 50,
+  "max": 0.7045704137096541,
+  "entropy_bits": 1.569247531025332,
+  "pi_entropy_bits": 4.056096165992927,
+  "tv_distance_to_pi": 0.9866914530119419
+ },
+ "bits": {
+  "reset": 5.080723393273249,
+  "reset + ST read": 5.284272439382791,
+  "carry-END": 5.09657296698527,
+  "carry-END + ST read": 5.305290279390649,
+  "carry-skip": 5.095745257586822,
+  "carry-skip + ST read": 5.3042524012682595
+ },
+ "hmm_alone_bits": {
+  "reset": 5.93912662813764,
+  "carry-END": 6.4946603673141965,
+  "carry-skip": 7.181048630850698
+ },
+ "contrasts": {
+  "H1@10: reset + ST read - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.284272439382791,
+    "B": 5.080723393273249,
+    "diff": 0.2035490461095419,
+    "ci95": [
+     0.1804298774997291,
+     0.2254320246831751
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.511085491512403,
+    "B": 5.293365790323749,
+    "diff": 0.21771970118865286,
+    "ci95": [
+     0.19177137668751498,
+     0.24266658802808821
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.81423030279833,
+    "B": 4.744910396967374,
+    "diff": 0.06931990583095665,
+    "ci95": [
+     0.03443120003824176,
+     0.10458934732069386
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.235286296881609,
+    "B": 4.996881987867675,
+    "diff": 0.23840430901393458,
+    "ci95": [
+     0.21447003536169384,
+     0.2615901534113929
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.656096160781987,
+    "B": 5.431978760854972,
+    "diff": 0.2241173999270148,
+    "ci95": [
+     0.19042124251000947,
+     0.2594100785388817
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.339223613251699,
+    "B": 6.147968551997754,
+    "diff": 0.1912550612539449,
+    "ci95": [
+     0.14401512221688947,
+     0.24246471050891047
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.419206812338269,
+    "B": 5.196073044290396,
+    "diff": 0.2231337680478723,
+    "ci95": [
+     0.19578579477146738,
+     0.24907250251245613
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.774876976995186,
+    "B": 3.5593073600697465,
+    "diff": 0.21556961692543936,
+    "ci95": [
+     0.17162253507838068,
+     0.2575205141092316
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.910371394152232,
+    "B": 4.794107816850005,
+    "diff": 0.11626357730222721,
+    "ci95": [
+     0.08576890352299944,
+     0.1468700284685082
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.764471621724654,
+    "B": 6.426931456695388,
+    "diff": 0.33754016502926654,
+    "ci95": [
+     0.3167535712188044,
+     0.3588350945959086
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.0638600705734644,
+    "B": 0.15215926288867745,
+    "diff": -0.08829919231521306,
+    "ci95": [
+     -0.11547572502416305,
+     -0.06008622744588709
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.033622814574722,
+    "B": 8.119807750853868,
+    "diff": -0.08618493627914886,
+    "ci95": [
+     -0.16551665967599624,
+     1.2287241630736237e-05
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.226303092885646,
+    "B": 6.21440568870751,
+    "diff": 0.011897404178136518,
+    "ci95": [
+     -0.07561546166789662,
+     0.1044948946059811
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.8413968282160265,
+    "B": 3.8201676756557226,
+    "diff": 0.02122915256030387,
+    "ci95": [
+     -0.024838324738951936,
+     0.06806266549176977
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "H1@10: carry-END - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.09657296698527,
+    "B": 5.080723393273249,
+    "diff": 0.015849573712020563,
+    "ci95": [
+     0.013435762109036785,
+     0.01853406768721718
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.310318777913245,
+    "B": 5.293365790323749,
+    "diff": 0.016952987589495174,
+    "ci95": [
+     0.014336188513338849,
+     0.019919507952002834
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.782836906802712,
+    "B": 4.744910396967374,
+    "diff": 0.03792650983533807,
+    "ci95": [
+     0.02694752498879801,
+     0.05002026114662788
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.019500020103152,
+    "B": 4.996881987867675,
+    "diff": 0.022618032235477425,
+    "ci95": [
+     0.018907699185090766,
+     0.02648763194802679
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.445379878490733,
+    "B": 5.431978760854972,
+    "diff": 0.013401117635760728,
+    "ci95": [
+     0.010877489063635237,
+     0.016078640732504222
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.348704628043743,
+    "B": 6.147968551997754,
+    "diff": 0.20073607604598953,
+    "ci95": [
+     0.16092983862125695,
+     0.24757234108650442
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.1979438571145105,
+    "B": 5.196073044290396,
+    "diff": 0.0018708128241151348,
+    "ci95": [
+     0.0008041262769363742,
+     0.003129731833099994
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.5591308577305885,
+    "B": 3.5593073600697465,
+    "diff": -0.00017650233915894242,
+    "ci95": [
+     -0.0005527929100466817,
+     -2.552930461110043e-07
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.8128565955241465,
+    "B": 4.794107816850005,
+    "diff": 0.018748778674141913,
+    "ci95": [
+     0.015089751161331913,
+     0.022669947533559266
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.4448904106183305,
+    "B": 6.426931456695388,
+    "diff": 0.01795895392294244,
+    "ci95": [
+     0.014628893297715714,
+     0.021619165931094662
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.152244504288731,
+    "B": 0.15215926288867745,
+    "diff": 8.524140005356377e-05,
+    "ci95": [
+     -0.0004491829851705993,
+     0.0006576870266004845
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.14351785785777,
+    "B": 8.119807750853868,
+    "diff": 0.023710107003899552,
+    "ci95": [
+     0.0041047928622762265,
+     0.05013065740806379
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.2313481350926825,
+    "B": 6.21440568870751,
+    "diff": 0.016942446385173532,
+    "ci95": [
+     0.0004956451031684798,
+     0.04082550703968849
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.8323215987278463,
+    "B": 3.8201676756557226,
+    "diff": 0.012153923072123436,
+    "ci95": [
+     0.003944493724029703,
+     0.022427566345891173
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "H1@10: carry-END + ST read - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.305290279390649,
+    "B": 5.080723393273249,
+    "diff": 0.2245668861173998,
+    "ci95": [
+     0.20112177835887352,
+     0.24691997760138154
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.533566549191637,
+    "B": 5.293365790323749,
+    "diff": 0.24020075886788717,
+    "ci95": [
+     0.21381962952996064,
+     0.2657061588161136
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.857250191708642,
+    "B": 4.744910396967374,
+    "diff": 0.11233979474126951,
+    "ci95": [
+     0.07370107357972892,
+     0.15125087540466392
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.262637315497729,
+    "B": 4.996881987867675,
+    "diff": 0.265755327630054,
+    "ci95": [
+     0.24142718151701015,
+     0.2896817528728955
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.675307878955001,
+    "B": 5.431978760854972,
+    "diff": 0.24332911810003,
+    "ci95": [
+     0.20940606437737636,
+     0.27874645217172855
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.611735653039461,
+    "B": 6.147968551997754,
+    "diff": 0.4637671010417075,
+    "ci95": [
+     0.3954367725970037,
+     0.5417409254243144
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.421107487171335,
+    "B": 5.196073044290396,
+    "diff": 0.22503444288093905,
+    "ci95": [
+     0.1975132206349585,
+     0.25080058988548903
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.7747047288254425,
+    "B": 3.5593073600697465,
+    "diff": 0.2153973687556955,
+    "ci95": [
+     0.17144865166264434,
+     0.2574255270280244
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.935259608061131,
+    "B": 4.794107816850005,
+    "diff": 0.14115179121112598,
+    "ci95": [
+     0.11042872933514454,
+     0.17219324479078912
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.788260914215038,
+    "B": 6.426931456695388,
+    "diff": 0.36132945751964973,
+    "ci95": [
+     0.3394180457253649,
+     0.38372478209540384
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.06393113647210301,
+    "B": 0.15215926288867745,
+    "diff": -0.08822812641657442,
+    "ci95": [
+     -0.11536411615388638,
+     -0.060018395319268024
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.056805076484293,
+    "B": 8.119807750853868,
+    "diff": -0.06300267436957796,
+    "ci95": [
+     -0.15169312541097818,
+     0.03341182814340449
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.243899993416857,
+    "B": 6.21440568870751,
+    "diff": 0.02949430470934721,
+    "ci95": [
+     -0.06931949413361799,
+     0.1332800697101368
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.8539782822803796,
+    "B": 3.8201676756557226,
+    "diff": 0.033810606624657076,
+    "ci95": [
+     -0.013520377308891215,
+     0.08202773236844149
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "H1@10: carry-skip - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.095745257586822,
+    "B": 5.080723393273249,
+    "diff": 0.015021864313572948,
+    "ci95": [
+     0.012354402124507648,
+     0.018011403915848444
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.309433445133036,
+    "B": 5.293365790323749,
+    "diff": 0.016067654809286153,
+    "ci95": [
+     0.013170931965370994,
+     0.0193318047743065
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.785273584601835,
+    "B": 4.744910396967374,
+    "diff": 0.04036318763446128,
+    "ci95": [
+     0.028697200986589472,
+     0.05274172144139901
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.020109326756258,
+    "B": 4.996881987867675,
+    "diff": 0.023227338888582822,
+    "ci95": [
+     0.01915382325484946,
+     0.02762693909389936
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.443747809317941,
+    "B": 5.431978760854972,
+    "diff": 0.011769048462969335,
+    "ci95": [
+     0.009111007617222059,
+     0.014692987082841572
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.339048182658927,
+    "B": 6.147968551997754,
+    "diff": 0.19107963066117317,
+    "ci95": [
+     0.14812498847443822,
+     0.24234595255232197
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.197770273482426,
+    "B": 5.196073044290396,
+    "diff": 0.0016972291920302129,
+    "ci95": [
+     0.0006273250397522775,
+     0.0029637602754568437
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.559130997804157,
+    "B": 3.5593073600697465,
+    "diff": -0.00017636226558971786,
+    "ci95": [
+     -0.0005371476265088813,
+     1.4888857251388335e-05
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.811404774827639,
+    "B": 4.794107816850005,
+    "diff": 0.01729695797763551,
+    "ci95": [
+     0.013421185220408135,
+     0.02161852595216395
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.444404254867828,
+    "B": 6.426931456695388,
+    "diff": 0.017472798172439987,
+    "ci95": [
+     0.014030304467959578,
+     0.021295897550820644
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.15227359385497452,
+    "B": 0.15215926288867745,
+    "diff": 0.00011433096629707115,
+    "ci95": [
+     -0.00044868483105102805,
+     0.0007431006419065653
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.141432115694741,
+    "B": 8.119807750853868,
+    "diff": 0.02162436484087138,
+    "ci95": [
+     0.0033853278650274616,
+     0.047211251600428786
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.231385293491574,
+    "B": 6.21440568870751,
+    "diff": 0.016979604784063764,
+    "ci95": [
+     0.0005138389507471267,
+     0.04089394736885082
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.828828415278058,
+    "B": 3.8201676756557226,
+    "diff": 0.008660739622335009,
+    "ci95": [
+     -0.0013517451334916913,
+     0.02012532608771386
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "H1@10: carry-skip + ST read - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.3042524012682595,
+    "B": 5.080723393273249,
+    "diff": 0.22352900799501027,
+    "ci95": [
+     0.19929498090015932,
+     0.24629880069108198
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.532456416184403,
+    "B": 5.293365790323749,
+    "diff": 0.2390906258606547,
+    "ci95": [
+     0.21186832676744638,
+     0.26518772812360264
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.860040573205044,
+    "B": 4.744910396967374,
+    "diff": 0.11513017623767076,
+    "ci95": [
+     0.07644823238291504,
+     0.15396092808195805
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.263060468745056,
+    "B": 4.996881987867675,
+    "diff": 0.2661784808773819,
+    "ci95": [
+     0.2419952330121975,
+     0.29000546245413583
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.67338929702772,
+    "B": 5.431978760854972,
+    "diff": 0.2414105361727489,
+    "ci95": [
+     0.20670792880050157,
+     0.27752483937157196
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.598984300637643,
+    "B": 6.147968551997754,
+    "diff": 0.45101574863988997,
+    "ci95": [
+     0.37542219286044765,
+     0.5347669834420999
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.420948858494561,
+    "B": 5.196073044290396,
+    "diff": 0.22487581420416597,
+    "ci95": [
+     0.19725833705378354,
+     0.25069710962050945
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.774703301810706,
+    "B": 3.5593073600697465,
+    "diff": 0.21539594174095855,
+    "ci95": [
+     0.1714606849580109,
+     0.2574006447316789
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.933722021204533,
+    "B": 4.794107816850005,
+    "diff": 0.1396142043545285,
+    "ci95": [
+     0.1076176336446078,
+     0.1712227347937422
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.787383755414769,
+    "B": 6.426931456695388,
+    "diff": 0.3604522987193815,
+    "ci95": [
+     0.33877718982286703,
+     0.382626872184698
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.06393723339128422,
+    "B": 0.15215926288867745,
+    "diff": -0.08822202949739325,
+    "ci95": [
+     -0.11535467518829448,
+     -0.06001682549016092
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.054328109758654,
+    "B": 8.119807750853868,
+    "diff": -0.06547964109521504,
+    "ci95": [
+     -0.15455134142645371,
+     0.030767434469862055
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.243939154402421,
+    "B": 6.21440568870751,
+    "diff": 0.02953346569491071,
+    "ci95": [
+     -0.06926129815038852,
+     0.13332819355691905
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.850128936917481,
+    "B": 3.8201676756557226,
+    "diff": 0.029961261261758264,
+    "ci95": [
+     -0.01734377774946197,
+     0.07903635874973183
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "H1@10: carry-skip + ST read - reset + ST read": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.3042524012682595,
+    "B": 5.284272439382791,
+    "diff": 0.019979961885468397,
+    "ci95": [
+     0.016990956767274648,
+     0.023308402805340956
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.532456416184403,
+    "B": 5.511085491512403,
+    "diff": 0.021370924672001856,
+    "ci95": [
+     0.018111496316462722,
+     0.02501366339198735
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.860040573205044,
+    "B": 4.81423030279833,
+    "diff": 0.04581027040671411,
+    "ci95": [
+     0.032907294997126975,
+     0.05966155181478921
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.263060468745056,
+    "B": 5.235286296881609,
+    "diff": 0.02777417186344732,
+    "ci95": [
+     0.02329243932009036,
+     0.03255511985957024
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.67338929702772,
+    "B": 5.656096160781987,
+    "diff": 0.01729313624573408,
+    "ci95": [
+     0.014263547346186437,
+     0.020600726294170937
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.598984300637643,
+    "B": 6.339223613251699,
+    "diff": 0.259760687385945,
+    "ci95": [
+     0.21035051772255334,
+     0.3185450486408001
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.420948858494561,
+    "B": 5.419206812338269,
+    "diff": 0.001742046156293621,
+    "ci95": [
+     0.0006716524512984392,
+     0.002998387187457062
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.774703301810706,
+    "B": 3.774876976995186,
+    "diff": -0.00017367518448079336,
+    "ci95": [
+     -0.0005278665985184594,
+     1.4568863816701354e-05
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.933722021204533,
+    "B": 4.910371394152232,
+    "diff": 0.023350627052301266,
+    "ci95": [
+     0.01915067887438176,
+     0.027961164403835472
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.787383755414769,
+    "B": 6.764471621724654,
+    "diff": 0.022912133690115005,
+    "ci95": [
+     0.018846104200854155,
+     0.027376849589303327
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.06393723339128422,
+    "B": 0.0638600705734644,
+    "diff": 7.716281781981461e-05,
+    "ci95": [
+     -3.747066190064834e-05,
+     0.0002711076629178086
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.054328109758654,
+    "B": 8.033622814574722,
+    "diff": 0.02070529518393383,
+    "ci95": [
+     0.003123635724336016,
+     0.04490296088204698
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.243939154402421,
+    "B": 6.226303092885646,
+    "diff": 0.01763606151677419,
+    "ci95": [
+     0.0006392649509390645,
+     0.04244105927710252
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.850128936917481,
+    "B": 3.8413968282160265,
+    "diff": 0.008732108701454393,
+    "ci95": [
+     -0.0016176091543648942,
+     0.02015030896367915
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "H1@10: carry-END + ST read - reset + ST read": {
+   "all": {
+    "tokens": 25781,
+    "A": 5.305290279390649,
+    "B": 5.284272439382791,
+    "diff": 0.021017840007857936,
+    "ci95": [
+     0.018270952177048366,
+     0.023972969858263932
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 2.0263016435067414,
+    "B": 2.0263016435067414,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 5.533566549191637,
+    "B": 5.511085491512403,
+    "diff": 0.022481057679234348,
+    "ci95": [
+     0.019509213743813345,
+     0.02573183855436038
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 4.857250191708642,
+    "B": 4.81423030279833,
+    "diff": 0.043019888910312866,
+    "ci95": [
+     0.03072569586879096,
+     0.05636092156062852
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 5.262637315497729,
+    "B": 5.235286296881609,
+    "diff": 0.027351018616119483,
+    "ci95": [
+     0.023143643292984215,
+     0.031732716597055975
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 5.675307878955001,
+    "B": 5.656096160781987,
+    "diff": 0.019211718173015115,
+    "ci95": [
+     0.016337420265168226,
+     0.022240558666312197
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.611735653039461,
+    "B": 6.339223613251699,
+    "diff": 0.2725120397877626,
+    "ci95": [
+     0.226622604556314,
+     0.3265740032121118
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 5.421107487171335,
+    "B": 5.419206812338269,
+    "diff": 0.0019006748330667317,
+    "ci95": [
+     0.0008277508316844897,
+     0.0031398950096957084
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 3.7747047288254425,
+    "B": 3.774876976995186,
+    "diff": -0.00017224816974387435,
+    "ci95": [
+     -0.0005410000538419358,
+     -3.1186087820049195e-07
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 4.935259608061131,
+    "B": 4.910371394152232,
+    "diff": 0.02488821390889874,
+    "ci95": [
+     0.020766603345488636,
+     0.02919675708607417
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 6.788260914215038,
+    "B": 6.764471621724654,
+    "diff": 0.023789292490383168,
+    "ci95": [
+     0.02001278026839444,
+     0.027962186044552938
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.06393113647210301,
+    "B": 0.0638600705734644,
+    "diff": 7.106589863860907e-05,
+    "ci95": [
+     -3.930395706436817e-05,
+     0.0002563811259397841
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 8.056805076484293,
+    "B": 8.033622814574722,
+    "diff": 0.023182261909570914,
+    "ci95": [
+     0.00418028240253501,
+     0.04806453931609983
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 6.243899993416857,
+    "B": 6.226303092885646,
+    "diff": 0.017596900531210692,
+    "ci95": [
+     0.0006203774882253466,
+     0.0423937497269831
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 3.8539782822803796,
+    "B": 3.8413968282160265,
+    "diff": 0.012581454064353209,
+    "ci95": [
+     0.0042979798967913195,
+     0.022704478615423053
+    ],
+    "counts": false,
+    "descriptive_only": false
+   }
+  },
+  "HMM alone: carry-END - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 6.4946603673141965,
+    "B": 5.93912662813764,
+    "diff": 0.5555337391765561,
+    "ci95": [
+     0.5104375772483838,
+     0.5980784486061127
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 3.220519435480217,
+    "B": 3.220519435480217,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 6.722599150188421,
+    "B": 6.128390324328121,
+    "diff": 0.5942088258602993,
+    "ci95": [
+     0.5503736622337553,
+     0.635660806781837
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 6.257268274344027,
+    "B": 5.561324370603516,
+    "diff": 0.6959439037405122,
+    "ci95": [
+     0.6533083306486327,
+     0.736415884208776
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 6.3442755843804015,
+    "B": 5.81379601707837,
+    "diff": 0.530479567302031,
+    "ci95": [
+     0.5036146838902414,
+     0.5574914505420167
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 6.8792865634388765,
+    "B": 6.274188496402409,
+    "diff": 0.6050980670364681,
+    "ci95": [
+     0.5497027596481483,
+     0.6545555449498679
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.922789714574025,
+    "B": 6.608293483845984,
+    "diff": 0.3144962307280395,
+    "ci95": [
+     0.2692813373932051,
+     0.36413463824735787
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 6.135365303111318,
+    "B": 6.13426849942785,
+    "diff": 0.0010968036834673551,
+    "ci95": [
+     -0.000594930489033506,
+     0.0029212966194840755
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 4.232706971499489,
+    "B": 4.234405417884621,
+    "diff": -0.0016984463851316075,
+    "ci95": [
+     -0.0046245672340251166,
+     7.152081162993737e-07
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 6.319289572977011,
+    "B": 5.440106227951618,
+    "diff": 0.8791833450253937,
+    "ci95": [
+     0.7844726970635795,
+     0.9675329687979589
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 8.087372939224762,
+    "B": 7.6723975561477875,
+    "diff": 0.4149753830769751,
+    "ci95": [
+     0.3886478427397771,
+     0.4394369929327437
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.11487606900685399,
+    "B": 0.11460143489174732,
+    "diff": 0.00027463411510664817,
+    "ci95": [
+     -0.0007352932940149874,
+     0.0014941544714992443
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 10.85132168499413,
+    "B": 8.479337670998005,
+    "diff": 2.3719840139961255,
+    "ci95": [
+     2.046849477072025,
+     2.739081773109736
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 7.0090202892251225,
+    "B": 6.771652302546696,
+    "diff": 0.2373679866784265,
+    "ci95": [
+     0.06440742900962403,
+     0.4299538000022445
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 7.272259759055864,
+    "B": 4.034886009230838,
+    "diff": 3.2373737498250263,
+    "ci95": [
+     2.731200449427097,
+     3.7388792527829495
+    ],
+    "counts": true,
+    "descriptive_only": false
+   }
+  },
+  "HMM alone: carry-skip - reset": {
+   "all": {
+    "tokens": 25781,
+    "A": 7.181048630850698,
+    "B": 5.93912662813764,
+    "diff": 1.2419220027130575,
+    "ci95": [
+     1.1563526799603088,
+     1.3259587976936422
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 1": {
+    "tokens": 1678,
+    "A": 3.220519435480217,
+    "B": 3.220519435480217,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "index >= 2": {
+    "tokens": 24103,
+    "A": 7.456772316277063,
+    "B": 6.128390324328121,
+    "diff": 1.3283819919489415,
+    "ci95": [
+     1.2450560399954396,
+     1.4107494573362942
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 2": {
+    "tokens": 1488,
+    "A": 7.151173621781173,
+    "B": 5.561324370603516,
+    "diff": 1.5898492511776565,
+    "ci95": [
+     1.5084478214392205,
+     1.6696447112786077
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 3-5": {
+    "tokens": 5329,
+    "A": 7.03745228051536,
+    "B": 5.81379601707837,
+    "diff": 1.2236562634369912,
+    "ci95": [
+     1.1662294047527189,
+     1.2818442476996876
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index 6+": {
+    "tokens": 17286,
+    "A": 7.6123483505235034,
+    "B": 6.274188496402409,
+    "diff": 1.3381598541210955,
+    "ci95": [
+     1.2315962033418464,
+     1.4396062399294598
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, position 1 (first role after the boundary)": {
+    "tokens": 1848,
+    "A": 6.923903714171544,
+    "B": 6.608293483845984,
+    "diff": 0.3156102303255596,
+    "ci95": [
+     0.24960106135781493,
+     0.39413843594876535
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "index >= 2, positions >= 2": {
+    "tokens": 20129,
+    "A": 6.135943527615103,
+    "B": 6.13426849942785,
+    "diff": 0.001675028187252966,
+    "ci95": [
+     0.0005529527309288428,
+     0.0028864473358497745
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(a) same sentence": {
+    "tokens": 1511,
+    "A": 4.23263756311317,
+    "B": 4.234405417884621,
+    "diff": -0.0017678547714519083,
+    "ci95": [
+     -0.004520174635561908,
+     2.687466810720738e-05
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "(b) earlier sentence only": {
+    "tokens": 10943,
+    "A": 7.360949803667692,
+    "B": 5.440106227951618,
+    "diff": 1.9208435757160744,
+    "ci95": [
+     1.7355491544021926,
+     2.1007386892175313
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "(c) new": {
+    "tokens": 11334,
+    "A": 8.642950708203402,
+    "B": 7.6723975561477875,
+    "diff": 0.9705531520556145,
+    "ci95": [
+     0.9090470174673826,
+     1.0295448990970775
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "END": {
+    "tokens": 1993,
+    "A": 0.11491337972148331,
+    "B": 0.11460143489174732,
+    "diff": 0.0003119448297359974,
+    "ci95": [
+     -0.0007334688160089083,
+     0.0016024603726469285
+    ],
+    "counts": false,
+    "descriptive_only": false
+   },
+   "names, earlier sentence only, class b (without 'the')": {
+    "tokens": 714,
+    "A": 14.845603473578539,
+    "B": 8.479337670998005,
+    "diff": 6.366265802580535,
+    "ci95": [
+     5.541378348920099,
+     7.2790307129727
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "names, first mention (without 'the')": {
+    "tokens": 185,
+    "A": 7.411349840033592,
+    "B": 6.771652302546696,
+    "diff": 0.6396975374868957,
+    "ci95": [
+     0.17195481558889475,
+     1.1588590979419489
+    ],
+    "counts": true,
+    "descriptive_only": false
+   },
+   "pronouns, index >= 2": {
+    "tokens": 1374,
+    "A": 11.165478061232257,
+    "B": 4.034886009230838,
+    "diff": 7.1305920520014165,
+    "ci95": [
+     6.054734380341201,
+     8.200142030315455
+    ],
+    "counts": true,
+    "descriptive_only": false
+   }
+  }
+ },
+ "seconds": 157.02342915534973
+}
