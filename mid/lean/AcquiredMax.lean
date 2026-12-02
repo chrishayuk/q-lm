@@ -18,14 +18,6 @@ acquired program inherits its starting value 0 from R1, and the theorem says so.
 -/
 namespace Acq
 
-/-- One action of the generic semantics (used to unfold exactly one step). -/
-theorem run_step {P : List Node} {M : List Int} {f pc : Nat} {R : Nat → Int} {n : Node} {v : Int}
-    (hn : P[pc]? = some n) (hv : eval M n R = some v) :
-    run P M (f + 1) pc R =
-      run P M f (if upd R n.dst v n.p < upd R n.dst v n.q then n.lt
-        else if upd R n.dst v n.p = upd R n.dst v n.q then n.eq else n.gt) (upd R n.dst v) := by
-  simp [run, hn, hv]
-
 theorem foldl_max_shift (l : List Int) : ∀ a x : Int, l.foldl max (max a x) = max (l.foldl max a) x := by
   induction l with
   | nil => intro a x; rfl

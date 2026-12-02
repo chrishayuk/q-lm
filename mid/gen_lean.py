@@ -68,6 +68,14 @@ def run (P : List Node) (M : List Int) : Nat → Nat → (Nat → Int) → Optio
 def init (D : Nat) (inputs : List (Nat × Int)) : Nat → Int :=
   fun i => if i = D + 1 then 1 else ((inputs.find? (·.1 = i)).map (·.2)).getD 0
 
+/-- One action of the semantics (lets a proof unfold exactly one step). -/
+theorem run_step {P : List Node} {M : List Int} {f pc : Nat} {R : Nat → Int} {n : Node} {v : Int}
+    (hn : P[pc]? = some n) (hv : eval M n R = some v) :
+    run P M (f + 1) pc R =
+      run P M f (if upd R n.dst v n.p < upd R n.dst v n.q then n.lt
+        else if upd R n.dst v n.p = upd R n.dst v n.q then n.eq else n.gt) (upd R n.dst v) := by
+  simp [run, hn, hv]
+
 def answer (P : List Node) (D : Nat) (M : List Int) (fuel : Nat) (inputs : List (Nat × Int)) : Option Int :=
   (run P M fuel 0 (init D inputs)).map (· 0)
 '''
