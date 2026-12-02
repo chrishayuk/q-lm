@@ -55,10 +55,10 @@ W_base = np.load("runs/explore/t10-BC-W.npy")
 yr, yf, ys = DATA["ro"]["y"], DATA["fit"]["y"], DATA["sel"]["y"]
 POPS = xdiag.populations(e, 10000, ys)
 SRC = {"ro": e.train[:10000], "fit": e.fit, "sel": e.sel}
-RES = f"docs/tables/explore/ctx10k-{FAM}.json"
+RES = os.environ.get("CTXRES", f"docs/tables/explore/ctx10k-{FAM}.json")
 res = json.load(open(RES)) if os.path.exists(RES) else {"note": __doc__.split("\n")[0], "manifest": MAN, "arms": {}}
 save = lambda: (json.dump(res, open(RES + ".tmp", "w"), indent=1), os.replace(RES + ".tmp", RES))
-DEADLINE = float(open("runs/explore/ctx-deadline.txt").read())
+DEADLINE = float(open(os.environ.get("CTXDEADLINE", "runs/explore/ctx-deadline.txt")).read())
 rng0 = np.random.default_rng(0)
 A_ER = rng0.standard_normal((2 * D, 64)) / np.sqrt(2 * D)
 A_E, A_R = rng0.standard_normal((D, 32)) / np.sqrt(D), rng0.standard_normal((D, 32)) / np.sqrt(D)
@@ -96,6 +96,8 @@ def raw_blocks(c, need):
     if "H1" in need: out["H1"] = c["cur_role"] @ P
     if "H1s" in need: out["H1s"] = c["cur_role_shuf"] @ P
     if "K2" in need: out["K2"] = c["avg_role"] @ P
+    if "HD" in need: out["HD"] = (c["cur_role"] - c["avg_role"]) @ P
+    if "HDs" in need: out["HDs"] = (c["cur_role_shuf"] - c["avg_role"]) @ P
     if "H2" in need: out["H2"] = c["read_role"] @ P
     if "K4" in need: out["K4"] = c["read_role_avg"] @ P
     if "T1" in need: out["T1"] = e_ * r_
@@ -106,11 +108,15 @@ def raw_blocks(c, need):
     return out
 
 
-ARMS = {"roles": ["H1", "H1s", "K2", "H2", "K4"], "transform": ["T1", "T1q", "T3", "T3s", "T2"], "combo": []}[FAM]
-ARMS = ONLY or ARMS
-NEED = sorted({b for a in ARMS for b in a.split("+")})
+ARMS = {"roles": ["H1", "H1s", "K2", "H2", "K4"], "transform": ["T1", "T1q", "T3", "T3s", "T2"], "combo": [], "dev": ["HD", "K2", "HDs", "K2+HD", "H1@10"]}[FAM]
+ARMS = [a for a in (ONLY or ARMS) if not (not ONLY and a.startswith("T3"))]
+# AGENTS.md (2026-12-02): random-feature ReLU arms T3/T3s are excluded from the primary architecture and the queue
+assert not any(b.split("@")[0] in ("T3", "T3s") for a in ARMS for b in a.split("+")), "T3/T3s are excluded (AGENTS.md architectural principles)"
+blk_of = lambda a: [b.split("@")[0] for b in a.split("+")]  # "H1@10": block H1 with 10x the readout penalty on its rows
+mult_of = lambda a: [float(b.split("@")[1]) if "@" in b else 1.0 for b in a.split("+")]
+NEED = sorted({b for a in ARMS for b in blk_of(a)})
 t0 = time.time()
-need_avg = bool({"K2", "K4"} & set(NEED))
+need_avg = bool({"K2", "K4", "HD", "HDs"} & set(NEED))
 C = {k: comp(SRC[k], DATA[k]) for k in ("ro", "fit", "sel")}
 if need_avg:
     avg_cur = np.zeros((V + 2, K))
@@ -127,7 +133,7 @@ if need_avg:
     avg_after[ca > 0] /= ca[ca > 0, None]
 for k in C:
     c = C[k]
-    if "H1s" in NEED:
+    if {"H1s", "HDs"} & set(NEED):
         rs = np.random.default_rng(0)
         sh = c["cur_role"].copy()
         for tok in np.unique(c["cur"]):
@@ -158,7 +164,7 @@ cuts = [int(ti.integers(2, len(s))) for s in seqs]
 trunc = [s[:c_] for s, c_ in zip(seqs, cuts)]
 cf, ct = comp(seqs, pairs_fn(seqs)), comp(trunc, pairs_fn(trunc))
 keep_f = np.concatenate([np.arange(len(s)) < c_ for s, c_ in zip(seqs, cuts)])
-pf = {b: v for b, v in raw_blocks(cf, [b for b in NEED if b not in ("H1s", "K2", "K4")]).items()}
+pf = {b: v for b, v in raw_blocks(cf, [b for b in NEED if b not in ("H1s", "K2", "K4", "HD", "HDs")]).items()}
 pt = raw_blocks(ct, list(pf))
 pinv = {b: float(np.abs(pf[b][keep_f] - pt[b]).max()) for b in pf}
 pinv["state [e; r]"] = float(np.abs(np.hstack([cf["e"], cf["r"]])[keep_f] - np.hstack([ct["e"], ct["r"]])).max())
@@ -175,11 +181,15 @@ for arm in ARMS:
     if time.time() > DEADLINE - 1200:
         e.log(f"[CTX10k {FAM}] {arm}: not started (under 20 min to the session deadline)")
         break
-    bl = arm.split("+")
+    bl, ml = blk_of(arm), mult_of(arm)
     X = {k: np.ascontiguousarray(np.hstack([XB[k]] + [BLK[k][b] for b in bl])) for k in C}
     F0, F = XB["ro"].shape[1], X["ro"].shape[1]
-    W0 = np.vstack([W_base[:F0], np.zeros((F - F0, V1)), W_base[F0:]])
-    W, _, _, rec = pread.fit_grouped_native(qlm, X["ro"], yr, V1, 1e-6, 1e-5, W0c=pread.to_collapsed(W0, yr, V1), deadline=DEADLINE - 600, partial=True)
+    LR = np.concatenate([np.full(F0, 1e-6)] + [np.full(BLK["ro"][b].shape[1], 1e-6 * m) for b, m in zip(bl, ml)])
+    if bl == ["H1"] and os.path.exists("runs/explore/ctx10k-H1-W.npy"):  # same features as H1: start from its solution
+        W0 = np.load("runs/explore/ctx10k-H1-W.npy")
+    else:
+        W0 = np.vstack([W_base[:F0], np.zeros((F - F0, V1)), W_base[F0:]])
+    W, _, _, rec = pread.fit_grouped_native(qlm, X["ro"], yr, V1, LR, 1e-5, W0c=pread.to_collapsed(W0, yr, V1), deadline=DEADLINE - 600, partial=True)
     tok = pread.diagnostics(X["sel"], ys, W, POPS["unseen"], POPS["common"])[0]
     np.save(f"runs/explore/ctx10k-{arm}.tok.npy", tok)
     np.save(f"runs/explore/ctx10k-{arm}-W.npy", W)
@@ -193,7 +203,11 @@ for arm in ARMS:
     save()
     e.log(f"[CTX10k {FAM}] {arm}: train {out['train']:.4f}; dev {out['dev']:.4f}; select {out['select']:.4f}; {rec['iterations']} it; complete {rec['complete']}; "
           f"{rec['seconds']:.0f}s; vs K0: {xdiag.line(rep)}; early {rep['early_pos_le4']['diff']:+.4f}; late {rep['late_pos_gt4']['diff']:+.4f}")
-for a, b in (("H1", "H1s"), ("H1", "K2"), ("H2", "K4"), ("T1", "T1q"), ("T3", "T3s"), ("T2", "T1")):
+for a, b in (("H1", "H1s"), ("H1", "K2"), ("H2", "K4"), ("T1", "T1q"), ("T3", "T3s"), ("T2", "T1"), ("HD", "HDs"), ("HD", "K2"), ("K2+HD", "K2"), ("H1@10", "H1"), ("HD", "H1"), ("K2+HD", "H1")):
+    if a not in toks and os.path.exists(f"runs/explore/ctx10k-{a}.tok.npy"):
+        toks[a] = np.load(f"runs/explore/ctx10k-{a}.tok.npy")
+    if b not in toks and os.path.exists(f"runs/explore/ctx10k-{b}.tok.npy"):
+        toks[b] = np.load(f"runs/explore/ctx10k-{b}.tok.npy")
     if a in toks and b in toks:
         res[f"{a} - {b}"] = xdiag.report(e, toks[a], toks[b], POPS, ys)
         e.log(f"[CTX10k {FAM}] {a} - {b}: {xdiag.line(res[f'{a} - {b}'])}")
