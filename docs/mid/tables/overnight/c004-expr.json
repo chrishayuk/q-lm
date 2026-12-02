@@ -1,0 +1,482 @@
+{
+"argv": [
+"mid/compute004.py",
+"runs/mid/overnight/c004-expr.json",
+"expr",
+"sum",
+"hop",
+"max"
+],
+"W": 12,
+"rows": [
+{
+"task": "expr",
+"seed": 0,
+"solved": true,
+"k": 4,
+"examples_used": 5,
+"rounds": 5,
+"program": [
+"n0: R0 := SUB(R0, R1); then R1<0: HALT; =: n1; >: n2",
+"n1: R1 := SUB(R2, R1); then R0<0: n3; =: n3; >: n0",
+"n2: R2 := SUB(R0, R2); then R2<1: n1; =: HALT; >: n2",
+"n3: R0 := ADD(R1, 1); then R0<0: n1; =: n0; >: n2"
+],
+"raw": [
+[
+"SUB",
+0,
+0,
+1,
+1,
+3,
+[
+4,
+1,
+2
+]
+],
+[
+"SUB",
+1,
+2,
+1,
+0,
+3,
+[
+3,
+3,
+0
+]
+],
+[
+"SUB",
+2,
+0,
+2,
+2,
+4,
+[
+1,
+4,
+2
+]
+],
+[
+"ADD",
+0,
+1,
+4,
+0,
+3,
+[
+1,
+0,
+2
+]
+]
+],
+"tests": {
+"size 1000000": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 1,
+"status": "sat",
+"secs": 0.35
+},
+{
+"round": 1,
+"k": 1,
+"examples": 2,
+"status": "unsat",
+"secs": 0.63
+},
+{
+"round": 1,
+"k": 2,
+"examples": 2,
+"status": "unsat",
+"secs": 135.21
+},
+{
+"round": 1,
+"k": 3,
+"examples": 2,
+"status": "sat",
+"secs": 4.61
+},
+{
+"round": 2,
+"k": 3,
+"examples": 3,
+"status": "sat",
+"secs": 101.13
+},
+{
+"round": 3,
+"k": 3,
+"examples": 4,
+"status": "unknown",
+"secs": 300.16
+},
+{
+"round": 3,
+"k": 4,
+"examples": 4,
+"status": "sat",
+"secs": 127.86
+},
+{
+"round": 4,
+"k": 4,
+"examples": 5,
+"status": "sat",
+"secs": 137.4
+}
+],
+"secs": 807.4,
+"solver_secs": 807.4
+},
+{
+"task": "sum",
+"seed": 0,
+"solved": true,
+"k": 3,
+"examples_used": 6,
+"rounds": 4,
+"program": [
+"n0: R0 := ADD(R0, R1); then R2<0: HALT; =: n1; >: n2",
+"n1: R1 := M[R2]; then R2<1: n2; =: n2; >: n0",
+"n2: R2 := SUB(R2, 1); then R2<0: n0; =: n0; >: n1"
+],
+"raw": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+1,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+1,
+2,
+4,
+[
+2,
+2,
+0
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+0,
+0,
+1
+]
+]
+],
+"tests": {
+"size 100": 1.0,
+"size 1000": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 3,
+"status": "unsat",
+"secs": 0.35
+},
+{
+"round": 0,
+"k": 2,
+"examples": 3,
+"status": "unsat",
+"secs": 34.07
+},
+{
+"round": 0,
+"k": 3,
+"examples": 3,
+"status": "sat",
+"secs": 40.29
+},
+{
+"round": 1,
+"k": 3,
+"examples": 4,
+"status": "sat",
+"secs": 73.61
+},
+{
+"round": 2,
+"k": 3,
+"examples": 5,
+"status": "sat",
+"secs": 33.8
+},
+{
+"round": 3,
+"k": 3,
+"examples": 6,
+"status": "sat",
+"secs": 94.63
+}
+],
+"secs": 276.8,
+"solver_secs": 276.8
+},
+{
+"task": "hop",
+"seed": 0,
+"solved": true,
+"k": 3,
+"examples_used": 12,
+"rounds": 9,
+"program": [
+"n0: R0 := SUB(R1, 0); then R2<0: n1; =: n2; >: n2",
+"n1: R1 := M[R0]; then n0",
+"n2: R2 := SUB(R2, 1); then R2<0: HALT; =: n1; >: n1"
+],
+"raw": [
+[
+"SUB",
+0,
+1,
+3,
+2,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+0,
+3,
+0,
+4,
+[
+0,
+0,
+0
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+1,
+1
+]
+]
+],
+"tests": {
+"size 100": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 4,
+"status": "unsat",
+"secs": 0.14
+},
+{
+"round": 0,
+"k": 2,
+"examples": 4,
+"status": "sat",
+"secs": 1.13
+},
+{
+"round": 1,
+"k": 2,
+"examples": 5,
+"status": "sat",
+"secs": 5.56
+},
+{
+"round": 2,
+"k": 2,
+"examples": 6,
+"status": "unsat",
+"secs": 26.0
+},
+{
+"round": 2,
+"k": 3,
+"examples": 6,
+"status": "sat",
+"secs": 42.67
+},
+{
+"round": 3,
+"k": 3,
+"examples": 7,
+"status": "sat",
+"secs": 35.57
+},
+{
+"round": 4,
+"k": 3,
+"examples": 8,
+"status": "sat",
+"secs": 13.69
+},
+{
+"round": 5,
+"k": 3,
+"examples": 9,
+"status": "sat",
+"secs": 86.23
+},
+{
+"round": 6,
+"k": 3,
+"examples": 10,
+"status": "sat",
+"secs": 53.37
+},
+{
+"round": 7,
+"k": 3,
+"examples": 11,
+"status": "sat",
+"secs": 43.76
+},
+{
+"round": 8,
+"k": 3,
+"examples": 12,
+"status": "sat",
+"secs": 5.42
+}
+],
+"secs": 313.5,
+"solver_secs": 313.5
+},
+{
+"task": "max",
+"seed": 0,
+"solved": true,
+"k": 3,
+"examples_used": 5,
+"rounds": 3,
+"program": [
+"n0: R0 := ADD(0, R1); then 0<1: n1; =: n0; >: n2",
+"n1: R2 := SUB(R2, 1); then R2<0: HALT; =: n2; >: n2",
+"n2: R1 := M[R2]; then R0<R1: n0; =: n0; >: n1"
+],
+"raw": [
+[
+"ADD",
+0,
+3,
+1,
+3,
+4,
+[
+1,
+0,
+2
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+0,
+0,
+1,
+[
+0,
+0,
+1
+]
+]
+],
+"tests": {
+"size 100": 1.0
+},
+"log": [
+{
+"round": 0,
+"k": 1,
+"examples": 3,
+"status": "unsat",
+"secs": 0.14
+},
+{
+"round": 0,
+"k": 2,
+"examples": 3,
+"status": "unsat",
+"secs": 15.03
+},
+{
+"round": 0,
+"k": 3,
+"examples": 3,
+"status": "sat",
+"secs": 1.26
+},
+{
+"round": 1,
+"k": 3,
+"examples": 4,
+"status": "sat",
+"secs": 22.81
+},
+{
+"round": 2,
+"k": 3,
+"examples": 5,
+"status": "sat",
+"secs": 70.95
+}
+],
+"secs": 110.2,
+"solver_secs": 110.2
+}
+]
+}

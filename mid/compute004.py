@@ -168,7 +168,7 @@ def width_for(examples):
     return max(10, big.bit_length() + 5)
 
 
-def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max_refine=40):
+def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max_refine=40, extra=None):
     """library: acquired programs usable as one instruction dst := Lj(a, b). Their behaviour is NOT
     given to the solver: each is an uninterpreted function, constrained only at points where the
     real program has been executed (lazy refinement: solve, execute the candidate exactly, add the
@@ -207,6 +207,8 @@ def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max
             if o == "LOAD":
                 s.add(z3.Implies(op[i] == j, b[i] == 0))
     HALT = k
+    if extra is not None:  # extra constraints over the program's choice variables (MID-COMPUTE-007)
+        extra(s, dict(k=k, D=D, M=M, ops=ops, pairs=pairs, op=op, dst=dst, a=a, b=b, pr=pr, nx=nx, HALT=HALT))
 
     def sel(vals, idx, n):
         e = vals[n - 1]
