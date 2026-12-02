@@ -47,7 +47,7 @@ import qexp  # noqa: E402
 MAN = native.install(G, splits=("ro", "sel"))
 qlm, e, DATA, V = (G[k] for k in ("qlm", "e", "DATA", "V"))
 states = G["states"]
-QBIN = os.environ.get("QLM_BIN", os.path.expanduser("~/chris-source/qlm-ctx/target/release/qlm"))
+QBIN = os.environ.get("QLM_BIN", os.path.join(os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm")), "target", "release", "qlm"))
 OUT = "docs/tables/ctx10k-ckpts.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 res["note"] = __doc__.split("\n")[0]

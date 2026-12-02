@@ -3,7 +3,7 @@
 data-ts/hmm-100000-50.npz), with v6/derive_ctx.py's role block and verification (select per-token parity against
 runs/explore/ctx100k-<arm>.tok.npy, feature parity, exact prefix invariance), plus a dev-fitted temperature checkpoint
 (<ckpt>-T, W / T*) for generation. Base: ckpt/day-100k-BC-pen (BCh, penalised readout). Index: docs/tables/ctx100k-ckpts.json.
-Usage: QLM_REPR=~/chris-source/qlm-ctx/target/pyrepr python3 v6/derive_ctx100k.py"""
+Usage: python3 v6/derive_ctx100k.py"""
 import json, math, os, sys, time
 
 import numpy as np
@@ -22,7 +22,7 @@ import qexp  # noqa: E402
 MAN = native.install(G, splits=("ro", "fit", "sel"))
 qlm, e, DATA, V = (G[k] for k in ("qlm", "e", "DATA", "V"))
 states = G["states"]
-QBIN = os.environ.get("QLM_BIN", os.path.expanduser("~/chris-source/qlm-ctx/target/release/qlm"))
+QBIN = os.environ.get("QLM_BIN", os.path.join(os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm")), "target", "release", "qlm"))
 OUT = "docs/tables/ctx100k-ckpts.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 res["note"] = __doc__.split("\n")[0]

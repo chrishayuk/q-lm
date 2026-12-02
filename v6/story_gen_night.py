@@ -178,7 +178,7 @@ def qlm_cache_story(ck, beta, first, seed, cell):
 _CK = {}
 LEX_STOP = set(LEX["stopwords"])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-os.environ.setdefault("QLM_REPR", os.path.expanduser("~/chris-source/qlm-ctx/target/pyrepr"))
+os.environ.setdefault("QLM_REPR", os.path.join(os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm")), "target", "pyrepr"))
 import qexp  # noqa: E402
 
 qexp_qlm = qexp.qlm

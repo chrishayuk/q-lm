@@ -3,7 +3,7 @@ engine checkpoints of v6/derive_ctx.py, the matched sampling control (v6/day_tem
 native engine (BlockModel.states, role block included; build QLM_REPR = the engine/ctx-roles build, merged as qlm
 743e45d); T* minimises dev 0-999 bits of [x, 1] W / T; ckpt/ctx10k-<arm>-T holds W / T* (everything else as the source
 checkpoint) and is checked through the engine against the numpy reference on select (max per-token gap < 1e-8).
-Usage: QLM_REPR=~/chris-source/qlm-ctx/target/pyrepr python3 v6/derive_ctx_T.py ARM [ARM...].
+Usage: python3 v6/derive_ctx_T.py ARM [ARM...].
 Index: docs/tables/ctx10k-ckpts.json, key "temperature"."""
 import json, math, os, sys
 

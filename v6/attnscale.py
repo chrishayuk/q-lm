@@ -217,7 +217,7 @@ def asave(arr, path):
     os.replace(tmp, path)
 
 res["execution"] = {
-    "engine_revision": __import__("subprocess").run(["git", "-C", os.path.expanduser("~/chris-source/qlm-engine-track"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+    "engine_revision": __import__("subprocess").run(["git", "-C", os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm")), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
     "engine_module": qlm.__file__,
     "engine_module_sha256": __import__("hashlib").sha256(open(qlm.__file__, "rb").read()).hexdigest(),
     "engine_module_mtime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(qlm.__file__))),
@@ -334,7 +334,7 @@ for a_, b_ in dict.fromkeys(((f"{S1}-100k", "U"), ("B-100k", "U"), (f"{S1}-100k"
         e.log(f"{a_} - {b_}: {c['diff']:+.4f} [{c['ci95'][0]:+.4f}, {c['ci95'][1]:+.4f}] counts {c['counts']} (both complete: {c['both_complete']})  "
               + " ".join(f"{g_}={v_:+.3f}" for g_, v_ in c["by_group"].items() if g_.startswith("pos")))
 res["execution"] = {
-    "engine_revision": __import__("subprocess").run(["git", "-C", os.path.expanduser("~/chris-source/qlm-engine-track"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+    "engine_revision": __import__("subprocess").run(["git", "-C", os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm")), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
     "engine_module": qlm.__file__,
     "engine_module_sha256": __import__("hashlib").sha256(open(qlm.__file__, "rb").read()).hexdigest(),
     "engine_module_mtime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(os.path.getmtime(qlm.__file__))),

@@ -1,6 +1,6 @@
 """Shared pieces for the small post-parity experiments (REPRESENTATION-001, CONTEXT-001).
 
-- The engine: the `engine/repr-infra` build from QLM_REPR (default: the worktree's target/pyrepr),
+- The engine: qlm main's build (QLM_ENGINE, default ~/chris-source/qlm; QLM_REPR overrides target/pyrepr),
   never the installed extension.
 - Data: train-N (learning), dev 0-999 (`fit`, every choice), select dev 1000-2999 (`sel`, the
   report); confirm5 is not read.
@@ -12,7 +12,10 @@ import collections, hashlib, json, math, os, subprocess, sys, time
 import numpy as np
 from scipy.optimize import minimize
 
-sys.path.insert(0, os.environ.get("QLM_REPR", os.path.expanduser("~/chris-source/qlm-engine-track/target/pyrepr")))
+# The engine: the canonical qlm main checkout (QLM_ENGINE, default ~/chris-source/qlm); its Python extension is
+# built into target/pyrepr (QLM_REPR overrides). Parity of a new build against the old: tools/engine_parity.py.
+ENGINE_DIR = os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm"))
+sys.path.insert(0, os.path.expanduser(os.environ.get("QLM_REPR", os.path.join(ENGINE_DIR, "target", "pyrepr"))))
 import qlm  # noqa: E402
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -173,4 +176,4 @@ def provenance(path_npy, base_id, **kw):
     sha = hashlib.sha256(open(path_npy, "rb").read()).hexdigest()
     rev = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     return {"file": path_npy, "sha256": sha, "base_checkpoint": base_id, "research_revision": rev(R),
-            "engine_revision": rev(os.path.expanduser("~/chris-source/qlm-engine-track")), "engine_module": qlm.__file__, **kw}
+            "engine_revision": rev(ENGINE_DIR), "engine_module": qlm.__file__, **kw}

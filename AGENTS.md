@@ -54,7 +54,7 @@ Do not delete historical experiments or alter their recorded results.
 - Document the mathematical mechanism and the learning procedure of every new model component (in the script's
   docstring and in its protocol or results document).
 - Review architectural compliance against this section before promoting a mechanism or merging it into the primary
-  engine (`~/chris-source/qlm-engine-track`, GitHub chrishayuk/qlm).
+  engine (`~/chris-source/qlm` main, GitHub chrishayuk/qlm; experiments load its `target/pyrepr` build).
 - Keep model training and inference dependencies separate from transformer benchmarks and external neural judges.
   No module on a Q-LM model path (representations, attention, readout, checkpoints, engine) may import a neural
   framework or load neural weights.

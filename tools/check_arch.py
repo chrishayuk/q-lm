@@ -5,7 +5,7 @@ Usage: python3 tools/check_arch.py [engine_dir]; exits 1 on a violation."""
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ENGINE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/chris-source/qlm-engine-track")
+ENGINE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm"))
 # neural comparators and external judges (allowed to use neural frameworks; never feed Q-LM models)
 COMPARATORS = {"v6/gen001.py", "v6/gen_temp.py", "v6/story001.py", "v6/parity_analysis.py", "v6/gen_night.py", "v6/tf_temp.py", "v6/story_gen_night.py", "v6/tf_cache_night.py", "v6/tf_trigger_night.py"}  # parity_analysis: reads transformer .pt sizes for the comparison
 PY = re.compile(r"^\s*(import|from)\s+(torch|jax|flax|tensorflow|keras|transformers|sentence_transformers)\b|torch\.load|\.pt[\"']", re.M)
