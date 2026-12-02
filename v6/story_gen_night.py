@@ -13,7 +13,7 @@ name, the share of generated sentences that mention it (name persistence) and th
 the share mentioning a pronoun; distinct-2 over the story; J1 bits per token of each generated sentence (the sentence
 judge; sentence quality only). Raw stories and a blind set (key separate). No hand-coded story rules in any model.
 Output: docs/stories/story-night/ and docs/tables/story-gen-night.json."""
-import json, os, random, subprocess, sys
+import json, math, os, random, subprocess, sys
 
 os.environ.setdefault("AMEND", "")
 sys.modules["torchvision"] = None
@@ -158,7 +158,8 @@ def qlm_cache_story(ck, beta, first, seed, cell):
             z = np.r_[np.asarray(X)[-1], 1.0] @ W
             if hist:
                 ws = np.fromiter(hist.keys(), int, len(hist))
-                z[ws] += np.where(stop[ws], beta[1], beta[0]) * np.log1p(np.fromiter(hist.values(), float, len(hist)))
+                cnt_ = np.fromiter(hist.values(), float, len(hist))
+                z[ws] += np.where(stop[ws], beta[1], beta[0]) * (np.full(len(ws), math.log(2.0)) if len(beta) > 3 else np.log1p(cnt_))
             if len(beta) > 2 and gtrig is not None:
                 z += beta[2] * gtrig
             z -= z.max()
@@ -188,6 +189,8 @@ ARMS["H1@10-cache"] = ("qlmcache", "ckpt/ctx10k-H1@10-T", (CB["10k"]["H1@10"]["b
 ARMS["H1@10-reset"] = ("qlmcache", "ckpt/ctx10k-H1@10-T", (0.0, 0.0), "10k")
 TB = {c: json.load(open(f"docs/tables/explore/trigger-night-{c}.json"))["models"] for c in ("10k", "100k")}
 ARMS["BCh40-cachetrig"] = ("qlmcache", "ckpt/day-100k-BCh40-pen-T", tuple(TB["100k"]["BCh40"][k] for k in ("beta_content", "beta_stop", "beta_trigger")), "100k")
+TP = json.load(open("docs/tables/explore/trigger-night-100k-presence.json"))["models"]["BCh40"]
+ARMS["BCh40-ctpres"] = ("qlmcache", "ckpt/day-100k-BCh40-pen-T", (TP["beta_content"], TP["beta_stop"], TP["beta_trigger"], "presence"), "100k")
 ARMS["H1@10-cachetrig"] = ("qlmcache", "ckpt/ctx10k-H1@10-T", tuple(TB["10k"]["H1@10"][k] for k in ("beta_content", "beta_stop", "beta_trigger")), "10k")
 for h in (1, 4):
     for s in (1, 2, 3):
@@ -258,7 +261,7 @@ def measures(sts):
 
 
 res = {"note": __doc__.split("\n")[0], "arms": {}}
-groups = {a: [a] for a in ("BCh40-reset", "BCh40-carry", "BCh40-cache", "H1@10-cache", "H1@10-reset", "BCh40-cachetrig", "H1@10-cachetrig")}
+groups = {a: [a] for a in ("BCh40-reset", "BCh40-carry", "BCh40-cache", "H1@10-cache", "H1@10-reset", "BCh40-cachetrig", "H1@10-cachetrig", "BCh40-ctpres")}
 for h in (1, 4):
     for kind in ("S-reset", "S-carry", "ST"):
         groups[f"TF-ATT-{h}-{kind}"] = [f"TF-ATT-{h}-{kind}-s{s}" for s in (1, 2, 3)]

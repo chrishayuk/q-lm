@@ -172,6 +172,8 @@ def prep(Z, ys, rows):
         S = float(np.exp(z - m).sum())
         ws = np.fromiter(hist.keys(), int, len(hist))
         cc = np.log1p(np.fromiter(hist.values(), float, len(hist)))
+        if os.environ.get("CACHE_MODE") == "presence":  # saturating cache: log 2 for any earlier-sentence word (no feedback growth)
+            cc = np.full(len(hist), math.log(2.0))
         sup = np.union1d(ws, gi).astype(int)
         cvec = np.zeros(len(sup)); cvec[np.searchsorted(sup, ws)] = cc
         gvec = np.zeros(len(sup)); gvec[np.searchsorted(sup, gi)] = gv
@@ -214,7 +216,7 @@ for name, fz in logits_models().items():
     starts = np.cumsum([0] + [len(s) for s in e.sel])
     key = {int(p): i for i, p in enumerate(idxs["sel"])}
     mi = np.array([key[int(starts[l - 1000] + q)] for l, q in zip(meta["line"], meta["pos"])])
-    np.save(f"runs/explore/trigger-night-{CELL}-{name}.npy", np.stack([base[mi], cache_only[mi], withc[mi]]))  # per protocol token: no cache, cache
+    np.save(f"runs/explore/trigger-night-{CELL}{'-presence' if os.environ.get('CACHE_MODE') == 'presence' else ''}-{name}.npy", np.stack([base[mi], cache_only[mi], withc[mi]]))  # per protocol token: no cache, cache
     d, story = (withc - base)[mi], meta["story"]
     us = np.unique(story)
     sid = np.searchsorted(us, story)
@@ -244,4 +246,4 @@ for name, fz in logits_models().items():
     print(name, json.dumps({k: v for k, v in r.items() if k != "change"}), flush=True)
     for k, v in list(r["change"].items()) + [("TRIGGERS vs cache only: " + k, v) for k, v in r["triggers_vs_cache_only"].items()]:
         print(f"   {k}: {v['diff']:+.4f} [{v['ci95'][0]:+.4f}, {v['ci95'][1]:+.4f}] ({v['tokens']} tokens)", flush=True)
-json.dump(res, open(f"docs/tables/explore/trigger-night-{CELL}.json", "w"), indent=1)
+json.dump(res, open(f"docs/tables/explore/trigger-night-{CELL}{'-presence' if os.environ.get('CACHE_MODE') == 'presence' else ''}.json", "w"), indent=1)

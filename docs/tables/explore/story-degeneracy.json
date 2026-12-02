@@ -58,5 +58,10 @@
   "degenerate_story_rate": 0.0,
   "name_persistence_nondegenerate": 0.15234375,
   "n_sent": 256
+ },
+ "BCh40-ctpres": {
+  "degenerate_story_rate": 0.036585365853658534,
+  "name_persistence_nondegenerate": 0.1598360655737705,
+  "n_sent": 244
  }
 }

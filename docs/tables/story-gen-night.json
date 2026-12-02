@@ -106,6 +106,21 @@
     0.16796875
    ]
   },
+  "BCh40-ctpres": {
+   "stories": 82,
+   "stories_with_named_protagonist": 64,
+   "name_persistence": 0.16015625,
+   "introduces_other_name": 0.48828125,
+   "mentions_pronoun": 0.3902439024390244,
+   "distinct_2": 0.9355206600177408,
+   "J1_bits_per_token": 6.216138022045998,
+   "pronoun_gender_agreement": 0.4939759036144578,
+   "sentences_with_gendered_pronoun": 83,
+   "name_persistence_ci95": [
+    0.1171875,
+    0.20703125
+   ]
+  },
   "TF-ATT-1-S-reset": {
    "stories": 246,
    "stories_with_named_protagonist": 192,
