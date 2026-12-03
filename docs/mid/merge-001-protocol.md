@@ -68,11 +68,22 @@ on development tasks, with "ruled out" kept apart from "out of budget"):
 
 ## What the engine lacks
 
-1. **Operations cannot read memory.** A call runs its program with no memory (`qlm-program::exec`,
-   `qlm-synth::eval`), so an acquired traversal cannot be promoted. Proposed: an operation that declares it
-   reads memory sees the caller's memory read-only. This changes what a call depends on (arguments AND
-   memory), so a cached result must be keyed by both. Small, in the existing crates; needs a decision.
+1. **Operations cannot read memory.** Approved 2026-12-03: read-only access to the caller's memory, for
+   operations that declare it, as a separate PR after the engine fixes. Requirements:
+   - the access contract (none or read-only) is an explicit part of the interface, of the serialised
+     form and of the identity; the memory's current contents are not part of the identity;
+   - read-only through nested calls: a callee declaring access gets it only if its caller has it;
+   - no copy of the caller's memory per call where avoidable;
+   - frame isolation, dependency identity and aggregate work unchanged; bounds checked, failures explicit;
+   - fast and exact executors agree; results survive serialisation and reload;
+   - a cached result is keyed by the memory as well as the arguments;
+   - operations without memory behave exactly as before; nothing traversal-specific.
 2. **Costs of calls** are not yet measured (repeat rate of argument tuples).
+3. **Content-addressed identity** is not implemented. Before this protocol is frozen.
+4. **No capability selection.** Not to be built until the scaling measure shows the bottleneck.
+
+Order: COMPUTE-010; engine fixes; cheaper calls; memory interface; identity; M1; M2; M3; addressing and
+scaling; TinyStories integration.
 
 Inputs, budgets, seeds and pass marks follow the sealed-confirmation requirements in `compute-010.md` and
 are frozen before any run.
