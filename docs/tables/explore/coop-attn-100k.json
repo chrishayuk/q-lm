@@ -114,5 +114,14 @@
   },
   "seconds": 115.97626113891602
  },
- "arms": {}
+ "arms": {
+  "A0": {
+   "dev_bits": 4.465298918166735,
+   "what": "base attention runs/day100k/BCh-p.npy + converged readout runs/explore/ctx100k-ro30000-H1@3+K4@3-W.npy (the existing model)",
+   "W_sha256": "2cd657002ff9a2ce730b9e15ec39edf441d95b42f22fbcc2829c9131a418de54",
+   "p_sha256": "0432a1b39bd880809c20fdff68df8f735d92173f5573e81f83f346e64ada8628",
+   "complete": true
+  }
+ },
+ "select": "NOT READ: incomplete arms ['F', 'Fronly', 'R', 'FR', 'C']"
 }

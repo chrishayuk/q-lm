@@ -249,6 +249,21 @@ if STAGE == "check":
 ATT_MAXITER = 200
 
 
+class Budget(Exception):
+    pass
+
+
+def left():
+    return DEADLINE - time.time()
+
+
+def done(arm):
+    """An arm counts as done only if it was recorded complete (an incomplete attention step or readout refit is redone;
+    a readout refit resumes from its saved last iterate). 10k records predate the flag and were all complete."""
+    r_ = res["arms"].get(arm)
+    return r_ is not None and r_.get("complete", CELL == "10k")
+
+
 def step_attention(p, W, credit, tag):
     """lcurve.py's attention step: L-BFGS-B on the masked parameters, dev bits every 10 iterations, best-on-dev kept,
     stop after 30 iterations without a dev improvement."""
@@ -266,6 +281,8 @@ def step_attention(p, W, credit, tag):
 
     def cb(x):
         it[0] += 1
+        if time.time() > DEADLINE:  # (2026-12-03) every stage respects the run's deadline; the best dev state is kept
+            raise Budget
         if it[0] % 10 == 0:
             b_ = bits("fit", sub(x), W)
             hist.append(f"{it[0]}: {b_:.4f}")
@@ -287,7 +304,10 @@ def step_attention(p, W, credit, tag):
             best[:] = [b_, sub(r_.x).copy(), it[0]]
     except Stop:
         stop = "early stopping (dev 0-999)"
-    rec = {"dev_bits": best[0], "best_iter": best[2], "stop": stop, "trajectory": hist, "seconds": time.time() - t0}
+    except Budget:
+        stop = "BUDGET STOP (deadline): best dev state kept"
+    rec = {"dev_bits": best[0], "best_iter": best[2], "stop": stop, "trajectory": hist, "seconds": time.time() - t0,
+           "complete": not stop.startswith("BUDGET")}
     print(f"  {tag} attention ({credit}): dev {hist[0].split()[-1]} -> {best[0]:.4f} at {best[2]}; {stop}; {rec['seconds']:.0f}s", flush=True)
     return best[1], rec
 
@@ -296,7 +316,8 @@ def fit_readout(p, Wst, tag):
     X = state("ro", p)[1]
     W, _, _, rec = pread.fit_grouped_native(qlm, X, DATA["ro"]["y"], V1, LR, 1e-5, W0c=pread.to_collapsed(Wst, DATA["ro"]["y"], V1), partial=True,
                                             **({} if CELL == "10k" else {"deadline": DEADLINE}))
-    out = {"dev_bits": bits("fit", p, W), "complete": rec["complete"], "iterations": rec["iterations"], "seconds": rec["seconds"], "stop": rec.get("stop")}
+    out = {"dev_bits": bits("fit", p, W), "complete": rec["complete"], "iterations": rec["iterations"], "seconds": rec["seconds"], "stop": rec.get("stop"),
+           "grad_max (full objective)": rec.get("grad_max"), "objective": rec.get("objective")}
     print(f"  {tag} readout: dev {out['dev_bits']:.4f}; {rec['iterations']} it; complete {rec['complete']}; {rec['seconds']:.0f}s", flush=True)
     return W, out
 
@@ -309,33 +330,87 @@ def record(arm, p, W, extra):
     print(f"{arm}: dev {res['arms'][arm]['dev_bits']:.4f} ({time.time() - T0:.0f}s)", flush=True)
 
 
-if "A0" not in res["arms"]:
-    record("A0", p0, W0, {"what": f"base attention {CFG['p']} + converged readout {CFG['W']} (the existing model)"})
+import hashlib  # noqa: E402
+
+MARGIN = 900  # do not start a stage with under 15 min to the deadline
+
+
+def sha(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def comp_(*recs):
+    return all(r_.get("complete", True) for r_ in recs)
+
+
+def warm(arm, Wdef):
+    """Resume an incomplete readout refit from its saved last iterate."""
+    f_ = f"runs/explore/coop{CELL}-{arm}-W.npy"
+    return np.load(f_) if arm in res["arms"] and os.path.exists(f_) else Wdef
+
+
+if not done("A0"):
+    record("A0", p0, W0, {"what": f"base attention {CFG['p']} + converged readout {CFG['W']} (the existing model)",
+                          "W_sha256": sha(CFG["W"]), "p_sha256": sha(CFG["p"]), "complete": True})
 for arm, credit in (("F", "both"), ("Fronly", "r-only")):  # not "Fr": the filesystem is case-insensitive (Fr == FR)
-    if arm not in res["arms"]:
+    if not done(arm) and left() > MARGIN:
         p1, ra = step_attention(p0, W0, credit, arm)
-        record(arm, p1, W0, {"attention": ra, "credit": credit})
-if "R" not in res["arms"]:  # (2026-12-03, added after the first run) the explicit readout-only refit at the base attention
-    W1, rb = fit_readout(p0, W0, "R")
-    record("R", p0, W1, {"readout": rb, "from": "A0", "what": "readout-only refit control (base attention)"})
-if "FR" not in res["arms"]:
+        record(arm, p1, W0, {"attention": ra, "credit": credit, "complete": ra["complete"]})
+if not done("R") and left() > MARGIN:  # (2026-12-03, added after the first run) the explicit readout-only refit at the base attention
+    W1, rb = fit_readout(p0, warm("R", W0), "R")
+    record("R", p0, W1, {"readout": rb, "from": "A0", "what": "readout-only refit control (base attention)", "complete": rb["complete"]})
+if done("F") and not done("FR") and left() > MARGIN:
     p1 = np.load(f"runs/explore/coop{CELL}-F-p.npy")
-    W1, rb = fit_readout(p1, W0, "FR")
-    record("FR", p1, W1, {"readout": rb, "from": "F"})
-if "C" not in res["arms"]:
-    p, W, rounds = np.load(f"runs/explore/coop{CELL}-FR-p.npy"), np.load(f"runs/explore/coop{CELL}-FR-W.npy"), []
-    best = res["arms"]["FR"]["dev_bits"]
-    for rd in range(2, ROUNDS + 1):
+    W1, rb = fit_readout(p1, warm("FR", W0), "FR")
+    record("FR", p1, W1, {"readout": rb, "from": "F", "complete": rb["complete"]})
+if done("FR") and not done("C"):
+    # rounds persist one by one (res["C_progress"]), so a stop resumes at the next round; each round's state is saved
+    prog = res.setdefault("C_progress", {"rounds": [], "from": "FR", "best_dev": res["arms"]["FR"]["dev_bits"]})
+    while prog["rounds"] and not prog["rounds"][-1]["complete"]:  # a deadline-stopped round is redone, its record kept
+        prog.setdefault("superseded_incomplete_rounds", []).append(prog["rounds"].pop())
+    prog.pop("stopped", None)
+    src = prog["from"]
+    p, W = np.load(f"runs/explore/coop{CELL}-{src}-p.npy"), np.load(f"runs/explore/coop{CELL}-{src}-W.npy")
+    finished = bool(prog["rounds"]) and prog["rounds"][-1].get("kept") is False
+    for rd in range(2 + len(prog["rounds"]), ROUNDS + 1):
+        if finished:
+            break
+        if left() < MARGIN:
+            prog["stopped"] = "deadline: round not started"
+            break
         p_n, ra = step_attention(p, W, "both", f"C round {rd}")
         W_n, rb = fit_readout(p_n, W, f"C round {rd}")
-        rounds.append({"round": rd, "attention": ra, "readout": rb})
-        if rb["dev_bits"] >= best - 1e-4:
-            rounds[-1]["kept"] = False
+        rr = {"round": rd, "attention": ra, "readout": rb, "complete": comp_(ra, rb)}
+        np.save(f"runs/explore/coop{CELL}-C{rd}-p.npy", p_n)
+        np.save(f"runs/explore/coop{CELL}-C{rd}-W.npy", W_n)
+        if not rr["complete"]:
+            rr["kept"] = None  # a deadline-stopped round decides nothing
+            prog["rounds"].append(rr)
+            prog["stopped"] = "deadline inside a round"
+            save()
             break
-        p, W, best = p_n, W_n, rb["dev_bits"]
-        rounds[-1]["kept"] = True
-    record("C", p, W, {"rounds (round 1 = FR)": rounds})
-# select: read once, all arms together
+        rr["kept"] = rb["dev_bits"] < prog["best_dev"] - 1e-4
+        prog["rounds"].append(rr)
+        if rr["kept"]:
+            prog["from"], prog["best_dev"], p, W = f"C{rd}", rb["dev_bits"], p_n, W_n
+        save()
+        if not rr["kept"]:
+            finished = True
+    complete_c = finished or (len(prog["rounds"]) == ROUNDS - 1 and all(r_["complete"] for r_ in prog["rounds"]))
+    record("C", np.load(f"runs/explore/coop{CELL}-{prog['from']}-p.npy") if prog["from"] != "FR" else p,
+           np.load(f"runs/explore/coop{CELL}-{prog['from']}-W.npy") if prog["from"] != "FR" else W,
+           {"rounds (round 1 = FR)": prog["rounds"], "state_from": prog["from"], "complete": bool(complete_c), "stopped": prog.get("stopped")})
+# select: read once, all arms together, and only when every arm is complete (a resumed run cannot read it twice)
+ARMS_ALL = ("A0", "F", "Fronly", "R", "FR", "C")
+if not all(done(a) for a in ARMS_ALL):
+    res["select"] = f"NOT READ: incomplete arms {[a for a in ARMS_ALL if not done(a)]}"
+    save()
+    print(res["select"], flush=True)
+    sys.exit(3)
+if res.get("select_read_at"):
+    print("select already read at", res["select_read_at"], flush=True)
+    sys.exit(0)
+res["select_read_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 sel = {a: tok_bits("sel", np.load(f"runs/explore/coop{CELL}-{a}-p.npy"), np.load(f"runs/explore/coop{CELL}-{a}-W.npy")) for a in res["arms"]}
 story = np.repeat(np.arange(len(e.sel)), [len(s) for s in e.sel])
 sid = np.array([int(x) for x in open("data/ts/dev.txt.story")][1000:1000 + len(e.sel)])[story]
