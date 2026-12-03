@@ -1,0 +1,93 @@
+{
+ "note": "EXPLORATORY (2026-12-03, COOP-ATTN-001 diagnostic at 10k; protocol docs/qlm-coop-attn-001-protocol.md): cooperative",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 140582,
+    "pairs": 949466,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.3125999197042542e-14,
+    "seconds": 8.98450493812561
+   },
+   "fit": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 8.008772118322344e-16,
+    "seconds": 0.897650957107544
+   },
+   "sel": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.05204510688781738
+   }
+  }
+ },
+ "check": {
+  "select_bits_numpy": 5.032696326702926,
+  "select_bits_recorded": 5.032696326702926,
+  "select_per_token_max_abs_diff": 1.3322676295501878e-14,
+  "native_vs_numpy_read_max_abs_diff": 2.220446049250313e-16,
+  "finite_differences (300 training sentences, 6 random directions, h 1e-5)": [
+   {
+    "numeric": 0.0042720356807635085,
+    "analytic_both": 0.004272035678710679,
+    "analytic_r_only": 0.0033236593648607146,
+    "rel_err_both": 4.805271805171125e-10,
+    "rel_err_r_only": 0.22199634712163682
+   },
+   {
+    "numeric": 0.0026238933248379226,
+    "analytic_both": 0.00262389335756295,
+    "analytic_r_only": 0.0012392728650500169,
+    "rel_err_both": 1.2471935211367725e-08,
+    "rel_err_r_only": 0.527696932905393
+   },
+   {
+    "numeric": -0.0008272028617639647,
+    "analytic_both": -0.0008272028627507302,
+    "analytic_r_only": -0.00034479250851993993,
+    "rel_err_both": 1.1928941629156058e-09,
+    "rel_err_r_only": 0.583182645446017
+   },
+   {
+    "numeric": -0.0005115267098787513,
+    "analytic_both": -0.0005115267044990752,
+    "analytic_r_only": -7.567097747243384e-05,
+    "rel_err_both": 1.0516901628768403e-08,
+    "rel_err_r_only": 0.8520683749038827
+   },
+   {
+    "numeric": 0.0034708224738722033,
+    "analytic_both": 0.0034708227014591028,
+    "analytic_r_only": 0.0023209319809960856,
+    "rel_err_both": 6.55714606915797e-08,
+    "rel_err_r_only": 0.3313020189111686
+   },
+   {
+    "numeric": 0.0006774927951980202,
+    "analytic_both": 0.0006774925941666452,
+    "analytic_r_only": 0.0008444012883387861,
+    "rel_err_both": 2.9672843232698173e-07,
+    "rel_err_r_only": 0.24636201938056213
+   }
+  ],
+  "max_rel_err_both": 2.9672843232698173e-07,
+  "k4_share_of_gradient_norm": 0.2820278883520149,
+  "cos(both, r-only)": 0.9733742327356288,
+  "at the base attention (full 10k split)": {
+   "grad_norm_both": 0.057163722362645414,
+   "grad_norm_r_only": 0.050704843768979345,
+   "cos(both, r-only)": 0.9873374473946235
+  },
+  "seconds": 58.28093695640564
+ },
+ "arms": {}
+}

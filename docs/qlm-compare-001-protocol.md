@@ -1,7 +1,9 @@
 # QLM-COMPARE-001: the first sealed comparison of the single-block H1+K4 model
 
-**Status: DRAFT (2026-12-03).** It is not frozen. Freezing it, and opening confirm5 under it, each need the user's
-explicit approval.
+**Status: DRAFT (2026-12-03); amended the same day after the advisor's review.** It is not frozen.
+- It is not to be frozen until the cooperative attention research (COOP-ATTN-001) has concluded, and the candidate has
+  been chosen on dev 0-999.
+- Freezing it, and opening confirm5 under it, each need the user's explicit approval.
 
 confirm5 has never been read. Its seal (`data/ts-c5/SEALED.json`, sealed 2026-11-29T15:21:50Z, sha256 `3f8aee4d…`)
 says it is opened only at QLM-BLOCK-PARITY-001 step 7. Approving this protocol amends that rule for the arms below.
@@ -18,26 +20,40 @@ Only confirm5 can turn these into blind statements.
 
 ## Prerequisites (all must hold before freezing)
 
-1. **The 30k readout fit has converged.** Its `complete` flag is true. If it stops at a deadline instead, the protocol
-   names the iterate used and its gradient norm.
+1. **The primary candidate has converged.** Every fit that defines it has reached its convergence criterion:
+   - the readout's exact penalised fit has `complete` true on the full objective;
+   - the attention step has stopped by its registered rule, not by a deadline or budget.
+   A deadline iterate is never eligible: if a fit cannot converge, that candidate is not confirmed.
 2. **The native engine checkpoint exists and is qualified.**
    - Native K4 (the attended role block) is merged into `qlm` main and built into the canonical `target/pyrepr` and
      `target/release` build.
    - The checkpoint `ckpt/ctx100k-ro30000-H1@3+K4@3` reproduces the research fit's per-token select bits to < 1e-9.
    - confirm5 is scored **through the engine**; there is no NumPy path.
-3. **The memory parameters are frozen.** (bc, bs, bt, b2, b_in) are refitted on dev 0-999 for the 30k model, recorded,
-   and not changed afterwards. The same procedure is applied to each transformer (`v6/tf_memory_h1k4.py`).
+3. **The memory parameters are frozen.**
+   - (bc, bs, bt, b2, b_in) are refitted on dev 0-999 for the candidate, recorded, and not changed afterwards.
+   - The same procedure is applied to each transformer seed (`v6/tf_memory_h1k4.py`).
+   - **Identical development exposure:** Q-LM and every transformer are fitted on the same dev chunks. These are
+     `v6/story001.py`'s 256-token chunks of the dev 0-999 stories (`REFIT_DEV_CHUNKS=256`), with the same estimator,
+     bounds, start, iteration caps and optimiser.
 4. **The attention choice is made on dev only.** If an attention refit against H1+K4 is run before freezing:
    - the primary arm is chosen by dev 0-999 bits alone, between the BCh attention and the refit;
    - the choice and the dev numbers are written here before freezing.
 5. **The scoring script exists before confirm5 is opened.** `v6/compare001.py` is committed and run end to end on
    select. Its commit hash and sha256 are written here.
+6. **Provenance is frozen.** A manifest is written here before opening and is not changed afterwards. It records:
+   - the sha256 of every checkpoint: Q-LM natively, and the transformer `.pt` files;
+   - every fitted parameter: readout, attention, memory betas, and any temperature;
+   - the `qlm` engine commit and the sha256 of the `.so` and CLI used;
+   - the research commit and the sha256 of every evaluation file, including the scripts it executes (`refit_h1k4.py`,
+     `gen_bind.py` and the others it uses);
+   - the confirm5 seal hash.
 
 ## Arms
 
 **Q-LM (one block, one attention channel, no neural mechanism):**
 
-- **Q1 (primary):** H1@3+K4@3, 100k representation, 15k attention, 30k readout. The native checkpoint.
+- **Q1 (primary):** the candidate chosen on dev 0-999 after COOP-ATTN-001, as a native checkpoint. The current
+  candidate is H1@3+K4@3: 100k representation, 15k attention (BCh), 30k readout.
 - **Q1M (story level):** Q1 with the statistical story memory and the frozen dev parameters:
   - cache;
   - trigger;
@@ -60,8 +76,15 @@ Only confirm5 can turn these into blind statements.
 - **Sentence level:** every confirm5 sentence. Tokens are words plus END, as on select.
 - **Story level:**
   - Stories are chunked by `v6/story001.py`'s 256-token rule. The memory history restarts at each chunk, as on select.
-  - The story-end class is excluded, as STORY-CONTEXT-001 does.
-  - The Q-LM and transformer token streams must be identical. This is asserted.
+  - **The story-end convention, fixed:** the ST transformers' story-end class is never a target and **stays in the
+    normaliser**, as in their saved dumps (`transformer/train.py`). The 2026-12-02 cache and trigger comparisons
+    removed it from the normaliser instead. That discrepancy was found on 2026-12-03 and is the reason this is
+    stated here.
+- **Token alignment, asserted on identities and order, not only lengths.** At every scored position:
+  - the target word, mapped through both vocabularies, is identical for Q-LM and the transformer;
+  - the (story, sentence, position) triple is identical.
+  - Each model's rebuilt per-token costs (without memory) must match a reference scoring run of the same checkpoint to
+    1e-4 bits, before memory is applied.
 
 ## Measures and criteria (registered now; the same as LEARNING-CURVE-001 §7.5.1 and BLOCK-PARITY-001)
 
@@ -69,6 +92,18 @@ Only confirm5 can turn these into blind statements.
 confirm5 stories, `np.random.default_rng(0)`. It is computed against the seed mean **and** against each seed.
 
 **The margin.** δ = 0.05 bits.
+
+**Multiple comparisons.**
+- There are two primary contrasts. They are judged with Bonferroni-adjusted intervals: 97.5% two-sided for "better"
+  and "non-inferior", and 95% for the TOST equivalence test (two one-sided tests at 2.5%). This keeps the family-wise
+  error at 5%.
+- Each verdict must also hold against every seed separately. That is an intersection-union requirement, so it needs
+  no further adjustment.
+- The secondary contrasts use 95% intervals and are labelled secondary. A secondary result never upgrades a primary
+  verdict.
+
+**Per-seed reporting.** Every contrast is reported against the seed mean and against each seed (3 seeds per
+transformer), with each seed's own interval.
 
 **Verdicts:**
 
@@ -81,7 +116,7 @@ confirm5 stories, `np.random.default_rng(0)`. It is computed against the seed me
 **Wording.** Results are stated in exactly these words. "Ahead", "crossed" and "parity" are not used unless the
 matching verdict holds.
 
-**Primary contrasts (sentence level):**
+**Primary contrasts (sentence level; Bonferroni over these two):**
 
 1. Q1 vs TF-ATT-1-S.
 2. Q1 vs TF-ATT-4-S.

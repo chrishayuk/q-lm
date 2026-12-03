@@ -1,0 +1,85 @@
+# COOP-ATTN-001: cooperative attention learning against the H1+K4 state
+
+**Status: 10k diagnostic registered (2026-12-03), before any of its arms were run.** The 100k workload is not
+authorised. It needs the user's approval after the 10k diagnostic has been run and read.
+
+## Question
+
+The 100k attention in use (BCh) was learned against the base state [e; r], with its readout. Since then:
+
+- the state has gained H1 (the contextual current-word role);
+- the read has gained K4 (the attended static role);
+- the readout has seen 2× more sentences.
+
+K4 changes what attention retrieves. Each read now carries role information as well as lexical embeddings. Does
+re-learning the addressing against the improved state, crediting **both** read pathways, recover further
+prediction? And does that need the K4 pathway's credit, or would r-only credit do as well?
+
+## Mechanism (unchanged) and the learning procedure (new)
+
+**The state:**
+
+- x = [e(cur); r; H1; K4], and logits = x W[:-1] + W[-1].
+- r = Σ_j a_j e(k_j).
+- K4 = ((Σ_j a_j T[k_j]) P − μ) · s.
+- T is the static table: the token's mean HMM forward posterior over the readout's occurrences.
+- a = softmax over the earlier words of the bilinear score (M, the band biases, and the query-band terms).
+
+**Local attention credit through the frozen readout** (the permitted chain rule across one frozen stage):
+
+- dL/da_j = g_r · e(k_j) + g_K4 · (s T[k_j] P).
+- So the read's value is the augmented vector v_j = [e(k_j); s T[k_j] P]. The softmax Jacobian and the parameter
+  gradient are `lcurve.py`'s `attn_grad`, with v_j in place of e(k_j).
+- μ and s are frozen at the base attention's constants on the readout split. They are part of the parameterisation:
+  the readout's bias and rows absorb any drift.
+
+**What is learned:**
+
+- The attention step learns M and qb by L-BFGS-B, with the band biases fixed (`lcurve.py`'s MASK_BC). It stops early
+  on dev 0-999 bits: dev every 10 iterations, best kept, patience 30, at most 200 iterations.
+- The readout step is the exact penalised grouped fit: λ_w 1e-6, 10× on the role rows, and λ_b 1e-5, as fitted for
+  the candidate.
+- They alternate.
+
+This is not end-to-end backpropagation. Each step optimises one stage with the other frozen.
+
+## Checks already run (2026-12-03, `v6/coop_attn.py check`; `docs/tables/explore/coop-attn-10k.json`)
+
+- **Parity:** the numpy state reproduces the 10k H1@10+K4@10 fit's per-token select bits to 1.3e-14. Its read
+  equals the native `AttentionStep` read to 2.2e-16.
+- **Finite differences:** on 300 training sentences, at a perturbed attention, along 6 random directions with h = 1e-5:
+  - the both-pathway gradient matches to a relative error of at most 3.0e-7;
+  - r-only credit is off by 25-85%.
+- **The K4 share:**
+  - At the perturbed point, the K4 pathway is 28% of the gradient's norm.
+  - At the base attention, the gradient norm is 0.057 with both pathways and 0.051 with r-only credit, at cosine 0.987.
+  - So the K4 credit is a real, but not dominant, share of the signal.
+
+## The 10k diagnostic (`v6/coop_attn.py run`)
+
+Cell: 10k representation, attention and readout, d 32. The base is the 10k BC attention (`t10-BC-p`) and the
+converged H1@10+K4@10 readout.
+
+| arm | what | control for |
+|---|---|---|
+| A0 | base attention, base readout | the existing model; also the readout-only refit control (its readout is the converged exact fit at this attention, so a refit returns it) |
+| F | attention step against the frozen base readout, both pathways | attention refit with frozen readout |
+| Fr | the same with r-only credit | does the K4 pathway's credit matter? |
+| FR | F's attention + readout refit | one cooperative round |
+| C | cooperative rounds 2-3 after FR, each kept only if dev improves by at least 1e-4 | full cooperative refitting |
+
+- **Choices:** every choice and stopping decision is made on dev 0-999.
+- **Select:** read once at the end, for all arms together, with a paired story bootstrap (10,000 resamples) against A0.
+- **Bounds:** about 1-2 h on 2-4 cores. It is not started while the 100k 30k-readout fit is running.
+
+## Toward 100k (not authorised; for planning)
+
+- **The arms:** the same, on the 100k candidate (the converged 30k-readout H1@3+K4@3) and its BCh attention.
+- **Engine first:** the engine path is primary. `qlm-block::fit::attention` (`AttnStep`) reads values from the
+  addressing embedding, so it cannot express the augmented value. It needs a separate value table (rows × d_v), and
+  parity against `v6/coop_attn.py`'s gradient, before the 100k run.
+- **Estimated cost:**
+  - each attention step: about 1 h;
+  - each 30k readout refit: 2-4 h, warm-started;
+  - three rounds: 6-10 h.
+- **Approval:** a multi-hour workload needs the user's explicit approval.

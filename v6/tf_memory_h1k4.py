@@ -10,7 +10,7 @@ for Q-LM: (bc, bs, bt, b2) and all five. Evaluated on the 25,781 story-level sel
 Parity: the transformer without memory must reproduce its saved per-token select dumps
 (data/ts/llama-L1-nomlp*-story-b5-st5891-sel-100000-s*.tok.npy), else the script stops.
 Paired story bootstrap (10,000) against Q-LM's saved arms (runs/explore/story-h1k4-*.tok.npy).
-Usage: python3 v6/tf_memory_h1k4.py [1|4 ...]. Output: docs/tables/explore/tf-memory-h1k4.json; runs/explore/tfmem-*.tok.npy.
+Usage: [TFMEM_QSFX=-dev256|-ro30k-dev256] python3 v6/tf_memory_h1k4.py [1|4 ...] (the Q-LM arms of v6/story_vs_tf.py with that suffix). Output: docs/tables/explore/tf-memory-h1k4.json; runs/explore/tfmem-*.tok.npy.
 Prototype status: comparator or judge (neural, evaluation only); Q-LM's story memory applied to the transformer
 references; no neural code on the Q-LM path."""
 import json, math, os, sys, time
@@ -106,7 +106,8 @@ NS_["chunks_of"] = _chunks_of_tf
 
 story = None
 res = {"note": __doc__.split("\n")[0], "models": {}, "pooled": {}, "contrasts": {}}
-OUT = "docs/tables/explore/tf-memory-h1k4.json"
+QSFX = os.environ.get("TFMEM_QSFX", "")  # (2026-12-03) Q-LM arrays to compare: "" (15k, whole-story dev fit), "-dev256", "-ro30k-dev256"
+OUT = f"docs/tables/explore/tf-memory-h1k4{QSFX}.json"
 pooled = {}
 for h in HEADS:
     acc = {}
@@ -151,7 +152,7 @@ for h in HEADS:
 
 Q = {"Q-LM H1@3+K4@3 alone": "model_alone", "Q-LM H1@3+K4@3 signed memory": "signed", "Q-LM H1@3+K4@3 signed memory + in-sentence term": "signed_+_in-sentence_term"}
 for k, f_ in Q.items():
-    pooled[k] = np.load(f"runs/explore/story-h1k4-{f_}.tok.npy")
+    pooled[k] = np.load(f"runs/explore/story-h1k4{QSFX}-{f_}.tok.npy")
 assert all(len(v) == len(story) for v in pooled.values())
 res["pooled"] = {k: float(v.mean()) for k, v in pooled.items()}
 ug, inv = np.unique(story, return_inverse=True)

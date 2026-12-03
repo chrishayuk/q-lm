@@ -7,7 +7,7 @@ recurrence is penalised); then the signed previous-sentence class-preserving rea
 Fitted on dev 0-999 (82 stories) by L-BFGS, two fits: (bc, bs, bt, b2) with b_in = 0 ("signed, refit") and all five
 ("signed + in-sentence term"). Select read: bits overall and on eligible / pronoun-like tokens.
 Generation arms (suffix @H1@3+K4@3): signed-refit, signed-inpen; same prompts, seeds, T = 1.
-Usage: [GENMODEL_RO=30000] [REFIT_NO_GEN=1] python3 v6/refit_h1k4.py (30k: outputs refit-h1k4-ro30k.json, arms @ro30k-H1@3+K4@3). Output: docs/tables/explore/refit-h1k4.json; docs/stories/gen-bind/<arm>@H1@3+K4@3.jsonl.
+Usage: [GENMODEL_RO=30000] [REFIT_DEV_CHUNKS=256] [REFIT_NO_GEN=1] python3 v6/refit_h1k4.py (30k: outputs refit-h1k4-ro30k.json, arms @ro30k-H1@3+K4@3). Output: docs/tables/explore/refit-h1k4.json; docs/stories/gen-bind/<arm>@H1@3+K4@3.jsonl.
 Prototype status: mechanism prototype; story memory with a learned in-sentence repetition term on the H1+K4 readout
 -> not ported; parity: none."""
 import json, math, os, sys, time
@@ -24,8 +24,8 @@ logits, G3 = G6["logits"], G6["G3"]
 e, END, V1, is_stop, PMI, PMI2, CLS, np_pairs, vocab = (G3[k] for k in ("e", "END", "V1", "is_stop", "PMI", "PMI2", "CLS", "np_pairs", "vocab"))
 PAD3, NS, CAP, NSAMP = G3["PAD3"], G3["NS"], G3["CAP"], G3["NSAMP"]
 T0 = time.time()
-RO_SFX = "" if G6["NRO"] == 15000 else f"-ro{G6['NRO'] // 1000}k"  # (2026-12-03) GENMODEL_RO=30000: the 30k-readout fit
-MODEL_TAG = "H1@3+K4@3" if not RO_SFX else f"ro{G6['NRO'] // 1000}k-H1@3+K4@3"
+RO_SFX = ("" if G6["NRO"] == 15000 else f"-ro{G6['NRO'] // 1000}k") + ("-dev256" if os.environ.get("REFIT_DEV_CHUNKS") == "256" else "")  # (2026-12-03) GENMODEL_RO=30000: the 30k-readout fit
+MODEL_TAG = "H1@3+K4@3" if G6["NRO"] == 15000 else f"ro{G6['NRO'] // 1000}k-H1@3+K4@3"
 
 
 def chunks_of(split):
@@ -33,7 +33,27 @@ def chunks_of(split):
         rows = [tuple(map(int, l.split("\t")[:3])) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
         return rows, e.sel, 1000
     rows = [tuple(map(int, l.split("\t"))) for l in open("data/ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
+    if os.environ.get("REFIT_DEV_CHUNKS") == "256":  # (2026-12-03) the transformers' dev chunking (v6/tf_memory_h1k4.py):
+        rows = dev_chunks_256(rows, e.fit, 0)  # story001's 256-token rule, so Q-LM and the transformers fit on identical chunks
     return rows, e.fit, 0
+
+
+def dev_chunks_256(rows, sents, l0):
+    """v6/story001.py's 256-token chunking of whole-story rows ([START] + words per sentence, plus the story-end token on
+    a story's last sentence); chunks still over 256 tokens are dropped (none on dev 0-999)."""
+    out = []
+    for story, first, n in rows:
+        cur, used = [], 0
+        for k in range(n):
+            need = len(sents[first + k - l0]) + (1 if k == n - 1 else 0)
+            if cur and used + need > 256:
+                out.append((story, cur[0], len(cur)))
+                cur, used = [], 0
+            cur.append(first + k)
+            used += need
+        if cur:
+            out.append((story, cur[0], len(cur)))
+    return [r for r in out if sum(len(sents[r[1] + k - l0]) for k in range(r[2])) <= 256]
 
 
 def table(split):
