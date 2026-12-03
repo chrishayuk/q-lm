@@ -1,6 +1,6 @@
 # COOP-ATTN-001: cooperative attention learning against the H1+K4 state
 
-**Status: 10k diagnostic registered (2026-12-03), before any of its arms were run.** The 100k workload is not
+**Status: 10k diagnostic registered (2026-12-03), before any of its arms were run. 100k authorised and running (see below).** Before that, the 100k workload was not
 authorised. It needs the user's approval after the 10k diagnostic has been run and read.
 
 ## Question
@@ -72,7 +72,31 @@ converged H1@10+K4@10 readout.
 - **Select:** read once at the end, for all arms together, with a paired story bootstrap (10,000 resamples) against A0.
 - **Bounds:** about 1-2 h on 2-4 cores. It is not started while the 100k 30k-readout fit is running.
 
-## Toward 100k (not authorised; for planning)
+## 100k: authorised and running (2026-12-03)
+
+- **Authorisation:** the user approved the 100k workload after the 10k diagnostic had been read ("okay go",
+  2026-12-03). The same approval covered merging engine PR #22.
+- **Engine:** PR #22 is merged (qlm main 12c9add). The canonical build was rebuilt and is bit-identical to b6fd59d on
+  `tools/engine_parity.py` at 10k and 100k. The three CLI md5s and the graph, HMM and block parity tests are unchanged.
+- **Cell:** `COOPCELL=100k v6/coop_attn.py`.
+  - The attention step trains on the 15k attention split, as lcurve.py does. It runs through
+    `qlm.AttentionStep(..., values=VAL)`.
+  - The readout refits use the 30k readout split, with the role rows at 3× and LR 3e-6.
+  - Every other rule is as at 10k.
+- **Check** (`docs/tables/explore/coop-attn-100k.json`, before any arm):
+  - select reproduces the recorded 4.4209 to 1.3e-14 through numpy, and to 1.1e-14 through the engine;
+  - the engine's gradient equals numpy's to 8e-15, both pathways and r-only, at p0 and at a perturbed point;
+  - finite differences on 300 training sentences: the both-pathway gradient matches to 6.0e-7; r-only credit is off by
+    10% to 2,600%;
+  - the K4 share of the gradient at the perturbed point is 45%;
+  - at the base attention, on the full attention split, the cosine between both-pathway and r-only credit is 0.990.
+- **Bounds** (`runs/explore/day4-coop100k.sh`):
+  - readout refits stop at an 11 h deadline, and an incomplete refit is recorded as incomplete;
+  - the process is killed at 11.5 h;
+  - 8 threads, nice 5;
+  - the run is resumable arm by arm.
+
+## Toward 100k (the plan as written before authorisation)
 
 - **The arms:** the same, on the 100k candidate (the converged 30k-readout H1@3+K4@3) and its BCh attention.
 - **Engine first:** the engine path is primary. `qlm-block::fit::attention` (`AttnStep`) reads values from the
