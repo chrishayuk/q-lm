@@ -1,0 +1,66 @@
+{
+ "note": "EXPLORATORY (overnight 2026-12-03): story-level select bits of the 100k H1@3+K4@3 readout with statistical story",
+ "tokens": 25781,
+ "arms": {
+  "model alone": {
+   "select_story_bits": 4.421591516270043,
+   "minus TF-ATT-1 story-trained": [
+    -0.12365825542122008,
+    -0.15509500412483102,
+    -0.0932412492907802
+   ],
+   "minus TF-ATT-4 story-trained": [
+    0.24871383673498085,
+    0.22112075195357914,
+    0.2764623471186625
+   ]
+  },
+  "signed, H1@10 betas (transferred)": {
+   "select_story_bits": 4.0871435013209165,
+   "minus TF-ATT-1 story-trained": [
+    -0.45810627037034685,
+    -0.49547247351880624,
+    -0.4213063586964606
+   ],
+   "minus TF-ATT-4 story-trained": [
+    -0.08573417821414589,
+    -0.11853653706659223,
+    -0.05325498543339983
+   ]
+  },
+  "signed, refit": {
+   "select_story_bits": 4.085751130889516,
+   "minus TF-ATT-1 story-trained": [
+    -0.4594986408017477,
+    -0.4967296205216239,
+    -0.4230466781021637
+   ],
+   "minus TF-ATT-4 story-trained": [
+    -0.08712654864554671,
+    -0.11939934821735948,
+    -0.05498257820272358
+   ]
+  },
+  "signed + in-sentence term, refit": {
+   "select_story_bits": 4.081868158514522,
+   "minus TF-ATT-1 story-trained": [
+    -0.46338161317674226,
+    -0.5005959754718909,
+    -0.42680154362708295
+   ],
+   "minus TF-ATT-4 story-trained": [
+    -0.09100952102054137,
+    -0.12333621786568087,
+    -0.058723349285955344
+   ]
+  }
+ },
+ "transformers": {
+  "TF-ATT-1 story-trained": 4.545249771691264,
+  "TF-ATT-4 story-trained": 4.1728776795350635
+ },
+ "alignment": {
+  "qlm_END_count": 1993,
+  "tokens": 25781
+ }
+}

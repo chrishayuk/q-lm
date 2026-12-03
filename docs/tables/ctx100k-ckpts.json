@@ -112,6 +112,77 @@
      }
     }
    }
+  },
+  "ro30000-H1@3+K4@3": {
+   "path": "ckpt/ctx100k-ro30000-H1@3+K4@3",
+   "roles": [
+    "occurrence (h1)",
+    "attended (k4)"
+   ],
+   "format": "config.roles",
+   "select_numpy": 4.4209029118587875,
+   "select_engine": 4.420902911858787,
+   "select_max_token_abs_diff": 4.995032165666657e-13,
+   "role_feature_max_abs_diff": {
+    "H1": 3.9968028886505635e-15,
+    "K4": 5.551115123125783e-16
+   },
+   "prefix_invariance_max_abs_diff": 0.0,
+   "engine": {
+    "module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+    "module_sha256": "b4b099e888efceec086970a83fc7de0a7af051ae0d12297498e9bb4ebcba7475",
+    "binary": "/Users/christopherhay/chris-source/qlm/target/release/qlm",
+    "binary_sha256": "6dc9f832aa64b4a0bb1aac35090d9dc9cac2c8a135690096a993aa1eb663ba33",
+    "native_manifest": {
+     "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+     "attention": "native qlm.AttentionStep",
+     "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+     "optimiser": "SciPy L-BFGS-B (Python)",
+     "parity": {
+      "ro": {
+       "states_max_abs_diff": 2.7755575615628914e-16,
+       "positions": 396605,
+       "pairs": 2517565,
+       "seconds": 1.8200039863586426
+      },
+      "fit": {
+       "states_max_abs_diff": 1.6653345369377348e-16,
+       "positions": 14199,
+       "pairs": 95751,
+       "loss_rel_diff": 0.0,
+       "grad_max_rel_diff": 2.370813133881475e-15,
+       "seconds": 0.5810470581054688
+      },
+      "sel": {
+       "states_max_abs_diff": 1.6653345369377348e-16,
+       "positions": 25865,
+       "pairs": 160342,
+       "seconds": 0.09265899658203125
+      }
+     }
+    }
+   },
+   "cli_score": {
+    "fast": {
+     "tokens": 25865,
+     "max_abs_diff_vs_numpy": 4.995032165666657e-13
+    },
+    "session": {
+     "tokens": 25865,
+     "max_abs_diff_vs_numpy": 4.995032165666657e-13
+    }
+   },
+   "cli_session_vs_fast_max_abs_diff": 0.0,
+   "validation_refusals": {
+    "attended table START row non-zero": "refused: k4_table: an attended table's START row (row 8526) must be zero",
+    "attended table missing": "refused: checkpoint has no array \"k4_table\"",
+    "non-finite k4_mu": "refused: k4_mu is not finite",
+    "stray array under a block prefix": "refused: array k4_a is under config.roles[1]'s prefix, but the attended kind does not use it"
+   },
+   "route_intervention_vs_numpy": {
+    "interventions": 60,
+    "max_abs_diff_nats": 2.3803181647963356e-13
+   }
   }
  }
 }

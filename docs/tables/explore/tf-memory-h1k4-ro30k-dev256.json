@@ -1,0 +1,309 @@
+{
+ "note": "READING ONLY / COMPARATOR (2026-12-03): the story-trained one-block transformers (STORY-CONTEXT-001 ST, TF-ATT-1 and",
+ "models": {
+  "TF-ATT-4-ST s1": {
+   "parity_max_abs_bits": 9.138455707269344e-06,
+   "dropped_mass_max": 0.0,
+   "dev_chunks (made, kept)": [
+    84,
+    84
+   ],
+   "alone": {
+    "params (bc, bs, bt, b2, b_in)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dev_bits": 4.2148326585212255,
+    "select_bits": 4.1994478477783606
+   },
+   "signed memory": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.4898921383161094,
+     0.20832811512587476,
+     1.2342424595528203,
+     0.7949052151045665,
+     0.0
+    ],
+    "dev_bits": 4.040833300482056,
+    "select_bits": 4.055419290641006
+   },
+   "signed memory + in-sentence term": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.540960360866036,
+     0.2419741403979604,
+     1.254963170759571,
+     0.830004644716968,
+     0.7417567375613976
+    ],
+    "dev_bits": 4.031708862567288,
+    "select_bits": 4.045911558199567
+   }
+  },
+  "TF-ATT-4-ST s2": {
+   "parity_max_abs_bits": 1.0339858543595426e-05,
+   "dropped_mass_max": 0.0,
+   "dev_chunks (made, kept)": [
+    84,
+    84
+   ],
+   "alone": {
+    "params (bc, bs, bt, b2, b_in)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dev_bits": 4.1879437308144585,
+    "select_bits": 4.163757943520156
+   },
+   "signed memory": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.6204487627576603,
+     0.2513430959133361,
+     1.2505863043205971,
+     0.6860424015971066,
+     0.0
+    ],
+    "dev_bits": 4.000612914632849,
+    "select_bits": 4.011768626952231
+   },
+   "signed memory + in-sentence term": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.673779479611779,
+     0.2832852062182403,
+     1.2658426574402997,
+     0.7195094393927141,
+     0.6999060071608539
+    ],
+    "dev_bits": 3.9925504308915722,
+    "select_bits": 4.003309046287972
+   }
+  },
+  "TF-ATT-4-ST s3": {
+   "parity_max_abs_bits": 9.360325817109327e-06,
+   "dropped_mass_max": 0.0,
+   "dev_chunks (made, kept)": [
+    84,
+    84
+   ],
+   "alone": {
+    "params (bc, bs, bt, b2, b_in)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dev_bits": 4.181648539046781,
+    "select_bits": 4.155427233911522
+   },
+   "signed memory": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.6522617522003535,
+     0.26611506317186584,
+     1.2811136666577723,
+     0.756346503734258,
+     0.0
+    ],
+    "dev_bits": 3.9886789557685267,
+    "select_bits": 4.000336049264514
+   },
+   "signed memory + in-sentence term": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.7007239015188271,
+     0.2985815792807997,
+     1.2984688956882415,
+     0.7913055263368725,
+     0.716612933770756
+    ],
+    "dev_bits": 3.9802755599153468,
+    "select_bits": 3.990889446998175
+   }
+  },
+  "TF-ATT-1-ST s1": {
+   "parity_max_abs_bits": 8.179565586630133e-06,
+   "dropped_mass_max": 0.0,
+   "dev_chunks (made, kept)": [
+    84,
+    84
+   ],
+   "alone": {
+    "params (bc, bs, bt, b2, b_in)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dev_bits": 4.571939642801186,
+    "select_bits": 4.551738828317604
+   },
+   "signed memory": {
+    "params (bc, bs, bt, b2, b_in)": [
+     2.08266140461519,
+     0.2905551199148596,
+     1.3948592844995154,
+     1.0853500785859629,
+     0.0
+    ],
+    "dev_bits": 4.290688154029219,
+    "select_bits": 4.30455328918417
+   },
+   "signed memory + in-sentence term": {
+    "params (bc, bs, bt, b2, b_in)": [
+     2.1445967268731985,
+     0.3282919572499544,
+     1.4159161342481692,
+     1.1306901114122063,
+     0.8310966876374598
+    ],
+    "dev_bits": 4.278184749816674,
+    "select_bits": 4.291619512894172
+   }
+  },
+  "TF-ATT-1-ST s2": {
+   "parity_max_abs_bits": 6.930120528991779e-06,
+   "dropped_mass_max": 0.0,
+   "dev_chunks (made, kept)": [
+    84,
+    84
+   ],
+   "alone": {
+    "params (bc, bs, bt, b2, b_in)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dev_bits": 4.510988916703771,
+    "select_bits": 4.532023893945727
+   },
+   "signed memory": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.52980566506743,
+     0.150814018439665,
+     1.247300405655552,
+     0.8496204743564929,
+     0.0
+    ],
+    "dev_bits": 4.332692871585427,
+    "select_bits": 4.376008807312129
+   },
+   "signed memory + in-sentence term": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.5936760655324314,
+     0.18709534231361383,
+     1.2647863613538142,
+     0.8916045645822762,
+     0.8303347537992658
+    ],
+    "dev_bits": 4.320258478589687,
+    "select_bits": 4.362078312206003
+   }
+  },
+  "TF-ATT-1-ST s3": {
+   "parity_max_abs_bits": 8.154073015909091e-06,
+   "dropped_mass_max": 0.0,
+   "dev_chunks (made, kept)": [
+    84,
+    84
+   ],
+   "alone": {
+    "params (bc, bs, bt, b2, b_in)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dev_bits": 4.552863490754759,
+    "select_bits": 4.551986589636475
+   },
+   "signed memory": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.4867248040519627,
+     0.22159322299195247,
+     1.2325557513042746,
+     0.8813878453400303,
+     0.0
+    ],
+    "dev_bits": 4.380011580407277,
+    "select_bits": 4.399898093265073
+   },
+   "signed memory + in-sentence term": {
+    "params (bc, bs, bt, b2, b_in)": [
+     1.557878206171117,
+     0.26771619112118455,
+     1.250917981274996,
+     0.9300343207090921,
+     0.9752344583725734
+    ],
+    "dev_bits": 4.362378662438261,
+    "select_bits": 4.379041863523661
+   }
+  }
+ },
+ "pooled": {
+  "TF-ATT-4-ST alone": 4.172877675070013,
+  "TF-ATT-4-ST signed memory": 4.022507988952584,
+  "TF-ATT-4-ST signed memory + in-sentence term": 4.013370017161904,
+  "TF-ATT-1-ST alone": 4.545249770633269,
+  "TF-ATT-1-ST signed memory": 4.360153396587124,
+  "TF-ATT-1-ST signed memory + in-sentence term": 4.344246562874612,
+  "Q-LM H1@3+K4@3 alone": 4.421591516270043,
+  "Q-LM H1@3+K4@3 signed memory": 4.085751130889516,
+  "Q-LM H1@3+K4@3 signed memory + in-sentence term": 4.081868158514522
+ },
+ "contrasts": {
+  "Q-LM H1@3+K4@3 signed memory + in-sentence term - TF-ATT-4-ST signed memory + in-sentence term": [
+   0.06849814135261668,
+   0.042896041853472074,
+   0.09361724905136427
+  ],
+  "Q-LM H1@3+K4@3 signed memory - TF-ATT-4-ST signed memory": [
+   0.06324314193693223,
+   0.03744762098656314,
+   0.0883967765758674
+  ],
+  "Q-LM H1@3+K4@3 alone - TF-ATT-4-ST alone": [
+   0.2487138412000309,
+   0.2211207578515701,
+   0.2764623516977088
+  ],
+  "TF-ATT-4-ST signed memory + in-sentence term - TF-ATT-4-ST alone": [
+   -0.159507657908108,
+   -0.17768454225417096,
+   -0.14112497168900873
+  ],
+  "Q-LM H1@3+K4@3 signed memory + in-sentence term - TF-ATT-1-ST signed memory + in-sentence term": [
+   -0.2623784043600907,
+   -0.2915043635101048,
+   -0.23437909341514512
+  ],
+  "Q-LM H1@3+K4@3 signed memory - TF-ATT-1-ST signed memory": [
+   -0.27440226569760834,
+   -0.3036022363611143,
+   -0.2464487634434188
+  ],
+  "Q-LM H1@3+K4@3 alone - TF-ATT-1-ST alone": [
+   -0.12365825436322513,
+   -0.15509500130238843,
+   -0.09324124713443283
+  ],
+  "TF-ATT-1-ST signed memory + in-sentence term - TF-ATT-1-ST alone": [
+   -0.20100320775865668,
+   -0.21978917175795223,
+   -0.18196891614313634
+  ],
+  "Q-LM H1@3+K4@3 signed memory + in-sentence term - Q-LM H1@3+K4@3 alone": [
+   -0.3397233577555222,
+   -0.36352831383238426,
+   -0.31548640711494275
+  ]
+ }
+}

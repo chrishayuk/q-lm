@@ -21,7 +21,9 @@ Stages:
   run    the bounded 10k arms (dev 0-999 for every choice; select read once at the end):
          A0  base attention + base readout (ctx10k H1@10+K4@10, converged)
          F   attention step against the frozen base readout (both pathways), early-stopped on dev as lcurve.py
-         Fr  the same with r-only credit (ablation)
+         Fronly  the same with r-only credit (ablation; first run's name "Fr" collided with FR on a case-insensitive disk)
+         R   readout-only refit at the base attention, from the base readout (added after the first run, which assumed it
+             equal to A0; FR's refit moved dev by 0.012, so the assumption is tested, not taken)
          FR  F's attention + readout refit (one cooperative round)
          C   cooperative rounds (attention step, readout refit) up to ROUNDS, stopping when dev does not improve
          The readout-only refit control is A0 itself: its readout is the converged exact fit at the base attention
@@ -252,10 +254,13 @@ def record(arm, p, W, extra):
 
 if "A0" not in res["arms"]:
     record("A0", p0, W0, {"what": "base attention t10-BC-p + converged H1@10+K4@10 readout (also the readout-only refit control)"})
-for arm, credit in (("F", "both"), ("Fr", "r-only")):
+for arm, credit in (("F", "both"), ("Fronly", "r-only")):  # not "Fr": the filesystem is case-insensitive (Fr == FR)
     if arm not in res["arms"]:
         p1, ra = step_attention(p0, W0, credit, arm)
         record(arm, p1, W0, {"attention": ra, "credit": credit})
+if "R" not in res["arms"]:  # (2026-12-03, added after the first run) the explicit readout-only refit at the base attention
+    W1, rb = fit_readout(p0, W0, "R")
+    record("R", p0, W1, {"readout": rb, "from": "A0", "what": "readout-only refit control (base attention)"})
 if "FR" not in res["arms"]:
     p1 = np.load("runs/explore/coop10k-F-p.npy")
     W1, rb = fit_readout(p1, W0, "FR")

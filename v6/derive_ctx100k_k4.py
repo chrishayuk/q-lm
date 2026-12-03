@@ -14,8 +14,10 @@ route's candidates under this checkpoint's attention section (softmax over all e
 candidate), so no START slot occurs; the engine refuses an attended table whose START row is not zero anyway.
 Verification (as v6/derive_ctx100k.py): select per-token parity against runs/explore/ctx100k-H1@3+K4@3.tok.npy, role
 feature parity (both blocks) against the numpy features, exact prefix invariance. Index: docs/tables/ctx100k-ckpts.json.
-The ro30000 arm is not built here (its fit was still running).
-Usage: QLM_ENGINE=<engine checkout with config.roles> [QLM_REPR=<its pyrepr build>] python3 v6/derive_ctx100k_k4.py
+DERIVE_RO=30000 builds the converged 30k-readout fit as ckpt/ctx100k-ro30000-H1@3+K4@3 (its own readout-split constants).
+Further checks (added 2026-12-03): CLI score fast and --session against numpy; route interventions against a numpy
+recomputation of both read pathways; corrupted copies refused.
+Usage: [DERIVE_RO=30000] QLM_ENGINE=<engine checkout with config.roles> [QLM_REPR=<its pyrepr build>] python3 v6/derive_ctx100k_k4.py
 Prototype status: experiment harness; native checkpoint and parity of qlm-block::role (occurrence + attended blocks)
 with v6/ctx10k.py arm K4 and v6/gen_model.py; uses qlm-block::fit::attention, qlm-block::model, qlm-block::role."""
 import json, math, os, sys, time
@@ -24,7 +26,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARM = "H1@3+K4@3"
-sys.argv = ["lcurve.py", "--tag", "derive-ctx100k-k4", "--d", "64", "--rep", "100000", "--att", "15000", "--ro", "15000", "--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
+NRO = int(os.environ.get("DERIVE_RO", "15000"))  # (2026-12-03) 30000: the converged 30k-readout fit (ctx10k CTXRO=30000)
+RTAG = "" if NRO == 15000 else f"ro{NRO}-"
+sys.argv = ["lcurve.py", "--tag", f"derive-ctx100k-k4{RTAG and '-' + RTAG[:-1]}", "--d", "64", "--rep", "100000", "--att", "15000", "--ro", str(NRO), "--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
 G = {"__file__": os.path.join(HERE, "lcurve.py"), "__name__": "lcurve_defs"}
 exec(compile(open(os.path.join(HERE, "lcurve.py")).read().split("\nst = json.load(open(STATE))")[0], os.path.join(HERE, "lcurve.py"), "exec"), G)
 sys.path.insert(0, HERE)
@@ -42,7 +46,6 @@ OUT = "docs/tables/ctx100k-ckpts.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 save = lambda: (json.dump(res, open(OUT + ".tmp", "w"), indent=1), os.replace(OUT + ".tmp", OUT))
 K0 = "ckpt/day-100k-BC-pen"
-NRO = 15000
 
 # --- the feature map (v6/ctx10k.py, v6/gen_model.py), constants from the readout split ---
 H = hmmmod.HMM.load("data/ts/hmm-100000-50.npz", qexp.core.wid)
@@ -106,7 +109,7 @@ e.log(f"[derive-ctx100k-k4] features in {time.time() - t0:.0f}s; K {K}; base_rms
 
 
 def derive(W):
-    out = f"ckpt/ctx100k-{ARM}"
+    out = f"ckpt/ctx100k-{RTAG}{ARM}"
     if os.path.exists(out):
         return out
     man, arrays, vocab = ckpt.load(K0)
@@ -120,13 +123,13 @@ def derive(W):
                   table=f"mean HMM forward posterior after each token over the first {NRO} training sentences (avg_after)", **hmm_rec)]
     config = dict(man["config"], roles=roles)
     prov = {"producer": "v6/derive_ctx100k_k4.py", "derived_from": man["checkpoint_id"], "note": f"EXPLORATORY 2026-12-03: ctx10k arm {ARM} "
-            f"(occurrence + attended role blocks; readout runs/explore/ctx100k-{ARM}-W.npy)", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
+            f"(occurrence + attended role blocks; readout runs/explore/ctx100k-{RTAG}{ARM}-W.npy)", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
     ckpt.save(out, arrays, vocab, config, man["data"], prov)
     return out
 
 
-out = derive(np.load(f"runs/explore/ctx100k-{ARM}-W.npy"))
-tok = np.load(f"runs/explore/ctx100k-{ARM}.tok.npy")
+out = derive(np.load(f"runs/explore/ctx100k-{RTAG}{ARM}-W.npy"))
+tok = np.load(f"runs/explore/ctx100k-{RTAG}{ARM}.tok.npy")
 mc = qlm.BlockModel(out)
 got = np.concatenate([mc.run(s)["logp"] for s in e.sel]) / -math.log(2)
 rec = {"path": out, "roles": ["occurrence (h1)", "attended (k4)"], "format": "config.roles", "select_numpy": float(tok.mean()),
@@ -142,6 +145,58 @@ rec["engine"] = {"module": qlm.__file__, "module_sha256": native._sha(qlm.__file
                  "binary_sha256": native._sha(QBIN) if os.path.exists(QBIN) else None, "native_manifest": MAN}
 assert rec["select_max_token_abs_diff"] < 1e-8 and rec["prefix_invariance_max_abs_diff"] == 0.0, rec
 assert max(rec["role_feature_max_abs_diff"].values()) < 1e-9, rec
-res.setdefault("checkpoints", {})[ARM] = rec
+# (2026-12-03) further checks: incremental sessions, the two intervention paths, checkpoint validation
+import subprocess, tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    fsel = os.path.join(td, "sel.txt")
+    open(fsel, "w").write("\n".join(" ".join(e.vocab[w] for w in s if w != len(e.vocab)) for s in e.sel) + "\n")
+    cli = {}
+    for mode in ("fast", "session"):
+        tf = os.path.join(td, f"{mode}.tok")
+        subprocess.run([QBIN, "block", "score", out, fsel, "--tokens", tf] + (["--session"] if mode == "session" else []), check=True, capture_output=True)
+        cli[mode] = np.loadtxt(tf)
+    rec["cli_score"] = {m: {"tokens": int(len(v)), "max_abs_diff_vs_numpy": float(np.abs(v - tok).max())} for m, v in cli.items()}
+    rec["cli_session_vs_fast_max_abs_diff"] = float(np.abs(cli["session"] - cli["fast"]).max())
+    # validation: corrupted copies must be refused at load (ckpt.save recomputes hashes, so a refusal is the role check)
+    man0, arr0, voc0 = ckpt.load(out)
+    refusals = {}
+    for what, mod in (("attended table START row non-zero", lambda a: dict(a, k4_table=np.vstack([a["k4_table"][:-1], np.full((1, a["k4_table"].shape[1]), 0.1)]))),
+                      ("attended table missing", lambda a: {k: v for k, v in a.items() if k != "k4_table"}),
+                      ("non-finite k4_mu", lambda a: dict(a, k4_mu=np.r_[np.nan, a["k4_mu"][1:]])),
+                      ("stray array under a block prefix", lambda a: dict(a, k4_a=a["h1_a"]))):
+        bad_dir = os.path.join(td, "bad")
+        ckpt.save(bad_dir, mod(dict(arr0)), voc0, man0["config"], man0["data"], {"producer": "validation check"})
+        try:
+            qlm.BlockModel(bad_dir)
+            refusals[what] = "LOADED (not refused)"
+        except Exception as ex:  # noqa: BLE001
+            refusals[what] = f"refused: {str(ex)[:160]}"
+        subprocess.run(["rm", "-rf", bad_dir], check=True)
+    rec["validation_refusals"] = refusals
+assert rec["cli_session_vs_fast_max_abs_diff"] == 0.0 and max(v["max_abs_diff_vs_numpy"] for v in rec["cli_score"].values()) < 1e-8, rec
+assert all(v.startswith("refused") for v in rec["validation_refusals"].values()), rec["validation_refusals"]
+# interventions: a route intervention (new weights over earlier words) recomputed by the engine's intervention path
+# must equal an independent numpy recomputation of both read pathways (r and the attended K4) through the readout
+EMB_, Wd = G["EMB"], np.load(f"runs/explore/ctx100k-{RTAG}{ARM}-W.npy")
+rs, worst, n_iv = np.random.default_rng(11), 0.0, 0
+for si in rs.choice(len(e.sel), 60, replace=False):
+    s = list(e.sel[si])
+    if len(s) < 4:
+        continue
+    t = int(rs.integers(2, len(s)))
+    nodes = list(range(t - 1))
+    w = rs.dirichlet(np.ones(len(nodes)))
+    rp = mc.replay(s, [("route", t, [(int(j), float(x)) for j, x in zip(nodes, w)])])
+    x0 = np.asarray(mc.run(s)["states"])[t]
+    toks_ = np.asarray(s)[nodes]
+    k4 = ((w @ avg_after[toks_]) @ P - NORM["K4"][0]) * NORM["K4"][1]
+    x = np.concatenate([x0[:EMB_.shape[1]], w @ EMB_[toks_], x0[-64:-32], k4])
+    z = x @ Wd[:-1] + Wd[-1]
+    ref = z[s[t]] - (z.max() + np.log(np.exp(z - z.max()).sum()))
+    worst = max(worst, abs(float(np.asarray(rp["logp"])[t]) - ref))
+    n_iv += 1
+rec["route_intervention_vs_numpy"] = {"interventions": n_iv, "max_abs_diff_nats": worst}
+assert n_iv > 0 and worst < 1e-9, rec["route_intervention_vs_numpy"]
+res.setdefault("checkpoints", {})[RTAG + ARM] = rec
 save()
-print(ARM, json.dumps(rec), flush=True)
+print(RTAG + ARM, json.dumps(rec), flush=True)

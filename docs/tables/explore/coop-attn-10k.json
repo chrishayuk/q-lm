@@ -89,5 +89,156 @@
   },
   "seconds": 58.28093695640564
  },
- "arms": {}
+ "arms": {
+  "A0": {
+   "dev_bits": 5.009363219532095,
+   "what": "base attention t10-BC-p + converged H1@10+K4@10 readout (also the readout-only refit control)",
+   "select_bits": 5.032696326702926,
+   "select_minus_A0": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "F": {
+   "dev_bits": 5.005951444652449,
+   "attention": {
+    "dev_bits": 5.005951444652449,
+    "best_iter": 60,
+    "stop": "early stopping (dev 0-999)",
+    "trajectory": [
+     "0: 5.0094",
+     "10: 5.0123",
+     "20: 5.0070",
+     "30: 5.0068",
+     "40: 5.0060",
+     "50: 5.0067",
+     "60: 5.0060",
+     "70: 5.0064",
+     "80: 5.0062",
+     "90: 5.0063"
+    ],
+    "seconds": 701.2317988872528
+   },
+   "credit": "both",
+   "select_bits": 5.030703349404372,
+   "select_minus_A0": [
+    -0.0019929772985540386,
+    -0.00830975599547947,
+    0.0038893144516623243
+   ]
+  },
+  "FR": {
+   "dev_bits": 4.993885523180832,
+   "readout": {
+    "dev_bits": 4.993885523180832,
+    "complete": true,
+    "iterations": 836,
+    "seconds": 2160.840129137039
+   },
+   "from": "F",
+   "select_bits": 5.0130183973221,
+   "select_minus_A0": [
+    -0.0196779293808262,
+    -0.025187406149602003,
+    -0.014385937012746498
+   ]
+  },
+  "C": {
+   "dev_bits": 4.993885523180832,
+   "rounds (round 1 = FR)": [
+    {
+     "round": 2,
+     "attention": {
+      "dev_bits": 4.993885523180832,
+      "best_iter": 0,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.9939",
+       "10: 5.0125",
+       "20: 5.0130",
+       "30: 5.0143"
+      ],
+      "seconds": 179.4310986995697
+     },
+     "readout": {
+      "dev_bits": 4.993885523180832,
+      "complete": true,
+      "iterations": 0,
+      "seconds": 7.141847133636475
+     },
+     "kept": false
+    }
+   ],
+   "select_bits": 5.0130183973221,
+   "select_minus_A0": [
+    -0.0196779293808262,
+    -0.025187406149602003,
+    -0.014385937012746498
+   ]
+  },
+  "Fronly": {
+   "dev_bits": 5.009363219532095,
+   "attention": {
+    "dev_bits": 5.009363219532095,
+    "best_iter": 0,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "trajectory": [
+     "0: 5.0094",
+     "10: 5.0204"
+    ],
+    "seconds": 127.3970239162445
+   },
+   "credit": "r-only",
+   "select_bits": 5.032696326702926,
+   "select_minus_A0": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R": {
+   "dev_bits": 5.009363219532095,
+   "readout": {
+    "dev_bits": 5.009363219532095,
+    "complete": true,
+    "iterations": 0,
+    "seconds": 5.166014194488525
+   },
+   "from": "A0",
+   "what": "readout-only refit control (base attention)",
+   "select_bits": 5.032696326702926,
+   "select_minus_A0": [
+    -4.774825529271495e-17,
+    -8.52465484410244e-17,
+    -1.2230906436601125e-17
+   ]
+  }
+ },
+ "seconds": 176.62930607795715,
+ "superseded": {
+  "Fr (first run)": {
+   "note": "its p/W files were overwritten by FR's (case-insensitive filesystem); its select numbers in the first run's log are FR's. Its attention step did not move (stopped at iteration 0), dev as A0.",
+   "record": {
+    "dev_bits": 5.009363219532095,
+    "attention": {
+     "dev_bits": 5.009363219532095,
+     "best_iter": 0,
+     "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+     "trajectory": [
+      "0: 5.0094",
+      "10: 5.0204"
+     ],
+     "seconds": 192.0085678100586
+    },
+    "credit": "r-only",
+    "select_bits": 5.0130183973221,
+    "select_minus_A0": [
+     -0.0196779293808262,
+     -0.025187406149602003,
+     -0.014385937012746498
+    ]
+   }
+  }
+ }
 }
