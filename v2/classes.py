@@ -1,6 +1,6 @@
 """Q-LM v2, stages E1 to E3, prototype (docs/qlm-v2-plan.md).
 
-    python3 -I v2/classes.py data-ts 10000 --width 2 --classes 256 --members 1 --ppmi
+    python3 -I v2/classes.py data/ts 10000 --width 2 --classes 256 --members 1 --ppmi
 
 E1: every word's contexts, the w words before and after it, counted.
 E2: similarities from those context vectors (PPMI weighted or binary),

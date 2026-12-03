@@ -2,8 +2,8 @@
 from its position to the answer position? See
 docs/larql-qlm-transport-001-plan.md.
 
-    python3 transformer/transport.py data-sem1 transformer-20004-s1
-    python3 transformer/transport.py data-sem1 llama-20004-s1
+    python3 transformer/transport.py data/sem1 transformer-20004-s1
+    python3 transformer/transport.py data/sem1 llama-20004-s1
 
 Recipient `the capital of C' is`, donor `the capital of C is`; the country
 is position 4 (after <S>), the last position 5.

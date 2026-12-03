@@ -28,6 +28,12 @@ import numpy as np
 FORMAT, VERSION = "qlm-fblock-checkpoint", 1
 
 
+def recorded(path):
+    """The name of a data path in manifests: data/<x> is recorded as data-<x>, its place until 2026-12-03. Manifest
+    content fixes the checkpoint id, so a model exported again keeps its id. Files are read from data/<x>."""
+    return "data-" + path[5:] if path.startswith("data/") else path
+
+
 def _sha(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -139,11 +145,11 @@ def from_fblock(G, out, argv, here):
     config = {"arm": arm, "d": int(G["d"]), "dq": int(G["DQ"]), "top": int(G["TOP"]), "bands": list(G["BANDS"]),
               "kmem": int(G["KMEM"]) if G["USE_FFN"] else 0, "soft": int(G["SOFT"]), "readout": "ml",
               "ml_sents": int(G["ML_SENTS"]), "fit_att": int(G["FIT_ATT"]), "use_att": bool(G["USE_ATT"]), "use_ffn": bool(G["USE_FFN"]),
-              "embed": {"path": G["EMB"], "sha256": _sha(G["EMB"])}}
+              "embed": {"path": recorded(G["EMB"]), "sha256": _sha(G["EMB"])}}
     if G.get("MEMSEM", 1) == 2:
         config["memory_semantics"] = 2  # absent means v1, so v1 checkpoints are byte-identical to before
         config["memory_positions"] = int(G["mem_positions"])  # training positions assigned; the key counts must sum to it
-    data = {"dir": d_dir, "train_sentences": int(G["n"]), "train_sha256": _sha(os.path.join(d_dir, "train.txt")),
+    data = {"dir": recorded(d_dir), "train_sentences": int(G["n"]), "train_sha256": _sha(os.path.join(d_dir, "train.txt")),
             "dev_sha256": _sha(os.path.join(d_dir, "dev.txt")), "vocab_sha256": _sha(os.path.join(d_dir, "vocab.txt"))}
     repo = os.path.dirname(here)
     prov = {"producer": "v6/fblock.py", "argv": argv, "fblock_sha256": _sha(os.path.join(here, "fblock.py")),

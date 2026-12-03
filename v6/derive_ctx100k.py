@@ -1,6 +1,6 @@
 """EXPLORATORY (overnight 2026-12-02): engine checkpoints of the 100k contextual-role arms of v6/ctx10k.py
 (CTXCELL=100k: the BCh attention runs/day100k/BCh-p.npy, readout split the first 15k training sentences, the 100k HMM
-data-ts/hmm-100000-50.npz), with v6/derive_ctx.py's role block and verification (select per-token parity against
+data/ts/hmm-100000-50.npz), with v6/derive_ctx.py's role block and verification (select per-token parity against
 runs/explore/ctx100k-<arm>.tok.npy, feature parity, exact prefix invariance), plus a dev-fitted temperature checkpoint
 (<ckpt>-T, W / T*) for generation. Base: ckpt/day-100k-BC-pen (BCh, penalised readout). Index: docs/tables/ctx100k-ckpts.json.
 Usage: python3 v6/derive_ctx100k.py
@@ -35,7 +35,7 @@ SRC, K0 = "ckpt/day-100k-BC-pen", "ckpt/day-100k-BC-pen"
 q1 = 17
 
 # --- the feature map (v6/ctx10k.py), constants from the readout split ---
-H = hmmmod.HMM.load("data-ts/hmm-100000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load("data/ts/hmm-100000-50.npz", qexp.core.wid)
 K = H.E.shape[0]
 assert H.E.shape[1] == V + 1 and list(qexp.core.vocab) == ckpt.load(SRC, verify=False)[2], "HMM ids must be the block's ids"
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
@@ -91,8 +91,8 @@ def derive_role(arm, kind, W):
     arrays = dict(arrays, w=W, role_pi=H.pi, role_a=H.A, role_e=H.E, role_p=P, role_mu=mu, role_scl=np.array([scl]))
     if kind == "static":
         arrays["role_table"] = avg
-    config = dict(man["config"], role={"kind": kind, "dim": 32, "states": int(K), "hmm": "data-ts/hmm-100000-50.npz",
-                                       "hmm_sha256": native._sha("data-ts/hmm-100000-50.npz"), "source": "v6/ctx10k.py CTXCELL=100k arm " + arm})
+    config = dict(man["config"], role={"kind": kind, "dim": 32, "states": int(K), "hmm": ckpt.recorded("data/ts/hmm-100000-50.npz"),
+                                       "hmm_sha256": native._sha("data/ts/hmm-100000-50.npz"), "source": "v6/ctx10k.py CTXCELL=100k arm " + arm})
     prov = {"producer": "v6/derive_ctx.py", "derived_from": man["checkpoint_id"], "note": f"EXPLORATORY overnight 2026-12-02: ctx10k arm {arm} "
             f"({kind} role block; readout runs/explore/ctx10k-{arm}-W.npy)", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
     ckpt.save(out, arrays, vocab, config, man["data"], prov)

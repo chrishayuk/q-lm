@@ -4,7 +4,7 @@ matched gain of its evening (H1 - K0 -0.053). Does it survive the penalised read
 
 Base: the 10k penalised BC (attention runs/explore/t10-BC-p.npy; states [e(cur); read] through the native
 AttentionStep). Extra inputs, each projected to 32 dims by ROLE-001's fixed P (SVD of the HMM states' centred
-next-token log-distributions), HMM data-ts/hmm-10000-50.npz (EM-trained, no backpropagation):
+next-token log-distributions), HMM data/ts/hmm-10000-50.npz (EM-trained, no backpropagation):
   K0      none (= the BC readout, refitted here for exact matching)
   K2      static: the current word's average role over its training occurrences (unseen: 0)
   H1      the current word's causal occurrence role: the forward posterior after it (depends on its prefix)
@@ -40,7 +40,7 @@ qlm, e, DATA, NP, V, D = (G[k] for k in ("qlm", "e", "DATA", "NP", "V", "D"))
 states = G["states"]
 V1 = V + 1
 import qexp  # noqa: E402
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", qexp.core.wid)
 K = H.E.shape[0]
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)

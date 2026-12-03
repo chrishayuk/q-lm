@@ -2,7 +2,7 @@
 same observed-token probabilities as the experiment's decoder (v4/conj.py, learned_backoff) on the
 selection stories, and its distributions must sum to 1.
 
-    python3 -I tools/check_conj_parity.py SEL_DIR N OPS U       e.g. data-ts-sel 10000 w:w:succ c
+    python3 -I tools/check_conj_parity.py SEL_DIR N OPS U       e.g. data/ts-sel 10000 w:w:succ c
 Prototype status: experiment harness; parity check: v2/composite.py's conjunction component against v4/conj.py; no
 qlm engine use.
 """

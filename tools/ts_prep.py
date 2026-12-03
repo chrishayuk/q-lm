@@ -1,16 +1,16 @@
-"""Reproduce data-ts's preprocessing for TinyStories stories: lowercase,
+"""Reproduce data/ts's preprocessing for TinyStories stories: lowercase,
 split into sentences at . ! ? followed by whitespace, punctuation as tokens, 2 to 40 tokens,
-words outside data-ts/vocab.txt as <unk>.
+words outside data/ts/vocab.txt as <unk>.
 
     python3 -I tools/ts_prep.py PARQUET_DIR SPLIT FIRST LAST OUT    (stories FIRST..LAST-1)
 Writes OUT (sentences) and OUT.story (story index per sentence).
-Prototype status: data preparation; data-ts preprocessing for TinyStories stories; no qlm engine use.
+Prototype status: data preparation; data/ts preprocessing for TinyStories stories; no qlm engine use.
 """
 import glob, re, sys
 import pyarrow.parquet as pq
 
 pdir, split, first, last, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-vocab = set(open("data-ts/vocab.txt").read().split())
+vocab = set(open("data/ts/vocab.txt").read().split())
 texts = []
 for f in sorted(glob.glob(f"{pdir}/{split}-*.parquet")):
     texts += pq.read_table(f, columns=["text"]).column("text").to_pylist()

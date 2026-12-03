@@ -1,4 +1,4 @@
-"""QLM-WORKING-GRAPH-001 rev 2: the selection stories, data-ts-sel/dev.txt.
+"""QLM-WORKING-GRAPH-001 rev 2: the selection stories, data/ts-sel/dev.txt.
 
 Whole training stories from sentence 300,000 onward (never in the first n
 sentences for n <= 300,000), in corpus order, packed into blocks of exactly
@@ -8,10 +8,10 @@ then one or two further whole stories whose lengths sum to the remainder. No
 story is truncated and every block ends at a story boundary.
 
     python3 -I tools/sel_prep.py
-Prototype status: data preparation; builds the selection stories (data-ts-sel); no qlm engine use.
+Prototype status: data preparation; builds the selection stories (data/ts-sel); no qlm engine use.
 """
-tr = open("data-ts/train.txt").read().split("\n")[:346098]
-ids = [int(x) for x in open("data-ts/train.txt.story")]
+tr = open("data/ts/train.txt").read().split("\n")[:346098]
+ids = [int(x) for x in open("data/ts/train.txt.story")]
 spans, i = [], 300000
 while ids[i] == ids[i - 1]:
     i += 1
@@ -39,8 +39,8 @@ for size in (1000, 1000, 1000, 4500):
         used.add(si)
     assert len(blk) == size, (size, len(blk))
     out += blk
-open("data-ts-sel/dev.txt", "w").write("\n".join(tr[x] for x in out) + "\n")
-open("data-ts-sel/dev.txt.story", "w").write("\n".join(str(ids[x]) for x in out) + "\n")
+open("data/ts-sel/dev.txt", "w").write("\n".join(tr[x] for x in out) + "\n")
+open("data/ts-sel/dev.txt.story", "w").write("\n".join(str(ids[x]) for x in out) + "\n")
 from collections import Counter
 full = Counter(ids)
 got = Counter(ids[x] for x in out)

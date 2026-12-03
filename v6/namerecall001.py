@@ -53,7 +53,7 @@ def explain(text):
 
 
 def main():
-    lex = json.load(open("data-ts/story001/lexicons.json"))["names"]
+    lex = json.load(open("data/ts/story001/lexicons.json"))["names"]
     names = [n for n in lex if n not in EXCLUDE]
     assert len(names) == 54, len(names)
     t0 = time.time()

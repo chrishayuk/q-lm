@@ -8,11 +8,11 @@ __pycache__/
 *.tmp
 
 # Corpora and generated data (the sealed-split record is kept)
-/data/
-/data-*/*
-!/data-ts-c5/
-/data-ts-c5/*
-!/data-ts-c5/SEALED.json
+/data/*
+!/data/README.md
+!/data/ts-c5/
+/data/ts-c5/*
+!/data/ts-c5/SEALED.json
 
 # Checkpoints
 /ckpt/

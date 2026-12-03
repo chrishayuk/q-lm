@@ -3,7 +3,7 @@ working-graph operations selected by their gain on top of the full model.
 
 - The full model (v2 + B3 + D at N sentences) is frozen: its probability of every
   token of the selection stories is read from a dump made by
-  `composite.py data-ts-sel N ... --dump` (rows 1000-2999 of data-ts-sel/dev.txt,
+  `composite.py data/ts-sel N ... --dump` (rows 1000-2999 of data/ts-sel/dev.txt,
   whole training stories from sentence 300,000 onward, never seen by the model).
 - A candidate's distribution is mixed with that probability, one weight per
   position bucket, fitted by EM on rows 1000-1999; its gain is the drop in bits

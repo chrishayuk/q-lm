@@ -50,7 +50,7 @@ if e2c_path:
 s3obj = None
 if s3_rules:
     import hmm as _hmm, s3 as _s3
-    s3obj = _s3.S3(G["g"]["enc"], V, G["classes"][0].hard, _hmm.HMM.load(f"data-ts/hmm-{len(G['g']['enc'])}-50.npz", wid), s3_rules, block.s2.C1, block.s2.N1, block.U, log=lambda *a: None)
+    s3obj = _s3.S3(G["g"]["enc"], V, G["classes"][0].hard, _hmm.HMM.load(f"data/ts/hmm-{len(G['g']['enc'])}-50.npz", wid), s3_rules, block.s2.C1, block.s2.N1, block.U, log=lambda *a: None)
 
 
 def dense(sent):

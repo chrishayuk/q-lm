@@ -80,7 +80,7 @@ for lam in LAMS:
     np.save(path, v)
     walks[name] = {"lambda": lam, "F": f_prev, "trajectory": traj, "work": work, "seconds": time.time() - t0,
                    "table": qexp.provenance(path, m0.id, kind="value table", method="graph walk (row L-BFGS sweeps)", lam=lam, sweeps=len(traj),
-                                            train_sha256=__import__("hashlib").sha256(open(f"data-ts/train-{e.n}.txt", "rb").read()).hexdigest()),
+                                            train_sha256=__import__("hashlib").sha256(open(f"data/ts/train-{e.n}.txt", "rb").read()).hexdigest()),
                    "dev_fit_bits": traj[-1]["dev_fit_bits"]}
 res["walks"] = walks
 chosen = min(walks, key=lambda k: (round(walks[k]["dev_fit_bits"], 6), -walks[k]["lambda"]))

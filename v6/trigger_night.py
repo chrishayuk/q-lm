@@ -1,7 +1,7 @@
 """EXPLORATORY (overnight 2026-12-02): a story TRIGGER model on top of the story cache (v6/cache_night.py): learned
 cross-sentence word associations, the classical statistical long-range mechanism (Lau, Rosenfeld & Roukos 1993;
 Rosenfeld 1996), added to frozen sentence-level Q-LM models. Trigger statistics come only from the cell's TRAINING
-stories (data-ts/story001/train-100000-chunks.tsv, chunks inside the first N training sentences):
+stories (data/ts/story001/train-100000-chunks.tsv, chunks inside the first N training sentences):
     PMI(u, w) = log[(c(u, w) + k P(w)) / (N_u + k)] - log P(w),  k = 50, clipped at 0,
 where c(u, w) counts target tokens w in sentences whose earlier-sentence history (same chunk) contains the content word
 u, N_u the target tokens in such sentences, P(w) the target distribution of sentences with a history. Triggers u are
@@ -18,11 +18,11 @@ Mechanism: the readout's logits gain, for each vocabulary word w,
     z'_w = z_w + beta_c * log(1 + n_w) [w a content word] + beta_s * log(1 + n_w) [w a stopword / punctuation]
 where n_w counts w's occurrences in the EARLIER sentences of the same story chunk (never the current sentence, never
 the future). END is never boosted. Two parameters, fitted on dev 0-999 stories (82 whole stories, the protocol's
-dev 0-999 set) by L-BFGS with the model frozen; reported on the protocol's select chunks (data-ts/story001/
+dev 0-999 set) by L-BFGS with the model frozen; reported on the protocol's select chunks (data/ts/story001/
 select-chunks.tsv, 121 stories, 25,781 tokens) against the same model without the cache.
 Why this mechanism: the night's story diagnostics (docs/results/night-storyctx-2026-12-02.md) found that
 sentence-trained attention spreads over a whole story and the untied readout cannot turn a read into a name; a cache
-gives the readout a direct, inspectable copy channel from story memory. Stopwords from data-ts/story001/lexicons.json.
+gives the readout a direct, inspectable copy channel from story memory. Stopwords from data/ts/story001/lexicons.json.
 Models: 10k K0 and H1@10 (v6/ctx10k.py features), 100k BCh40 (runs/day100k/BCh40-W.npy, BCh attention).
 Readings: paired story bootstrap (10,000 resamples, seed 0): overall; sentence index >= 2; tokens whose word occurred
 only in an earlier sentence (class b); names from an earlier sentence ("the" excluded); first sentences (must be 0).
@@ -48,7 +48,7 @@ MAN = native.install(G, splits=("fit", "sel", "ro"), check=False)
 e, DATA, V, D, states = (G[k] for k in ("e", "DATA", "V", "D", "states"))
 END, V1 = V, V + 1
 vocab = [w for w, _ in sorted(e.vocab.items(), key=lambda kv: kv[1])] if isinstance(e.vocab, dict) else list(e.vocab)
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 STOP = set(LEX["stopwords"]) | {w for w in vocab if not any(ch.isalpha() for ch in w)}
 is_stop = np.array([w in STOP for w in vocab] + [True])  # END counted as stop, and never boosted (below)
 
@@ -58,7 +58,7 @@ def logits_models():
     out = {}
     if CELL == "10k":
         import hmm as hmmmod, qexp
-        H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+        H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", qexp.core.wid)
         L = np.log(np.maximum(H.A @ H.E, 1e-300))
         L -= L.mean(0, keepdims=True)
         U_, S_, _ = np.linalg.svd(L, full_matrices=False)
@@ -85,7 +85,7 @@ def logits_models():
         p, W = np.load("runs/day100k/BCh-p.npy"), np.load("runs/day100k/BCh40-W.npy")
         out["BCh40"] = lambda k: np.hstack([states(DATA[k], p), np.ones((DATA[k]["n"], 1))]) @ W
         import hmm as hmmmod, qexp
-        H = hmmmod.HMM.load("data-ts/hmm-100000-50.npz", qexp.core.wid)
+        H = hmmmod.HMM.load("data/ts/hmm-100000-50.npz", qexp.core.wid)
         L = np.log(np.maximum(H.A @ H.E, 1e-300))
         L -= L.mean(0, keepdims=True)
         U_, S_, _ = np.linalg.svd(L, full_matrices=False)
@@ -112,7 +112,7 @@ def logits_models():
 def trigger_pmi():
     import scipy.sparse as sp
     NTR = {"10k": 10000, "100k": 100000}[CELL]
-    ch = [tuple(map(int, l.split("\t")[:3])) for l in open("data-ts/story001/train-100000-chunks.tsv").read().splitlines() if not l.startswith("#")]
+    ch = [tuple(map(int, l.split("\t")[:3])) for l in open("data/ts/story001/train-100000-chunks.tsv").read().splitlines() if not l.startswith("#")]
     rows_h, cols_h, rows_c, cols_c, vals_c, lens = [], [], [], [], [], []
     si = 0
     for story, first, n in ch:
@@ -156,11 +156,11 @@ def story_tokens(split):
     """(position index in DATA[split], story id, chunk id, sentence index in chunk, history counts dict) per token."""
     if split == "sel":
         lines0, sents = 1000, e.sel
-        chunks = [list(map(int, l.split("\t"))) for l in open("data-ts/story001/select-chunks.tsv").read().splitlines()[1:]]
+        chunks = [list(map(int, l.split("\t"))) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
         chunks = [(c[0], c[1], c[2]) for c in chunks]
     else:
         lines0, sents = 0, e.fit
-        chunks = [tuple(map(int, l.split("\t"))) for l in open("data-ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
+        chunks = [tuple(map(int, l.split("\t"))) for l in open("data/ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
     off = np.cumsum([0] + [len(s) for s in sents])
     assert off[-1] == DATA[split]["n"], (off[-1], DATA[split]["n"])
     rows = []
@@ -219,7 +219,7 @@ def cache_bits(PP, beta):
 
 
 res = {"note": __doc__.split("\n")[0], "cell": CELL, "models": {}}
-meta = dict(np.load("data-ts/story001/select-tokens.npz"))
+meta = dict(np.load("data/ts/story001/select-tokens.npz"))
 R = {k: story_tokens(k) for k in ("fit", "sel")}
 for name, fz in logits_models().items():
     Zs, ys_, idxs = {}, {}, {}

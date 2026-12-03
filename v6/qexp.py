@@ -30,7 +30,7 @@ SIZES = {"1k": 1000, "10k": 10000, "100k": 100000}
 class Exp:
     def __init__(self, size, name):
         self.size, self.n = size, SIZES[size]
-        core.setup("data-ts", self.n)
+        core.setup("data/ts", self.n)
         self.vocab = core.vocab
         self.END = len(core.vocab)
         enc = lambda s: [core.wid[w] for w in s] + [self.END]
@@ -47,8 +47,8 @@ class Exp:
         self.logf.flush()
 
     def _groups(self):
-        story = [int(x) for x in open("data-ts/dev.txt.story")]
-        counts = collections.Counter(w for l in open("data-ts/train-100000.txt") for w in l.split())
+        story = [int(x) for x in open("data/ts/dev.txt.story")]
+        counts = collections.Counter(w for l in open("data/ts/train-100000.txt") for w in l.split())
         rank = {w: i for i, (w, _) in enumerate(counts.most_common())}
         pos, freq, elig, ts = [], [], [], []
         for i in range(1000, 3000):

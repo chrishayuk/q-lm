@@ -319,8 +319,8 @@ stage("diag", do_diag)
 
 # 8. transformers (7.5 item 6, 7.5.1)
 def do_tf():
-    dev_ = [l.split() for l in open("data-ts/dev.txt")]
-    story = [int(x) for x in open("data-ts/dev.txt.story")]
+    dev_ = [l.split() for l in open("data/ts/dev.txt")]
+    story = [int(x) for x in open("data/ts/dev.txt.story")]
     tok_story, elig = [], []
     for i in range(1000, 3000):
         s = dev_[i] + ["END"]
@@ -347,7 +347,7 @@ def do_tf():
     DELTA = 0.05
     out = {"delta": DELTA}
     for k, base in (("TF-ATT-4", "llama-L1-nomlp"), ("TF-ATT-1", "llama-L1-nomlp-H1")):
-        seeds = {s: -np.load(f"data-ts/{base}-sel-10000-s{s}.tok.npy") for s in (1, 2, 3)}
+        seeds = {s: -np.load(f"data/ts/{base}-sel-10000-s{s}.tok.npy") for s in (1, 2, 3)}
         tot = {s: float(b.mean()) for s, b in seeds.items()}
         rng_ = max(tot.values()) - min(tot.values())
         mean = np.mean(list(seeds.values()), axis=0)

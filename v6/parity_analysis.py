@@ -1,7 +1,7 @@
 """QLM-BLOCK-PARITY-001 step 6: the frozen comparisons on the select split (dev 1000-2999).
 
 Reads the per-token dumps (Q-LM: runs/parity/fblock-*.tok.npy, memory arms under memory
-semantics v2, "-m2"; transformers: data-ts/llama*-sel-N-sS.tok.npy), all over the same 25,865
+semantics v2, "-m2"; transformers: data/ts/llama*-sel-N-sS.tok.npy), all over the same 25,865
 select-split tokens in corpus order.
 
 - **Admission:** every expected arm and seed must be present and qualified; otherwise the
@@ -54,7 +54,7 @@ if not PIPE and STAGE == "primary":
     EXT = {"evaluated": False, "status": "pending: needs the sensitivity controls (run --stage controls)"}
 if not PIPE and STAGE != "primary":
     def _mean(prefix, seeds=(1, 2, 3)):
-        fs = [f"data-ts/{prefix}-s{s}.tok.npy" for s in seeds]
+        fs = [f"data/ts/{prefix}-s{s}.tok.npy" for s in seeds]
         return float(np.mean([-np.load(f).mean() for f in fs])) if all(os.path.exists(f) for f in fs) else None
     def _q(name):
         f = f"runs/parity/{name}.tok.npy"
@@ -89,7 +89,7 @@ expected_tf = list(dict.fromkeys(expected_tf))
 missing = []
 for k in expected_tf:
     for s in SEEDS:
-        if not os.path.exists(f"data-ts/{k.rsplit('-', 1)[0]}-{k.rsplit('-', 1)[1]}-s{s}.tok.npy"):
+        if not os.path.exists(f"data/ts/{k.rsplit('-', 1)[0]}-{k.rsplit('-', 1)[1]}-s{s}.tok.npy"):
             missing.append(f"{k} seed {s}")
 for k in expected_q:
     if not os.path.exists(f"runs/parity/{k}.tok.npy"):
@@ -101,10 +101,10 @@ if missing:
     print("ADMISSION FAILED: missing or unqualified:\n  " + "\n  ".join(missing))
     sys.exit(2)
 
-dev = [l.split() for l in open("data-ts/dev.txt")]
-story = [int(x) for x in open("data-ts/dev.txt.story")]
+dev = [l.split() for l in open("data/ts/dev.txt")]
+story = [int(x) for x in open("data/ts/dev.txt.story")]
 SEL = range(1000, 3000)
-counts = collections.Counter(w for l in open("data-ts/train-100000.txt") for w in l.split())
+counts = collections.Counter(w for l in open("data/ts/train-100000.txt") for w in l.split())
 rank = {w: i for i, (w, _) in enumerate(counts.most_common())}
 pos, freq, elig, tok_story = [], [], [], []
 for i in SEL:
@@ -142,7 +142,7 @@ for k in expected_q:
     models[k] = {"family": "qlm", "seeds": {0: -np.load(f"runs/parity/{k}.tok.npy")}}
 for k in expected_tf:
     base, n = k.rsplit("-", 1)
-    models[k] = {"family": "tf", "seeds": {s: -np.load(f"data-ts/{base}-{n}-s{s}.tok.npy") for s in SEEDS}}
+    models[k] = {"family": "tf", "seeds": {s: -np.load(f"data/ts/{base}-{n}-s{s}.tok.npy") for s in SEEDS}}
 for k, v in models.items():
     for s, b in v["seeds"].items():
         assert len(b) == NTOK and np.all(np.isfinite(b)), (k, s)
@@ -276,7 +276,7 @@ def tf_costs(k):
     base, n = k.rsplit("-", 1)
     per = []
     for s in SEEDS:
-        line = open(f"data-ts/{base}-{n}-s{s}.bits").read().split()
+        line = open(f"data/ts/{base}-{n}-s{s}.bits").read().split()
         kv = dict(x.split("=", 1) for x in line if "=" in x)
         steps = kv["steps"]
         envs = tf_env_tag(base)
@@ -285,13 +285,13 @@ def tf_costs(k):
         kv["peak_rss_bytes"] = int(rss.group(1)) if rss else None
         per.append(kv)
     kv = per[0]
-    return {"parameters": int(kv["params"]), "serialised_bytes": int(os.path.getsize(f"data-ts/{base}-{n}-s1.pt")),
+    return {"parameters": int(kv["params"]), "serialised_bytes": int(os.path.getsize(f"data/ts/{base}-{n}-s1.pt")),
             "training_seconds": float(np.mean([float(p["train_secs"]) for p in per])), "peak_rss_bytes": max(p["peak_rss_bytes"] for p in per) if all(p["peak_rss_bytes"] for p in per) else None, "device": kv["device"],
             "inference_tokens_per_sec": float(np.mean([float(p["eval_tokens_per_sec"]) for p in per])), "precision": "f32",
             "training_algorithm": "AdamW (lr 3e-4, wd 0.1), early stopping on the holdback" if kv["nohold"] == "0" else "AdamW, fixed steps, no holdback",
             "exposure": {"train_sentences": int(kv["train_sentences"]), "holdback_sentences": int(kv["holdback"]), "presentations": int(kv["presentations"])},
             "budget": {"layers": int(kv["layers"]), "heads": int(kv["heads"]) if kv["ablate"] != "attn" and int(kv["layers"]) else 0,
-                       "width": int(kv["width"]), "ablate": kv["ablate"]}, "train_sha256": sha(f"data-ts/train-{n}.txt"),
+                       "width": int(kv["width"]), "ablate": kv["ablate"]}, "train_sha256": sha(f"data/ts/train-{n}.txt"),
             "softmax": {"train": kv["train_softmax"], "eval": kv["eval_softmax"]}}
 
 
@@ -307,7 +307,7 @@ for k, v in models.items():
            "split_sha256": hashlib.sha256(sel_text).hexdigest(), "tokens": NTOK, "bits_per_word": bd["bits"], "summed_bits": float(v["mean"].sum()),
            "bits_per_normalised_byte": float(v["mean"].sum() / len(sel_text)), "normalised_bytes": len(sel_text), "seeds": sorted(v["seeds"]),
            "seed_totals": v["seed_totals"], "breakdown": {g: x for g, x in bd.items() if g != "bits"},
-           "dataset": {"dev_sha256": sha("data-ts/dev.txt"), "vocab_sha256": sha("data-ts/vocab.txt"), "confirm5_sealed_sha256": sha("data-ts-c5/SEALED.json")},
+           "dataset": {"dev_sha256": sha("data/ts/dev.txt"), "vocab_sha256": sha("data/ts/vocab.txt"), "confirm5_sealed_sha256": sha("data/ts-c5/SEALED.json")},
            "research_revision": rev, "engine_revision": eng if v["family"] == "qlm" else None,
            **(qlm_costs(k) if v["family"] == "qlm" else tf_costs(k))}
     bad = [f for f in REQUIRED + ["peak_rss_bytes"] if rec.get(f) is None]

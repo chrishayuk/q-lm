@@ -1,6 +1,6 @@
-"""Recover story boundaries for data-ts (the sentences themselves are unchanged).
+"""Recover story boundaries for data/ts (the sentences themselves are unchanged).
 
-data-ts was built from TinyStories stories split at . ! ?, lowercased, with
+data/ts was built from TinyStories stories split at . ! ?, lowercased, with
 punctuation as tokens, keeping 2 to 40 tokens; story boundaries were not
 kept. Each data sentence is aligned to the raw stories by its character
 stream without whitespace, in order, and given the index of the story it
@@ -8,8 +8,8 @@ starts in. Writes FILE.story (one story index per line) next to each file; a sen
 that cannot be aligned is marked -1, not guessed. "<unk>" (an
 out-of-vocabulary word) matches 1 to 40 characters.
 
-    .venv-gpt2/bin/python -I tools/story_ids.py PARQUET_DIR data-ts train.txt:train dev.txt:validation
-Prototype status: data preparation; recovers story boundaries for data-ts; no qlm engine use.
+    .venv-gpt2/bin/python -I tools/story_ids.py PARQUET_DIR data/ts train.txt:train dev.txt:validation
+Prototype status: data preparation; recovers story boundaries for data/ts; no qlm engine use.
 """
 import glob, re, sys
 import pyarrow.parquet as pq

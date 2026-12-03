@@ -94,7 +94,7 @@ def probe(text, arm, node):
 
 
 def main():
-    names = [n for n in json.load(open("data-ts/story001/lexicons.json"))["names"] if n not in EXCLUDE]
+    names = [n for n in json.load(open("data/ts/story001/lexicons.json"))["names"] if n not in EXCLUDE]
     assert len(names) == 54
     nidx = [IDX[n] for n in names]
     log(f"NAME-RECALL-002: {len(names)} names x {len(FRAMES)} frames x {len(ARMS)} arms on {CK}")

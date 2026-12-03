@@ -1,5 +1,5 @@
 """EXPLORATORY (overnight 2026-12-02, QLM-GENERATION-DIAGNOSTIC, stories): can the models tell a multi-sentence story?
-Prompts: the first sentence of each of STORY-CONTEXT-001's 82 dev stories (data-ts/story001/prompts.tsv; dev 0-999).
+Prompts: the first sentence of each of STORY-CONTEXT-001's 82 dev stories (data/ts/story001/prompts.tsv; dev 0-999).
 Each model writes 4 more sentences, one sample per story (seed 7000 + story).
   Q-LM BCh40 (100k; ckpt/day-100k-BCh40-pen-T, dev T*), through the engine CLI:
     reset   every new sentence starts afresh (an empty prompt): what a sentence-level model does by construction
@@ -8,7 +8,7 @@ Each model writes 4 more sentences, one sample per story (seed 7000 + story).
   TF-ATT-1 / TF-ATT-4 sentence-trained (S, 100k, seeds 1-3, dev T*): reset, and carry in the ST format
   TF-ATT-1 / TF-ATT-4 story-trained (ST, STORY-CONTEXT-001's llama-L1-nomlp{-H1}-story-b5-st5891-sel-100000-s1..3, T = 1)
     in their own format ([START] before each sentence, END closes a sentence): the in-distribution story reference.
-Measures (fixed lexicons from data-ts/story001/lexicons.json; measurement only): if the first sentence names a lexicon
+Measures (fixed lexicons from data/ts/story001/lexicons.json; measurement only): if the first sentence names a lexicon
 name, the share of generated sentences that mention it (name persistence) and that introduce a different lexicon name;
 the share mentioning a pronoun; distinct-2 over the story; J1 bits per token of each generated sentence (the sentence
 judge; sentence quality only). Raw stories and a blind set (key separate). No hand-coded story rules in any model.
@@ -30,9 +30,9 @@ OUT = "docs/stories/story-night"
 os.makedirs(OUT, exist_ok=True)
 g.LOG = "docs/tables/story-gen-night.log"
 dev = g.read(f"{g.DIR}/dev.txt")
-rows = [l.split("\t") for l in open("data-ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
+rows = [l.split("\t") for l in open("data/ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
 FIRST = [dev[int(r[1])] for r in rows]
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 NAMES, PRON = set(LEX["names"]), set(LEX["pronouns"]["female"]) | set(LEX["pronouns"]["male"])
 PF, PM = set(LEX["pronouns"]["female"]), set(LEX["pronouns"]["male"])
 FEM_CUE, MALE_CUE = set(LEX["female_cues"]), set(LEX["male_cues"])  # measurement only: the first sentence's gender cue
@@ -99,7 +99,7 @@ def pmi_for(cell):
     END_, V1_ = len(voc), len(voc) + 1
     st_ = np.array([(w in LEX_STOP) or not any(c.isalpha() for c in w) for w in voc] + [True])
     NTR = {"10k": 10000, "100k": 100000}[cell]
-    ch = [tuple(map(int, l.split("\t")[:3])) for l in open("data-ts/story001/train-100000-chunks.tsv").read().splitlines() if not l.startswith("#")]
+    ch = [tuple(map(int, l.split("\t")[:3])) for l in open("data/ts/story001/train-100000-chunks.tsv").read().splitlines() if not l.startswith("#")]
     rh, chh, rc, cc, vc, lens, si = [], [], [], [], [], [], 0
     for story, first, n in ch:
         if first >= NTR:

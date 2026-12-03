@@ -9,7 +9,7 @@ background cancels in the softmax. So p'(y) ∝ p_base(y) exp(sum_k theta_k o_k(
 only on the union U of the supports, plus one aggregate row for the rest (mass 1 - P_base(U),
 offset 0).
 
-    <qlm venv python> -E -P -u v5/s3_select.py data-ts 100000 --arm V --keys K --buckets --weights S2M.npy [--parity]
+    <qlm venv python> -E -P -u v5/s3_select.py data/ts 100000 --arm V --keys K --buckets --weights S2M.npy [--parity]
 Prototype status: experiment harness; cross-fitted selection of S3 rules on the signed decoder; uses
 qlm-wgraph::decoder.
 """
@@ -54,7 +54,7 @@ block = s2joint.Block(enc, V, "multi", G["classes"][0].hard, b0.p_uni, wid, log=
 dec = qlm.Decoder(V + 1)
 bld = descriptors.Builder(G, dec, block)
 W = np.load(WEIGHTS) if WEIGHTS else None
-H = _hmm.HMM.load(f"data-ts/hmm-{n_train}-50.npz", wid)
+H = _hmm.HMM.load(f"data/ts/hmm-{n_train}-50.npz", wid)
 S3 = _s3.S3(enc, V, G["classes"][0].hard, H, _s3.CANDIDATES, block.s2.C1, block.s2.N1, block.U)
 print(f"setup and counts {time.time() - t0:.0f}s; base: S2-multi signed decoder {WEIGHTS}")
 RULES = _s3.CANDIDATES

@@ -1,6 +1,6 @@
 """EXPLORATORY (contextual session 2026-12-01): contextual ADDRESSING at 10k, one block, one attention channel.
 The BC score s(q, k) = EQ_q' M EQ_k + bb[band] + EQ_q' qb[band] gains a role-role term rho_q' B rho_k, where
-rho = the causal HMM occurrence role (forward posterior after the token, data-ts/hmm-10000-50.npz) projected by ROLE-001's
+rho = the causal HMM occurrence role (forward posterior after the token, data/ts/hmm-10000-50.npz) projected by ROLE-001's
 P to its first 8 dims and scaled to unit mean norm: rho_q is the CURRENT word's role (prefix-dependent), rho_k the role at
 the key position (its own prefix). So which earlier positions are read depends on how each occurrence was used, not only
 on which word it is (contextual queries AND keys, C5).
@@ -35,7 +35,7 @@ qlm, e, DATA, V, D, EMB, EQ, split = (G[k] for k in ("qlm", "e", "DATA", "V", "D
 V1 = V + 1
 import qexp  # noqa: E402
 
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", qexp.core.wid)
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)
 U_, S_, _ = np.linalg.svd(L, full_matrices=False)

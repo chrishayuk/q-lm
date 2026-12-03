@@ -1,8 +1,8 @@
 """LARQL-QLM-SEM-001: does a fact have a state of its own, apart from its
 wording? See docs/larql-qlm-sem-001-plan.md, with its three amendments.
 
-    python3 transformer/sem.py data-sem1 llama-20004-s1
-    python3 transformer/sem.py data-sem1-v3 transformer-20004-s1   # v3 adds born
+    python3 transformer/sem.py data/sem1 llama-20004-s1
+    python3 transformer/sem.py data/sem1-v3 transformer-20004-s1   # v3 adds born
 
 Interventions are made at block outputs (the residual stream after a
 block). The last block's output, read straight by the output head, is the

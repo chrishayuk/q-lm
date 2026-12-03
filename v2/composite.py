@@ -1,7 +1,7 @@
 """QLM-KEY-001, arms C, D and E (prototype): composite keys, and keys learned
 by utility. See docs/qlm-key-001-plan.md.
 
-    python3 -I v2/composite.py data-ts 100000 --arm E
+    python3 -I v2/composite.py data/ts 100000 --arm E
 
 A key template pairs the recent word v = x_{t-1} with one other piece of
 the history:
@@ -745,8 +745,8 @@ RUN.event("gate", worst=gate_worst, prefixes=gate_n)
 kn = [[float(x) for x in l.split()] for l in open(f"{a.dir}/v2/kn5-{a.n}.txt")]
 fit = range(0, 1000)
 evalr = {"select": range(1000, 3000), "confirm": range(3000, 7000), "confirm2": range(7000, 11000),
-         "confirm3": range(11000, len(dev)),  # data-ts-c3 only (validation stories 1000-1999)
-         "confirm4": range(11000, len(dev))}[a.split]  # data-ts-c4 only (validation stories 2000-2999), reserved for v4
+         "confirm3": range(11000, len(dev)),  # data/ts-c3 only (validation stories 1000-1999)
+         "confirm4": range(11000, len(dev))}[a.split]  # data/ts-c4 only (validation stories 2000-2999), reserved for v4
 cls = {i: [m.probs(dev[i]) for m in classes] for i in list(fit) + list(evalr)}
 t_inf = time.time()
 extra = {}

@@ -26,7 +26,7 @@ import torch.nn.functional as F  # noqa: E402
 torch.set_num_threads(1)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(HERE)
-DIR = "data-ts"
+DIR = "data/ts"
 QLM = os.environ.get("QLM_BIN", os.path.expanduser("~/chris-source/qlm/target/release/qlm"))
 LOG = "docs/tables/gen001.log"
 OUT = "docs/stories/gen001"

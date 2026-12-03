@@ -1,7 +1,7 @@
 """Q-LM v2, stage E4 (prototype): abstractions as contexts for further
 abstraction. See docs/qlm-v2-plan.md.
 
-    python3 -I v2/hier.py data-ts 100000 --passes 3
+    python3 -I v2/hier.py data/ts 100000 --passes 3
 
 Pass 1 is E1 to E3 (classes.py, with its fixes): word contexts, PPMI, SVD,
 k-means nodes. Pass k > 1 rewrites every context in terms of pass k-1's

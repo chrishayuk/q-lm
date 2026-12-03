@@ -63,12 +63,12 @@ repository's root, up to commit 0aeb3c9). Build it in a `qlm` checkout, then run
 ```sh
 cargo build --release -p qlm-grammar        # in ~/chris-source/qlm
 G=~/chris-source/qlm/target/release/qlm-grammar
-$G data data                                # the corpus split, subsets, deeper test, vocabulary
-for s in 1 2 3; do for n in 100 1000 10000 105138; do python3 transformer/train.py data $n 6000 $s; done; done
-$G report data                              # every model, as a table
-$G em data 10000                            # inside–outside, round by round
-$G mdl data 10000                           # pruning by expected rule count
-python3 transformer/bench.py data 10000 1   # transformer cost per next token
+$G data data/base                              # the corpus split, subsets, deeper test, vocabulary
+for s in 1 2 3; do for n in 100 1000 10000 105138; do python3 transformer/train.py data/base $n 6000 $s; done; done
+$G report data/base                            # every model, as a table
+$G em data/base 10000                            # inside–outside, round by round
+$G mdl data/base 10000                           # pruning by expected rule count
+python3 transformer/bench.py data/base 10000 1   # transformer cost per next token
 ```
 
 The first run, kept as the baseline, is
@@ -117,7 +117,7 @@ value ([docs/results-qlm-key-001-cde.md](docs/results-qlm-key-001-cde.md)).
 ## TinyStories (v3 and the working graph)
 
 From v3 on, the work is on TinyStories, with words and punctuation as tokens.
-- **Preprocessing:** `tools/ts_prep.py` reproduces `data-ts` exactly. `tools/story_ids.py`
+- **Preprocessing:** `tools/ts_prep.py` reproduces `data/ts` exactly. `tools/story_ids.py`
   aligns sentences to their stories.
 - **Splits:** fit (development 0 to 999), select (1,000 to 2,999), and confirmation sets
   read once each (confirm3 used; confirm4 reserved).

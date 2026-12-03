@@ -2,7 +2,7 @@
 
 Runs tools/ts_prep.py for the range, then the pre-registered contamination check: a confirm5
 story whose exact text (whitespace-stripped) appears among the TinyStories training stories, or
-validation stories 0..FIRST-1, is listed for exclusion. Writes data-ts-c5/SEALED.json with
+validation stories 0..FIRST-1, is listed for exclusion. Writes data/ts-c5/SEALED.json with
 the range, sentence and story counts, excluded story ids, and sha256 of every file. The
 sentences themselves are never printed or scored here.
 
@@ -15,7 +15,7 @@ import pyarrow.parquet as pq
 
 pdir = sys.argv[1]
 first, last = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (3000, 4000)
-out_dir = "data-ts-c5"
+out_dir = "data/ts-c5"
 out = os.path.join(out_dir, "confirm5.txt")
 if os.path.exists(os.path.join(out_dir, "SEALED.json")):
     sys.exit("confirm5 is already sealed")
@@ -43,7 +43,7 @@ ids = [int(x) for x in open(out + ".story")]
 rec = {"split": "confirm5", "source": "TinyStories validation", "stories": [first, last], "prepared_by": "tools/ts_prep.py",
        "sentences": len(ids), "stories_with_sentences": len(set(ids)), "excluded_exact_duplicate_stories": excluded,
        "excluded_sentences": sum(1 for i in ids if i in set(excluded)), "validation_stories_total": len(val),
-       "files": {os.path.basename(out): sha(out), os.path.basename(out) + ".story": sha(out + ".story"), "vocab.txt (data-ts)": sha("data-ts/vocab.txt")},
+       "files": {os.path.basename(out): sha(out), os.path.basename(out) + ".story": sha(out + ".story"), "vocab.txt (data-ts)": sha("data/ts/vocab.txt")},
        "sealed": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rule": "not opened or scored until QLM-BLOCK-PARITY-001 step 7"}
 with open(os.path.join(out_dir, "SEALED.json"), "w") as f:
     json.dump(rec, f, indent=1)

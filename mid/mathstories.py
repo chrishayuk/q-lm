@@ -1,6 +1,6 @@
 """TinyStories-style arithmetic word problems with exact programs (QLM-MID-MATH-001).
 
-Each problem is a short story in data-ts token format (lowercase, space-separated, one sentence per
+Each problem is a short story in data/ts token format (lowercase, space-separated, one sentence per
 line), a question, a *program* and an exact answer.
 
     quantities  every number mention in the text: (sentence, token index, surface, value)
@@ -358,7 +358,7 @@ def make_problem(rng, cfg):
         ids = B.emit(B.tmpl(Q, qk), a=who, o=o, ns=(n,))
         ev.append(dict(kind="q_share", a=who, n=n))
         P.append(("ANS", "div", [("v", who), ("q", ids[0])]))
-    # the question sentence of "share" holds two sentences; split on " . " keeps data-ts form
+    # the question sentence of "share" holds two sentences; split on " . " keeps data/ts form
     units = list(B.sents)
     lines = []
     for s in B.sents:

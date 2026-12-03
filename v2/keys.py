@@ -1,7 +1,7 @@
 """QLM-KEY-001, arm B (prototype): similar recent histories. See
 docs/qlm-key-001-plan.md.
 
-    python3 -I v2/keys.py data-ts 100000
+    python3 -I v2/keys.py data/ts 100000
 
 P_B(w | x_{t-2}, x_{t-1}) = sum_u K(x_{t-2}, u) c(u, x_{t-1}, w)
                           / sum_u K(x_{t-2}, u) c(u, x_{t-1}),

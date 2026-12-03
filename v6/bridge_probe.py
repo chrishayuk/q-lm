@@ -4,7 +4,7 @@ Probe = logistic regression (C = 1) on standardised features: low capacity, no h
 decodability of a label from a frozen representation in held-out templates or with held-out names; it is not
 reasoning, and a probe can succeed from a lexical shortcut, so every probe has lexical and static controls.
 
-Synthetic sentences (data-ts token format; every word is in the base vocabulary; names and objects from mid's
+Synthetic sentences (data/ts token format; every word is in the base vocabulary; names and objects from mid's
 mathstories lists; templates written here, so the analyst wrote both sides).
 
 REL-obj  "who is the second-mentioned entity?": in a transfer sentence, is the SECOND name the source (giver) or the

@@ -2,7 +2,7 @@
 retrieve the fact, and can an external table stand in for it? See
 docs/larql-qlm-resolve-001-plan.md.
 
-    python3 transformer/resolve.py data-sem1-v3 llama-20004-s1
+    python3 transformer/resolve.py data/sem1-v3 llama-20004-s1
 """
 import math
 import os

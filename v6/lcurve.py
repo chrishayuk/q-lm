@@ -79,7 +79,7 @@ def asave(arr, path):
 
 
 # --- representations from N_rep sentences, built as v6/fblock.py does ---
-EMBF = f"data-ts/embed-{args.rep}-svd-{args.d}.npz"
+EMBF = f"data/ts/embed-{args.rep}-svd-{args.d}.npz"
 V = len(e.vocab)
 E = np.load(EMBF)["matrix"].astype(np.float64)[:V]
 E /= np.maximum(np.linalg.norm(E, axis=1, keepdims=True), 1e-12)
@@ -342,7 +342,7 @@ def engine_check(name, p, W, tok, uniform):
     if not os.path.exists(out):
         M, bb, qb = split(p)
         att = {"selection": "all", "weighting": "uniform"} if uniform else {"selection": "all", "weighting": "softmax", "temp": "1.0"}
-        config = {"arm": "F1", "d": D, "dq": DQ, "top": 4, "bands": list(BANDS), "embed": {"path": EMBF, "sha256": hashlib.sha256(open(EMBF, "rb").read()).hexdigest()},
+        config = {"arm": "F1", "d": D, "dq": DQ, "top": 4, "bands": list(BANDS), "embed": {"path": ckpt.recorded(EMBF), "sha256": hashlib.sha256(open(EMBF, "rb").read()).hexdigest()},
                   "kmem": 0, "soft": 4, "readout": "ml", "ml_sents": args.ro, "fit_att": args.att, "use_att": True, "use_ffn": False, "attention": att}
         arrays = {"ein": EMB, "eq1": EQ, "m": M, "bb": bb, "w": W}
         if not uniform:

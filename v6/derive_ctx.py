@@ -5,7 +5,7 @@ Mechanism (as fitted by v6/ctx10k.py; documented there): the 10k penalised BC bl
 runs/explore/t10-BC-p.npy) with state x = [e(cur); r; g] and the penalised log-linear readout W (97 x V1, bias last).
 g = (u P - mu) * scl is the role block:
   occurrence (H1, H1@10, H1@30)  u = the HMM forward posterior after the current word given the sentence prefix
-                                 (data-ts/hmm-10000-50.npz, EM-trained; restarted at each sentence; zero at START)
+                                 (data/ts/hmm-10000-50.npz, EM-trained; restarted at each sentence; zero at START)
   static (K2, K2@10)             u = the current word's average posterior over its readout-split occurrences as the
                                  current word (zero for START and unseen words)
 P = U[:, :32] S[:32] of the SVD of L = log max(A E, 1e-300), L centred over states; mu and scl from the readout split
@@ -60,7 +60,7 @@ SRC, K0 = "ckpt/fblock-F1-10k", "ckpt/ctx10k-K0"
 q1 = 17
 
 # --- the feature map (v6/ctx10k.py), constants from the readout split ---
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", qexp.core.wid)
 K = H.E.shape[0]
 assert H.E.shape[1] == V + 1 and list(qexp.core.vocab) == ckpt.load(SRC, verify=False)[2], "HMM ids must be the block's ids"
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
@@ -122,8 +122,8 @@ def derive_role(arm, kind, W):
     arrays = dict(arrays, w=W, role_pi=H.pi, role_a=H.A, role_e=H.E, role_p=P, role_mu=mu, role_scl=np.array([scl]))
     if kind == "static":
         arrays["role_table"] = avg
-    config = dict(man["config"], role={"kind": kind, "dim": 32, "states": int(K), "hmm": "data-ts/hmm-10000-50.npz",
-                                       "hmm_sha256": native._sha("data-ts/hmm-10000-50.npz"), "source": "v6/ctx10k.py arm " + arm})
+    config = dict(man["config"], role={"kind": kind, "dim": 32, "states": int(K), "hmm": ckpt.recorded("data/ts/hmm-10000-50.npz"),
+                                       "hmm_sha256": native._sha("data/ts/hmm-10000-50.npz"), "source": "v6/ctx10k.py arm " + arm})
     prov = {"producer": "v6/derive_ctx.py", "derived_from": man["checkpoint_id"], "note": f"EXPLORATORY overnight 2026-12-02: ctx10k arm {arm} "
             f"({kind} role block; readout runs/explore/ctx10k-{arm}-W.npy)", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
     ckpt.save(out, arrays, vocab, config, man["data"], prov)

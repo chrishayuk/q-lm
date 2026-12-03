@@ -1,7 +1,7 @@
 """LARQL-QLM-EXTERNAL-001: an external graph provider driven only by the
 model's own activations. See docs/larql-qlm-external-001-plan.md.
 
-    python3 transformer/external.py data-sem1-v3 llama-20004-s1
+    python3 transformer/external.py data/sem1-v3 llama-20004-s1
 
 The provider sees the residual stream at the answer position after block R
 (Llama: 1, custom: 2), decodes the relation (nearest centroid) and the

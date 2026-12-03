@@ -26,7 +26,7 @@ import qexp, xdiag  # noqa: E402
 
 e, DATA, V, D = (G[k] for k in ("e", "DATA", "V", "D"))
 states = G["states"]
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", qexp.core.wid)
 K = H.E.shape[0]
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)

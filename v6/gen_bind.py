@@ -156,7 +156,7 @@ def story(prompt, seeds, arm):
     return sents, gates
 
 
-chunks = [tuple(map(int, l.split("\t")[:4])) for l in open("data-ts/story001/select-chunks.tsv").read().splitlines()[1:]]
+chunks = [tuple(map(int, l.split("\t")[:4])) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
 chunks = [c[:3] for c in chunks if c[3] == 0]  # story starts only (145 chunks, 121 stories; later chunks continue a story)
 W = lambda s: [w for w in s if w != END]  # noqa: E731
 items = []

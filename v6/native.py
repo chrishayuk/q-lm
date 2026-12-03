@@ -83,8 +83,8 @@ def config_hash(G, extra):
     Runners store it and refuse to resume from results written under a different one."""
     import hashlib, json as _json
     args = G["args"]
-    spec = {"engine_sha256": _sha(G["qlm"].__file__), "representations": _sha(G["EMBF"]), "train_text": _sha("data-ts/train-100000.txt"),
-            "dev_text": _sha("data-ts/dev.txt"), "cell": [args.d, args.rep, args.att, args.ro], "extra": extra}
+    spec = {"engine_sha256": _sha(G["qlm"].__file__), "representations": _sha(G["EMBF"]), "train_text": _sha("data/ts/train-100000.txt"),
+            "dev_text": _sha("data/ts/dev.txt"), "cell": [args.d, args.rep, args.att, args.ro], "extra": extra}
     return hashlib.sha256(_json.dumps(spec, sort_keys=True, default=str).encode()).hexdigest(), spec
 
 

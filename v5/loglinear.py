@@ -86,7 +86,7 @@ if S3_ARG:
         S3_RULES = S3_ARG.split(",")
     if S3_ADD:
         S3_RULES = list(dict.fromkeys(p_ for r in S3_RULES for p_ in _s3.RULES[r][1]))
-    _H = _hmm.HMM.load(f"data-ts/hmm-{len(G['g']['enc'])}-50.npz", wid)
+    _H = _hmm.HMM.load(f"data/ts/hmm-{len(G['g']['enc'])}-50.npz", wid)
     s3obj = _s3.S3(G["g"]["enc"], V, classes[0].hard, _H, S3_RULES, block.s2.C1, block.s2.N1, block.U)
     print(f"S3 rules: {', '.join(S3_RULES)}")
 

@@ -10,9 +10,9 @@ Bases (all frozen; nothing here is fitted to the base):
   word        mid's `lr`: word unigrams/bigrams of the abstracted sentence (no base)
   slots       mid's `slots`: slot pattern only (no base features; 10k base entity detection)
   E10         mid's `emb` with the 10k base: mean over the sentence's words of the unit-normalised 10k PPMI-SVD
-              embedding (data-ts/embed-10000-svd-32.npz, = ckpt/fblock-F1-10k ein = ckpt/explore-10k-BC-pen ein)
+              embedding (data/ts/embed-10000-svd-32.npz, = ckpt/fblock-F1-10k ein = ckpt/explore-10k-BC-pen ein)
   E10+K2      + K2 static role: mean over the same words of the word's training-average HMM forward posterior
-              (data-ts/hmm-10000-50.npz, averaged over train[:10000]) projected by P (32 dims, ctx10k.py's P)
+              (data/ts/hmm-10000-50.npz, averaged over train[:10000]) projected by P (32 dims, ctx10k.py's P)
   E10+H1      + H1 occurrence role: mean over the same words of the causal forward posterior after the word, the HMM
               run over the sentence from its start (as in pre-training, where sentences are the HMM's sequences),
               projected by P
@@ -71,11 +71,11 @@ def tag(unit):
 
 # ------------------------------------------------------------------ frozen 10k role features
 class Roles:
-    """HMM roles over the data-ts vocabulary. K2[w] = mean forward posterior after w over train[:10000]; H1 of an
+    """HMM roles over the data/ts vocabulary. K2[w] = mean forward posterior after w over train[:10000]; H1 of an
     occurrence = forward posterior after it given its sentence prefix. Both projected by P (ctx10k.py)."""
 
-    def __init__(self, path="data-ts/hmm-10000-50.npz", n_train=10000):
-        vocab = open("data-ts/vocab.txt").read().split()
+    def __init__(self, path="data/ts/hmm-10000-50.npz", n_train=10000):
+        vocab = open("data/ts/vocab.txt").read().split()
         self.wid = {w: i for i, w in enumerate(vocab)}
         H = hmmmod.HMM.load(path, self.wid)
         self.pi, self.A, self.E = H.pi, H.A, H.E
@@ -86,7 +86,7 @@ class Roles:
         K, V1 = self.E.shape
         acc, cnt = np.zeros((V1, K)), np.zeros(V1)
         t0 = time.time()
-        for i, line in enumerate(open("data-ts/train.txt")):
+        for i, line in enumerate(open("data/ts/train.txt")):
             if i >= n_train:
                 break
             ids = [self.wid[w] for w in line.split()]
@@ -378,8 +378,8 @@ def presence(test, arm, rep):
 
 
 def bridge100_roles():
-    """Roles of the 100k HMM (data-ts/hmm-100000-50.npz), K2 averaged over train[:100000], its own P."""
-    return Roles("data-ts/hmm-100000-50.npz", 100000)
+    """Roles of the 100k HMM (data/ts/hmm-100000-50.npz), K2 averaged over train[:100000], its own P."""
+    return Roles("data/ts/hmm-100000-50.npz", 100000)
 
 
 def main():

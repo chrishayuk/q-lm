@@ -1,6 +1,6 @@
 """EXPLORATORY (2026-12-03, GEN-BIND screening): measurement of v6/gen_bind.py's stories (evaluation only; no model
 is trained or changed here, and nothing here feeds any Q-LM model).
-Per generated story (3 sentences after a 2-sentence select prompt), with fixed lexicons (data-ts/story001/lexicons.json,
+Per generated story (3 sentences after a 2-sentence select prompt), with fixed lexicons (data/ts/story001/lexicons.json,
 measurement only; names exclude "the", "blue", "mr"):
   identity  name recall (share of sentences mentioning a prompt name; prompts with a name), name intrusion (share of
             sentences mentioning a lexicon name absent from the prompt), name precision (prompt-name tokens / all
@@ -35,7 +35,7 @@ D = "docs/stories/gen-bind"
 OUT = "docs/tables/explore/gen-bind.json"
 g.LOG = "runs/gen-bind-score.log"
 ARMS = ["none", "cache", "ptr", "signed", "both"]
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 NAMES = set(LEX["names"]) - {"the", "blue", "mr"}
 PF, PM = set(LEX["pronouns"]["female"]), set(LEX["pronouns"]["male"])
 FC, MC = set(LEX["female_cues"]), set(LEX["male_cues"])

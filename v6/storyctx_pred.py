@@ -4,8 +4,8 @@ registered Q-LM arms (fitted in ST) wait for the penalised readout's qualificati
 parameter is fitted: every model's attention parameters and readout are used exactly as saved.
 
 Re-uses the protocol's (docs/qlm-story-context-001-protocol.md) data: the story-level select set (121 stories
-wholly in dev 1000-2999, chunked greedily at <= 256 targets: data-ts/story001/select-chunks.tsv), its token
-metadata (data-ts/story001/select-tokens.npz: sentence index, retrieval class, name flags) and lexicons. The
+wholly in dev 1000-2999, chunked greedily at <= 256 targets: data/ts/story001/select-chunks.tsv), its token
+metadata (data/ts/story001/select-tokens.npz: sentence index, retrieval class, name flags) and lexicons. The
 same rule chunks the dev 0-999 stories (82 whole stories) for a dev replication. The story-end token is not
 used (the sentence-trained readouts have no class for it).
 
@@ -67,8 +67,8 @@ BANDS = (1, 3, 7)
 band = lambda d_: 0 if d_ <= 1 else 1 if d_ <= 3 else 2 if d_ <= 7 else 3
 
 # ---------------------------------------------------------------- data: chunks and per-token metadata
-dev = [l.rstrip("\n").split("\t")[-1].split() for l in open("data-ts/dev.txt") if l.strip()]
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+dev = [l.rstrip("\n").split("\t")[-1].split() for l in open("data/ts/dev.txt") if l.strip()]
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 NAMES = set(LEX["names"])
 PRON = set(LEX["pronouns"]["female"] + LEX["pronouns"]["male"]) if isinstance(LEX["pronouns"], dict) else set(LEX["pronouns"])
 
@@ -91,7 +91,7 @@ def chunk_story(story, lines, lens, ends, max_len=256):  # v6/story001.py's rule
 
 
 def dev_chunks(lo, hi):
-    sid = [int(x) for x in open("data-ts/dev.txt.story")]
+    sid = [int(x) for x in open("data/ts/dev.txt.story")]
     by = collections.OrderedDict()
     for i, s in enumerate(sid):
         by.setdefault(s, []).append(i)
@@ -127,10 +127,10 @@ def build(chunks):
 
 NAME_IDS = np.array(sorted(WID[w] for w in NAMES if w in WID and w != "the"))
 SETS = {}
-sel_chunks = [list(map(int, l.split("\t"))) for l in open("data-ts/story001/select-chunks.tsv").read().splitlines()[1:]]
+sel_chunks = [list(map(int, l.split("\t"))) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
 SETS["select"] = build(sel_chunks)
 SETS["dev0-999"] = build(dev_chunks(0, 1000))
-ref = np.load("data-ts/story001/select-tokens.npz")
+ref = np.load("data/ts/story001/select-tokens.npz")
 m = SETS["select"][1]
 for k in ("story", "chunk", "sent_index", "pos", "cls", "name", "line"):
     assert np.array_equal(m[k], ref[k]), k

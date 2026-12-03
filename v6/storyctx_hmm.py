@@ -1,5 +1,5 @@
 """EXPLORATORY / OUT-OF-DISTRIBUTION (night session 2026-12-02): HMM state carry-over across sentence boundaries
-for the 10k H1@10 model. NOT a STORY-CONTEXT-001 result. No parameter is fitted: the HMM (data-ts/hmm-10000-50.npz,
+for the 10k H1@10 model. NOT a STORY-CONTEXT-001 result. No parameter is fitted: the HMM (data/ts/hmm-10000-50.npz,
 Baum-Welch on sentences), the 10k penalised BC attention (runs/explore/t10-BC-p.npy) and the H1@10 readout
 (runs/explore/ctx10k-H1@10-W.npy) are used exactly as saved; features and normalisation as v6/ctx10k.py (block H1:
 the current word's causal occurrence role, the forward posterior after it, projected by ROLE-001's fixed P,
@@ -8,7 +8,7 @@ centred and scaled with constants from the 10k readout split).
 Mechanism of the carry-over (the only change): the HMM forward recursion
     pred_t = a_t E,   post_t = a_t * E[:, y_t] / Z,   a_{t+1} = post_t A,
 is normally restarted from pi at every sentence (role at t = post_{t-1}; the zero vector at t = 0). Variants, over
-each story chunk of the protocol's select set (data-ts/story001/select-chunks.tsv):
+each story chunk of the protocol's select set (data/ts/story001/select-chunks.tsv):
   reset       restart from pi at every sentence (the training condition; reproduces the saved H1@10 scores)
   carry-END   one recursion over the chunk's tokens, END included: after a sentence's END the next sentence starts
               from post_END A (the HMM's own transition out of its end state)
@@ -45,7 +45,7 @@ T0 = time.time()
 log = lambda m: e.log(f"[storyctx-hmm {time.strftime('%H:%M:%SZ', time.gmtime())}] {m}")
 OUTJ = "docs/tables/explore/storyctx-hmm.json"
 
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", WID)
+H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", WID)
 K = H.E.shape[0]
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)
@@ -71,11 +71,11 @@ scl = base_rms / float(np.sqrt(((Zro - mu) ** 2).mean(0)).mean())
 del XB_ro, Zro
 
 # ------------------------------------------------ select chunks and metadata (as v6/storyctx_pred.py)
-dev = [l.rstrip("\n").split("\t")[-1].split() for l in open("data-ts/dev.txt") if l.strip()]
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+dev = [l.rstrip("\n").split("\t")[-1].split() for l in open("data/ts/dev.txt") if l.strip()]
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 NAMES = set(LEX["names"])
 PRON = set(LEX["pronouns"]["female"] + LEX["pronouns"]["male"])
-chunks = [list(map(int, l.split("\t"))) for l in open("data-ts/story001/select-chunks.tsv").read().splitlines()[1:]]
+chunks = [list(map(int, l.split("\t"))) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
 C, meta = [], collections.defaultdict(list)
 for ci, (story, first, n, k0, _, _) in enumerate(chunks):
     sents, seen, last = [], collections.Counter(), {}
@@ -91,7 +91,7 @@ for ci, (story, first, n, k0, _, _) in enumerate(chunks):
         seen.update(s)
     C.append(sents)
 meta = {k: np.array(v) for k, v in meta.items()}
-ref = np.load("data-ts/story001/select-tokens.npz")
+ref = np.load("data/ts/story001/select-tokens.npz")
 for k in ("story", "sent_index", "pos", "cls", "line"):
     assert np.array_equal(meta[k], ref[k]), k
 y = np.concatenate([np.concatenate(ch) for ch in C])

@@ -1,6 +1,6 @@
 """QLM-MID-MATH-001 to 004: learning curves, generalisation splits, failure classes.
 
-    python3 mid/run001.py data-mid/math001 OUT.json [--seeds 5] [--sizes 10,25,...] [--arms ...]
+    python3 mid/run001.py data/mid/math001 OUT.json [--seeds 5] [--sizes 10,25,...] [--arms ...]
                                                      [--train train|train1] [--filter addsub]
 
 Training stories are drawn (per seed) from train[:4000]; train[4000:] is dev, the only split used for

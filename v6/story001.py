@@ -32,7 +32,7 @@ import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(HERE)
-DIR = "data-ts"
+DIR = "data/ts"
 OUT = f"{DIR}/story001"
 N_TRAIN, MAX_LEN, FIT_STORIES = 100000, 256, 917
 SEL, PROMPT = (1000, 3000), (0, 1000)

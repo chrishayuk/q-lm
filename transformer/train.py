@@ -1,16 +1,16 @@
 """A small decoder-only transformer trained on sentences of the language of
 Colmerauer's grammar, given nothing but the sentences and the vocabulary.
 
-    python3 transformer/train.py data 1000 6000 1   # data/train-1000.txt, 6,000 steps, seed 1
+    python3 transformer/train.py data/base 1000 6000 1   # data/base/train-1000.txt, 6,000 steps, seed 1
 
 Writes, for training size N and seed S:
-- data/transformer-N-sS.bits: bits per token (END included) on the development,
+- data/base/transformer-N-sS.bits: bits per token (END included) on the development,
   deeper and deeper-with-corpus-words sentences, the most a next-token
   distribution strays from summing to 1, then key=value notes;
-- data/transformer-N-sS.samples: 300 sampled sentences, one per line;
-- data/transformer-N-sS.curve: "step bits" on 2,000 development sentences,
+- data/base/transformer-N-sS.samples: 300 sampled sentences, one per line;
+- data/base/transformer-N-sS.curve: "step bits" on 2,000 development sentences,
   every 250 steps;
-- data/transformer-N-sS.pt: the kept weights, for transformer/bench.py.
+- data/base/transformer-N-sS.pt: the kept weights, for transformer/bench.py.
 `qlm report data` reads and judges them.
 
 With ARCH=ablate, one code path for the architecture ablation, switched by

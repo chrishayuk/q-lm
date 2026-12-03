@@ -1,7 +1,7 @@
 """READING ONLY (2026-12-01; 100k cell added in the daytime programme): the overnight exploratory Q-LM arms against every transformer seed.
 No fitting. Reads per-token select dumps (dev 1000-2999, 25,865 tokens, bits):
   Q-LM:  runs/explore/*.tok.npy (exploratory, chosen on dev 0-999)
-  TF:    data-ts/llama-L1-nomlp[-H1]-sel-N-sS.tok.npy (TF-ATT-4 / TF-ATT-1, seeds 1-3; stored as log2 p, negated)
+  TF:    data/ts/llama-L1-nomlp[-H1]-sel-N-sS.tok.npy (TF-ATT-4 / TF-ATT-1, seeds 1-3; stored as log2 p, negated)
 Reports per-seed totals, seed range, and Q-LM minus the seed mean and minus each seed with the frozen
 BLOCK-PARITY-001 story bootstrap (10,000 resamples, rng 0), overall and on retrieval-eligible tokens.
 The BLOCK-PARITY-001 counting rule (interval excludes 0, |size| >= 0.05, exceeds the seed range) is
@@ -12,8 +12,8 @@ import json, os
 
 import numpy as np
 
-dev = [l.split() for l in open("data-ts/dev.txt")]
-story = [int(x) for x in open("data-ts/dev.txt.story")]
+dev = [l.split() for l in open("data/ts/dev.txt")]
+story = [int(x) for x in open("data/ts/dev.txt.story")]
 elig, tok_story = [], []
 for i in range(1000, 3000):
     s = dev[i] + ["END"]
@@ -44,7 +44,7 @@ ALL = np.ones(len(elig), bool)
 out = {"note": "READING ONLY; exploratory Q-LM arms against transformer seeds; select split, story bootstrap"}
 for n, arms in QLM.items():
     cell = out[str(n)] = {}
-    tf = {k: {s: -np.load(f"data-ts/{v}-sel-{n}-s{s}.tok.npy") for s in (1, 2, 3)} for k, v in TF.items()}
+    tf = {k: {s: -np.load(f"data/ts/{v}-sel-{n}-s{s}.tok.npy") for s in (1, 2, 3)} for k, v in TF.items()}
     for k, seeds in tf.items():
         assert all(len(b) == 25865 and np.all(np.isfinite(b)) for b in seeds.values())
         tot = {s: float(b.mean()) for s, b in seeds.items()}

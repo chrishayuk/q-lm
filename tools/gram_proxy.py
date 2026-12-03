@@ -1,7 +1,7 @@
 """Generated sentence quality proxy (WORKING-GRAPH-001 revision 1; BLOCK-001).
 
 Each generated sentence is scored by an independent judge: the sentence-level Llama trained on
-100,000 TinyStories sentences (data-ts/llama-100000-s1, its best weights in the .pt). The
+100,000 TinyStories sentences (data/ts/llama-100000-s1, its best weights in the .pt). The
 measure is the judge's mean bits per token over the sentence, END included. Lower means more
 like TinyStories. It measures typicality, not grammaticality, and can reward repetitive or
 simple sentences, so it is read beside real held-out sentences, by length, and with blind

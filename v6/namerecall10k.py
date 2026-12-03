@@ -75,8 +75,8 @@ def main():
     for k in [k for k, v in MODELS.items() if not os.path.exists(v)]:
         log(f"model {k} ({MODELS[k]}) not available yet: skipped in this run")
         MODELS.pop(k)
-    cnt = collections.Counter(w for l in open("data-ts/train-100000.txt").readlines()[:10000] for w in l.split())
-    allnames = [n for n in json.load(open("data-ts/story001/lexicons.json"))["names"] if n not in {"the", "mr", "blue"}]
+    cnt = collections.Counter(w for l in open("data/ts/train-100000.txt").readlines()[:10000] for w in l.split())
+    allnames = [n for n in json.load(open("data/ts/story001/lexicons.json"))["names"] if n not in {"the", "mr", "blue"}]
     names = [n for n in allnames if cnt[n] > 0]
     dropped = [n for n in allnames if cnt[n] == 0]
     log(f"NAME-RECALL 10k diagnostic: {len(names)} names (dropped, unseen at 10k: {' '.join(dropped)}) x {len(FRAMES)} frames x {ARMS} x {list(MODELS)}")

@@ -1,12 +1,12 @@
 """QLM-LINGUISTIC-001 minimal pairs (docs/qlm-linguistic-001-plan.md): deterministic templates,
-TinyStories vocabulary only. Writes data-ts-mp/pairs.jsonl (one pair per line) and lays out
-data-ts-mp/ so composite.py scores the pair sentences:
+TinyStories vocabulary only. Writes data/ts-mp/pairs.jsonl (one pair per line) and lays out
+data/ts-mp/ so composite.py scores the pair sentences:
 - dev 0-999: real development sentences (they fit the mixture weights, as usual);
 - dev 1000-: the pair sentences (correct, then incorrect, for each pair), in the scored rows;
 - then real development sentences up to 7,500 lines (the admission gate samples 3000-7000).
 
     python3 -I tools/minimal_pairs.py
-Prototype status: data preparation; minimal-pair templates and data-ts-mp layout; no qlm engine use.
+Prototype status: data preparation; minimal-pair templates and data/ts-mp layout; no qlm engine use.
 """
 import itertools, json, os
 
@@ -48,7 +48,7 @@ for subj, (base, past) in itertools.product(["she", "he", "they", "the girl", "t
 for subj, (obj_pron, subj_pron), obj in itertools.product(["he", "she", "mom", "the boy", "the girl"], [("her", "she"), ("him", "he")], OBJ):
     add("pronoun case after gave", 1, f"{subj} gave {obj_pron} a {obj} .", f"{subj} gave {subj_pron} a {obj} .")
 
-vocab = set(open("data-ts/vocab.txt").read().split())
+vocab = set(open("data/ts/vocab.txt").read().split())
 for p in pairs:
     for s in (p["good"], p["bad"]):
         bad = [w for w in s.split() if w not in vocab]
@@ -56,16 +56,16 @@ for p in pairs:
         assert len(p["good"].split()) == len(p["bad"].split())
 assert 2 * len(pairs) <= 2000, "the pair sentences must fit in the scored rows (1000-2999)"
 
-os.makedirs("data-ts-mp/v2", exist_ok=True)
+os.makedirs("data/ts-mp/v2", exist_ok=True)
 for f in ("vocab.txt", "train.txt", "train.txt.story"):
-    if not os.path.exists(f"data-ts-mp/{f}"):
-        os.symlink(f"../data-ts/{f}", f"data-ts-mp/{f}")
-dev = open("data-ts/dev.txt").read().split("\n")
+    if not os.path.exists(f"data/ts-mp/{f}"):
+        os.symlink(f"../ts/{f}", f"data/ts-mp/{f}")
+dev = open("data/ts/dev.txt").read().split("\n")
 lines = dev[:1000] + [s for p in pairs for s in (p["good"], p["bad"])]
 lines += dev[1000:1000 + (7500 - len(lines))]
-open("data-ts-mp/dev.txt", "w").write("\n".join(lines) + "\n")
-open("data-ts-mp/dev.txt.story", "w").write("\n".join(str(-(i + 1)) for i in range(len(lines))) + "\n")
-with open("data-ts-mp/pairs.jsonl", "w") as f:
+open("data/ts-mp/dev.txt", "w").write("\n".join(lines) + "\n")
+open("data/ts-mp/dev.txt.story", "w").write("\n".join(str(-(i + 1)) for i in range(len(lines))) + "\n")
+with open("data/ts-mp/pairs.jsonl", "w") as f:
     for k, p in enumerate(pairs):
         p["good_row"], p["bad_row"] = 1000 + 2 * k, 1001 + 2 * k
         f.write(json.dumps(p) + "\n")

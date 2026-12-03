@@ -3,8 +3,8 @@ as `qlm facts` scores the grammar: the answer's rank among its type, bits on
 it, and contrast (log2 of its probability over the mean of its type's false
 answers), every probability floored at 0.999 model + 0.001 uniform.
 
-    python3 transformer/facts.py data-sem1 transformer-20004-s1   # custom model (.pt)
-    python3 transformer/facts.py data-sem1 llama-20004-s1         # Hugging Face dir
+    python3 transformer/facts.py data/sem1 transformer-20004-s1   # custom model (.pt)
+    python3 transformer/facts.py data/sem1 llama-20004-s1         # Hugging Face dir
 """
 import math
 import os

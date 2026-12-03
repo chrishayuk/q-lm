@@ -1,8 +1,8 @@
 """LARQL-QLM-ENRICH-001: is the fact looked up at the entity's position, by
 the feed-forward? See docs/larql-qlm-enrich-001-plan.md.
 
-    python3 transformer/enrich.py data-sem1 transformer-20004-s1      # capitals (v2)
-    python3 transformer/enrich.py data-sem1-v3 llama-20004-s1         # adds the reuse test (v3)
+    python3 transformer/enrich.py data/sem1 transformer-20004-s1      # capitals (v2)
+    python3 transformer/enrich.py data/sem1-v3 llama-20004-s1         # adds the reuse test (v3)
 
 Uses the model classes of transport.py. The block is chosen on the first 60
 pairs and judged on the other 60.

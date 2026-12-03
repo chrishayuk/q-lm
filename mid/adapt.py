@@ -3,7 +3,7 @@
 Scores: the remaining `templates` stories (adapted phrasings), `templates2` (still unseen) and `iid`
 (retention of the trained phrasings). Training-set contamination of `templates` is deliberate and
 stated; `templates2` stays clean.
-    python3 mid/adapt.py data-mid/math001 OUT.json
+    python3 mid/adapt.py data/mid/math001 OUT.json
 """
 import json, random, sys, os, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -1,7 +1,7 @@
 """QLM-ATTENTION-001 (prototype): graph-native attention, learned without
 backpropagation. See docs/qlm-attention-001-plan.md.
 
-    python3 -I v2/attn.py data-ts 100000 --arm F
+    python3 -I v2/attn.py data/ts 100000 --arm F
 
 The retrieval component at position t: P_attn(w) = sum_i a_i A(w | x_i)
 over the earlier positions of the sentence. A is a counted association (w

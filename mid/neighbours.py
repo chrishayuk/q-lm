@@ -5,7 +5,7 @@ from learn import Base, load
 path = sys.argv[1]
 man = json.load(open(os.path.join(path, "manifest.json")))
 b = Base(path, expect=man["checkpoint_id"])
-pool = load("data-mid/math001/train.jsonl")[:4000]
+pool = load("data/mid/math001/train.jsonl")[:4000]
 seen = sorted(set(t for p in pool for u in p["units"] for t in u.split() if b.has(t)))
 import numpy as np
 M = np.stack([b.vec(w) for w in seen])

@@ -7,7 +7,7 @@ The decoder, per feature type tau on the current node after all passes:
 counted on the decoder stories (training stories 300 to 690 at n = 10,000,
 disjoint from the 300 lift stories). The full model's cached probability and
 every P_tau are mixed with one weight vector per position bucket, by EM on
-data-ts-sel rows 1000-1999; rows 2000-2999 score.
+data/ts-sel rows 1000-1999; rows 2000-2999 score.
 
 Modes:
   compose  passes are composed: pass p may read earlier passes' writes

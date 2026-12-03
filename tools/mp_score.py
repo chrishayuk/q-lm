@@ -1,6 +1,6 @@
-"""QLM-LINGUISTIC-001: score the minimal pairs (data-ts-mp/pairs.jsonl) by each model's own
+"""QLM-LINGUISTIC-001: score the minimal pairs (data/ts-mp/pairs.jsonl) by each model's own
 sentence probability (log2, END included).
-- Q-LM: from a composite.py --dump over data-ts-mp (rows given in pairs.jsonl).
+- Q-LM: from a composite.py --dump over data/ts-mp (rows given in pairs.jsonl).
 - Llama models: DIR/<name>.pt, trained by transformer/train.py; ablated ones are rebuilt with
   zero modules where they were trained without them.
 
@@ -13,7 +13,7 @@ no qlm engine use.
 """
 import collections, json, math, sys
 
-pairs = [json.loads(l) for l in open("data-ts-mp/pairs.jsonl")]
+pairs = [json.loads(l) for l in open("data/ts-mp/pairs.jsonl")]
 models = sys.argv[1:]
 results = {}
 
@@ -30,7 +30,7 @@ def from_llama(name):
     import torch, torch.nn as nn
     from transformers import LlamaConfig, LlamaForCausalLM
 
-    d = "data-ts"
+    d = "data/ts"
     vocab = ["<PAD>", "<S>", "END"] + [w for w in open(f"{d}/vocab.txt").read().split() if w != "END"]
     index = {w: i for i, w in enumerate(vocab)}
 

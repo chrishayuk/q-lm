@@ -49,7 +49,7 @@ bits = pread.dev_bits(qlm, X, DATA["sel"]["y"], W)
 print(f"select bits {bits:.12f}", flush=True)
 import hmm  # noqa: E402
 
-H = hmm.HMM.load({"10k": "data-ts/hmm-10000-50.npz", "100k": "data-ts/hmm-100000-50.npz"}[CELL], None)
+H = hmm.HMM.load({"10k": "data/ts/hmm-10000-50.npz", "100k": "data/ts/hmm-100000-50.npz"}[CELL], None)
 Hq = qlm.Hmm(np.ascontiguousarray(H.pi, float), np.ascontiguousarray(H.A, float), np.ascontiguousarray(H.E, float))
 ref, nat = [], []
 for s in e.sel[:300]:

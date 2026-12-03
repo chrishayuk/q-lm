@@ -6,7 +6,7 @@ choice, NOT re-chosen per arm) warm-started from the saved base readout (runs/ex
 new inputs; strictly convex objective, so the start changes only the iterations). K0 = the base readout itself
 (select 5.1936; role10k K0 reproduced it from zero today).
 
-Family "roles" (occurrence-dependent representation; HMM data-ts/hmm-10000-50.npz, EM-trained; 50-state forward
+Family "roles" (occurrence-dependent representation; HMM data/ts/hmm-10000-50.npz, EM-trained; 50-state forward
 posteriors projected to 32 dims by ROLE-001's fixed P):
   H1   current word's causal occurrence role (forward posterior after it; a function of the prefix only)
   H1s  H1 permuted among occurrences of the same word (same word-level information, occurrence identity destroyed)
@@ -33,9 +33,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAM = sys.argv[1]
 ONLY = sys.argv[2:]
 CELL = os.environ.get("CTXCELL", "10k")  # 100k (overnight 2026-12-02): the BCh attention, 15k readout, the 100k HMM
-CFG = {"10k": dict(args=["--d", "32", "--rep", "10000", "--att", "10000", "--ro", "10000"], hmm="data-ts/hmm-10000-50.npz", p="runs/explore/t10-BC-p.npy",
+CFG = {"10k": dict(args=["--d", "32", "--rep", "10000", "--att", "10000", "--ro", "10000"], hmm="data/ts/hmm-10000-50.npz", p="runs/explore/t10-BC-p.npy",
                    W="runs/explore/t10-BC-W.npy", k0="runs/explore/role10k-K0.tok.npy", nro=10000, pfx="runs/explore/ctx10k-"),
-       "100k": dict(args=["--d", "64", "--rep", "100000", "--att", "15000", "--ro", "15000"], hmm="data-ts/hmm-100000-50.npz", p="runs/day100k/BCh-p.npy",
+       "100k": dict(args=["--d", "64", "--rep", "100000", "--att", "15000", "--ro", "15000"], hmm="data/ts/hmm-100000-50.npz", p="runs/day100k/BCh-p.npy",
                     W="runs/day100k/BCh-W.npy", k0="runs/day100k/BCh.tok.npy", nro=15000, pfx="runs/explore/ctx100k-")}[CELL]
 PFX = CFG["pfx"]
 sys.argv = ["lcurve.py", "--tag", f"ctx{CELL}-{FAM}"] + CFG["args"] + ["--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]

@@ -19,7 +19,7 @@ SIZE = sys.argv[1]
 e = qexp.Exp(SIZE, f"role001-{SIZE}")
 qlm, core = qexp.qlm, qexp.core
 m = qlm.BlockModel(f"ckpt/fblock-F1-{SIZE}")
-H = hmmmod.HMM.load(f"data-ts/hmm-{e.n}-50.npz", core.wid)
+H = hmmmod.HMM.load(f"data/ts/hmm-{e.n}-50.npz", core.wid)
 K, V1 = H.E.shape
 V = len(core.vocab)
 assert V1 == V + 1
@@ -92,7 +92,7 @@ def feats(d, arm):
 
 
 W0 = m.readout()  # (64 + 1) x V1: state rows, then the bias
-res = {"size": SIZE, "checkpoint": m.id, "hmm": f"data-ts/hmm-{e.n}-50.npz", "projection_dims": 32, "arms": {}}
+res = {"size": SIZE, "checkpoint": m.id, "hmm": f"data/ts/hmm-{e.n}-50.npz", "projection_dims": 32, "arms": {}}
 tok = {}
 for arm in ("K0", "K1", "K2", "H1", "H1-shuf", "K4", "H2", "K3", "H3"):
     Xtr, Xf, Xs = feats(D["train"], arm), feats(D["fit"], arm), feats(D["sel"], arm)

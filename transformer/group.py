@@ -2,8 +2,8 @@
 keep their identity, and represent their role, layer by layer? See
 docs/larql-qlm-group-001-plan.md.
 
-    python3 transformer/group.py data-right llama-36000-s1
-    python3 transformer/group.py data-right transformer-36000-s1
+    python3 transformer/group.py data/right llama-36000-s1
+    python3 transformer/group.py data/right transformer-36000-s1
 
 Reads DIR/roles.txt (`qlm roles DIR`). Prints one table per model: the
 trained model and the same architecture untrained (seed 1).

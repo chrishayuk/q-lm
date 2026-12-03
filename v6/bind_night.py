@@ -1,7 +1,7 @@
 """EXPLORATORY (identity and binding session 2026-12-02 08:10Z-09:40Z; BIND-001 / BIND-ORACLE-001 / BIND-LEARN-001 /
 IDENTITY-READ-001 screening). Frozen sentence-level Q-LM models; nothing here refits a readout.
 Models: 10k K0 (t10-BC) and H1@10 (ctx10k); 100k BCh40 and H1@10 (ctx100k). Choices (betas, lambdas) on dev 0-999 only;
-select (dev 1000-2999) is read. Lexicons (data-ts/story001/lexicons.json: names, gendered pronouns, gender cues) are used
+select (dev 1000-2999) is read. Lexicons (data/ts/story001/lexicons.json: names, gendered pronouns, gender cues) are used
 ONLY to build diagnostics and evaluation masks, and to define the ORACLE features (labelled as oracles); no learned
 arm uses them.
 Part A  BIND-001: minimal pairs with the same words and different relationships, scored by the model's own next-word
@@ -47,7 +47,7 @@ e, DATA, V, D, states = (G[k] for k in ("e", "DATA", "V", "D", "states"))
 END, V1 = V, V + 1
 vocab = [w for w, _ in sorted(e.vocab.items(), key=lambda kv: kv[1])] if isinstance(e.vocab, dict) else list(e.vocab)
 IX = {w: i for i, w in enumerate(vocab)}
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 STOP = set(LEX["stopwords"]) | {w for w in vocab if not any(ch.isalpha() for ch in w)}
 is_stop = np.array([w in STOP for w in vocab] + [True])
 PF = [IX[w] for w in LEX["pronouns"]["female"] if w in IX]
@@ -74,10 +74,10 @@ def build_models():
     import hmm as hmmmod, qexp
     out = {}
     if CELL == "10k":
-        p, Wb, hm, nro, Wh = np.load("runs/explore/t10-BC-p.npy"), np.load("runs/explore/t10-BC-W.npy"), "data-ts/hmm-10000-50.npz", 10000, "runs/explore/ctx10k-H1@10-W.npy"
+        p, Wb, hm, nro, Wh = np.load("runs/explore/t10-BC-p.npy"), np.load("runs/explore/t10-BC-W.npy"), "data/ts/hmm-10000-50.npz", 10000, "runs/explore/ctx10k-H1@10-W.npy"
         bname = "K0"
     else:
-        p, Wb, hm, nro, Wh = np.load("runs/day100k/BCh-p.npy"), np.load("runs/day100k/BCh40-W.npy"), "data-ts/hmm-100000-50.npz", 15000, "runs/explore/ctx100k-H1@10-W.npy"
+        p, Wb, hm, nro, Wh = np.load("runs/day100k/BCh-p.npy"), np.load("runs/day100k/BCh40-W.npy"), "data/ts/hmm-100000-50.npz", 15000, "runs/explore/ctx100k-H1@10-W.npy"
         bname = "BCh40"
     H = hmmmod.HMM.load(hm, qexp.core.wid)
     L = np.log(np.maximum(H.A @ H.E, 1e-300))
@@ -245,7 +245,7 @@ def part_a():
 def trigger_pmi(stop_sources=False):
     import scipy.sparse as sp
     NTR = {"10k": 10000, "100k": 100000}[CELL]
-    ch = [tuple(map(int, l.split("\t")[:3])) for l in open("data-ts/story001/train-100000-chunks.tsv").read().splitlines() if not l.startswith("#")]
+    ch = [tuple(map(int, l.split("\t")[:3])) for l in open("data/ts/story001/train-100000-chunks.tsv").read().splitlines() if not l.startswith("#")]
     rows_h, cols_h, rows_c, cols_c, vals_c, lens = [], [], [], [], [], []
     si = 0
     for story, first, n in ch:
@@ -285,15 +285,15 @@ def part_b():
     PMI = trigger_pmi()
     STOPTRIG = os.environ.get("BIND_STOPTRIG") == "1"  # learned: earlier-sentence STOPWORDS (incl. pronouns) as trigger sources
     PMI2 = trigger_pmi(stop_sources=True) if STOPTRIG else None
-    meta = dict(np.load("data-ts/story001/select-tokens.npz"))
+    meta = dict(np.load("data/ts/story001/select-tokens.npz"))
 
     def story_tokens(split):
         if split == "sel":
             lines0, sents = 1000, e.sel
-            chunks = [tuple(map(int, l.split("\t")[:3])) for l in open("data-ts/story001/select-chunks.tsv").read().splitlines()[1:]]
+            chunks = [tuple(map(int, l.split("\t")[:3])) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
         else:
             lines0, sents = 0, e.fit
-            chunks = [tuple(map(int, l.split("\t"))) for l in open("data-ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
+            chunks = [tuple(map(int, l.split("\t"))) for l in open("data/ts/story001/prompts.tsv").read().splitlines() if not l.startswith("#")]
         off = np.cumsum([0] + [len(s) for s in sents])
         rows, labels = [], []
         for ci, (story, first, n) in enumerate(chunks):
@@ -332,7 +332,7 @@ def part_b():
     R = {k: story_tokens(k) for k in ("fit", "sel")}
     GK = ["mean"] if os.environ.get("BIND_STOPTRIG") == "1" and (not os.environ.get("BIND_CLASSES") or os.environ.get("BIND_GK2")) else ["mean", "max"]  # recency-weighted triggers (0.3, 0.6) lost to the mean on 10k dev (run log runs/bind/bind10k-B.log); dropped for time
     import hmm as hmmmod, qexp
-    Hh = hmmmod.HMM.load({"10k": "data-ts/hmm-10000-50.npz", "100k": "data-ts/hmm-100000-50.npz"}[CELL], qexp.core.wid)
+    Hh = hmmmod.HMM.load({"10k": "data/ts/hmm-10000-50.npz", "100k": "data/ts/hmm-100000-50.npz"}[CELL], qexp.core.wid)
     KH, VE = Hh.E.shape
     CLS = np.arange(V1) + KH  # each word its own class unless the HMM assigns it
     CLS[:min(VE, V1)] = np.argmax(Hh.E[:, :min(VE, V1)] * Hh.pi[:, None] if np.ndim(Hh.pi) == 1 else Hh.E[:, :min(VE, V1)], 0)

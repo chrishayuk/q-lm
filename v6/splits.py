@@ -1,6 +1,6 @@
 """Sealed evaluation splits (QLM-BLOCK-PARITY-001).
 
-confirm5(): the sealed confirm5 sentences, verified against data-ts-c5/SEALED.json (file hashes)
+confirm5(): the sealed confirm5 sentences, verified against data/ts-c5/SEALED.json (file hashes)
 and with the pre-registered exclusion applied (stories whose exact text appears in training or
 earlier validation). Returns (sentences, story ids). Call it only at the protocol's confirmation
 step. check_confirm5() verifies hashes and counts the admitted sentences from the story-id file
@@ -10,13 +10,13 @@ Prototype status: shared utility; sealed evaluation splits (confirm5); no qlm en
 import hashlib, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C5 = os.path.join(HERE, "..", "data-ts-c5")
+C5 = os.path.join(HERE, "..", "data/ts-c5")
 
 
 def _sealed():
     rec = json.load(open(os.path.join(C5, "SEALED.json")))
     for f, h in rec["files"].items():
-        p = os.path.join(HERE, "..", "data-ts", "vocab.txt") if f.startswith("vocab.txt") else os.path.join(C5, f)
+        p = os.path.join(HERE, "..", "data/ts", "vocab.txt") if f.startswith("vocab.txt") else os.path.join(C5, f)
         assert hashlib.sha256(open(p, "rb").read()).hexdigest() == h, f"{f} does not match its sealed hash"
     return rec
 

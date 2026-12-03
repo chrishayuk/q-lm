@@ -1,7 +1,7 @@
 """QLM-PERF-001: the transformer's cost per next-token distribution, measured
 the way `qlm prefix` measures the learned grammar's.
 
-    python3 transformer/bench.py data 10000 1     # data/transformer-10000-s1.pt
+    python3 transformer/bench.py data/base 10000 1     # data/base/transformer-10000-s1.pt
 
 The sentences are those `qlm prefix` reads: the first 200 development
 sentences and the first 100 deeper sentences with corpus words, every prefix

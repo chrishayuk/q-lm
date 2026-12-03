@@ -13,7 +13,7 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(R)
 SRC = {"S0": "runs/structure001/s0-100k.tok.npy", "S2": "runs/structure001/s2-100k.tok.npy",
        "F1": "runs/parity/fblock-F1-100k.tok.npy", "F3": "runs/parity/fblock-F3-100k-m2.tok.npy",
-       "TF": "data-ts/llama-L1-sel-100000-s1.tok.npy"}
+       "TF": "data/ts/llama-L1-sel-100000-s1.tok.npy"}
 EXPECT = {"S0": 3.9832, "S2": 3.9558}
 MIXES = [("S2", "F3"), ("S0", "F3"), ("S2", "F1"), ("S0", "S2"), ("F1", "F3"), ("S2", "TF")]
 log = open("docs/tables/structure001.log", "w")
@@ -36,9 +36,9 @@ for k, v in EXPECT.items():
 say("reproduction gate passed:", {k: round(bits[k].mean(), 5) for k in bits})
 
 # select-split groups (as BLOCK-PARITY-001 / qexp)
-dev = [l.split() for l in open("data-ts/dev.txt")]
-story = [int(x) for x in open("data-ts/dev.txt.story")]
-counts = collections.Counter(w for l in open("data-ts/train-100000.txt") for w in l.split())
+dev = [l.split() for l in open("data/ts/dev.txt")]
+story = [int(x) for x in open("data/ts/dev.txt.story")]
+counts = collections.Counter(w for l in open("data/ts/train-100000.txt") for w in l.split())
 rank = {w: i for i, (w, _) in enumerate(counts.most_common())}
 pos, freq, elig, ts = [], [], [], []
 for i in range(1000, 3000):

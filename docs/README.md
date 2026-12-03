@@ -16,6 +16,9 @@ scripts refer to them by path, and some are pinned by hash.
 | `docs/families/` | constructed word families | |
 | `runs/` (not in git, except launch scripts) | machine-local working output | copy what a result cites into `docs/` |
 
+Data: `data/` ([index](../data/README.md)). Records written before 3 December 2026 name the old
+folders: `data-<x>` is now `data/<x>`, and the original `data/` is `data/base/`.
+
 Code: `v2` to `v6` are the successive research versions (`v6` is current), `mid` is the compute and
 mid-training work, `transformer` holds the labelled neural comparators, `tools` holds utilities.
 

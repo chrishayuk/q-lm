@@ -19,7 +19,7 @@ import qexp  # noqa: E402
 
 e, DATA, V, D, EMB = (G[k] for k in ("e", "DATA", "V", "D", "EMB"))
 states = G["states"]
-H = hmmmod.HMM.load("data-ts/hmm-10000-50.npz", qexp.core.wid)
+H = hmmmod.HMM.load("data/ts/hmm-10000-50.npz", qexp.core.wid)
 L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)
 U_, S_, _ = np.linalg.svd(L, full_matrices=False)

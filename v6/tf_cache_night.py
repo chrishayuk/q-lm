@@ -6,8 +6,8 @@ Models (100k, seeds 1-3, one layer, MLP ablated): TF-ATT-1 / TF-ATT-4
       [START] before each sentence; the story-end class excluded from every probability, as the protocol does)
 Each model with and without the same 2-parameter cache (content / stopword boosts by log(1 + earlier-sentence count),
 fitted on the protocol's dev 0-999 chunks for that model). Evaluated on the protocol's select chunk tokens
-(data-ts/story001/select-tokens.npz). Parity: S without cache must reproduce the saved per-token select dumps
-(data-ts/llama*-sel-100000-s*.tok.npy) on these tokens. Paired story-bootstrap contrasts against Q-LM BCh40 with and
+(data/ts/story001/select-tokens.npz). Parity: S without cache must reproduce the saved per-token select dumps
+(data/ts/llama*-sel-100000-s*.tok.npy) on these tokens. Paired story-bootstrap contrasts against Q-LM BCh40 with and
 without the cache (runs/explore/cache-night-100k-BCh40.npy). Output: docs/tables/explore/tf-cache-night.json.
 Prototype status: comparator or judge (neural, evaluation only); story cache applied to the transformer references;
 no qlm engine use."""
@@ -24,11 +24,11 @@ import torch.nn.functional as F  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 
 dev = g.read(f"{g.DIR}/dev.txt")
-LEX = json.load(open("data-ts/story001/lexicons.json"))
+LEX = json.load(open("data/ts/story001/lexicons.json"))
 V0 = len(g.vocab)
 STOPW = set(LEX["stopwords"])
 is_stop = np.array([True, True, True] + [(w in STOPW) or not any(c.isalpha() for c in w) for w in g.vocab[3:]])
-meta = dict(np.load("data-ts/story001/select-tokens.npz"))
+meta = dict(np.load("data/ts/story001/select-tokens.npz"))
 
 
 def chunk_story(story, lines, lens, ends, max_len=256):  # v6/story001.py's rule
@@ -48,12 +48,12 @@ def chunk_story(story, lines, lens, ends, max_len=256):  # v6/story001.py's rule
     return out
 
 
-sid = [int(x) for x in open("data-ts/dev.txt.story")]
+sid = [int(x) for x in open("data/ts/dev.txt.story")]
 by = collections.OrderedDict()
 for i, s in enumerate(sid):
     by.setdefault(s, []).append(i)
 DEVCH = [c for s, ls in by.items() if ls[0] >= 0 and ls[-1] < 1000 for c in chunk_story(s, ls, [len(dev[i]) + 1 for i in ls], True)]
-SELCH = [list(map(int, l.split("\t"))) for l in open("data-ts/story001/select-chunks.tsv").read().splitlines()[1:]]
+SELCH = [list(map(int, l.split("\t"))) for l in open("data/ts/story001/select-chunks.tsv").read().splitlines()[1:]]
 
 
 def run_chunks(m, chunks, mode):
