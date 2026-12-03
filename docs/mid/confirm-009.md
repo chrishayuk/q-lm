@@ -44,3 +44,7 @@ Why (read after scoring; it changes no verdict):
 **Reading.** The development result holds on fresh examples for eight tasks. It does not hold for GCD at the frozen step cap,
 nor reliably for list maximum. Both are failures of the training examples or the caps to say enough about unseen cases,
 not a search that could not find a program. The tests are now used; they may not be reused as sealed.
+
+**Afterwards:** `mid/judge.py` executes programs under the engine's contract, for new experiments. On 50,000 random programs it agrees with
+`compute004.execute` wherever that answers (18,191), and differs only where that refuses a division. `compute004.execute` and this
+result are unchanged.

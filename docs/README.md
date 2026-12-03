@@ -169,6 +169,7 @@ mid-training work, `transformer` holds the labelled neural comparators, `tools` 
 - [MID-COMPUTE-011: what calls cost, and what remembering them saves (2026-12-03)](mid/compute-011.md)
 - [MID-CONFIRM-009: sealed confirmation of program acquisition (2026-12-03)](mid/confirm-009.md)
 - [Engine contracts: defects, qualification and historical assessment (2026-12-03)](mid/compute-engine-contracts-2026-12-03.md)
+- [MID-ADDRESS-001: selecting among acquired capabilities (protocol, DRAFT 2026-12-03)](mid/address-001-protocol.md)
 - [MID-MERGE-001: merging independently acquired capabilities (protocol, 2026-12-03)](mid/merge-001-protocol.md)
 - [MID-MERGE-001: results (2026-12-03)](mid/merge-001.md)
 - [Overnight mid-training report, 2026-12-03](mid/overnight-2026-12-03.md)
