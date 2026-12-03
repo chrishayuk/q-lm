@@ -38,6 +38,12 @@ Only confirm5 can turn these into blind statements.
 4. **The attention choice is made on dev only.** If an attention refit against H1+K4 is run before freezing:
    - the primary arm is chosen by dev 0-999 bits alone, between the BCh attention and the refit;
    - the choice and the dev numbers are written here before freezing.
+   - **Recorded 2026-12-03 (COOP-ATTN-001 at 100k):** the choice is between BCh + the converged 30k readout (dev
+     4.4653) and FR, the cooperative attention step plus readout refit (dev 4.4568). On dev 0-999 alone, the choice
+     is **FR** (`runs/explore/coop100k-FR-{p,W}.npy`). Before it can be Q1, it still needs:
+     - a native checkpoint, qualified as in prerequisite 2;
+     - a memory refit (prerequisite 3).
+     Both readout fits in FR are converged (grad max 9.2e-8).
 5. **The scoring script exists before confirm5 is opened.** `v6/compare001.py` is committed and run end to end on
    select. Its commit hash and sha256 are written here.
 6. **Provenance is frozen.** A manifest is written here before opening and is not changed afterwards. It records:
