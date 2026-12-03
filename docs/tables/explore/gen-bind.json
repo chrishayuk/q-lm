@@ -222,64 +222,6 @@
      "n_stories": 18
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": 0.039603960396039604,
-     "n_stories": 101
-    },
-    "name precision": {
-     "mean": 0.16114254282571114,
-     "n_stories": 101
-    },
-    "name intrusion": {
-     "mean": 0.215564738292011,
-     "n_stories": 121
-    },
-    "pronoun agreement": {
-     "mean": 0.518454081632653,
-     "n_stories": 95
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.4889807162534435,
-     "n_stories": 121
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.04201101928374655,
-     "n_stories": 121
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0,
-     "n_stories": 121
-    },
-    "distinct-2": {
-     "mean": 0.9896542721619666,
-     "n_stories": 121
-    },
-    "hits cap": {
-     "mean": 0.010330578512396695,
-     "n_stories": 121
-    },
-    "mean length": {
-     "mean": 12.255509641873276,
-     "n_stories": 121
-    },
-    "J1 bits per token": {
-     "mean": 6.10558590130604,
-     "n_stories": 121
-    },
-    "ST bits per token in story": {
-     "mean": 6.11416232425625,
-     "n_stories": 121
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.2890485564565814,
-     "n_stories": 121
-    },
-    "both names": {
-     "mean": 0.006944444444444444,
-     "n_stories": 18
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": 0.03836633663366336,
@@ -338,64 +280,6 @@
      "n_stories": 18
     }
    },
-   "cache@H1@3+K4@3": {
-    "name recall": {
-     "mean": 0.14686468646864687,
-     "n_stories": 101
-    },
-    "name precision": {
-     "mean": 0.31666572286840144,
-     "n_stories": 100
-    },
-    "name intrusion": {
-     "mean": 0.20730027548209365,
-     "n_stories": 121
-    },
-    "pronoun agreement": {
-     "mean": 0.5850816326530612,
-     "n_stories": 95
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.4004820936639118,
-     "n_stories": 121
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.06370523415977962,
-     "n_stories": 121
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0020661157024793385,
-     "n_stories": 121
-    },
-    "distinct-2": {
-     "mean": 0.958834845976165,
-     "n_stories": 121
-    },
-    "hits cap": {
-     "mean": 0.01308539944903581,
-     "n_stories": 121
-    },
-    "mean length": {
-     "mean": 10.980027548209367,
-     "n_stories": 121
-    },
-    "J1 bits per token": {
-     "mean": 6.177194906090344,
-     "n_stories": 121
-    },
-    "ST bits per token in story": {
-     "mean": 6.167442821014062,
-     "n_stories": 121
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.2855557876677644,
-     "n_stories": 121
-    },
-    "both names": {
-     "mean": 0.06944444444444445,
-     "n_stories": 18
-    }
-   },
    "signed@H1@3+K4@3": {
     "name recall": {
      "mean": 0.16996699669966994,
@@ -447,6 +331,122 @@
     },
     "ST coherence gain (alone - in story)": {
      "mean": 0.35386225894482815,
+     "n_stories": 121
+    },
+    "both names": {
+     "mean": 0.09027777777777778,
+     "n_stories": 18
+    }
+   },
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.1815181518151815,
+     "n_stories": 101
+    },
+    "name precision": {
+     "mean": 0.4064734993907554,
+     "n_stories": 101
+    },
+    "name intrusion": {
+     "mean": 0.18595041322314046,
+     "n_stories": 121
+    },
+    "pronoun agreement": {
+     "mean": 0.6141604010025062,
+     "n_stories": 95
+    },
+    "sentences with a gendered pronoun": {
+     "mean": 0.3774104683195592,
+     "n_stories": 121
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.08126721763085398,
+     "n_stories": 121
+    },
+    "copies an earlier sentence": {
+     "mean": 0.002754820936639118,
+     "n_stories": 121
+    },
+    "distinct-2": {
+     "mean": 0.9548447788623766,
+     "n_stories": 121
+    },
+    "hits cap": {
+     "mean": 0.01790633608815427,
+     "n_stories": 121
+    },
+    "mean length": {
+     "mean": 11.39944903581267,
+     "n_stories": 121
+    },
+    "J1 bits per token": {
+     "mean": 6.229470397139708,
+     "n_stories": 121
+    },
+    "ST bits per token in story": {
+     "mean": 6.146311955953193,
+     "n_stories": 121
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.3430526326870332,
+     "n_stories": 121
+    },
+    "both names": {
+     "mean": 0.13194444444444445,
+     "n_stories": 18
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.1707920792079208,
+     "n_stories": 101
+    },
+    "name precision": {
+     "mean": 0.379424670945328,
+     "n_stories": 101
+    },
+    "name intrusion": {
+     "mean": 0.18560606060606058,
+     "n_stories": 121
+    },
+    "pronoun agreement": {
+     "mean": 0.653797619047619,
+     "n_stories": 95
+    },
+    "sentences with a gendered pronoun": {
+     "mean": 0.3787878787878788,
+     "n_stories": 121
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.04820936639118457,
+     "n_stories": 121
+    },
+    "copies an earlier sentence": {
+     "mean": 0.0010330578512396695,
+     "n_stories": 121
+    },
+    "distinct-2": {
+     "mean": 0.9641558665557466,
+     "n_stories": 121
+    },
+    "hits cap": {
+     "mean": 0.006198347107438016,
+     "n_stories": 121
+    },
+    "mean length": {
+     "mean": 10.80957300275482,
+     "n_stories": 121
+    },
+    "J1 bits per token": {
+     "mean": 6.1708677433314225,
+     "n_stories": 121
+    },
+    "ST bits per token in story": {
+     "mean": 6.1179944145913785,
+     "n_stories": 121
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.34092809401009877,
      "n_stories": 121
     },
     "both names": {
@@ -850,60 +850,6 @@
      "n_stories": 83
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": 0.03614457831325301,
-     "n_stories": 83
-    },
-    "name precision": {
-     "mean": 0.14001482118952,
-     "n_stories": 83
-    },
-    "name intrusion": {
-     "mean": 0.21536144578313254,
-     "n_stories": 83
-    },
-    "pronoun agreement": {
-     "mean": 0.5289564375533763,
-     "n_stories": 77
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.4944779116465862,
-     "n_stories": 83
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.039156626506024084,
-     "n_stories": 83
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0,
-     "n_stories": 83
-    },
-    "distinct-2": {
-     "mean": 0.9904702620317614,
-     "n_stories": 83
-    },
-    "hits cap": {
-     "mean": 0.007530120481927711,
-     "n_stories": 83
-    },
-    "mean length": {
-     "mean": 12.328815261044177,
-     "n_stories": 83
-    },
-    "J1 bits per token": {
-     "mean": 6.119994677217178,
-     "n_stories": 83
-    },
-    "ST bits per token in story": {
-     "mean": 6.133921998430471,
-     "n_stories": 83
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.273487545584116,
-     "n_stories": 83
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": 0.03614457831325301,
@@ -958,60 +904,6 @@
      "n_stories": 83
     }
    },
-   "cache@H1@3+K4@3": {
-    "name recall": {
-     "mean": 0.12299196787148595,
-     "n_stories": 83
-    },
-    "name precision": {
-     "mean": 0.2860035679090557,
-     "n_stories": 82
-    },
-    "name intrusion": {
-     "mean": 0.19979919678714853,
-     "n_stories": 83
-    },
-    "pronoun agreement": {
-     "mean": 0.6043310657596371,
-     "n_stories": 77
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.4111445783132529,
-     "n_stories": 83
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.0642570281124498,
-     "n_stories": 83
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0025100401606425703,
-     "n_stories": 83
-    },
-    "distinct-2": {
-     "mean": 0.9567559542354552,
-     "n_stories": 83
-    },
-    "hits cap": {
-     "mean": 0.017068273092369475,
-     "n_stories": 83
-    },
-    "mean length": {
-     "mean": 11.079317269076304,
-     "n_stories": 83
-    },
-    "J1 bits per token": {
-     "mean": 6.240802248114881,
-     "n_stories": 83
-    },
-    "ST bits per token in story": {
-     "mean": 6.2583881781538215,
-     "n_stories": 83
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.24715517776628315,
-     "n_stories": 83
-    }
-   },
    "signed@H1@3+K4@3": {
     "name recall": {
      "mean": 0.14759036144578314,
@@ -1063,6 +955,114 @@
     },
     "ST coherence gain (alone - in story)": {
      "mean": 0.3112472350756404,
+     "n_stories": 83
+    }
+   },
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.15411646586345382,
+     "n_stories": 83
+    },
+    "name precision": {
+     "mean": 0.36511969336840255,
+     "n_stories": 83
+    },
+    "name intrusion": {
+     "mean": 0.1792168674698795,
+     "n_stories": 83
+    },
+    "pronoun agreement": {
+     "mean": 0.6107297464440322,
+     "n_stories": 77
+    },
+    "sentences with a gendered pronoun": {
+     "mean": 0.393574297188755,
+     "n_stories": 83
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.08534136546184738,
+     "n_stories": 83
+    },
+    "copies an earlier sentence": {
+     "mean": 0.002008032128514056,
+     "n_stories": 83
+    },
+    "distinct-2": {
+     "mean": 0.9519307864006631,
+     "n_stories": 83
+    },
+    "hits cap": {
+     "mean": 0.02108433734939759,
+     "n_stories": 83
+    },
+    "mean length": {
+     "mean": 11.541666666666666,
+     "n_stories": 83
+    },
+    "J1 bits per token": {
+     "mean": 6.288337194470945,
+     "n_stories": 83
+    },
+    "ST bits per token in story": {
+     "mean": 6.203901904286533,
+     "n_stories": 83
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.30108436932599997,
+     "n_stories": 83
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.14156626506024095,
+     "n_stories": 83
+    },
+    "name precision": {
+     "mean": 0.32995800941386916,
+     "n_stories": 83
+    },
+    "name intrusion": {
+     "mean": 0.18524096385542163,
+     "n_stories": 83
+    },
+    "pronoun agreement": {
+     "mean": 0.6613721397649969,
+     "n_stories": 77
+    },
+    "sentences with a gendered pronoun": {
+     "mean": 0.3790160642570281,
+     "n_stories": 83
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.05672690763052209,
+     "n_stories": 83
+    },
+    "copies an earlier sentence": {
+     "mean": 0.001004016064257028,
+     "n_stories": 83
+    },
+    "distinct-2": {
+     "mean": 0.9615937641791342,
+     "n_stories": 83
+    },
+    "hits cap": {
+     "mean": 0.008032128514056224,
+     "n_stories": 83
+    },
+    "mean length": {
+     "mean": 11.027610441767068,
+     "n_stories": 83
+    },
+    "J1 bits per token": {
+     "mean": 6.223874494967276,
+     "n_stories": 83
+    },
+    "ST bits per token in story": {
+     "mean": 6.187369413918689,
+     "n_stories": 83
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.3091245568020924,
      "n_stories": 83
     }
    },
@@ -1458,64 +1458,6 @@
      "n_stories": 18
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": 0.05555555555555555,
-     "n_stories": 18
-    },
-    "name precision": {
-     "mean": 0.2585648148148148,
-     "n_stories": 18
-    },
-    "name intrusion": {
-     "mean": 0.17361111111111108,
-     "n_stories": 18
-    },
-    "pronoun agreement": {
-     "mean": 0.5868129960317461,
-     "n_stories": 8
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.46064814814814814,
-     "n_stories": 18
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.046296296296296294,
-     "n_stories": 18
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0,
-     "n_stories": 18
-    },
-    "distinct-2": {
-     "mean": 0.9886755694719636,
-     "n_stories": 18
-    },
-    "hits cap": {
-     "mean": 0.016203703703703706,
-     "n_stories": 18
-    },
-    "mean length": {
-     "mean": 11.756944444444443,
-     "n_stories": 18
-    },
-    "J1 bits per token": {
-     "mean": 6.089033890200113,
-     "n_stories": 18
-    },
-    "ST bits per token in story": {
-     "mean": 6.0588780669393865,
-     "n_stories": 18
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.3334971784364451,
-     "n_stories": 18
-    },
-    "both names": {
-     "mean": 0.006944444444444444,
-     "n_stories": 18
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": 0.048611111111111105,
@@ -1574,64 +1516,6 @@
      "n_stories": 18
     }
    },
-   "cache@H1@3+K4@3": {
-    "name recall": {
-     "mean": 0.2569444444444444,
-     "n_stories": 18
-    },
-    "name precision": {
-     "mean": 0.45634887323875417,
-     "n_stories": 18
-    },
-    "name intrusion": {
-     "mean": 0.19907407407407407,
-     "n_stories": 18
-    },
-    "pronoun agreement": {
-     "mean": 0.5136904761904761,
-     "n_stories": 8
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.3263888888888889,
-     "n_stories": 18
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.08564814814814815,
-     "n_stories": 18
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0023148148148148147,
-     "n_stories": 18
-    },
-    "distinct-2": {
-     "mean": 0.9492208003427147,
-     "n_stories": 18
-    },
-    "hits cap": {
-     "mean": 0.006944444444444444,
-     "n_stories": 18
-    },
-    "mean length": {
-     "mean": 10.75925925925926,
-     "n_stories": 18
-    },
-    "J1 bits per token": {
-     "mean": 6.228047760115414,
-     "n_stories": 18
-    },
-    "ST bits per token in story": {
-     "mean": 6.079999350068928,
-     "n_stories": 18
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.43137058553049507,
-     "n_stories": 18
-    },
-    "both names": {
-     "mean": 0.06944444444444445,
-     "n_stories": 18
-    }
-   },
    "signed@H1@3+K4@3": {
     "name recall": {
      "mean": 0.2731481481481481,
@@ -1683,6 +1567,122 @@
     },
     "ST coherence gain (alone - in story)": {
      "mean": 0.562476903532047,
+     "n_stories": 18
+    },
+    "both names": {
+     "mean": 0.09027777777777778,
+     "n_stories": 18
+    }
+   },
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.30787037037037035,
+     "n_stories": 18
+    },
+    "name precision": {
+     "mean": 0.5971604938271605,
+     "n_stories": 18
+    },
+    "name intrusion": {
+     "mean": 0.15046296296296297,
+     "n_stories": 18
+    },
+    "pronoun agreement": {
+     "mean": 0.6055059523809524,
+     "n_stories": 8
+    },
+    "sentences with a gendered pronoun": {
+     "mean": 0.27083333333333326,
+     "n_stories": 18
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.08333333333333331,
+     "n_stories": 18
+    },
+    "copies an earlier sentence": {
+     "mean": 0.009259259259259259,
+     "n_stories": 18
+    },
+    "distinct-2": {
+     "mean": 0.9436614022518222,
+     "n_stories": 18
+    },
+    "hits cap": {
+     "mean": 0.013888888888888888,
+     "n_stories": 18
+    },
+    "mean length": {
+     "mean": 10.719907407407408,
+     "n_stories": 18
+    },
+    "J1 bits per token": {
+     "mean": 6.153828049139387,
+     "n_stories": 18
+    },
+    "ST bits per token in story": {
+     "mean": 6.004763241602397,
+     "n_stories": 18
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.5286308802404827,
+     "n_stories": 18
+    },
+    "both names": {
+     "mean": 0.13194444444444445,
+     "n_stories": 18
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.3055555555555555,
+     "n_stories": 18
+    },
+    "name precision": {
+     "mean": 0.6075209435626101,
+     "n_stories": 18
+    },
+    "name intrusion": {
+     "mean": 0.1412037037037037,
+     "n_stories": 18
+    },
+    "pronoun agreement": {
+     "mean": 0.6054315476190476,
+     "n_stories": 8
+    },
+    "sentences with a gendered pronoun": {
+     "mean": 0.32870370370370366,
+     "n_stories": 18
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.032407407407407406,
+     "n_stories": 18
+    },
+    "copies an earlier sentence": {
+     "mean": 0.0023148148148148147,
+     "n_stories": 18
+    },
+    "distinct-2": {
+     "mean": 0.9610239556259847,
+     "n_stories": 18
+    },
+    "hits cap": {
+     "mean": 0.0023148148148148147,
+     "n_stories": 18
+    },
+    "mean length": {
+     "mean": 10.00462962962963,
+     "n_stories": 18
+    },
+    "J1 bits per token": {
+     "mean": 6.144179684473721,
+     "n_stories": 18
+    },
+    "ST bits per token in story": {
+     "mean": 5.955387226299978,
+     "n_stories": 18
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.5253340383612576,
      "n_stories": 18
     },
     "both names": {
@@ -2155,120 +2155,6 @@
      "n_stories": 18
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": -0.09900990099009901,
-     "ci95": [
-      -0.14027433993399338,
-      -0.06104579207920805
-     ],
-     "n_stories": 101
-    },
-    "name precision": {
-     "mean": -0.15766354875283448,
-     "ci95": [
-      -0.22479785289115645,
-      -0.09352738095238099
-     ],
-     "n_stories": 100
-    },
-    "name intrusion": {
-     "mean": 0.022038567493112945,
-     "ci95": [
-      0.0017217630853994439,
-      0.04235537190082644
-     ],
-     "n_stories": 121
-    },
-    "pronoun agreement": {
-     "mean": -0.02056889246926841,
-     "ci95": [
-      -0.057566727085571055,
-      0.016458718597087956
-     ],
-     "n_stories": 95
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.081267217630854,
-     "ci95": [
-      0.058195592286501376,
-      0.10502754820936637
-     ],
-     "n_stories": 121
-    },
-    "repeated bigram in sentence": {
-     "mean": -0.02892561983471074,
-     "ci95": [
-      -0.05337465564738292,
-      -0.007231404958677686
-     ],
-     "n_stories": 121
-    },
-    "copies an earlier sentence": {
-     "mean": -0.0017217630853994489,
-     "ci95": [
-      -0.0034435261707988977,
-      -0.00034435261707988976
-     ],
-     "n_stories": 121
-    },
-    "distinct-2": {
-     "mean": 0.034313867460050856,
-     "ci95": [
-      0.01946204562861856,
-      0.052843536526733806
-     ],
-     "n_stories": 121
-    },
-    "hits cap": {
-     "mean": -0.005853994490358126,
-     "ci95": [
-      -0.01859504132231405,
-      0.004476584022038568
-     ],
-     "n_stories": 121
-    },
-    "mean length": {
-     "mean": 0.9566115702479338,
-     "ci95": [
-      0.43767217630853994,
-      1.4404700413223135
-     ],
-     "n_stories": 121
-    },
-    "J1 bits per token": {
-     "mean": -0.2736900165163318,
-     "ci95": [
-      -0.4408960427985409,
-      -0.1267317505092704
-     ],
-     "n_stories": 121
-    },
-    "ST bits per token in story": {
-     "mean": -0.158826550467945,
-     "ci95": [
-      -0.3150388428471891,
-      -0.022233659220568424
-     ],
-     "n_stories": 121
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": -0.001784333308334438,
-     "ci95": [
-      -0.04242859437163194,
-      0.03796838314166944
-     ],
-     "n_stories": 121
-    },
-    "both names": {
-     "mean": -0.0763888888888889,
-     "ci95": [
-      -0.1527777777777778,
-      -0.027777777777777776
-     ],
-     "n_stories": 18
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": -0.10024752475247523,
@@ -2383,120 +2269,6 @@
      "n_stories": 18
     }
    },
-   "cache@H1@3+K4@3": {
-    "name recall": {
-     "mean": 0.00825082508250825,
-     "ci95": [
-      -0.005775577557755775,
-      0.022277227722772273
-     ],
-     "n_stories": 101
-    },
-    "name precision": {
-     "mean": -0.002323222709829847,
-     "ci95": [
-      -0.0445281240857357,
-      0.039129126434081785
-     ],
-     "n_stories": 100
-    },
-    "name intrusion": {
-     "mean": 0.013774104683195591,
-     "ci95": [
-      -0.003443526170798898,
-      0.03168044077134986
-     ],
-     "n_stories": 121
-    },
-    "pronoun agreement": {
-     "mean": 0.046058658551139754,
-     "ci95": [
-      -0.0005797320682659061,
-      0.09296785975355053
-     ],
-     "n_stories": 95
-    },
-    "sentences with a gendered pronoun": {
-     "mean": -0.007231404958677689,
-     "ci95": [
-      -0.02479338842975207,
-      0.01033057851239669
-     ],
-     "n_stories": 121
-    },
-    "repeated bigram in sentence": {
-     "mean": -0.007231404958677685,
-     "ci95": [
-      -0.01928374655647383,
-      0.004820936639118455
-     ],
-     "n_stories": 121
-    },
-    "copies an earlier sentence": {
-     "mean": 0.00034435261707988987,
-     "ci95": [
-      -0.002066115702479339,
-      0.0037878787878787876
-     ],
-     "n_stories": 121
-    },
-    "distinct-2": {
-     "mean": 0.0034944412742492774,
-     "ci95": [
-      -0.0032387512341129185,
-      0.009964142946332022
-     ],
-     "n_stories": 121
-    },
-    "hits cap": {
-     "mean": -0.0030991735537190084,
-     "ci95": [
-      -0.009641873278236913,
-      0.003099173553719008
-     ],
-     "n_stories": 121
-    },
-    "mean length": {
-     "mean": -0.31887052341597816,
-     "ci95": [
-      -0.6780303030303033,
-      0.03271349862258942
-     ],
-     "n_stories": 121
-    },
-    "J1 bits per token": {
-     "mean": -0.2020810117320281,
-     "ci95": [
-      -0.2781633012172731,
-      -0.13019710831183526
-     ],
-     "n_stories": 121
-    },
-    "ST bits per token in story": {
-     "mean": -0.10554605371013134,
-     "ci95": [
-      -0.1710089838919159,
-      -0.04232056430489293
-     ],
-     "n_stories": 121
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": -0.005277102097151504,
-     "ci95": [
-      -0.03950473062741621,
-      0.027832804453549218
-     ],
-     "n_stories": 121
-    },
-    "both names": {
-     "mean": -0.013888888888888888,
-     "ci95": [
-      -0.0763888888888889,
-      0.041666666666666664
-     ],
-     "n_stories": 18
-    }
-   },
    "signed@H1@3+K4@3": {
     "name recall": {
      "mean": 0.03135313531353135,
@@ -2607,6 +2379,234 @@
      "ci95": [
       -0.034722222222222224,
       0.05555555555555555
+     ],
+     "n_stories": 18
+    }
+   },
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.04290429042904291,
+     "ci95": [
+      0.025165016501650168,
+      0.05981848184818482
+     ],
+     "n_stories": 101
+    },
+    "name precision": {
+     "mean": 0.08654928880643166,
+     "ci95": [
+      0.038116205228303446,
+      0.13316336129148632
+     ],
+     "n_stories": 100
+    },
+    "name intrusion": {
+     "mean": -0.007575757575757576,
+     "ci95": [
+      -0.024449035812672174,
+      0.008953168044077137
+     ],
+     "n_stories": 121
+    },
+    "pronoun agreement": {
+     "mean": 0.0751374269005848,
+     "ci95": [
+      0.03442845655806183,
+      0.11634812552213868
+     ],
+     "n_stories": 95
+    },
+    "sentences with a gendered pronoun": {
+     "mean": -0.0303030303030303,
+     "ci95": [
+      -0.04889807162534435,
+      -0.011707988980716252
+     ],
+     "n_stories": 121
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.010330578512396695,
+     "ci95": [
+      -0.005509641873278233,
+      0.025482093663911843
+     ],
+     "n_stories": 121
+    },
+    "copies an earlier sentence": {
+     "mean": 0.0010330578512396695,
+     "ci95": [
+      -0.0006887052341597795,
+      0.002754820936639119
+     ],
+     "n_stories": 121
+    },
+    "distinct-2": {
+     "mean": -0.000495625839538965,
+     "ci95": [
+      -0.01058686814405809,
+      0.011488800069434247
+     ],
+     "n_stories": 121
+    },
+    "hits cap": {
+     "mean": 0.0017217630853994495,
+     "ci95": [
+      -0.008264462809917354,
+      0.011363636363636364
+     ],
+     "n_stories": 121
+    },
+    "mean length": {
+     "mean": 0.10055096418732777,
+     "ci95": [
+      -0.30682679063360885,
+      0.49418044077134926
+     ],
+     "n_stories": 121
+    },
+    "J1 bits per token": {
+     "mean": -0.149805520682663,
+     "ci95": [
+      -0.2423871529720511,
+      -0.0598369475634945
+     ],
+     "n_stories": 121
+    },
+    "ST bits per token in story": {
+     "mean": -0.12667691877100037,
+     "ci95": [
+      -0.20841915643370765,
+      -0.0480913510032382
+     ],
+     "n_stories": 121
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.052219742922117215,
+     "ci95": [
+      0.012476801874607368,
+      0.09009792487132359
+     ],
+     "n_stories": 121
+    },
+    "both names": {
+     "mean": 0.04861111111111111,
+     "ci95": [
+      0.0,
+      0.09722222222222222
+     ],
+     "n_stories": 18
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.03217821782178218,
+     "ci95": [
+      0.014026402640264024,
+      0.05075288778877875
+     ],
+     "n_stories": 101
+    },
+    "name precision": {
+     "mean": 0.061729972076549934,
+     "ci95": [
+      0.019340864104413685,
+      0.10482295864837163
+     ],
+     "n_stories": 100
+    },
+    "name intrusion": {
+     "mean": -0.007920110192837466,
+     "ci95": [
+      -0.025137741046831953,
+      0.008953168044077132
+     ],
+     "n_stories": 121
+    },
+    "pronoun agreement": {
+     "mean": 0.11477464494569757,
+     "ci95": [
+      0.07205944026733502,
+      0.16076129908103592
+     ],
+     "n_stories": 95
+    },
+    "sentences with a gendered pronoun": {
+     "mean": -0.028925619834710745,
+     "ci95": [
+      -0.049931129476584034,
+      -0.00792011019283747
+     ],
+     "n_stories": 121
+    },
+    "repeated bigram in sentence": {
+     "mean": -0.022727272727272728,
+     "ci95": [
+      -0.0371900826446281,
+      -0.008953168044077135
+     ],
+     "n_stories": 121
+    },
+    "copies an earlier sentence": {
+     "mean": -0.0006887052341597795,
+     "ci95": [
+      -0.0024104683195592283,
+      0.0010330578512396695
+     ],
+     "n_stories": 121
+    },
+    "distinct-2": {
+     "mean": 0.008815461853831015,
+     "ci95": [
+      0.00012786335637370844,
+      0.018960574435802173
+     ],
+     "n_stories": 121
+    },
+    "hits cap": {
+     "mean": -0.009986225895316803,
+     "ci95": [
+      -0.019972451790633606,
+      -0.001721763085399449
+     ],
+     "n_stories": 121
+    },
+    "mean length": {
+     "mean": -0.48932506887052335,
+     "ci95": [
+      -0.8942923553719009,
+      -0.10088670798898083
+     ],
+     "n_stories": 121
+    },
+    "J1 bits per token": {
+     "mean": -0.2084081744909504,
+     "ci95": [
+      -0.2996699520905527,
+      -0.12076529432970642
+     ],
+     "n_stories": 121
+    },
+    "ST bits per token in story": {
+     "mean": -0.1549944601328149,
+     "ci95": [
+      -0.2421653173224932,
+      -0.07138706603259318
+     ],
+     "n_stories": 121
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.05009520424518293,
+     "ci95": [
+      0.007492431353191752,
+      0.09200730488940889
+     ],
+     "n_stories": 121
+    },
+    "both names": {
+     "mean": 0.006944444444444444,
+     "ci95": [
+      -0.027777777777777776,
+      0.041666666666666664
      ],
      "n_stories": 18
     }
@@ -3175,116 +3175,6 @@
      "n_stories": 0
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": -0.08082329317269075,
-     "ci95": [
-      -0.12500000000000003,
-      -0.041666666666666664
-     ],
-     "n_stories": 83
-    },
-    "name precision": {
-     "mean": -0.14500200486698742,
-     "ci95": [
-      -0.21895827284165698,
-      -0.07393613288811461
-     ],
-     "n_stories": 82
-    },
-    "name intrusion": {
-     "mean": 0.03012048192771084,
-     "ci95": [
-      0.005020080321285137,
-      0.05572289156626506
-     ],
-     "n_stories": 83
-    },
-    "pronoun agreement": {
-     "mean": -0.015621871042789401,
-     "ci95": [
-      -0.055846798432576485,
-      0.025884664336513825
-     ],
-     "n_stories": 77
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.07429718875502007,
-     "ci95": [
-      0.045682730923694764,
-      0.10391566265060238
-     ],
-     "n_stories": 83
-    },
-    "repeated bigram in sentence": {
-     "mean": -0.0356425702811245,
-     "ci95": [
-      -0.06927710843373494,
-      -0.0075301204819277125
-     ],
-     "n_stories": 83
-    },
-    "copies an earlier sentence": {
-     "mean": -0.0015060240963855422,
-     "ci95": [
-      -0.003514056224899598,
-      0.0
-     ],
-     "n_stories": 83
-    },
-    "distinct-2": {
-     "mean": 0.03876907905953493,
-     "ci95": [
-      0.01933081635619161,
-      0.065283249886984
-     ],
-     "n_stories": 83
-    },
-    "hits cap": {
-     "mean": -0.01255020080321285,
-     "ci95": [
-      -0.031124497991967873,
-      0.0015060240963855418
-     ],
-     "n_stories": 83
-    },
-    "mean length": {
-     "mean": 0.8885542168674697,
-     "ci95": [
-      0.17717118473895574,
-      1.5171059236947788
-     ],
-     "n_stories": 83
-    },
-    "J1 bits per token": {
-     "mean": -0.3131841354112181,
-     "ci95": [
-      -0.5252707363696869,
-      -0.13156103239659825
-     ],
-     "n_stories": 83
-    },
-    "ST bits per token in story": {
-     "mean": -0.19505863553906536,
-     "ci95": [
-      -0.3853578184625791,
-      -0.032192884404540406
-     ],
-     "n_stories": 83
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.017152319345872732,
-     "ci95": [
-      -0.032957814108224265,
-      0.06850021348817278
-     ],
-     "n_stories": 83
-    },
-    "both names": {
-     "mean": null,
-     "n_stories": 0
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": -0.08082329317269075,
@@ -3395,116 +3285,6 @@
      "n_stories": 0
     }
    },
-   "cache@H1@3+K4@3": {
-    "name recall": {
-     "mean": 0.006024096385542166,
-     "ci95": [
-      -0.009036144578313254,
-      0.020582329317269075
-     ],
-     "n_stories": 83
-    },
-    "name precision": {
-     "mean": 0.001021404311909541,
-     "ci95": [
-      -0.04822564809367945,
-      0.04960830256899504
-     ],
-     "n_stories": 82
-    },
-    "name intrusion": {
-     "mean": 0.014558232931726905,
-     "ci95": [
-      -0.006036646586345376,
-      0.0356425702811245
-     ],
-     "n_stories": 83
-    },
-    "pronoun agreement": {
-     "mean": 0.05975275716347144,
-     "ci95": [
-      0.008393916847041846,
-      0.11230276940321579
-     ],
-     "n_stories": 77
-    },
-    "sentences with a gendered pronoun": {
-     "mean": -0.009036144578313265,
-     "ci95": [
-      -0.031124497991967873,
-      0.012550200803212841
-     ],
-     "n_stories": 83
-    },
-    "repeated bigram in sentence": {
-     "mean": -0.010542168674698794,
-     "ci95": [
-      -0.025602409638554213,
-      0.0035140562248996
-     ],
-     "n_stories": 83
-    },
-    "copies an earlier sentence": {
-     "mean": 0.0010040160642570282,
-     "ci95": [
-      -0.002008032128514056,
-      0.006024096385542169
-     ],
-     "n_stories": 83
-    },
-    "distinct-2": {
-     "mean": 0.0050547712632288844,
-     "ci95": [
-      -0.0034485699280914443,
-      0.013603670139936989
-     ],
-     "n_stories": 83
-    },
-    "hits cap": {
-     "mean": -0.003012048192771085,
-     "ci95": [
-      -0.01255020080321285,
-      0.006024096385542167
-     ],
-     "n_stories": 83
-    },
-    "mean length": {
-     "mean": -0.3609437751004018,
-     "ci95": [
-      -0.8514181726907634,
-      0.10190763052208816
-     ],
-     "n_stories": 83
-    },
-    "J1 bits per token": {
-     "mean": -0.19237656451351537,
-     "ci95": [
-      -0.2866398906719827,
-      -0.0989768916907913
-     ],
-     "n_stories": 83
-    },
-    "ST bits per token in story": {
-     "mean": -0.07059245581571519,
-     "ci95": [
-      -0.1538772479649833,
-      0.012756473842667778
-     ],
-     "n_stories": 83
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": -0.009180048471960064,
-     "ci95": [
-      -0.05144835500946956,
-      0.032345628812491777
-     ],
-     "n_stories": 83
-    },
-    "both names": {
-     "mean": null,
-     "n_stories": 0
-    }
-   },
    "signed@H1@3+K4@3": {
     "name recall": {
      "mean": 0.030622489959839357,
@@ -3607,6 +3387,226 @@
      "ci95": [
       0.006194079876103916,
       0.10253275345203389
+     ],
+     "n_stories": 83
+    },
+    "both names": {
+     "mean": null,
+     "n_stories": 0
+    }
+   },
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.03714859437751004,
+     "ci95": [
+      0.018072289156626505,
+      0.05572289156626507
+     ],
+     "n_stories": 83
+    },
+    "name precision": {
+     "mean": 0.0784926479830661,
+     "ci95": [
+      0.023670727622164895,
+      0.13368067732451447
+     ],
+     "n_stories": 82
+    },
+    "name intrusion": {
+     "mean": -0.006024096385542167,
+     "ci95": [
+      -0.026104417670682722,
+      0.014056224899598391
+     ],
+     "n_stories": 83
+    },
+    "pronoun agreement": {
+     "mean": 0.06615143784786644,
+     "ci95": [
+      0.021383625798804377,
+      0.1118051046176046
+     ],
+     "n_stories": 77
+    },
+    "sentences with a gendered pronoun": {
+     "mean": -0.026606425702811243,
+     "ci95": [
+      -0.0497113453815261,
+      -0.003514056224899605
+     ],
+     "n_stories": 83
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.010542168674698794,
+     "ci95": [
+      -0.011044176706827306,
+      0.029618473895582326
+     ],
+     "n_stories": 83
+    },
+    "copies an earlier sentence": {
+     "mean": 0.000502008032128514,
+     "ci95": [
+      -0.0015060240963855422,
+      0.003012048192771084
+     ],
+     "n_stories": 83
+    },
+    "distinct-2": {
+     "mean": 0.00022960342843653182,
+     "ci95": [
+      -0.013672861152500198,
+      0.018100177597732532
+     ],
+     "n_stories": 83
+    },
+    "hits cap": {
+     "mean": 0.0010040160642570278,
+     "ci95": [
+      -0.014056224899598391,
+      0.01455823293172691
+     ],
+     "n_stories": 83
+    },
+    "mean length": {
+     "mean": 0.10140562248995984,
+     "ci95": [
+      -0.4538152610441764,
+      0.61144578313253
+     ],
+     "n_stories": 83
+    },
+    "J1 bits per token": {
+     "mean": -0.1448416181574493,
+     "ci95": [
+      -0.26899715084527964,
+      -0.025648655502668354
+     ],
+     "n_stories": 83
+    },
+    "ST bits per token in story": {
+     "mean": -0.12507872968300382,
+     "ci95": [
+      -0.22858816086101774,
+      -0.021749154303336293
+     ],
+     "n_stories": 83
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.04474914308775675,
+     "ci95": [
+      -0.0030400563380451684,
+      0.09326241476580138
+     ],
+     "n_stories": 83
+    },
+    "both names": {
+     "mean": null,
+     "n_stories": 0
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.024598393574297186,
+     "ci95": [
+      0.004518072289156626,
+      0.04568273092369478
+     ],
+     "n_stories": 83
+    },
+    "name precision": {
+     "mean": 0.04595094349250183,
+     "ci95": [
+      -0.00299656335576593,
+      0.0949231287107269
+     ],
+     "n_stories": 82
+    },
+    "name intrusion": {
+     "mean": -1.6720226274475249e-18,
+     "ci95": [
+      -0.02108433734939759,
+      0.02108433734939759
+     ],
+     "n_stories": 83
+    },
+    "pronoun agreement": {
+     "mean": 0.11679383116883119,
+     "ci95": [
+      0.06851863984230055,
+      0.1686413948155019
+     ],
+     "n_stories": 77
+    },
+    "sentences with a gendered pronoun": {
+     "mean": -0.04116465863453815,
+     "ci95": [
+      -0.06576305220883535,
+      -0.015562248995983942
+     ],
+     "n_stories": 83
+    },
+    "repeated bigram in sentence": {
+     "mean": -0.018072289156626505,
+     "ci95": [
+      -0.03714859437751004,
+      -0.0005020080321285133
+     ],
+     "n_stories": 83
+    },
+    "copies an earlier sentence": {
+     "mean": -0.000502008032128514,
+     "ci95": [
+      -0.0025100401606425703,
+      0.001004016064257028
+     ],
+     "n_stories": 83
+    },
+    "distinct-2": {
+     "mean": 0.009892581206907792,
+     "ci95": [
+      -0.0008949684243286645,
+      0.02368004087875697
+     ],
+     "n_stories": 83
+    },
+    "hits cap": {
+     "mean": -0.012048192771084336,
+     "ci95": [
+      -0.026606425702811243,
+      -0.0005020080321285142
+     ],
+     "n_stories": 83
+    },
+    "mean length": {
+     "mean": -0.4126506024096386,
+     "ci95": [
+      -0.9196912650602412,
+      0.08284387550200806
+     ],
+     "n_stories": 83
+    },
+    "J1 bits per token": {
+     "mean": -0.20930431766111818,
+     "ci95": [
+      -0.31851965513528624,
+      -0.10120514840709122
+     ],
+     "n_stories": 83
+    },
+    "ST bits per token in story": {
+     "mean": -0.14161122005084703,
+     "ci95": [
+      -0.2406956254287519,
+      -0.043622170418815984
+     ],
+     "n_stories": 83
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.05278933056384919,
+     "ci95": [
+      0.001538051500368362,
+      0.10301335231745827
      ],
      "n_stories": 83
     },
@@ -4175,120 +4175,6 @@
      "n_stories": 18
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": -0.18287037037037035,
-     "ci95": [
-      -0.3055555555555555,
-      -0.08333333333333333
-     ],
-     "n_stories": 18
-    },
-    "name precision": {
-     "mean": -0.21534391534391537,
-     "ci95": [
-      -0.37851686507936505,
-      -0.06118248456790134
-     ],
-     "n_stories": 18
-    },
-    "name intrusion": {
-     "mean": -0.009259259259259267,
-     "ci95": [
-      -0.06481481481481481,
-      0.04398148148148148
-     ],
-     "n_stories": 18
-    },
-    "pronoun agreement": {
-     "mean": -0.011748511904761907,
-     "ci95": [
-      -0.10394729662698414,
-      0.08444940476190477
-     ],
-     "n_stories": 8
-    },
-    "sentences with a gendered pronoun": {
-     "mean": 0.1273148148148148,
-     "ci95": [
-      0.0648148148148148,
-      0.1898148148148148
-     ],
-     "n_stories": 18
-    },
-    "repeated bigram in sentence": {
-     "mean": -0.03472222222222222,
-     "ci95": [
-      -0.0925925925925926,
-      0.011574074074074073
-     ],
-     "n_stories": 18
-    },
-    "copies an earlier sentence": {
-     "mean": -0.004629629629629629,
-     "ci95": [
-      -0.011574074074074073,
-      0.0
-     ],
-     "n_stories": 18
-    },
-    "distinct-2": {
-     "mean": 0.041658720970364244,
-     "ci95": [
-      0.009141849431342487,
-      0.088732873309105
-     ],
-     "n_stories": 18
-    },
-    "hits cap": {
-     "mean": 0.0046296296296296285,
-     "ci95": [
-      -0.011574074074074077,
-      0.020833333333333332
-     ],
-     "n_stories": 18
-    },
-    "mean length": {
-     "mean": 0.7685185185185184,
-     "ci95": [
-      0.00920138888888852,
-      1.5000578703703695
-     ],
-     "n_stories": 18
-    },
-    "J1 bits per token": {
-     "mean": -0.3359298781822675,
-     "ci95": [
-      -0.8525187305087363,
-      0.04781040502848339
-     ],
-     "n_stories": 18
-    },
-    "ST bits per token in story": {
-     "mean": -0.170770531058059,
-     "ci95": [
-      -0.7254994655520547,
-      0.236929403447215
-     ],
-     "n_stories": 18
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": -0.053111271523955256,
-     "ci95": [
-      -0.14273460178466896,
-      0.044777610453735774
-     ],
-     "n_stories": 18
-    },
-    "both names": {
-     "mean": -0.0763888888888889,
-     "ci95": [
-      -0.1527777777777778,
-      -0.027777777777777776
-     ],
-     "n_stories": 18
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": -0.18981481481481477,
@@ -4403,120 +4289,6 @@
      "n_stories": 18
     }
    },
-   "cache@H1@3+K4@3": {
-    "name recall": {
-     "mean": 0.018518518518518517,
-     "ci95": [
-      -0.016203703703703696,
-      0.05555555555555555
-     ],
-     "n_stories": 18
-    },
-    "name precision": {
-     "mean": -0.017559856919975952,
-     "ci95": [
-      -0.09162160060783571,
-      0.05401575249045487
-     ],
-     "n_stories": 18
-    },
-    "name intrusion": {
-     "mean": 0.016203703703703706,
-     "ci95": [
-      -0.020833333333333322,
-      0.05324074074074074
-     ],
-     "n_stories": 18
-    },
-    "pronoun agreement": {
-     "mean": -0.08487103174603175,
-     "ci95": [
-      -0.20486111111111108,
-      0.029613095238095202
-     ],
-     "n_stories": 8
-    },
-    "sentences with a gendered pronoun": {
-     "mean": -0.006944444444444438,
-     "ci95": [
-      -0.046296296296296294,
-      0.027777777777777776
-     ],
-     "n_stories": 18
-    },
-    "repeated bigram in sentence": {
-     "mean": 0.0046296296296296285,
-     "ci95": [
-      -0.034722222222222224,
-      0.04166666666666666
-     ],
-     "n_stories": 18
-    },
-    "copies an earlier sentence": {
-     "mean": -0.0023148148148148147,
-     "ci95": [
-      -0.011574074074074073,
-      0.004629629629629629
-     ],
-     "n_stories": 18
-    },
-    "distinct-2": {
-     "mean": 0.0022039518411154247,
-     "ci95": [
-      -0.015559222448470394,
-      0.020445449974019016
-     ],
-     "n_stories": 18
-    },
-    "hits cap": {
-     "mean": -0.004629629629629629,
-     "ci95": [
-      -0.011574074074074073,
-      0.0
-     ],
-     "n_stories": 18
-    },
-    "mean length": {
-     "mean": -0.2291666666666669,
-     "ci95": [
-      -0.8009259259259263,
-      0.3518518518518518
-     ],
-     "n_stories": 18
-    },
-    "J1 bits per token": {
-     "mean": -0.19691600826696623,
-     "ci95": [
-      -0.36500548393859983,
-      -0.04274528701923751
-     ],
-     "n_stories": 18
-    },
-    "ST bits per token in story": {
-     "mean": -0.14964924792851722,
-     "ci95": [
-      -0.2517987285100468,
-      -0.05748068241652002
-     ],
-     "n_stories": 18
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": 0.04476213557009464,
-     "ci95": [
-      -0.0420091272723607,
-      0.12600533293802316
-     ],
-     "n_stories": 18
-    },
-    "both names": {
-     "mean": -0.013888888888888888,
-     "ci95": [
-      -0.0763888888888889,
-      0.041666666666666664
-     ],
-     "n_stories": 18
-    }
-   },
    "signed@H1@3+K4@3": {
     "name recall": {
      "mean": 0.034722222222222224,
@@ -4627,6 +4399,234 @@
      "ci95": [
       -0.034722222222222224,
       0.05555555555555555
+     ],
+     "n_stories": 18
+    }
+   },
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.06944444444444445,
+     "ci95": [
+      0.027777777777777776,
+      0.10879629629629628
+     ],
+     "n_stories": 18
+    },
+    "name precision": {
+     "mean": 0.12325176366843034,
+     "ci95": [
+      0.019055390211640204,
+      0.2232378472222222
+     ],
+     "n_stories": 18
+    },
+    "name intrusion": {
+     "mean": -0.03240740740740741,
+     "ci95": [
+      -0.07175925925925924,
+      0.006944444444444438
+     ],
+     "n_stories": 18
+    },
+    "pronoun agreement": {
+     "mean": 0.006944444444444444,
+     "ci95": [
+      -0.10272817460317457,
+      0.12946428571428567
+     ],
+     "n_stories": 8
+    },
+    "sentences with a gendered pronoun": {
+     "mean": -0.0625,
+     "ci95": [
+      -0.10416666666666666,
+      -0.020833333333333343
+     ],
+     "n_stories": 18
+    },
+    "repeated bigram in sentence": {
+     "mean": 0.0023148148148148164,
+     "ci95": [
+      -0.03009259259259259,
+      0.034722222222222224
+     ],
+     "n_stories": 18
+    },
+    "copies an earlier sentence": {
+     "mean": 0.004629629629629629,
+     "ci95": [
+      0.0,
+      0.011574074074074073
+     ],
+     "n_stories": 18
+    },
+    "distinct-2": {
+     "mean": -0.0033554462497771397,
+     "ci95": [
+      -0.01889356354160765,
+      0.01433293455379706
+     ],
+     "n_stories": 18
+    },
+    "hits cap": {
+     "mean": 0.0023148148148148147,
+     "ci95": [
+      -0.004629629629629629,
+      0.009259259259259259
+     ],
+     "n_stories": 18
+    },
+    "mean length": {
+     "mean": -0.2685185185185184,
+     "ci95": [
+      -1.0278356481481483,
+      0.4259259259259258
+     ],
+     "n_stories": 18
+    },
+    "J1 bits per token": {
+     "mean": -0.2711357192429956,
+     "ci95": [
+      -0.45103463166068736,
+      -0.09405634888400144
+     ],
+     "n_stories": 18
+    },
+    "ST bits per token in story": {
+     "mean": -0.22488535639504892,
+     "ci95": [
+      -0.41911509327796026,
+      -0.045725941905614395
+     ],
+     "n_stories": 18
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.14202243028008238,
+     "ci95": [
+      0.057679029730110486,
+      0.2358429691745835
+     ],
+     "n_stories": 18
+    },
+    "both names": {
+     "mean": 0.04861111111111111,
+     "ci95": [
+      0.0,
+      0.09722222222222222
+     ],
+     "n_stories": 18
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
+    "name recall": {
+     "mean": 0.06712962962962962,
+     "ci95": [
+      0.027777777777777773,
+      0.10879629629629628
+     ],
+     "n_stories": 18
+    },
+    "name precision": {
+     "mean": 0.13361221340388005,
+     "ci95": [
+      0.061039930555555545,
+      0.20653673390652555
+     ],
+     "n_stories": 18
+    },
+    "name intrusion": {
+     "mean": -0.04166666666666667,
+     "ci95": [
+      -0.08333333333333331,
+      -0.0023148148148148173
+     ],
+     "n_stories": 18
+    },
+    "pronoun agreement": {
+     "mean": 0.006870039682539696,
+     "ci95": [
+      -0.08110119047619048,
+      0.09748325892857124
+     ],
+     "n_stories": 8
+    },
+    "sentences with a gendered pronoun": {
+     "mean": -0.0046296296296296285,
+     "ci95": [
+      -0.0625,
+      0.048611111111111105
+     ],
+     "n_stories": 18
+    },
+    "repeated bigram in sentence": {
+     "mean": -0.04861111111111111,
+     "ci95": [
+      -0.08564814814814814,
+      -0.016203703703703706
+     ],
+     "n_stories": 18
+    },
+    "copies an earlier sentence": {
+     "mean": -0.0023148148148148147,
+     "ci95": [
+      -0.011574074074074073,
+      0.004629629629629629
+     ],
+     "n_stories": 18
+    },
+    "distinct-2": {
+     "mean": 0.014007107124385378,
+     "ci95": [
+      -0.010983547018558202,
+      0.0464631220706303
+     ],
+     "n_stories": 18
+    },
+    "hits cap": {
+     "mean": -0.009259259259259259,
+     "ci95": [
+      -0.02546296296296296,
+      0.0023148148148148147
+     ],
+     "n_stories": 18
+    },
+    "mean length": {
+     "mean": -0.9837962962962961,
+     "ci95": [
+      -1.7847222222222214,
+      -0.23142361111111123
+     ],
+     "n_stories": 18
+    },
+    "J1 bits per token": {
+     "mean": -0.2807840839086599,
+     "ci95": [
+      -0.5565626798144979,
+      -0.028067694815526078
+     ],
+     "n_stories": 18
+    },
+    "ST bits per token in story": {
+     "mean": -0.2742613716974689,
+     "ci95": [
+      -0.5383591784373541,
+      -0.028808622858280706
+     ],
+     "n_stories": 18
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": 0.13872558840085716,
+     "ci95": [
+      0.02392976982044394,
+      0.2567678612156951
+     ],
+     "n_stories": 18
+    },
+    "both names": {
+     "mean": 0.006944444444444444,
+     "ci95": [
+      -0.027777777777777776,
+      0.041666666666666664
      ],
      "n_stories": 18
     }
@@ -5091,64 +5091,6 @@
      "n_stories": 0
     }
    },
-   "none@H1@3": {
-    "name recall": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "name precision": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "name intrusion": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "pronoun agreement": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "sentences with a gendered pronoun": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "repeated bigram in sentence": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "copies an earlier sentence": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "distinct-2": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "hits cap": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "mean length": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "J1 bits per token": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "ST bits per token in story": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "ST coherence gain (alone - in story)": {
-     "mean": null,
-     "n_stories": 0
-    },
-    "both names": {
-     "mean": null,
-     "n_stories": 0
-    }
-   },
    "none@H1@3+K4@3": {
     "name recall": {
      "mean": null,
@@ -5207,7 +5149,7 @@
      "n_stories": 0
     }
    },
-   "cache@H1@3+K4@3": {
+   "signed@H1@3+K4@3": {
     "name recall": {
      "mean": null,
      "n_stories": 0
@@ -5265,7 +5207,65 @@
      "n_stories": 0
     }
    },
-   "signed@H1@3+K4@3": {
+   "signed-refit@H1@3+K4@3": {
+    "name recall": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "name precision": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "name intrusion": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "pronoun agreement": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "sentences with a gendered pronoun": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "repeated bigram in sentence": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "copies an earlier sentence": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "distinct-2": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "hits cap": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "mean length": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "J1 bits per token": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "ST bits per token in story": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "ST coherence gain (alone - in story)": {
+     "mean": null,
+     "n_stories": 0
+    },
+    "both names": {
+     "mean": null,
+     "n_stories": 0
+    }
+   },
+   "signed-inpen@H1@3+K4@3": {
     "name recall": {
      "mean": null,
      "n_stories": 0
