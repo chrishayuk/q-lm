@@ -6,7 +6,7 @@ script builds the same examples as MID-COMPUTE-004 (same generators, seeds, init
 pool and step bound T = 4*size + 6), calls the engine, and scores the returned program on the
 same extrapolation tests with the Python reference executor (compute004.execute).
 
-    QLM_SYNTH=~/chris-source/qlm-compute/target/release/qlm-synth \
+    QLM_SYNTH=~/chris-source/qlm/target/release/qlm-synth \
         python3 mid/compute009.py OUT.json [task ...]
 Environment: C009_SEEDS (default 0), C009_KMAX (4), C009_BUDGET (expansions per query, 2e9),
 C009_SECS (wall-clock limit per task, 900), C009_ORDER (halt_first | reuse_first).
@@ -17,7 +17,7 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import compute004 as C  # noqa: E402
 
 ORDER = os.environ.get("C009_ORDER", "halt_first")   # the search prior: halt_first or reuse_first
-BIN = os.path.expanduser(os.environ.get("QLM_SYNTH", "~/chris-source/qlm-compute/target/release/qlm-synth"))
+BIN = os.path.expanduser(os.environ.get("QLM_SYNTH", "~/chris-source/qlm/target/release/qlm-synth"))
 
 
 def ex_json(ex):
