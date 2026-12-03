@@ -53,6 +53,8 @@ A+B among irrelevant linear capabilities; successes over the 4 task and seed pai
   succeeded. All 29 successes were exact (60/60), and none was found and wrong.
 - **What stops it:** all 23 failures are `out_of_budget` with two nodes, the size of every solution: the 10-billion-step limit of one
   query. Search never got to the end of the two-node space, so nothing was ruled out.
+  Checked per query: all 23 were re-run unchanged (`mid/merge001_perquery.py`, `scaling-queries.json`); totals identical, and every
+  out-of-budget query (two, three and four nodes) ended at exactly 10^10 steps, after 6 to 21 of its 30 million choices.
 - **Cost with the useful operations first:** choices grow 9-fold (`far`, seed 0) from size 2 to 32, and steps 55-fold
   (0.17 to 9.2 billion); how the steps divide between operations was not measured. Peak memory stays at 19–20 MB.
 - **Limits:** two seeds, one kind of irrelevant capability (two numbers, no memory), chosen so as not to help. So capability

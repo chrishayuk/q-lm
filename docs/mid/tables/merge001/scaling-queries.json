@@ -1,0 +1,1680 @@
+[
+{
+"task": "far",
+"seed": 0,
+"arm": "size 8 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 6,
+"steps": 72
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 2904,
+"steps": 3159064
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 8106,
+"steps": 7894711
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 9002,
+"steps": 7925810
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 13295,
+"steps": 15323894
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 5901671,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 117584,
+"steps": 149091781
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 117564,
+"steps": 149097058
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 3686080,
+"steps": 4176501186
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 9617119,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 1063305,
+"steps": 1367821645
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 8331085,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 8 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 15,
+"steps": 336
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 4726,
+"steps": 5093622
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 5053,
+"steps": 4827266
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6154,
+"steps": 8170005
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6155,
+"steps": 8170033
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5218676,
+"steps": 4681158480
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 9292581,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 735465,
+"steps": 860667441
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 756221,
+"steps": 911487573
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 8856889,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 6072969,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 8 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 15,
+"steps": 336
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 2207,
+"steps": 1290147
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 5053,
+"steps": 4827266
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3017,
+"steps": 2804925
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3018,
+"steps": 2804938
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5219492,
+"steps": 4679587815
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 9658300,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 735465,
+"steps": 860667441
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 760984,
+"steps": 912514748
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 8857902,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 6136877,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 8 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 6,
+"steps": 72
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 2904,
+"steps": 3159064
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 8106,
+"steps": 7894711
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 9002,
+"steps": 7925810
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 10558,
+"steps": 9937816
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6549665,
+"steps": 9865227689
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6542861,
+"steps": 9862823710
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6434359,
+"steps": 9702728924
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6415399,
+"steps": 9679776426
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 6811728,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 9779582,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7939363,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 16 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 15,
+"steps": 336
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 8870,
+"steps": 7161178
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 9029,
+"steps": 6859479
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12394,
+"steps": 13680557
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12395,
+"steps": 13680599
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 9525212,
+"steps": 7218633218
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 13031257,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 1371444,
+"steps": 1312986513
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 1430776,
+"steps": 1458688868
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 10059434,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7172500,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 16 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 6,
+"steps": 72
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 5336,
+"steps": 4442977
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 15946,
+"steps": 13036266
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 16842,
+"steps": 13067391
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 26171,
+"steps": 23781562
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 9042106,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 238588,
+"steps": 241986532
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 238535,
+"steps": 241946829
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 6784985,
+"steps": 5997445079
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11369847,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 2384425,
+"steps": 2730157099
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 10824896,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 32 first",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 15,
+"steps": 336
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 1546,
+"steps": 186457
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 17584,
+"steps": 13318887
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1987,
+"steps": 315464
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1988,
+"steps": 315492
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 13835961,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2637576,
+"steps": 2452263372
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2533719,
+"steps": 2375446173
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 10087069,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7095213,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 32 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 15,
+"steps": 336
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 11421,
+"steps": 9325897
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 17584,
+"steps": 13318887
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 16548,
+"steps": 19006102
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 24998,
+"steps": 26756442
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 13834841,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2637576,
+"steps": 2452263372
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2637673,
+"steps": 2553812391
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 10087286,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7089232,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 32 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 6,
+"steps": 72
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 10249,
+"steps": 8434833
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 30229,
+"steps": 24193227
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 31125,
+"steps": 24224411
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 50631,
+"steps": 45699821
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 13254657,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 454768,
+"steps": 443716422
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 454688,
+"steps": 443627467
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11804066,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 4519412,
+"steps": 4973559854
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 4389588,
+"steps": 4836943314
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 9029226,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 32 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 15,
+"steps": 336
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 14516,
+"steps": 13430509
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 17584,
+"steps": 13318887
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 20264,
+"steps": 26214488
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 20265,
+"steps": 26214544
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 13834689,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2637576,
+"steps": 2452263372
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2611514,
+"steps": 2533482436
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 10065493,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7010352,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 32 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 6,
+"steps": 72
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 10249,
+"steps": 8434833
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 30229,
+"steps": 24193227
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 31125,
+"steps": 24224411
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 46798,
+"steps": 45174339
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 13737158,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 408964,
+"steps": 432907136
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 408888,
+"steps": 432863934
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11495680,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 4232626,
+"steps": 4896956600
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 4104226,
+"steps": 4760366864
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 9024357,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 8 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 7927,
+"steps": 4487269
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3373,
+"steps": 1437991
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 4743,
+"steps": 3120037
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 122498,
+"steps": 53885607
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 11110619,
+"steps": 4772518529
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 21475115,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 16660008,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 14808970,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 8 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 357,
+"steps": 10720
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 5234,
+"steps": 2879672
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 26036,
+"steps": 15210556
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 32998,
+"steps": 21783792
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 32991,
+"steps": 21783621
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 46315,
+"steps": 31204987
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 572106,
+"steps": 304918885
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3825445,
+"steps": 2078289924
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3800309,
+"steps": 2059484532
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 14772172,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 12392661,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 2081703,
+"steps": 2591658104
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 8301795,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 16 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 357,
+"steps": 10720
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 8888,
+"steps": 5863955
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 45900,
+"steps": 31055996
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 59136,
+"steps": 44515835
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 59113,
+"steps": 44513229
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 83376,
+"steps": 63445418
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 989058,
+"steps": 614992884
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6702302,
+"steps": 4152689102
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6657449,
+"steps": 4114352334
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 15385756,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 10702798,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 3494343,
+"steps": 4962133100
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7261923,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 16 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 13301,
+"steps": 9066780
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3373,
+"steps": 1437991
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 4743,
+"steps": 3120037
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 201553,
+"steps": 109876980
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 18458331,
+"steps": 9565731566
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 19667989,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 15462669,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 9190863,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 16 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 357,
+"steps": 10720
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 8888,
+"steps": 5863955
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 45900,
+"steps": 31055996
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 52635,
+"steps": 37643215
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 52628,
+"steps": 37642817
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 72137,
+"steps": 53905051
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 982480,
+"steps": 608272592
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6687856,
+"steps": 4145297363
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 6643035,
+"steps": 4106996676
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 10747879,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 10703917,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 3040817,
+"steps": 4240684650
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 7248378,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 16 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 13301,
+"steps": 9066780
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1249,
+"steps": 1219923
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2975,
+"steps": 4414561
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 203748,
+"steps": 110171758
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 18460025,
+"steps": 9565932998
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 18259651,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11848553,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 9154198,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 32 first",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 25446,
+"steps": 16066614
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 4635,
+"steps": 1948986
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5963,
+"steps": 3548733
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 332745,
+"steps": 167427499
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 19978768,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 6677642,
+"steps": 4283933624
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 17569631,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 10792739,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 32 first",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 357,
+"steps": 10720
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 16806,
+"steps": 10799035
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 86619,
+"steps": 59612479
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 88019,
+"steps": 60135120
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 88020,
+"steps": 60135368
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 116701,
+"steps": 82211104
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1843541,
+"steps": 1096396331
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12689268,
+"steps": 7801743710
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12603267,
+"steps": 7737072047
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 16430725,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11252886,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 4676577,
+"steps": 5454157974
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 8534708,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 32 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 25446,
+"steps": 16066614
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3373,
+"steps": 1437991
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 4743,
+"steps": 3120037
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 383355,
+"steps": 190876126
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 19974674,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 6677642,
+"steps": 4283933624
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 17562950,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 10807278,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 32 last",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 357,
+"steps": 10720
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 16806,
+"steps": 10799035
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 86619,
+"steps": 59612479
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 112792,
+"steps": 82239587
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 112737,
+"steps": 82233156
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 159240,
+"steps": 114310164
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1872351,
+"steps": 1124209668
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12752166,
+"steps": 7831714280
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12665893,
+"steps": 7766697545
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 16423379,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11248595,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 6553076,
+"steps": 7669786290
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 8437027,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 32 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 25446,
+"steps": 16066614
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5447,
+"steps": 4183240
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 7160,
+"steps": 7419355
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 377324,
+"steps": 182770970
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 19991493,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 6677642,
+"steps": 4283933624
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 17550072,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 10807438,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 32 mixed",
+"same": true,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 357,
+"steps": 10720
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 16806,
+"steps": 10799035
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 86619,
+"steps": 59612479
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 94224,
+"steps": 66151997
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 94211,
+"steps": 66150679
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 127277,
+"steps": 91188366
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1851359,
+"steps": 1104171901
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12705598,
+"steps": 7810368675
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 12619517,
+"steps": 7745690253
+},
+{
+"nodes": 2,
+"status": "out_of_budget",
+"expansions": 16415768,
+"steps": 10000000000
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 11254329,
+"steps": 10000000000
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 5159897,
+"steps": 6000363012
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 9308142,
+"steps": 10000000000
+}
+]
+}
+]
