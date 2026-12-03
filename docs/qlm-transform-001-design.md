@@ -1,6 +1,6 @@
 # QLM-TRANSFORM-001: contextual transformation after the read (DESIGN DRAFT)
 
-**Status: DESIGN DRAFT (2026-12-03), amended after the advisor's review the same evening (see "Amendments").** Stage 0
+**Status: DESIGN (2026-12-03), amended after the advisor's review the same evening (see "Amendments"). Stage 1 (10k) is approved and registered: `docs/qlm-transform-001-stage1-protocol.md`. M4 is dropped from the active queue (stage 0, section 4; negative result kept).** Stage 0
 diagnostics are approved and run (`docs/results/transform-001-stage0.md`). No model has been fitted, and nothing here is
 registered. Each stage's protocol is
 registered before that stage runs. The 10k screens are cheap and stay within the standing rules. Any 100k workload
