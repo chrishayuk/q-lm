@@ -1,6 +1,8 @@
 # QLM-TRANSFORM-001: contextual transformation after the read (DESIGN DRAFT)
 
-**Status: DESIGN DRAFT (2026-12-03).** No arm has been run, and nothing here is registered. Each stage's protocol is
+**Status: DESIGN DRAFT (2026-12-03), amended after the advisor's review the same evening (see "Amendments").** Stage 0
+diagnostics are approved and run (`docs/results/transform-001-stage0.md`). No model has been fitted, and nothing here is
+registered. Each stage's protocol is
 registered before that stage runs. The 10k screens are cheap and stay within the standing rules. Any 100k workload
 needs the user's explicit approval. confirm5 stays sealed.
 
@@ -128,6 +130,38 @@ Prediction and generation have diverged before (the 30k readout gained 0.08 bits
    - the stage-2 winner on the FR checkpoint, with the same controls;
    - a native engine port only after a positive 100k result. `qlm-block`'s stage pipeline already has a transform
      slot: `memory.rs` (the F2/F3 memory).
+
+## Amendments (2026-12-03, after the advisor's review; these govern where they differ from the text above)
+
+1. **Order.** M1 (state-keyed memory) first, on F3's record. M2 (sparse conjunctions) second, as a distinct
+   mechanism for deriving new evidence from combinations. Stage 0's measured headroom may reorder these; any reordering
+   is reported with its numbers.
+2. **M3 accounting.** For each conditional-readout arm, report its parameter count, storage, the penalty and the
+   effective capacity (the number of class-specific rows that move by more than the tying tolerance). The CC control
+   (hashed classes, matched sizes) has the same parameter count.
+3. **M4 controls.** H1 = hP and M4 = hAP are both linear maps of the same posterior h, so [H1; M4] W = h(PW1 + APW2).
+   M4 is compared with: wider-H1 (the SVD components P drops), the full posterior h, and a forecast through a shuffled
+   transition matrix. Only a gain beyond wider-H1 and full-h can be read as anticipation rather than recovery of
+   information lost in the projection.
+4. **With and without attention, separately.** Every mechanism is also measured on the attention-free state [e; H1]
+   (as F2 was against F3). The transformer's FFN is worth 1.076 bits without attention and 0.50 / 0.22 after one /
+   four heads: different responsibilities, reported separately, never added.
+5. **Causal controls.** Every control is a function of the current word and earlier words only. Permutations are
+   among positions sharing a causal group (same current word, same HMM state), never conditioned on the target.
+6. **Diagnostics are held-out.** Headroom is measured as held-out predictive cross-entropy with smoothing and backoff
+   (cross-fitted on two halves of dev 0-999). It is not described as an upper bound; empirical conditional entropy is
+   not used as one.
+7. **Generation acceptance criteria are registered before fitting**, in the stage-1 protocol: paired comparisons
+   (common random numbers) against C0 and the arm's CC on J1 bits, pronoun agreement, name recall, repeated bigrams
+   and ST coherence gain, with story-bootstrap intervals over prompts, and a stated direction for "improves",
+   "unchanged" and "worse".
+8. **Blinded samples.** Each stage writes human-readable sentence and story samples from C0 and each arm, with the arm
+   labels replaced by random codes kept in a separate key file.
+9. **Cost.** Each arm reports training wall time, added parameter count, storage and inference cost per token, not
+   only the number of added input columns.
+
+Direction is unchanged: one block, one attention channel; attention optimisation is not reopened unless a
+transformation result gives a specific reason.
 
 ## Exclusions (AGENTS.md)
 
