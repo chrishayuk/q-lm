@@ -14,3 +14,34 @@ programs, on fresh examples and unseen tests.
 - **Expected weak spots, stated in advance:** list maximum (seed 1 over-fitted in development), GCD (one development seed
   missed a test by its step budget).
 - **Not independent of development:** the same tasks and test sizes; only the draws are new.
+
+## Result (scored once, 2026-12-03, after all 50 acquisitions ended)
+
+Tests hash checked. Data `tables/confirm009/acquired.json`. **8 of 10 tasks pass; list maximum and GCD fail.**
+
+| task | seeds exact (of 5) | verdict |
+|---|---|---|
+| expr, inc_sum, double_diff, mul_by_add, fact, pow, sum, hop | 5 each | pass |
+| max | 2 (others 21/40, the same program) | **fail** |
+| gcd | 0 (77/80, 0/80, 77/80, 77/80, not found) | **fail** |
+
+Why (read after scoring; it changes no verdict):
+
+- **max:** the three failing programs stop without an answer on 19 of 40 tests: they reach a comparison case no training
+  example showed. The case is the loaded value equal to the current maximum. On all 90 of their training and validation
+  examples they are right. Development's weak spot, confirmed.
+- **gcd seeds 10, 12, 13:** no wrong answers; on 3 of 80 tests they need more steps than the frozen test cap. Right on all 80
+  with 10^6 steps.
+- **gcd seed 11: the engine and the Python judge disagree.** The program takes `MOD` of negative numbers. The engine defines
+  `MOD` as Euclidean, in its fast and exact executors; the Python reference (`mid/compute004.py`) refuses a negative dividend,
+  so it rejects the program even on most of its own training examples (12 of 60 right). Scored 0/80, as frozen. With the
+  engine's definition it would score 77/80 within the cap and 80/80 with 10^6 steps: still not exact. This is a mismatch of
+  contracts between the two, previously unseen because earlier acquired programs agreed on the tested inputs. It is **not fixed**
+  here; only tasks with `MOD` or `QUOT` can be affected (M3, COMPUTE-010 and the other tasks here use neither, gcd and any with
+  `MOD`/`QUOT` aside).
+- **gcd seed 14:** 22 queries, each of which found a program, with a round limit of 20: not found for lack of rounds, not of
+  search budget.
+
+**Reading.** The development result holds on fresh examples for eight tasks. It does not hold for GCD at the frozen step cap,
+nor reliably for list maximum. Both are failures of the training examples or the caps to say enough about unseen cases,
+not a search that could not find a program. The tests are now used; they may not be reused as sealed.

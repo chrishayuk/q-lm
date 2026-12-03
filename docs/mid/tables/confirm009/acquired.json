@@ -1,0 +1,6010 @@
+{
+"engine_sha256": "69f2c3b22378b42666b7bf6c80f33b5392fb26f0a1e8803292e9d7d4dc94dafd",
+"rows": [
+{
+"task": "expr",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 1.704503875,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 234,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1194,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 335,
+"nodes": 2,
+"status": "found",
+"steps": 1649,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 84858,
+"nodes": 2,
+"status": "exhausted",
+"steps": 409131,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 17174,
+"nodes": 3,
+"status": "found",
+"steps": 56516,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 87324,
+"nodes": 3,
+"status": "found",
+"steps": 279364,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 872138,
+"nodes": 3,
+"status": "found",
+"steps": 2673165,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1122709,
+"nodes": 3,
+"status": "found",
+"steps": 3500954,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 1122435,
+"nodes": 3,
+"status": "found",
+"steps": 3543053,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"ADD",
+2,
+0,
+2,
+0,
+1,
+[
+null,
+0,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+3,
+3,
+3
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "expr",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 1.862820583,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 8,
+"nodes": 1,
+"status": "found",
+"steps": 33,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 242,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1341,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 42,
+"nodes": 2,
+"status": "found",
+"steps": 172,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 98516,
+"nodes": 2,
+"status": "exhausted",
+"steps": 473157,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 28987,
+"nodes": 3,
+"status": "found",
+"steps": 100242,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1642323,
+"nodes": 3,
+"status": "found",
+"steps": 6154436,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1771350,
+"nodes": 3,
+"status": "found",
+"steps": 6808386,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+3,
+3,
+3
+]
+],
+[
+"ADD",
+2,
+0,
+2,
+0,
+1,
+[
+null,
+0,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "expr",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 2.88462725,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 247,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1188,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 400,
+"nodes": 2,
+"status": "found",
+"steps": 1846,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 114550,
+"nodes": 2,
+"status": "exhausted",
+"steps": 519996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 15025,
+"nodes": 3,
+"status": "found",
+"steps": 45293,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1573517,
+"nodes": 3,
+"status": "found",
+"steps": 4720534,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1287594,
+"nodes": 3,
+"status": "found",
+"steps": 4109920,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1180219,
+"nodes": 3,
+"status": "found",
+"steps": 4300096,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 1595931,
+"nodes": 3,
+"status": "found",
+"steps": 5920703,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"ADD",
+2,
+0,
+2,
+0,
+1,
+[
+null,
+0,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+3,
+3,
+3
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "expr",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 3.185569708,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 239,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1189,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 1828,
+"nodes": 2,
+"status": "found",
+"steps": 8233,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 102549,
+"nodes": 2,
+"status": "exhausted",
+"steps": 468522,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 42824,
+"nodes": 3,
+"status": "found",
+"steps": 131526,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 308946,
+"nodes": 3,
+"status": "found",
+"steps": 1014311,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1782199,
+"nodes": 3,
+"status": "found",
+"steps": 5351553,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1959979,
+"nodes": 3,
+"status": "found",
+"steps": 6056428,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2077839,
+"nodes": 3,
+"status": "found",
+"steps": 6581096,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"ADD",
+2,
+0,
+2,
+0,
+1,
+[
+null,
+0,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+3,
+3,
+3
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "inc_sum",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 0.001414292,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 15,
+"nodes": 1,
+"status": "found",
+"steps": 55,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 204,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1102,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 654,
+"nodes": 2,
+"status": "found",
+"steps": 3077,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 696,
+"nodes": 2,
+"status": "found",
+"steps": 3329,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "inc_sum",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 0.00220975,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 15,
+"nodes": 1,
+"status": "found",
+"steps": 55,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 204,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1104,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 1098,
+"nodes": 2,
+"status": "found",
+"steps": 5181,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 654,
+"nodes": 2,
+"status": "found",
+"steps": 3083,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 708,
+"nodes": 2,
+"status": "found",
+"steps": 3403,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "inc_sum",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 0.001369959,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 14,
+"nodes": 1,
+"status": "found",
+"steps": 55,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 201,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1103,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 677,
+"nodes": 2,
+"status": "found",
+"steps": 3259,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 678,
+"nodes": 2,
+"status": "found",
+"steps": 3284,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "inc_sum",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 0.002441042,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 15,
+"nodes": 1,
+"status": "found",
+"steps": 55,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 204,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1106,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 1052,
+"nodes": 2,
+"status": "found",
+"steps": 5001,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1067,
+"nodes": 2,
+"status": "found",
+"steps": 5192,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1115,
+"nodes": 2,
+"status": "found",
+"steps": 5629,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "inc_sum",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 0.001613542,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 211,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1001,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 14,
+"nodes": 2,
+"status": "found",
+"steps": 45,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 2643,
+"nodes": 2,
+"status": "found",
+"steps": 9646,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "double_diff",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 0.014013917,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 4,
+"nodes": 1,
+"status": "found",
+"steps": 12,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 222,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1164,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 905,
+"nodes": 2,
+"status": "found",
+"steps": 4059,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1177,
+"nodes": 2,
+"status": "found",
+"steps": 5451,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1750,
+"nodes": 2,
+"status": "found",
+"steps": 8169,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 2821,
+"nodes": 2,
+"status": "found",
+"steps": 13396,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2344,
+"nodes": 2,
+"status": "found",
+"steps": 11202,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 11469,
+"nodes": 2,
+"status": "found",
+"steps": 49512,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+1,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+0,
+0,
+2,
+3,
+3,
+[
+2,
+2,
+2
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "double_diff",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 0.009212958,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 17,
+"nodes": 1,
+"status": "found",
+"steps": 55,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 213,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1122,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 889,
+"nodes": 2,
+"status": "found",
+"steps": 4154,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1067,
+"nodes": 2,
+"status": "found",
+"steps": 4931,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1061,
+"nodes": 2,
+"status": "found",
+"steps": 4939,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1062,
+"nodes": 2,
+"status": "found",
+"steps": 4960,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 1063,
+"nodes": 2,
+"status": "found",
+"steps": 4996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 9358,
+"nodes": 2,
+"status": "found",
+"steps": 39279,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+1,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+0,
+0,
+2,
+3,
+3,
+[
+2,
+2,
+2
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "double_diff",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 0.00621125,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 6,
+"nodes": 1,
+"status": "found",
+"steps": 22,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 206,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1125,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 416,
+"nodes": 2,
+"status": "found",
+"steps": 1977,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1095,
+"nodes": 2,
+"status": "found",
+"steps": 5219,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 2291,
+"nodes": 2,
+"status": "found",
+"steps": 10946,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 2287,
+"nodes": 2,
+"status": "found",
+"steps": 11235,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2341,
+"nodes": 2,
+"status": "found",
+"steps": 11181,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"SUB",
+1,
+0,
+2,
+0,
+3,
+[
+2,
+0,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "double_diff",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 0.007261791,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 210,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1001,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 816,
+"nodes": 2,
+"status": "found",
+"steps": 3692,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 965,
+"nodes": 2,
+"status": "found",
+"steps": 4338,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 968,
+"nodes": 2,
+"status": "found",
+"steps": 4350,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1182,
+"nodes": 2,
+"status": "found",
+"steps": 5276,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 7822,
+"nodes": 2,
+"status": "found",
+"steps": 30792,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+1,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+0,
+0,
+2,
+3,
+3,
+[
+2,
+2,
+2
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "double_diff",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 0.003431958,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 17,
+"nodes": 1,
+"status": "found",
+"steps": 55,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 211,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1106,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 861,
+"nodes": 2,
+"status": "found",
+"steps": 4035,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1054,
+"nodes": 2,
+"status": "found",
+"steps": 4800,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 996,
+"nodes": 2,
+"status": "found",
+"steps": 4974,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1233,
+"nodes": 2,
+"status": "found",
+"steps": 6076,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"SUB",
+1,
+0,
+2,
+0,
+3,
+[
+2,
+0,
+0
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "mul_by_add",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 0.046535709,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 344,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1481,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 90592,
+"nodes": 2,
+"status": "found",
+"steps": 347241,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+0,
+0,
+2,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "mul_by_add",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 0.052811167,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 352,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1447,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3522,
+"nodes": 2,
+"status": "found",
+"steps": 15842,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 89742,
+"nodes": 2,
+"status": "found",
+"steps": 362212,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+0,
+0,
+2,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "mul_by_add",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 0.0469295,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1452,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3215,
+"nodes": 2,
+"status": "found",
+"steps": 14263,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 82183,
+"nodes": 2,
+"status": "found",
+"steps": 340990,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+0,
+0,
+2,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "mul_by_add",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 0.053198292,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 344,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1419,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 56,
+"nodes": 2,
+"status": "found",
+"steps": 217,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 3192,
+"nodes": 2,
+"status": "found",
+"steps": 14025,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 84968,
+"nodes": 2,
+"status": "found",
+"steps": 350349,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+0,
+0,
+2,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "mul_by_add",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 0.11175825,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 340,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1426,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3177,
+"nodes": 2,
+"status": "found",
+"steps": 13911,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 22573,
+"nodes": 2,
+"status": "found",
+"steps": 92215,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 73167,
+"nodes": 2,
+"status": "found",
+"steps": 309566,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 80105,
+"nodes": 2,
+"status": "found",
+"steps": 348721,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+0,
+0,
+2,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "expr",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 1.07963125,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 242,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1189,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 1,
+"expansions": 12582,
+"nodes": 2,
+"status": "found",
+"steps": 49643,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 110678,
+"nodes": 2,
+"status": "exhausted",
+"steps": 486506,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 2,
+"expansions": 182,
+"nodes": 3,
+"status": "found",
+"steps": 682,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 136095,
+"nodes": 3,
+"status": "found",
+"steps": 389864,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 2090020,
+"nodes": 3,
+"status": "found",
+"steps": 6135261,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"ADD",
+2,
+0,
+2,
+0,
+1,
+[
+null,
+0,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+3,
+3,
+3
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "fact",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 2.2374695,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 252,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1232,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3149,
+"nodes": 2,
+"status": "found",
+"steps": 12209,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 105650,
+"nodes": 2,
+"status": "exhausted",
+"steps": 465354,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 760479,
+"nodes": 3,
+"status": "found",
+"steps": 3794996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2992227,
+"nodes": 3,
+"status": "found",
+"steps": 16935544,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+1,
+2,
+[
+2,
+1,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+4,
+[
+0,
+3,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+0,
+4,
+[
+0,
+3,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "fact",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 2.2406648750000002,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 252,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1232,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3149,
+"nodes": 2,
+"status": "found",
+"steps": 12209,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 105650,
+"nodes": 2,
+"status": "exhausted",
+"steps": 465354,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 760479,
+"nodes": 3,
+"status": "found",
+"steps": 3794996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2992227,
+"nodes": 3,
+"status": "found",
+"steps": 16935544,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+1,
+2,
+[
+2,
+1,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+4,
+[
+0,
+3,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+0,
+4,
+[
+0,
+3,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "fact",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 2.301754208,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 252,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1232,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3149,
+"nodes": 2,
+"status": "found",
+"steps": 12209,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 105650,
+"nodes": 2,
+"status": "exhausted",
+"steps": 465354,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 760479,
+"nodes": 3,
+"status": "found",
+"steps": 3794996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2992227,
+"nodes": 3,
+"status": "found",
+"steps": 16935544,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+1,
+2,
+[
+2,
+1,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+4,
+[
+0,
+3,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+0,
+4,
+[
+0,
+3,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "fact",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 2.291221,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 252,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1232,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3149,
+"nodes": 2,
+"status": "found",
+"steps": 12209,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 105650,
+"nodes": 2,
+"status": "exhausted",
+"steps": 465354,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 760479,
+"nodes": 3,
+"status": "found",
+"steps": 3794996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2992227,
+"nodes": 3,
+"status": "found",
+"steps": 16935544,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+1,
+2,
+[
+2,
+1,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+4,
+[
+0,
+3,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+0,
+4,
+[
+0,
+3,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "fact",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 2.2986312079999998,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 252,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1232,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 3149,
+"nodes": 2,
+"status": "found",
+"steps": 12209,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 105650,
+"nodes": 2,
+"status": "exhausted",
+"steps": 465354,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 760479,
+"nodes": 3,
+"status": "found",
+"steps": 3794996,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 2992227,
+"nodes": 3,
+"status": "found",
+"steps": 16935544,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+1,
+2,
+[
+2,
+1,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+4,
+[
+0,
+3,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+0,
+4,
+[
+0,
+3,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "pow",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 6.389717625,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 248,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1152,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 106693,
+"nodes": 2,
+"status": "exhausted",
+"steps": 350895,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 5969653,
+"nodes": 3,
+"status": "found",
+"steps": 20274867,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 6904049,
+"nodes": 3,
+"status": "found",
+"steps": 24782359,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+4,
+0,
+2,
+[
+1,
+1,
+3
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "pow",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 13.397918125,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 253,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1157,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 106958,
+"nodes": 2,
+"status": "exhausted",
+"steps": 374102,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1394064,
+"nodes": 3,
+"status": "found",
+"steps": 5157856,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 5176286,
+"nodes": 3,
+"status": "found",
+"steps": 20122500,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 5860894,
+"nodes": 3,
+"status": "found",
+"steps": 22737790,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 5093086,
+"nodes": 3,
+"status": "found",
+"steps": 19122049,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 5329217,
+"nodes": 3,
+"status": "found",
+"steps": 21079679,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+4,
+0,
+2,
+[
+1,
+1,
+3
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "pow",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 7.3995425,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 248,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1153,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 106667,
+"nodes": 2,
+"status": "exhausted",
+"steps": 353028,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1293278,
+"nodes": 3,
+"status": "found",
+"steps": 4014722,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 6567102,
+"nodes": 3,
+"status": "found",
+"steps": 23434830,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 6049191,
+"nodes": 3,
+"status": "found",
+"steps": 22262334,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+4,
+0,
+2,
+[
+1,
+1,
+3
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "pow",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 14.261043542,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 253,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1157,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 16728,
+"nodes": 2,
+"status": "found",
+"steps": 60442,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 107789,
+"nodes": 2,
+"status": "exhausted",
+"steps": 361227,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1103734,
+"nodes": 3,
+"status": "found",
+"steps": 3664212,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 1097846,
+"nodes": 3,
+"status": "found",
+"steps": 3707696,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 1126026,
+"nodes": 3,
+"status": "found",
+"steps": 3888002,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 1436602,
+"nodes": 3,
+"status": "found",
+"steps": 4813918,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 4636225,
+"nodes": 3,
+"status": "found",
+"steps": 17295379,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 5364099,
+"nodes": 3,
+"status": "found",
+"steps": 21564708,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 5393884,
+"nodes": 3,
+"status": "found",
+"steps": 22373703,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+4,
+0,
+2,
+[
+1,
+1,
+3
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "pow",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 54.370957542,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 264,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1244,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 6351,
+"nodes": 2,
+"status": "found",
+"steps": 30333,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 129031,
+"nodes": 2,
+"status": "exhausted",
+"steps": 477407,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 61982,
+"nodes": 3,
+"status": "found",
+"steps": 264491,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 3141118,
+"nodes": 3,
+"status": "found",
+"steps": 12347212,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 5590504,
+"nodes": 3,
+"status": "found",
+"steps": 24632975,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 16197902,
+"nodes": 3,
+"status": "found",
+"steps": 74281143,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 16035563,
+"nodes": 3,
+"status": "found",
+"steps": 76187848,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 16780466,
+"nodes": 3,
+"status": "found",
+"steps": 83014767,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 16806801,
+"nodes": 3,
+"status": "found",
+"steps": 85860590,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+4,
+0,
+2,
+[
+1,
+1,
+3
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"MUL",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "gcd",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 16.187406458,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 316,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2578,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1123,
+"nodes": 2,
+"status": "found",
+"steps": 10734,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 5735,
+"nodes": 2,
+"status": "found",
+"steps": 55532,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 97319,
+"nodes": 2,
+"status": "found",
+"steps": 969781,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 182193,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1719407,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 2825842,
+"nodes": 3,
+"status": "found",
+"steps": 30009408,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 2854472,
+"nodes": 3,
+"status": "found",
+"steps": 30802405,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 2946844,
+"nodes": 3,
+"status": "found",
+"steps": 33445591,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 3137031,
+"nodes": 3,
+"status": "found",
+"steps": 36430658,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 3147813,
+"nodes": 3,
+"status": "found",
+"steps": 37210175,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 12,
+"expansions": 3147140,
+"nodes": 3,
+"status": "found",
+"steps": 37845972,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+2,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+0,
+0,
+2,
+0,
+2,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+0,
+0,
+2,
+[
+2,
+3,
+1
+]
+]
+],
+"sealed": [
+77,
+80
+]
+},
+{
+"task": "gcd",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 16.012290125,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 313,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2455,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1054,
+"nodes": 2,
+"status": "found",
+"steps": 10371,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 3947,
+"nodes": 2,
+"status": "found",
+"steps": 46064,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 14716,
+"nodes": 2,
+"status": "found",
+"steps": 148697,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 18160,
+"nodes": 2,
+"status": "found",
+"steps": 191223,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 164933,
+"nodes": 2,
+"status": "found",
+"steps": 1557855,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 180599,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1705756,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 1776155,
+"nodes": 3,
+"status": "found",
+"steps": 19532140,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 1773474,
+"nodes": 3,
+"status": "found",
+"steps": 19946388,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 2683146,
+"nodes": 3,
+"status": "found",
+"steps": 30309915,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 12,
+"expansions": 2909879,
+"nodes": 3,
+"status": "found",
+"steps": 35736803,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 13,
+"expansions": 3199660,
+"nodes": 3,
+"status": "found",
+"steps": 41343894,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 14,
+"expansions": 3348482,
+"nodes": 3,
+"status": "found",
+"steps": 44726968,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+1,
+4,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+1,
+2,
+0,
+0,
+2,
+[
+2,
+2,
+0
+]
+],
+[
+"MOD",
+2,
+1,
+0,
+2,
+3,
+[
+null,
+3,
+1
+]
+]
+],
+"sealed": [
+0,
+80
+]
+},
+{
+"task": "gcd",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 9.254772958,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 10,
+"nodes": 1,
+"status": "found",
+"steps": 92,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 307,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3324,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 950,
+"nodes": 2,
+"status": "found",
+"steps": 12023,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1237,
+"nodes": 2,
+"status": "found",
+"steps": 17354,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 1595,
+"nodes": 2,
+"status": "found",
+"steps": 22709,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 6700,
+"nodes": 2,
+"status": "found",
+"steps": 97660,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 150658,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1923366,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 909783,
+"nodes": 3,
+"status": "found",
+"steps": 12522374,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 2857573,
+"nodes": 3,
+"status": "found",
+"steps": 39551972,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 2842635,
+"nodes": 3,
+"status": "found",
+"steps": 39997114,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 2840401,
+"nodes": 3,
+"status": "found",
+"steps": 40661780,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+2,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+0,
+0,
+2,
+0,
+2,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+0,
+0,
+2,
+[
+2,
+3,
+1
+]
+]
+],
+"sealed": [
+77,
+80
+]
+},
+{
+"task": "gcd",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 55.813008084,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 310,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3074,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1739,
+"nodes": 2,
+"status": "found",
+"steps": 19491,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1740,
+"nodes": 2,
+"status": "found",
+"steps": 19793,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 2184,
+"nodes": 2,
+"status": "found",
+"steps": 25317,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 21416,
+"nodes": 2,
+"status": "found",
+"steps": 250887,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 24640,
+"nodes": 2,
+"status": "found",
+"steps": 292868,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 175875,
+"nodes": 2,
+"status": "exhausted",
+"steps": 2087333,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 3020419,
+"nodes": 3,
+"status": "found",
+"steps": 35478995,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 3025357,
+"nodes": 3,
+"status": "found",
+"steps": 36320155,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 4764224,
+"nodes": 3,
+"status": "found",
+"steps": 59306504,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 5185595,
+"nodes": 3,
+"status": "found",
+"steps": 67801862,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 12,
+"expansions": 5874949,
+"nodes": 3,
+"status": "found",
+"steps": 78294931,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 13,
+"expansions": 5875598,
+"nodes": 3,
+"status": "found",
+"steps": 79836875,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 14,
+"expansions": 5874550,
+"nodes": 3,
+"status": "found",
+"steps": 81449373,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 15,
+"expansions": 5863995,
+"nodes": 3,
+"status": "found",
+"steps": 83166548,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 16,
+"expansions": 5885237,
+"nodes": 3,
+"status": "found",
+"steps": 85076019,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 17,
+"expansions": 5884683,
+"nodes": 3,
+"status": "found",
+"steps": 86785067,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+2,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+0,
+0,
+2,
+0,
+2,
+[
+2,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+0,
+0,
+2,
+[
+2,
+3,
+1
+]
+]
+],
+"sealed": [
+77,
+80
+]
+},
+{
+"task": "sum",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 1.081932917,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 236,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1369,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 91643,
+"nodes": 2,
+"status": "exhausted",
+"steps": 468822,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 89890,
+"nodes": 3,
+"status": "found",
+"steps": 429077,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 2004481,
+"nodes": 3,
+"status": "found",
+"steps": 6466045,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+0,
+0,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+2,
+4,
+[
+1,
+1,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "sum",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 1.355714917,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 73638,
+"nodes": 2,
+"status": "exhausted",
+"steps": 365314,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 862692,
+"nodes": 3,
+"status": "found",
+"steps": 2909958,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1876874,
+"nodes": 3,
+"status": "found",
+"steps": 6210964,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+0,
+0,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+2,
+4,
+[
+1,
+1,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "sum",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 1.087809166,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 236,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1369,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 91407,
+"nodes": 2,
+"status": "exhausted",
+"steps": 467788,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 93974,
+"nodes": 3,
+"status": "found",
+"steps": 442736,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 2008790,
+"nodes": 3,
+"status": "found",
+"steps": 6477109,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+0,
+0,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+2,
+4,
+[
+1,
+1,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "sum",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 3.055402791,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 247,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1466,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 104727,
+"nodes": 2,
+"status": "exhausted",
+"steps": 579229,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1782451,
+"nodes": 3,
+"status": "found",
+"steps": 8370877,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 2053314,
+"nodes": 3,
+"status": "found",
+"steps": 6970611,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 2052933,
+"nodes": 3,
+"status": "found",
+"steps": 7289304,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+0,
+0,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+2,
+4,
+[
+1,
+1,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "sum",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 0.781790875,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 73684,
+"nodes": 2,
+"status": "exhausted",
+"steps": 364714,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 1896927,
+"nodes": 3,
+"status": "found",
+"steps": 5657840,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+3,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+0,
+0,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+2,
+4,
+[
+1,
+1,
+0
+]
+]
+],
+"sealed": [
+80,
+80
+]
+},
+{
+"task": "gcd",
+"seed": 14,
+"found": false,
+"error": null,
+"secs": 45.686629125,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 13,
+"nodes": 1,
+"status": "found",
+"steps": 103,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 310,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3338,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 41,
+"nodes": 2,
+"status": "found",
+"steps": 397,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1054,
+"nodes": 2,
+"status": "found",
+"steps": 12108,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 9839,
+"nodes": 2,
+"status": "found",
+"steps": 113874,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 11424,
+"nodes": 2,
+"status": "found",
+"steps": 138102,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 11444,
+"nodes": 2,
+"status": "found",
+"steps": 143197,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 11446,
+"nodes": 2,
+"status": "found",
+"steps": 144995,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 141458,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1831527,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 1012993,
+"nodes": 3,
+"status": "found",
+"steps": 12682925,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 1006001,
+"nodes": 3,
+"status": "found",
+"steps": 12791258,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 12,
+"expansions": 2286446,
+"nodes": 3,
+"status": "found",
+"steps": 30023423,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 13,
+"expansions": 2192179,
+"nodes": 3,
+"status": "found",
+"steps": 30360889,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 14,
+"expansions": 2179079,
+"nodes": 3,
+"status": "found",
+"steps": 30853692,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 15,
+"expansions": 2119250,
+"nodes": 3,
+"status": "found",
+"steps": 31133448,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 16,
+"expansions": 2119726,
+"nodes": 3,
+"status": "found",
+"steps": 31735459,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 17,
+"expansions": 2125374,
+"nodes": 3,
+"status": "found",
+"steps": 32423073,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 18,
+"expansions": 2134906,
+"nodes": 3,
+"status": "found",
+"steps": 33179181,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 19,
+"expansions": 2217222,
+"nodes": 3,
+"status": "found",
+"steps": 35488036,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 20,
+"expansions": 3303202,
+"nodes": 3,
+"status": "found",
+"steps": 54220504,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 21,
+"expansions": 4587555,
+"nodes": 3,
+"status": "found",
+"steps": 77447856,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 22,
+"expansions": 6658401,
+"nodes": 3,
+"status": "found",
+"steps": 116293896,
+"steps_saved": 0
+}
+],
+"nodes": null,
+"sealed": [
+0,
+80
+]
+},
+{
+"task": "max",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 14.317395875,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 228,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 60996,
+"nodes": 2,
+"status": "found",
+"steps": 298311,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 74313,
+"nodes": 2,
+"status": "exhausted",
+"steps": 372074,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 8552137,
+"nodes": 3,
+"status": "found",
+"steps": 26149273,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 9338192,
+"nodes": 3,
+"status": "found",
+"steps": 29954779,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 9349206,
+"nodes": 3,
+"status": "found",
+"steps": 31189795,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+3,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+0,
+1,
+[
+0,
+null,
+1
+]
+]
+],
+"sealed": [
+21,
+40
+]
+},
+{
+"task": "max",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 17.828693833,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 34524,
+"nodes": 2,
+"status": "found",
+"steps": 173196,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 73052,
+"nodes": 2,
+"status": "exhausted",
+"steps": 371080,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 4989246,
+"nodes": 3,
+"status": "found",
+"steps": 15210020,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 8539782,
+"nodes": 3,
+"status": "found",
+"steps": 27250743,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 9322125,
+"nodes": 3,
+"status": "found",
+"steps": 31072994,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 9332934,
+"nodes": 3,
+"status": "found",
+"steps": 32241091,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+3,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+0,
+1,
+[
+0,
+null,
+1
+]
+]
+],
+"sealed": [
+21,
+40
+]
+},
+{
+"task": "max",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 19.833982916,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 37462,
+"nodes": 2,
+"status": "found",
+"steps": 187885,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 72838,
+"nodes": 2,
+"status": "exhausted",
+"steps": 371455,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 8480058,
+"nodes": 3,
+"status": "found",
+"steps": 26022830,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 9261758,
+"nodes": 3,
+"status": "found",
+"steps": 29813478,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 9272568,
+"nodes": 3,
+"status": "found",
+"steps": 31047359,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 9272318,
+"nodes": 3,
+"status": "found",
+"steps": 32243447,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+3,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+0,
+1,
+[
+0,
+0,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "max",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 19.855109417,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 225,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 34518,
+"nodes": 2,
+"status": "found",
+"steps": 173214,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 72858,
+"nodes": 2,
+"status": "exhausted",
+"steps": 371584,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 8482071,
+"nodes": 3,
+"status": "found",
+"steps": 26018772,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 9263244,
+"nodes": 3,
+"status": "found",
+"steps": 29803938,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 9263237,
+"nodes": 3,
+"status": "found",
+"steps": 31001745,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 9272839,
+"nodes": 3,
+"status": "found",
+"steps": 32226938,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+3,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+0,
+1,
+[
+0,
+null,
+1
+]
+]
+],
+"sealed": [
+21,
+40
+]
+},
+{
+"task": "hop",
+"seed": 10,
+"found": true,
+"error": null,
+"secs": 2.114373375,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 253,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1142,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 41384,
+"nodes": 2,
+"status": "found",
+"steps": 139516,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 40196,
+"nodes": 2,
+"status": "found",
+"steps": 138211,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 39955,
+"nodes": 2,
+"status": "found",
+"steps": 138115,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 93822,
+"nodes": 2,
+"status": "exhausted",
+"steps": 318841,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 986781,
+"nodes": 3,
+"status": "found",
+"steps": 3544311,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 965011,
+"nodes": 3,
+"status": "found",
+"steps": 3486793,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 1190034,
+"nodes": 3,
+"status": "found",
+"steps": 4392308,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+0,
+0,
+0,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "hop",
+"seed": 11,
+"found": true,
+"error": null,
+"secs": 3.524869958,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 248,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1128,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 92004,
+"nodes": 2,
+"status": "exhausted",
+"steps": 282319,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 2815,
+"nodes": 3,
+"status": "found",
+"steps": 10317,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 119348,
+"nodes": 3,
+"status": "found",
+"steps": 490175,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 120611,
+"nodes": 3,
+"status": "found",
+"steps": 497236,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 245413,
+"nodes": 3,
+"status": "found",
+"steps": 865012,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 243065,
+"nodes": 3,
+"status": "found",
+"steps": 862941,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 762290,
+"nodes": 3,
+"status": "found",
+"steps": 2636699,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 773760,
+"nodes": 3,
+"status": "found",
+"steps": 2779475,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 772723,
+"nodes": 3,
+"status": "found",
+"steps": 2821359,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 12,
+"expansions": 821259,
+"nodes": 3,
+"status": "found",
+"steps": 3076221,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 13,
+"expansions": 1020493,
+"nodes": 3,
+"status": "found",
+"steps": 3976986,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+0,
+0,
+0,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "hop",
+"seed": 12,
+"found": true,
+"error": null,
+"secs": 2.917309541,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 247,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1126,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 1257,
+"nodes": 2,
+"status": "found",
+"steps": 4642,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1259,
+"nodes": 2,
+"status": "found",
+"steps": 4652,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 1242,
+"nodes": 2,
+"status": "found",
+"steps": 4564,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 1246,
+"nodes": 2,
+"status": "found",
+"steps": 4579,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 84233,
+"nodes": 2,
+"status": "found",
+"steps": 274895,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 93461,
+"nodes": 2,
+"status": "exhausted",
+"steps": 332735,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 4802,
+"nodes": 3,
+"status": "found",
+"steps": 16531,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 9604,
+"nodes": 3,
+"status": "found",
+"steps": 38856,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 86377,
+"nodes": 3,
+"status": "found",
+"steps": 328276,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 12,
+"expansions": 86171,
+"nodes": 3,
+"status": "found",
+"steps": 332027,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 13,
+"expansions": 777052,
+"nodes": 3,
+"status": "found",
+"steps": 2693459,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 14,
+"expansions": 1086036,
+"nodes": 3,
+"status": "found",
+"steps": 3825316,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 15,
+"expansions": 1093269,
+"nodes": 3,
+"status": "found",
+"steps": 3888623,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+0,
+0,
+0,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "hop",
+"seed": 13,
+"found": true,
+"error": null,
+"secs": 2.944998333,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 255,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1139,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 718,
+"nodes": 2,
+"status": "found",
+"steps": 2100,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 1299,
+"nodes": 2,
+"status": "found",
+"steps": 5160,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 101904,
+"nodes": 2,
+"status": "exhausted",
+"steps": 328022,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 530769,
+"nodes": 3,
+"status": "found",
+"steps": 1490489,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 553694,
+"nodes": 3,
+"status": "found",
+"steps": 1631648,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 538939,
+"nodes": 3,
+"status": "found",
+"steps": 1599920,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 570112,
+"nodes": 3,
+"status": "found",
+"steps": 1764005,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 1068200,
+"nodes": 3,
+"status": "found",
+"steps": 3871859,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 1067810,
+"nodes": 3,
+"status": "found",
+"steps": 3933499,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+0,
+0,
+0,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "hop",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 2.098418625,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 250,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1138,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 8545,
+"nodes": 2,
+"status": "found",
+"steps": 27275,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 8507,
+"nodes": 2,
+"status": "found",
+"steps": 28417,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 94619,
+"nodes": 2,
+"status": "exhausted",
+"steps": 308503,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 27416,
+"nodes": 3,
+"status": "found",
+"steps": 100771,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 67460,
+"nodes": 3,
+"status": "found",
+"steps": 243982,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 208241,
+"nodes": 3,
+"status": "found",
+"steps": 628478,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 9,
+"expansions": 862067,
+"nodes": 3,
+"status": "found",
+"steps": 3039434,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 10,
+"expansions": 926487,
+"nodes": 3,
+"status": "found",
+"steps": 3382657,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 11,
+"expansions": 931996,
+"nodes": 3,
+"status": "found",
+"steps": 3468807,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+0,
+0,
+0,
+2,
+3,
+[
+3,
+null,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+},
+{
+"task": "max",
+"seed": 14,
+"found": true,
+"error": null,
+"secs": 27.342595625,
+"queries": [
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 228,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1323,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 3,
+"expansions": 61310,
+"nodes": 2,
+"status": "found",
+"steps": 299854,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 75012,
+"nodes": 2,
+"status": "exhausted",
+"steps": 375524,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 4,
+"expansions": 9008887,
+"nodes": 3,
+"status": "found",
+"steps": 28492782,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 5,
+"expansions": 9803342,
+"nodes": 3,
+"status": "found",
+"steps": 32512765,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 6,
+"expansions": 9803067,
+"nodes": 3,
+"status": "found",
+"steps": 33889400,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 7,
+"expansions": 9813709,
+"nodes": 3,
+"status": "found",
+"steps": 35299642,
+"steps_saved": 0
+},
+{
+"call_hits": 0,
+"calls": 0,
+"examples": 8,
+"expansions": 9789044,
+"nodes": 3,
+"status": "found",
+"steps": 36691998,
+"steps_saved": 0
+}
+],
+"nodes": [
+[
+"ADD",
+0,
+1,
+3,
+3,
+3,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+1,
+2,
+2,
+0,
+1,
+[
+0,
+0,
+1
+]
+]
+],
+"sealed": [
+40,
+40
+]
+}
+]
+}

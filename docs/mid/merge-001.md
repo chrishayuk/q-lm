@@ -20,7 +20,7 @@ Number of seeds (of 5) with task success; same examples and budgets in every arm
   47 and 51 of 60 (`scale`), 36 and 58 (`far`; not every input exercises multiplication).
 - **What the failures mean.** Every unsuccessful search in A, B, irrelevant and none is the same: one and two nodes `exhausted`
   (ruled out at those sizes for the examples then in hand), three and four nodes `out_of_budget`. **Not ruled out at
-  three or four nodes.** None was found-and-wrong, and none reached the 900 s guard. They cost 62 to 180 million choices;
+  three or four nodes.** None was found-and-wrong, and none reached the 900 s guard. They cost 61 to 180 million choices;
   A+B cost 1.4 to 12.9 million, with two nodes.
 - **The one miss** (`far`, seed 4, A+B and joint): the program computes a·b, then stops early if the product equals the start
   node s, because no training example told that case apart. The other seeds' programs are the plain composition.
