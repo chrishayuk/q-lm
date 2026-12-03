@@ -1,0 +1,231 @@
+{
+ "libraries": [
+  {
+   "seed": 100,
+   "name": "mul",
+   "found": true,
+   "cost": {
+    "expansions": 147736,
+    "steps": 4761983,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 0.12,
+    "rss": 20021248
+   },
+   "qualified": true,
+   "id": "a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+   "steps_nodes": 2,
+   "kept": true
+  },
+  {
+   "seed": 100,
+   "name": "hop",
+   "found": true,
+   "cost": {
+    "expansions": 8404305,
+    "steps": 292551451,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 7.32,
+    "rss": 20201472
+   },
+   "qualified": true,
+   "id": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+   "steps_nodes": 3,
+   "kept": true
+  },
+  {
+   "seed": 100,
+   "name": "max2",
+   "found": true,
+   "cost": {
+    "expansions": 2356,
+    "steps": 82378,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 0.0,
+    "rss": 19890176
+   },
+   "qualified": true,
+   "id": "7c28f2f5e4255487a2a58bff72d189475808618688d3935268fd0e6270ee3ac6",
+   "steps_nodes": 2,
+   "kept": true
+  },
+  {
+   "seed": 100,
+   "name": "absdiff",
+   "found": true,
+   "cost": {
+    "expansions": 126763,
+    "steps": 4126651,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 0.11,
+    "rss": 19824640
+   },
+   "qualified": true,
+   "id": "d61c924ec631d77fb40596beed16b31329f5a0a28f148d65062143ad03f98f56",
+   "steps_nodes": 2,
+   "kept": true
+  },
+  {
+   "seed": 100,
+   "name": "rem",
+   "found": true,
+   "cost": {
+    "expansions": 12078,
+    "steps": 386492,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 0.01,
+    "rss": 19808256
+   },
+   "qualified": true,
+   "id": "afdf9c8765bcf0e1117a9f71643ae38ce1dc1bd11e9b8b245428c4c414a1bb27",
+   "steps_nodes": 2,
+   "kept": true
+  },
+  {
+   "seed": 100,
+   "name": "tri",
+   "found": true,
+   "cost": {
+    "expansions": 951,
+    "steps": 30966,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 0.0,
+    "rss": 19578880
+   },
+   "qualified": true,
+   "id": "d2a4b9c8adc8985cc8094707566168b16bcaba16725ad86c02c131d364fe3a52",
+   "steps_nodes": 2,
+   "kept": true
+  },
+  {
+   "seed": 100,
+   "name": "sumpre",
+   "found": false,
+   "cost": {
+    "expansions": 26826738,
+    "steps": 884570619,
+    "saved": 0,
+    "calls": 0,
+    "hits": 0,
+    "secs": 17.57,
+    "rss": 20004864
+   },
+   "qualified": false,
+   "kept": false
+  }
+ ],
+ "rows": [
+  {
+   "task": "maxdiff",
+   "found": true,
+   "status": "found",
+   "calls": 3,
+   "term": "('mul', ('max2', ('in', 1), ('in', 2)), ('absdiff', ('in', 1), ('in', 2)))",
+   "judged": {
+    "exact": 60,
+    "held": 60,
+    "needed": {
+     "0": 59,
+     "1": 59,
+     "2": 59
+    }
+   },
+   "success": true,
+   "terms": 94486,
+   "applications": 385787,
+   "steps": 694437,
+   "secs": 0.3
+  },
+  {
+   "task": "hopdiff",
+   "found": true,
+   "status": "found",
+   "calls": 3,
+   "term": "('absdiff', ('hop', ('in', 1), ('in', 2)), ('hop', ('in', 1), ('in', 3)))",
+   "judged": {
+    "exact": 60,
+    "held": 60,
+    "needed": {
+     "0": 49,
+     "1": 49
+    }
+   },
+   "success": true,
+   "terms": 198403,
+   "applications": 1117189,
+   "steps": 2522851,
+   "secs": 0.8
+  },
+  {
+   "task": "prodrem",
+   "found": true,
+   "status": "found",
+   "calls": 3,
+   "term": "('mul', ('rem', ('in', 1), ('in', 3)), ('rem', ('in', 2), ('in', 3)))",
+   "judged": {
+    "exact": 60,
+    "held": 60,
+    "needed": {
+     "0": 42,
+     "1": 42
+    }
+   },
+   "success": true,
+   "terms": 147088,
+   "applications": 1118634,
+   "steps": 2709927,
+   "secs": 0.7
+  },
+  {
+   "task": "sqdiff",
+   "found": true,
+   "status": "found",
+   "calls": 3,
+   "term": "('absdiff', ('mul', ('in', 1), ('in', 2)), ('mul', ('in', 3), ('in', 3)))",
+   "judged": {
+    "exact": 60,
+    "held": 60,
+    "needed": {
+     "0": 59,
+     "1": 59
+    }
+   },
+   "success": true,
+   "terms": 198413,
+   "applications": 646409,
+   "steps": 1286940,
+   "secs": 0.5
+  },
+  {
+   "task": "maxhops",
+   "found": true,
+   "status": "found",
+   "calls": 3,
+   "term": "('max2', ('hop', ('in', 1), ('in', 2)), ('hop', ('in', 1), ('in', 3)))",
+   "judged": {
+    "exact": 60,
+    "held": 60,
+    "needed": {
+     "0": 60,
+     "1": 60
+    }
+   },
+   "success": true,
+   "terms": 198403,
+   "applications": 864739,
+   "steps": 1892381,
+   "secs": 0.6
+  }
+ ]
+}

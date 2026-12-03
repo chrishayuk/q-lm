@@ -36,9 +36,12 @@ All five tasks are found and exact on 60/60 by tree, dedup and cost. The native 
 - **Deduplication is not what makes these findable:** tree finds all five. It saves 6 to 11 times the choices.
 - **CORRECTED: the straight-line restriction is not the explanation.** An earlier draft of this file said it was the likely main cause. The control
   (`mid/compose001_straight.py`, an experimental build whose only change is to offer no comparisons; `tables/compose001/dev-straight.json`) finds
-  0 of 5: out of budget at three and four nodes, like the native search. Two nodes are exhausted. What remains is the difference between
-  searching terms by value and searching register programs (choosing destination registers, overwriting, dead code, counterexample
-  queries); **these are not separated from bottom-up reuse**, and one seed supports this.
+  0 of 5: out of budget at three and four nodes, like the native search. Two nodes are exhausted. One seed supports this.
+- **Reuse of intermediate values is not the explanation either.** A control that enumerates the same terms, evaluates each candidate from its leaves and
+  keeps nothing (`mid/compose001_topdown.py`, `dev-topdown.json`) finds 5 of 5, exact, in 94k to 198k candidate terms and under a second each. So at three
+  calls the gain comes from searching terms rather than register programs (destination registers, overwriting, dead code, and the native
+  search's counterexample queries; not separated from one another). Reuse and deduplication reduce work; whether they matter for findability at
+  four and five calls is untested.
 - **cost** took more choices and time than dedup, and fewer steps than tree but more than dedup. No benefit seen.
 - A Python prototype against a compiled engine: compare choices and steps, not seconds.
 
@@ -56,7 +59,7 @@ recompute from the leaves, or keep all terms per vector. Not yet implemented; cu
 
 ## Before freezing
 
-1. Separate value-level terms from bottom-up reuse (for example, a top-down term search without retained values).
+1. Compare top-down terms, tree and dedup at four and five calls on fresh tasks (reuse and deduplication should matter only there).
 2. Fresh tasks needing three, four and five calls, not sharing formulas with the development five; their relevant operations fixed first. Include at
    least one whose answer needs a loop or branch, where this mechanism must fail and the native search is the arm to beat.
 3. Fix k, call limit, budgets, seeds (fresh), marks and the sealed inputs. Generalisation is measured separately from search: exact on held-out
