@@ -1,0 +1,46 @@
+{
+ "note": "EXPLORATORY (2026-12-03, GEN-BIND screening): do the learned copy pointer and the signed previous-sentence memory",
+ "model": "H1@10",
+ "engine": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+ "prompts": 121,
+ "samples_per_prompt": 8,
+ "sentences": 3,
+ "cap": 40,
+ "temperature": 1.0,
+ "betas": {
+  "cache_content": 2.663124057708125,
+  "cache_stop": 0.42135076723409576,
+  "trigger": 1.5892340117010968,
+  "signed_stoplast": 1.748453051835674,
+  "pointer": 0.1809307359809729
+ },
+ "source_of_betas": "docs/tables/explore/bind-night-100k.json (dev 0-999 fits; 'both' combines separately fitted betas)",
+ "arms": {
+  "none": {
+   "cache+trigger": false,
+   "signed stoplast": false,
+   "pointer": false
+  },
+  "cache": {
+   "cache+trigger": true,
+   "signed stoplast": false,
+   "pointer": false
+  },
+  "ptr": {
+   "cache+trigger": true,
+   "signed stoplast": false,
+   "pointer": true
+  },
+  "signed": {
+   "cache+trigger": true,
+   "signed stoplast": true,
+   "pointer": false
+  },
+  "both": {
+   "cache+trigger": true,
+   "signed stoplast": true,
+   "pointer": true
+  }
+ },
+ "seconds": 431.78168869018555
+}
