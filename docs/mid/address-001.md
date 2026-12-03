@@ -2,7 +2,7 @@
 
 Protocol: [address-001-protocol.md](address-001-protocol.md), frozen before the first run (commit a46aad4). Data:
 `tables/address001/evaluation.json`, 480 runs, all finished; script and engine hashes match the protocol. Scoring:
-`mid/address001_score.py`, written after the freeze, part-way through the analysis; it applies the frozen marks and nothing else.
+`mid/address001_score.py`, written after the last run finished; it applies the frozen marks and nothing else.
 A tally of the first 301 runs was looked at while the rest ran; nothing was changed.
 
 ## Result
@@ -56,8 +56,8 @@ None was exhausted.
 - **Direct agreement and intermediate signatures mostly miss compositional usefulness:** all relevant operations offered in 8 and 5 of 30
   runs at 64, against 28 for pair. They suffice mainly on maxmul (5/5 and 4/5).
 - **Probing was cheap:** at most 1.23M of the 100M steps set aside; about 0.2 s median at 64. Median search steps at 64: pair 1.2 billion,
-  flat 41 billion. Cost weighting did not raise success (24 and 23, against 26 and 24); its median search steps were lower at 64,
-  0.9 billion against 1.2.
+  flat 41 billion. Cost weighting did not raise success (24 and 23, against 26 and 24); its median search steps were lower at 64
+  (0.9 billion against 1.2).
 - **Pair tests two-call chains, and every task is one.** This is cheap pre-search of the right shape, with the oracle's operation
   names unused. It is not evidence that relevance was inferred, or of tasks with loops or three calls.
 - **mul3 calls one operation twice,** so it does not need two different operations to be selected together. Only five tasks do.
