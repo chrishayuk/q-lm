@@ -1,0 +1,1879 @@
+{
+ "note": "EXPLORATORY (2026-12-03, BIND-002 screening): a mixed-gender, competing-entity diagnostic suite. Does the story",
+ "names": {
+  "fin": [
+   "M",
+   "unfamiliar"
+  ],
+  "amy": [
+   "F",
+   "familiar"
+  ],
+  "timmy": [
+   "M",
+   "familiar"
+  ],
+  "joe": [
+   "M",
+   "familiar"
+  ],
+  "billy": [
+   "M",
+   "familiar"
+  ],
+  "lucy": [
+   "F",
+   "familiar"
+  ],
+  "bob": [
+   "M",
+   "familiar"
+  ],
+  "andy": [
+   "M",
+   "unfamiliar"
+  ],
+  "mary": [
+   "F",
+   "familiar"
+  ],
+  "susie": [
+   "F",
+   "familiar"
+  ],
+  "john": [
+   "M",
+   "familiar"
+  ],
+  "molly": [
+   "F",
+   "familiar"
+  ],
+  "emily": [
+   "F",
+   "familiar"
+  ],
+  "alice": [
+   "F",
+   "familiar"
+  ],
+  "daisy": [
+   "F",
+   "familiar"
+  ],
+  "emma": [
+   "F",
+   "familiar"
+  ],
+  "pete": [
+   "M",
+   "familiar"
+  ],
+  "nemo": [
+   "M",
+   "unfamiliar"
+  ]
+ },
+ "arms": {
+  "none": {
+   "attr-name": {
+    "all": {
+     "pairs": 477,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.002753236634099019,
+      -0.0011077722471805097,
+      0.006725144165410136
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "owned / played with (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.008259709902297057,
+      -0.0032934624789981884,
+      0.02028858307977739
+     ]
+    },
+    "names: familiar": {
+     "pairs": 297,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.002311868045077976,
+      -0.0016069968844018268,
+      0.0061925600477725695
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 180,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.00348149480598374,
+      -0.004431499571972446,
+      0.011521667183121014
+     ]
+    }
+   },
+   "attr-pron": {
+    "all": {
+     "pairs": 318,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0005304032623972154,
+      -0.0010363751607780167,
+      0.0021420789328434942
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0010608065247944309,
+      -0.0021799552047112257,
+      0.004256710992739968
+     ]
+    },
+    "names: familiar": {
+     "pairs": 198,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0012465014175640325,
+      -0.0007410235635718053,
+      0.0032640490757527537
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0006511586936280326,
+      -0.0033725490584265595,
+      0.0019939945277894933
+     ]
+    }
+   },
+   "obj-pron": {
+    "all": {
+     "pairs": 387,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534313,
+      -0.09946509440995187,
+      -0.0930785838648089
+     ]
+    },
+    "found / gave back (cross)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044524,
+      -0.08316638605044524,
+      -0.08316638605044524
+     ]
+    },
+    "took / returned (cross)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376937,
+      -0.14085956065376937,
+      -0.14085956065376937
+     ]
+    },
+    "found ... and (within)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475465958576894,
+      -0.06459472321154291
+     ]
+    },
+    "names: familiar": {
+     "pairs": 243,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09626764856564989,
+      -0.10042485727429934,
+      -0.09231543028941089
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982552,
+      -0.10163073024747754,
+      -0.0909889609310311
+     ]
+    }
+   },
+   "wave-back": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / waved (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / smiled (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "wave-back, names only": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / waved at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / smiled at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "one-entity (control)": {
+    "all": {
+     "pairs": 12,
+     "accuracy": 0.5833333333333334,
+     "both_correct": 0.16666666666666666,
+     "query_sensitivity": [
+      0.13638272963164355,
+      0.06064533967293881,
+      0.21497585779401748
+     ]
+    },
+    "went / found (cross)": {
+     "pairs": 6,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "went ... and (within)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24141694416084647,
+      0.3126200006304412
+     ]
+    },
+    "names: familiar": {
+     "pairs": 6,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.12250964938689503,
+      0.03737274358528205,
+      0.2132712046757045
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.15025580987639206,
+      0.041778423031461155,
+      0.27164490243221556
+     ]
+    }
+   }
+  },
+  "cache": {
+   "attr-name": {
+    "all": {
+     "pairs": 477,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0027532366340990142,
+      -0.0011077722471805054,
+      0.006725144165410125
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      2.793013898428067e-18,
+      -2.3740618136638568e-17,
+      2.793013898428067e-17
+     ]
+    },
+    "owned / played with (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.67580833905684e-17,
+      -3.910219457799293e-17,
+      5.586027796856134e-18
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.008259709902297057,
+      -0.0032934624789981884,
+      0.02028858307977739
+     ]
+    },
+    "names: familiar": {
+     "pairs": 297,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.002311868045077972,
+      -0.0016069968844018413,
+      0.006192560047772575
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 180,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0034814948059837337,
+      -0.004431499571972447,
+      0.01152166718312103
+     ]
+    }
+   },
+   "attr-pron": {
+    "all": {
+     "pairs": 318,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0005304032623972113,
+      -0.0010363751607780324,
+      0.002142078932843483
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -8.3790416952842e-18,
+      -3.35161667811368e-17,
+      1.67580833905684e-17
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0010608065247944309,
+      -0.0021799552047112257,
+      0.004256710992739968
+     ]
+    },
+    "names: familiar": {
+     "pairs": 198,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0012465014175640301,
+      -0.0007410235635718022,
+      0.0032640490757527615
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.00065115869362804,
+      -0.003372549058426554,
+      0.001993994527789468
+     ]
+    }
+   },
+   "obj-pron": {
+    "all": {
+     "pairs": 387,
+     "accuracy": 0.49870801033591733,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.0994650944099519,
+      -0.09307858386480893
+     ]
+    },
+    "found / gave back (cross)": {
+     "pairs": 129,
+     "accuracy": 0.49612403100775193,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044521,
+      -0.08316638605044524,
+      -0.0831663860504452
+     ]
+    },
+    "took / returned (cross)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376948,
+      -0.1408595606537695,
+      -0.14085956065376945
+     ]
+    },
+    "found ... and (within)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475465958576894,
+      -0.06459472321154291
+     ]
+    },
+    "names: familiar": {
+     "pairs": 243,
+     "accuracy": 0.49794238683127573,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0962676485656499,
+      -0.10042485727429937,
+      -0.09231543028941089
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.1016307302474776,
+      -0.09098896093103115
+     ]
+    }
+   },
+   "wave-back": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.5208534583906253e-18,
+      -2.2052375146664067e-17,
+      1.9010668229882816e-17
+     ]
+    },
+    "saw / waved (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      6.083413833562501e-18,
+      -1.8250241500687504e-17,
+      3.193792262620313e-17
+     ]
+    },
+    "saw / smiled (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -9.125120750343752e-18,
+      -3.954218991815626e-17,
+      2.4333655334250005e-17
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      5.9054416203465774e-18,
+      -2.1259589833247678e-17,
+      3.307047307394083e-17
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.4945309946877107e-17,
+      -4.483592984063132e-17,
+      1.4945309946877107e-17
+     ]
+    }
+   },
+   "wave-back, names only": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / waved at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / smiled at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "one-entity (control)": {
+    "all": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.5986940793246236,
+      0.3971529486134119,
+      0.8113865586278796
+     ]
+    },
+    "went / found (cross)": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9246226993859601,
+      0.7391555322004826,
+      1.1213181784109674
+     ]
+    },
+    "went ... and (within)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24141694416084647,
+      0.3126200006304412
+     ]
+    },
+    "names: familiar": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.5550894985919066,
+      0.3012001575997619,
+      0.8524435708100352
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573405,
+      0.36125463117424483,
+      0.9761232278346483
+     ]
+    }
+   }
+  },
+  "ptr": {
+   "attr-name": {
+    "all": {
+     "pairs": 477,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0029290103508540057,
+      -0.0006819265354005576,
+      0.006687214457051933
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      1.3965069492140334e-17,
+      -1.25685625429263e-17,
+      4.1895208476421005e-17
+     ]
+    },
+    "owned / played with (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -6.982534746070167e-18,
+      -3.0723152882708734e-17,
+      1.67580833905684e-17
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.00878703105256201,
+      -0.0022030186732677442,
+      0.020105891801747332
+     ]
+    },
+    "names: familiar": {
+     "pairs": 297,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0025333395974389467,
+      -0.001155444295975107,
+      0.006179343055139484
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 180,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.003581867093988853,
+      -0.003922666891923358,
+      0.011197121311898164
+     ]
+    }
+   },
+   "attr-pron": {
+    "all": {
+     "pairs": 318,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0005529840160146738,
+      -0.0009967949376814117,
+      0.0021266727561098566
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -9.775548644498233e-18,
+      -3.6309180679564866e-17,
+      1.67580833905684e-17
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0011059680320293574,
+      -0.002083783743158398,
+      0.004247521503346684
+     ]
+    },
+    "names: familiar": {
+     "pairs": 198,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0012648912788472246,
+      -0.0007008132622387372,
+      0.0032477987322480817
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.000621662967659035,
+      -0.0033207406674106753,
+      0.001986141122388876
+     ]
+    }
+   },
+   "obj-pron": {
+    "all": {
+     "pairs": 387,
+     "accuracy": 0.49870801033591733,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.0994650944099519,
+      -0.09307858386480894
+     ]
+    },
+    "found / gave back (cross)": {
+     "pairs": 129,
+     "accuracy": 0.49612403100775193,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044523,
+      -0.08316638605044525,
+      -0.0831663860504452
+     ]
+    },
+    "took / returned (cross)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376945,
+      -0.14085956065376948,
+      -0.14085956065376942
+     ]
+    },
+    "found ... and (within)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.06467530451181479,
+      -0.06475465958576894,
+      -0.06459472321154293
+     ]
+    },
+    "names: familiar": {
+     "pairs": 243,
+     "accuracy": 0.49794238683127573,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09626764856564989,
+      -0.10042485727429934,
+      -0.09231543028941089
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.10163073024747758,
+      -0.09098896093103113
+     ]
+    }
+   },
+   "wave-back": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.5208534583906253e-18,
+      -2.2052375146664067e-17,
+      1.9010668229882816e-17
+     ]
+    },
+    "saw / waved (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      6.083413833562501e-18,
+      -1.8250241500687504e-17,
+      3.193792262620313e-17
+     ]
+    },
+    "saw / smiled (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -9.125120750343752e-18,
+      -3.954218991815626e-17,
+      2.4333655334250005e-17
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      5.9054416203465774e-18,
+      -2.1259589833247678e-17,
+      3.307047307394083e-17
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.4945309946877107e-17,
+      -4.483592984063132e-17,
+      1.4945309946877107e-17
+     ]
+    }
+   },
+   "wave-back, names only": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / waved at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / smiled at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "one-entity (control)": {
+    "all": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.5986940793246236,
+      0.3971529486134119,
+      0.8113865586278796
+     ]
+    },
+    "went / found (cross)": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9246226993859601,
+      0.7391555322004826,
+      1.1213181784109674
+     ]
+    },
+    "went ... and (within)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.2414169441608465,
+      0.3126200006304412
+     ]
+    },
+    "names: familiar": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.5550894985919066,
+      0.3012001575997619,
+      0.8524435708100352
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573405,
+      0.3612546311742448,
+      0.9761232278346483
+     ]
+    }
+   }
+  },
+  "signed": {
+   "attr-name": {
+    "all": {
+     "pairs": 477,
+     "accuracy": 0.5,
+     "both_correct": 0.033542976939203356,
+     "query_sensitivity": [
+      0.016838326189521025,
+      -0.004744971713749752,
+      0.03812786103464747
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5094339622641509,
+     "both_correct": 0.0440251572327044,
+     "query_sensitivity": [
+      0.02068621856975112,
+      -0.024653811002875992,
+      0.06604155812152487
+     ]
+    },
+    "owned / played with (cross)": {
+     "pairs": 159,
+     "accuracy": 0.49056603773584906,
+     "both_correct": 0.05660377358490566,
+     "query_sensitivity": [
+      0.021569050096514896,
+      -0.02400305952438128,
+      0.06715270130899614
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.008259709902297057,
+      -0.0032934624789981884,
+      0.02028858307977739
+     ]
+    },
+    "names: familiar": {
+     "pairs": 297,
+     "accuracy": 0.5050505050505051,
+     "both_correct": 0.030303030303030304,
+     "query_sensitivity": [
+      0.03305233068988567,
+      0.0048025365051858815,
+      0.06135721867008802
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 180,
+     "accuracy": 0.49166666666666664,
+     "both_correct": 0.03888888888888889,
+     "query_sensitivity": [
+      -0.009914781236080635,
+      -0.04141522643090306,
+      0.022212260555220048
+     ]
+    }
+   },
+   "attr-pron": {
+    "all": {
+     "pairs": 318,
+     "accuracy": 0.5125786163522013,
+     "both_correct": 0.07861635220125786,
+     "query_sensitivity": [
+      0.01187412340241524,
+      -0.017070161573889988,
+      0.03913797642201773
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5251572327044025,
+     "both_correct": 0.15723270440251572,
+     "query_sensitivity": [
+      0.022687440280036053,
+      -0.03515935282476515,
+      0.07937391849680428
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0010608065247944309,
+      -0.0021799552047112257,
+      0.004256710992739968
+     ]
+    },
+    "names: familiar": {
+     "pairs": 198,
+     "accuracy": 0.5227272727272727,
+     "both_correct": 0.08585858585858586,
+     "query_sensitivity": [
+      0.027486979349181415,
+      -0.007424318666365795,
+      0.0624780317487926
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 120,
+     "accuracy": 0.49583333333333335,
+     "both_correct": 0.06666666666666667,
+     "query_sensitivity": [
+      -0.01388708890974895,
+      -0.06135608333174472,
+      0.035570271354175065
+     ]
+    }
+   },
+   "obj-pron": {
+    "all": {
+     "pairs": 387,
+     "accuracy": 0.4974160206718346,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.0994650944099519,
+      -0.09307858386480894
+     ]
+    },
+    "found / gave back (cross)": {
+     "pairs": 129,
+     "accuracy": 0.49224806201550386,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044524,
+      -0.08316638605044527,
+      -0.08316638605044521
+     ]
+    },
+    "took / returned (cross)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376948,
+      -0.1408595606537695,
+      -0.14085956065376942
+     ]
+    },
+    "found ... and (within)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475465958576894,
+      -0.06459472321154291
+     ]
+    },
+    "names: familiar": {
+     "pairs": 243,
+     "accuracy": 0.49588477366255146,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0962676485656499,
+      -0.10042485727429938,
+      -0.09231543028941092
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.10163073024747758,
+      -0.09098896093103113
+     ]
+    }
+   },
+   "wave-back": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.976027397260274,
+     "both_correct": 0.952054794520548,
+     "query_sensitivity": [
+      1.1167166775184978,
+      1.0681998282596972,
+      1.163737181729607
+     ]
+    },
+    "saw / waved (cross)": {
+     "pairs": 73,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      1.3407867630154562,
+      1.2850067837509103,
+      1.3854107464270933
+     ]
+    },
+    "saw / smiled (cross)": {
+     "pairs": 73,
+     "accuracy": 0.952054794520548,
+     "both_correct": 0.9041095890410958,
+     "query_sensitivity": [
+      0.8926465920215391,
+      0.8545947606151046,
+      0.9230880571466867
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.9627659574468085,
+     "both_correct": 0.925531914893617,
+     "query_sensitivity": [
+      1.0803818061522883,
+      1.0137807148959217,
+      1.145988573475767
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      1.182398944988184,
+      1.1187313094888203,
+      1.246066580487548
+     ]
+    }
+   },
+   "wave-back, names only": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / waved at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / smiled at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "one-entity (control)": {
+    "all": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.6261665401488264,
+      0.41742111302172424,
+      0.8407031728896066
+     ]
+    },
+    "went / found (cross)": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9795676210343659,
+      0.8335032333892389,
+      1.142762464747374
+     ]
+    },
+    "went ... and (within)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24141694416084647,
+      0.3126200006304412
+     ]
+    },
+    "names: familiar": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.6100344202403124,
+      0.34060293714011264,
+      0.9130131419456374
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573405,
+      0.3612546311742448,
+      0.9761232278346483
+     ]
+    }
+   }
+  },
+  "both": {
+   "attr-name": {
+    "all": {
+     "pairs": 477,
+     "accuracy": 0.5,
+     "both_correct": 0.033542976939203356,
+     "query_sensitivity": [
+      0.017014099906276024,
+      -0.004616034990213429,
+      0.03809488485396652
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5094339622641509,
+     "both_correct": 0.0440251572327044,
+     "query_sensitivity": [
+      0.02068621856975117,
+      -0.02465381100287595,
+      0.06604155812152489
+     ]
+    },
+    "owned / played with (cross)": {
+     "pairs": 159,
+     "accuracy": 0.49056603773584906,
+     "both_correct": 0.05660377358490566,
+     "query_sensitivity": [
+      0.021569050096514893,
+      -0.024003059524381264,
+      0.06715270130899617
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.00878703105256201,
+      -0.0022030186732677442,
+      0.020105891801747332
+     ]
+    },
+    "names: familiar": {
+     "pairs": 297,
+     "accuracy": 0.5050505050505051,
+     "both_correct": 0.030303030303030304,
+     "query_sensitivity": [
+      0.033273802242246665,
+      0.005051349575934694,
+      0.061624508460424485
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 180,
+     "accuracy": 0.49166666666666664,
+     "both_correct": 0.03888888888888889,
+     "query_sensitivity": [
+      -0.009814408948075535,
+      -0.041219155409737154,
+      0.022181979244355336
+     ]
+    }
+   },
+   "attr-pron": {
+    "all": {
+     "pairs": 318,
+     "accuracy": 0.5125786163522013,
+     "both_correct": 0.07861635220125786,
+     "query_sensitivity": [
+      0.011896704156032705,
+      -0.016961972644243116,
+      0.039129414991523025
+     ]
+    },
+    "had / picked up (cross)": {
+     "pairs": 159,
+     "accuracy": 0.5251572327044025,
+     "both_correct": 0.15723270440251572,
+     "query_sensitivity": [
+      0.022687440280036057,
+      -0.03515935282476513,
+      0.07937391849680427
+     ]
+    },
+    "had ... and (within)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0011059680320293574,
+      -0.002083783743158398,
+      0.004247521503346684
+     ]
+    },
+    "names: familiar": {
+     "pairs": 198,
+     "accuracy": 0.5227272727272727,
+     "both_correct": 0.08585858585858586,
+     "query_sensitivity": [
+      0.027505369210464616,
+      -0.007325425394066864,
+      0.06237703602418212
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 120,
+     "accuracy": 0.49583333333333335,
+     "both_correct": 0.06666666666666667,
+     "query_sensitivity": [
+      -0.013857593183779942,
+      -0.061351367944376685,
+      0.03560601136850743
+     ]
+    }
+   },
+   "obj-pron": {
+    "all": {
+     "pairs": 387,
+     "accuracy": 0.4974160206718346,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.0994650944099519,
+      -0.09307858386480894
+     ]
+    },
+    "found / gave back (cross)": {
+     "pairs": 129,
+     "accuracy": 0.49224806201550386,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044523,
+      -0.08316638605044525,
+      -0.0831663860504452
+     ]
+    },
+    "took / returned (cross)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376945,
+      -0.14085956065376948,
+      -0.14085956065376942
+     ]
+    },
+    "found ... and (within)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.06467530451181479,
+      -0.06475465958576894,
+      -0.06459472321154293
+     ]
+    },
+    "names: familiar": {
+     "pairs": 243,
+     "accuracy": 0.49588477366255146,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0962676485656499,
+      -0.10042485727429937,
+      -0.09231543028941089
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982554,
+      -0.10163073024747757,
+      -0.09098896093103111
+     ]
+    }
+   },
+   "wave-back": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.976027397260274,
+     "both_correct": 0.952054794520548,
+     "query_sensitivity": [
+      1.1167166775184978,
+      1.0681998282596972,
+      1.163737181729607
+     ]
+    },
+    "saw / waved (cross)": {
+     "pairs": 73,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      1.3407867630154562,
+      1.2850067837509103,
+      1.3854107464270933
+     ]
+    },
+    "saw / smiled (cross)": {
+     "pairs": 73,
+     "accuracy": 0.952054794520548,
+     "both_correct": 0.9041095890410958,
+     "query_sensitivity": [
+      0.8926465920215391,
+      0.8545947606151046,
+      0.9230880571466867
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.9627659574468085,
+     "both_correct": 0.925531914893617,
+     "query_sensitivity": [
+      1.0803818061522883,
+      1.0137807148959217,
+      1.145988573475767
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      1.182398944988184,
+      1.1187313094888203,
+      1.246066580487548
+     ]
+    }
+   },
+   "wave-back, names only": {
+    "all": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / waved at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "saw / smiled at NAME (cross)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: familiar": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "one-entity (control)": {
+    "all": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.6261665401488264,
+      0.41742111302172424,
+      0.8407031728896066
+     ]
+    },
+    "went / found (cross)": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9795676210343659,
+      0.8335032333892389,
+      1.142762464747374
+     ]
+    },
+    "went ... and (within)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.2414169441608465,
+      0.3126200006304412
+     ]
+    },
+    "names: familiar": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.6100344202403124,
+      0.34060293714011264,
+      0.9130131419456374
+     ]
+    },
+    "names: unfamiliar": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573405,
+      0.3612546311742448,
+      0.9761232278346483
+     ]
+    }
+   }
+  }
+ },
+ "sensitivity vs cache": {
+  "none": {
+   "attr-name": [
+    5.120525480451456e-18,
+    -0.052237027336063405,
+    0.05324708687355104
+   ],
+   "attr-pron": [
+    -1.3965069492140335e-18,
+    -0.05308908605428261,
+    0.054240892710806454
+   ],
+   "obj-pron": [
+    2.811417478378949e-17,
+    -0.014981175067930317,
+    0.015043948745114536
+   ],
+   "wave-back": [
+    1.5208534583906253e-18,
+    -0.03676769903590925,
+    0.03707231666207185
+   ],
+   "wave-back, names only": [
+    0.0,
+    -0.03676769903590925,
+    0.03707231666207186
+   ],
+   "one-entity (control)": [
+    -0.47032833322404344,
+    -0.6436725799163241,
+    -0.30152237191023473
+   ]
+  },
+  "ptr": {
+   "attr-name": [
+    0.00017577371675499132,
+    -0.0058138235912735875,
+    0.006358630848505861
+   ],
+   "attr-pron": [
+    2.2580753617462492e-05,
+    -0.007895842965584512,
+    0.008127947970904985
+   ],
+   "obj-pron": [
+    1.7212760071707853e-18,
+    -1.3483328722837819e-17,
+    1.692588073717939e-17
+   ],
+   "wave-back": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wave-back, names only": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "one-entity (control)": [
+    -6.1679056923619804e-18,
+    -5.551115123125783e-17,
+    3.700743415417188e-17
+   ]
+  },
+  "signed": {
+   "attr-name": [
+    0.014085089555422012,
+    -0.003462179042563657,
+    0.03177302252025429
+   ],
+   "attr-pron": [
+    0.011343720140018033,
+    -0.009201810492483411,
+    0.032144787019057444
+   ],
+   "obj-pron": [
+    -5.4507073560408204e-18,
+    -0.021779137006286666,
+    0.021131084338643982
+   ],
+   "wave-back": [
+    1.1167166775184978,
+    1.0729468589339755,
+    1.1612299948113987
+   ],
+   "wave-back, names only": [
+    0.0,
+    -0.050474766578030905,
+    0.0511701173248116
+   ],
+   "one-entity (control)": [
+    0.018314973882801924,
+    -0.0024866324049284128,
+    0.05707632085263018
+   ]
+  },
+  "both": {
+   "attr-name": [
+    0.014260863272177012,
+    -0.004003418732793228,
+    0.032919643240762346
+   ],
+   "attr-pron": [
+    0.011366300893635497,
+    -0.010942807630613147,
+    0.03334821107595748
+   ],
+   "obj-pron": [
+    5.163828021512356e-18,
+    -0.021779137006286666,
+    0.021131084338644
+   ],
+   "wave-back": [
+    1.1167166775184978,
+    1.0729468589339755,
+    1.1612299948113987
+   ],
+   "wave-back, names only": [
+    0.0,
+    -0.050474766578030905,
+    0.0511701173248116
+   ],
+   "one-entity (control)": [
+    0.018314973882801917,
+    -0.0024866324049284128,
+    0.057076320852630175
+   ]
+  }
+ }
+}
