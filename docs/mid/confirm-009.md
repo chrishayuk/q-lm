@@ -37,8 +37,7 @@ Why (read after scoring; it changes no verdict):
   so it rejects the program even on most of its own training examples (12 of 60 right). Scored 0/80, as frozen. With the
   engine's definition it would score 77/80 within the cap and 80/80 with 10^6 steps: still not exact. This is a mismatch of
   contracts between the two, previously unseen because earlier acquired programs agreed on the tested inputs. It is **not fixed**
-  here; only tasks with `MOD` or `QUOT` can be affected (M3, COMPUTE-010 and the other tasks here use neither, gcd and any with
-  `MOD`/`QUOT` aside).
+  here. Of these ten tasks only gcd uses `MOD` and none uses `QUOT`; M3 and COMPUTE-010 use neither.
 - **gcd seed 14:** 22 queries, each of which found a program, with a round limit of 20: not found for lack of rounds, not of
   search budget.
 
