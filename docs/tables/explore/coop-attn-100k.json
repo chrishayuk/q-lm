@@ -1,0 +1,118 @@
+{
+ "note": "EXPLORATORY (2026-12-03, COOP-ATTN-001 diagnostic at 10k; protocol docs/qlm-coop-attn-001-protocol.md): cooperative",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 199474,
+    "pairs": 1281175,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 7.374201810674636e-15,
+    "seconds": 7.174147129058838
+   },
+   "ro": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 396605,
+    "pairs": 2517565,
+    "seconds": 1.8731839656829834
+   },
+   "fit": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.8183504546334802e-15,
+    "seconds": 0.4930458068847656
+   },
+   "sel": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.09091687202453613
+   }
+  }
+ },
+ "check": {
+  "select_bits_numpy": 4.4209029118587875,
+  "select_bits_recorded": 4.4209029118587875,
+  "select_per_token_max_abs_diff": 1.3322676295501878e-14,
+  "native_vs_numpy_read_max_abs_diff": 2.220446049250313e-16,
+  "select_per_token_engine_vs_recorded_max_abs_diff": 1.1102230246251565e-14,
+  "engine_vs_numpy (dev 0-999 split)": {
+   "p0 both": {
+    "loss_rel_diff": 1.434809432704277e-16,
+    "grad_max_rel_diff": 8.240251305217346e-15
+   },
+   "p0 r-only": {
+    "loss_rel_diff": 1.434809432704277e-16,
+    "grad_max_rel_diff": 3.735167793030438e-15
+   },
+   "perturbed both": {
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 4.559164399673643e-15
+   },
+   "perturbed r-only": {
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 4.81518146048598e-15
+   }
+  },
+  "finite_differences (300 training sentences, 6 random directions, h 1e-5)": [
+   {
+    "numeric": 0.001062079757474521,
+    "analytic_both": 0.0010620797171449505,
+    "analytic_r_only": 0.0009509126274614616,
+    "rel_err_both": 3.7972261824411554e-08,
+    "rel_err_r_only": 0.10466928611595003
+   },
+   {
+    "numeric": 0.0019412283558395413,
+    "analytic_both": 0.0019412284443184884,
+    "analytic_r_only": 0.0011433720078323495,
+    "rel_err_both": 4.5578845361550304e-08,
+    "rel_err_r_only": 0.41100592086814813
+   },
+   {
+    "numeric": 0.0016288741466752297,
+    "analytic_both": 0.0016288740190444754,
+    "analytic_r_only": 0.0005432148650422152,
+    "rel_err_both": 7.835519676768762e-08,
+    "rel_err_r_only": 0.6665090018458477
+   },
+   {
+    "numeric": -0.0017846284450229175,
+    "analytic_both": -0.0017846284187938675,
+    "analytic_r_only": -0.0012442004589824523,
+    "rel_err_both": 1.4697204921338477e-08,
+    "rel_err_r_only": 0.3028238104954812
+   },
+   {
+    "numeric": 0.0008911321458526799,
+    "analytic_both": 0.0008911321528419303,
+    "analytic_r_only": 0.0009801007650925573,
+    "rel_err_both": 7.843113353364863e-09,
+    "rel_err_r_only": 0.09983773972685922
+   },
+   {
+    "numeric": 3.358171518641484e-05,
+    "analytic_both": 3.35816949553607e-05,
+    "analytic_r_only": 0.0009197726811113823,
+    "rel_err_both": 6.024425501895267e-07,
+    "rel_err_r_only": 26.389091831839114
+   }
+  ],
+  "max_rel_err_both": 6.024425501895267e-07,
+  "k4_share_of_gradient_norm": 0.4532183935343887,
+  "cos(both, r-only)": 0.9290043131536369,
+  "at the base attention (full attention split att)": {
+   "grad_norm_both": 0.034299145188920646,
+   "grad_norm_r_only": 0.029151703522484335,
+   "cos(both, r-only)": 0.989649326698323
+  },
+  "seconds": 115.97626113891602
+ },
+ "arms": {}
+}
