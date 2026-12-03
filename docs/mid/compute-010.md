@@ -77,3 +77,25 @@ budget nor cancellation bounded the work (diagnosed from the code; no stack was 
 
 **Next.** Five seeds; cheaper calls (memoised, for example); sealed confirmation together with
 MID-COMPUTE-009.
+
+## Five seeds: protocol (written 2026-12-03, before the run)
+
+**Question.** Does the promotion result hold over five samplings of the examples? Script:
+`mid/compute010.py`; engine: `qlm` main 02b0d17 (`qlm-synth`).
+
+- **Per seed (0 to 4),** 30 draws, duplicates removed: the pool; the 4 smallest of distinct size start the
+  search. Ranges: multiplication n 0..6, k 1..9; a + b + 1 with a, b 0..6; power b 1..4, e 0..4;
+  factorial n 0..5. Factorial has at most 6 different inputs, so its seeds differ little beyond the
+  multiplication they call.
+- **Arms,** same examples and budgets: `promoted` (that seed's own acquired multiplication),
+  `irrelevant` (that seed's own a + b + 1), `none`. ADD and SUB only, 4 data registers, up to 4
+  nodes.
+- **Budgets:** those of the development run (100M expansions and 20 billion steps per query; a call
+  6 + 4(|x| + |y|) steps, at most 2^18), plus a 1,500 s wall-clock guard per acquisition,
+  reported if reached.
+- **Held out:** power b 1..4, e 5..9 (20 inputs); factorial n 6..9; scored by an executor in the script,
+  independent of the engine.
+- **Success** for a seed: the program is exact on every held-out input AND calls the operation.
+  A task passes at 4 of 5 seeds or more, with both controls at 1 of 5 or fewer. Reported whichever
+  way it goes, with budget exhaustion kept apart from "ruled out" and from "found but wrong".
+- **Not sealed:** the tasks, the prior and the budgets come from the development run.
