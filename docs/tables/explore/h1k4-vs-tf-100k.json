@@ -1,0 +1,21 @@
+{
+ "note": "H1@3+K4@3 (100k, 15k readout) vs the matched transformers on select, seed-pooled per-token bits, paired sentence bootstrap (overnight 2026-12-03)",
+ "TF-ATT-1 (1 head)": {
+  "qlm": 4.497896795259119,
+  "tf_mean_of_seeds": 4.471666444520001,
+  "qlm_minus_tf": 0.026230350739118335,
+  "ci95": [
+   0.007179240656369157,
+   0.045169474677744986
+  ]
+ },
+ "TF-ATT-4 (4 heads)": {
+  "qlm": 4.497896795259119,
+  "tf_mean_of_seeds": 4.176259442990683,
+  "qlm_minus_tf": 0.3216373522684363,
+  "ci95": [
+   0.3027552288411963,
+   0.34070345218583536
+  ]
+ }
+}
