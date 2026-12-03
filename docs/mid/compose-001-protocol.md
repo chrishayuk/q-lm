@@ -1,0 +1,48 @@
+# MID-COMPOSE-001: bottom-up composition (protocol, DRAFT 2026-12-03; development data only, not frozen)
+
+Prototype `mid/compose001.py`. It composes acquired capabilities, ADD, SUB, LOAD, inputs and 0/1 into straight-line programs, smallest first, keeping
+every intermediate term's value on all 40 training draws. It complements the program-graph search, which keeps loops and branches.
+
+## Question
+
+Does keeping intermediate values let a learner acquire compositions of three or more calls that the native search does not, in the same
+budget (30M choices, 10 billion logical steps, 900 s)? And which part does it: the straight-line restriction, bottom-up reuse, or deduplication?
+
+## Arms
+
+| arm | mechanism |
+|---|---|
+| native | the existing search, 4 nodes (control) |
+| **native-straight** | **the existing search's program class restricted to straight line, no retained values (control to be built): separates the restriction from the mechanism** |
+| tree | bottom-up, no deduplication |
+| dedup | one term per value vector |
+| cost | dedup, cheapest charged steps first |
+| abstract | dedup, plus abstractions acquired by earlier compositions (separate library) |
+| dedup+pair, dedup+all | dedup on the pair-selected four, or on all 64, with probing inside the budget |
+
+**Straight-line terms with value vectors are a smaller space than program graphs, and the dev tasks were written as straight lines.** Success
+over `native` alone is not evidence for bottom-up search. `tree` against `native-straight`, and `dedup` against `tree`, are the informative contrasts.
+
+## Development so far (seed 100; the five failed three-call tasks; relevant operations only)
+
+All five tasks are found and exact on 60/60 by tree, dedup and cost. The native search found none. Choices and time:
+
+| arm | choices | time |
+|---|---|---|
+| tree | 91k to 189k | 1 to 2.4 s |
+| dedup | 8k to 27k | 0.1 to 0.3 s |
+| cost | 169k to 467k | 7.5 to 41 s |
+
+- **Deduplication is not what makes these findable:** tree finds all five. It saves 6 to 11 times the choices. The restriction to straight line is the
+  likely main cause, untested until native-straight exists.
+- **cost** took more choices and time than dedup, and fewer steps than tree but more than dedup. No benefit seen.
+- A Python prototype against a compiled engine: compare choices and steps, not seconds.
+
+## Before freezing
+
+1. Build native-straight.
+2. Fresh tasks needing three, four and five calls, not sharing formulas with the development five; their relevant operations fixed first. Include at
+   least one whose answer needs a loop or branch, where this mechanism must fail and the native search is the arm to beat.
+3. Fix k, call limit, budgets, seeds (fresh), marks and the sealed inputs. Generalisation is measured separately from search: exact on held-out
+   inputs, with found-but-wrong reported apart from out-of-budget and wall-clock stops.
+4. A hybrid (bottom-up first, native for the rest) is its own arm, charged for both.
