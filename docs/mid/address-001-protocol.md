@@ -1,58 +1,63 @@
-# MID-ADDRESS-001: selecting among acquired capabilities (protocol, DRAFT 2026-12-03, not frozen, nothing run)
+# MID-ADDRESS-001: selecting among acquired capabilities (protocol, FROZEN 2026-12-03 before any evaluation run)
+
+Script `mid/address001.py` (sha256 cfa438bf7b56420f…), engine `qlm` main 0f6f8ab (binary sha256 989d6da71bf1…; fresh build: 234 tests passed,
+0 failed, 4 ignored; clippy and fmt clean). Development data: `tables/address001/dev-*.json` (seed 100).
 
 ## Question
 
-Given only a new task's examples, can a rule rank a library's capabilities well enough that acquisition costs about what it
-costs with the relevant ones alone? Task names and descriptions are never given.
+Given only a new task's examples, can a rule cut a library of acquired capabilities to **k = 4** so that acquisition succeeds about
+as often as with the relevant ones alone, in the same budget?
 
-## What the scaling run (merge-001, part B) already settles for the design
+## Supplied, acquired, selected
 
-- **Ordering alone cannot be the target.** With the relevant operations listed first, 32 capabilities still succeed in only 1 of
-  4 runs. A perfect ordering of a full library therefore fails at 32 and is expected to at 64 and 128. Two ceilings are needed:
-  **ordered oracle** (relevant first, all kept) and **subset oracle** (only the relevant ones).
-- **So selection must cut.** A ranking is used to offer the top k capabilities, k fixed in advance (k = 4 proposed), inside the same
-  budget. If the top k fails, that is a failure; no second try at a larger k.
-- **The present distractors are too easy to exclude.** They are all two-argument functions without memory, so
-  "reads memory" alone identifies `hop`. Arm C would win for a trivial reason.
+Supplied: interfaces, frames, budgets, the rules below, the generators. Acquired: every capability (own learner, own examples,
+qualified on separate inputs, distinct by identity) and every solution. Selected: which capabilities are offered. No rule
+sees a name or a held-out input. Only the two oracles know which operations are relevant.
 
-## Libraries
+## Design
 
-Sizes 8, 16, 32, 64 (128 only if 64 ran within budget). Distractors in equal parts, each acquired by its own learner, qualified,
-distinct by identity:
+- **Library:** 7 operations useful to some task (mul, hop, max2, absdiff, rem, tri, sumpre; those that fail to be acquired are
+  left out) and distractors drawn from 94: linear functions, memory readers, near relatives of the useful ones, one to three
+  arguments. Built separately for each seed. **Sizes 16 and 64.**
+- **Tasks:** diffhop (|a-b| hops), maxmul (max(a,b)·c), remmul ((a mod b)·c), mul3 (a·b·c), trimul (tri(a)·b), trihop (tri(a) hops). Memory
+  is always present. Seeds 0 to 4, 40 draws (duplicates removed).
+- **Budgets,** every arm: 4 nodes, 30M choices, 10 billion steps per query **less all probing steps** (probing at most 100M), 900 s guard,
+  as MID-MERGE-001. Judged on 60 fresh larger inputs by the script's own executor; per-operation no-op ablation.
+- **Probe examples:** 8, evenly spaced over the size-ordered training draws.
 
-1. linear functions (as before);
-2. **memory readers** with `hop`'s interface (M[a]+b, M[M[a]]+b, sums of two reads, …);
-3. **near relatives** of the relevant ones (a·b+1, hops then plus one, squares);
-4. different numbers of arguments.
+| arm | offers |
+|---|---|
+| flat | all, shuffled |
+| random | 4 at random (the first 4 of that order) |
+| direct | the 4 that agree best with the answers alone |
+| intermediate | the 4 best when their output may be combined once with an input or constant, or used as an address |
+| pair | the 4 best by share of examples explained by one capability fed into another |
+| paircost | as pair, ties to the cheaper (mean steps) |
+| ordered | relevant first, then all (oracle) |
+| subset | only the relevant (oracle) |
+| none | nothing |
 
-Near relatives may genuinely help. A run that succeeds through one counts as task success and is reported apart.
+Ties follow one shuffled order, the same for every arm. **Structural similarity and learned relevance are not evaluated:** two past
+tasks are too little history. An interface arm (argument counts, memory) was dropped: on development it filtered nothing.
 
-## Arms
+## Marks (per arm and size, over 30 runs)
 
-| arm | rule | status |
-|---|---|---|
-| flat | library order shuffled, all kept | baseline |
-| random k | a random k | baseline |
-| interface | compatible argument counts and memory access | cheap filter |
-| behaviour | signatures from executing each capability on the task's own example inputs, compared with the required outputs | to specify |
-| structure | similarity of the call graph to programs acquired before | to specify |
-| learned | relevance counts from previous acquisitions | needs a history of tasks |
-| ordered oracle, subset oracle | relevant first; relevant only | ceilings |
+- **Passes** if its successes (exact 60/60) are at least 80% of subset's, and random's are at most half of the arm's.
+- **Primary: pair at size 64.** direct, intermediate and paircost are secondary and compared with it. Not a tuning target: no
+  arm, k or task is changed after the first evaluation run.
+- **If subset succeeds in fewer than 20 of 30 runs** the experiment says nothing about selection and is reported so.
 
-- **Costs are counted:** steps spent on signatures come out of the same total as the search.
-- **Behaviour is defined on the task's training examples only.** Held-out inputs are never used for ranking.
-- **Learned** is fitted on tasks disjoint from the evaluation tasks, including in which pairs of operations they use. With only a few
-  tasks available it may have too little to learn from; then it is reported as not evaluable, rather than tuned.
+## What was seen before freezing
 
-## Tasks, measures, marks (proposed)
+- Seed 100: all arms on `scale` and `far` (used for nothing above but the decision to drop interface); the two reference arms on 16
+  candidate evaluation tasks. **Tasks were kept if subset succeeded and none failed:** the set favours what this search can solve.
+  Dropped: summul (sumpre was not acquired), max3 (none solves it), fact (found but wrong), hopmax (found but wrong, 45/60), remhop (solved
+  without rem).
+- **Five three-call tasks (maxdiff, hopdiff, prodrem, sqdiff, maxhops): not acquired even by the subset arm, out of budget at three
+  nodes.** Search, not selection, limits them. They are outside this experiment, so it says nothing about them.
 
-- Development: `scale`, `far` (already seen; never evidence). Evaluation: new tasks with other operation pairs, written and frozen
-  before any arm runs on them, **including some that need two calls of one operation.**
-- Recall of the relevant operations in the top k; task success with reuse of each; choices, steps and seconds, ranking included.
-- **Pass, per arm and size:** at least 80% of the subset oracle's successes, random k at most half of that arm's, over 5 seeds and
-  at least 4 evaluation tasks.
-- Statuses as before (`exhausted`, `out_of_budget`, found and wrong), recorded **per query with its own counts**.
+## Known limits, stated in advance
 
-## Open before freezing
-
-Evaluation tasks; the behaviour and structure rules; k; whether the budget of one query stays 10 billion steps.
+- All six tasks are two calls in a chain, which is what **pair** tries. A pass shows cheap pre-search beats offering everything; it is not
+  evidence that relevance was inferred, nor about tasks needing loops or three calls.
+- Four tasks lie outside the arithmetic–traversal pair, though all use acquired arithmetic; mul3 calls one operation twice.

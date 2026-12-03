@@ -1,0 +1,2323 @@
+{
+"argv": [
+"mid/address001.py",
+"/private/tmp/claude-501/s/784432689746/scratchpad/dev-ceil.json"
+],
+"engine_sha256": "989d6da71bf1f0fade545c5eab2a3cee9d31f0292a57187c29a521087dfbe854",
+"plan": {
+"max_nodes": 4,
+"max_expansions_per_query": 30000000,
+"max_steps_per_query": 10000000000,
+"max_rounds": 30,
+"result_bits": 4096,
+"work_bits": 8192,
+"order": "reuse_first"
+},
+"k": 4,
+"probes": 8,
+"probe_steps": 100000000,
+"script_sha256": "425ac4ab066ced0018a13f2f89be9904db44050792c6c2f0ef73cef6de673bea",
+"libraries": [
+{
+"seed": 100,
+"name": "mul",
+"found": true,
+"cost": {
+"expansions": 147736,
+"steps": 4761983,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.14,
+"rss": 19972096
+},
+"qualified": true,
+"id": "a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "hop",
+"found": true,
+"cost": {
+"expansions": 8404305,
+"steps": 292551451,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 7.25,
+"rss": 20135936
+},
+"qualified": true,
+"id": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "max2",
+"found": true,
+"cost": {
+"expansions": 2356,
+"steps": 82378,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19873792
+},
+"qualified": true,
+"id": "7c28f2f5e4255487a2a58bff72d189475808618688d3935268fd0e6270ee3ac6",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "absdiff",
+"found": true,
+"cost": {
+"expansions": 126763,
+"steps": 4126651,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.11,
+"rss": 19873792
+},
+"qualified": true,
+"id": "d61c924ec631d77fb40596beed16b31329f5a0a28f148d65062143ad03f98f56",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "rem",
+"found": true,
+"cost": {
+"expansions": 12078,
+"steps": 386492,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.01,
+"rss": 19890176
+},
+"qualified": true,
+"id": "afdf9c8765bcf0e1117a9f71643ae38ce1dc1bd11e9b8b245428c4c414a1bb27",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "tri",
+"found": true,
+"cost": {
+"expansions": 951,
+"steps": 30966,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19611648
+},
+"qualified": true,
+"id": "d2a4b9c8adc8985cc8094707566168b16bcaba16725ad86c02c131d364fe3a52",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "sumpre",
+"found": false,
+"cost": {
+"expansions": 26826738,
+"steps": 884570619,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 17.58,
+"rss": 19972096
+},
+"qualified": false,
+"kept": false
+},
+{
+"seed": 100,
+"name": "mulplus",
+"found": true,
+"cost": {
+"expansions": 3715950,
+"steps": 132769798,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 3.08,
+"rss": 19939328
+},
+"qualified": true,
+"id": "fc1519ac9180a0efb6efd772bcd3603f7ef982699b3df48a8f0868ad7da55b92",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin1,1,2",
+"found": true,
+"cost": {
+"expansions": 737429,
+"steps": 25436827,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.55,
+"rss": 19939328
+},
+"qualified": true,
+"id": "ba146a980b7b9cedd61e04690bb5de6a7a1a7ab038f8b16cd4889542683e4a81",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin1,-1,2",
+"found": true,
+"cost": {
+"expansions": 3267425,
+"steps": 119471349,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 2.49,
+"rss": 20004864
+},
+"qualified": true,
+"id": "1e5de3e23716e9a1f9bf6058bff1dd6ac5f45d057c3b1b5097211b9c070c6a6c",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin2,2,0",
+"found": true,
+"cost": {
+"expansions": 277,
+"steps": 8557,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19709952
+},
+"qualified": true,
+"id": "1485e70b9da851c3112f98f43e7a93adaba4fd6ba716ca9582b7a70861936976",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,-2,1",
+"found": true,
+"cost": {
+"expansions": 15187,
+"steps": 488130,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.01,
+"rss": 19759104
+},
+"qualified": true,
+"id": "2b8a11a057bc91b8f7d5107c46f9a93b8ac8dc32755b14c1485edf2bca88b970",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "dbl1",
+"found": true,
+"cost": {
+"expansions": 112,
+"steps": 3361,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19578880
+},
+"qualified": true,
+"id": "1ab2e6c82f8f798c293053a12cb1720538fea0996da4a77e031e3064b352b0c4",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin1,1,0",
+"found": true,
+"cost": {
+"expansions": 33,
+"steps": 860,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19628032
+},
+"qualified": true,
+"id": "aec86a21694e492c3d677a7f83cc069cce1b0ee6108d2bde0172948052c159ae",
+"steps_nodes": 1,
+"kept": true
+},
+{
+"seed": 100,
+"name": "look1d",
+"found": true,
+"cost": {
+"expansions": 698,
+"steps": 24703,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19890176
+},
+"qualified": true,
+"id": "96aee437e88e86b6ab53f1478fd3856e1049055db9256aeee18c8b28fac1a0fd",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "neg",
+"found": true,
+"cost": {
+"expansions": 70,
+"steps": 1870,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19480576
+},
+"qualified": true,
+"id": "a8905bdbb20e78aa200f363179f75bbb19772f15068a1508b548febe18e6ea87",
+"steps_nodes": 1,
+"kept": true
+},
+{
+"seed": 100,
+"name": "look",
+"found": true,
+"cost": {
+"expansions": 175371,
+"steps": 6050968,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.15,
+"rss": 20004864
+},
+"qualified": true,
+"id": "937f6758d7c275a3967e3c9f8afc14173112741cfca0363aed54d15381a95986",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,-1,-1",
+"found": true,
+"cost": {
+"expansions": 2107,
+"steps": 74583,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19791872
+},
+"qualified": true,
+"id": "ebc8cee35ef92b84caa46ffc11728d04f347f6134217eda291dc17c3a421465a",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,-1,2",
+"found": true,
+"cost": {
+"expansions": 2977,
+"steps": 100886,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19775488
+},
+"qualified": true,
+"id": "c17f8851b1d1aa20afb8d18f3b6b0ef704441fe6c4b3c5c0905c7d9beafa96c2",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,2,-1",
+"found": true,
+"cost": {
+"expansions": 1908,
+"steps": 67605,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19726336
+},
+"qualified": true,
+"id": "ea1156a72b0d4b49bf0c5bf986ab35851ed9bab91068740970bb8d122fd44db0",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "look1a",
+"found": true,
+"cost": {
+"expansions": 16825,
+"steps": 575210,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.01,
+"rss": 19955712
+},
+"qualified": true,
+"id": "f9e1ea7f6017f72440a8574b53d314f0d13a7e9d88ed86152fde1e390bafefc1",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin2,-1,2",
+"found": true,
+"cost": {
+"expansions": 215771,
+"steps": 6686493,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.16,
+"rss": 19955712
+},
+"qualified": true,
+"id": "cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,2,0",
+"found": true,
+"cost": {
+"expansions": 40,
+"steps": 1064,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19611648
+},
+"qualified": true,
+"id": "52fb7b02d5eede0845abf432318c8e4f6f53b6d357552255ebd56c08d99aa333",
+"steps_nodes": 1,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin2,-1,0",
+"found": true,
+"cost": {
+"expansions": 16719,
+"steps": 529285,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.02,
+"rss": 19939328
+},
+"qualified": true,
+"id": "54a00f7189883846becbd4559ce54c5ae2f6fbfea8b1f2478d38f9a3dd21cab7",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "hop1",
+"found": true,
+"cost": {
+"expansions": 4228582,
+"steps": 143931788,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 3.4,
+"rss": 20168704
+},
+"qualified": true,
+"id": "3dbf2636fd660455afaf2dd18bc2290a648768aeee6bc8e13891e1468f93f5fb",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,-2,-1",
+"found": true,
+"cost": {
+"expansions": 30681,
+"steps": 1090865,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.03,
+"rss": 19775488
+},
+"qualified": true,
+"id": "aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "looksub",
+"found": true,
+"cost": {
+"expansions": 90767,
+"steps": 3103390,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.08,
+"rss": 19988480
+},
+"qualified": true,
+"id": "c595bbad090cbaf9bc6b640cdc669e3acd61cd4ab364b7ff975c2f67f5224b2a",
+"steps_nodes": 2,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin1,2,1",
+"found": true,
+"cost": {
+"expansions": 212044,
+"steps": 7348103,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.17,
+"rss": 19939328
+},
+"qualified": true,
+"id": "a41f611cdec78028c8fe2c2e736a2d19511ee867d4b06ee948dd9dabf2062e25",
+"steps_nodes": 3,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,-1,1",
+"found": true,
+"cost": {
+"expansions": 147,
+"steps": 4522,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19628032
+},
+"qualified": true,
+"id": "aefc6b6ed9c5e9eaef8f97e29aaa1a5bacbe30c13a791154c65bb8b1a4ab715d",
+"steps_nodes": 1,
+"kept": true
+},
+{
+"seed": 100,
+"name": "lin0,1,-1",
+"found": true,
+"cost": {
+"expansions": 115,
+"steps": 3533,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19595264
+},
+"qualified": true,
+"id": "088d897b75834c074bdd148c3e5319bc21f790d5dd6813f228f10ed83d23b5ff",
+"steps_nodes": 1,
+"kept": true
+},
+{
+"seed": 100,
+"sizes": {
+"16": 16
+}
+}
+],
+"rows": [
+{
+"task": "remhop",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"hop",
+"rem"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 17134384,
+"steps": 1149670184,
+"saved": 67732960,
+"calls": 152842694,
+"hits": 34887794,
+"secs": 32.23,
+"rss": 20578304
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 9,
+"steps": 136
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 341,
+"steps": 10534
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1806,
+"steps": 124104
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 10046,
+"steps": 564914
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 11751,
+"steps": 606969
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 615464,
+"steps": 44518779
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1503377,
+"steps": 97692647
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2545063,
+"steps": 170285189
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2545428,
+"steps": 171038929
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2541441,
+"steps": 171047167
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2469896,
+"steps": 165492163
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2467533,
+"steps": 165677348
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2422229,
+"steps": 162611305
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 57
+}
+},
+"program": [
+[
+"L0",
+0,
+1,
+2,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+3,
+2,
+4,
+[
+2,
+0,
+0
+]
+]
+],
+"success": true,
+"needed": {
+"hop": 57
+}
+},
+{
+"task": "diffhop",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"absdiff",
+"hop"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 1052146,
+"steps": 74678770,
+"saved": 17020013,
+"calls": 13514087,
+"hits": 7601343,
+"secs": 1.99,
+"rss": 20545536
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 8,
+"steps": 136
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1126,
+"steps": 85441
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2334,
+"steps": 129691
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2336,
+"steps": 129897
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 28397,
+"steps": 1539014
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 28248,
+"steps": 1536740
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 28308,
+"steps": 2073133
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 961389,
+"steps": 69184718
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 49,
+"1": 60
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"success": true,
+"needed": {
+"absdiff": 49,
+"hop": 60
+}
+},
+{
+"task": "remhop",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 84850610,
+"steps": 2870101420,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 77.63,
+"rss": 20398080
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 9,
+"steps": 136
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 341,
+"steps": 10534
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 890,
+"steps": 26986
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5472,
+"steps": 182930
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 7208,
+"steps": 225321
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 309158,
+"steps": 9833781
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 785957,
+"steps": 25067428
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 1215240,
+"steps": 38760650
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2416822,
+"steps": 81777285
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 20109511,
+"steps": 678133026
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1003986394
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1032096949
+}
+]
+},
+{
+"task": "diffhop",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 95821292,
+"steps": 3184497594,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 85.84,
+"rss": 20381696
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 8,
+"steps": 136
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 468,
+"steps": 15043
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5184,
+"steps": 171113
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 14931,
+"steps": 431585
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 407757,
+"steps": 14059332
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 11422,
+"steps": 406730
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 81871,
+"steps": 2451646
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 1057280,
+"steps": 32509266
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 14729970,
+"steps": 477834088
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 998290257
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 19512399,
+"steps": 644019465
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1014308933
+}
+]
+},
+{
+"task": "summul",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"mul"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 57908959,
+"steps": 16346525218,
+"saved": 14057026835,
+"calls": 317532578,
+"hits": 316765759,
+"secs": 63.22,
+"rss": 20414464
+},
+"recall": 0.5,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1860,
+"steps": 139846
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 19,
+"steps": 509
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 21,
+"steps": 576
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 4002630,
+"steps": 573738289
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 17985,
+"steps": 9293902
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 5626804029
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 164481,
+"steps": 136548067
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 23721962,
+"steps": 10000000000
+}
+]
+},
+{
+"task": "maxmul",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"mul",
+"max2"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 5396930,
+"steps": 685735429,
+"saved": 505717482,
+"calls": 47755039,
+"hits": 47594836,
+"secs": 6.66,
+"rss": 20496384
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 1077,
+"steps": 28101
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 2067,
+"steps": 203921
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 47886,
+"steps": 8181861
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 144871,
+"steps": 24127244
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1361282,
+"steps": 175380461
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1349050,
+"steps": 173805196
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2490697,
+"steps": 304008645
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 58,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"success": true,
+"needed": {
+"mul": 58,
+"max2": 58
+}
+},
+{
+"task": "summul",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 61792031,
+"steps": 2126163608,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 49.31,
+"rss": 20250624
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1115,
+"steps": 31915
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 19,
+"steps": 509
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 21,
+"steps": 576
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 1650127,
+"steps": 51659959
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 13189,
+"steps": 487397
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 992246431
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 127558,
+"steps": 4932646
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1076804175
+}
+]
+},
+{
+"task": "remmul",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"rem",
+"mul"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 6092808,
+"steps": 1019837090,
+"saved": 832291656,
+"calls": 46169844,
+"hits": 45954517,
+"secs": 7.23,
+"rss": 20627456
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 4,
+"steps": 4
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 619,
+"steps": 17947
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 2987,
+"steps": 548173
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 371,
+"steps": 14220
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 384,
+"steps": 14766
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 385,
+"steps": 14865
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 790,
+"steps": 29491
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 793,
+"steps": 29697
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 200042,
+"steps": 37294202
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 5886433,
+"steps": 981873725
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 51,
+"1": 51
+}
+},
+"program": [
+[
+"L0",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+1
+]
+],
+[
+"L1",
+0,
+0,
+3,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"success": true,
+"needed": {
+"rem": 51,
+"mul": 51
+}
+},
+{
+"task": "maxmul",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 80266750,
+"steps": 2535082922,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 72.57,
+"rss": 20316160
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1029,
+"steps": 24697
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 59,
+"steps": 1670
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 59594,
+"steps": 1869648
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 188774,
+"steps": 5578364
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 1254041,
+"steps": 34108934
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 161,
+"steps": 5077
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 119306,
+"steps": 4211977
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 8115269,
+"steps": 256605706
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 10528515,
+"steps": 325908836
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 883575152
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1023192861
+}
+]
+},
+{
+"task": "mul3",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"mul"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2913808,
+"steps": 372045052,
+"saved": 275589802,
+"calls": 19333449,
+"hits": 19285481,
+"secs": 3.47,
+"rss": 20480000
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 11,
+"steps": 201
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 1217,
+"steps": 38108
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1952,
+"steps": 253764
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 42,
+"steps": 954
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 46,
+"steps": 1020
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 80,
+"steps": 1973
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1603,
+"steps": 55263
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2908857,
+"steps": 371693769
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 54
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+1,
+0,
+1,
+[
+1,
+2,
+2
+]
+],
+[
+"L0",
+0,
+2,
+3,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"success": true,
+"needed": {
+"mul": 54
+}
+},
+{
+"task": "remmul",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 92374639,
+"steps": 3137009593,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 101.39,
+"rss": 20611072
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 4,
+"steps": 4
+},
+{
+"nodes": 1,
+"status": "found",
+"expansions": 619,
+"steps": 17947
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1522,
+"steps": 42568
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 371,
+"steps": 14220
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 384,
+"steps": 14766
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 385,
+"steps": 14865
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 790,
+"steps": 29491
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 793,
+"steps": 29697
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 3216844,
+"steps": 92773338
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 964161,
+"steps": 35328181
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 1300810,
+"steps": 47866581
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2187970,
+"steps": 76886528
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2438359,
+"steps": 84752288
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 4566750,
+"steps": 145670657
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 903321813
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 677197,
+"steps": 25560319
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 676631,
+"steps": 25574400
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 8243424,
+"steps": 305026217
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 8097623,
+"steps": 301151585
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1092934128
+}
+]
+},
+{
+"task": "max3",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"max2"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 148785,
+"steps": 13798230,
+"saved": 7064070,
+"calls": 867724,
+"hits": 862667,
+"secs": 0.2,
+"rss": 20381696
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 494,
+"steps": 15628
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 793,
+"steps": 40643
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1664,
+"steps": 141777
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 2524,
+"steps": 310563
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 3442,
+"steps": 344887
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 18471,
+"steps": 1431898
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 17585,
+"steps": 1395945
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 23949,
+"steps": 2435086
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 33398,
+"steps": 3361100
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 46465,
+"steps": 4320703
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 22
+}
+},
+"program": [
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+1,
+1
+]
+],
+[
+"L0",
+0,
+0,
+1,
+0,
+3,
+[
+0,
+2,
+2
+]
+]
+],
+"success": true,
+"needed": {
+"max2": 22
+}
+},
+{
+"task": "max3",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 99865,
+"steps": 3275734,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.1,
+"rss": 20250624
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 471,
+"steps": 14377
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 249,
+"steps": 7927
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1528,
+"steps": 53315
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 1549,
+"steps": 53712
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 96068,
+"steps": 3146403
+}
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {}
+},
+"program": [
+[
+"ADD",
+1,
+1,
+5,
+1,
+2,
+[
+0,
+0,
+1
+]
+],
+[
+"SUB",
+0,
+1,
+5,
+0,
+3,
+[
+0,
+2,
+2
+]
+]
+],
+"success": true,
+"needed": {}
+},
+{
+"task": "mul3",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": false,
+"error": null,
+"cost": {
+"expansions": 71483564,
+"steps": 2423688878,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 73.32,
+"rss": 20299776
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "found",
+"expansions": 11,
+"steps": 201
+},
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 1164,
+"steps": 34812
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 29,
+"steps": 697
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 42,
+"steps": 954
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 46,
+"steps": 1020
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 80,
+"steps": 1973
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 98184,
+"steps": 3048176
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 864939,
+"steps": 27633446
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 1857612,
+"steps": 58261101
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 823157,
+"steps": 27832749
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 1773296,
+"steps": 59398509
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2584169,
+"steps": 86015870
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1012309109
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 3480833,
+"steps": 119382174
+},
+{
+"nodes": 4,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 1029768087
+}
+]
+},
+{
+"task": "fact",
+"seed": 100,
+"size": 16,
+"arm": "subset",
+"offered": [
+"mul"
+],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 38648783,
+"steps": 6567056787,
+"saved": 5165413166,
+"calls": 160701080,
+"hits": 160580988,
+"secs": 37.64,
+"rss": 20447232
+},
+"recall": 1.0,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 753,
+"steps": 36786
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 9641,
+"steps": 439221
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 741377,
+"steps": 47819341
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 3441286,
+"steps": 577246741
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 3616268333
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 4455725,
+"steps": 2325246365
+}
+],
+"judged": {
+"exact": 0,
+"held": 60,
+"needed": {}
+},
+"program": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"success": false,
+"needed": {}
+},
+{
+"task": "fact",
+"seed": 100,
+"size": 0,
+"arm": "none",
+"offered": [],
+"probe_steps": 0,
+"probe_secs": 0.0,
+"probe": null,
+"found": true,
+"error": null,
+"cost": {
+"expansions": 36620089,
+"steps": 1224751344,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 29.22,
+"rss": 20185088
+},
+"recall": null,
+"queries": [
+{
+"nodes": 1,
+"status": "exhausted",
+"expansions": 461,
+"steps": 14970
+},
+{
+"nodes": 2,
+"status": "found",
+"expansions": 7196,
+"steps": 251529
+},
+{
+"nodes": 2,
+"status": "exhausted",
+"expansions": 364717,
+"steps": 12587297
+},
+{
+"nodes": 3,
+"status": "found",
+"expansions": 2728706,
+"steps": 93719138
+},
+{
+"nodes": 3,
+"status": "out_of_budget",
+"expansions": 30000001,
+"steps": 991310498
+},
+{
+"nodes": 4,
+"status": "found",
+"expansions": 3519008,
+"steps": 126867912
+}
+],
+"judged": {
+"exact": 0,
+"held": 60,
+"needed": {}
+},
+"program": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"success": false,
+"needed": {}
+}
+]
+}
