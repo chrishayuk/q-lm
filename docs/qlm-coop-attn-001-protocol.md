@@ -107,3 +107,44 @@ converged H1@10+K4@10 readout.
   - each 30k readout refit: 2-4 h, warm-started;
   - three rounds: 6-10 h.
 - **Approval:** a multi-hour workload needs the user's explicit approval.
+
+## 100k result (2026-12-03, `docs/tables/explore/coop-attn-100k.json`; EXPLORATORY)
+
+The run ran from 14:48Z to 17:15Z, 2.5 h, and every arm finished complete. Select was read once, at 17:14:59Z. It is
+not blind.
+
+| arm | dev 0-999 | select | select − A0 [95% story bootstrap] | how it stopped |
+|---|---|---|---|---|
+| A0 base (BCh + converged 30k readout) | 4.4653 | 4.4209 | — | W sha256 2cd65700…, BCh p 0432a1b3… |
+| R readout-only refit | 4.4653 | 4.4209 | 0 | 0 iterations; grad max 9.8e-8 (≤ 1e-5): the base readout is converged |
+| F attention step, frozen readout, both pathways | 4.4613 | 4.4156 | −0.0053 [−0.0094, −0.0013] | early stopping, best at iteration 140 |
+| Fronly the same, r-only credit | 4.4653 | 4.4209 | 0 | line search fails at iteration 0 (ABNORMAL); dev 4.4674 at iteration 10 |
+| **FR** F's attention + readout refit | **4.4568** | **4.4106** | **−0.0103 [−0.0136, −0.0071]** | 785 iterations, converged (grad max 9.2e-8) |
+| C cooperative rounds | 4.4568 | 4.4106 | as FR | round 2 not kept (see below) |
+
+**C, round by round:**
+
+- Round 1 is FR: dev 4.4653 → 4.4568.
+- Round 2's attention step against FR's readout gets worse on dev from the first check: 4.4568 → 4.4607 at iteration
+  10, then 4.4605 and 4.4610. It stopped early, keeping iteration 0. Its readout refit therefore had nothing to do
+  (0 iterations).
+- So cooperative learning did not continue past one round.
+
+**Reading** (against the advisor's three questions):
+
+- **Does both-pathway credit matter? (F vs Fronly)** Yes, as at 10k. Credit through the embedding read alone cannot
+  move the attention: the line search fails at once. With both pathways, F improves dev by 0.004, and its select
+  interval excludes 0 (at 10k it did not).
+- **Does attention learning add value beyond extra readout fitting? (FR vs R)** Yes. The readout alone is already
+  converged (R = A0 exactly). Refitting it after the attention step gains −0.010 on select. That is about half the
+  10k gain (−0.020).
+- **Does repeated cooperation keep improving? (C vs FR)** No. One round recovers the mismatch between the old
+  attention and the role-enriched read. A second round finds no attention direction that improves dev.
+  - At this procedure (L-BFGS on M and qb, band biases fixed, early stopping on dev), the gain is a one-off
+    re-alignment, not a continuing cooperative trajectory.
+
+**Implied sentence-level contrast** (arithmetic only; no new interval was computed):
+
+- Means are additive on the identical select tokens. So FR against TF-ATT-1-S is about −0.051 − 0.010 = −0.061 bits
+  (seed mean), and against TF-ATT-4-S about +0.235.
+- Both stay on a non-blind split. FR is a dev-chosen candidate for COMPARE-001's Q1. It is not a finding.

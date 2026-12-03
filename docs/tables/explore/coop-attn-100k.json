@@ -120,8 +120,191 @@
    "what": "base attention runs/day100k/BCh-p.npy + converged readout runs/explore/ctx100k-ro30000-H1@3+K4@3-W.npy (the existing model)",
    "W_sha256": "2cd657002ff9a2ce730b9e15ec39edf441d95b42f22fbcc2829c9131a418de54",
    "p_sha256": "0432a1b39bd880809c20fdff68df8f735d92173f5573e81f83f346e64ada8628",
-   "complete": true
+   "complete": true,
+   "select_bits": 4.4209029118587875,
+   "select_minus_A0": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "F": {
+   "dev_bits": 4.461297401539835,
+   "attention": {
+    "dev_bits": 4.461297401539835,
+    "best_iter": 140,
+    "stop": "early stopping (dev 0-999)",
+    "trajectory": [
+     "0: 4.4653",
+     "10: 4.4632",
+     "20: 4.4621",
+     "30: 4.4618",
+     "40: 4.4617",
+     "50: 4.4616",
+     "60: 4.4614",
+     "70: 4.4614",
+     "80: 4.4614",
+     "90: 4.4614",
+     "100: 4.4614",
+     "110: 4.4613",
+     "120: 4.4614",
+     "130: 4.4613",
+     "140: 4.4613",
+     "150: 4.4613",
+     "160: 4.4613",
+     "170: 4.4613"
+    ],
+    "seconds": 1075.9849231243134,
+    "complete": true
+   },
+   "credit": "both",
+   "complete": true,
+   "select_bits": 4.415589482956112,
+   "select_minus_A0": [
+    -0.005313428902675102,
+    -0.009438302216107978,
+    -0.00129624379926033
+   ]
+  },
+  "Fronly": {
+   "dev_bits": 4.465298918166735,
+   "attention": {
+    "dev_bits": 4.465298918166735,
+    "best_iter": 0,
+    "stop": "ABNORMAL: ",
+    "trajectory": [
+     "0: 4.4653",
+     "10: 4.4674"
+    ],
+    "seconds": 371.02361011505127,
+    "complete": true
+   },
+   "credit": "r-only",
+   "complete": true,
+   "select_bits": 4.4209029118587875,
+   "select_minus_A0": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R": {
+   "dev_bits": 4.465298918166735,
+   "readout": {
+    "dev_bits": 4.465298918166735,
+    "complete": true,
+    "iterations": 0,
+    "seconds": 21.384124994277954,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "grad_max (full objective)": 9.808537485016914e-08,
+    "objective": 3.1632355671603274
+   },
+   "from": "A0",
+   "what": "readout-only refit control (base attention)",
+   "complete": true,
+   "select_bits": 4.4209029118587875,
+   "select_minus_A0": [
+    -7.660630082901298e-17,
+    -1.2991075010801753e-16,
+    -1.3349879588189428e-17
+   ]
+  },
+  "FR": {
+   "dev_bits": 4.4567639649832556,
+   "readout": {
+    "dev_bits": 4.4567639649832556,
+    "complete": true,
+    "iterations": 785,
+    "seconds": 6968.336029052734,
+    "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "grad_max (full objective)": 9.23374186947406e-08,
+    "objective": 3.1414260587398175
+   },
+   "from": "F",
+   "complete": true,
+   "select_bits": 4.410616370134147,
+   "select_minus_A0": [
+    -0.010286541724640405,
+    -0.013620467277815348,
+    -0.00706786550788031
+   ]
+  },
+  "C": {
+   "dev_bits": 4.4567639649832556,
+   "rounds (round 1 = FR)": [
+    {
+     "round": 2,
+     "attention": {
+      "dev_bits": 4.4567639649832556,
+      "best_iter": 0,
+      "stop": "early stopping (dev 0-999)",
+      "trajectory": [
+       "0: 4.4568",
+       "10: 4.4607",
+       "20: 4.4605",
+       "30: 4.4610"
+      ],
+      "seconds": 200.4873731136322,
+      "complete": true
+     },
+     "readout": {
+      "dev_bits": 4.4567639649832556,
+      "complete": true,
+      "iterations": 0,
+      "seconds": 21.681135177612305,
+      "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "grad_max (full objective)": 9.233741869506247e-08,
+      "objective": 3.1414260587398175
+     },
+     "complete": true,
+     "kept": false
+    }
+   ],
+   "state_from": "FR",
+   "complete": true,
+   "stopped": null,
+   "select_bits": 4.410616370134147,
+   "select_minus_A0": [
+    -0.010286541724640405,
+    -0.013620467277815348,
+    -0.00706786550788031
+   ]
   }
  },
- "select": "NOT READ: incomplete arms ['F', 'Fronly', 'R', 'FR', 'C']"
+ "select": "NOT READ: incomplete arms ['F', 'Fronly', 'R', 'FR', 'C']",
+ "C_progress": {
+  "rounds": [
+   {
+    "round": 2,
+    "attention": {
+     "dev_bits": 4.4567639649832556,
+     "best_iter": 0,
+     "stop": "early stopping (dev 0-999)",
+     "trajectory": [
+      "0: 4.4568",
+      "10: 4.4607",
+      "20: 4.4605",
+      "30: 4.4610"
+     ],
+     "seconds": 200.4873731136322,
+     "complete": true
+    },
+    "readout": {
+     "dev_bits": 4.4567639649832556,
+     "complete": true,
+     "iterations": 0,
+     "seconds": 21.681135177612305,
+     "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "grad_max (full objective)": 9.233741869506247e-08,
+     "objective": 3.1414260587398175
+    },
+    "complete": true,
+    "kept": false
+   }
+  ],
+  "from": "FR",
+  "best_dev": 4.4567639649832556
+ },
+ "select_read_at": "2026-12-03T17:14:59Z",
+ "seconds": 8766.048147201538
 }
