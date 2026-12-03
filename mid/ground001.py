@@ -275,7 +275,7 @@ class Model:
             k = int(self.scores(w, r)[0].argmax())
             by.setdefault(r["s"]["text"], []).append(int(r["val"][k] == r["s"]["ans"]))
         self.templates = {t: round(sum(x) / len(x), 2) for t, x in by.items()}
-        return {k: (v if k in ("n", "distract_n") else round(v / (out["distract_n"] if k == "distract_e2e" else out["n"]), 3)) for k, v in out.items()}
+        return {k: (v if k in ("n", "distract_n") else round(v / max(1, out["distract_n"] if k == "distract_e2e" else out["n"]), 3)) for k, v in out.items()}
 
 
 ARMS = {"floor": (), "words": ("words",), "words+match": ("words", "match"), "base": ("base",), "base+match": ("base", "match"), "shufbase+match": ("base", "match"), "oldbase+match": ("base", "match"),

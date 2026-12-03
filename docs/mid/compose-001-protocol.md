@@ -51,6 +51,9 @@ All five tasks are found and exact on 60/60 by tree, dedup and cost. The native 
   seeds each, it returned nothing in all 40 (exhausted at four applications); no wrong program was accepted. A richer library
   or more calls raises that risk.
 
+- **No selection, 61 capabilities** (64 requested; `dev-library64.json`, seed 100): dedup finds 5 of 5, exact on held-out inputs for 5, in 386,720 to 2,780,015 choices and
+  up to 36 s. cost-first: 0 found of 5; the rest: wall clock.
+
 ## Staged search (proposed arm)
 
 Direct retrieval, then straight line, then conditions, then iteration, then the unrestricted graph, each with a fixed share of one budget. **Discarding
