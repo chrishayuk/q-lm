@@ -1,0 +1,2 @@
+  fblock-F1-10k-att-uniform readout refit (64 inputs): dev 0-999 5.5664 -> 5.3334 (best at 80); early stopping (dev 0-999); 159s
+derived ckpt/fblock-F1-10k-att-uniform (f8cd4924a6766c1e): attention {'k': None, 'selection': 'all', 'self': False, 'start': False, 'temp': None, 'weighting': 'uniform', 'window': None}; select 5.337068 vs recorded 5.337069; max per-token gap 7.8e-06

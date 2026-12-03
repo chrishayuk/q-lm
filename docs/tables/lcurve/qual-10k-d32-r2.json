@@ -1,0 +1,76 @@
+{
+ "manifests": [
+  {
+   "engine_module": "/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so",
+   "attention": "native qlm.AttentionStep",
+   "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+   "optimiser": "SciPy L-BFGS-B (Python)",
+   "parity": {
+    "att": {
+     "states_max_abs_diff": 2.220446049250313e-16,
+     "positions": 140582,
+     "pairs": 949466,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 1.3125999197042542e-14,
+     "seconds": 28.736979961395264
+    },
+    "fit": {
+     "states_max_abs_diff": 2.220446049250313e-16,
+     "positions": 14199,
+     "pairs": 95751,
+     "loss_rel_diff": 0.0,
+     "grad_max_rel_diff": 8.008772118322344e-16,
+     "seconds": 2.8925130367279053
+    },
+    "sel": {
+     "states_max_abs_diff": 2.220446049250313e-16,
+     "positions": 25865,
+     "pairs": 160342,
+     "seconds": 0.1553957462310791
+    }
+   },
+   "started": "2026-12-01T08:23:45Z",
+   "threads": "4",
+   "research_revision": {
+    "commit": "14a9149d86c175f837c65343093e900a0ac03559",
+    "dirty": true
+   }
+  }
+ ],
+ "config": {
+  "hash": "f638bca5abe2067c7e7e23cbd4ac85b2396ca6697fb5c4cc3a613890be156619",
+  "spec": {
+   "engine_sha256": "5f3147add1c6f0b6e6e6056a792a5cf87e9f103aecd8dc0d3a9bc833a66eb42f",
+   "representations": "d02d465c7d7410cd39c5bf2c18fe66efb0e98e6b51b7f13647ff4ad10b226947",
+   "train_text": "5ad69c671fbb169c2bbbbf6b31eabed2d165af9a9c6627e63eeefdaacf397cf2",
+   "dev_text": "f15607e5f1b912ae7fac6cef623a221bbb60b2159111fd2cabfc82d438a5cccf",
+   "cell": [
+    32,
+    10000,
+    10000,
+    10000
+   ],
+   "extra": {
+    "script": "ro_qual2 r2",
+    "objective": "mean NLL + lam_w/2|W|^2 + lam_b/2|b|^2 (exact sqrt(m) collapsed, native)",
+    "grid": [
+     1.0,
+     0.1,
+     0.01,
+     0.001,
+     0.0001,
+     1e-05,
+     1e-06
+    ],
+    "lam_b0": 0.0001,
+    "max_ext": 2,
+    "tie": 0.0001,
+    "gtol": 1e-07,
+    "ftol": 1e-14,
+    "gmax_ok": 1e-05,
+    "attention_step": "L2 lam_M 1e-2, lam_q 1e-3, L-BFGS-B maxiter 300 gtol 1e-7",
+    "rounds": 3
+   }
+  }
+ }
+}

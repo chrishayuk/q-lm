@@ -234,6 +234,8 @@ reference (parity tests), after which new experiments call the engine. Rules for
 Which Python file prototypes which engine module, and what is not ported:
 [docs/architecture/prototype-inventory.md](docs/architecture/prototype-inventory.md).
 
+All documents, and where new ones go: [`docs/README.md`](docs/README.md).
+
 ## Direction
 
 The long-term target is a learned, executable grammar that models language

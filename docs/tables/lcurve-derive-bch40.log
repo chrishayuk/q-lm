@@ -1,0 +1,5 @@
+=== LEARNING-CURVE-001 cell derive-bch40 at 2026-12-02T00:54:37Z: d 64, N_rep 100000, N_att 15000, N_ro 15000; arms ['U']; 631871.09 h to the deadline; representations data-ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 1281175 over 199474 positions; 1s; peak RSS 0.44 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-engine-track/target/pyrepr/qlm.so); parity {}
+ckpt/day-100k-BCh40-pen: engine select 4.551672; reference 4.551672; max per-token gap 4.2e-13
+ckpt/day-100k-BCh40-pen-T: engine select 4.540923; reference 4.540923; max per-token gap 4.4e-13

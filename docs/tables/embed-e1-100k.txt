@@ -1,0 +1,190 @@
+PPMI: 8525 words x 34108 contexts, 560230 positive entries; 1s
+svd-32: 0s
+
+== svd-32: 32 dimensions, 233472 non-zero values (27.4 per word), 1.1 MB as float32
+  dog: cat, bear, bird, dragon, frog, squirrel, rabbit, duck
+  puppy: robot, pig, kitten, dog, dragon, bunny, frog, cat
+  cat: bear, bird, dog, frog, rabbit, mouse, bunny, squirrel
+  ran: walked, hopped, stepped, jumped, skipped, went, crawled, rushed
+  jumped: hopped, walked, stepped, ran, skipped, swam, crawled, flew
+  happy: relieved, tired, angry, surprised, curious, sad, excited, helpless
+  sad: scared, confused, tired, worried, embarrassed, angry, upset, ashamed
+  she: he, they, john, jack, jill, jane, bob, billy
+  he: she, they, john, jack, jill, bob, jane, billy
+  mom: mum, dad, mommy, mother, aunt, daddy, parents, teacher
+  ball: balloon, car, wagon, doll, kite, block, blanket, book
+  park: woods, beach, forest, playground, garden, store, lake, jungle
+  big: small, large, huge, tiny, white, shiny, black, beautiful
+  quickly: carefully, slowly, happily, bravely, he, accidentally, she, gently
+  said: replied, shouted, asked, exclaimed, smiled, thought, nodded, says
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.89 (pct 100%; hard classes differ); cat/kitten 0.88 (pct 100%; hard classes differ); mom/mother 0.96 (pct 100%; hard classes differ); dad/father 0.85 (pct 100%; hard classes differ); ran/jumped 0.92 (pct 100%; hard classes differ); happy/glad 0.72 (pct 99%; hard classes same); big/huge 0.92 (pct 100%; hard classes differ); small/little 0.71 (pct 99%; hard classes differ); boy/girl 0.98 (pct 100%; hard classes same); said/asked 0.90 (pct 100%; hard classes differ)
+nmf-32: 6s, 202 iterations, reconstruction error 2098.7
+
+== nmf-32: 32 dimensions, 80438 non-zero values (9.4 per word), 1.1 MB as float32
+  dog: dragon, bunny, puppy, ant, cat, duck, frog, bear
+  puppy: dog, robot, dragon, pig, teacher, kitten, ant, bunny
+  cat: bird, rabbit, bear, mouse, frog, squirrel, fox, bunny
+  ran: stepped, walked, jumped, hopped, rushed, skipped, flew, swam
+  jumped: stepped, ran, walked, hopped, skipped, rushed, went, climbed
+  happy: scared, tired, curious, grateful, relieved, sad, surprised, angry
+  sad: scared, tired, curious, angry, confused, embarrassed, worried, upset
+  she: he, john, kitty, luther, wendy, billy, jack, bob
+  he: she, kitty, john, luther, they, everyone, wendy, billy
+  mom: mum, mother, dad, aunt, parents, father, teacher, brother
+  ball: balloon, kite, bone, car, doll, spoon, wagon, chain
+  park: kitchen, woods, beach, forest, airport, store, bushes, ground
+  big: small, white, green, red, yellow, pink, blue, large
+  quickly: happily, who, carefully, simply, finally, bravely, wasn, accidentally
+  said: replied, shouted, thought, smiled, explained, nodded, laughed, beamed
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.97 (pct 100%; hard classes differ); cat/kitten 0.95 (pct 100%; hard classes differ); mom/mother 0.99 (pct 100%; hard classes differ); dad/father 0.96 (pct 100%; hard classes differ); ran/jumped 0.97 (pct 100%; hard classes differ); happy/glad 0.65 (pct 94%; hard classes same); big/huge 0.93 (pct 100%; hard classes differ); small/little 0.91 (pct 99%; hard classes differ); boy/girl 1.00 (pct 100%; hard classes same); said/asked 0.88 (pct 99%; hard classes differ)
+
+== sparse8-32: 32 dimensions, 54247 non-zero values (6.4 per word), 1.1 MB as float32
+  dog: dragon, bunny, puppy, ant, cat, frog, duck, bird
+  puppy: dog, dragon, robot, kitten, teacher, pig, bunny, ant
+  cat: rabbit, bird, bear, mouse, fox, frog, squirrel, bunny
+  ran: stepped, walked, jumped, hopped, rushed, skipped, flew, swam
+  jumped: stepped, ran, walked, hopped, skipped, rushed, went, climbed
+  happy: scared, grateful, tired, curious, angry, sad, surprised, weak
+  sad: tired, scared, curious, angry, confused, embarrassed, hungry, helpless
+  she: he, john, kitty, luther, wendy, billy, jack, bob
+  he: she, kitty, john, luther, they, everyone, wendy, billy
+  mom: mother, dad, mum, aunt, parents, father, brother, teacher
+  ball: balloon, kite, wagon, doll, bone, spoon, chain, shirt
+  park: kitchen, woods, beach, store, airport, forest, shore, bushes
+  big: small, green, white, red, yellow, pink, blue, large
+  quickly: who, happily, carefully, simply, finally, wasn, bravely, didn
+  said: replied, shouted, thought, smiled, explained, nodded, laughed, beamed
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.97 (pct 100%; hard classes differ); cat/kitten 0.95 (pct 100%; hard classes differ); mom/mother 0.99 (pct 100%; hard classes differ); dad/father 0.95 (pct 100%; hard classes differ); ran/jumped 0.97 (pct 100%; hard classes differ); happy/glad 0.64 (pct 94%; hard classes same); big/huge 0.93 (pct 100%; hard classes differ); small/little 0.91 (pct 99%; hard classes differ); boy/girl 1.00 (pct 100%; hard classes same); said/asked 0.88 (pct 99%; hard classes differ)
+svd-64: 1s
+
+== svd-64: 64 dimensions, 466944 non-zero values (54.8 per word), 2.2 MB as float32
+  dog: cat, bear, bird, rabbit, mouse, dragon, frog, squirrel
+  puppy: kitten, pig, robot, frog, cat, bunny, dog, duck
+  cat: dog, bird, bear, rabbit, mouse, bunny, frog, squirrel
+  ran: walked, hopped, skipped, jumped, crawled, swam, stepped, marched
+  jumped: hopped, ran, stepped, walked, skipped, flew, swam, crawled
+  happy: relieved, excited, surprised, proud, sad, delighted, amazed, lucky
+  sad: scared, confused, worried, upset, angry, tired, disappointed, embarrassed
+  she: he, they, jack, john, quickly, both, billy, jane
+  he: she, they, jack, john, quickly, both, billy, bob
+  mom: mum, dad, mommy, mother, parents, daddy, aunt, teacher
+  ball: balloon, car, kite, wagon, block, doll, truck, hat
+  park: woods, garden, forest, store, playground, pond, lake, museum
+  big: small, large, huge, the, tiny, giant, a, thick
+  quickly: carefully, slowly, she, he, happily, accidentally, both, gently
+  said: replied, exclaimed, smiled, shouted, thought, asked, answered, nodded
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.82 (pct 100%; hard classes differ); cat/kitten 0.80 (pct 100%; hard classes differ); mom/mother 0.92 (pct 100%; hard classes differ); dad/father 0.82 (pct 100%; hard classes differ); ran/jumped 0.85 (pct 100%; hard classes differ); happy/glad 0.72 (pct 100%; hard classes same); big/huge 0.82 (pct 100%; hard classes differ); small/little 0.73 (pct 100%; hard classes differ); boy/girl 0.94 (pct 100%; hard classes same); said/asked 0.76 (pct 100%; hard classes differ)
+nmf-64: 10s, 91 iterations, reconstruction error 2057.4
+
+== nmf-64: 64 dimensions, 121668 non-zero values (14.3 per word), 2.2 MB as float32
+  dog: cat, bird, puppy, duck, frog, bee, bug, bear
+  puppy: dog, robot, pig, duck, frog, cat, animal, bug
+  cat: bird, bear, dog, frog, bug, duck, rabbit, bunny
+  ran: jumped, skipped, hopped, walked, swam, stepped, rolled, raced
+  jumped: skipped, ran, hopped, swam, raced, walked, splashed, marched
+  happy: surprised, angry, anxious, hungry, helpless, relieved, excited, weak
+  sad: worried, dizzy, confused, nervous, scared, upset, embarrassed, frustrated
+  she: he, quickly, they, both, jack, john, carefully, happily
+  he: she, quickly, they, both, carefully, elise, happily, jack
+  mom: mum, dad, mommy, parents, daddy, teacher, mother, aunt
+  ball: balloon, doll, wagon, kite, car, blanket, puzzle, towel
+  park: woods, pond, bathtub, forest, museum, store, reef, river
+  big: pink, red, white, green, yellow, shiny, blue, large
+  quickly: he, she, they, both, carefully, happily, slowly, also
+  said: œ, perhaps, maybe, why, anytime, ˜, explained, sometimes
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.89 (pct 99%; hard classes differ); cat/kitten 0.86 (pct 99%; hard classes differ); mom/mother 0.89 (pct 99%; hard classes differ); dad/father 0.75 (pct 98%; hard classes differ); ran/jumped 0.91 (pct 100%; hard classes differ); happy/glad 0.46 (pct 90%; hard classes same); big/huge 0.92 (pct 100%; hard classes differ); small/little 0.71 (pct 98%; hard classes differ); boy/girl 0.95 (pct 100%; hard classes same); said/asked 0.45 (pct 89%; hard classes differ)
+
+== sparse8-64: 64 dimensions, 57060 non-zero values (6.7 per word), 2.2 MB as float32
+  dog: cat, bird, bee, frog, puppy, bug, duck, bear
+  puppy: dog, frog, cat, animal, bug, bee, bird, butterfly
+  cat: bird, bear, dog, bug, frog, bee, rabbit, duck
+  ran: jumped, skipped, hopped, walked, swam, stepped, rolled, raced
+  jumped: ran, skipped, hopped, swam, raced, splashed, walked, marched
+  happy: anxious, surprised, angry, hungry, helpless, relieved, excited, weak
+  sad: dizzy, nervous, confused, worried, scared, upset, embarrassed, frustrated
+  she: he, quickly, they, both, carefully, jack, john, happily
+  he: she, quickly, they, both, carefully, happily, elise, jack
+  mom: mum, dad, parents, mommy, daddy, mother, teacher, aunt
+  ball: pole, blanket, wagon, gear, balloon, doll, towel, chain
+  park: woods, pond, forest, bathtub, museum, store, valley, river
+  big: pink, red, white, green, yellow, shiny, blue, large
+  quickly: he, she, carefully, both, they, happily, slowly, also
+  said: œ, perhaps, maybe, anytime, why, ˜, sometimes, what
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.88 (pct 99%; hard classes differ); cat/kitten 0.85 (pct 99%; hard classes differ); mom/mother 0.89 (pct 99%; hard classes differ); dad/father 0.75 (pct 98%; hard classes differ); ran/jumped 0.91 (pct 100%; hard classes differ); happy/glad 0.35 (pct 84%; hard classes same); big/huge 0.91 (pct 100%; hard classes differ); small/little 0.71 (pct 98%; hard classes differ); boy/girl 0.94 (pct 100%; hard classes same); said/asked 0.43 (pct 90%; hard classes differ)
+svd-128: 1s
+
+== svd-128: 128 dimensions, 933888 non-zero values (109.5 per word), 4.4 MB as float32
+  dog: cat, bear, bird, bunny, dragon, puppy, mouse, frog
+  puppy: bunny, kitten, mouse, bear, frog, cat, duck, dog
+  cat: dog, bear, rabbit, bunny, bird, mouse, frog, duck
+  ran: hopped, walked, skipped, swam, crawled, marched, stepped, went
+  jumped: hopped, ran, stepped, climbed, skipped, raced, marched, rolled
+  happy: relieved, excited, grateful, delighted, lucky, surprised, sad, proud
+  sad: scared, upset, worried, confused, embarrassed, disappointed, ashamed, angry
+  she: he, they, jack, jane, john, molly, both, lucy
+  he: she, they, jack, john, timmy, both, jane, joe
+  mom: dad, mommy, mum, mother, parents, daddy, mummy, teacher
+  ball: car, balloon, kite, truck, block, wagon, marble, doll
+  park: woods, garden, forest, store, beach, playground, pond, lake
+  big: large, small, huge, the, giant, tall, tiny, a
+  quickly: slowly, carefully, happily, cautiously, bravely, gently, she, he
+  said: replied, smiled, exclaimed, nodded, shouted, sighed, asked, says
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.68 (pct 100%; hard classes differ); cat/kitten 0.63 (pct 100%; hard classes differ); mom/mother 0.89 (pct 100%; hard classes differ); dad/father 0.76 (pct 100%; hard classes differ); ran/jumped 0.71 (pct 100%; hard classes differ); happy/glad 0.65 (pct 100%; hard classes same); big/huge 0.75 (pct 100%; hard classes differ); small/little 0.61 (pct 100%; hard classes differ); boy/girl 0.92 (pct 100%; hard classes same); said/asked 0.66 (pct 100%; hard classes differ)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/decomposition/_nmf.py:1720: ConvergenceWarning: Maximum number of iterations 300 reached. Increase it to improve convergence.
+  warnings.warn(
+nmf-128: 198s, 300 iterations, reconstruction error 1992.3
+
+== nmf-128: 128 dimensions, 187024 non-zero values (21.9 per word), 4.4 MB as float32
+  dog: cat, bird, bear, fish, bunny, rabbit, duck, squirrel
+  puppy: fish, dog, bunny, duck, cat, goat, bug, octopus
+  cat: dog, bird, bear, rabbit, bunny, astronauts, kid, fish
+  ran: jumped, hopped, skipped, flew, splashed, talked, cried, raced
+  jumped: ran, hopped, skipped, jumping, splashed, flew, cried, steps
+  happy: excited, relieved, fascinated, content, miserable, anxious, frightened, embarrassed
+  sad: worried, upset, embarrassed, hungry, frustrated, scared, confused, nervous
+  she: he, jack, max, john, they, tim, sam, bob
+  he: she, they, jack, max, john, elise, timmy, tim
+  mom: mum, dad, mommy, parents, mother, daddy, aunt, mummy
+  ball: feather, spoon, shirt, balloon, marble, crayon, kayak, bubble
+  park: zoo, store, beach, station, circus, harbor, gym, playground
+  big: small, the, large, tiny, huge, giant, little, a
+  quickly: carefully, slowly, gently, happily, cautiously, accidentally, bravely, hurriedly
+  said: replied, agreed, thought, nodded, smiled, explained, answered, appeared
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.90 (pct 100%; hard classes differ); cat/kitten 0.74 (pct 98%; hard classes differ); mom/mother 0.90 (pct 100%; hard classes differ); dad/father 0.76 (pct 98%; hard classes differ); ran/jumped 0.98 (pct 100%; hard classes differ); happy/glad 0.23 (pct 61%; hard classes same); big/huge 0.71 (pct 98%; hard classes differ); small/little 0.69 (pct 97%; hard classes differ); boy/girl 0.93 (pct 100%; hard classes same); said/asked 0.85 (pct 99%; hard classes differ)
+
+== sparse8-128: 128 dimensions, 57787 non-zero values (6.8 per word), 4.4 MB as float32
+  dog: bird, cat, fish, bear, bunny, puppy, rabbit, squirrel
+  puppy: fish, dog, bunny, cat, bird, spider, octopus, goat
+  cat: dog, bird, rabbit, bear, astronauts, bunny, fish, duck
+  ran: jumped, skipped, hopped, flew, talked, splashed, cried, raced
+  jumped: ran, hopped, skipped, jumping, splashed, flew, running, cried
+  happy: excited, relieved, fascinated, content, anxious, miserable, frightened, embarrassed
+  sad: worried, upset, hungry, confused, embarrassed, nervous, frustrated, uncomfortable
+  she: he, jack, max, they, john, tim, sam, tommy
+  he: she, they, jack, max, john, elise, sam, tim
+  mom: dad, mum, parents, mommy, daddy, mother, grandma, aunt
+  ball: feather, crayon, spoon, wheel, dolls, marble, bags, shirt
+  park: station, zoo, circus, harbor, store, camp, beach, port
+  big: small, the, large, tiny, huge, giant, little, a
+  quickly: carefully, slowly, gently, happily, cautiously, accidentally, hurriedly, bravely
+  said: replied, agreed, thought, nodded, smiled, explained, answered, appeared
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.92 (pct 100%; hard classes differ); cat/kitten 0.72 (pct 98%; hard classes differ); mom/mother 0.86 (pct 100%; hard classes differ); dad/father 0.73 (pct 98%; hard classes differ); ran/jumped 0.98 (pct 100%; hard classes differ); happy/glad 0.23 (pct 64%; hard classes same); big/huge 0.71 (pct 98%; hard classes differ); small/little 0.69 (pct 97%; hard classes differ); boy/girl 0.93 (pct 100%; hard classes same); said/asked 0.84 (pct 99%; hard classes differ)
+svd-256: 3s
+
+== svd-256: 256 dimensions, 1867776 non-zero values (219.1 per word), 8.7 MB as float32
+  dog: cat, bear, puppy, horse, bird, bunny, rabbit, wolf
+  puppy: bunny, mouse, dog, kitten, frog, duck, rabbit, parrot
+  cat: dog, bear, bird, bunny, monkey, mouse, rabbit, duck
+  ran: hopped, went, skipped, swam, walked, rushed, crawled, headed
+  jumped: hopped, ran, stepped, climbed, giggled, skipped, danced, laughed
+  happy: relieved, grateful, excited, content, proud, thankful, delighted, surprised
+  sad: scared, confused, worried, upset, disappointed, embarrassed, angry, hungry
+  she: he, they, jack, jane, john, timmy, lucy, daisy
+  he: she, they, jack, john, timmy, jane, tim, joe
+  mom: mommy, dad, mum, mother, daddy, teacher, parents, mummy
+  ball: balloon, kite, car, marble, wagon, blocks, bike, cap
+  park: forest, woods, beach, garden, zoo, playground, field, pond
+  big: huge, large, giant, small, biggest, tall, wide, the
+  quickly: slowly, cautiously, carefully, bravely, hurriedly, he, she, happily
+  said: replied, shouted, smiled, says, exclaimed, nodded, sighed, asked
+  pairs (cosine; percentile among 2,000 random frequent pairs): dog/puppy 0.54 (pct 100%; hard classes differ); cat/kitten 0.44 (pct 100%; hard classes differ); mom/mother 0.82 (pct 100%; hard classes differ); dad/father 0.63 (pct 100%; hard classes differ); ran/jumped 0.53 (pct 100%; hard classes differ); happy/glad 0.59 (pct 100%; hard classes same); big/huge 0.63 (pct 100%; hard classes differ); small/little 0.52 (pct 100%; hard classes differ); boy/girl 0.85 (pct 100%; hard classes same); said/asked 0.54 (pct 100%; hard classes differ)

@@ -1,0 +1,1 @@
+derived ckpt/fblock-F1-100k-att-learnB (7cfdaaebeeaf2f73): attention {'k': None, 'selection': 'all', 'self': False, 'start': False, 'temp': '1.0', 'weighting': 'softmax', 'window': None}; select 4.678982 vs recorded 4.678982; max per-token gap 0.0e+00

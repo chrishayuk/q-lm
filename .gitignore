@@ -1,7 +1,31 @@
-target/
-data/
-data-*/
-.venv-gpt2/
-runs/
+# Build and tool output
+/target/
 __pycache__/
-ckpt/
+*.py[cod]
+*.olean
+.DS_Store
+.venv*/
+*.tmp
+
+# Corpora and generated data (the sealed-split record is kept)
+/data/
+/data-*/*
+!/data-ts-c5/
+/data-ts-c5/*
+!/data-ts-c5/SEALED.json
+
+# Checkpoints
+/ckpt/
+
+# Run working directories: large, machine-local. Launch scripts are kept; results worth keeping
+# go to docs/tables or docs/stories. (Older run records already tracked stay tracked.)
+/runs/**
+!/runs/**/
+!/runs/**/*.sh
+!/runs/**/*.py
+!/runs/parity/pipeline-1k.out
+!/runs/parity/progress.log
+!/runs/parity/tf_jobs*.txt
+
+# v5/loglinear.py writes its weights here when neither GEN_OUT nor OUT_DIR is set: set one
+/loglinear-*.npy
