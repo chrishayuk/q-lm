@@ -62,6 +62,56 @@
    "dev_T1": 4.708495164200426,
    "dev_Tstar": 4.707481629402775,
    "select_Tstar": 4.611564717112895
+  },
+  "H1@3+K4@3": {
+   "path": "ckpt/ctx100k-H1@3+K4@3",
+   "roles": [
+    "occurrence (h1)",
+    "attended (k4)"
+   ],
+   "format": "config.roles",
+   "select_numpy": 4.497896795259119,
+   "select_engine": 4.497896795259119,
+   "select_max_token_abs_diff": 6.655023754298384e-13,
+   "role_feature_max_abs_diff": {
+    "H1": 3.9968028886505635e-15,
+    "K4": 8.881784197001252e-16
+   },
+   "prefix_invariance_max_abs_diff": 0.0,
+   "engine": {
+    "module": "/Users/christopherhay/chris-source/qlm-role/target/pyrepr-role/qlm.so",
+    "module_sha256": "835fc70e91f9df92b9dad51307938242bcad37a03b786b5ac78afd3fbee6bd26",
+    "binary": "/Users/christopherhay/chris-source/qlm-role/target/release/qlm",
+    "binary_sha256": "24b59170732f0788720394919dc7f77a742459c1850de743bed29aa9ca029b25",
+    "native_manifest": {
+     "engine_module": "/Users/christopherhay/chris-source/qlm-role/target/pyrepr-role/qlm.so",
+     "attention": "native qlm.AttentionStep",
+     "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+     "optimiser": "SciPy L-BFGS-B (Python)",
+     "parity": {
+      "ro": {
+       "states_max_abs_diff": 2.7755575615628914e-16,
+       "positions": 199474,
+       "pairs": 1281175,
+       "seconds": 0.9030001163482666
+      },
+      "fit": {
+       "states_max_abs_diff": 1.6653345369377348e-16,
+       "positions": 14199,
+       "pairs": 95751,
+       "loss_rel_diff": 0.0,
+       "grad_max_rel_diff": 2.370813133881475e-15,
+       "seconds": 0.7924628257751465
+      },
+      "sel": {
+       "states_max_abs_diff": 1.6653345369377348e-16,
+       "positions": 25865,
+       "pairs": 160342,
+       "seconds": 0.09439897537231445
+      }
+     }
+    }
+   }
   }
  }
 }

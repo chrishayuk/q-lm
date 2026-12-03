@@ -1,0 +1,147 @@
+"""EXPLORATORY (2026-12-03): the engine checkpoint of the 100k arm H1@3+K4@3 of v6/ctx10k.py (CTXCELL=100k: the BCh
+attention runs/day100k/BCh-p.npy, readout split the first 15k training sentences, the 100k HMM data/ts/hmm-100000-50.npz),
+as two native role blocks in the engine's `config.roles` list format (qlm-block::role, engine branch
+engine/role-attended):
+  H1 (prefix h1, kind occurrence): u = the HMM forward posterior after the current word; arrays h1_pi, h1_a, h1_e.
+  K4 (prefix k4, kind attended): u = Σ_slot weight · T[token at slot] over the attention read's own route, T = k4_table,
+      the (V + 2) x K average forward posterior AFTER each token over the readout split's occurrences (v6/ctx10k.py's
+      avg_after; zero rows for unseen tokens and START).
+Both: g = (u P - mu) · scl, the same P (K x 32, the SVD of the centred log A E) and each block's own mu, scl from the
+readout split (v6/ctx10k.py / v6/gen_model.py: mean, and base inputs' mean column RMS over the block's mean column RMS).
+State x = [e(cur); r; g_H1; g_K4], readout runs/explore/ctx100k-H1@3+K4@3-W.npy (no learning here).
+The numpy keys of comp(..., avg_after) are the positions j < t - 1 of the sentence, which are exactly the native
+route's candidates under this checkpoint's attention section (softmax over all earlier words; no self, no START
+candidate), so no START slot occurs; the engine refuses an attended table whose START row is not zero anyway.
+Verification (as v6/derive_ctx100k.py): select per-token parity against runs/explore/ctx100k-H1@3+K4@3.tok.npy, role
+feature parity (both blocks) against the numpy features, exact prefix invariance. Index: docs/tables/ctx100k-ckpts.json.
+The ro30000 arm is not built here (its fit was still running).
+Usage: QLM_ENGINE=<engine checkout with config.roles> [QLM_REPR=<its pyrepr build>] python3 v6/derive_ctx100k_k4.py
+Prototype status: experiment harness; native checkpoint and parity of qlm-block::role (occurrence + attended blocks)
+with v6/ctx10k.py arm K4 and v6/gen_model.py; uses qlm-block::fit::attention, qlm-block::model, qlm-block::role."""
+import json, math, os, sys, time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ARM = "H1@3+K4@3"
+sys.argv = ["lcurve.py", "--tag", "derive-ctx100k-k4", "--d", "64", "--rep", "100000", "--att", "15000", "--ro", "15000", "--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
+G = {"__file__": os.path.join(HERE, "lcurve.py"), "__name__": "lcurve_defs"}
+exec(compile(open(os.path.join(HERE, "lcurve.py")).read().split("\nst = json.load(open(STATE))")[0], os.path.join(HERE, "lcurve.py"), "exec"), G)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "v5"))
+import hmm as hmmmod  # noqa: E402
+import ckpt, native  # noqa: E402
+import qexp  # noqa: E402
+
+attend_np, split = G["attend"], G["split"]  # numpy attention weights per (position, key) pair: the K4 reference
+MAN = native.install(G, splits=("ro", "fit", "sel"))
+qlm, e, DATA, V = (G[k] for k in ("qlm", "e", "DATA", "V"))
+states = G["states"]
+QBIN = os.environ.get("QLM_BIN", os.path.join(os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm")), "target", "release", "qlm"))
+OUT = "docs/tables/ctx100k-ckpts.json"
+res = json.load(open(OUT)) if os.path.exists(OUT) else {}
+save = lambda: (json.dump(res, open(OUT + ".tmp", "w"), indent=1), os.replace(OUT + ".tmp", OUT))
+K0 = "ckpt/day-100k-BC-pen"
+NRO = 15000
+
+# --- the feature map (v6/ctx10k.py, v6/gen_model.py), constants from the readout split ---
+H = hmmmod.HMM.load("data/ts/hmm-100000-50.npz", qexp.core.wid)
+K = H.E.shape[0]
+assert H.E.shape[1] == V + 1 and list(qexp.core.vocab) == ckpt.load(K0, verify=False)[2], "HMM ids must be the block's ids"
+L = np.log(np.maximum(H.A @ H.E, 1e-300))
+L -= L.mean(0, keepdims=True)
+U_, S_, _ = np.linalg.svd(L, full_matrices=False)
+P = U_[:, :32] * S_[:32]
+p = np.load("runs/day100k/BCh-p.npy")
+
+
+def comp(seqs, d_, avg_after=None):
+    """v6/ctx10k.py comp: the current word's occurrence role, and the read role (avg_after given: K4's u)."""
+    post_l, cur_role = [], []
+    for s in seqs:
+        post = np.asarray(H.forward(s)[0])
+        post_l.append(post)
+        cur_role.extend([post[t - 1] if t > 0 else np.zeros(K) for t in range(len(s))])
+    post_f = np.vstack(post_l)
+    toks = np.concatenate([np.asarray(s) for s in seqs])
+    if avg_after is not None:
+        post_f = avg_after[toks]
+    keys, off = [], 0
+    for s in seqs:
+        for t in range(len(s)):
+            keys.extend(range(off, off + max(t - 1, 0)))  # the positions j < t - 1 of the sentence
+        off += len(s)
+    al, _ = attend_np(d_, *split(p))
+    keys = np.asarray(keys, dtype=np.int64)
+    assert len(keys) == len(al) == len(d_["pos"]), "one attention weight per (position, key) pair"
+    rr = np.stack([np.bincount(d_["pos"], al * post_f[keys, c], minlength=d_["n"]) for c in range(K)], 1) if len(al) else np.zeros((d_["n"], K))
+    return np.asarray(cur_role), rr
+
+
+t0 = time.time()
+RO = e.train[:NRO]
+XB_ro = states(DATA["ro"], p)
+base_rms = float(np.sqrt((XB_ro ** 2).mean(0)).mean())
+tok_ro = np.concatenate([np.asarray(s) for s in RO])
+post_ro = np.vstack([np.asarray(H.forward(s)[0]) for s in RO])
+avg_after = np.zeros((V + 2, K))  # row V + 1 (START) and unseen tokens stay zero
+ca = np.bincount(tok_ro, minlength=V + 2).astype(float)
+np.add.at(avg_after, tok_ro, post_ro)
+avg_after[ca > 0] /= ca[ca > 0, None]
+assert not avg_after[V + 1].any(), "START never occurs as a token: its row is zero"
+cr_ro, _ = comp(RO, DATA["ro"])
+_, k4_ro = comp(RO, DATA["ro"], avg_after)
+
+
+def norm(Z):
+    mu = Z.mean(0)
+    return mu, base_rms / max(float(np.sqrt(((Z - mu) ** 2).mean(0)).mean()), 1e-12)
+
+
+NORM = {"H1": norm(cr_ro @ P), "K4": norm(k4_ro @ P)}
+cr_sel, _ = comp(e.sel, DATA["sel"])
+_, k4_sel = comp(e.sel, DATA["sel"], avg_after)
+FEAT_SEL = np.hstack([(U @ P - NORM[b][0]) * NORM[b][1] for b, U in (("H1", cr_sel), ("K4", k4_sel))])
+e.log(f"[derive-ctx100k-k4] features in {time.time() - t0:.0f}s; K {K}; base_rms {base_rms:.6f}; scl H1 {NORM['H1'][1]:.6f}, K4 {NORM['K4'][1]:.6f}")
+
+
+def derive(W):
+    out = f"ckpt/ctx100k-{ARM}"
+    if os.path.exists(out):
+        return out
+    man, arrays, vocab = ckpt.load(K0)
+    assert W.shape == (arrays["w"].shape[0] + 64, V + 1), W.shape
+    hmm_rec = {"hmm": ckpt.recorded("data/ts/hmm-100000-50.npz"), "hmm_sha256": native._sha("data/ts/hmm-100000-50.npz")}
+    arrays = dict(arrays, w=W,
+                  h1_pi=H.pi, h1_a=H.A, h1_e=H.E, h1_p=P, h1_mu=NORM["H1"][0], h1_scl=np.array([NORM["H1"][1]]),
+                  k4_table=avg_after, k4_p=P, k4_mu=NORM["K4"][0], k4_scl=np.array([NORM["K4"][1]]))
+    roles = [dict(kind="occurrence", dim=32, states=int(K), prefix="h1", source=f"v6/ctx10k.py CTXCELL=100k arm {ARM} block H1", **hmm_rec),
+             dict(kind="attended", dim=32, states=int(K), prefix="k4", source=f"v6/ctx10k.py CTXCELL=100k arm {ARM} block K4",
+                  table=f"mean HMM forward posterior after each token over the first {NRO} training sentences (avg_after)", **hmm_rec)]
+    config = dict(man["config"], roles=roles)
+    prov = {"producer": "v6/derive_ctx100k_k4.py", "derived_from": man["checkpoint_id"], "note": f"EXPLORATORY 2026-12-03: ctx10k arm {ARM} "
+            f"(occurrence + attended role blocks; readout runs/explore/ctx100k-{ARM}-W.npy)", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
+    ckpt.save(out, arrays, vocab, config, man["data"], prov)
+    return out
+
+
+out = derive(np.load(f"runs/explore/ctx100k-{ARM}-W.npy"))
+tok = np.load(f"runs/explore/ctx100k-{ARM}.tok.npy")
+mc = qlm.BlockModel(out)
+got = np.concatenate([mc.run(s)["logp"] for s in e.sel]) / -math.log(2)
+rec = {"path": out, "roles": ["occurrence (h1)", "attended (k4)"], "format": "config.roles", "select_numpy": float(tok.mean()),
+       "select_engine": float(got.mean()), "select_max_token_abs_diff": float(np.abs(got - tok).max())}
+X, y = mc.states(e.sel)
+X = np.asarray(X)
+rec["role_feature_max_abs_diff"] = {"H1": float(np.abs(X[:, -64:-32] - FEAT_SEL[:, :32]).max()), "K4": float(np.abs(X[:, -32:] - FEAT_SEL[:, 32:]).max())}
+ti = np.random.default_rng(7)
+ps = [s for s in e.sel[:300] if len(s) >= 4]
+cuts = [int(ti.integers(1, len(s))) for s in ps]
+rec["prefix_invariance_max_abs_diff"] = float(max(np.abs(np.asarray(mc.run(s)["states"])[:c] - np.asarray(mc.run(s[:c])["states"])).max() for s, c in zip(ps, cuts)))
+rec["engine"] = {"module": qlm.__file__, "module_sha256": native._sha(qlm.__file__), "binary": QBIN,
+                 "binary_sha256": native._sha(QBIN) if os.path.exists(QBIN) else None, "native_manifest": MAN}
+assert rec["select_max_token_abs_diff"] < 1e-8 and rec["prefix_invariance_max_abs_diff"] == 0.0, rec
+assert max(rec["role_feature_max_abs_diff"].values()) < 1e-9, rec
+res.setdefault("checkpoints", {})[ARM] = rec
+save()
+print(ARM, json.dumps(rec), flush=True)
