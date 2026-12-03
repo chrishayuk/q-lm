@@ -1,0 +1,55 @@
+# MID-MERGE-001: merging independently acquired capabilities (protocol, DRAFT 2026-12-03)
+
+**Status: draft, not frozen, not run.** Waits for the COMPUTE-010 pilot and the call-cost measurement.
+
+## Question
+
+Two learners acquire capabilities separately, with no shared training. Can their acquired programs be
+put together, unchanged, so that a task neither can solve alone becomes acquirable, under the same
+examples and search budget?
+
+## Arms
+
+| arm | acquired knowledge available |
+|---|---|
+| A | arithmetic only (multiplication, from ADD and SUB) |
+| B | traversal only (pointer chasing, from ADD, SUB and memory reads) |
+| A+B | both, as acquired, pooled by a generic procedure |
+| irrelevant | as many operations, of matching size and arity, acquired for other tasks |
+| primitives | none |
+| joint | both, acquired in one session by one learner |
+
+**What joint tests.** If acquisition is independent per task, as now, joint differs from A+B only in
+order and provenance and should give the same library: a check on the pooling, not a rival result.
+
+## New tasks (candidates)
+
+Each has to use both, and must not be solvable within the node budget from primitives, A or B (checked
+on development tasks, with "ruled out" kept apart from "out of budget"):
+
+- c times the value reached after k hops;
+- the product of the values at two chain positions;
+- base to the power of a value reached by hops.
+
+## Measures
+
+- Task success and reuse success **per operation**: replacing each operation's calls by a no-op, alone,
+  must change the answer on some held-out input.
+- Marginal cost of the new task (expansions, steps inside calls included, time) and total cost
+  including the libraries' own acquisition.
+- **Retention:** every source operation, after merging, gives identical results on its own qualification
+  tests.
+- **Scaling:** marginal cost against the number of irrelevant operations in the library (2, 4, 8, 16).
+- **Duplicates:** A and B may both hold a multiplication acquired separately. Reported; not removed by any
+  test of what it computes unless that equivalence is proved.
+
+## What the engine lacks
+
+1. **Operations cannot read memory.** A call runs its program with no memory (`qlm-program::exec`,
+   `qlm-synth::eval`), so an acquired traversal cannot be promoted. Proposed: an operation that declares it
+   reads memory sees the caller's memory read-only. This changes what a call depends on (arguments AND
+   memory), so a cached result must be keyed by both. Small, in the existing crates; needs a decision.
+2. **Costs of calls** are not yet measured (repeat rate of argument tuples).
+
+Inputs, budgets, seeds and pass marks follow the sealed-confirmation requirements in `compute-010.md` and
+are frozen before any run.

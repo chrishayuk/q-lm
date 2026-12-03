@@ -166,6 +166,7 @@ mid-training work, `transformer` holds the labelled neural comparators, `tools` 
 - [MID-COMPUTE-009: native exact-execution acquisition, against the Z3 reference (2026-12-02)](mid/compute-009.md)
 - [MID-COMPUTE-010: reusing an acquired program, spliced (2026-12-02, negative) and promoted (2026-12-03, positive)](mid/compute-010.md)
 - [Morning MID run, 2026-12-02 (08:06Z to about 09:37Z): native parity, automatic formal transcription, composition](mid/morning-2026-12-02.md)
+- [MID-MERGE-001: merging independently acquired capabilities (protocol, DRAFT 2026-12-03)](mid/merge-001-protocol.md)
 - [Overnight run log, 2026-12-02 (esoteric-35)](mid/overnight-2026-12-02-log.md)
 - [Overnight mid-training run, 2026-12-02 (00:58Z to 05:58Z): computational acquisition, generalisation and reuse](mid/overnight-2026-12-02.md)
 - [Q-LM mid-training programme](mid/programme.md)
