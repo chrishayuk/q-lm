@@ -26,6 +26,3 @@ __pycache__/
 !/runs/parity/pipeline-1k.out
 !/runs/parity/progress.log
 !/runs/parity/tf_jobs*.txt
-
-# v5/loglinear.py writes its weights here when neither GEN_OUT nor OUT_DIR is set: set one
-/loglinear-*.npy

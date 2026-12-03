@@ -332,8 +332,12 @@ else:
 
 
 # Fitted weights, per run (concurrent arms must not overwrite each other): next to the outputs.
+# Without --gen-out: OUT_DIR, or runs/loglinear in the repository (never the current folder).
+_outdir = os.environ.get("OUT_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "runs", "loglinear")
+if not GEN_OUT:
+    os.makedirs(_outdir, exist_ok=True)
 _uniq = time.strftime("%Y%m%dT%H%M%S") + f"-{os.getpid()}"  # repeated runs of one configuration never overwrite
-_wpath = f"{GEN_OUT}-weights-{_uniq}.npy" if GEN_OUT else os.path.join(os.environ.get("OUT_DIR", "."), f"loglinear-{'dense' if DENSE else 'native'}-{BLOCK or ('hmm' if any(hasattr(m, 'full_dist') for m in models) else 's0')}-{G['g']['a'].n}-weights-{_uniq}.npy")
+_wpath = f"{GEN_OUT}-weights-{_uniq}.npy" if GEN_OUT else os.path.join(_outdir, f"loglinear-{'dense' if DENSE else 'native'}-{BLOCK or ('hmm' if any(hasattr(m, 'full_dist') for m in models) else 's0')}-{G['g']['a'].n}-weights-{_uniq}.npy")
 np.save(_wpath, W)
 print(f"weights saved: {_wpath}")
 if GEN:
