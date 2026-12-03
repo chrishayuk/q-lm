@@ -1,0 +1,218 @@
+{
+ "SVAMP": {
+  "problems": 1000,
+  "words_all_known": 389,
+  "numbers_all_sayable": 226,
+  "both": 93,
+  "one_unknown_word": 379,
+  "unknown": [
+   [
+    "per",
+    45
+   ],
+   [
+    "altogether",
+    34
+   ],
+   [
+    "initially",
+    33
+   ],
+   [
+    "caps",
+    22
+   ],
+   [
+    "paco",
+    20
+   ],
+   [
+    "emails",
+    20
+   ],
+   [
+    "arkansas",
+    18
+   ],
+   [
+    "tech",
+    18
+   ],
+   [
+    "razorback",
+    18
+   ],
+   [
+    "texas",
+    18
+   ],
+   [
+    "packs",
+    18
+   ],
+   [
+    "zachary",
+    17
+   ],
+   [
+    "chapters",
+    17
+   ],
+   [
+    "grasshopper",
+    16
+   ],
+   [
+    "allan",
+    16
+   ]
+  ],
+  "unknown_tokens": 1553,
+  "tokens": 35244,
+  "unknown_types": 128
+ },
+ "ASDiv": {
+  "problems": 2305,
+  "words_all_known": 548,
+  "numbers_all_sayable": 820,
+  "both": 213,
+  "one_unknown_word": 691,
+  "unknown": [
+   [
+    "ratio",
+    131
+   ],
+   [
+    "hilt",
+    59
+   ],
+   [
+    "altogether",
+    47
+   ],
+   [
+    "sum",
+    45
+   ],
+   [
+    "what's",
+    44
+   ],
+   [
+    "per",
+    38
+   ],
+   [
+    "continues",
+    36
+   ],
+   [
+    "sixty",
+    35
+   ],
+   [
+    "perimeter",
+    33
+   ],
+   [
+    "packs",
+    31
+   ],
+   [
+    "ninety",
+    29
+   ],
+   [
+    "cm",
+    25
+   ],
+   [
+    "eighty",
+    22
+   ],
+   [
+    "seventy",
+    22
+   ],
+   [
+    "divided",
+    21
+   ]
+  ],
+  "unknown_tokens": 5216,
+  "tokens": 80360,
+  "unknown_types": 1709
+ },
+ "GSM8K test": {
+  "problems": 1319,
+  "words_all_known": 125,
+  "numbers_all_sayable": 287,
+  "both": 38,
+  "one_unknown_word": 230,
+  "unknown": [
+   [
+    "per",
+    183
+   ],
+   [
+    "%",
+    163
+   ],
+   [
+    "remaining",
+    66
+   ],
+   [
+    "calculate",
+    62
+   ],
+   [
+    "average",
+    53
+   ],
+   [
+    "\u2019",
+    52
+   ],
+   [
+    "rate",
+    28
+   ],
+   [
+    "spends",
+    26
+   ],
+   [
+    "pound",
+    23
+   ],
+   [
+    "profit",
+    22
+   ],
+   [
+    "what's",
+    22
+   ],
+   [
+    "dozen",
+    21
+   ],
+   [
+    "percentage",
+    21
+   ],
+   [
+    "currently",
+    21
+   ],
+   [
+    "additional",
+    21
+   ]
+  ],
+  "unknown_tokens": 5658,
+  "tokens": 69641,
+  "unknown_types": 2117
+ }
+}

@@ -68,3 +68,37 @@ recompute from the leaves, or keep all terms per vector. Not yet implemented; cu
 3. Fix k, call limit, budgets, seeds (fresh), marks and the sealed inputs. Generalisation is measured separately from search: exact on held-out
    inputs, with found-but-wrong reported apart from out-of-budget and wall-clock stops.
 4. A hybrid (bottom-up first, native for the rest) is its own arm, charged for both.
+
+## Fresh tasks at three, four and five applications (development, 2026-12-03)
+
+`mid/compose001_deep.py`; tasks and limits fixed before any ran. 30M choices, 10 billion steps and **120 s** per arm (not 900 s as above), at most five applications, seed 300,
+relevant operations only. Found and exact on 60/60 held-out inputs, out of tasks (every found straight-line program was exact):
+
+| arm | 3 | 4 | 5 | 6 loop/condition tasks |
+|---|---|---|---|---|
+| native (4 nodes; 5 for five) | 0/3 | 0/4 | 0/4 | **2/6 exact, 2 wrong** |
+| top-down terms, nothing kept | 3/3 | 4/4 | 1/4 | not run |
+| tree | 3/3 | 2/4 | 0/4 | not run |
+| dedup | 3/3 | 4/4 | 3/4 | not run |
+| growing examples | 3/3 | 4/4 | 3/4 | not run |
+| growing, third of the budget | 3/3 | 4/4 | 2/4 | 0/6, none accepted |
+| **hybrid** (growing at 1/3, then native at 2/3) | 3/3 | 4/4 | 2/4 plus native not rerun | 2/6 exact, 2 wrong |
+
+- **Deduplication matters at five applications, not at three or four.** At four, top-down terms still finds 4/4 but with up to 13.6M terms against 0.5M. At five it is
+  3/4 against 1/4 under the 30M limit.
+- **Tree stopped on its 3M stored-term limit**, not on choices, so tree against dedup is a memory comparison.
+- **Seed 301** (dedup and growing only): 4/4 at four for both; at five dedup 4/4, growing 3/4. Two seeds in all.
+- **growing** starts from four examples, adds the first one a fitting term misses and rebuilds from the leaves, so a discarded duplicate is
+  reconsidered. It was exact wherever it found something. It takes more choices than dedup in most four-application tasks (restarts) but less time, because
+  each application runs on fewer examples. Missed at five on the hop tasks (d5c) at both seeds; dedup found it at 301 in 22.8M choices.
+- **The hybrid does not lose the loop tasks.** The straight-line stage accepted nothing wrong on six of them, and native at two thirds of the budget gave the
+  same outcomes as with all of it. **Two native answers were wrong** (`hfact` 0/60, `hgcd` 50/60): the found-but-wrong problem of ADDRESS-001 again. `hpow`
+  and `hsumtri` ran out of budget.
+- **Full library (61 of 66 requested capabilities kept, no selection):** three applications 3/3 for both arms (0.6M to 9M choices); **four applications 0/4 for both** (wall clock, choices or stored
+  terms). So capability selection is needed again from four, and "no addressing needed" holds only to three.
+- Not balanced: native's budget is per query (node count), so it had more in total, and 120 s is far more work compiled than in Python. The formulas were
+  written by the author of the search. `sumpre` failed qualification at both seeds (no task here uses it). The reference term of `d4c` fails 1 and of `d5d` 7 of 40 training draws
+  at seed 300 (a call exceeding its step contract); another form was found for both.
+
+Next: pair selection then dedup at four and five applications under one shared budget; more examples or held-out qualification inside
+the native search for the loop tasks.
