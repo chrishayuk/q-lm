@@ -1,0 +1,26 @@
+{
+ "note": "joint dev fit (v6/bind_mix.py part 1); flags = (cache, signed, pointer)",
+ "arms_for_generation": {
+  "both-joint": {
+   "flags": [
+    1,
+    1,
+    1
+   ],
+   "betas": {
+    "b2": 1.9168417211065587,
+    "bptr": 0.13332781816972025
+   }
+  },
+  "ptr-refit": {
+   "flags": [
+    1,
+    0,
+    1
+   ],
+   "betas": {
+    "bptr": 0.14132529982359104
+   }
+  }
+ }
+}

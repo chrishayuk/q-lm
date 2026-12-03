@@ -1,0 +1,1500 @@
+{
+ "note": "EXPLORATORY (overnight 2026-12-03, ENTITY-SLOT-001 screening): the smallest persistent entity state. Can explicit",
+ "tau": 0.8,
+ "slot_capable_words": 49,
+ "families": {
+  "attr-name": {
+   "all": {
+    "cache": {
+     "pairs": 477,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0027532366340990142,
+      -0.001009958828219744,
+      0.0065962496805686555
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 477,
+     "accuracy": 0.5985324947589099,
+     "both_correct": 0.1970649895178197,
+     "query_sensitivity": [
+      0.6945771360051681,
+      0.5667541283737724,
+      0.8275999229824269
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 477,
+     "accuracy": 0.7410901467505241,
+     "both_correct": 0.48218029350104824,
+     "query_sensitivity": [
+      1.6685209578731806,
+      1.5118585180733397,
+      1.8352653186058794
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 477,
+     "accuracy": 0.7410901467505241,
+     "both_correct": 0.48218029350104824,
+     "query_sensitivity": [
+      1.6136346717548724,
+      1.4624420240698581,
+      1.7760581980374124
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 282,
+     "accuracy": 0.9468085106382979,
+     "both_correct": 0.8936170212765957,
+     "query_sensitivity": [
+      3.1714448414660446,
+      3.0383816966983495,
+      3.2924295815507243
+     ]
+    }
+   },
+   "slot content correct (oracle slot holds the answer)": 0.46855345911949686,
+   "had / picked up (cross)": {
+    "cache": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      2.793013898428067e-18,
+      -2.2344111187424535e-17,
+      2.793013898428067e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      8.3790416952842e-18,
+      -4.468822237484907e-17,
+      5.725678491777537e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7138364779874213,
+     "both_correct": 0.4276729559748428,
+     "query_sensitivity": [
+      1.4487187981561682,
+      1.189780468886858,
+      1.724521740918451
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7138364779874213,
+     "both_correct": 0.4276729559748428,
+     "query_sensitivity": [
+      1.3785863036245565,
+      1.1320056765028812,
+      1.6439578798608052
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 94,
+     "accuracy": 0.9414893617021277,
+     "both_correct": 0.8829787234042553,
+     "query_sensitivity": [
+      3.1702127659574466,
+      2.9361702127659575,
+      3.382978723404255
+     ]
+    }
+   },
+   "owned / played with (cross)": {
+    "cache": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.67580833905684e-17,
+      -3.910219457799293e-17,
+      6.982534746070167e-18
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      6.982534746070167e-18,
+      -2.93266459334947e-17,
+      4.3989968900242054e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7138364779874213,
+     "both_correct": 0.4276729559748428,
+     "query_sensitivity": [
+      1.4731126674478694,
+      1.2122985471046035,
+      1.7526875565460058
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7138364779874213,
+     "both_correct": 0.4276729559748428,
+     "query_sensitivity": [
+      1.3785863036245565,
+      1.132005676502881,
+      1.6439578798608057
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 94,
+     "accuracy": 0.9468085106382979,
+     "both_correct": 0.8936170212765957,
+     "query_sensitivity": [
+      3.1702127659574466,
+      2.9361702127659575,
+      3.382978723404255
+     ]
+    }
+   },
+   "had ... and (within)": {
+    "cache": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.008259709902297057,
+      -0.0031443429823007113,
+      0.01964389087287328
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 159,
+     "accuracy": 0.7955974842767296,
+     "both_correct": 0.5911949685534591,
+     "query_sensitivity": [
+      2.0837314080155047,
+      1.7914234011966994,
+      2.3707139546722393
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7955974842767296,
+     "both_correct": 0.5911949685534591,
+     "query_sensitivity": [
+      2.0837314080155047,
+      1.7914234011966994,
+      2.3707139546722393
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7955974842767296,
+     "both_correct": 0.5911949685534591,
+     "query_sensitivity": [
+      2.0837314080155047,
+      1.7914234011966994,
+      2.3707139546722393
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 94,
+     "accuracy": 0.9521276595744681,
+     "both_correct": 0.9042553191489362,
+     "query_sensitivity": [
+      3.1739089924832404,
+      2.9403519834338607,
+      3.39635285846499
+     ]
+    }
+   },
+   "names: familiar": {
+    "cache": {
+     "pairs": 297,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.002311868045077972,
+      -0.0016214689091518372,
+      0.006339131603460297
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 297,
+     "accuracy": 0.6481481481481481,
+     "both_correct": 0.2962962962962963,
+     "query_sensitivity": [
+      1.0460829118161217,
+      0.8625239870142426,
+      1.2332756992630467
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 297,
+     "accuracy": 0.877104377104377,
+     "both_correct": 0.7542087542087542,
+     "query_sensitivity": [
+      2.610295716634445,
+      2.419327696939886,
+      2.7934874543309434
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 297,
+     "accuracy": 0.877104377104377,
+     "both_correct": 0.7542087542087542,
+     "query_sensitivity": [
+      2.5221450146868585,
+      2.337980923190704,
+      2.6990584970184055
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 264,
+     "accuracy": 0.9431818181818182,
+     "both_correct": 0.8863636363636364,
+     "query_sensitivity": [
+      3.1596466126930878,
+      3.02287971890526,
+      3.293477847663466
+     ]
+    }
+   },
+   "names: unfamiliar": {
+    "cache": {
+     "pairs": 180,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0034814948059837337,
+      -0.00433671359838946,
+      0.012056994203904907
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 180,
+     "accuracy": 0.5166666666666667,
+     "both_correct": 0.03333333333333333,
+     "query_sensitivity": [
+      0.11459260591709486,
+      0.03546240924414029,
+      0.2136420413448277
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 180,
+     "accuracy": 0.5166666666666667,
+     "both_correct": 0.03333333333333333,
+     "query_sensitivity": [
+      0.11459260591709486,
+      0.035462409244140285,
+      0.21364204134482773
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 180,
+     "accuracy": 0.5166666666666667,
+     "both_correct": 0.03333333333333333,
+     "query_sensitivity": [
+      0.11459260591709486,
+      0.035462409244140285,
+      0.21364204134482773
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 18,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      3.3444855301360787,
+      2.8908424482437023,
+      3.78899209124447
+     ]
+    }
+   }
+  },
+  "attr-pron": {
+   "all": {
+    "cache": {
+     "pairs": 318,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0005304032623972113,
+      -0.001084366114093155,
+      0.002108723906909914
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 318,
+     "accuracy": 0.5471698113207547,
+     "both_correct": 0.09433962264150944,
+     "query_sensitivity": [
+      0.3154933486138683,
+      0.20385035609512156,
+      0.43202398684316834
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 318,
+     "accuracy": 0.6540880503144654,
+     "both_correct": 0.3081761006289308,
+     "query_sensitivity": [
+      1.0456265755390017,
+      0.87638340687846,
+      1.2254292119954462
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 318,
+     "accuracy": 0.6069182389937107,
+     "both_correct": 0.2138364779874214,
+     "query_sensitivity": [
+      0.6798201080954265,
+      0.5350817845707099,
+      0.8316235490242878
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 188,
+     "accuracy": 0.9468085106382979,
+     "both_correct": 0.8936170212765957,
+     "query_sensitivity": [
+      3.1710067780541973,
+      3.001436634008537,
+      3.320842646186917
+     ]
+    }
+   },
+   "slot content correct (oracle slot holds the answer)": 0.46855345911949686,
+   "had / picked up (cross)": {
+    "cache": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -8.3790416952842e-18,
+      -3.35161667811368e-17,
+      1.5396489115084527e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.5361576441354367e-17,
+      -5.2403923269256603e-17,
+      2.2344111187424535e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7138364779874213,
+     "both_correct": 0.4276729559748428,
+     "query_sensitivity": [
+      1.4602664538502668,
+      1.2003169928362225,
+      1.7369118788136162
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.7138364779874213,
+     "both_correct": 0.4276729559748428,
+     "query_sensitivity": [
+      1.3585794096660586,
+      1.115543452173402,
+      1.6181995803217109
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 94,
+     "accuracy": 0.9414893617021277,
+     "both_correct": 0.8829787234042553,
+     "query_sensitivity": [
+      3.1702127659574466,
+      2.9361702127659575,
+      3.382978723404255
+     ]
+    }
+   },
+   "had ... and (within)": {
+    "cache": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0010608065247944309,
+      -0.002111102981530124,
+      0.004216270528789563
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 159,
+     "accuracy": 0.5943396226415094,
+     "both_correct": 0.18867924528301888,
+     "query_sensitivity": [
+      0.6309866972277367,
+      0.4231812165329898,
+      0.8671049020903202
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.5943396226415094,
+     "both_correct": 0.18867924528301888,
+     "query_sensitivity": [
+      0.6309866972277367,
+      0.4231812165329898,
+      0.8671049020903202
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 159,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0010608065247944378,
+      -0.00211110298153014,
+      0.004216270528789559
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 94,
+     "accuracy": 0.9521276595744681,
+     "both_correct": 0.9042553191489362,
+     "query_sensitivity": [
+      3.1718007901509497,
+      2.938014831212856,
+      3.387139817738387
+     ]
+    }
+   },
+   "names: familiar": {
+    "cache": {
+     "pairs": 198,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0012465014175640301,
+      -0.0006574284991683,
+      0.0032120123415041875
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 198,
+     "accuracy": 0.5757575757575758,
+     "both_correct": 0.15151515151515152,
+     "query_sensitivity": [
+      0.5096588819072152,
+      0.33420276588721065,
+      0.6987559476614525
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 198,
+     "accuracy": 0.7474747474747475,
+     "both_correct": 0.494949494949495,
+     "query_sensitivity": [
+      1.6822970948475808,
+      1.4356739393133482,
+      1.9410773190260815
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 198,
+     "accuracy": 0.6717171717171717,
+     "both_correct": 0.3434343434343434,
+     "query_sensitivity": [
+      1.0922269364524293,
+      0.8765801617758899,
+      1.3084911570362556
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 176,
+     "accuracy": 0.9431818181818182,
+     "both_correct": 0.8863636363636364,
+     "query_sensitivity": [
+      3.159607742926971,
+      2.9992571920971858,
+      3.318675005145104
+     ]
+    }
+   },
+   "names: unfamiliar": {
+    "cache": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.00065115869362804,
+      -0.003364900177704238,
+      0.0021106470260595592
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0048797813201541486,
+      -0.009206193851844112,
+      -0.0009128755026720393
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.00487978132015415,
+      -0.009206193851844116,
+      -0.000912875502672041
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 120,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0006511586936280669,
+      -0.003364900177704263,
+      0.0021106470260595354
+     ]
+    },
+    "slots, ORACLE routing": {
+     "pairs": 12,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      3.3381926265868587,
+      2.833703903323323,
+      3.8402542003662337
+     ]
+    }
+   }
+  },
+  "obj-pron": {
+   "all": {
+    "cache": {
+     "pairs": 387,
+     "accuracy": 0.49870801033591733,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.09949766614499819,
+      -0.09292975838599692
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 387,
+     "accuracy": 0.49870801033591733,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.0994976661449982,
+      -0.09292975838599693
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 387,
+     "accuracy": 0.49870801033591733,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.09949766614499819,
+      -0.09292975838599692
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 387,
+     "accuracy": 0.49870801033591733,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09623375040534317,
+      -0.09949766614499819,
+      -0.09292975838599693
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "slot content correct (oracle slot holds the answer)": 0.0,
+   "found / gave back (cross)": {
+    "cache": {
+     "pairs": 129,
+     "accuracy": 0.49612403100775193,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044521,
+      -0.08316638605044524,
+      -0.08316638605044518
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 129,
+     "accuracy": 0.49612403100775193,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044521,
+      -0.08316638605044524,
+      -0.08316638605044518
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 129,
+     "accuracy": 0.49612403100775193,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044521,
+      -0.08316638605044524,
+      -0.0831663860504452
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 129,
+     "accuracy": 0.49612403100775193,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.08316638605044521,
+      -0.08316638605044524,
+      -0.0831663860504452
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "took / returned (cross)": {
+    "cache": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376948,
+      -0.1408595606537695,
+      -0.14085956065376945
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376945,
+      -0.14085956065376948,
+      -0.14085956065376942
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376948,
+      -0.1408595606537695,
+      -0.14085956065376945
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.14085956065376948,
+      -0.1408595606537695,
+      -0.14085956065376945
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "found ... and (within)": {
+    "cache": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475592575010401,
+      -0.0645989502886477
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475592575010401,
+      -0.0645989502886477
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475592575010401,
+      -0.0645989502886477
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 129,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0646753045118148,
+      -0.06475592575010401,
+      -0.0645989502886477
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: familiar": {
+    "cache": {
+     "pairs": 243,
+     "accuracy": 0.49794238683127573,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0962676485656499,
+      -0.10047099782366488,
+      -0.09211690048310492
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 243,
+     "accuracy": 0.49794238683127573,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09626764856564989,
+      -0.10047099782366488,
+      -0.09211690048310492
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 243,
+     "accuracy": 0.49794238683127573,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.0962676485656499,
+      -0.10047099782366488,
+      -0.09211690048310492
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 243,
+     "accuracy": 0.49794238683127573,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09626764856564989,
+      -0.10047099782366484,
+      -0.09211690048310489
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: unfamiliar": {
+    "cache": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.10150327418319571,
+      -0.09110623156736403
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.10150327418319571,
+      -0.09110623156736401
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.10150327418319571,
+      -0.09110623156736401
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 144,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -0.09617654725982555,
+      -0.10150327418319571,
+      -0.09110623156736401
+     ]
+    },
+    "slots, ORACLE routing": null
+   }
+  },
+  "wave-back": {
+   "all": {
+    "cache": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.5208534583906253e-18,
+      -2.2052375146664067e-17,
+      1.9029678898112595e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      5.3229871043671886e-18,
+      -1.5208534583906253e-17,
+      2.5094082063445318e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      2.281280187585938e-18,
+      -1.9029678898112697e-17,
+      2.3573228605054692e-17
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -5.3229871043671886e-18,
+      -2.585450879264063e-17,
+      1.444810785471094e-17
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "slot content correct (oracle slot holds the answer)": 0.0,
+   "saw / waved (cross)": {
+    "cache": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      6.083413833562501e-18,
+      -1.8250241500687504e-17,
+      3.3458776084593757e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      1.5208534583906253e-18,
+      -2.4333655334250005e-17,
+      2.7375362251031256e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      1.5208534583906253e-18,
+      -2.4333655334250005e-17,
+      2.7375362251031256e-17
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.5208534583906253e-18,
+      -2.7375362251031256e-17,
+      2.585450879264063e-17
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "saw / smiled (cross)": {
+    "cache": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -9.125120750343752e-18,
+      -4.258389683493751e-17,
+      2.4333655334250005e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      9.125120750343752e-18,
+      -2.1291948417468754e-17,
+      3.954218991815626e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      3.0417069167812506e-18,
+      -3.3458776084593757e-17,
+      3.954218991815626e-17
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -9.125120750343752e-18,
+      -3.954218991815626e-17,
+      2.4333655334250005e-17
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: familiar": {
+    "cache": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      5.9054416203465774e-18,
+      -2.1259589833247678e-17,
+      3.307047307394083e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      1.5354148212901102e-17,
+      -1.0629794916623839e-17,
+      4.2519179666495357e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      1.0629794916623839e-17,
+      -2.0078501509178364e-17,
+      4.015700301835673e-17
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.1810883240693154e-18,
+      -2.9527208101732886e-17,
+      2.7165031453594255e-17
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: unfamiliar": {
+    "cache": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.4945309946877107e-17,
+      -4.483592984063132e-17,
+      1.4945309946877107e-17
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.2810265668751807e-17,
+      -4.056584128438072e-17,
+      1.708035422500241e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.2810265668751807e-17,
+      -4.056584128438072e-17,
+      1.708035422500241e-17
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      -1.2810265668751807e-17,
+      -4.056584128438072e-17,
+      1.708035422500241e-17
+     ]
+    },
+    "slots, ORACLE routing": null
+   }
+  },
+  "wave-back, names only": {
+   "all": {
+    "cache": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      3.0417069167812506e-18,
+      0.0,
+      7.604267291953127e-18
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 146,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "slot content correct (oracle slot holds the answer)": 0.0,
+   "saw / waved at NAME (cross)": {
+    "cache": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "saw / smiled at NAME (cross)": {
+    "cache": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      6.083413833562501e-18,
+      0.0,
+      1.5208534583906253e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 73,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: familiar": {
+    "cache": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      4.724353296277262e-18,
+      0.0,
+      1.1810883240693155e-17
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 94,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: unfamiliar": {
+    "cache": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 52,
+     "accuracy": 0.5,
+     "both_correct": 0.0,
+     "query_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "slots, ORACLE routing": null
+   }
+  },
+  "one-entity (control)": {
+   "all": {
+    "cache": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.5986940793246236,
+      0.4008000867855017,
+      0.8143575732954417
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.5986940793246236,
+      0.4008000867855017,
+      0.8143575732954418
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.5986940793246236,
+      0.4008000867855017,
+      0.8143575732954418
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 12,
+     "accuracy": 0.8333333333333334,
+     "both_correct": 0.6666666666666666,
+     "query_sensitivity": [
+      0.5986940793246236,
+      0.4008000867855017,
+      0.8143575732954418
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "slot content correct (oracle slot holds the answer)": 0.0,
+   "went / found (cross)": {
+    "cache": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9246226993859601,
+      0.7478031415899488,
+      1.1189217761674939
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9246226993859601,
+      0.7478031415899488,
+      1.1189217761674939
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9246226993859601,
+      0.7478031415899488,
+      1.1189217761674939
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 1.0,
+     "both_correct": 1.0,
+     "query_sensitivity": [
+      0.9246226993859601,
+      0.7478031415899488,
+      1.1189217761674939
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "went ... and (within)": {
+    "cache": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24221124175164016,
+      0.3126200006304412
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24221124175164016,
+      0.31262000063044115
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24221124175164016,
+      0.31262000063044115
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 0.6666666666666666,
+     "both_correct": 0.3333333333333333,
+     "query_sensitivity": [
+      0.2727654592632871,
+      0.24221124175164016,
+      0.31262000063044115
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: familiar": {
+    "cache": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.5550894985919066,
+      0.3012001575997618,
+      0.8403735850652795
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.5550894985919067,
+      0.3012001575997618,
+      0.8403735850652795
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.5550894985919067,
+      0.3012001575997618,
+      0.8403735850652795
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 0.75,
+     "both_correct": 0.5,
+     "query_sensitivity": [
+      0.5550894985919067,
+      0.3012001575997618,
+      0.8403735850652795
+     ]
+    },
+    "slots, ORACLE routing": null
+   },
+   "names: unfamiliar": {
+    "cache": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573405,
+      0.36125463117424483,
+      0.94130389079241
+     ]
+    },
+    "slots, learned routing": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573406,
+      0.3612546311742449,
+      0.94130389079241
+     ]
+    },
+    "slots, learned routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573406,
+      0.3612546311742449,
+      0.94130389079241
+     ]
+    },
+    "slots, discriminative-stopword routing (incl. last context sentence)": {
+     "pairs": 6,
+     "accuracy": 0.9166666666666666,
+     "both_correct": 0.8333333333333334,
+     "query_sensitivity": [
+      0.6422986600573406,
+      0.3612546311742449,
+      0.94130389079241
+     ]
+    },
+    "slots, ORACLE routing": null
+   }
+  }
+ }
+}

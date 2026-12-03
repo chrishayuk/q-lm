@@ -37,6 +37,10 @@ CFG = {"10k": dict(args=["--d", "32", "--rep", "10000", "--att", "10000", "--ro"
                    W="runs/explore/t10-BC-W.npy", k0="runs/explore/role10k-K0.tok.npy", nro=10000, pfx="runs/explore/ctx10k-"),
        "100k": dict(args=["--d", "64", "--rep", "100000", "--att", "15000", "--ro", "15000"], hmm="data/ts/hmm-100000-50.npz", p="runs/day100k/BCh-p.npy",
                     W="runs/day100k/BCh-W.npy", k0="runs/day100k/BCh.tok.npy", nro=15000, pfx="runs/explore/ctx100k-")}[CELL]
+if os.environ.get("CTXRO"):  # (2026-12-03) increased readout exposure: N_ro sentences; outputs get a "-ro<N>" prefix
+    CFG["args"][CFG["args"].index("--ro") + 1] = os.environ["CTXRO"]
+    CFG["nro"] = int(os.environ["CTXRO"])
+    CFG["pfx"] = CFG["pfx"] + f"ro{os.environ['CTXRO']}-"
 PFX = CFG["pfx"]
 sys.argv = ["lcurve.py", "--tag", f"ctx{CELL}-{FAM}"] + CFG["args"] + ["--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
 G = {"__file__": os.path.join(HERE, "lcurve.py"), "__name__": "lcurve_defs"}
@@ -194,7 +198,10 @@ for arm in ARMS:
     X = {k: np.ascontiguousarray(np.hstack([XB[k]] + [BLK[k][b] for b in bl])) for k in C}
     F0, F = XB["ro"].shape[1], X["ro"].shape[1]
     LR = np.concatenate([np.full(F0, 1e-6)] + [np.full(BLK["ro"][b].shape[1], 1e-6 * m) for b, m in zip(bl, ml)])
-    if arm in res["arms"] and os.path.exists(f"{PFX}{arm}-W.npy"):  # resume an incomplete fit from its last iterate
+    if os.environ.get("CTXWARM") and not os.path.exists(f"{PFX}{arm}-W.npy"):  # (2026-12-03) explicit warm start, e.g. the
+        W0 = np.load(os.environ["CTXWARM"])  # 15k solution of the same features for a larger readout split (grouping is
+        res.setdefault("warm_starts", {})[arm] = os.environ["CTXWARM"]  # recomputed for the new split by to_collapsed)
+    elif arm in res["arms"] and os.path.exists(f"{PFX}{arm}-W.npy"):  # resume an incomplete fit from its last iterate
         W0 = np.load(f"{PFX}{arm}-W.npy")
         res["arms"][arm]["resumed_from_partial"] = res["arms"][arm].get("iterations")
     elif bl == ["H1"] and arm in ("H1", "H1@1") and os.path.exists(f"{PFX}H1@3-W.npy"):  # nearest penalty's solution
@@ -203,6 +210,10 @@ for arm in ARMS:
         W0 = np.load(f"{PFX}H1@10-W.npy")
     elif bl == ["H1"] and os.path.exists(f"{PFX}H1-W.npy"):  # same features as H1: start from its solution
         W0 = np.load(f"{PFX}H1-W.npy")
+    elif len(bl) > 1 and os.path.exists(f"{PFX}{arm.split('+')[0]}-W.npy"):  # (2026-12-03) combo: start from its first block's
+        Wp = np.load(f"{PFX}{arm.split('+')[0]}-W.npy")  # solution, zero rows for the added blocks (convex: start changes only iterations)
+        W0 = np.vstack([Wp[:-1], np.zeros((F - (Wp.shape[0] - 1), V1)), Wp[-1:]])
+        res.setdefault("warm_starts", {})[arm] = f"{PFX}{arm.split('+')[0]}-W.npy"
     else:
         W0 = np.vstack([W_base[:F0], np.zeros((F - F0, V1)), W_base[F0:]])
     W, _, _, rec = pread.fit_grouped_native(qlm, X["ro"], yr, V1, LR, 1e-5, W0c=pread.to_collapsed(W0, yr, V1), deadline=DEADLINE - 600, partial=True)

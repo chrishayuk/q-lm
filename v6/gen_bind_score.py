@@ -34,7 +34,7 @@ import torch.nn.functional as F  # noqa: E402
 D = "docs/stories/gen-bind"
 OUT = "docs/tables/explore/gen-bind.json"
 g.LOG = "runs/gen-bind-score.log"
-ARMS = ["none", "cache", "ptr", "signed", "both"]
+ARMS = os.environ.get("GEN_BIND_ARMS", "none cache ptr signed both").split()  # cache must be included (the baseline)
 LEX = json.load(open("data/ts/story001/lexicons.json"))
 NAMES = set(LEX["names"]) - {"the", "blue", "mr"}
 PF, PM = set(LEX["pronouns"]["female"]), set(LEX["pronouns"]["male"])
