@@ -24,7 +24,7 @@ all training sentences.
 
 A sentence-level component (story=False) for composite.py, with full_dist for generate.py.
 Prototype status: mechanism prototype; S2 content attention: cross-fitted counted relevance R(a, k), damped reads,
-back-off read decoder -> not ported (v5/s2joint.py runs its addressing as a qlm-graph lift operation); parity: none.
+back-off read decoder -> not ported (v5/s2joint.py runs its addressing as a qlm-wgraph lift operation); parity: none.
 """
 import collections, math, random
 

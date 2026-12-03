@@ -6,7 +6,7 @@ fitted weights of one bucket; the next-token distribution (the sampler's).
 
     <qlm venv python> -E -P v5/test_decode_parity.py DIR N [composite options] [--block ARM]
 Prototype status: experiment harness; parity check of qlm.Decoder against v5/loglinear.py's dense method; uses
-qlm-graph::decoder.
+qlm-wgraph::decoder.
 """
 import math, os, sys, time
 

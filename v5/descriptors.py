@@ -18,7 +18,7 @@ descriptor (cst, base_id, map_id, table, dense, override_tokens, override_values
     supports.
 Same values as the dense code (`v5/loglinear.py` comps_at), up to floating-point order.
 Prototype status: shared utility; structured evidence features (5-gram, class models, HMM) for the native signed
-decoder; uses qlm-graph::decoder.
+decoder; uses qlm-wgraph::decoder.
 """
 import numpy as np
 

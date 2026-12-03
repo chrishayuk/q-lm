@@ -9,7 +9,7 @@ now ends its module docstring with a `Prototype status:` line carrying the same 
 How the engine column was established: the Python bindings (`crates/qlm-python/src/*.rs`) map each `qlm.*` name to
 its crate (`BlockModel` to `qlm-block::model`, `ReadGraph` to `qlm-block::fit::values`, `AttentionStep` and `attn_queries`
 to `qlm-block::fit::attention`, `linear_*` to `qlm-block::readout::linear`, `Hmm` to `qlm-block::hmm`, `Decoder` to
-`qlm-graph::decoder`, `LiftTable`/`Program`/`Graph` to `qlm-graph`); the CLI's `qlm block generate|explain|probe`
+`qlm-wgraph::decoder`, `LiftTable`/`Program`/`Graph` to `qlm-wgraph`); the CLI's `qlm block generate|explain|probe`
 is `qlm-cli::block`; and each crate's module documentation names its Python reference. For harnesses the column
 lists the engine modules the file calls, directly or through `v6/native.py`, `v6/pread.py` or `v6/qexp.py`.
 
@@ -26,7 +26,7 @@ lists the engine modules the file calls, directly or through `v6/native.py`, `v6
 | penalised, grouped and soft-tied readout objective and gradient | `qlm-block::readout::linear` | `v6/pread.py` (full-vocabulary tied values from `v6/explore_tie.py`) | `v6/check_native_grouped.py`, `v6/check_tied_grouped.py`, `v6/check_precond.py` |
 | HMM forward pass and Baum-Welch | `qlm-block::hmm` (`qlm.Hmm`) | `v5/hmm.py` | engine `python/tests/test_hmm_parity.py`; `tools/engine_parity.py` |
 | role block (occurrence role H1, static role K2) | `qlm-block::role` (a second HMM forward filter: review P4) | `v6/ctx10k.py` | `v6/derive_ctx.py`, `v6/derive_ctx100k.py` |
-| signed log-linear decoder | `qlm-graph::decoder` (`qlm.Decoder`) | `v5/loglinear.py` | `v5/test_decode_parity.py` |
+| signed log-linear decoder | `qlm-wgraph::decoder` (`qlm.Decoder`) | `v5/loglinear.py` | `v5/test_decode_parity.py` |
 | checkpoints | `qlm-format` | `v6/ckpt.py` (same format, Python writer) | engine `python/tests/test_block_parity.py` loads `ckpt.py` checkpoints; `Checkpoint::open` verifies hashes |
 | generation and explanation | `qlm-cli::block` (`generate`, `explain`, `probe`) over `qlm-block::session`/`explain` | none (engine first) | `v6/derive_*.py` check engine scores against recorded ones |
 | value tables by graph walk | `qlm-block::fit::values` (`qlm.ReadGraph`) | none (engine first; `v6/rep001.py` is its experiment) | none in q-lm |
@@ -37,11 +37,17 @@ value tables, not PPMI-SVD; the PPMI-SVD embeddings (`v6/embed.py`) are **not po
 embedding matrix). For the readout, only the objective and gradient are native: SciPy's L-BFGS, the grouping of
 unseen classes and the lambda search stay in Python (`v6/pread.py`), by the engine's design.
 
+**Porting priority (2026-12-03).** Native PPMI-SVD construction (`v6/embed.py`: PPMI with context smoothing,
+truncated SVD) is the priority engine implementation task: it is foundational, and with it a complete base language
+model can be trained and run without Python. Qualify it against `v6/embed.py` (parity) like the other ports. The
+story memory, trigger, copy-pointer and binding prototypes below are open hypotheses and stay in Python until they
+have stronger evidence; do not port unqualified mechanisms merely to remove Python.
+
 **Prototyped but not ported** (file in brackets; "excluded" and "archived" follow the AGENTS.md ruling):
 
 - PPMI word embeddings: truncated SVD, NMF, sparse codes (`v6/embed.py`)
 - FBLOCK's fitting procedures: ridge baseline map, least-squares relevance, k-means memory keys, Gaussian-discriminant readout (`v6/fblock.py`)
-- S2 counted relevance with the back-off read decoder (`v5/s2.py`); its addressing runs as a `qlm-graph` operation in `v5/s2joint.py`
+- S2 counted relevance with the back-off read decoder (`v5/s2.py`); its addressing runs as a `qlm-wgraph` operation in `v5/s2joint.py`
 - S3 conjunction rewrite rules (`v5/s3.py`)
 - E2c v0 block: decayed history state, k-means codebooks (`v6/e2c.py`; superseded by `v6/fblock.py`)
 - least-squares fit of bilinear relevance to measured gains (`v6/embaddr.py`; the bilinear form itself is `qlm-block::address`)
@@ -64,7 +70,7 @@ unseen classes and the lambda search stay in Python (`v6/pread.py`), by the engi
 - `v6/story001.py`: listed as a comparator (it runs the transformer ST matching), but it also builds STORY-CONTEXT-001's data split and lexicons (data preparation).
 - `v6/role001.py`: the first prototype of occurrence roles as readout inputs, but the engine names `v6/ctx10k.py` as the role block's reference, so `role001.py` is not a parity reference.
 - `v6/attnscale.py`: an experiment (ATTENTION-SCALE-001) and the numpy reference of two native checks; the engine's attention reference is `v6/lcurve.py`.
-- `v5/s2joint.py`: a harness configuring a `qlm-graph` operation rather than a prototype; `qlm-graph`'s own reference is `v4/wgraph.py` (outside this inventory).
+- `v5/s2joint.py`: a harness configuring a `qlm-wgraph` operation rather than a prototype; `qlm-wgraph`'s own reference is `v4/wgraph.py` (outside this inventory).
 - `v5/descriptors.py`, `v6/ckpt.py`: shared utilities that define formats the engine consumes (the signed decoder's feature descriptors; the checkpoint format).
 - `v6/explore_tie.py` (prototype) and `v6/explore_tie_ctrl.py` (harness): the same tied fit; the first is listed as the prototype.
 - `v6/bridge.py`, `v6/bridge_probe.py`, `v6/structure001.py`, `v6/storyctx_pred.py`: harness or analysis; their probes and mixtures are evaluation, not model mechanisms.
@@ -75,8 +81,8 @@ unseen classes and the lambda search stay in Python (`v6/pread.py`), by the engi
 | file | mechanism(s) | qlm module now | parity reference? | parity check |
 |---|---|---|---|---|
 | `v5/hmm.py` | HMM contextual roles: Baum-Welch EM by counting, forward posteriors | qlm-block::hmm (qlm.Hmm); the forward filter also in qlm-block::role | yes | engine python/tests/test_hmm_parity.py and tools/engine_parity.py |
-| `v5/loglinear.py` | signed component-level log-linear decoder, damped Newton per bucket | qlm-graph::decoder (qlm.Decoder) | yes | v5/test_decode_parity.py |
-| `v5/s2.py` | S2 content attention: cross-fitted counted relevance R(a, k), damped reads, back-off read decoder | not ported (v5/s2joint.py runs its addressing as a qlm-graph lift operation) | no | none |
+| `v5/loglinear.py` | signed component-level log-linear decoder, damped Newton per bucket | qlm-wgraph::decoder (qlm.Decoder) | yes | v5/test_decode_parity.py |
+| `v5/s2.py` | S2 content attention: cross-fitted counted relevance R(a, k), damped reads, back-off read decoder | not ported (v5/s2joint.py runs its addressing as a qlm-wgraph lift operation) | no | none |
 | `v5/s3.py` | S3 rewrite rules: counted conjunction features on the current node, backed off | not ported | no | none (its own dense reference against its descriptor form) |
 | `v6/attnlearn.py` | local attention credit through a frozen readout (dense softmax relevance M, bb), alternating with readout refits | qlm-block::fit::attention (ported from the successor v6/lcurve.py) | no | none (v6/lcurve.py is the reference) |
 | `v6/attnlearn2.py` | ATTENTION-LEARN-001's local attention credit with a parameter mask | qlm-block::fit::attention (ported from the successor v6/lcurve.py) | no | none (v6/lcurve.py is the reference) |
@@ -109,9 +115,9 @@ unseen classes and the lambda search stay in Python (`v6/pread.py`), by the engi
 | file | mechanism(s) | qlm module now | parity reference? | parity check |
 |---|---|---|---|---|
 | `v5/hmm_continue.py` | Baum-Welch training runs on the engine HMM | qlm-block::hmm | no | none |
-| `v5/s2joint.py` | S2-joint: S2's relevance run as a working-graph content operation (lift 1 + R) | qlm-graph | no | none |
-| `v5/s3_select.py` | cross-fitted selection of S3 rules on the signed decoder | qlm-graph::decoder | no | none |
-| `v5/test_decode_parity.py` | parity check of qlm.Decoder against v5/loglinear.py's dense method | qlm-graph::decoder | no | none |
+| `v5/s2joint.py` | S2-joint: S2's relevance run as a working-graph content operation (lift 1 + R) | qlm-wgraph | no | none |
+| `v5/s3_select.py` | cross-fitted selection of S3 rules on the signed decoder | qlm-wgraph::decoder | no | none |
+| `v5/test_decode_parity.py` | parity check of qlm.Decoder against v5/loglinear.py's dense method | qlm-wgraph::decoder | no | none |
 | `v6/attngap.py` | ATTENTION-GAP-001: attention normalisation and utility arms (qlm-block::attention) | qlm-block::model | no | none |
 | `v6/attngap_b.py` | ATTENTION-GAP-001 B: matched selection (qlm-block::route) | qlm-block::model | no | none |
 | `v6/attngap_c.py` | ATTENTION-GAP-001 C: weighting and candidate sets (qlm-block::attention) | qlm-block::model | no | none |
@@ -214,7 +220,7 @@ unseen classes and the lambda search stay in Python (`v6/pread.py`), by the engi
 
 | file | mechanism(s) | qlm module now | parity reference? | parity check |
 |---|---|---|---|---|
-| `v5/descriptors.py` | structured evidence features (5-gram, class models, HMM) for the native signed decoder | qlm-graph::decoder | no | none |
+| `v5/descriptors.py` | structured evidence features (5-gram, class models, HMM) for the native signed decoder | qlm-wgraph::decoder | no | none |
 | `v6/ckpt.py` | Python writer and reader of the qlm-format checkpoint format (Rust: qlm_format::write, Checkpoint::open) | qlm-format | no | engine python/tests/test_block_parity.py loads its checkpoints |
 | `v6/native.py` | installs the native learning path into v6/lcurve.py's definitions, after a parity check | qlm-block::fit::attention, qlm-block::readout::linear | no | its install check against v6/lcurve.py's numpy reference |
 | `v6/qexp.py` | engine loader, scoring and the early-stopped readout fit | qlm-block::readout::linear | no | none |

@@ -10,7 +10,7 @@ mixture.
 
     python3 -I -u v5/loglinear.py DIR N [composite.py options]
 Prototype status: mechanism prototype; signed component-level log-linear decoder, damped Newton per bucket ->
-qlm-graph::decoder (qlm.Decoder); parity: reference for v5/test_decode_parity.py.
+qlm-wgraph::decoder (qlm.Decoder); parity: reference for v5/test_decode_parity.py.
 """
 import math, os, sys, time
 
