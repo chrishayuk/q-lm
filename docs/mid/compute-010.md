@@ -99,3 +99,33 @@ MID-COMPUTE-009.
   A task passes at 4 of 5 seeds or more, with both controls at 1 of 5 or fewer. Reported whichever
   way it goes, with budget exhaustion kept apart from "ruled out" and from "found but wrong".
 - **Not sealed:** the tasks, the prior and the budgets come from the development run.
+
+### Amendment 1 (2026-12-03, during the run, before any result was read)
+
+The protocol above required a call for success in every arm. The `none` arm cannot call anything, so
+its control would have been empty. Replaced by two measures (`mid/compute010_score.py`):
+
+- **Task success:** exact on every held-out input, however the program works. The controls are judged on
+  this: at most 1 of 5 each.
+- **Reuse success** (promoted arm, at least 4 of 5): task success, and on some held-out input the
+  program executes a call whose replacement by a no-op changes the answer. A call node that is
+  never reached, or has no effect, does not count.
+- **Qualification:** whether each promoted operation was exact on its own independent tests is reported. An
+  operation that was not stays in the run, and its rows are marked.
+
+**Disclosed, unchanged in this pilot:** step budgets and the choice of initial examples use the size of the
+expected answer. That is information a learner would not have at inference time.
+
+## Requirements for the sealed confirmation (draft)
+
+1. **Budgets from the input, or fixed.** No use of the expected answer, in budgets, ordering or the choice
+   of initial examples. A call is one caller step, so a budget linear in the input suffices for the
+   promoted arm but not for a program that multiplies by repeated addition in its own loop. A
+   fixed budget, the same in every arm, is the fair choice for the controls; its size is set on
+   development tasks and then frozen.
+2. **Qualified promotion.** A candidate becomes an operation only if exact on a qualification set drawn
+   apart from its training pool and from every test; failures are recorded, not replaced.
+3. **Task success and reuse success** reported separately, as in amendment 1.
+4. **Fresh tests and generators,** hashed before the run, with the engine revision and the learner's prior
+   frozen.
+5. **Costs.** Marginal cost of the new task and total cost including the acquired operations.
