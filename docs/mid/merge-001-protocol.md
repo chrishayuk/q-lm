@@ -116,3 +116,18 @@ sha256 69f2c3b22378….
   (not found within it), or found and wrong.
 - **What the tasks favour:** they were chosen so that two calls suffice. A positive result shows that merged
   capabilities can be used together where this learner lacks them singly, not that such tasks are typical.
+
+## M3 part B: scaling and generations (written 2026-12-03, before any result of part A was read)
+
+Same script, engine, budgets and judging as part A.
+
+- **Scaling** (seeds 0 and 1; `scale`, `far`): A+B among irrelevant capabilities, to library sizes 2, 4, 8, 16, 32. The
+  irrelevant ones are linear functions of two numbers, each acquired by its own learner, qualified and distinct
+  by identity. Relevant ones listed first, last, or mixed (sizes above 2). Measured: choices, steps, seconds, peak
+  memory, success. Descriptive; no pass mark. They are all alike (two arguments, no memory): how less uniform
+  libraries behave is not measured.
+- **Generations** (seeds 0 to 4; `farfar`: a·b hops then c·b more; `farscale`: c times the node a·b hops from s; 5 data
+  registers). Generation 2 is `far`, acquired from A's and B's capabilities and promoted after qualification on separate
+  inputs. Arms: far with mul and hop; mul and hop without far; far and mul; far alone; none.
+  Success: task success with far needed (calls replaced by no-ops), in at least 4 of 5 seeds, and fewer choices than mul and
+  hop without far. Exploratory.
