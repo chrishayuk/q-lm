@@ -1,0 +1,3454 @@
+{
+"argv": [
+"mid/compute010.py",
+"/private/tmp/claude-501/s/784432689746/scratchpad/c010-fixed.json"
+],
+"engine": "/private/tmp/claude-501/s/784432689746/scratchpad/pin/qlm-synth",
+"plan": {
+"max_nodes": 4,
+"max_expansions_per_query": 100000000,
+"max_steps_per_query": 20000000000,
+"max_rounds": 30,
+"result_bits": 4096,
+"work_bits": 8192,
+"order": "reuse_first"
+},
+"steps": {
+"base": 6,
+"per_unit": 4,
+"max": 262144
+},
+"rows": [
+{
+"task": "mul",
+"seed": 0,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2090
+},
+{
+"examples": 4,
+"expansions": 50,
+"nodes": 2,
+"status": "found",
+"steps": 460
+},
+{
+"examples": 5,
+"expansions": 51,
+"nodes": 2,
+"status": "found",
+"steps": 468
+},
+{
+"examples": 6,
+"expansions": 3226,
+"nodes": 2,
+"status": "found",
+"steps": 30970
+}
+]
+},
+{
+"task": "inc",
+"seed": 0,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 5,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 207,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1426
+},
+{
+"examples": 4,
+"expansions": 88,
+"nodes": 2,
+"status": "found",
+"steps": 607
+},
+{
+"examples": 5,
+"expansions": 620,
+"nodes": 2,
+"status": "found",
+"steps": 4218
+}
+]
+},
+{
+"task": "mul",
+"seed": 1,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1838
+},
+{
+"examples": 4,
+"expansions": 22,
+"nodes": 2,
+"status": "found",
+"steps": 176
+},
+{
+"examples": 5,
+"expansions": 25,
+"nodes": 2,
+"status": "found",
+"steps": 207
+},
+{
+"examples": 6,
+"expansions": 3188,
+"nodes": 2,
+"status": "found",
+"steps": 26628
+}
+]
+},
+{
+"task": "inc",
+"seed": 1,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 5,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 207,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1503
+},
+{
+"examples": 4,
+"expansions": 495,
+"nodes": 2,
+"status": "found",
+"steps": 3449
+},
+{
+"examples": 5,
+"expansions": 581,
+"nodes": 2,
+"status": "found",
+"steps": 4451
+}
+]
+},
+{
+"task": "mul",
+"seed": 2,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 345,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1662
+},
+{
+"examples": 4,
+"expansions": 20,
+"nodes": 2,
+"status": "found",
+"steps": 241
+},
+{
+"examples": 5,
+"expansions": 23,
+"nodes": 2,
+"status": "found",
+"steps": 280
+},
+{
+"examples": 6,
+"expansions": 3362,
+"nodes": 2,
+"status": "found",
+"steps": 27276
+}
+]
+},
+{
+"task": "inc",
+"seed": 2,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 5,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+1,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 203,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2085
+},
+{
+"examples": 4,
+"expansions": 678,
+"nodes": 2,
+"status": "found",
+"steps": 6908
+},
+{
+"examples": 5,
+"expansions": 679,
+"nodes": 2,
+"status": "found",
+"steps": 6923
+}
+]
+},
+{
+"task": "mul",
+"seed": 3,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 5,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 355,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1709
+},
+{
+"examples": 4,
+"expansions": 21,
+"nodes": 2,
+"status": "found",
+"steps": 172
+},
+{
+"examples": 5,
+"expansions": 3526,
+"nodes": 2,
+"status": "found",
+"steps": 24149
+}
+]
+},
+{
+"task": "inc",
+"seed": 3,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 5,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 205,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2110
+},
+{
+"examples": 4,
+"expansions": 1571,
+"nodes": 2,
+"status": "found",
+"steps": 17226
+},
+{
+"examples": 5,
+"expansions": 1545,
+"nodes": 2,
+"status": "found",
+"steps": 16434
+}
+]
+},
+{
+"task": "mul",
+"seed": 4,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+3,
+[
+null,
+2,
+1
+]
+],
+[
+"SUB",
+2,
+2,
+4,
+2,
+3,
+[
+null,
+2,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 361,
+"nodes": 1,
+"status": "exhausted",
+"steps": 1829
+},
+{
+"examples": 4,
+"expansions": 15,
+"nodes": 2,
+"status": "found",
+"steps": 77
+},
+{
+"examples": 5,
+"expansions": 43,
+"nodes": 2,
+"status": "found",
+"steps": 366
+},
+{
+"examples": 6,
+"expansions": 3873,
+"nodes": 2,
+"status": "found",
+"steps": 26975
+}
+]
+},
+{
+"task": "inc",
+"seed": 4,
+"arm": "acquire",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 0.0,
+"examples_used": 4,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+0,
+1,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+2,
+4,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 200,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2732
+},
+{
+"examples": 4,
+"expansions": 1297,
+"nodes": 2,
+"status": "found",
+"steps": 18416
+}
+]
+},
+{
+"task": "power",
+"seed": 0,
+"arm": "irrelevant",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 334.3,
+"examples_used": 8,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 7,
+"nodes": 1,
+"status": "found",
+"steps": 18
+},
+{
+"examples": 5,
+"expansions": 824,
+"nodes": 1,
+"status": "exhausted",
+"steps": 12021
+},
+{
+"examples": 5,
+"expansions": 2310,
+"nodes": 2,
+"status": "found",
+"steps": 21939
+},
+{
+"examples": 6,
+"expansions": 3256,
+"nodes": 2,
+"status": "found",
+"steps": 32219
+},
+{
+"examples": 7,
+"expansions": 1362622,
+"nodes": 2,
+"status": "exhausted",
+"steps": 18080042
+},
+{
+"examples": 7,
+"expansions": 23386858,
+"nodes": 3,
+"status": "found",
+"steps": 309637829
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1601967180
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 1319936241
+}
+]
+},
+{
+"task": "power",
+"seed": 0,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 342.5,
+"examples_used": 8,
+"nodes": [
+[
+"ADD",
+0,
+0,
+1,
+2,
+5,
+[
+3,
+3,
+1
+]
+],
+[
+"ADD",
+3,
+3,
+5,
+3,
+5,
+[
+null,
+1,
+2
+]
+],
+[
+"L0",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 7,
+"nodes": 1,
+"status": "found",
+"steps": 18
+},
+{
+"examples": 5,
+"expansions": 717,
+"nodes": 1,
+"status": "exhausted",
+"steps": 7307
+},
+{
+"examples": 5,
+"expansions": 1703,
+"nodes": 2,
+"status": "found",
+"steps": 12992
+},
+{
+"examples": 6,
+"expansions": 2649,
+"nodes": 2,
+"status": "found",
+"steps": 23182
+},
+{
+"examples": 7,
+"expansions": 4143,
+"nodes": 2,
+"status": "found",
+"steps": 38704
+},
+{
+"examples": 8,
+"expansions": 842995,
+"nodes": 2,
+"status": "exhausted",
+"steps": 577794182
+},
+{
+"examples": 8,
+"expansions": 13466089,
+"nodes": 3,
+"status": "found",
+"steps": 16492823739
+}
+]
+},
+{
+"task": "power",
+"seed": 0,
+"arm": "none",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 232.6,
+"examples_used": 8,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 7,
+"nodes": 1,
+"status": "found",
+"steps": 18
+},
+{
+"examples": 5,
+"expansions": 451,
+"nodes": 1,
+"status": "exhausted",
+"steps": 3203
+},
+{
+"examples": 5,
+"expansions": 1187,
+"nodes": 2,
+"status": "found",
+"steps": 7327
+},
+{
+"examples": 6,
+"expansions": 2133,
+"nodes": 2,
+"status": "found",
+"steps": 17499
+},
+{
+"examples": 7,
+"expansions": 428614,
+"nodes": 2,
+"status": "exhausted",
+"steps": 2868198
+},
+{
+"examples": 7,
+"expansions": 8178136,
+"nodes": 3,
+"status": "found",
+"steps": 69222646
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 897058973
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 944622059
+}
+]
+},
+{
+"task": "factorial",
+"seed": 0,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 238.9,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+2,
+0,
+3,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+2,
+2,
+5,
+0,
+3,
+[
+null,
+0,
+2
+]
+],
+[
+"L0",
+0,
+0,
+2,
+1,
+2,
+[
+3,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 662,
+"nodes": 1,
+"status": "exhausted",
+"steps": 6192
+},
+{
+"examples": 4,
+"expansions": 8302,
+"nodes": 2,
+"status": "found",
+"steps": 63257
+},
+{
+"examples": 5,
+"expansions": 524965,
+"nodes": 2,
+"status": "exhausted",
+"steps": 89690103
+},
+{
+"examples": 5,
+"expansions": 2724598,
+"nodes": 3,
+"status": "found",
+"steps": 936289847
+},
+{
+"examples": 6,
+"expansions": 22581447,
+"nodes": 3,
+"status": "found",
+"steps": 9282036111
+}
+]
+},
+{
+"task": "factorial",
+"seed": 0,
+"arm": "none",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 109.8,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 406,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2816
+},
+{
+"examples": 4,
+"expansions": 6057,
+"nodes": 2,
+"status": "found",
+"steps": 38117
+},
+{
+"examples": 5,
+"expansions": 269103,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1879562
+},
+{
+"examples": 5,
+"expansions": 2172402,
+"nodes": 3,
+"status": "found",
+"steps": 17625220
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 909370305
+},
+{
+"examples": 6,
+"expansions": 2852008,
+"nodes": 4,
+"status": "found",
+"steps": 29326307
+}
+]
+},
+{
+"task": "factorial",
+"seed": 0,
+"arm": "irrelevant",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 191.0,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 832,
+"nodes": 1,
+"status": "exhausted",
+"steps": 11892
+},
+{
+"examples": 4,
+"expansions": 17585,
+"nodes": 2,
+"status": "found",
+"steps": 189047
+},
+{
+"examples": 5,
+"expansions": 1378066,
+"nodes": 2,
+"status": "exhausted",
+"steps": 21594956
+},
+{
+"examples": 5,
+"expansions": 5404974,
+"nodes": 3,
+"status": "found",
+"steps": 62191350
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1496981482
+},
+{
+"examples": 6,
+"expansions": 7042355,
+"nodes": 4,
+"status": "found",
+"steps": 100302666
+}
+]
+},
+{
+"task": "power",
+"seed": 1,
+"arm": "irrelevant",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 315.1,
+"examples_used": 8,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 815,
+"nodes": 1,
+"status": "exhausted",
+"steps": 10440
+},
+{
+"examples": 4,
+"expansions": 4236,
+"nodes": 2,
+"status": "found",
+"steps": 36146
+},
+{
+"examples": 5,
+"expansions": 23728,
+"nodes": 2,
+"status": "found",
+"steps": 180710
+},
+{
+"examples": 6,
+"expansions": 740356,
+"nodes": 2,
+"status": "found",
+"steps": 6737464
+},
+{
+"examples": 7,
+"expansions": 1441597,
+"nodes": 2,
+"status": "exhausted",
+"steps": 17160832
+},
+{
+"examples": 7,
+"expansions": 21296550,
+"nodes": 3,
+"status": "found",
+"steps": 188077349
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 944997119
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 815805735
+}
+]
+},
+{
+"task": "power",
+"seed": 1,
+"arm": "none",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 220.1,
+"examples_used": 8,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 409,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2634
+},
+{
+"examples": 4,
+"expansions": 1936,
+"nodes": 2,
+"status": "found",
+"steps": 10298
+},
+{
+"examples": 5,
+"expansions": 12429,
+"nodes": 2,
+"status": "found",
+"steps": 65635
+},
+{
+"examples": 6,
+"expansions": 328213,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1757961
+},
+{
+"examples": 6,
+"expansions": 14054,
+"nodes": 3,
+"status": "found",
+"steps": 61837
+},
+{
+"examples": 7,
+"expansions": 5042891,
+"nodes": 3,
+"status": "found",
+"steps": 24962785
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 620559948
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 637202021
+}
+]
+},
+{
+"task": "factorial",
+"seed": 1,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 193.6,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+2,
+0,
+3,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+2,
+2,
+5,
+0,
+3,
+[
+null,
+0,
+2
+]
+],
+[
+"L0",
+0,
+0,
+2,
+1,
+2,
+[
+3,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 662,
+"nodes": 1,
+"status": "exhausted",
+"steps": 6192
+},
+{
+"examples": 4,
+"expansions": 8302,
+"nodes": 2,
+"status": "found",
+"steps": 63257
+},
+{
+"examples": 5,
+"expansions": 524965,
+"nodes": 2,
+"status": "exhausted",
+"steps": 89690103
+},
+{
+"examples": 5,
+"expansions": 2724598,
+"nodes": 3,
+"status": "found",
+"steps": 936289847
+},
+{
+"examples": 6,
+"expansions": 22581447,
+"nodes": 3,
+"status": "found",
+"steps": 9282036111
+}
+]
+},
+{
+"task": "power",
+"seed": 1,
+"arm": "promoted",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 933.9,
+"examples_used": 8,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 656,
+"nodes": 1,
+"status": "exhausted",
+"steps": 400150
+},
+{
+"examples": 4,
+"expansions": 2742,
+"nodes": 2,
+"status": "found",
+"steps": 3598355
+},
+{
+"examples": 5,
+"expansions": 15557,
+"nodes": 2,
+"status": "found",
+"steps": 9592877
+},
+{
+"examples": 6,
+"expansions": 35480,
+"nodes": 2,
+"status": "found",
+"steps": 33307375
+},
+{
+"examples": 7,
+"expansions": 608149,
+"nodes": 2,
+"status": "exhausted",
+"steps": 574071193
+},
+{
+"examples": 7,
+"expansions": 7880425,
+"nodes": 3,
+"status": "found",
+"steps": 4442945936
+},
+{
+"examples": 8,
+"expansions": 29652048,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 20000000000
+},
+{
+"examples": 8,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 16558118779
+}
+]
+},
+{
+"task": "factorial",
+"seed": 1,
+"arm": "irrelevant",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 144.6,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 832,
+"nodes": 1,
+"status": "exhausted",
+"steps": 11892
+},
+{
+"examples": 4,
+"expansions": 17585,
+"nodes": 2,
+"status": "found",
+"steps": 189047
+},
+{
+"examples": 5,
+"expansions": 1378066,
+"nodes": 2,
+"status": "exhausted",
+"steps": 21594956
+},
+{
+"examples": 5,
+"expansions": 5404974,
+"nodes": 3,
+"status": "found",
+"steps": 62191350
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1496981482
+},
+{
+"examples": 6,
+"expansions": 7042355,
+"nodes": 4,
+"status": "found",
+"steps": 100302666
+}
+]
+},
+{
+"task": "factorial",
+"seed": 1,
+"arm": "none",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 81.2,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 406,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2816
+},
+{
+"examples": 4,
+"expansions": 6057,
+"nodes": 2,
+"status": "found",
+"steps": 38117
+},
+{
+"examples": 5,
+"expansions": 269103,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1879562
+},
+{
+"examples": 5,
+"expansions": 2172402,
+"nodes": 3,
+"status": "found",
+"steps": 17625220
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 909370305
+},
+{
+"examples": 6,
+"expansions": 2852008,
+"nodes": 4,
+"status": "found",
+"steps": 29326307
+}
+]
+},
+{
+"task": "power",
+"seed": 2,
+"arm": "irrelevant",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 221.0,
+"examples_used": 9,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 15,
+"nodes": 1,
+"status": "found",
+"steps": 74
+},
+{
+"examples": 5,
+"expansions": 809,
+"nodes": 1,
+"status": "exhausted",
+"steps": 11121
+},
+{
+"examples": 5,
+"expansions": 4220,
+"nodes": 2,
+"status": "found",
+"steps": 37519
+},
+{
+"examples": 6,
+"expansions": 23785,
+"nodes": 2,
+"status": "found",
+"steps": 188372
+},
+{
+"examples": 7,
+"expansions": 744646,
+"nodes": 2,
+"status": "found",
+"steps": 7014430
+},
+{
+"examples": 8,
+"expansions": 1421326,
+"nodes": 2,
+"status": "exhausted",
+"steps": 17574000
+},
+{
+"examples": 8,
+"expansions": 643442,
+"nodes": 3,
+"status": "found",
+"steps": 5022758
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 979362892
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 860437323
+}
+]
+},
+{
+"task": "power",
+"seed": 2,
+"arm": "none",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 189.6,
+"examples_used": 9,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 15,
+"nodes": 1,
+"status": "found",
+"steps": 74
+},
+{
+"examples": 5,
+"expansions": 409,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2815
+},
+{
+"examples": 5,
+"expansions": 1954,
+"nodes": 2,
+"status": "found",
+"steps": 10639
+},
+{
+"examples": 6,
+"expansions": 12690,
+"nodes": 2,
+"status": "found",
+"steps": 68780
+},
+{
+"examples": 7,
+"expansions": 334636,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1836273
+},
+{
+"examples": 7,
+"expansions": 14937,
+"nodes": 3,
+"status": "found",
+"steps": 64726
+},
+{
+"examples": 8,
+"expansions": 323336,
+"nodes": 3,
+"status": "found",
+"steps": 1811357
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 632043065
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 662343630
+}
+]
+},
+{
+"task": "factorial",
+"seed": 2,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 194.9,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+2,
+0,
+3,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+2,
+2,
+5,
+0,
+3,
+[
+null,
+0,
+2
+]
+],
+[
+"L0",
+0,
+0,
+2,
+1,
+2,
+[
+3,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 662,
+"nodes": 1,
+"status": "exhausted",
+"steps": 6192
+},
+{
+"examples": 4,
+"expansions": 8302,
+"nodes": 2,
+"status": "found",
+"steps": 63257
+},
+{
+"examples": 5,
+"expansions": 524965,
+"nodes": 2,
+"status": "exhausted",
+"steps": 89690103
+},
+{
+"examples": 5,
+"expansions": 2724598,
+"nodes": 3,
+"status": "found",
+"steps": 936289847
+},
+{
+"examples": 6,
+"expansions": 22581447,
+"nodes": 3,
+"status": "found",
+"steps": 9282036111
+}
+]
+},
+{
+"task": "power",
+"seed": 2,
+"arm": "promoted",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 697.0,
+"examples_used": 9,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 15,
+"nodes": 1,
+"status": "found",
+"steps": 74
+},
+{
+"examples": 5,
+"expansions": 656,
+"nodes": 1,
+"status": "exhausted",
+"steps": 282105
+},
+{
+"examples": 5,
+"expansions": 2760,
+"nodes": 2,
+"status": "found",
+"steps": 2884774
+},
+{
+"examples": 6,
+"expansions": 15833,
+"nodes": 2,
+"status": "found",
+"steps": 6999728
+},
+{
+"examples": 7,
+"expansions": 36053,
+"nodes": 2,
+"status": "found",
+"steps": 28127143
+},
+{
+"examples": 8,
+"expansions": 614841,
+"nodes": 2,
+"status": "exhausted",
+"steps": 420340171
+},
+{
+"examples": 8,
+"expansions": 442467,
+"nodes": 3,
+"status": "found",
+"steps": 243393928
+},
+{
+"examples": 9,
+"expansions": 41881260,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 20000000000
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 16223412628
+}
+]
+},
+{
+"task": "factorial",
+"seed": 2,
+"arm": "none",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 82.9,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 406,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2816
+},
+{
+"examples": 4,
+"expansions": 6057,
+"nodes": 2,
+"status": "found",
+"steps": 38117
+},
+{
+"examples": 5,
+"expansions": 269103,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1879562
+},
+{
+"examples": 5,
+"expansions": 2172402,
+"nodes": 3,
+"status": "found",
+"steps": 17625220
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 909370305
+},
+{
+"examples": 6,
+"expansions": 2852008,
+"nodes": 4,
+"status": "found",
+"steps": 29326307
+}
+]
+},
+{
+"task": "factorial",
+"seed": 2,
+"arm": "irrelevant",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 134.7,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 832,
+"nodes": 1,
+"status": "exhausted",
+"steps": 11892
+},
+{
+"examples": 4,
+"expansions": 17585,
+"nodes": 2,
+"status": "found",
+"steps": 189047
+},
+{
+"examples": 5,
+"expansions": 1378066,
+"nodes": 2,
+"status": "exhausted",
+"steps": 21594956
+},
+{
+"examples": 5,
+"expansions": 5404974,
+"nodes": 3,
+"status": "found",
+"steps": 62191350
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1496981482
+},
+{
+"examples": 6,
+"expansions": 7042355,
+"nodes": 4,
+"status": "found",
+"steps": 100302666
+}
+]
+},
+{
+"task": "power",
+"seed": 3,
+"arm": "irrelevant",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 218.6,
+"examples_used": 11,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 809,
+"nodes": 1,
+"status": "exhausted",
+"steps": 11617
+},
+{
+"examples": 4,
+"expansions": 4219,
+"nodes": 2,
+"status": "found",
+"steps": 39355
+},
+{
+"examples": 5,
+"expansions": 21940,
+"nodes": 2,
+"status": "found",
+"steps": 185740
+},
+{
+"examples": 6,
+"expansions": 1294117,
+"nodes": 2,
+"status": "found",
+"steps": 16139570
+},
+{
+"examples": 7,
+"expansions": 1309486,
+"nodes": 2,
+"status": "exhausted",
+"steps": 17798529
+},
+{
+"examples": 7,
+"expansions": 27886,
+"nodes": 3,
+"status": "found",
+"steps": 209198
+},
+{
+"examples": 8,
+"expansions": 333441,
+"nodes": 3,
+"status": "found",
+"steps": 2524842
+},
+{
+"examples": 9,
+"expansions": 486362,
+"nodes": 3,
+"status": "found",
+"steps": 3845361
+},
+{
+"examples": 10,
+"expansions": 2754210,
+"nodes": 3,
+"status": "found",
+"steps": 22305985
+},
+{
+"examples": 11,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1044852525
+},
+{
+"examples": 11,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 802147623
+}
+]
+},
+{
+"task": "power",
+"seed": 3,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 300.6,
+"examples_used": 10,
+"nodes": [
+[
+"ADD",
+0,
+0,
+3,
+2,
+4,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+3,
+3,
+5,
+0,
+5,
+[
+0,
+3,
+2
+]
+],
+[
+"L0",
+0,
+0,
+1,
+2,
+3,
+[
+null,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 656,
+"nodes": 1,
+"status": "exhausted",
+"steps": 281663
+},
+{
+"examples": 4,
+"expansions": 2763,
+"nodes": 2,
+"status": "found",
+"steps": 2884190
+},
+{
+"examples": 5,
+"expansions": 13999,
+"nodes": 2,
+"status": "found",
+"steps": 6986279
+},
+{
+"examples": 6,
+"expansions": 30450,
+"nodes": 2,
+"status": "found",
+"steps": 20168102
+},
+{
+"examples": 7,
+"expansions": 582986,
+"nodes": 2,
+"status": "exhausted",
+"steps": 383641373
+},
+{
+"examples": 7,
+"expansions": 240835,
+"nodes": 3,
+"status": "found",
+"steps": 89792718
+},
+{
+"examples": 8,
+"expansions": 353523,
+"nodes": 3,
+"status": "found",
+"steps": 154249659
+},
+{
+"examples": 9,
+"expansions": 1822338,
+"nodes": 3,
+"status": "found",
+"steps": 439682787
+},
+{
+"examples": 10,
+"expansions": 42375138,
+"nodes": 3,
+"status": "found",
+"steps": 18109488984
+}
+]
+},
+{
+"task": "power",
+"seed": 3,
+"arm": "none",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 161.1,
+"examples_used": 10,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 409,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2633
+},
+{
+"examples": 4,
+"expansions": 1957,
+"nodes": 2,
+"status": "found",
+"steps": 10453
+},
+{
+"examples": 5,
+"expansions": 10880,
+"nodes": 2,
+"status": "found",
+"steps": 56402
+},
+{
+"examples": 6,
+"expansions": 311479,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1648257
+},
+{
+"examples": 6,
+"expansions": 14464,
+"nodes": 3,
+"status": "found",
+"steps": 60402
+},
+{
+"examples": 7,
+"expansions": 183864,
+"nodes": 3,
+"status": "found",
+"steps": 892113
+},
+{
+"examples": 8,
+"expansions": 257246,
+"nodes": 3,
+"status": "found",
+"steps": 1281529
+},
+{
+"examples": 9,
+"expansions": 1399233,
+"nodes": 3,
+"status": "found",
+"steps": 6881033
+},
+{
+"examples": 10,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 595450358
+},
+{
+"examples": 10,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 575465937
+}
+]
+},
+{
+"task": "factorial",
+"seed": 3,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 156.4,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+2,
+0,
+3,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+2,
+2,
+5,
+0,
+3,
+[
+null,
+0,
+2
+]
+],
+[
+"L0",
+0,
+0,
+2,
+1,
+2,
+[
+3,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 662,
+"nodes": 1,
+"status": "exhausted",
+"steps": 6192
+},
+{
+"examples": 4,
+"expansions": 8302,
+"nodes": 2,
+"status": "found",
+"steps": 63257
+},
+{
+"examples": 5,
+"expansions": 524965,
+"nodes": 2,
+"status": "exhausted",
+"steps": 89690103
+},
+{
+"examples": 5,
+"expansions": 2724598,
+"nodes": 3,
+"status": "found",
+"steps": 936289847
+},
+{
+"examples": 6,
+"expansions": 22581447,
+"nodes": 3,
+"status": "found",
+"steps": 9282036111
+}
+]
+},
+{
+"task": "factorial",
+"seed": 3,
+"arm": "none",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 75.2,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 406,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2816
+},
+{
+"examples": 4,
+"expansions": 6057,
+"nodes": 2,
+"status": "found",
+"steps": 38117
+},
+{
+"examples": 5,
+"expansions": 269103,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1879562
+},
+{
+"examples": 5,
+"expansions": 2172402,
+"nodes": 3,
+"status": "found",
+"steps": 17625220
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 909370305
+},
+{
+"examples": 6,
+"expansions": 2852008,
+"nodes": 4,
+"status": "found",
+"steps": 29326307
+}
+]
+},
+{
+"task": "factorial",
+"seed": 3,
+"arm": "irrelevant",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 124.2,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 832,
+"nodes": 1,
+"status": "exhausted",
+"steps": 13740
+},
+{
+"examples": 4,
+"expansions": 17585,
+"nodes": 2,
+"status": "found",
+"steps": 210792
+},
+{
+"examples": 5,
+"expansions": 1383665,
+"nodes": 2,
+"status": "exhausted",
+"steps": 24378688
+},
+{
+"examples": 5,
+"expansions": 5434565,
+"nodes": 3,
+"status": "found",
+"steps": 66975460
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1628629531
+},
+{
+"examples": 6,
+"expansions": 7042355,
+"nodes": 4,
+"status": "found",
+"steps": 105244767
+}
+]
+},
+{
+"task": "power",
+"seed": 4,
+"arm": "irrelevant",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 204.4,
+"examples_used": 10,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 809,
+"nodes": 1,
+"status": "exhausted",
+"steps": 11646
+},
+{
+"examples": 4,
+"expansions": 4220,
+"nodes": 2,
+"status": "found",
+"steps": 39541
+},
+{
+"examples": 5,
+"expansions": 23657,
+"nodes": 2,
+"status": "found",
+"steps": 196958
+},
+{
+"examples": 6,
+"expansions": 1393387,
+"nodes": 2,
+"status": "found",
+"steps": 17833189
+},
+{
+"examples": 7,
+"expansions": 1409813,
+"nodes": 2,
+"status": "exhausted",
+"steps": 19506435
+},
+{
+"examples": 7,
+"expansions": 29049,
+"nodes": 3,
+"status": "found",
+"steps": 222596
+},
+{
+"examples": 8,
+"expansions": 407596,
+"nodes": 3,
+"status": "found",
+"steps": 3377786
+},
+{
+"examples": 9,
+"expansions": 598467,
+"nodes": 3,
+"status": "found",
+"steps": 5158579
+},
+{
+"examples": 10,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1090540389
+},
+{
+"examples": 10,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 888632601
+}
+]
+},
+{
+"task": "power",
+"seed": 4,
+"arm": "none",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 129.6,
+"examples_used": 9,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 409,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2634
+},
+{
+"examples": 4,
+"expansions": 1954,
+"nodes": 2,
+"status": "found",
+"steps": 10429
+},
+{
+"examples": 5,
+"expansions": 12558,
+"nodes": 2,
+"status": "found",
+"steps": 66359
+},
+{
+"examples": 6,
+"expansions": 333118,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1793004
+},
+{
+"examples": 6,
+"expansions": 14957,
+"nodes": 3,
+"status": "found",
+"steps": 64018
+},
+{
+"examples": 7,
+"expansions": 229478,
+"nodes": 3,
+"status": "found",
+"steps": 1237239
+},
+{
+"examples": 8,
+"expansions": 321528,
+"nodes": 3,
+"status": "found",
+"steps": 1772575
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 620830847
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 647808112
+}
+]
+},
+{
+"task": "factorial",
+"seed": 4,
+"arm": "promoted",
+"found": true,
+"error": null,
+"held_out": 1.0,
+"secs": 92.9,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+2,
+0,
+3,
+[
+null,
+1,
+2
+]
+],
+[
+"ADD",
+2,
+2,
+5,
+0,
+3,
+[
+null,
+0,
+2
+]
+],
+[
+"L0",
+0,
+0,
+2,
+1,
+2,
+[
+3,
+3,
+1
+]
+]
+],
+"calls": 1,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 662,
+"nodes": 1,
+"status": "exhausted",
+"steps": 6192
+},
+{
+"examples": 4,
+"expansions": 8302,
+"nodes": 2,
+"status": "found",
+"steps": 63257
+},
+{
+"examples": 5,
+"expansions": 524965,
+"nodes": 2,
+"status": "exhausted",
+"steps": 89690103
+},
+{
+"examples": 5,
+"expansions": 2724598,
+"nodes": 3,
+"status": "found",
+"steps": 936289847
+},
+{
+"examples": 6,
+"expansions": 22581447,
+"nodes": 3,
+"status": "found",
+"steps": 9282036111
+}
+]
+},
+{
+"task": "power",
+"seed": 4,
+"arm": "promoted",
+"found": false,
+"error": null,
+"held_out": null,
+"secs": 492.2,
+"examples_used": 9,
+"nodes": null,
+"calls": null,
+"last_status": "out_of_budget",
+"queries": [
+{
+"examples": 4,
+"expansions": 656,
+"nodes": 1,
+"status": "exhausted",
+"steps": 281680
+},
+{
+"examples": 4,
+"expansions": 2760,
+"nodes": 2,
+"status": "found",
+"steps": 2884264
+},
+{
+"examples": 5,
+"expansions": 15702,
+"nodes": 2,
+"status": "found",
+"steps": 6996831
+},
+{
+"examples": 6,
+"expansions": 35824,
+"nodes": 2,
+"status": "found",
+"steps": 28113379
+},
+{
+"examples": 7,
+"expansions": 613395,
+"nodes": 2,
+"status": "exhausted",
+"steps": 420252679
+},
+{
+"examples": 7,
+"expansions": 299143,
+"nodes": 3,
+"status": "found",
+"steps": 146888090
+},
+{
+"examples": 8,
+"expansions": 441088,
+"nodes": 3,
+"status": "found",
+"steps": 242921180
+},
+{
+"examples": 9,
+"expansions": 41177305,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 20000000000
+},
+{
+"examples": 9,
+"expansions": 100000001,
+"nodes": 4,
+"status": "out_of_budget",
+"steps": 16402134535
+}
+]
+},
+{
+"task": "factorial",
+"seed": 4,
+"arm": "irrelevant",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 73.5,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 832,
+"nodes": 1,
+"status": "exhausted",
+"steps": 13740
+},
+{
+"examples": 4,
+"expansions": 17585,
+"nodes": 2,
+"status": "found",
+"steps": 210792
+},
+{
+"examples": 5,
+"expansions": 1383665,
+"nodes": 2,
+"status": "exhausted",
+"steps": 24378688
+},
+{
+"examples": 5,
+"expansions": 5434565,
+"nodes": 3,
+"status": "found",
+"steps": 66975460
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 1628629531
+},
+{
+"examples": 6,
+"expansions": 7042355,
+"nodes": 4,
+"status": "found",
+"steps": 105244767
+}
+]
+},
+{
+"task": "factorial",
+"seed": 4,
+"arm": "none",
+"found": true,
+"error": null,
+"held_out": 0.0,
+"secs": 44.0,
+"examples_used": 6,
+"nodes": [
+[
+"ADD",
+0,
+0,
+0,
+0,
+2,
+[
+3,
+1,
+2
+]
+],
+[
+"ADD",
+0,
+0,
+0,
+0,
+1,
+[
+2,
+2,
+3
+]
+],
+[
+"ADD",
+0,
+0,
+5,
+0,
+2,
+[
+0,
+4,
+3
+]
+],
+[
+"ADD",
+2,
+1,
+2,
+1,
+5,
+[
+4,
+4,
+2
+]
+]
+],
+"calls": 0,
+"last_status": "found",
+"queries": [
+{
+"examples": 4,
+"expansions": 406,
+"nodes": 1,
+"status": "exhausted",
+"steps": 2816
+},
+{
+"examples": 4,
+"expansions": 6057,
+"nodes": 2,
+"status": "found",
+"steps": 38117
+},
+{
+"examples": 5,
+"expansions": 269103,
+"nodes": 2,
+"status": "exhausted",
+"steps": 1879562
+},
+{
+"examples": 5,
+"expansions": 2172402,
+"nodes": 3,
+"status": "found",
+"steps": 17625220
+},
+{
+"examples": 6,
+"expansions": 100000001,
+"nodes": 3,
+"status": "out_of_budget",
+"steps": 909370305
+},
+{
+"examples": 6,
+"expansions": 2852008,
+"nodes": 4,
+"status": "found",
+"steps": 29326307
+}
+]
+}
+],
+"engine_sha256": "5548913b04b4b482a1ecc39431fcafeeabe1ac67dfd70007d734136bd243a3db"
+}
