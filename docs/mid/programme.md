@@ -99,3 +99,21 @@ embeddings only.
 | formal verification of acquired programs | all 9 attempted proved over generated definitions (8/8 from MID-COMPUTE-004, plus triangular numbers) |
 | hierarchical acquisition by composition | open: representable, not found by the current search |
 | abstraction selection | open (racing analysed post hoc only) |
+
+### 2026-12-03 overnight (five-hour session, 02:15Z to 06:40Z): [overnight-2026-12-03.md](overnight-2026-12-03.md)
+
+| capability (MID-COMPUTE, MID-MERGE) | status |
+|---|---|
+| reuse of an acquired program as an operation (COMPUTE-010) | factorial 5/5 seeds; power 2/5, below its mark of 4 (budget) |
+| acquisition on fresh sealed tests (CONFIRM-009) | 8 of 10 tasks pass; list maximum and GCD fail |
+| call memory | transparent, 5 to 9 times faster; search success unchanged |
+| read-only memory for operations; content-addressed identity | built and tested, PRs #19 and #20 unmerged |
+| lossless merge (M1), structural dedup (M2) | shown on constructed random libraries |
+| **new task from two learners' separately acquired operations (M3)** | **shown on two tasks (5/5 and 4/5), five seeds, pilot; not sealed** |
+| second-generation reuse | one task (4/5 seeds, one call of the new operation); a second task not found, two seeds only |
+| library scaling | works to 16 only with useful operations listed first; fails from 8 when last: the step budget |
+| capability selection | not built; bottleneck measured |
+| TinyStories pilot | not started |
+
+**Next:** M3 sealed and with less favourable tasks; a selection mechanism against the scaling baseline; agree one
+`MOD` definition between the engine and the Python reference; examples that cover ties, and caps for GCD.

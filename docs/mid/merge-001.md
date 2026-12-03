@@ -53,8 +53,8 @@ A+B among irrelevant linear capabilities; successes over the 4 task and seed pai
   succeeded. All 29 successes were exact (60/60), and none was found and wrong.
 - **What stops it:** all 23 failures are `out_of_budget` with two nodes, the size of every solution: the 10-billion-step limit of one
   query. Search never got to the end of the two-node space, so nothing was ruled out.
-- **Cost with the useful operations first:** choices grow about 8.9-fold (`far`, seed 0) from size 2 to 32, and steps 53-fold
-  (0.17 to 9.2 billion), most of them inside irrelevant calls. Peak memory stays at 19–20 MB.
+- **Cost with the useful operations first:** choices grow 9-fold (`far`, seed 0) from size 2 to 32, and steps 55-fold
+  (0.17 to 9.2 billion); how the steps divide between operations was not measured. Peak memory stays at 19–20 MB.
 - **Limits:** two seeds, one kind of irrelevant capability (two numbers, no memory), chosen so as not to help. So capability
   selection is now motivated by a measured bottleneck, as the programme asked; it is not built.
 
@@ -81,5 +81,5 @@ had failed 59/60 and was not promoted, so seed 4 counts as a failure.
 - `far` alone suffices; multiplication and hop add nothing in the second generation.
 - **`farscale`** (c times the node a·b hops from s): not found in seed 0 (all five arms) nor in seed 1's three completed
   arms; all `out_of_budget`. Two seeds of five, so no verdict: it is **not shown**, and not ruled out.
-- **Deviations.** Runs were stopped by the session deadline. Seed 1's `farscale` `far` and `none` arms and all of seeds 2 to 4 of
+- **Deviations.** Runs were stopped at 06:29Z, to leave time for the report. Seed 1's `farscale` `far` and `none` arms and all of seeds 2 to 4 of
   `farscale` did not run. Seeds 2 to 4 ran `farfar` only, a choice made after seeing seed 0, where `farscale` was slow and failing.
