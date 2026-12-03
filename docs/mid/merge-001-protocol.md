@@ -1,6 +1,7 @@
-# MID-MERGE-001: merging independently acquired capabilities (protocol, DRAFT 2026-12-03)
+# MID-MERGE-001: merging independently acquired capabilities (protocol, 2026-12-03)
 
-**Status: draft, not frozen, not run.** Waits for the COMPUTE-010 pilot and the call-cost measurement.
+**Status: M3 part A frozen 2026-12-03 (last section) before any control arm was run. A pilot, not a sealed
+confirmation.**
 
 ## Question
 
@@ -87,3 +88,31 @@ scaling; TinyStories integration.
 
 Inputs, budgets, seeds and pass marks follow the sealed-confirmation requirements in `compute-010.md` and
 are frozen before any run.
+
+## M3 part A: frozen protocol (2026-12-03)
+
+Script `mid/merge001.py` (sha256 16fa86dc2117089c…); engine `qlm` branch `feat/capability-identity` cf28354, binary
+sha256 69f2c3b22378….
+
+**Seen before freezing:** one development run of arm A+B only, seed 100: `scale` and `far` acquired (3.3M and
+1.1M expansions in all), `pair` not within four minutes. No other arm. Seeds 0 to 4 not run.
+
+- **Learners,** each with its own examples (own random label), ADD and SUB only, plus reads for
+  memory tasks: A multiplication; B k hops along a chain in memory; irrelevant: a + b + 1 and
+  M[a] + b (same arities and access as A's and B's); joint: one learner, both. Each capability is qualified
+  on 60 separate, larger inputs before it enters its library; unqualified ones are left out and reported.
+- **Merging:** the engine's `merge`, by content-addressed identity.
+- **Tasks:** `scale`: c times the node k hops from s. `far`: the node a·b hops from s. Frame: 4 data registers,
+  constants 0 and 1. 40 draws, duplicates removed; the 4 smallest of distinct size start the search.
+- **Budgets,** the same in every arm: 64 caller steps per training example, whatever its answer; 4 nodes;
+  30M choices and 10 billion steps (calls' work included) per query; a call 6 + 4(|x| + |y|) steps, at
+  most 2^14; 900 s guard, reported if reached. 2^18 calls remembered (changes no outcome). Example size:
+  the magnitude of the inputs.
+- **Judging:** 60 fresh, larger inputs (chains of 20 to 40 nodes), 4,096 caller steps, by the script's executor,
+  independent of the engine. Reuse: each operation's calls replaced by no-ops, one at a time.
+- **Pass, per task:** A+B task success in at least 4 of 5 seeds with BOTH operations needed on some held-out
+  input; A, B, irrelevant and none at task success in at most 1 of 5 each. Joint is reported as a check on merging.
+- **Statements about failures** name the status: `exhausted` (ruled out at that number of nodes), `out_of_budget`
+  (not found within it), or found and wrong.
+- **What the tasks favour:** they were chosen so that two calls suffice. A positive result shows that merged
+  capabilities can be used together where this learner lacks them singly, not that such tasks are typical.
