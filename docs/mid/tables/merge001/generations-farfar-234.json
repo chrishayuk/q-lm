@@ -1,0 +1,1977 @@
+{
+"argv": [
+"mid/merge001.py",
+"docs/mid/tables/merge001/generations-farfar-234.json",
+"gen",
+"farfar"
+],
+"engine_sha256": "69f2c3b22378b42666b7bf6c80f33b5392fb26f0a1e8803292e9d7d4dc94dafd",
+"plan": {
+"max_nodes": 4,
+"max_expansions_per_query": 30000000,
+"max_steps_per_query": 10000000000,
+"max_rounds": 30,
+"result_bits": 4096,
+"work_bits": 8192,
+"order": "reuse_first"
+},
+"steps": {
+"base": 6,
+"per_unit": 4,
+"max": 16384
+},
+"slots": 262144,
+"script_sha256": "16fa86dc2117089c658f1a3e8d9109f23ec37b66c040efb3605f01b63b863958",
+"libraries": [
+{
+"seed": 2,
+"learner": "A",
+"ids": {
+"mul": "b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2"
+},
+"rows": [
+{
+"task": "mul",
+"label": "A2",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 164442,
+"steps": 4652555,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.13,
+"rss": 19759104
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 2,
+"learner": "B",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+},
+"rows": [
+{
+"task": "hop",
+"label": "B2",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 8563847,
+"steps": 282543342,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 6.84,
+"rss": 20086784
+},
+"qualified": true,
+"nodes": 3
+}
+]
+},
+{
+"seed": 2,
+"learner": "irrelevant",
+"ids": {
+"inc": "91775f1cbd131bfa9579a6e836bbfe905da8274dce5705def0eb0f6923e2d935",
+"look": "d5850d27c2bf586b28d0c11fdc7a93be0576b2392c22f4ba319ca8ce76465916"
+},
+"rows": [
+{
+"task": "inc",
+"label": "I2",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 1811,
+"steps": 64844,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19726336
+},
+"qualified": true,
+"nodes": 2
+},
+{
+"task": "look",
+"label": "I2",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 99746,
+"steps": 3464862,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.09,
+"rss": 20021248
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 2,
+"learner": "joint",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"mul": "b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2"
+},
+"rows": [
+{
+"task": "hop",
+"label": "J2",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 7274917,
+"steps": 263300114,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 6.31,
+"rss": 20054016
+},
+"qualified": true,
+"nodes": 3
+},
+{
+"task": "mul",
+"label": "J2",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 609923,
+"steps": 18708169,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.47,
+"rss": 19824640
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 2,
+"merged_same_both_orders": true,
+"size": 2,
+"store": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": {
+"dependencies": [],
+"frame": {
+"constants": [
+0,
+1
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "read_only",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"ADD",
+2,
+2,
+0,
+1,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+2,
+2,
+2,
+1,
+3,
+[
+3,
+null,
+1
+]
+]
+]
+},
+"b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2": {
+"dependencies": [],
+"frame": {
+"constants": [
+1,
+0
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "none",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"SUB",
+0,
+0,
+3,
+0,
+4,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+2,
+2,
+1,
+2,
+4,
+[
+null,
+2,
+0
+]
+]
+]
+}
+}
+},
+{
+"seed": 2,
+"learner": "generation 2",
+"row": {
+"task": "far",
+"seed": 2,
+"arm": "AB",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 3037745,
+"steps": 209125379,
+"saved": 61816884,
+"calls": 31873587,
+"hits": 16593895,
+"secs": 4.76,
+"rss": 20365312
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 36,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2": 36,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+}
+},
+{
+"seed": 2,
+"learner": "generation 2 promoted",
+"id": [
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72"
+],
+"size": 3,
+"before": 2
+},
+{
+"seed": 3,
+"learner": "A",
+"ids": {
+"mul": "fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410"
+},
+"rows": [
+{
+"task": "mul",
+"label": "A3",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 107598,
+"steps": 3414822,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.09,
+"rss": 19857408
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 3,
+"learner": "B",
+"ids": {
+"hop": "d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc"
+},
+"rows": [
+{
+"task": "hop",
+"label": "B3",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 12707535,
+"steps": 429251153,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 10.68,
+"rss": 20135936
+},
+"qualified": true,
+"nodes": 3
+}
+]
+},
+{
+"seed": 3,
+"learner": "irrelevant",
+"ids": {
+"inc": "91775f1cbd131bfa9579a6e836bbfe905da8274dce5705def0eb0f6923e2d935",
+"look": "937f6758d7c275a3967e3c9f8afc14173112741cfca0363aed54d15381a95986"
+},
+"rows": [
+{
+"task": "inc",
+"label": "I3",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 1806,
+"steps": 64611,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19709952
+},
+"qualified": true,
+"nodes": 2
+},
+{
+"task": "look",
+"label": "I3",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 70916,
+"steps": 2535183,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.06,
+"rss": 20037632
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 3,
+"learner": "joint",
+"ids": {
+"hop": "d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc",
+"mul": "b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2"
+},
+"rows": [
+{
+"task": "hop",
+"label": "J3",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 21532394,
+"steps": 740743587,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 16.67,
+"rss": 20135936
+},
+"qualified": true,
+"nodes": 3
+},
+{
+"task": "mul",
+"label": "J3",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 328144,
+"steps": 9315967,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.24,
+"rss": 19857408
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 3,
+"merged_same_both_orders": true,
+"size": 2,
+"store": {
+"d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc": {
+"dependencies": [],
+"frame": {
+"constants": [
+0,
+1
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "read_only",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"ADD",
+2,
+2,
+0,
+1,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+3,
+2,
+2
+]
+],
+[
+"LOAD",
+2,
+2,
+2,
+0,
+3,
+[
+null,
+0,
+1
+]
+]
+]
+},
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410": {
+"dependencies": [],
+"frame": {
+"constants": [
+1,
+0
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "none",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"SUB",
+0,
+0,
+3,
+0,
+4,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+2,
+2,
+1,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+},
+{
+"seed": 3,
+"learner": "generation 2",
+"row": {
+"task": "far",
+"seed": 3,
+"arm": "AB",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 3615542,
+"steps": 291770174,
+"saved": 99010862,
+"calls": 41608298,
+"hits": 21366798,
+"secs": 6.52,
+"rss": 20430848
+},
+"library": 2,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 39,
+"1": 60
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410",
+"d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc"
+],
+"task_success": true,
+"needed": {
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410": 39,
+"d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc": 60
+}
+}
+},
+{
+"seed": 3,
+"learner": "generation 2 promoted",
+"id": [
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82"
+],
+"size": 3,
+"before": 2
+},
+{
+"seed": 4,
+"learner": "A",
+"ids": {
+"mul": "fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410"
+},
+"rows": [
+{
+"task": "mul",
+"label": "A4",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 165697,
+"steps": 5085508,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.13,
+"rss": 19759104
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 4,
+"learner": "B",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+},
+"rows": [
+{
+"task": "hop",
+"label": "B4",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 14162886,
+"steps": 501786618,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 12.12,
+"rss": 20103168
+},
+"qualified": true,
+"nodes": 3
+}
+]
+},
+{
+"seed": 4,
+"learner": "irrelevant",
+"ids": {
+"inc": "91775f1cbd131bfa9579a6e836bbfe905da8274dce5705def0eb0f6923e2d935",
+"look": "937f6758d7c275a3967e3c9f8afc14173112741cfca0363aed54d15381a95986"
+},
+"rows": [
+{
+"task": "inc",
+"label": "I4",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 1635,
+"steps": 53734,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19742720
+},
+"qualified": true,
+"nodes": 2
+},
+{
+"task": "look",
+"label": "I4",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 173903,
+"steps": 6014450,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.14,
+"rss": 19906560
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 4,
+"learner": "joint",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"mul": "b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2"
+},
+"rows": [
+{
+"task": "hop",
+"label": "J4",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 34486205,
+"steps": 1070751233,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 27.74,
+"rss": 20086784
+},
+"qualified": true,
+"nodes": 3
+},
+{
+"task": "mul",
+"label": "J4",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 137276,
+"steps": 4216379,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.11,
+"rss": 19841024
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 4,
+"merged_same_both_orders": true,
+"size": 2,
+"store": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": {
+"dependencies": [],
+"frame": {
+"constants": [
+0,
+1
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "read_only",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"ADD",
+2,
+2,
+0,
+1,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+2,
+2,
+2,
+1,
+3,
+[
+3,
+null,
+1
+]
+]
+]
+},
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410": {
+"dependencies": [],
+"frame": {
+"constants": [
+1,
+0
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "none",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"SUB",
+0,
+0,
+3,
+0,
+4,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+2,
+2,
+1,
+3,
+3,
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+},
+{
+"seed": 4,
+"learner": "generation 2",
+"row": {
+"task": "far",
+"seed": 4,
+"arm": "AB",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2847328,
+"steps": 271940688,
+"saved": 119470776,
+"calls": 31911788,
+"hits": 17245441,
+"secs": 4.85,
+"rss": 20447232
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 59,
+"held": 60,
+"needed": {
+"0": 32,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+0,
+1,
+[
+1,
+2,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": false,
+"needed": {
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410": 32,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+}
+}
+],
+"rows": [
+{
+"task": "farfar",
+"seed": 2,
+"arm": "far+mul+hop",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2832171,
+"steps": 473913294,
+"saved": 40353999,
+"calls": 40984290,
+"hits": 3962407,
+"secs": 12.28,
+"rss": 21020672
+},
+"library": 3,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 59
+}
+},
+"program": [
+[
+"ADD",
+0,
+2,
+4,
+5,
+5,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+[
+1,
+0,
+3
+],
+null,
+5,
+5,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72",
+"b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72": 59
+}
+},
+{
+"task": "farfar",
+"seed": 2,
+"arm": "mul+hop",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 98126762,
+"steps": 21310258072,
+"saved": 4849230730,
+"calls": 1414092668,
+"hits": 676244028,
+"secs": 266.17,
+"rss": 20643840
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"exhausted"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "farfar",
+"seed": 2,
+"arm": "far+mul",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2530710,
+"steps": 446875954,
+"saved": 40353999,
+"calls": 36243101,
+"hits": 3962407,
+"secs": 11.61,
+"rss": 21020672
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 59
+}
+},
+"program": [
+[
+"ADD",
+0,
+2,
+4,
+5,
+5,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+[
+1,
+0,
+3
+],
+null,
+5,
+5,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72",
+"b88d01ffc21ebc19eb946b50604b4884f13ccb17c13ada5b5163fb3b27ab4bc2"
+],
+"task_success": true,
+"needed": {
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72": 59
+}
+},
+{
+"task": "farfar",
+"seed": 2,
+"arm": "far",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2318034,
+"steps": 398288075,
+"saved": 0,
+"calls": 32274468,
+"hits": 0,
+"secs": 11.31,
+"rss": 20889600
+},
+"library": 1,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 59
+}
+},
+"program": [
+[
+"ADD",
+0,
+2,
+4,
+5,
+5,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+[
+1,
+0,
+3
+],
+null,
+5,
+5,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72"
+],
+"task_success": true,
+"needed": {
+"cfdf7d3b4ea02c3dbf51e6714951ef9b8d643a6b886cce2cd8cf51f1750c6a72": 59
+}
+},
+{
+"task": "farfar",
+"seed": 2,
+"arm": "none",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 87104330,
+"steps": 2893950865,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 80.29,
+"rss": 20447232
+},
+"library": 0,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"exhausted"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "farfar",
+"seed": 3,
+"arm": "far+mul+hop",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2581022,
+"steps": 527991948,
+"saved": 31747523,
+"calls": 37853417,
+"hits": 2898301,
+"secs": 12.31,
+"rss": 21037056
+},
+"library": 3,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 58
+}
+},
+"program": [
+[
+"ADD",
+0,
+2,
+4,
+5,
+5,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+[
+1,
+0,
+3
+],
+null,
+5,
+5,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82",
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410",
+"d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc"
+],
+"task_success": true,
+"needed": {
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82": 58
+}
+},
+{
+"task": "farfar",
+"seed": 3,
+"arm": "mul+hop",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 69859865,
+"steps": 21499181711,
+"saved": 6440727957,
+"calls": 625478149,
+"hits": 241275286,
+"secs": 213.26,
+"rss": 20742144
+},
+"library": 2,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"exhausted"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "farfar",
+"seed": 3,
+"arm": "far+mul",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2310601,
+"steps": 500206426,
+"saved": 31747523,
+"calls": 33405624,
+"hits": 2898301,
+"secs": 11.62,
+"rss": 20971520
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 58
+}
+},
+"program": [
+[
+"ADD",
+0,
+2,
+4,
+5,
+5,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+[
+1,
+0,
+3
+],
+null,
+5,
+5,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82",
+"fa7cbfadf1ad1030adeccf2b16167a35e6a74abb59484c5e0799be0edec21410"
+],
+"task_success": true,
+"needed": {
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82": 58
+}
+},
+{
+"task": "farfar",
+"seed": 3,
+"arm": "far",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2155301,
+"steps": 460151126,
+"saved": 0,
+"calls": 30501478,
+"hits": 0,
+"secs": 11.39,
+"rss": 20938752
+},
+"library": 1,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 58
+}
+},
+"program": [
+[
+"ADD",
+0,
+2,
+4,
+5,
+5,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+[
+1,
+0,
+3
+],
+null,
+5,
+5,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82"
+],
+"task_success": true,
+"needed": {
+"4b5c476c3eaeb1247e2e8270f9a89ada7b38ccc84e19ae9b20c8a8c5d571da82": 58
+}
+},
+{
+"task": "farfar",
+"seed": 3,
+"arm": "none",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 108418879,
+"steps": 3814842925,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 113.67,
+"rss": 20463616
+},
+"library": 0,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"exhausted"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+}
+]
+}

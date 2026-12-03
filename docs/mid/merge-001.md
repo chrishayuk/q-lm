@@ -36,3 +36,50 @@ task (three multiplications). Merging in either order gave the same library in a
 neither library, irrelevant capabilities nor primitives made acquirable in the same budget. **Limits:** the tasks were chosen so
 that two calls suffice; the operations are acquired, but the interface, the frame, the two-node solution size, and the per-call
 allowance are supplied; five seeds, two tasks, one domain pair. It is not evidence about general reasoning.
+
+## Part B: scaling (seeds 0 and 1, complete: 52 runs)
+
+A+B among irrelevant linear capabilities; successes over the 4 task and seed pairs at each size.
+
+| library size | relevant first | mixed | relevant last |
+|---|---|---|---|
+| 2 | 4/4 | | |
+| 4 | 4/4 | 4/4 | 4/4 |
+| 8 | 4/4 | 2/4 | **0/4** |
+| 16 | 4/4 | 2/4 | **0/4** |
+| 32 | 1/4 | 0/4 | **0/4** |
+
+- **Order decides.** The same library succeeds or fails by where the two useful operations sit. At size 8 or more, "last" never
+  succeeded. All 29 successes were exact (60/60), and none was found and wrong.
+- **What stops it:** all 23 failures are `out_of_budget` with two nodes, the size of every solution: the 10-billion-step limit of one
+  query. Search never got to the end of the two-node space, so nothing was ruled out.
+- **Cost with the useful operations first:** choices grow about 8.9-fold (`far`, seed 0) from size 2 to 32, and steps 53-fold
+  (0.17 to 9.2 billion), most of them inside irrelevant calls. Peak memory stays at 19–20 MB.
+- **Limits:** two seeds, one kind of irrelevant capability (two numbers, no memory), chosen so as not to help. So capability
+  selection is now motivated by a measured bottleneck, as the programme asked; it is not built.
+
+## Part B: generations (partly run)
+
+Generation 2 is `far` (a·b hops), acquired from A's and B's operations. It was promoted in 4 of 5 seeds; seed 4's program
+had failed 59/60 and was not promoted, so seed 4 counts as a failure.
+
+`farfar` (a·b hops, then c·b more); success is task success with `far` needed:
+
+| arm | seeds 0–3 |
+|---|---|
+| far + mul + hop | 4/4 |
+| far + mul | 4/4 |
+| far alone | 4/4 |
+| mul + hop, no far | 0/4 (`out_of_budget`, 63–99M choices) |
+| none | 0/4 (`out_of_budget`) |
+
+- With `far`: 0.65 to 2.8 million choices with all three operations; every run has `far` needed (its calls removed
+  break 56 to 59 of 60). **So 4 of 5 seeds pass the mark** (seed 4 fails for want of the promoted operation).
+- **What the programs are.** The first node is a + c; the second one call of `far` on (s, a + c, b), since ab + cb = (a+c)b. It is a
+  two-node program over an operation that itself calls two acquired operations (nesting depth 2), found
+  in under 3 million choices, and not a chain of two `far` calls. A task needing two calls of `far` was not tested.
+- `far` alone suffices; multiplication and hop add nothing in the second generation.
+- **`farscale`** (c times the node a·b hops from s): not found in seed 0 (all five arms) nor in seed 1's three completed
+  arms; all `out_of_budget`. Two seeds of five, so no verdict: it is **not shown**, and not ruled out.
+- **Deviations.** Runs were stopped by the session deadline. Seed 1's `farscale` `far` and `none` arms and all of seeds 2 to 4 of
+  `farscale` did not run. Seeds 2 to 4 ran `farfar` only, a choice made after seeing seed 0, where `farscale` was slow and failing.

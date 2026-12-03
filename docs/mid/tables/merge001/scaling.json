@@ -1,0 +1,4986 @@
+{
+"argv": [
+"mid/merge001.py",
+"docs/mid/tables/merge001/scaling.json",
+"scale"
+],
+"engine_sha256": "69f2c3b22378b42666b7bf6c80f33b5392fb26f0a1e8803292e9d7d4dc94dafd",
+"plan": {
+"max_nodes": 4,
+"max_expansions_per_query": 30000000,
+"max_steps_per_query": 10000000000,
+"max_rounds": 30,
+"result_bits": 4096,
+"work_bits": 8192,
+"order": "reuse_first"
+},
+"steps": {
+"base": 6,
+"per_unit": 4,
+"max": 16384
+},
+"slots": 262144,
+"script_sha256": "16fa86dc2117089c658f1a3e8d9109f23ec37b66c040efb3605f01b63b863958",
+"libraries": [
+{
+"seed": 0,
+"learner": "A",
+"ids": {
+"mul": "a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6"
+},
+"rows": [
+{
+"task": "mul",
+"label": "A0",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 137026,
+"steps": 4453508,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.19,
+"rss": 19922944
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 0,
+"learner": "B",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+},
+"rows": [
+{
+"task": "hop",
+"label": "B0",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 9733635,
+"steps": 331239184,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 13.37,
+"rss": 20086784
+},
+"qualified": true,
+"nodes": 3
+}
+]
+},
+{
+"seed": 0,
+"learner": "irrelevant",
+"ids": {
+"inc": "4d0c3220abeb5c2355308b8d3709a4a922e03050b504a267159e47c5f5b7c32e",
+"look": "937f6758d7c275a3967e3c9f8afc14173112741cfca0363aed54d15381a95986"
+},
+"rows": [
+{
+"task": "inc",
+"label": "I0",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 4642,
+"steps": 154710,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.01,
+"rss": 19726336
+},
+"qualified": true,
+"nodes": 2
+},
+{
+"task": "look",
+"label": "I0",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 128770,
+"steps": 4718464,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.21,
+"rss": 20054016
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 0,
+"learner": "joint",
+"ids": {
+"hop": "d247873bf3a66a5ee717f94de4cc2dc0f99e7dec2c35a882ee7117377b9aa7fc",
+"mul": "a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6"
+},
+"rows": [
+{
+"task": "hop",
+"label": "J0",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 12890203,
+"steps": 449126655,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 17.12,
+"rss": 20086784
+},
+"qualified": true,
+"nodes": 3
+},
+{
+"task": "mul",
+"label": "J0",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 179031,
+"steps": 5506933,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.24,
+"rss": 19857408
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 0,
+"merged_same_both_orders": true,
+"size": 2,
+"store": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": {
+"dependencies": [],
+"frame": {
+"constants": [
+0,
+1
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "read_only",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"ADD",
+2,
+2,
+0,
+1,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+2,
+2,
+2,
+1,
+3,
+[
+3,
+null,
+1
+]
+]
+]
+},
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": {
+"dependencies": [],
+"frame": {
+"constants": [
+1,
+0
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "none",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"SUB",
+0,
+0,
+3,
+0,
+4,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+2,
+2,
+1,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+]
+}
+}
+},
+{
+"seed": 0,
+"learner": "scale",
+"irrelevant": [
+"lin3,1,-1",
+"lin0,-2,-1",
+"lin2,-1,2",
+"lin0,-2,2",
+"lin3,2,-1",
+"lin3,-1,2",
+"lin2,-2,0",
+"lin3,1,0",
+"lin2,-2,1",
+"lin0,2,1",
+"lin1,-1,1",
+"lin2,-1,0",
+"lin2,-1,-1",
+"lin1,-2,2",
+"lin0,2,-1",
+"lin1,1,0",
+"lin3,2,1",
+"lin3,1,1",
+"lin3,-1,1",
+"lin2,2,1",
+"lin2,1,0",
+"lin2,-2,2",
+"lin1,-2,1",
+"lin1,2,2",
+"lin0,-2,0",
+"lin3,1,2",
+"lin1,-1,-1",
+"lin1,1,-1",
+"lin3,-1,0",
+"lin1,2,1"
+]
+},
+{
+"seed": 1,
+"learner": "A",
+"ids": {
+"mul": "a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6"
+},
+"rows": [
+{
+"task": "mul",
+"label": "A1",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 140724,
+"steps": 4449963,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.19,
+"rss": 19791872
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 1,
+"learner": "B",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+},
+"rows": [
+{
+"task": "hop",
+"label": "B1",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 7459227,
+"steps": 248850309,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 9.45,
+"rss": 20086784
+},
+"qualified": true,
+"nodes": 3
+}
+]
+},
+{
+"seed": 1,
+"learner": "irrelevant",
+"ids": {
+"look": "937f6758d7c275a3967e3c9f8afc14173112741cfca0363aed54d15381a95986"
+},
+"rows": [
+{
+"task": "inc",
+"label": "I1",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 1334,
+"steps": 47406,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.0,
+"rss": 19726336
+},
+"qualified": false,
+"nodes": 2
+},
+{
+"task": "look",
+"label": "I1",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 148773,
+"steps": 4838856,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.21,
+"rss": 20054016
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 1,
+"learner": "joint",
+"ids": {
+"hop": "10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"mul": "a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6"
+},
+"rows": [
+{
+"task": "hop",
+"label": "J1",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 18346005,
+"steps": 662368628,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 26.92,
+"rss": 20086784
+},
+"qualified": true,
+"nodes": 3
+},
+{
+"task": "mul",
+"label": "J1",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 183628,
+"steps": 5659512,
+"saved": 0,
+"calls": 0,
+"hits": 0,
+"secs": 0.24,
+"rss": 19808256
+},
+"qualified": true,
+"nodes": 2
+}
+]
+},
+{
+"seed": 1,
+"merged_same_both_orders": true,
+"size": 2,
+"store": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": {
+"dependencies": [],
+"frame": {
+"constants": [
+0,
+1
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "read_only",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"ADD",
+2,
+2,
+0,
+1,
+3,
+[
+null,
+3,
+1
+]
+],
+[
+"SUB",
+1,
+1,
+4,
+1,
+3,
+[
+2,
+1,
+2
+]
+],
+[
+"LOAD",
+2,
+2,
+2,
+1,
+3,
+[
+3,
+null,
+1
+]
+]
+]
+},
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": {
+"dependencies": [],
+"frame": {
+"constants": [
+1,
+0
+],
+"data": 3
+},
+"interface": {
+"inputs": [
+0,
+1
+],
+"memory": "none",
+"output": 2,
+"steps": {
+"base": 6,
+"max": 16384,
+"per_unit": 4
+}
+},
+"nodes": [
+[
+"SUB",
+0,
+0,
+3,
+0,
+4,
+[
+2,
+1,
+1
+]
+],
+[
+"ADD",
+2,
+2,
+1,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+]
+}
+}
+},
+{
+"seed": 1,
+"learner": "scale",
+"irrelevant": [
+"lin3,-1,0",
+"lin0,-2,2",
+"lin1,-1,-1",
+"lin3,1,1",
+"lin1,-2,1",
+"lin3,-1,2",
+"lin3,-1,1",
+"lin0,2,2",
+"lin0,2,-1",
+"lin2,-1,-1",
+"lin3,-2,0",
+"lin1,2,1",
+"lin2,2,-1",
+"lin0,1,1",
+"lin2,1,1",
+"lin1,-2,-1",
+"lin0,2,1",
+"lin2,2,0",
+"lin3,1,-1",
+"lin1,-2,2",
+"lin1,1,2",
+"lin1,-1,1",
+"lin0,-1,-1",
+"lin3,2,0",
+"lin2,2,1",
+"lin1,-2,0",
+"lin2,1,-1",
+"lin1,2,2",
+"lin1,-1,0",
+"lin0,-1,1"
+]
+}
+],
+"rows": [
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 2 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 6234774,
+"steps": 754462994,
+"saved": 390527948,
+"calls": 63660984,
+"hits": 29630507,
+"secs": 17.79,
+"rss": 20365312
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 56
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 2 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 1364616,
+"steps": 168393010,
+"saved": 89960946,
+"calls": 16549294,
+"hits": 8890419,
+"secs": 4.08,
+"rss": 20332544
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 4 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 9744582,
+"steps": 6108502965,
+"saved": 5579056441,
+"calls": 120007409,
+"hits": 85692514,
+"secs": 26.88,
+"rss": 20660224
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 56
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 4 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 2018882,
+"steps": 1243212596,
+"saved": 1126436250,
+"calls": 29085190,
+"hits": 21346169,
+"secs": 6.18,
+"rss": 20545536
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 4 last",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 15926805,
+"steps": 17399019969,
+"saved": 16394155877,
+"calls": 276863699,
+"hits": 222041689,
+"secs": 49.98,
+"rss": 20627456
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"2": 55,
+"3": 56
+}
+},
+"program": [
+[
+"L2",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L3",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 4 last",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 3321942,
+"steps": 3812805385,
+"saved": 3596207617,
+"calls": 64546475,
+"hits": 51791328,
+"secs": 11.18,
+"rss": 20480000
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"2": 38,
+"3": 59
+}
+},
+"program": [
+[
+"L2",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L3",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 4 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 7888827,
+"steps": 8638635922,
+"saved": 8163638015,
+"calls": 115495900,
+"hits": 85740020,
+"secs": 23.06,
+"rss": 20561920
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"1": 56,
+"3": 57
+}
+},
+"program": [
+[
+"L1",
+0,
+1,
+2,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L3",
+0,
+0,
+3,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6"
+],
+"task_success": true,
+"needed": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56,
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 57
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 4 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 14216000,
+"steps": 17146828700,
+"saved": 16216079576,
+"calls": 259583932,
+"hits": 183234811,
+"secs": 49.82,
+"rss": 20561920
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"1": 59,
+"3": 38
+}
+},
+"program": [
+[
+"L3",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6"
+],
+"task_success": true,
+"needed": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59,
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 8 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 16594948,
+"steps": 14814457104,
+"saved": 13926291659,
+"calls": 230027264,
+"hits": 194090045,
+"secs": 44.97,
+"rss": 20856832
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 56
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 8 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 3412140,
+"steps": 3245367492,
+"saved": 3051805183,
+"calls": 54092088,
+"hits": 46005136,
+"secs": 10.09,
+"rss": 20725760
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 8 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 30954904,
+"steps": 36479574756,
+"saved": 32745001911,
+"calls": 398391922,
+"hits": 346124300,
+"secs": 100.46,
+"rss": 20774912
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 8 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 28867721,
+"steps": 35876815221,
+"saved": 31976621331,
+"calls": 318410420,
+"hits": 275948528,
+"secs": 92.72,
+"rss": 20774912
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 8 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 31382330,
+"steps": 36464497616,
+"saved": 32630712087,
+"calls": 409912614,
+"hits": 354864311,
+"secs": 101.34,
+"rss": 20791296
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 8 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 50503533,
+"steps": 69139474222,
+"saved": 63418605261,
+"calls": 877333770,
+"hits": 741669542,
+"secs": 178.62,
+"rss": 20758528
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 16 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 30288744,
+"steps": 22894307889,
+"saved": 21393572245,
+"calls": 457175631,
+"hits": 416116848,
+"secs": 81.18,
+"rss": 21184512
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 56
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"1421edef36f6361521f4629a92ca97d4ce65f7e0befed4c2b25cced72a40a813",
+"8758a97dc01db79c21c1e2dd894eba612c7c229c007ee8fa4c0cf16174243588",
+"b8d20a8589fa177ea9a4d20d84f470fbb1870bcae6cf2fd328ec6e9d091c821a",
+"efcec6688e004300a9ddcb3d7ccb68ab4ec1d36df32682f91d8b195291e8acde",
+"0ed7e34cf213aa95e972d687b3e09f8adfc45c2f29ef1906a503a77e7f8bc4fc",
+"6e138e6c34d2ae4f973ac02a35da4f12c98d5a63243fce49fe401bd184af8aac",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"a662094badc7d3ff950a30f46b69a8dd436cd69fdfce68a989cce7115bc7bd31"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 16 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 6446688,
+"steps": 4898857138,
+"saved": 4569307421,
+"calls": 111208037,
+"hits": 102129159,
+"secs": 18.24,
+"rss": 21086208
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"1421edef36f6361521f4629a92ca97d4ce65f7e0befed4c2b25cced72a40a813",
+"8758a97dc01db79c21c1e2dd894eba612c7c229c007ee8fa4c0cf16174243588",
+"b8d20a8589fa177ea9a4d20d84f470fbb1870bcae6cf2fd328ec6e9d091c821a",
+"efcec6688e004300a9ddcb3d7ccb68ab4ec1d36df32682f91d8b195291e8acde",
+"0ed7e34cf213aa95e972d687b3e09f8adfc45c2f29ef1906a503a77e7f8bc4fc",
+"6e138e6c34d2ae4f973ac02a35da4f12c98d5a63243fce49fe401bd184af8aac",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"a662094badc7d3ff950a30f46b69a8dd436cd69fdfce68a989cce7115bc7bd31"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 16 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 42633326,
+"steps": 40031690748,
+"saved": 35917639431,
+"calls": 581287053,
+"hits": 532855858,
+"secs": 128.25,
+"rss": 21004288
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 16 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 40947683,
+"steps": 39265863807,
+"saved": 34404190919,
+"calls": 489589274,
+"hits": 448799390,
+"secs": 127.69,
+"rss": 21086208
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 16 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 30334109,
+"steps": 22973557106,
+"saved": 21513982609,
+"calls": 458372086,
+"hits": 417176483,
+"secs": 79.72,
+"rss": 21217280
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"13": 56
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L13",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"1421edef36f6361521f4629a92ca97d4ce65f7e0befed4c2b25cced72a40a813",
+"a662094badc7d3ff950a30f46b69a8dd436cd69fdfce68a989cce7115bc7bd31",
+"b8d20a8589fa177ea9a4d20d84f470fbb1870bcae6cf2fd328ec6e9d091c821a",
+"6e138e6c34d2ae4f973ac02a35da4f12c98d5a63243fce49fe401bd184af8aac",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"efcec6688e004300a9ddcb3d7ccb68ab4ec1d36df32682f91d8b195291e8acde",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"0ed7e34cf213aa95e972d687b3e09f8adfc45c2f29ef1906a503a77e7f8bc4fc",
+"8758a97dc01db79c21c1e2dd894eba612c7c229c007ee8fa4c0cf16174243588",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 56
+}
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 16 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 6469926,
+"steps": 4930795568,
+"saved": 4606838247,
+"calls": 111927997,
+"hits": 102747739,
+"secs": 18.22,
+"rss": 21069824
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"13": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L13",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"1421edef36f6361521f4629a92ca97d4ce65f7e0befed4c2b25cced72a40a813",
+"a662094badc7d3ff950a30f46b69a8dd436cd69fdfce68a989cce7115bc7bd31",
+"b8d20a8589fa177ea9a4d20d84f470fbb1870bcae6cf2fd328ec6e9d091c821a",
+"6e138e6c34d2ae4f973ac02a35da4f12c98d5a63243fce49fe401bd184af8aac",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"efcec6688e004300a9ddcb3d7ccb68ab4ec1d36df32682f91d8b195291e8acde",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"0ed7e34cf213aa95e972d687b3e09f8adfc45c2f29ef1906a503a77e7f8bc4fc",
+"8758a97dc01db79c21c1e2dd894eba612c7c229c007ee8fa4c0cf16174243588",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 32 first",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 36212658,
+"steps": 34841846181,
+"saved": 30044751285,
+"calls": 468622230,
+"hits": 439750463,
+"secs": 115.58,
+"rss": 21610496
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 32 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 12234611,
+"steps": 9210232075,
+"saved": 8551726434,
+"calls": 220841127,
+"hits": 209878473,
+"secs": 35.09,
+"rss": 21839872
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"6940311356e3aa31c2f97d08192bd5d50ed82bc00c299eb7253349cb8c41d7d7",
+"aaf6de7bf1f910f7ee7127aa3a4017f748bec77a18504459def72979b8ae2150",
+"cb80b8bf07cc890ba57a4fb641086445147a38c7d1eee71d5d7f9024e5b0c47c",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"8fb7b542bd24fac66492f0b625925c37fcf0d49f7660656fc5e14b0efc7059fc",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"1421edef36f6361521f4629a92ca97d4ce65f7e0befed4c2b25cced72a40a813",
+"8758a97dc01db79c21c1e2dd894eba612c7c229c007ee8fa4c0cf16174243588",
+"b8d20a8589fa177ea9a4d20d84f470fbb1870bcae6cf2fd328ec6e9d091c821a",
+"efcec6688e004300a9ddcb3d7ccb68ab4ec1d36df32682f91d8b195291e8acde",
+"0ed7e34cf213aa95e972d687b3e09f8adfc45c2f29ef1906a503a77e7f8bc4fc",
+"6e138e6c34d2ae4f973ac02a35da4f12c98d5a63243fce49fe401bd184af8aac",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"a662094badc7d3ff950a30f46b69a8dd436cd69fdfce68a989cce7115bc7bd31",
+"ea1156a72b0d4b49bf0c5bf986ab35851ed9bab91068740970bb8d122fd44db0",
+"aec86a21694e492c3d677a7f83cc069cce1b0ee6108d2bde0172948052c159ae",
+"3bd3b10d53bfddf5430a666045908de166ef46ae4c3e0131a1c18ce70f48d78e",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"d146a9c9b33b4ecbf7699e08cce8cc12a07498107a686913d01846127e12824e",
+"2167237898090051f4261d97e4f391d6201ad6534309832ef0879f900fff3eef",
+"51b474a2b911939642d66b0ec72d88074cfdc76055f0146091a1880631fae525",
+"4ab6f2f951bcb4ffb6b4d3beb40cd74e69c6059f595d16de9d94316b35cdc46d",
+"881f0a321f1b27116e8d6c72f8e0b40ba88324d896cb27b45c33feb7dfbbe151",
+"e14cba71479936f603e52f8b61cb5909f8260831c8b8e1b6a1391b3aec8c879f",
+"d6a1b3eaedd416a724b98160ee1c3c3b390d62a34ab6e67c49d63ab475adedc7",
+"5a040ac255a7556712172fa0f599b784470a66c2ce596d7812d61d201c8ed8e1",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"0d632b282439e03a0555a21407f08c79e57459c08f6759df9f5483367034e81f",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"4830a780018e711633acb216a2e5099f2ac27b661431d1c56795fffe633323e4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 32 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 36357174,
+"steps": 35074483427,
+"saved": 30262291056,
+"calls": 470743468,
+"hits": 441948858,
+"secs": 117.52,
+"rss": 21528576
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 32 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 44028645,
+"steps": 40800399421,
+"saved": 36055077820,
+"calls": 558953252,
+"hits": 528786087,
+"secs": 135.81,
+"rss": 21708800
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 0,
+"arm": "size 32 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 36232268,
+"steps": 35064924572,
+"saved": 30228916607,
+"calls": 469179929,
+"hits": 440318408,
+"secs": 118.63,
+"rss": 21659648
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 0,
+"arm": "size 32 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 43530306,
+"steps": 40625121416,
+"saved": 35977776728,
+"calls": 564239401,
+"hits": 534271563,
+"secs": 80.66,
+"rss": 21643264
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 2 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 11370485,
+"steps": 1307004121,
+"saved": 702302992,
+"calls": 102755731,
+"hits": 48564311,
+"secs": 17.19,
+"rss": 20447232
+},
+"library": 2,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 2 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 4549920,
+"steps": 317588083,
+"saved": 89741952,
+"calls": 50424614,
+"hits": 24144314,
+"secs": 7.92,
+"rss": 20430848
+},
+"library": 2,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 4 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 18306146,
+"steps": 1839731960,
+"saved": 1026378552,
+"calls": 205793382,
+"hits": 149419117,
+"secs": 26.58,
+"rss": 20578304
+},
+"library": 4,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 4 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 7413197,
+"steps": 580926463,
+"saved": 259416548,
+"calls": 101141773,
+"hits": 73930627,
+"secs": 12.57,
+"rss": 20627456
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 4 last",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 34756763,
+"steps": 4730222319,
+"saved": 2943895500,
+"calls": 606934583,
+"hits": 493772986,
+"secs": 58.55,
+"rss": 20643840
+},
+"library": 4,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"2": 55,
+"3": 58
+}
+},
+"program": [
+[
+"L2",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L3",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 4 last",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 10688724,
+"steps": 1044006193,
+"saved": 552831714,
+"calls": 191214763,
+"hits": 150592299,
+"secs": 19.8,
+"rss": 20692992
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"2": 38,
+"3": 59
+}
+},
+"program": [
+[
+"L2",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L3",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 4 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 18309332,
+"steps": 1840726264,
+"saved": 1027152474,
+"calls": 205897640,
+"hits": 149499987,
+"secs": 26.73,
+"rss": 20660224
+},
+"library": 4,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"2": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L2",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 4 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 7422220,
+"steps": 581915957,
+"saved": 259981302,
+"calls": 101344722,
+"hits": 74068961,
+"secs": 12.62,
+"rss": 20643840
+},
+"library": 4,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"2": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L2",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 8 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 31831546,
+"steps": 13421822560,
+"saved": 12047371524,
+"calls": 391291256,
+"hits": 332790836,
+"secs": 45.04,
+"rss": 20856832
+},
+"library": 8,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"24136ca9e5ba617e90fbb2fa87d4e125374bd817775b4dc1328f0ae8d58d4497",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 8 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 14335346,
+"steps": 7769507911,
+"saved": 7199379124,
+"calls": 206854048,
+"hits": 178249105,
+"secs": 22.59,
+"rss": 20791296
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"24136ca9e5ba617e90fbb2fa87d4e125374bd817775b4dc1328f0ae8d58d4497",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 8 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 64193253,
+"steps": 34835449433,
+"saved": 29200426251,
+"calls": 916203846,
+"hits": 812697740,
+"secs": 110.65,
+"rss": 20692992
+},
+"library": 8,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 8 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 45890122,
+"steps": 37127224793,
+"saved": 33620042770,
+"calls": 669264139,
+"hits": 595794876,
+"secs": 80.58,
+"rss": 20807680
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 8 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 32740604,
+"steps": 13957320742,
+"saved": 12296459129,
+"calls": 414723968,
+"hits": 337383783,
+"secs": 49.58,
+"rss": 20807680
+},
+"library": 8,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 58,
+"1": 56
+}
+},
+"program": [
+[
+"L0",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+1
+]
+],
+[
+"L1",
+0,
+0,
+3,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"24136ca9e5ba617e90fbb2fa87d4e125374bd817775b4dc1328f0ae8d58d4497"
+],
+"task_success": true,
+"needed": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58,
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 56
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 8 mixed",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 35839025,
+"steps": 19341879972,
+"saved": 17414933256,
+"calls": 578332668,
+"hits": 433330372,
+"secs": 65.01,
+"rss": 20807680
+},
+"library": 8,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 59,
+"1": 38
+}
+},
+"program": [
+[
+"L1",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L0",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"24136ca9e5ba617e90fbb2fa87d4e125374bd817775b4dc1328f0ae8d58d4497"
+],
+"task_success": true,
+"needed": {
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59,
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 16 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 52873234,
+"steps": 26941618301,
+"saved": 24570224535,
+"calls": 705316860,
+"hits": 641985207,
+"secs": 75.51,
+"rss": 21151744
+},
+"library": 16,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 55,
+"1": 58
+}
+},
+"program": [
+[
+"L0",
+0,
+0,
+3,
+0,
+3,
+[
+1,
+2,
+2
+]
+],
+[
+"L1",
+0,
+1,
+2,
+0,
+4,
+[
+null,
+2,
+0
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"24136ca9e5ba617e90fbb2fa87d4e125374bd817775b4dc1328f0ae8d58d4497",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"d146a9c9b33b4ecbf7699e08cce8cc12a07498107a686913d01846127e12824e",
+"41be750cb79ef040e1cf98ebec02b3d5084e71c280025efe0fa7360a49b2af30",
+"ea1156a72b0d4b49bf0c5bf986ab35851ed9bab91068740970bb8d122fd44db0",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"f1fdc28af92336c94111696340f7a42ea59ecabe9005d53c90bfe17b723c4ab2",
+"4830a780018e711633acb216a2e5099f2ac27b661431d1c56795fffe633323e4",
+"88575cbe358deacaf40778c30e49667e5109986a7574270923c472506fc0ef48",
+"49fcf441321c35519cb48d3273b0fedf7357005831cd0709d48dffc4434f1128"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 55,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 58
+}
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 16 first",
+"found": true,
+"error": null,
+"cost": {
+"expansions": 25106613,
+"steps": 15524471047,
+"saved": 14526827088,
+"calls": 385491333,
+"hits": 355307509,
+"secs": 39.07,
+"rss": 21151744
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+]
+],
+"judged": {
+"exact": 60,
+"held": 60,
+"needed": {
+"0": 38,
+"1": 59
+}
+},
+"program": [
+[
+"L0",
+0,
+2,
+3,
+4,
+4,
+[
+1,
+1,
+1
+]
+],
+[
+"L1",
+0,
+1,
+0,
+4,
+4,
+[
+2,
+2,
+2
+]
+]
+],
+"names": [
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6",
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4",
+"97e404250fb0b0c51307380bdb82f9077f6b9666fe8294566f04fe7b6a2a1718",
+"8fa69a9e664ee96733a60b07d47aec982d59ee4eea11786b29e77c843d5d82ad",
+"0ce2fda401e12446ca9f6592c567d380ca1b5c37f1cbf5ca5c155bee018ce97b",
+"ad2930905054429380c8a909634cef798f1a1749f43d8eb76ea78eff4ebdeda2",
+"24136ca9e5ba617e90fbb2fa87d4e125374bd817775b4dc1328f0ae8d58d4497",
+"9a85c496528f6ff6c7226c9e113e3cde89e9a413da08ff9ee622ea4919e542c4",
+"d146a9c9b33b4ecbf7699e08cce8cc12a07498107a686913d01846127e12824e",
+"41be750cb79ef040e1cf98ebec02b3d5084e71c280025efe0fa7360a49b2af30",
+"ea1156a72b0d4b49bf0c5bf986ab35851ed9bab91068740970bb8d122fd44db0",
+"bf1f10f05ca8ae4d5838ce0543a5005c870b6dde21522e4c10dd8c9b350386d4",
+"f1fdc28af92336c94111696340f7a42ea59ecabe9005d53c90bfe17b723c4ab2",
+"4830a780018e711633acb216a2e5099f2ac27b661431d1c56795fffe633323e4",
+"88575cbe358deacaf40778c30e49667e5109986a7574270923c472506fc0ef48",
+"49fcf441321c35519cb48d3273b0fedf7357005831cd0709d48dffc4434f1128"
+],
+"task_success": true,
+"needed": {
+"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6": 38,
+"10f8b7a819b94c05e59c2cb3fa7ec1db85c70eb54a408e598171f5ea0d111dd4": 59
+}
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 16 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 63002822,
+"steps": 39689233354,
+"saved": 33880286338,
+"calls": 826875479,
+"hits": 756012129,
+"secs": 108.21,
+"rss": 21020672
+},
+"library": 16,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 16 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 51450399,
+"steps": 44033572573,
+"saved": 40104978631,
+"calls": 757994986,
+"hits": 703542721,
+"secs": 88.56,
+"rss": 21102592
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 16 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 57943700,
+"steps": 39690806020,
+"saved": 33997529360,
+"calls": 700149826,
+"hits": 634799551,
+"secs": 97.87,
+"rss": 20971520
+},
+"library": 16,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 16 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 46286907,
+"steps": 43267373035,
+"saved": 39522183075,
+"calls": 613825040,
+"hits": 565122086,
+"secs": 78.73,
+"rss": 21086208
+},
+"library": 16,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 32 first",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 55387569,
+"steps": 34472925456,
+"saved": 28274633289,
+"calls": 678122631,
+"hits": 632975050,
+"secs": 100.03,
+"rss": 21577728
+},
+"library": 32,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 32 first",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 68427494,
+"steps": 52362273888,
+"saved": 47552728414,
+"calls": 972172465,
+"hits": 923194990,
+"secs": 111.92,
+"rss": 21643264
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 32 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 55439461,
+"steps": 34495434392,
+"saved": 28362485095,
+"calls": 678964171,
+"hits": 633899481,
+"secs": 99.95,
+"rss": 21544960
+},
+"library": 32,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 32 last",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 70441038,
+"steps": 54741612924,
+"saved": 49909939199,
+"calls": 995142709,
+"hits": 947433316,
+"secs": 115.51,
+"rss": 21643264
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "scale",
+"seed": 1,
+"arm": "size 32 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 55442022,
+"steps": 34494373803,
+"saved": 28231642760,
+"calls": 679063984,
+"hits": 633774868,
+"secs": 101.53,
+"rss": 21561344
+},
+"library": 32,
+"statuses": [
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"found"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"out_of_budget"
+]
+]
+},
+{
+"task": "far",
+"seed": 1,
+"arm": "size 32 mixed",
+"found": false,
+"error": null,
+"cost": {
+"expansions": 69734104,
+"steps": 52954507117,
+"saved": 48052625665,
+"calls": 987050141,
+"hits": 937761187,
+"secs": 112.94,
+"rss": 21692416
+},
+"library": 32,
+"statuses": [
+[
+1,
+"found"
+],
+[
+1,
+"exhausted"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"found"
+],
+[
+2,
+"out_of_budget"
+],
+[
+3,
+"out_of_budget"
+],
+[
+4,
+"found"
+],
+[
+4,
+"out_of_budget"
+]
+]
+}
+]
+}
