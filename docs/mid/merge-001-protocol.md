@@ -8,6 +8,29 @@ Two learners acquire capabilities separately, with no shared training. Can their
 put together, unchanged, so that a task neither can solve alone becomes acquirable, under the same
 examples and search budget?
 
+## Levels and priority (decided 2026-12-03)
+
+Next major objective after COMPUTE-010 and the engine qualification, before TinyStories integration.
+
+| level | claim | test | status |
+|---|---|---|---|
+| M1 | libraries merge without losing capabilities | each operation gives identical results and work before and after merging, in either order, with no call rebound | fix drafted, not qualified |
+| M2 | duplicated structure is recognised and consolidated | canonical identity; behaviour unchanged after consolidation | designed, not implemented |
+| M3 | a new capability is acquired using operations from several learners | the arms below | open |
+
+- **M1 is engineering, not evidence of learning:** merging adds to a library and changes no program, so
+  retention should hold by construction. What can fail is rebinding, limits and identity.
+- **Only M3 bears on cumulative learning.** It rests on both operations being needed (reuse success per
+  operation) and on single-learner arms that fail under the same budget. "Cannot acquire" always
+  means within the stated budget, unless the search space was exhausted.
+- **The cost of scale:** a library multiplies the candidates for every node. With ten learners this, not
+  storage, is the likely limit; so the scaling measure below is part of M3.
+
+**Identity (agreed direction, not implemented; in `qlm-program`).** A program's identity is derived from its
+canonical graph, interface, constants, step allowance and the identities of the operations it calls.
+Same identity means the same program. Computing the same function is a separate claim that needs
+proof.
+
 ## Arms
 
 | arm | acquired knowledge available |
