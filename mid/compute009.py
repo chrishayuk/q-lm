@@ -36,7 +36,8 @@ def request(task, seed, kmax, budget, secs):
     valid = [gen(random.Random(f"c004-val:{task}:{seed}:{j}"), va_size) for j in range(30)]
     return dict(frame=dict(data=D, constants=[0, 1]), ops=list(ops), read=bool(mem_ok), output=0,
                 initial=[ex_json(e) for e in initial], pool=[ex_json(e) for e in pool + valid],
-                plan=dict(max_nodes=kmax, max_expansions_per_query=budget, max_rounds=20,
+                plan=dict(max_nodes=kmax, max_expansions_per_query=budget,
+                          max_steps_per_query=10**18, max_rounds=20,
                           result_bits=1 << 14, work_bits=1 << 15, order=ORDER),
                 time_limit_secs=secs)
 

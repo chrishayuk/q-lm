@@ -1,6 +1,7 @@
-# MID-COMPUTE-010: reusing an acquired program as spliced structure (2026-12-02, negative)
+# MID-COMPUTE-010: reusing an acquired program, spliced (2026-12-02, negative) and promoted (2026-12-03, positive)
 
-**Status: NEGATIVE at the tested budget.** Engine: `qlm-synth::library` and
+**Status: splicing NEGATIVE at the tested budget; promotion to an operation POSITIVE
+(development; last section).** Engine: `qlm-synth::library` and
 `qlm-program::compose` (branch `compute/propagate`). Test: `crates/qlm-synth/tests/reuse.rs`,
 ignored tests that record the result.
 
@@ -43,3 +44,36 @@ ignored tests that record the result.
   solver costs that defeated the call approach in MID-COMPUTE-006 apply.
 - **What it needs:** a call node in the program graph, and exact execution of calls in
   `qlm-program`.
+
+## Promotion to an operation (2026-12-03, positive, development)
+
+**Built** (branch `compute/propagate`): call nodes in `qlm-program` (`graph::Operation`, `exec`), calls in
+the `qlm-synth` search. The search is told nothing about what an operation computes. Same 4 data
+registers, ADD and SUB only, same examples; multiplication is acquired first, then promoted.
+Budgets per query: 100M expansions, 20 billion steps (work inside calls counted); a call is
+limited to 6 + 4(|x| + |y|) steps, at most 2^18. One run each, one core at nice 10.
+
+| task | promoted multiplication | irrelevant operation (acquired a + b + 1) |
+|---|---|---|
+| power | **3 nodes**, 37.6M expansions, 183 s, 9 examples; exact on b = 1..3, e = 5..9 | not found (202M expansions, 129 s) |
+| factorial | **3 nodes**, 25.8M expansions, 97 s, 6 examples; exact on n = 6..9 | a 4-node program fitting n <= 5, fails at n = 6 |
+
+Both programs found call the operation. The no-library control is the one above (300M expansions
+per query; power not found, factorial over-fitted).
+
+**Limits of the claim.**
+- Minutes, not the seconds predicted above; power's last query used 18.4 of its 20 billion steps,
+  most of them inside calls (multiplication by repeated addition).
+- One choice of examples, not five seeds; the held-out inputs are small (up to 3^9 and 9!). The
+  2^18 cap also bounds how far the promoted multiplication runs.
+- The cap and step budget were added after the first run never finished, before any result was
+  seen. Not a sealed confirmation.
+- The irrelevant control ran out of expansions, not steps: its calls are cheaper.
+
+**The first run (2026-12-02), discarded.** It ran for over 11 hours without a result. Steps inside
+calls were not counted and a call's allowance grew with its arguments, so neither the expansion
+budget nor cancellation bounded the work (diagnosed from the code; no stack was captured). The
+20-minute alarm killed `cargo` but not the test binary; alarms now go on the binary itself.
+
+**Next.** Five seeds; cheaper calls (memoised, for example); sealed confirmation together with
+MID-COMPUTE-009.
