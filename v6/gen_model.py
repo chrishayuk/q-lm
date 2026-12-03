@@ -6,7 +6,7 @@ readout split's constants (15k sentences). Parity: the numpy model's select bits
 select bits (docs/tables/explore/ctx100k-H1K4.json) to 1e-6, else the script stops.
 Arms (suffix @<model>): none, cache, signed. The memory betas are H1@10's dev fits (bind-night-100k.json),
 TRANSFERRED, not refitted for this model.
-Usage: python3 v6/gen_model.py H1@3+K4@3 [arms...]. Output: docs/stories/gen-bind/<arm>@<model>.jsonl.
+Usage: [GENMODEL_RO=30000] python3 v6/gen_model.py H1@3+K4@3 [arms...] (GENMODEL_RO: the 30k-readout fit, its own constants). Output: docs/stories/gen-bind/<arm>@<model>.jsonl.
 Prototype status: experiment harness; generation with the H1+K4 readout (prototype features of v6/ctx10k.py: H1 ->
 qlm-block::role; K4 not ported)."""
 import json, os, sys, time
@@ -31,9 +31,10 @@ L_ -= L_.mean(0, keepdims=True)
 U_, S_, _ = np.linalg.svd(L_, full_matrices=False)
 P = U_[:, :32] * S_[:32]
 p = np.load("runs/day100k/BCh-p.npy")
-W = np.load(f"runs/explore/ctx100k-{ARM_MODEL}-W.npy")
+NRO = int(os.environ.get("GENMODEL_RO", "15000"))  # (2026-12-03) readout exposure of the fit: 15000, or 30000 (CTXRO)
+RO_TAG = "" if NRO == 15000 else f"ro{NRO}-"
+W = np.load(f"runs/explore/ctx100k-{RO_TAG}{ARM_MODEL}-W.npy")
 blocks = [b.split("@")[0] for b in ARM_MODEL.split("+")]
-NRO = 15000
 RO = e.train[:NRO]
 
 
@@ -59,7 +60,7 @@ def comp(seqs, d_, avg_after=None):
 
 
 T0 = time.time()
-dro = DATA["ro"]
+dro = DATA["ro"] if NRO == 15000 else np_pairs(RO)  # the fit's readout split, rebuilt for a larger one
 XB_ro, cr_ro, _ = comp(RO, dro)
 tok_ro = np.concatenate([np.asarray(s) for s in RO])
 post_ro = np.vstack([np.asarray(H.forward(s)[0]) for s in RO])
@@ -96,7 +97,8 @@ Z = logits(e.sel, ds)
 Z -= Z.max(1, keepdims=True)
 lp = Z[np.arange(ds["n"]), ds["y"]] - np.log(np.exp(Z).sum(1))
 sel_bits = float(-lp.mean() / np.log(2))
-rec = json.load(open("docs/tables/explore/ctx100k-H1K4.json" if "K4" in ARM_MODEL else f"docs/tables/explore/ctx100k-{ARM_MODEL}.json"))["arms"][ARM_MODEL]["select"]
+rec = json.load(open(f"docs/tables/explore/ctx100k-H1K4-ro{NRO // 1000}k.json" if NRO != 15000 else "docs/tables/explore/ctx100k-H1K4.json" if "K4" in ARM_MODEL
+                    else f"docs/tables/explore/ctx100k-{ARM_MODEL}.json"))["arms"][ARM_MODEL]["select"]
 print(f"parity: numpy select bits {sel_bits:.9f}, recorded {rec:.9f}, diff {abs(sel_bits - rec):.2e}", flush=True)
 assert abs(sel_bits - rec) < 1e-6, "feature rebuild does not reproduce the fit"
 del Z

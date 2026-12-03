@@ -5,7 +5,8 @@ Arms use the dev-fitted parameters of docs/tables/explore/refit-h1k4.json (v6/re
 Token alignment is asserted: each arm's per-token targets must equal the chunk tokens in order, and the totals must
 match the transformers' token arrays. Paired story bootstrap (10,000 resamples). The transformers: ST TF-ATT-1 and
 TF-ATT-4 (1 layer, no MLP, d 128), seeds 1-3 pooled per token.
-Usage: python3 v6/story_vs_tf.py. Output: docs/tables/explore/story-vs-tf.json; runs/explore/story-h1k4-<arm>.tok.npy.
+Usage: [GENMODEL_RO=30000] python3 v6/story_vs_tf.py. Output: docs/tables/explore/story-vs-tf[-ro30k].json;
+runs/explore/story-h1k4[-ro30k]-<arm>.tok.npy.
 Prototype status: experiment harness; comparison of Q-LM story memory with story-trained transformers (reads their
 saved per-token costs; no neural code)."""
 import json, os, sys
@@ -21,7 +22,8 @@ assert cut in src
 exec(compile(src.split(cut)[0], RF, "exec"), G7)
 table, bits = G7["table"], G7["bits"]
 TS = table("sel")
-P = json.load(open("docs/tables/explore/refit-h1k4.json"))["arms"]
+RO_SFX = G7["RO_SFX"]  # (2026-12-03) "-ro30k" under GENMODEL_RO=30000: the 30k-readout model and its own refit
+P = json.load(open(f"docs/tables/explore/refit-h1k4{RO_SFX}.json"))["arms"]
 ys = np.array([t[1] for t in TS])
 story = np.array([t[0] for t in TS])
 print(f"{len(TS)} story tokens", flush=True)
@@ -31,7 +33,7 @@ assert all(len(v) == len(TS) for v in TF.values()), "token counts differ"
 res = {"note": __doc__.split("\n")[0], "tokens": len(TS), "arms": {}}
 for a, rec in P.items():
     b = bits(TS, rec["params (bc, bs, bt, b2, b_in)"])
-    np.save(f"runs/explore/story-h1k4-{a.split(',')[0].replace(' ', '_')}.tok.npy", b)
+    np.save(f"runs/explore/story-h1k4{RO_SFX}-{a.split(',')[0].replace(' ', '_')}.tok.npy", b)
     out = {"select_story_bits": float(b.mean())}
     for nm, t in TF.items():
         d = b - t
@@ -47,5 +49,5 @@ res["transformers"] = {nm: float(t.mean()) for nm, t in TF.items()}
 END = G7["END"]
 q_end = np.flatnonzero(ys == END)
 res["alignment"] = {"qlm_END_count": int(len(q_end)), "tokens": int(len(ys))}
-json.dump(res, open("docs/tables/explore/story-vs-tf.json", "w"), indent=1)
+json.dump(res, open(f"docs/tables/explore/story-vs-tf{RO_SFX}.json", "w"), indent=1)
 print("done", flush=True)

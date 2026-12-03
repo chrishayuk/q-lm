@@ -7,7 +7,7 @@ recurrence is penalised); then the signed previous-sentence class-preserving rea
 Fitted on dev 0-999 (82 stories) by L-BFGS, two fits: (bc, bs, bt, b2) with b_in = 0 ("signed, refit") and all five
 ("signed + in-sentence term"). Select read: bits overall and on eligible / pronoun-like tokens.
 Generation arms (suffix @H1@3+K4@3): signed-refit, signed-inpen; same prompts, seeds, T = 1.
-Usage: python3 v6/refit_h1k4.py. Output: docs/tables/explore/refit-h1k4.json; docs/stories/gen-bind/<arm>@H1@3+K4@3.jsonl.
+Usage: [GENMODEL_RO=30000] [REFIT_NO_GEN=1] python3 v6/refit_h1k4.py (30k: outputs refit-h1k4-ro30k.json, arms @ro30k-H1@3+K4@3). Output: docs/tables/explore/refit-h1k4.json; docs/stories/gen-bind/<arm>@H1@3+K4@3.jsonl.
 Prototype status: mechanism prototype; story memory with a learned in-sentence repetition term on the H1+K4 readout
 -> not ported; parity: none."""
 import json, math, os, sys, time
@@ -24,6 +24,8 @@ logits, G3 = G6["logits"], G6["G3"]
 e, END, V1, is_stop, PMI, PMI2, CLS, np_pairs, vocab = (G3[k] for k in ("e", "END", "V1", "is_stop", "PMI", "PMI2", "CLS", "np_pairs", "vocab"))
 PAD3, NS, CAP, NSAMP = G3["PAD3"], G3["NS"], G3["CAP"], G3["NSAMP"]
 T0 = time.time()
+RO_SFX = "" if G6["NRO"] == 15000 else f"-ro{G6['NRO'] // 1000}k"  # (2026-12-03) GENMODEL_RO=30000: the 30k-readout fit
+MODEL_TAG = "H1@3+K4@3" if not RO_SFX else f"ro{G6['NRO'] // 1000}k-H1@3+K4@3"
 
 
 def chunks_of(split):
@@ -104,7 +106,9 @@ for a, x in X.items():
     res["arms"][a] = {"params (bc, bs, bt, b2, b_in)": [float(v) for v in x], "dev_bits": f(x), "select_bits": float(b.mean()),
                       "vs transferred": [float(d.mean()), float(np.quantile(bs_, 0.025)), float(np.quantile(bs_, 0.975))]}
     print(f"{a}: {np.round(x, 3)} dev {f(x):.4f} select {b.mean():.4f} vs transferred {d.mean():+.4f}", flush=True)
-json.dump(res, open("docs/tables/explore/refit-h1k4.json", "w"), indent=1)
+json.dump(res, open(f"docs/tables/explore/refit-h1k4{RO_SFX}.json", "w"), indent=1)
+if os.environ.get("REFIT_NO_GEN"):
+    sys.exit(0)
 
 
 # ---- generation
@@ -135,7 +139,7 @@ chunks = [c[:3] for c in chunks if c[3] == 0]
 W_ = lambda s: [w for w in s if w != END]  # noqa: E731
 items = [(sid, [W_(e.sel[first - 1000]), W_(e.sel[first - 999])]) for sid, first, n in chunks if n >= 2 and first - 999 < len(e.sel)]
 for arm, x in (("signed-refit", X["signed, refit"]), ("signed-inpen", X["signed + in-sentence term, refit"])):
-    path = f"docs/stories/gen-bind/{arm}@H1@3+K4@3.jsonl"
+    path = f"docs/stories/gen-bind/{arm}@{MODEL_TAG}.jsonl"
     with open(path + ".tmp", "w") as fh:
         for i, (sid, prompt) in enumerate(items):
             for smp in range(NSAMP):
