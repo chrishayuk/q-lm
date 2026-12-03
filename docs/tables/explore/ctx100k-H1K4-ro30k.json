@@ -1,0 +1,133 @@
+{
+ "note": "EXPLORATORY (contextual session 2026-12-01 20:32Z-22:32Z; CONTEXTUAL-REPRESENTATION / CONTEXTUAL-TRANSFORM",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 199474,
+    "pairs": 1281175,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 7.374201810674636e-15,
+    "seconds": 7.200530052185059
+   },
+   "ro": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 396605,
+    "pairs": 2517565,
+    "seconds": 2.078437089920044
+   },
+   "fit": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.8183504546334802e-15,
+    "seconds": 0.5549938678741455
+   },
+   "sel": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.10067081451416016
+   }
+  }
+ },
+ "arms": {
+  "H1@3+K4@3": {
+   "inputs": 192,
+   "train": 4.281401431294161,
+   "dev": 4.465299023793086,
+   "select": 4.420903106093338,
+   "complete": false,
+   "stop": "BUDGET STOP (deadline): last iterate kept",
+   "iterations": 941,
+   "seconds": 8456.804846048355,
+   "cpu_seconds": 66455.07699799999,
+   "vs_K0": {
+    "overall": {
+     "diff": -0.23180542782848781,
+     "ci95": [
+      -0.2491182199725273,
+      -0.21611271603431598
+     ],
+     "counts": true,
+     "by_group": {
+      "pos 0-1": -0.09190159586989759,
+      "pos 2-4": -0.27940554818555796,
+      "pos 5-9": -0.26014752570034094,
+      "pos 10+": -0.23681129482656366,
+      "freq top50": -0.16375882250498872,
+      "freq 51-500": -0.2617633886029859,
+      "freq rarer": -0.6442741487723083,
+      "freq END": -0.001139510719267176,
+      "retrieval-eligible": -0.19431721263855442,
+      "not eligible": -0.23413131651831245
+     }
+    },
+    "retrieval_eligible": {
+     "diff": -0.19431721263855442,
+     "ci95": [
+      -0.23326210368665853,
+      -0.15622274287066842
+     ],
+     "tokens": 1511
+    },
+    "not_eligible": {
+     "diff": -0.23413131651831245,
+     "ci95": [
+      -0.2523868192588516,
+      -0.21767977297887497
+     ],
+     "tokens": 24354
+    },
+    "novel_bigram": {
+     "diff": -0.5201301657798744,
+     "ci95": [
+      -0.5917485209872664,
+      -0.4513200694205144
+     ],
+     "tokens": 2097
+    },
+    "common_set": {
+     "diff": -0.18945568337772156,
+     "ci95": [
+      -0.20281682982047386,
+      -0.17649207852438206
+     ],
+     "tokens": 23783
+    },
+    "early_pos_le4": {
+     "diff": -0.2041103158531976,
+     "ci95": [
+      -0.22532896122866813,
+      -0.18351939715158624
+     ],
+     "tokens": 9961
+    },
+    "late_pos_gt4": {
+     "diff": -0.2491514420630116,
+     "ci95": [
+      -0.2690019216140039,
+      -0.23068234221709824
+     ],
+     "tokens": 15904
+    }
+   }
+  }
+ },
+ "prefix_invariance_max_abs_diff": {
+  "H1": 0.0,
+  "state [e; r]": 0.0
+ },
+ "warm_starts": {
+  "H1@3+K4@3": "runs/explore/ctx100k-H1@3+K4@3-W.npy"
+ },
+ "base_train_dev": {
+  "train": 4.642277379025058,
+  "dev": 4.745312151948199
+ }
+}
