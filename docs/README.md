@@ -171,7 +171,7 @@ mid-training work, `transformer` holds the labelled neural comparators, `tools` 
 - [Engine contracts: defects, qualification and historical assessment (2026-12-03)](mid/compute-engine-contracts-2026-12-03.md)
 - [MID-ADDRESS-001: selecting among acquired capabilities (results)](mid/address-001.md); [protocol, frozen](mid/address-001-protocol.md); [diagnosis of the four relevant-only failures](mid/address-001-diagnosis.md)
 - [MID-COMPOSE-001: bottom-up composition (protocol, DRAFT)](mid/compose-001-protocol.md)
-- [MID-GROUND-001: frozen TinyStories base and acquired operations (design, DRAFT)](mid/ground-001-protocol.md)
+- [MID-GROUND-001: frozen TinyStories base and acquired operations (design, DRAFT)](mid/ground-001-protocol.md); [first development results](mid/ground-001-dev.md)
 - [MID-MERGE-001: merging independently acquired capabilities (protocol, 2026-12-03)](mid/merge-001-protocol.md)
 - [MID-MERGE-001: results (2026-12-03)](mid/merge-001.md)
 - [Overnight mid-training report, 2026-12-03](mid/overnight-2026-12-03.md)

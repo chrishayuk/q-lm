@@ -40,8 +40,11 @@ Templates are held out, not only numbers: training and test stories share no tem
 in a declared share of test stories. Names, objects and numbers are drawn from the base vocabulary, with numbers from an unseen range in one test split.
 Splits: new numbers, new names, new templates, counter-cue, two-operation. **confirm5 and the other sealed data are not used.**
 
-## Open decisions (need the user)
+## Decisions (user, 2026-12-03)
 
-1. Which checkpoint is the frozen base.
-2. Whether a supplied number-word list is acceptable (recommended: yes, declared as supplied).
-3. Whether the base is frozen throughout (recommended) and whether the grounding table is trained on stories whose templates are written by us.
+1. Primary frozen base `ckpt/ctx100k-H1@3+K4@3`; `day-100k-BC-pen` for comparison; later bases repeat it. Controls: no base, shuffled base, words.
+2. The number-word mapping is supplied and declared; no operation, operand-order or ownership rule is.
+3. Synthetic training stories are approved; held-out templates; levels G1 to G4 (G4 independently authored before any stronger claim).
+4. Nested sizes 10, 25, 50, 100, 250, 1,000.
+
+Vocabulary limit found: `altogether`, thirteen, fourteen, seventeen, eighteen, nineteen are not in the base vocabulary; not used.
