@@ -1,0 +1,139 @@
+{
+ "note": "ATTN-VALUES parity (2026-12-03): does the engine's attention step with a separate value table",
+ "engine_module": "/Users/christopherhay/chris-source/qlm-attnval/target/pyrepr-dev/qlm.so",
+ "engine_module_sha256": "ac3cca9ffce3b1a0f191f4bb3c510ee83c62afef786b91b8da22c75f22679cbd",
+ "engine_revision": "7b0bcb32af2e3ed4ca1f7547d90e2d9fe6f5422b",
+ "value_table": "VAL = [EMB; s_K4 TP], 8527 x 64 (s_K4 0.011855)",
+ "splits": {
+  "sel": {
+   "positions": 25865,
+   "pairs": 160342,
+   "base p0": {
+    "read (embedding part r)": {
+     "max_abs_diff": 2.220446049250313e-16,
+     "max_rel_diff": 3.0518953515223356e-16,
+     "ref_max_abs": 0.727562971037889
+    },
+    "read (attended role part, s_K4 sum a TP)": {
+     "max_abs_diff": 4.440892098500626e-16,
+     "max_rel_diff": 1.9480457170563513e-16,
+     "ref_max_abs": 2.2796652355834643
+    },
+    "read (whole)": {
+     "max_abs_diff": 4.440892098500626e-16,
+     "max_rel_diff": 1.9480457170563513e-16,
+     "ref_max_abs": 2.2796652355834643
+    },
+    "grad (both pathways)": {
+     "max_abs_diff": 9.367506770274758e-17,
+     "max_rel_diff": 1.0845568761408794e-14,
+     "ref_max_abs": 0.008637174293345182
+    },
+    "grad (learned parameters only)": {
+     "max_abs_diff": 9.367506770274758e-17,
+     "max_rel_diff": 1.0845568761408794e-14,
+     "ref_max_abs": 0.008637174293345182
+    },
+    "mean_nll": 3.488399269468524,
+    "default engine read == first D columns (bitwise)": true
+   },
+   "perturbed p0 + 0.05 N(0,1) (masked)": {
+    "read (embedding part r)": {
+     "max_abs_diff": 1.6653345369377348e-16,
+     "max_rel_diff": 2.2889215136417516e-16,
+     "ref_max_abs": 0.727562971037889
+    },
+    "read (attended role part, s_K4 sum a TP)": {
+     "max_abs_diff": 5.551115123125783e-16,
+     "max_rel_diff": 2.4178309302178834e-16,
+     "ref_max_abs": 2.295907068500254
+    },
+    "read (whole)": {
+     "max_abs_diff": 5.551115123125783e-16,
+     "max_rel_diff": 2.4178309302178834e-16,
+     "ref_max_abs": 2.295907068500254
+    },
+    "grad (both pathways)": {
+     "max_abs_diff": 2.3418766925686896e-17,
+     "max_rel_diff": 2.8333490504356547e-15,
+     "ref_max_abs": 0.008265401300304329
+    },
+    "grad (learned parameters only)": {
+     "max_abs_diff": 2.3418766925686896e-17,
+     "max_rel_diff": 2.8333490504356547e-15,
+     "ref_max_abs": 0.008265401300304329
+    },
+    "mean_nll": 3.4911479310782876,
+    "default engine read == first D columns (bitwise)": true
+   }
+  },
+  "ro": {
+   "positions": 140582,
+   "pairs": 949466,
+   "base p0": {
+    "read (embedding part r)": {
+     "max_abs_diff": 2.220446049250313e-16,
+     "max_rel_diff": 2.985819491554266e-16,
+     "ref_max_abs": 0.7436638603006981
+    },
+    "read (attended role part, s_K4 sum a TP)": {
+     "max_abs_diff": 6.661338147750939e-16,
+     "max_rel_diff": 2.769651719162053e-16,
+     "ref_max_abs": 2.405117618819705
+    },
+    "read (whole)": {
+     "max_abs_diff": 6.661338147750939e-16,
+     "max_rel_diff": 2.769651719162053e-16,
+     "ref_max_abs": 2.405117618819705
+    },
+    "grad (both pathways)": {
+     "max_abs_diff": 7.28583859910259e-16,
+     "max_rel_diff": 1.8452174574277754e-14,
+     "ref_max_abs": 0.0394849862804735
+    },
+    "grad (learned parameters only)": {
+     "max_abs_diff": 7.28583859910259e-16,
+     "max_rel_diff": 1.8452174574277754e-14,
+     "ref_max_abs": 0.0394849862804735
+    },
+    "mean_nll": 2.9073740379133493,
+    "default engine read == first D columns (bitwise)": true
+   },
+   "perturbed p0 + 0.05 N(0,1) (masked)": {
+    "read (embedding part r)": {
+     "max_abs_diff": 2.220446049250313e-16,
+     "max_rel_diff": 2.985819491554266e-16,
+     "ref_max_abs": 0.7436638603006981
+    },
+    "read (attended role part, s_K4 sum a TP)": {
+     "max_abs_diff": 6.661338147750939e-16,
+     "max_rel_diff": 2.652176455982295e-16,
+     "ref_max_abs": 2.5116496802938997
+    },
+    "read (whole)": {
+     "max_abs_diff": 6.661338147750939e-16,
+     "max_rel_diff": 2.652176455982295e-16,
+     "ref_max_abs": 2.5116496802938997
+    },
+    "grad (both pathways)": {
+     "max_abs_diff": 5.273559366969494e-16,
+     "max_rel_diff": 1.9023338021685053e-14,
+     "ref_max_abs": 0.027721524797372922
+    },
+    "grad (learned parameters only)": {
+     "max_abs_diff": 5.273559366969494e-16,
+     "max_rel_diff": 1.9023338021685053e-14,
+     "ref_max_abs": 0.027721524797372922
+    },
+    "mean_nll": 2.9052310883734176,
+    "default engine read == first D columns (bitwise)": true
+   }
+  }
+ },
+ "max_abs_diff_read": 6.661338147750939e-16,
+ "max_rel_diff_read": 2.769651719162053e-16,
+ "max_abs_diff_grad": 7.28583859910259e-16,
+ "max_rel_diff_grad": 1.9023338021685053e-14,
+ "default_bit_identical": true,
+ "seconds": 42.51134204864502
+}
