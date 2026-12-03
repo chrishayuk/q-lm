@@ -107,13 +107,14 @@ embeddings only.
 | reuse of an acquired program as an operation (COMPUTE-010) | factorial 5/5 seeds; power 2/5, below its mark of 4 (budget) |
 | acquisition on fresh sealed tests (CONFIRM-009) | 8 of 10 tasks pass; list maximum and GCD fail |
 | call memory | transparent, 5 to 9 times faster; search success unchanged |
-| read-only memory for operations; content-addressed identity | built and tested, PRs #19 and #20 unmerged |
+| read-only memory for operations; content-addressed identity | built and tested, merged to qlm main (0f6f8ab) |
 | lossless merge (M1), structural dedup (M2) | shown on constructed random libraries |
 | **new task from two learners' separately acquired operations (M3)** | **shown on two tasks (5/5 and 4/5), five seeds, pilot; not sealed** |
 | second-generation reuse | one task (4/5 seeds, one call of the new operation); a second task not found, two seeds only |
 | library scaling | works to 16 only with useful operations listed first; fails from 8 when last: the step budget |
-| capability selection | not built; bottleneck measured |
+| capability selection (ADDRESS-001) | two-call chains only: pair probing 24/30 at 64 operations against 26 for the relevant-only oracle; five seeds, pilot, not sealed |
+| three-call tasks | not acquired even with only the relevant operations (five tasks, one seed) |
 | TinyStories pilot | not started |
 
-**Next:** M3 sealed and with less favourable tasks; a selection mechanism against the scaling baseline; agree one
+**Next:** M3 sealed and with less favourable tasks; selection beyond two-call chains; agree one
 `MOD` definition between the engine and the Python reference; examples that cover ties, and caps for GCD.
