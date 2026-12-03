@@ -105,29 +105,103 @@ The two halves chose the same (β, w) for almost every key: β = 0.5 with w = 0.
 6. **Where the headroom falls:** mostly on mid and rare targets (rare: −0.14) and on positions > 4, not on retrieval.
    Retrieval-eligible tokens gain −0.09 to −0.12, but they are under 5% of the loss.
 
-These numbers overlap. They are not additive, and no combination was measured.
+These numbers overlap, so they are not additive. Section 3b measures combinations directly.
+
+## 3b. Follow-up pass at 100k: lower β, 2048 centroids, combinations (`TD_EXTRA=1`; `transform-diag-100k-extra.json`)
+
+- **β grid:** with β down to 0.1, every key still chose β = 0.5, or 2 for k-means on [r; K4]. The β = 0.5 edge of the
+  first grid did not understate the headroom.
+- **Granularity keeps paying:** 2048 centroids on the full state give −0.106 [−0.117, −0.095], against −0.084 with
+  1024 and −0.040 with 256. The novel-bigram cost is unchanged (+0.049).
+- **Combinations:** P' ∝ P_FR ρ1^w1 ρ2^w2. Each ρ uses its key's β as chosen on dev half 0, and (w1, w2) is
+  cross-fitted on the halves. So there is a little leakage on half 0 through β: both halves chose the same β for these
+  keys.
+
+| combination (100k) | all [95%] | elig. | novel | rare | top 50 | 51-500 |
+|---|---|---|---|---|---|---|
+| s × rs alone | −0.090 [−0.100, −0.080] | −0.094 | +0.014 | −0.136 | | |
+| k-means-1024 full alone | −0.084 [−0.092, −0.075] | −0.113 | +0.048 | −0.143 | | |
+| s × rs + k-means-1024 full | −0.121 [−0.133, −0.109] | −0.142 | +0.043 | −0.193 | −0.108 | −0.149 |
+| **s × rs + k-means-1024 [r; K4]** | **−0.129 [−0.142, −0.115]** | −0.108 | **−0.015** | −0.187 | −0.108 | −0.180 |
+| s × rs + k-means-2048 full | −0.138 [−0.151, −0.124] | −0.148 | +0.052 | −0.216 | −0.125 | −0.169 |
+| k-means-1024 full + w | −0.104 [−0.115, −0.092] | −0.138 | +0.275 | −0.186 | −0.089 | −0.129 |
+
+- **M1 and M2 are complementary:** together they are worth 0.03-0.05 more than either alone.
+- **The best novel-bigram-safe combination** is the conjunction s × rs plus a memory keyed only on what was read
+  ([r; K4]): −0.129, with novel bigrams slightly better than FR.
+- Adding the lexical key w to the memory buys 0.020 and costs +0.275 on novel bigrams. That is memorisation, and it is
+  not recommended.
+- For scale: the transformer FFN's contribution after four-head attention at 100k is 0.222 bits (one-head: 0.50).
+  These held-out residual corrections reach about 0.13-0.14 on top of FR without fitting anything. They are
+  diagnostics on dev, not models.
 
 ## 4. M4 information probe (10k; block-only correction to the frozen FR)
 
-PENDING (running at the time of writing; filled in below when it finishes).
+**Method** (`v6/transform_m4probe.py`):
 
-## 5. Recommended stage-1 screen order (10k; protocol to be registered before any fit)
+- One block Z at a time is standardised and added as a log-linear correction to the frozen FR:
+  P' ∝ P_FR · exp(Z B).
+- B (columns × 8,526) is fitted on 60,000 random readout-split positions by L-BFGS with an L2 penalty λ ∈ {0.1, 0.03,
+  0.01, 0.003}, warm-started down the grid. Every fit converged.
+- λ is cross-fitted on the two dev halves.
 
-1. **M2, sparse role conjunctions on s × rs**, with:
-   - the permuted-within-s CC;
-   - a novel-bigram-safe variant (read-state conjunctions only).
-   It has the largest compact, non-lexical headroom (−0.076 / −0.090), it grows with scale, its CC is near zero, and
-   its novel-bigram cost is small (+0.014 at 100k). It is the most direct test of "derive new evidence from
-   combinations".
-2. **M1, the state-keyed memory**, in two key variants:
-   - the full state (the advisor's priority; the best overall);
-   - the read-only key [r; K4], which keeps generalisation and is the one to prefer if novel bigrams are protected.
-   Both use 1024 centroids, with 2048 as a dev-chosen option since granularity mattered. F3's [e; r] key is the
-   historical reference.
-3. **M3, conditional readout:** classes s × rs, not s alone (s alone has only −0.035 headroom). This overlaps M2, so
-   it runs after M2 with the parameter accounting of amendment 2.
-4. **M4:** depends on section 4. On the discrete evidence it is last.
+This is a **block-only probe**. It measures the information a block adds beyond what FR already uses, through a frozen
+readout. It is not a joint refit.
 
-Before stage 1, two cheap diagnostics are still worth running:
-- the M1 + M2 combination (does s × rs add to the memory?);
-- the same table with β down to 0.1.
+The HMM has **K = 257 states** (the "-50" in the file names is not the state count), so H1 keeps 32 of its 256 SVD
+directions.
+
+A first run with λ ∈ {1e-4, 1e-3} on 30,000 positions overfitted: both settings were worse than FR on dev. It was
+stopped after its first block, and its log is kept (`runs/explore/tdiag/m4probe-10k-run1-lam-too-small.log`).
+
+| block (10k) | columns | dev minus FR [95%] | novel bigrams | pos ≤ 4 | pos > 4 |
+|---|---|---|---|---|---|
+| M4 = h A P (the proposed forecast) | 32 | −0.0003 [−0.0018, +0.0012] | +0.035 | −0.007 | +0.003 |
+| M4-CC = h Ã P (A's rows permuted: a shuffled transition) | 32 | −0.0023 [−0.0039, −0.0007] | +0.015 | −0.002 | −0.002 |
+| wider-H1 = the 224 SVD directions P drops | 224 | −0.0101 [−0.0141, −0.0058] | +0.074 | −0.009 | −0.011 |
+| full posterior h | 257 | −0.0061 [−0.0114, −0.0005] | +0.107 | −0.010 | −0.004 |
+| full forecast h A | 257 | −0.0038 [−0.0066, −0.0009] | +0.065 | −0.006 | −0.003 |
+
+**Reading:**
+- **The forecast carries no information beyond FR that a shuffled transition matrix does not.** M4's interval
+  includes 0, and the shuffled control does slightly better.
+- What linear maps of h add at all (up to −0.010) comes from the SVD directions that P discards (wider-H1). It is
+  bought with worse novel bigrams in every case.
+- So, on this probe, M4 would be **recovery of projection loss, not grammatical anticipation**: the question the
+  advisor asked to separate.
+- The whole linear-in-h family is worth ≤ 0.01. Compare the discrete conjunction keys of section 2 (−0.08 to −0.09
+  at 10k). The headroom is in combinations, not in further linear views of the posterior.
+- **Caveat:** this was measured at 10k only, with a block-only frozen readout and a subsample. It is not run at 100k.
+
+## 5. Recommended stage-1 screen order (10k; the protocol is registered before any fit)
+
+1. **M2, sparse role conjunctions: (current HMM state s) × (top state of the attended role rs).**
+   - It has the largest compact, non-lexical headroom: −0.076 at 10k and −0.090 at 100k. It grows with scale.
+   - Its capacity control is near zero (−0.006).
+   - Its novel-bigram cost is small (+0.014).
+   - It is the most direct test of "derive new evidence from combinations".
+   - Fitted as indicator (or PPMI-SVD-projected) columns in the penalised readout, with the λ for the new rows chosen
+     on dev.
+2. **M1, state-keyed statistical memory**, run **with M2 as well as alone** (section 3b: they are complementary). Key
+   variants:
+   - (a) the full state [e; r; H1; K4], the advisor's priority. It is the best overall but has a novel-bigram cost.
+   - (b) the read-only key [r; K4]. It is novel-bigram-safe, and the best combination with M2 (−0.129 at 100k).
+   - Centroids: 1024 and 2048, chosen on dev (2048 was better: −0.106 vs −0.084).
+   - F3's [e; r] key is the historical reference.
+3. **M3, conditional readout on s × rs classes** (not s alone: −0.035). It overlaps M2, so it runs after it, with
+   amendment 2's parameter, storage and effective-capacity accounting.
+4. **M4: dropped from the screen.** On the probe, its information is no more than a shuffled-transition control's,
+   and the small linear-in-h gain is projection recovery. If anything is kept, a wider H1 (more SVD directions) is the
+   cheaper test, but the probe puts its ceiling near 0.01 with a novel-bigram cost, so it is not recommended either.
+
+**Generalisation guard for every screen:** the lexical key (current word identity) and any key containing e cost
+novel bigrams; up to +0.33 at 100k. Each screen reports novel bigrams as a gate, as the design requires. Where a
+lexical and a read-only variant are close overall, the read-only variant is preferred.
+
+**What stage 1 still needs before it runs:**
+- the registered protocol, with the generation acceptance criteria (amendment 7);
+- the blinded-samples procedure (amendment 8);
+- the cost accounting (amendment 9).
+
+Each 10k screen is a penalised readout refit with added columns, roughly 0.5-1 h on 4-6 cores. No 100k work without
+approval.

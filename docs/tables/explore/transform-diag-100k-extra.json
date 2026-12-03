@@ -1,0 +1,412 @@
+{
+ "note": "EXPLORATORY (2026-12-03): QLM-TRANSFORM-001 stage 0 diagnostics (docs/qlm-transform-001-design.md). No model is fitted.",
+ "cell": "100k",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 199474,
+    "pairs": 1281175,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 7.374201810674636e-15,
+    "seconds": 16.54490089416504
+   },
+   "ro": {
+    "states_max_abs_diff": 2.7755575615628914e-16,
+    "positions": 396605,
+    "pairs": 2517565,
+    "seconds": 1.9772329330444336
+   },
+   "fit": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.8183504546334802e-15,
+    "seconds": 1.2043821811676025
+   },
+   "sel": {
+    "states_max_abs_diff": 1.6653345369377348e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.11339211463928223
+   }
+  }
+ },
+ "FR": {
+  "p_sha256": "5f96f98468d83545c8cbb6f726f729d9b4fca6873c7d139f1d106795f56d2106",
+  "W_sha256": "039a57d70be5d2fe7337cb55a9b7e99be2833b58f4f987ab15371e98f59625b5",
+  "dev_bits": 4.456763964983261,
+  "dev_bits_recorded": 4.4567639649832556
+ },
+ "populations": {
+  "all": {
+   "tokens": 14199,
+   "share": 1.0,
+   "FR_bits": 4.456763964983261,
+   "share_of_FR_loss": 1.0
+  },
+  "retrieval-eligible": {
+   "tokens": 879,
+   "share": 0.06190576801183182,
+   "FR_bits": 3.330014106865128,
+   "share_of_FR_loss": 0.04625487963809952
+  },
+  "not eligible": {
+   "tokens": 13320,
+   "share": 0.9380942319881682,
+   "FR_bits": 4.531119304719435,
+   "share_of_FR_loss": 0.9537451203619005
+  },
+  "novel bigram": {
+   "tokens": 1195,
+   "share": 0.08416085639833791,
+   "FR_bits": 10.25079350454477,
+   "share_of_FR_loss": 0.1935744335763242
+  },
+  "freq top50": {
+   "tokens": 7545,
+   "share": 0.53137544897528,
+   "FR_bits": 2.7001403511023243,
+   "share_of_FR_loss": 0.3219349964764527
+  },
+  "freq 51-500": {
+   "tokens": 4054,
+   "share": 0.2855130643003028,
+   "FR_bits": 6.128205860776989,
+   "share_of_FR_loss": 0.39259041935376193
+  },
+  "freq rarer (seen)": {
+   "tokens": 1522,
+   "share": 0.10719064722867808,
+   "FR_bits": 10.908649179551945,
+   "share_of_FR_loss": 0.26236641095063085
+  },
+  "freq unseen": {
+   "tokens": 78,
+   "share": 0.005493344601732516,
+   "FR_bits": 18.214883931172007,
+   "share_of_FR_loss": 0.02245140983472835
+  },
+  "END": {
+   "tokens": 1000,
+   "share": 0.07042749489400663,
+   "FR_bits": 0.04156103223090274,
+   "share_of_FR_loss": 0.0006567633844262921
+  },
+  "pos <= 4": {
+   "tokens": 4991,
+   "share": 0.35150362701598703,
+   "FR_bits": 4.625482630074359,
+   "share_of_FR_loss": 0.36481041714236057
+  },
+  "pos > 4": {
+   "tokens": 9208,
+   "share": 0.648496372984013,
+   "FR_bits": 4.3653136112180935,
+   "share_of_FR_loss": 0.6351895828576396
+  }
+ },
+ "grid": {
+  "beta": [
+   0.1,
+   0.25,
+   0.5,
+   2.0,
+   8.0
+  ],
+  "w": [
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "folds": "dev stories by parity of story id; choose on one, score the other"
+ },
+ "keys": {
+  "w": {
+   "group": "attention-free",
+   "distinct_keys_in_dev": 1154,
+   "readout-split positions covered": 0.8944667868534184,
+   "median train count of dev key": 1799.0,
+   "chosen on half 0": [
+    0.5,
+    0.75
+   ],
+   "chosen on half 1": [
+    0.5,
+    0.75
+   ],
+   "cross-fitted dev bits": 4.409029818327998,
+   "minus FR [95% story bootstrap]": [
+    -0.04773414665526401,
+    -0.054319691234925804,
+    -0.041290303184788886
+   ],
+   "by population (minus FR)": {
+    "all": -0.04773414665526401,
+    "retrieval-eligible": -0.057759503388416324,
+    "not eligible": -0.04707256342940508,
+    "novel bigram": 0.33004083541223367,
+    "freq top50": -0.03589186531489606,
+    "freq 51-500": -0.06922841538287268,
+    "freq rarer (seen)": -0.0865600830590638,
+    "freq unseen": 0.07881331634233359,
+    "END": -0.0007240208538439022,
+    "pos <= 4": -0.040868187504876995,
+    "pos > 4": -0.05145569336677374
+   }
+  },
+  "s x rs": {
+   "group": "after attention",
+   "distinct_keys_in_dev": 3448,
+   "readout-split positions covered": 0.8052924194097402,
+   "median train count of dev key": 305.0,
+   "chosen on half 0": [
+    0.5,
+    0.75
+   ],
+   "chosen on half 1": [
+    0.5,
+    0.75
+   ],
+   "cross-fitted dev bits": 4.366734153946946,
+   "minus FR [95% story bootstrap]": [
+    -0.09002981103631538,
+    -0.09960308532778031,
+    -0.08028512780581827
+   ],
+   "by population (minus FR)": {
+    "all": -0.09002981103631538,
+    "retrieval-eligible": -0.09422747262757411,
+    "not eligible": -0.0897528031880634,
+    "novel bigram": 0.013543435898063366,
+    "freq top50": -0.07877600932734678,
+    "freq 51-500": -0.11766608553042036,
+    "freq rarer (seen)": -0.13577037038311435,
+    "freq unseen": 0.022420440029780327,
+    "END": -0.0020562763887093266,
+    "pos <= 4": -0.06910255880534252,
+    "pos > 4": -0.10137298174491502
+   }
+  },
+  "km1024-full": {
+   "group": "after attention",
+   "distinct_keys_in_dev": 935,
+   "readout-split positions covered": 0.984105091968079,
+   "median train count of dev key": 541.0,
+   "chosen on half 0": [
+    0.5,
+    0.75
+   ],
+   "chosen on half 1": [
+    0.5,
+    0.75
+   ],
+   "cross-fitted dev bits": 4.37309838766297,
+   "minus FR [95% story bootstrap]": [
+    -0.08366557732029091,
+    -0.09218612682837589,
+    -0.07523566483086241
+   ],
+   "by population (minus FR)": {
+    "all": -0.08366557732029091,
+    "retrieval-eligible": -0.11284818207021616,
+    "not eligible": -0.08173978831314493,
+    "novel bigram": 0.04844270353945016,
+    "freq top50": -0.07710847464993202,
+    "freq 51-500": -0.09568653491800598,
+    "freq rarer (seen)": -0.14255071790068718,
+    "freq unseen": 0.017112543381140714,
+    "END": -0.002643464318360343,
+    "pos <= 4": -0.07406988013292337,
+    "pos > 4": -0.08886672031140205
+   }
+  },
+  "km1024-rK4": {
+   "group": "after attention",
+   "distinct_keys_in_dev": 888,
+   "readout-split positions covered": 0.9725595996016188,
+   "median train count of dev key": 612.0,
+   "chosen on half 0": [
+    2.0,
+    1.0
+   ],
+   "chosen on half 1": [
+    2.0,
+    1.0
+   ],
+   "cross-fitted dev bits": 4.382901987599576,
+   "minus FR [95% story bootstrap]": [
+    -0.0738619773836859,
+    -0.08197657184165454,
+    -0.06569585046066688
+   ],
+   "by population (minus FR)": {
+    "all": -0.0738619773836859,
+    "retrieval-eligible": -0.044298095491951524,
+    "not eligible": -0.07581292724726206,
+    "novel bigram": -0.055365560103834865,
+    "freq top50": -0.062202846107407304,
+    "freq 51-500": -0.10652477676881017,
+    "freq rarer (seen)": -0.09640229034720395,
+    "freq unseen": 0.04080534923622365,
+    "END": -0.004052829301792332,
+    "pos <= 4": -0.06175722449150423,
+    "pos > 4": -0.08042310050324264
+   }
+  },
+  "km2048-full": {
+   "group": "after attention",
+   "distinct_keys_in_dev": 1645,
+   "readout-split positions covered": 0.9506183734446111,
+   "median train count of dev key": 313.0,
+   "chosen on half 0": [
+    0.5,
+    1.0
+   ],
+   "chosen on half 1": [
+    0.5,
+    0.75
+   ],
+   "cross-fitted dev bits": 4.350520749991675,
+   "minus FR [95% story bootstrap]": [
+    -0.10624321499158586,
+    -0.11740806441968712,
+    -0.09479383225669183
+   ],
+   "by population (minus FR)": {
+    "all": -0.10624321499158586,
+    "retrieval-eligible": -0.11470108540096624,
+    "not eligible": -0.10568507174159744,
+    "novel bigram": 0.048514990983071105,
+    "freq top50": -0.09865815864454235,
+    "freq 51-500": -0.12506158874098022,
+    "freq rarer (seen)": -0.1697059556112583,
+    "freq unseen": 0.03932521909760045,
+    "END": -0.0019468245857992808,
+    "pos <= 4": -0.09212361379700507,
+    "pos > 4": -0.11389644365819672
+   }
+  }
+ },
+ "combinations": {
+  "s x rs + km1024-full": {
+   "chosen (w1, w2) on half 0": [
+    0.75,
+    0.5
+   ],
+   "chosen (w1, w2) on half 1": [
+    0.5,
+    0.5
+   ],
+   "minus FR [95% story bootstrap]": [
+    -0.120798803682017,
+    -0.13292396347724417,
+    -0.1087669249916577
+   ],
+   "by population (minus FR)": {
+    "all": -0.120798803682017,
+    "retrieval-eligible": -0.14216586982034532,
+    "not eligible": -0.11938876981297866,
+    "novel bigram": 0.04336295237946562,
+    "freq top50": -0.10829418097083571,
+    "freq 51-500": -0.14905373964736493,
+    "freq rarer (seen)": -0.1928832767400463,
+    "freq unseen": 0.04225739597321359,
+    "END": -0.003606487213146433,
+    "pos <= 4": -0.09436666747983535,
+    "pos > 4": -0.13512577933200487
+   }
+  },
+  "s x rs + km1024-rK4": {
+   "chosen (w1, w2) on half 0": [
+    0.75,
+    0.75
+   ],
+   "chosen (w1, w2) on half 1": [
+    0.75,
+    1.0
+   ],
+   "minus FR [95% story bootstrap]": [
+    -0.1286979222263671,
+    -0.14174969233602996,
+    -0.11530311800436799
+   ],
+   "by population (minus FR)": {
+    "all": -0.1286979222263671,
+    "retrieval-eligible": -0.10802452131457274,
+    "not eligible": -0.1300621804396905,
+    "novel bigram": -0.015234164827973384,
+    "freq top50": -0.10794763305738232,
+    "freq 51-500": -0.18020860898438118,
+    "freq rarer (seen)": -0.1867848029841105,
+    "freq unseen": 0.08788608219153382,
+    "END": -0.0049198497206794185,
+    "pos <= 4": -0.09966710260954785,
+    "pos > 4": -0.14443345879321606
+   }
+  },
+  "km1024-full + w": {
+   "chosen (w1, w2) on half 0": [
+    0.75,
+    0.5
+   ],
+   "chosen (w1, w2) on half 1": [
+    0.75,
+    0.5
+   ],
+   "minus FR [95% story bootstrap]": [
+    -0.103622863661943,
+    -0.11500003556171975,
+    -0.09230644442012043
+   ],
+   "by population (minus FR)": {
+    "all": -0.103622863661943,
+    "retrieval-eligible": -0.1379014080146401,
+    "not eligible": -0.1013607885503799,
+    "novel bigram": 0.2746365341628667,
+    "freq top50": -0.08859588254050285,
+    "freq 51-500": -0.12895326266284804,
+    "freq rarer (seen)": -0.18612506435981052,
+    "freq unseen": 0.08003616441709922,
+    "END": -0.003069053401550974,
+    "pos <= 4": -0.08935099738134442,
+    "pos > 4": -0.11135862437072534
+   }
+  },
+  "s x rs + km2048-full": {
+   "chosen (w1, w2) on half 0": [
+    0.5,
+    0.75
+   ],
+   "chosen (w1, w2) on half 1": [
+    0.5,
+    0.75
+   ],
+   "minus FR [95% story bootstrap]": [
+    -0.1375158905905664,
+    -0.15100639012445613,
+    -0.12385880911536395
+   ],
+   "by population (minus FR)": {
+    "all": -0.1375158905905664,
+    "retrieval-eligible": -0.1476590360102752,
+    "not eligible": -0.13684653437255412,
+    "novel bigram": 0.05223180520746318,
+    "freq top50": -0.12460256505303664,
+    "freq 51-500": -0.16898029693507396,
+    "freq rarer (seen)": -0.21642270513588938,
+    "freq unseen": 0.06459612262736143,
+    "END": -0.003058793743611675,
+    "pos <= 4": -0.10615553297957439,
+    "pos > 4": -0.15451410353979114
+   }
+  }
+ },
+ "seconds": 382.32908391952515
+}

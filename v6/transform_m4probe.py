@@ -8,8 +8,8 @@ adding, to the FROZEN FR predictor, one block at a time:
   M4        (h A P), 32 columns
   M4-CC     (h A~ P) with A~ = A with its rows permuted (a shuffled transition matrix; causal), 32 columns
   wider-H1  h U[:, 32:] S[32:]: the SVD components P drops (the rest of the rank), same construction as P
-  full-h    h itself, K = 50 columns (the information reference: everything a linear map of h can carry)
-  full-hA   h A, 50 columns
+  full-h    h itself, K = 257 columns (the information reference: everything a linear map of h can carry)
+  full-hA   h A, 257 columns
 Each block Z is standardised on the readout split and enters as a log-linear correction to FR's logits:
   P'(y | i) ∝ P_FR(y | i) exp(Z_i B_y),   B (k x V) fitted by L-BFGS on a 60,000-position random subsample of the readout
   split (rng 0), mean NLL + lam ||B||^2, lam in {1e-1, 3e-2, 1e-2, 3e-3}

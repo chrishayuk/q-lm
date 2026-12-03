@@ -1,0 +1,189 @@
+{
+ "note": "EXPLORATORY (2026-12-03): QLM-TRANSFORM-001 stage 0, the M4 information probe (docs/qlm-transform-001-design.md,",
+ "cell": "10k",
+ "FR_dev_bits": 4.993885523180822,
+ "subsample": 60000,
+ "blocks": {
+  "M4 (h A P)": {
+   "columns": 32,
+   "fits": {
+    "0.1": {
+     "iterations": 7,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.9935672592458795
+    },
+    "0.03": {
+     "iterations": 10,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.9952904012127455
+    },
+    "0.01": {
+     "iterations": 14,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.997364514569076
+    },
+    "0.003": {
+     "iterations": 28,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.999649204293008
+    }
+   },
+   "minus FR [95% story bootstrap]": [
+    -0.00031826393494311636,
+    -0.0017571997197215665,
+    0.0011630406009856971
+   ],
+   "by population (minus FR)": {
+    "all": -0.00031826393494311636,
+    "novel bigram": 0.03491146991606339,
+    "pos <= 4": -0.006564983083941317,
+    "pos > 4": 0.003067636941756494
+   }
+  },
+  "M4-CC (h A~ P, rows of A permuted)": {
+   "columns": 32,
+   "fits": {
+    "0.1": {
+     "iterations": 6,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.99292642812012
+    },
+    "0.03": {
+     "iterations": 9,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.992136364662918
+    },
+    "0.01": {
+     "iterations": 12,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.991626263969051
+    },
+    "0.003": {
+     "iterations": 20,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.992529637185058
+    }
+   },
+   "minus FR [95% story bootstrap]": [
+    -0.0022592592117710118,
+    -0.003892067082029057,
+    -0.0006764337755752629
+   ],
+   "by population (minus FR)": {
+    "all": -0.0022592592117710118,
+    "novel bigram": 0.014747661938757773,
+    "pos <= 4": -0.001932039141633766,
+    "pos > 4": -0.002436621871420773
+   }
+  },
+  "wider-H1 (h U[:, 32:256] S)": {
+   "columns": 224,
+   "fits": {
+    "0.1": {
+     "iterations": 8,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.986855586815712
+    },
+    "0.03": {
+     "iterations": 12,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.982885697234364
+    },
+    "0.01": {
+     "iterations": 20,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.982633952500837
+    },
+    "0.003": {
+     "iterations": 34,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.99373303222422
+    }
+   },
+   "minus FR [95% story bootstrap]": [
+    -0.010054770066051658,
+    -0.01407347497254796,
+    -0.005803534010720787
+   ],
+   "by population (minus FR)": {
+    "all": -0.010054770066051658,
+    "novel bigram": 0.0737557192585752,
+    "pos <= 4": -0.008498862195572538,
+    "pos > 4": -0.010898116740851971
+   }
+  },
+  "full-h (K)": {
+   "columns": 257,
+   "fits": {
+    "0.1": {
+     "iterations": 5,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.987790322682447
+    },
+    "0.03": {
+     "iterations": 9,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.98526567006746
+    },
+    "0.01": {
+     "iterations": 16,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.987312096239293
+    },
+    "0.003": {
+     "iterations": 27,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 5.0039937346608125
+    }
+   },
+   "minus FR [95% story bootstrap]": [
+    -0.006090818477013613,
+    -0.011396394922195527,
+    -0.0005230760665333363
+   ],
+   "by population (minus FR)": {
+    "all": -0.006090818477013613,
+    "novel bigram": 0.10721656892282219,
+    "pos <= 4": -0.009743210479017465,
+    "pos > 4": -0.004111117295215044
+   }
+  },
+  "full-hA (K)": {
+   "columns": 257,
+   "fits": {
+    "0.1": {
+     "iterations": 9,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.989427119608671
+    },
+    "0.03": {
+     "iterations": 14,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.988864039359394
+    },
+    "0.01": {
+     "iterations": 26,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 4.992046724206868
+    },
+    "0.003": {
+     "iterations": 42,
+     "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+     "dev_bits": 5.00798023523952
+    }
+   },
+   "minus FR [95% story bootstrap]": [
+    -0.003827612672185001,
+    -0.006632091426070243,
+    -0.000920768376633554
+   ],
+   "by population (minus FR)": {
+    "all": -0.003827612672185001,
+    "novel bigram": 0.06503234100028588,
+    "pos <= 4": -0.006330260015201613,
+    "pos > 4": -0.0024711060595659835
+   }
+  }
+ },
+ "seconds": 1238.7005460262299
+}
