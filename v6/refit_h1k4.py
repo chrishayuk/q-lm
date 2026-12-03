@@ -24,8 +24,8 @@ logits, G3 = G6["logits"], G6["G3"]
 e, END, V1, is_stop, PMI, PMI2, CLS, np_pairs, vocab = (G3[k] for k in ("e", "END", "V1", "is_stop", "PMI", "PMI2", "CLS", "np_pairs", "vocab"))
 PAD3, NS, CAP, NSAMP = G3["PAD3"], G3["NS"], G3["CAP"], G3["NSAMP"]
 T0 = time.time()
-RO_SFX = ("" if G6["NRO"] == 15000 else f"-ro{G6['NRO'] // 1000}k") + ("-dev256" if os.environ.get("REFIT_DEV_CHUNKS") == "256" else "")  # (2026-12-03) GENMODEL_RO=30000: the 30k-readout fit
-MODEL_TAG = "H1@3+K4@3" if G6["NRO"] == 15000 else f"ro{G6['NRO'] // 1000}k-H1@3+K4@3"
+RO_SFX = ("" if G6["NRO"] == 15000 else f"-ro{G6['NRO'] // 1000}k") + (f"-coop{G6['COOP']}" if G6["COOP"] else "") + ("-dev256" if os.environ.get("REFIT_DEV_CHUNKS") == "256" else "")  # (2026-12-03) GENMODEL_RO=30000: the 30k-readout fit
+MODEL_TAG = ("H1@3+K4@3" if G6["NRO"] == 15000 else f"ro{G6['NRO'] // 1000}k-H1@3+K4@3") + (f"-coop{G6['COOP']}" if G6["COOP"] else "")  # (2026-12-03) GENMODEL_COOP
 
 
 def chunks_of(split):

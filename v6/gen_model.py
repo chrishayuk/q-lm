@@ -6,7 +6,10 @@ readout split's constants (15k sentences). Parity: the numpy model's select bits
 select bits (docs/tables/explore/ctx100k-H1K4.json) to 1e-6, else the script stops.
 Arms (suffix @<model>): none, cache, signed. The memory betas are H1@10's dev fits (bind-night-100k.json),
 TRANSFERRED, not refitted for this model.
-Usage: [GENMODEL_RO=30000] python3 v6/gen_model.py H1@3+K4@3 [arms...] (GENMODEL_RO: the 30k-readout fit, its own constants). Output: docs/stories/gen-bind/<arm>@<model>.jsonl.
+GENMODEL_COOP=FR (with GENMODEL_RO=30000; 2026-12-03): COOP-ATTN-001's FR (runs/explore/coop100k-FR-{p,W}.npy) -- the
+features use FR's attention, the role normalisers stay at the base BCh attention's constants (as v6/coop_attn.py froze
+them), and parity is against coop-attn-100k.json's FR select bits.
+Usage: [GENMODEL_RO=30000 [GENMODEL_COOP=FR]] python3 v6/gen_model.py H1@3+K4@3 [arms...] (GENMODEL_RO: the 30k-readout fit, its own constants). Output: docs/stories/gen-bind/<arm>@<model>.jsonl.
 Prototype status: experiment harness; generation with the H1+K4 readout (prototype features of v6/ctx10k.py: H1 ->
 qlm-block::role; K4 not ported)."""
 import json, os, sys, time
@@ -33,12 +36,15 @@ P = U_[:, :32] * S_[:32]
 p = np.load("runs/day100k/BCh-p.npy")
 NRO = int(os.environ.get("GENMODEL_RO", "15000"))  # (2026-12-03) readout exposure of the fit: 15000, or 30000 (CTXRO)
 RO_TAG = "" if NRO == 15000 else f"ro{NRO}-"
-W = np.load(f"runs/explore/ctx100k-{RO_TAG}{ARM_MODEL}-W.npy")
+COOP = os.environ.get("GENMODEL_COOP", "")
+assert not COOP or NRO == 30000, "COOP-ATTN-001's arms are on the 30k readout"
+W = np.load(f"runs/explore/coop100k-{COOP}-W.npy" if COOP else f"runs/explore/ctx100k-{RO_TAG}{ARM_MODEL}-W.npy")
+pa = np.load(f"runs/explore/coop100k-{COOP}-p.npy") if COOP else p  # the model's attention (p: the normalisers' base)
 blocks = [b.split("@")[0] for b in ARM_MODEL.split("+")]
 RO = e.train[:NRO]
 
 
-def comp(seqs, d_, avg_after=None):
+def comp(seqs, d_, avg_after=None, pp=None):
     post_l, cur_role = [], []
     for s in seqs:
         post = np.asarray(H.forward(s)[0])
@@ -53,7 +59,7 @@ def comp(seqs, d_, avg_after=None):
         for t in range(len(s)):
             keys.extend(range(off, off + max(t - 1, 0)))
         off += len(s)
-    al, r = np_attend(d_, *np_split(p))
+    al, r = np_attend(d_, *np_split(p if pp is None else pp))
     keys = np.asarray(keys, dtype=np.int64)
     rr = np.stack([np.bincount(d_["pos"], al * post_f[keys, c], minlength=d_["n"]) for c in range(K)], 1) if len(al) else np.zeros((d_["n"], K))
     return np.hstack([EMB[d_["cur"]], r]), np.asarray(cur_role), rr
@@ -79,10 +85,10 @@ print(f"normalisation from {NRO} readout sentences in {time.time() - T0:.0f}s", 
 
 
 def feats(seqs, d_):
-    xb, cr, _ = comp(seqs, d_)
+    xb, cr, _ = comp(seqs, d_, pp=pa)
     parts = [xb]
     for b in blocks:
-        raw = cr @ P if b == "H1" else comp(seqs, d_, avg_after)[2] @ P
+        raw = cr @ P if b == "H1" else comp(seqs, d_, avg_after, pa)[2] @ P
         parts.append((raw - NORM[b][0]) * NORM[b][1])
     return np.hstack(parts + [np.ones((d_["n"], 1))])
 
@@ -97,7 +103,7 @@ Z = logits(e.sel, ds)
 Z -= Z.max(1, keepdims=True)
 lp = Z[np.arange(ds["n"]), ds["y"]] - np.log(np.exp(Z).sum(1))
 sel_bits = float(-lp.mean() / np.log(2))
-rec = json.load(open(f"docs/tables/explore/ctx100k-H1K4-ro{NRO // 1000}k.json" if NRO != 15000 else "docs/tables/explore/ctx100k-H1K4.json" if "K4" in ARM_MODEL
+rec = json.load(open("docs/tables/explore/coop-attn-100k.json"))["arms"][COOP]["select_bits"] if COOP else json.load(open(f"docs/tables/explore/ctx100k-H1K4-ro{NRO // 1000}k.json" if NRO != 15000 else "docs/tables/explore/ctx100k-H1K4.json" if "K4" in ARM_MODEL
                     else f"docs/tables/explore/ctx100k-{ARM_MODEL}.json"))["arms"][ARM_MODEL]["select"]
 print(f"parity: numpy select bits {sel_bits:.9f}, recorded {rec:.9f}, diff {abs(sel_bits - rec):.2e}", flush=True)
 assert abs(sel_bits - rec) < 1e-6, "feature rebuild does not reproduce the fit"

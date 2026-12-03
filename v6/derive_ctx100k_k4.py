@@ -17,7 +17,12 @@ feature parity (both blocks) against the numpy features, exact prefix invariance
 DERIVE_RO=30000 builds the converged 30k-readout fit as ckpt/ctx100k-ro30000-H1@3+K4@3 (its own readout-split constants).
 Further checks (added 2026-12-03): CLI score fast and --session against numpy; route interventions against a numpy
 recomputation of both read pathways; corrupted copies refused.
-Usage: [DERIVE_RO=30000] QLM_ENGINE=<engine checkout with config.roles> [QLM_REPR=<its pyrepr build>] python3 v6/derive_ctx100k_k4.py
+DERIVE_COOP=FR (with DERIVE_RO=30000; 2026-12-03) builds COOP-ATTN-001's FR (runs/explore/coop100k-FR-{p,W}.npy: the
+cooperative attention step + readout refit) as ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR: the attention arrays m, bb, qb
+are FR's; the role normalisers (mu, scl) stay at the BASE attention's readout-split constants, as v6/coop_attn.py froze
+them; the reference per-token select bits are recomputed in numpy (FR's attention, FR's readout) and must equal
+coop-attn-100k.json's FR select mean.
+Usage: [DERIVE_RO=30000 [DERIVE_COOP=FR]] QLM_ENGINE=<engine checkout with config.roles> [QLM_REPR=<its pyrepr build>] python3 v6/derive_ctx100k_k4.py
 Prototype status: experiment harness; native checkpoint and parity of qlm-block::role (occurrence + attended blocks)
 with v6/ctx10k.py arm K4 and v6/gen_model.py; uses qlm-block::fit::attention, qlm-block::model, qlm-block::role."""
 import json, math, os, sys, time
@@ -28,6 +33,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ARM = "H1@3+K4@3"
 NRO = int(os.environ.get("DERIVE_RO", "15000"))  # (2026-12-03) 30000: the converged 30k-readout fit (ctx10k CTXRO=30000)
 RTAG = "" if NRO == 15000 else f"ro{NRO}-"
+COOP = os.environ.get("DERIVE_COOP", "")
+assert not COOP or NRO == 30000, "COOP-ATTN-001's arms are on the 30k readout"
+CTAG = f"-coop{COOP}" if COOP else ""
+W_PATH = f"runs/explore/coop100k-{COOP}-W.npy" if COOP else f"runs/explore/ctx100k-{RTAG}{ARM}-W.npy"
 sys.argv = ["lcurve.py", "--tag", f"derive-ctx100k-k4{RTAG and '-' + RTAG[:-1]}", "--d", "64", "--rep", "100000", "--att", "15000", "--ro", str(NRO), "--deadline", "2099-01-01T00:00:00Z", "--arms", "U"]
 G = {"__file__": os.path.join(HERE, "lcurve.py"), "__name__": "lcurve_defs"}
 exec(compile(open(os.path.join(HERE, "lcurve.py")).read().split("\nst = json.load(open(STATE))")[0], os.path.join(HERE, "lcurve.py"), "exec"), G)
@@ -55,10 +64,11 @@ L = np.log(np.maximum(H.A @ H.E, 1e-300))
 L -= L.mean(0, keepdims=True)
 U_, S_, _ = np.linalg.svd(L, full_matrices=False)
 P = U_[:, :32] * S_[:32]
-p = np.load("runs/day100k/BCh-p.npy")
+p = np.load("runs/day100k/BCh-p.npy")  # the base attention: the role normalisers' constants
+pa = np.load(f"runs/explore/coop100k-{COOP}-p.npy") if COOP else p  # the attention of the model being derived
 
 
-def comp(seqs, d_, avg_after=None):
+def comp(seqs, d_, avg_after=None, pp=None):
     """v6/ctx10k.py comp: the current word's occurrence role, and the read role (avg_after given: K4's u)."""
     post_l, cur_role = [], []
     for s in seqs:
@@ -74,7 +84,7 @@ def comp(seqs, d_, avg_after=None):
         for t in range(len(s)):
             keys.extend(range(off, off + max(t - 1, 0)))  # the positions j < t - 1 of the sentence
         off += len(s)
-    al, _ = attend_np(d_, *split(p))
+    al, _ = attend_np(d_, *split(p if pp is None else pp))
     keys = np.asarray(keys, dtype=np.int64)
     assert len(keys) == len(al) == len(d_["pos"]), "one attention weight per (position, key) pair"
     rr = np.stack([np.bincount(d_["pos"], al * post_f[keys, c], minlength=d_["n"]) for c in range(K)], 1) if len(al) else np.zeros((d_["n"], K))
@@ -103,18 +113,21 @@ def norm(Z):
 
 NORM = {"H1": norm(cr_ro @ P), "K4": norm(k4_ro @ P)}
 cr_sel, _ = comp(e.sel, DATA["sel"])
-_, k4_sel = comp(e.sel, DATA["sel"], avg_after)
+_, k4_sel = comp(e.sel, DATA["sel"], avg_after, pa)
 FEAT_SEL = np.hstack([(U @ P - NORM[b][0]) * NORM[b][1] for b, U in (("H1", cr_sel), ("K4", k4_sel))])
 e.log(f"[derive-ctx100k-k4] features in {time.time() - t0:.0f}s; K {K}; base_rms {base_rms:.6f}; scl H1 {NORM['H1'][1]:.6f}, K4 {NORM['K4'][1]:.6f}")
 
 
 def derive(W):
-    out = f"ckpt/ctx100k-{RTAG}{ARM}"
+    out = f"ckpt/ctx100k-{RTAG}{ARM}{CTAG}"
     if os.path.exists(out):
         return out
     man, arrays, vocab = ckpt.load(K0)
     assert W.shape == (arrays["w"].shape[0] + 64, V + 1), W.shape
     hmm_rec = {"hmm": ckpt.recorded("data/ts/hmm-100000-50.npz"), "hmm_sha256": native._sha("data/ts/hmm-100000-50.npz")}
+    if COOP:
+        M_, bb_, qb_ = split(pa)
+        arrays = dict(arrays, m=np.ascontiguousarray(M_), bb=np.ascontiguousarray(bb_), qb=np.ascontiguousarray(qb_))
     arrays = dict(arrays, w=W,
                   h1_pi=H.pi, h1_a=H.A, h1_e=H.E, h1_p=P, h1_mu=NORM["H1"][0], h1_scl=np.array([NORM["H1"][1]]),
                   k4_table=avg_after, k4_p=P, k4_mu=NORM["K4"][0], k4_scl=np.array([NORM["K4"][1]]))
@@ -123,13 +136,22 @@ def derive(W):
                   table=f"mean HMM forward posterior after each token over the first {NRO} training sentences (avg_after)", **hmm_rec)]
     config = dict(man["config"], roles=roles)
     prov = {"producer": "v6/derive_ctx100k_k4.py", "derived_from": man["checkpoint_id"], "note": f"EXPLORATORY 2026-12-03: ctx10k arm {ARM} "
-            f"(occurrence + attended role blocks; readout runs/explore/ctx100k-{RTAG}{ARM}-W.npy)", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
+            f"(occurrence + attended role blocks; readout {W_PATH}" + (f"; attention runs/explore/coop100k-{COOP}-p.npy (COOP-ATTN-001), role constants at BCh" if COOP else "") + ")", "research_revision": ckpt.research_revision(os.path.join(HERE, ".."))}
     ckpt.save(out, arrays, vocab, config, man["data"], prov)
     return out
 
 
-out = derive(np.load(f"runs/explore/ctx100k-{RTAG}{ARM}-W.npy"))
-tok = np.load(f"runs/explore/ctx100k-{RTAG}{ARM}.tok.npy")
+out = derive(np.load(W_PATH))
+if COOP:  # the reference: numpy state [e; r; H1; K4] at FR's attention through FR's readout
+    Wr = np.load(W_PATH)
+    Xn = np.hstack([G["EMB"][DATA["sel"]["cur"]], attend_np(DATA["sel"], *split(pa))[1], FEAT_SEL])
+    Z = Xn @ Wr[:-1] + Wr[-1]
+    Z -= Z.max(1, keepdims=True)
+    tok = -(Z[np.arange(len(Z)), DATA["sel"]["y"]] - np.log(np.exp(Z).sum(1))) / math.log(2)
+    rec_sel = json.load(open("docs/tables/explore/coop-attn-100k.json"))["arms"][COOP]["select_bits"]
+    assert abs(float(tok.mean()) - rec_sel) < 1e-9, (float(tok.mean()), rec_sel)
+else:
+    tok = np.load(f"runs/explore/ctx100k-{RTAG}{ARM}.tok.npy")
 mc = qlm.BlockModel(out)
 got = np.concatenate([mc.run(s)["logp"] for s in e.sel]) / -math.log(2)
 rec = {"path": out, "roles": ["occurrence (h1)", "attended (k4)"], "format": "config.roles", "select_numpy": float(tok.mean()),
@@ -177,7 +199,7 @@ assert rec["cli_session_vs_fast_max_abs_diff"] == 0.0 and max(v["max_abs_diff_vs
 assert all(v.startswith("refused") for v in rec["validation_refusals"].values()), rec["validation_refusals"]
 # interventions: a route intervention (new weights over earlier words) recomputed by the engine's intervention path
 # must equal an independent numpy recomputation of both read pathways (r and the attended K4) through the readout
-EMB_, Wd = G["EMB"], np.load(f"runs/explore/ctx100k-{RTAG}{ARM}-W.npy")
+EMB_, Wd = G["EMB"], np.load(W_PATH)
 rs, worst, n_iv = np.random.default_rng(11), 0.0, 0
 for si in rs.choice(len(e.sel), 60, replace=False):
     s = list(e.sel[si])
@@ -197,6 +219,8 @@ for si in rs.choice(len(e.sel), 60, replace=False):
     n_iv += 1
 rec["route_intervention_vs_numpy"] = {"interventions": n_iv, "max_abs_diff_nats": worst}
 assert n_iv > 0 and worst < 1e-9, rec["route_intervention_vs_numpy"]
-res.setdefault("checkpoints", {})[RTAG + ARM] = rec
+res.setdefault("checkpoints", {})[RTAG + ARM + CTAG] = rec
 save()
-print(RTAG + ARM, json.dumps(rec), flush=True)
+if COOP:
+    np.save(f"runs/explore/ctx100k-{RTAG}{ARM}{CTAG}.tok.npy", tok)
+print(RTAG + ARM + CTAG, json.dumps(rec), flush=True)

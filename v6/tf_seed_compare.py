@@ -39,7 +39,9 @@ QLM = {1000: {"BC coop (block-penalised, cooperative)": "coop-3e-05", "BC coop t
        # daytime 2026-12-01 (v6/day100k.py, m15 cell; paths relative to runs/) and the historical early-stopped arms
        100000: {"U refit3 (historical, early-stopped)": "../attnscale/100k/U-refit3", "BC (historical, early-stopped)": "../attnscale/100k/BC-100k",
                 "B (historical, early-stopped)": "../attnscale/100k/B-100k",
-                **{f"{a} (day, penalised)": f"../day100k/{a}" for a in ("U", "BCh", "Bh", "BC", "B", "BCh40")}, "H1@10 (ctx, 15k readout)": "ctx100k-H1@10", "K2@10 (ctx, 15k readout)": "ctx100k-K2@10", "H1@3 (ctx, 15k readout, dev-best)": "ctx100k-H1@3"}}
+                **{f"{a} (day, penalised)": f"../day100k/{a}" for a in ("U", "BCh", "Bh", "BC", "B", "BCh40")}, "H1@10 (ctx, 15k readout)": "ctx100k-H1@10", "K2@10 (ctx, 15k readout)": "ctx100k-K2@10", "H1@3 (ctx, 15k readout, dev-best)": "ctx100k-H1@3",
+                # (2026-12-03) the converged 30k-readout H1@3+K4@3 and COOP-ATTN-001's FR (its native checkpoint's numpy reference)
+                "H1@3+K4@3 (30k readout, converged)": "ctx100k-ro30000-H1@3+K4@3", "FR (COOP-ATTN-001, cooperative attention + readout refit)": "ctx100k-ro30000-H1@3+K4@3-coopFR"}}
 ALL = np.ones(len(elig), bool)
 out = {"note": "READING ONLY; exploratory Q-LM arms against transformer seeds; select split, story bootstrap"}
 for n, arms in QLM.items():
