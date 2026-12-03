@@ -116,6 +116,33 @@ its control would have been empty. Replaced by two measures (`mid/compute010_sco
 **Disclosed, unchanged in this pilot:** step budgets and the choice of initial examples use the size of the
 expected answer. That is information a learner would not have at inference time.
 
+### Result (2026-12-03; `tables/compute010/seeds.json`; scored by `mid/compute010_score.py`, committed before any result was read)
+
+**Factorial passes its mark. Power does not (2 of 5; the mark was 4).**
+
+| task | promoted: task success | promoted: reuse success | irrelevant: task success | none: task success |
+|---|---|---|---|---|
+| power | **2/5** (the other 3 out of budget) | 2/5 | 0/5 (all out of budget) | 0/5 (all out of budget) |
+| factorial | **5/5** | 5/5 | 0/5 (all found, all wrong on held-out n) | 0/5 (all found, all wrong) |
+
+- **All 10 acquired operations** (multiplication and a + b + 1, 5 seeds each) were exact on their own
+  independent tests. No wall-clock guard was reached.
+- **Power, promoted:** seeds 0 and 3 found 3-node programs, exact on all 20 held-out inputs. Seeds
+  1, 2 and 4 spent the 20 billion steps at 3 nodes (after 30 to 42 million expansions of 100 million)
+  and the 100 million expansions at 4 nodes. Nothing was ruled out: the programs may lie beyond the
+  budget. The development run's 18.4 of 20 billion steps was a warning of this.
+- **The controls did not exhaust their search spaces either.** Their failures are "not within this
+  budget" (power) or "over-fitted" (factorial: 4-node programs fitting n up to 5).
+- **The arms spend different budgets.** The promoted arm runs out of steps first, the controls out
+  of expansions, because its calls do the work.
+- **Factorial's five seeds are nearly one experiment:** the pool is the same six inputs, and the search
+  was identical (same expansions and steps) in all five promoted runs.
+- **Timings** are approximate: the machine was loaded by other work.
+
+**Reading.** Reuse of an acquired operation is established for factorial at this budget, on what is close to
+one sample, and is not reliable for power. Most of the promoted arm's steps are spent inside calls, so
+cheaper calls are the next thing to measure. The budget was not raised after the fact.
+
 ## Requirements for the sealed confirmation (draft)
 
 1. **Budgets from the input, or fixed.** No use of the expected answer, in budgets, ordering or the choice
