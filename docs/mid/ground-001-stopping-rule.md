@@ -11,3 +11,6 @@ Set E is development data after the first round: its scores then guide decisions
   separately, and nothing is changed afterwards. Alternatives worse on E are not run on G4.
 - Nothing about G4 in the audit report (operation pairs, plot types) may be used to choose training stories, briefs or features. The briefs for A, B and E
   ([ground-authored-a](briefs/ground-authored-a.md), [b](briefs/ground-authored-b.md), [e](briefs/ground-authored-e.md)) were written after that report and ask for all natural pairs.
+
+**Round 1 selection (added before E was scored, after mixed-author cross-validation was seen):** learners are chosen by leave-one-author-out (train on two of
+dev-authored, A, B; test on the third), mean of two-operation reference-expression accuracy, then one-operation; mixed-author folds are reported but share each author's habits.
