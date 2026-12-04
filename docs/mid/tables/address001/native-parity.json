@@ -1,0 +1,2165 @@
+{
+ "native": "/Users/christopherhay/chris-source/esoteric/q-lm/data/mid/bin/qlm-synth-stages-caedca2",
+ "rows": [
+  {
+   "task": "diffhop",
+   "seed": 0,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 65717,
+   "rs_steps": 82179,
+   "rs_expansions": 11904,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 0,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4914,
+   "rs_steps": 6006,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "diffhop",
+   "seed": 0,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19925,
+   "rs_steps": 24560,
+   "rs_expansions": 582,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 0,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1070744,
+   "rs_steps": 1367470,
+   "rs_expansions": 250972,
+   "py_secs": 0.24,
+   "rs_secs": 0.017
+  },
+  {
+   "task": "maxmul",
+   "seed": 0,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4793,
+   "rs_steps": 5871,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "maxmul",
+   "seed": 0,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 56658,
+   "rs_steps": 69904,
+   "rs_expansions": 9890,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 0,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19333,
+   "rs_steps": 23943,
+   "rs_expansions": 582,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 0,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 968158,
+   "rs_steps": 1255403,
+   "rs_expansions": 227452,
+   "py_secs": 0.2,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "remmul",
+   "seed": 0,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4989,
+   "rs_steps": 6079,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "remmul",
+   "seed": 0,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 58041,
+   "rs_steps": 70688,
+   "rs_expansions": 10420,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 0,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 20455,
+   "rs_steps": 25086,
+   "rs_expansions": 582,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 0,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1037227,
+   "rs_steps": 1310127,
+   "rs_expansions": 233822,
+   "py_secs": 0.2,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "mul3",
+   "seed": 0,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4221,
+   "rs_steps": 5291,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "mul3",
+   "seed": 0,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 40890,
+   "rs_steps": 52962,
+   "rs_expansions": 9042,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 0,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 17015,
+   "rs_steps": 21616,
+   "rs_expansions": 582,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 0,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 884451,
+   "rs_steps": 1188138,
+   "rs_expansions": 221082,
+   "py_secs": 0.19,
+   "rs_secs": 0.016
+  },
+  {
+   "task": "trimul",
+   "seed": 0,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2134,
+   "rs_steps": 2627,
+   "rs_expansions": 62,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trimul",
+   "seed": 0,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19439,
+   "rs_steps": 23781,
+   "rs_expansions": 3558,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 0,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 8616,
+   "rs_steps": 10627,
+   "rs_expansions": 252,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 0,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 302375,
+   "rs_steps": 381891,
+   "rs_expansions": 69222,
+   "py_secs": 0.06,
+   "rs_secs": 0.008
+  },
+  {
+   "task": "trihop",
+   "seed": 0,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2126,
+   "rs_steps": 2608,
+   "rs_expansions": 62,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trihop",
+   "seed": 0,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 18860,
+   "rs_steps": 23695,
+   "rs_expansions": 3862,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 0,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 8244,
+   "rs_steps": 10238,
+   "rs_expansions": 252,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trihop",
+   "seed": 0,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 302696,
+   "rs_steps": 397283,
+   "rs_expansions": 74832,
+   "py_secs": 0.07,
+   "rs_secs": 0.006
+  },
+  {
+   "task": "diffhop",
+   "seed": 1,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 6739,
+   "rs_steps": 7821,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "diffhop",
+   "seed": 1,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 85593,
+   "rs_steps": 103408,
+   "rs_expansions": 13070,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "diffhop",
+   "seed": 1,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 22589,
+   "rs_steps": 27214,
+   "rs_expansions": 588,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 1,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1170572,
+   "rs_steps": 1496043,
+   "rs_expansions": 267288,
+   "py_secs": 0.22,
+   "rs_secs": 0.024
+  },
+  {
+   "task": "maxmul",
+   "seed": 1,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 6191,
+   "rs_steps": 7287,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "maxmul",
+   "seed": 1,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 71785,
+   "rs_steps": 87095,
+   "rs_expansions": 12010,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "maxmul",
+   "seed": 1,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 21323,
+   "rs_steps": 25989,
+   "rs_expansions": 588,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 1,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1090291,
+   "rs_steps": 1389088,
+   "rs_expansions": 255096,
+   "py_secs": 0.21,
+   "rs_secs": 0.023
+  },
+  {
+   "task": "remmul",
+   "seed": 1,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 7035,
+   "rs_steps": 8123,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "remmul",
+   "seed": 1,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 89041,
+   "rs_steps": 106041,
+   "rs_expansions": 12752,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "remmul",
+   "seed": 1,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 23528,
+   "rs_steps": 28174,
+   "rs_expansions": 588,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 1,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1220753,
+   "rs_steps": 1541007,
+   "rs_expansions": 263732,
+   "py_secs": 0.23,
+   "rs_secs": 0.031
+  },
+  {
+   "task": "mul3",
+   "seed": 1,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 5387,
+   "rs_steps": 6463,
+   "rs_expansions": 138,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "mul3",
+   "seed": 1,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 73740,
+   "rs_steps": 91552,
+   "rs_expansions": 12434,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "mul3",
+   "seed": 1,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19098,
+   "rs_steps": 23720,
+   "rs_expansions": 588,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 1,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1087054,
+   "rs_steps": 1415700,
+   "rs_expansions": 255604,
+   "py_secs": 0.22,
+   "rs_secs": 0.024
+  },
+  {
+   "task": "trimul",
+   "seed": 1,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2857,
+   "rs_steps": 3336,
+   "rs_expansions": 62,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trimul",
+   "seed": 1,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 25909,
+   "rs_steps": 32590,
+   "rs_expansions": 3938,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 1,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 9376,
+   "rs_steps": 11332,
+   "rs_expansions": 252,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 1,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 330208,
+   "rs_steps": 437862,
+   "rs_expansions": 70476,
+   "py_secs": 0.07,
+   "rs_secs": 0.007
+  },
+  {
+   "task": "trihop",
+   "seed": 1,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2772,
+   "rs_steps": 3257,
+   "rs_expansions": 62,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trihop",
+   "seed": 1,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 24618,
+   "rs_steps": 31051,
+   "rs_expansions": 4166,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 1,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 9145,
+   "rs_steps": 11127,
+   "rs_expansions": 252,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 1,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 328000,
+   "rs_steps": 434091,
+   "rs_expansions": 73836,
+   "py_secs": 0.07,
+   "rs_secs": 0.007
+  },
+  {
+   "task": "diffhop",
+   "seed": 2,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4232,
+   "rs_steps": 5178,
+   "rs_expansions": 120,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "diffhop",
+   "seed": 2,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 41283,
+   "rs_steps": 52208,
+   "rs_expansions": 7952,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 2,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19754,
+   "rs_steps": 24338,
+   "rs_expansions": 576,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 2,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1011327,
+   "rs_steps": 1299374,
+   "rs_expansions": 239188,
+   "py_secs": 0.2,
+   "rs_secs": 0.021
+  },
+  {
+   "task": "maxmul",
+   "seed": 2,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4633,
+   "rs_steps": 5581,
+   "rs_expansions": 120,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "maxmul",
+   "seed": 2,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 44022,
+   "rs_steps": 55480,
+   "rs_expansions": 8920,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 2,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 21243,
+   "rs_steps": 25831,
+   "rs_expansions": 576,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 2,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1051051,
+   "rs_steps": 1343701,
+   "rs_expansions": 253224,
+   "py_secs": 0.2,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "remmul",
+   "seed": 2,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 54061,
+   "rs_steps": 68226,
+   "rs_expansions": 9448,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "remmul",
+   "seed": 2,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4827,
+   "rs_steps": 5781,
+   "rs_expansions": 120,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "remmul",
+   "seed": 2,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 21915,
+   "rs_steps": 26513,
+   "rs_expansions": 576,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 2,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1186957,
+   "rs_steps": 1499102,
+   "rs_expansions": 260484,
+   "py_secs": 0.22,
+   "rs_secs": 0.031
+  },
+  {
+   "task": "mul3",
+   "seed": 2,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4062,
+   "rs_steps": 4996,
+   "rs_expansions": 120,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "mul3",
+   "seed": 2,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 43914,
+   "rs_steps": 55219,
+   "rs_expansions": 8480,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 2,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 18862,
+   "rs_steps": 23426,
+   "rs_expansions": 576,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 2,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1040027,
+   "rs_steps": 1328594,
+   "rs_expansions": 243060,
+   "py_secs": 0.2,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "trimul",
+   "seed": 2,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 13171,
+   "rs_steps": 16888,
+   "rs_expansions": 2424,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 2,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1939,
+   "rs_steps": 2371,
+   "rs_expansions": 56,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trimul",
+   "seed": 2,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 8607,
+   "rs_steps": 10577,
+   "rs_expansions": 250,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 2,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 262175,
+   "rs_steps": 348088,
+   "rs_expansions": 62190,
+   "py_secs": 0.06,
+   "rs_secs": 0.006
+  },
+  {
+   "task": "trihop",
+   "seed": 2,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 13987,
+   "rs_steps": 17912,
+   "rs_expansions": 2936,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 2,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1975,
+   "rs_steps": 2415,
+   "rs_expansions": 56,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trihop",
+   "seed": 2,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 296542,
+   "rs_steps": 382088,
+   "rs_expansions": 71970,
+   "py_secs": 0.06,
+   "rs_secs": 0.008
+  },
+  {
+   "task": "trihop",
+   "seed": 2,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 8766,
+   "rs_steps": 10752,
+   "rs_expansions": 250,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 3,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 5968,
+   "rs_steps": 7135,
+   "rs_expansions": 150,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "diffhop",
+   "seed": 3,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 78457,
+   "rs_steps": 95554,
+   "rs_expansions": 14450,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "diffhop",
+   "seed": 3,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 926455,
+   "rs_steps": 1180785,
+   "rs_expansions": 222404,
+   "py_secs": 0.18,
+   "rs_secs": 0.019
+  },
+  {
+   "task": "diffhop",
+   "seed": 3,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 18946,
+   "rs_steps": 23404,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 3,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 5620,
+   "rs_steps": 6787,
+   "rs_expansions": 150,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "maxmul",
+   "seed": 3,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 70481,
+   "rs_steps": 86266,
+   "rs_expansions": 13020,
+   "py_secs": 0.01,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "maxmul",
+   "seed": 3,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 18062,
+   "rs_steps": 22520,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 3,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 881291,
+   "rs_steps": 1130115,
+   "rs_expansions": 215796,
+   "py_secs": 0.18,
+   "rs_secs": 0.018
+  },
+  {
+   "task": "remmul",
+   "seed": 3,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 6006,
+   "rs_steps": 7178,
+   "rs_expansions": 150,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "remmul",
+   "seed": 3,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 85398,
+   "rs_steps": 105376,
+   "rs_expansions": 14970,
+   "py_secs": 0.02,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "remmul",
+   "seed": 3,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19050,
+   "rs_steps": 23516,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 3,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 974970,
+   "rs_steps": 1264577,
+   "rs_expansions": 234204,
+   "py_secs": 0.2,
+   "rs_secs": 0.021
+  },
+  {
+   "task": "mul3",
+   "seed": 3,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 5227,
+   "rs_steps": 6367,
+   "rs_expansions": 150,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "mul3",
+   "seed": 3,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 63198,
+   "rs_steps": 77370,
+   "rs_expansions": 11070,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 3,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 907821,
+   "rs_steps": 1193610,
+   "rs_expansions": 213908,
+   "py_secs": 0.19,
+   "rs_secs": 0.016
+  },
+  {
+   "task": "mul3",
+   "seed": 3,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 17053,
+   "rs_steps": 21469,
+   "rs_expansions": 564,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 3,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2398,
+   "rs_steps": 2886,
+   "rs_expansions": 64,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trimul",
+   "seed": 3,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 18640,
+   "rs_steps": 23313,
+   "rs_expansions": 3246,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 3,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 255992,
+   "rs_steps": 338678,
+   "rs_expansions": 61620,
+   "py_secs": 0.1,
+   "rs_secs": 0.005
+  },
+  {
+   "task": "trimul",
+   "seed": 3,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 7974,
+   "rs_steps": 9900,
+   "rs_expansions": 246,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 3,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2274,
+   "rs_steps": 2758,
+   "rs_expansions": 64,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trihop",
+   "seed": 3,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 18268,
+   "rs_steps": 22620,
+   "rs_expansions": 3246,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 3,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 7572,
+   "rs_steps": 9491,
+   "rs_expansions": 246,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 3,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 248164,
+   "rs_steps": 325275,
+   "rs_expansions": 61620,
+   "py_secs": 0.1,
+   "rs_secs": 0.005
+  },
+  {
+   "task": "diffhop",
+   "seed": 4,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 5016,
+   "rs_steps": 6012,
+   "rs_expansions": 126,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "diffhop",
+   "seed": 4,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 44808,
+   "rs_steps": 57703,
+   "rs_expansions": 10278,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 4,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 21977,
+   "rs_steps": 26452,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "diffhop",
+   "seed": 4,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 972229,
+   "rs_steps": 1243363,
+   "rs_expansions": 228264,
+   "py_secs": 0.35,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "maxmul",
+   "seed": 4,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4853,
+   "rs_steps": 5843,
+   "rs_expansions": 126,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "maxmul",
+   "seed": 4,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 53921,
+   "rs_steps": 69931,
+   "rs_expansions": 10560,
+   "py_secs": 0.02,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 4,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 21146,
+   "rs_steps": 25600,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "maxmul",
+   "seed": 4,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1041934,
+   "rs_steps": 1353113,
+   "rs_expansions": 231944,
+   "py_secs": 0.37,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "remmul",
+   "seed": 4,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 5017,
+   "rs_steps": 6022,
+   "rs_expansions": 126,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "remmul",
+   "seed": 4,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 50310,
+   "rs_steps": 64363,
+   "rs_expansions": 10842,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 4,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 22338,
+   "rs_steps": 26839,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "remmul",
+   "seed": 4,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1046547,
+   "rs_steps": 1335633,
+   "rs_expansions": 242984,
+   "py_secs": 0.35,
+   "rs_secs": 0.023
+  },
+  {
+   "task": "mul3",
+   "seed": 4,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 4371,
+   "rs_steps": 5367,
+   "rs_expansions": 126,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "mul3",
+   "seed": 4,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 53605,
+   "rs_steps": 68246,
+   "rs_expansions": 11124,
+   "py_secs": 0.02,
+   "rs_secs": 0.002
+  },
+  {
+   "task": "mul3",
+   "seed": 4,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19665,
+   "rs_steps": 24144,
+   "rs_expansions": 564,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "mul3",
+   "seed": 4,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 1010063,
+   "rs_steps": 1300916,
+   "rs_expansions": 241144,
+   "py_secs": 0.37,
+   "rs_secs": 0.022
+  },
+  {
+   "task": "trimul",
+   "seed": 4,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2315,
+   "rs_steps": 2773,
+   "rs_expansions": 58,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trimul",
+   "seed": 4,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 19228,
+   "rs_steps": 23787,
+   "rs_expansions": 3322,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 4,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 9764,
+   "rs_steps": 11732,
+   "rs_expansions": 248,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trimul",
+   "seed": 4,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 313578,
+   "rs_steps": 395558,
+   "rs_expansions": 67556,
+   "py_secs": 0.12,
+   "rs_secs": 0.009
+  },
+  {
+   "task": "trihop",
+   "seed": 4,
+   "size": 16,
+   "rule": "direct",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 2023,
+   "rs_steps": 2477,
+   "rs_expansions": 58,
+   "py_secs": 0.0,
+   "rs_secs": 0.0
+  },
+  {
+   "task": "trihop",
+   "seed": 4,
+   "size": 16,
+   "rule": "pair",
+   "caps": 16,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 14307,
+   "rs_steps": 18985,
+   "rs_expansions": 3322,
+   "py_secs": 0.01,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 4,
+   "size": 64,
+   "rule": "direct",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 8658,
+   "rs_steps": 10611,
+   "rs_expansions": 248,
+   "py_secs": 0.0,
+   "rs_secs": 0.001
+  },
+  {
+   "task": "trihop",
+   "seed": 4,
+   "size": 64,
+   "rule": "pair",
+   "caps": 64,
+   "same_offered": true,
+   "same_scores": true,
+   "cut": [
+    false,
+    null
+   ],
+   "py_steps": 261178,
+   "rs_steps": 344380,
+   "rs_expansions": 65344,
+   "py_secs": 0.11,
+   "rs_secs": 0.006
+  }
+ ]
+}
