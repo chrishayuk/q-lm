@@ -31,8 +31,9 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-D = "docs/stories/gen-bind"
-OUT = "docs/tables/explore/gen-bind.json"
+D = os.environ.get("GEN_BIND_DIR", "docs/stories/gen-bind")  # (2026-12-03) overridable for TRANSFORM-001; defaults unchanged
+OUT = os.environ.get("GEN_BIND_OUT", "docs/tables/explore/gen-bind.json")
+BASE = os.environ.get("GEN_BIND_BASE", "cache")
 g.LOG = "runs/gen-bind-score.log"
 ARMS = os.environ.get("GEN_BIND_ARMS", "none cache ptr signed both").split()  # cache must be included (the baseline)
 LEX = json.load(open("data/ts/story001/lexicons.json"))
@@ -188,16 +189,16 @@ def boot(d, n=10000, seed=0):
 
 FILTERS = {"all": lambda grp, mixed: True, "1 name": lambda grp, mixed: grp == "1 name",
            "2+ names (competing entities)": lambda grp, mixed: grp == "2+ names", "mixed-gender prompts": lambda grp, mixed: mixed}
-res = {"note": __doc__.split("\n")[0], "manifest": json.load(open(f"{D}/manifest.json")), "levels": {}, "vs cache": {}}
+res = {"note": __doc__.split("\n")[0], "manifest": json.load(open(f"{D}/manifest.json")), "levels": {}, "vs cache": {}, "baseline (the \"vs cache\" key compares against it)": BASE}
 for fname, filt in FILTERS.items():
     lv, vs = {}, {}
     for key in KEYS:
-        base = per_story(allm["cache"], key, filt)
+        base = per_story(allm[BASE], key, filt)
         for a in ARMS + ["human"]:
             ps = per_story(allm[a], key, filt)
             if ps:
                 lv.setdefault(a, {})[key] = {"mean": float(np.mean(list(ps.values()))), "n_stories": len(ps)}
-            if a in ARMS and a != "cache":
+            if a in ARMS and a != BASE:
                 common = sorted(set(ps) & set(base))
                 vs.setdefault(a, {})[key] = boot([ps[s] - base[s] for s in common])
     res["levels"][fname], res["vs cache"][fname] = lv, vs
@@ -209,7 +210,7 @@ for fname in FILTERS:
         line = "  ".join(f"{a} {lv[a][key]['mean']:.3f}" for a in ARMS + ["human"] if key in lv.get(a, {}))
         d = res["vs cache"][fname]
         line2 = "  ".join(f"{a}-cache {d[a][key]['mean']:+.3f}" + (f" [{d[a][key]['ci95'][0]:+.3f},{d[a][key]['ci95'][1]:+.3f}]" if "ci95" in d[a][key] else "")
-                          for a in ARMS if a != "cache" and key in d.get(a, {}) and d[a][key]["mean"] is not None)
+                          for a in ARMS if a != BASE and key in d.get(a, {}) and d[a][key]["mean"] is not None)
         g.log(f"{key}: {line}\n      {line2}")
 
 rb = random.Random(42)

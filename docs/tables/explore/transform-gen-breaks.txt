@@ -1,0 +1,10 @@
+W1204 00:06:00.473000 47913 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Context novelty: whether the 3 words before a token occur as a trigram in the first 100,000 training sentences (decided before the token, so the token cannot affect it).
+A break: a token costing more than T bits under the 4-layer judge. Rates: breaks per token, in novel and in familiar contexts, at each threshold T.
+set | sequences | tokens | novel contexts | T=8: all, novel ctx, familiar ctx | T=10: all, novel ctx, familiar ctx | T=12: all, novel ctx, familiar ctx | T=14: all, novel ctx, familiar ctx
+C0-none.txt | 2904 | 40703 | 0.41 | 0.361, 0.401, 0.333 | 0.258, 0.292, 0.234 | 0.170, 0.193, 0.154 | 0.102, 0.117, 0.092 | novel-context breaks at 12 bits: 0.193 [95% 0.187, 0.199] (bootstrap over sequences)
+CC-M2+M1b-none.txt | 2904 | 41330 | 0.41 | 0.363, 0.409, 0.331 | 0.259, 0.298, 0.232 | 0.172, 0.198, 0.153 | 0.105, 0.125, 0.092 | novel-context breaks at 12 bits: 0.198 [95% 0.192, 0.204] (bootstrap over sequences)
+M0-M2+M1b-none.txt | 2904 | 41534 | 0.39 | 0.344, 0.399, 0.310 | 0.243, 0.293, 0.212 | 0.161, 0.197, 0.138 | 0.100, 0.126, 0.083 | novel-context breaks at 12 bits: 0.197 [95% 0.191, 0.204] (bootstrap over sequences)
+C0-cache.txt | 2904 | 37254 | 0.38 | 0.341, 0.379, 0.318 | 0.239, 0.270, 0.219 | 0.155, 0.178, 0.142 | 0.091, 0.105, 0.083 | novel-context breaks at 12 bits: 0.178 [95% 0.171, 0.184] (bootstrap over sequences)
+CC-M2+M1b-cache.txt | 2904 | 37104 | 0.38 | 0.341, 0.390, 0.312 | 0.238, 0.280, 0.213 | 0.154, 0.184, 0.136 | 0.091, 0.108, 0.081 | novel-context breaks at 12 bits: 0.184 [95% 0.178, 0.191] (bootstrap over sequences)
+M0-M2+M1b-cache.txt | 2904 | 37828 | 0.35 | 0.318, 0.378, 0.286 | 0.223, 0.272, 0.197 | 0.146, 0.181, 0.128 | 0.087, 0.109, 0.075 | novel-context breaks at 12 bits: 0.181 [95% 0.173, 0.188] (bootstrap over sequences)

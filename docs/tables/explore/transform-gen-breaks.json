@@ -1,0 +1,22 @@
+{
+ "M0-M2+M1b-none minus C0-none: break rate at 12 bits (per-story mean, paired bootstrap over stories)": [
+  -0.010091947335175863,
+  -0.015022956362469857,
+  -0.00512298282323369
+ ],
+ "CC-M2+M1b-none minus C0-none: break rate at 12 bits (per-story mean, paired bootstrap over stories)": [
+  0.0013425301871080233,
+  -0.003826077339636268,
+  0.006580248772121731
+ ],
+ "M0-M2+M1b-cache minus C0-cache: break rate at 12 bits (per-story mean, paired bootstrap over stories)": [
+  -0.009952765045310358,
+  -0.015313433740022577,
+  -0.004625928932657196
+ ],
+ "CC-M2+M1b-cache minus C0-cache: break rate at 12 bits (per-story mean, paired bootstrap over stories)": [
+  -0.0019283303430499407,
+  -0.0070539926819347554,
+  0.0032376341828696258
+ ]
+}

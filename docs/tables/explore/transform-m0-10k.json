@@ -1,0 +1,851 @@
+{
+ "note": "EXPLORATORY (2026-12-03): QLM-TRANSFORM-001 stage 1, part A: M0, the direct statistical correction",
+ "cell": "10k",
+ "protocol": "docs/qlm-transform-001-stage1-protocol.md (registered f8c41cc)",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 140582,
+    "pairs": 949466,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.3125999197042542e-14,
+    "seconds": 3.820141077041626
+   },
+   "fit": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 8.008772118322344e-16,
+    "seconds": 0.37987804412841797
+   },
+   "sel": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.05378890037536621
+   }
+  }
+ },
+ "FR": {
+  "p_sha256": "60e569398e10e1da53b98783b5d4b95107350506c0d41586f3ea67c1d663e179",
+  "W_sha256": "edc9e5b06a6f9f784fe2a7fce97faa7d29f8c01ba8ae3a255981c1f0cd12fbae",
+  "dev_bits": 4.993885526247941
+ },
+ "table_build_seconds": 12.179746150970459,
+ "arms": {
+  "M0-M2": {
+   "chosen on half 0": [
+    [
+     "M2"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "M2"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "M2"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "dev cross-fitted bits": 4.917640151621346,
+   "dev cross-fitted minus C0": [
+    -0.07624537462659518,
+    -0.08448249088405499,
+    -0.06791525386022791
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": -0.0963639094600091,
+    "not eligible": -0.07491773257565144,
+    "novel bigram": 0.04426875537497916,
+    "freq top50": -0.08033196058794045,
+    "freq 51-500": -0.10441768829248704,
+    "freq rarer": -0.03284399127772866,
+    "pos <= 4": -0.061410852303703155,
+    "pos > 4": -0.08428611104205502
+   },
+   "grid_configs": 20,
+   "search_seconds": 11.626117944717407,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "M2": 12952
+    },
+    "tables_dense_float32_MB (c and m)": 842.5045166015625,
+    "entries |w log ratio| > 0.01": 630798,
+    "centroid_MB": 0.0,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 110428752,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 19.550708471797407
+   },
+   "select": {
+    "select_bits": 4.940130271301674,
+    "minus C0": [
+     -0.0728881284451144,
+     -0.08090206635039512,
+     -0.06458012037783266
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": -0.08102770624462297,
+     "not eligible": -0.07238312302279948,
+     "novel bigram": 0.045972479287597644,
+     "freq top50": -0.07261823436061952,
+     "freq 51-500": -0.10222090171999454,
+     "freq rarer": -0.04967248372607938,
+     "pos <= 4": -0.07039036151670296,
+     "pos > 4": -0.07445253088311153
+    },
+    "minus its control": [
+     -0.06933401666279927,
+     -0.07681195851334682,
+     -0.061890380740093516
+    ],
+    "counts (protocol criteria 1-3)": false
+   }
+  },
+  "M0-M1b": {
+   "chosen on half 0": [
+    [
+     "M1b-2048"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "M1b-2048"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "M1b-2048"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "dev cross-fitted bits": 4.9180537893907905,
+   "dev cross-fitted minus C0": [
+    -0.07583173685714958,
+    -0.08518627605736538,
+    -0.06652702549614768
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": -0.03601250323698251,
+    "not eligible": -0.0784594475442462,
+    "novel bigram": -0.04808088348870288,
+    "freq top50": -0.07844615136869582,
+    "freq 51-500": -0.102933515010033,
+    "freq rarer": -0.0422089416582904,
+    "pos <= 4": -0.06027750656527724,
+    "pos > 4": -0.0842625756263432
+   },
+   "grid_configs": 40,
+   "search_seconds": 20.513320922851562,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "M1b-2048": 2048
+    },
+    "tables_dense_float32_MB (c and m)": 133.21875,
+    "entries |w log ratio| > 0.01": 665364,
+    "centroid_MB": 0.5009765625,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 17461248,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 18.593624932691455
+   },
+   "select": {
+    "select_bits": 4.936722044776978,
+    "minus C0": [
+     -0.07629635496981002,
+     -0.08403288497101058,
+     -0.06917388676187497
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": -0.06188061034301052,
+     "not eligible": -0.07719075384190881,
+     "novel bigram": -0.0501433615840656,
+     "freq top50": -0.07505548541142802,
+     "freq 51-500": -0.11088308866525717,
+     "freq rarer": -0.05361311020484498,
+     "pos <= 4": -0.060412091985409574,
+     "pos > 4": -0.08624499327386012
+    },
+    "minus its control": [
+     -0.0769319907046799,
+     -0.084596333540176,
+     -0.06981574074547632
+    ],
+    "counts (protocol criteria 1-3)": true
+   }
+  },
+  "M0-M2+M1b": {
+   "chosen on half 0": [
+    [
+     "M2",
+     "M1b-2048"
+    ],
+    [
+     0.25,
+     2.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "M2",
+     "M1b-2048"
+    ],
+    [
+     0.25,
+     2.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "M2",
+     "M1b-2048"
+    ],
+    [
+     0.25,
+     2.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "dev cross-fitted bits": 4.874322801288068,
+   "dev cross-fitted minus C0": [
+    -0.11956272495987223,
+    -0.1312692131477112,
+    -0.10764624143083447
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": -0.10328394801790454,
+    "not eligible": -0.12063697758239397,
+    "novel bigram": -0.00784979620272874,
+    "freq top50": -0.12452504592919672,
+    "freq 51-500": -0.15965001201962947,
+    "freq rarer": -0.06856002558668868,
+    "pos <= 4": -0.09701388415050115,
+    "pos > 4": -0.1317848431700776
+   },
+   "grid_configs": 800,
+   "search_seconds": 361.35208892822266,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "M2": 12952,
+     "M1b-2048": 2048
+    },
+    "tables_dense_float32_MB (c and m)": 975.7232666015625,
+    "entries |w log ratio| > 0.01": 1410938,
+    "centroid_MB": 0.5009765625,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 127890000,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 19.80962499510497
+   },
+   "select": {
+    "select_bits": 4.893442821442138,
+    "minus C0": [
+     -0.11957557830465149,
+     -0.1301298192166715,
+     -0.10916974489946782
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": -0.12250233536140806,
+     "not eligible": -0.11939399294238003,
+     "novel bigram": -0.008064628133709256,
+     "freq top50": -0.1186092542047008,
+     "freq 51-500": -0.16434413124724184,
+     "freq rarer": -0.09589873934604805,
+     "pos <= 4": -0.10474932004377051,
+     "pos > 4": -0.12886156664322262
+    },
+    "minus its control": [
+     -0.11680041574857727,
+     -0.1268323588635001,
+     -0.10706173866795991
+    ],
+    "counts (protocol criteria 1-3)": true
+   }
+  },
+  "M0-M1a": {
+   "chosen on half 0": [
+    [
+     "M1a-2048"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "M1a-2048"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "M1a-2048"
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "dev cross-fitted bits": 4.901989086522251,
+   "dev cross-fitted minus C0": [
+    -0.09189643972568916,
+    -0.10107967799573889,
+    -0.08251178185461017
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": -0.0973249346844251,
+    "not eligible": -0.09153820796377257,
+    "novel bigram": 0.02357210873544958,
+    "freq top50": -0.10009281028316325,
+    "freq 51-500": -0.12046276194552558,
+    "freq rarer": -0.03955013158463332,
+    "pos <= 4": -0.08230909767908658,
+    "pos > 4": -0.0970930539909578
+   },
+   "grid_configs": 40,
+   "search_seconds": 19.14943790435791,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "M1a-2048": 2048
+    },
+    "tables_dense_float32_MB (c and m)": 133.21875,
+    "entries |w log ratio| > 0.01": 494373,
+    "centroid_MB": 1.001953125,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 17461248,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 18.531645997427404
+   },
+   "select": {
+    "select_bits": 4.9214600047920225,
+    "minus C0": [
+     -0.09155839495476611,
+     -0.10109879537059373,
+     -0.08184756995047415
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": -0.08717313921302963,
+     "not eligible": -0.09183047023709198,
+     "novel bigram": 0.02164264269712313,
+     "freq top50": -0.09931743102961378,
+     "freq 51-500": -0.11646516174296169,
+     "freq rarer": -0.05728425127144893,
+     "pos <= 4": -0.08914361906254832,
+     "pos > 4": -0.09307081841190783
+    },
+    "minus its control": [
+     -0.08457685881176039,
+     -0.09413002663721484,
+     -0.07497364845930712
+    ],
+    "counts (protocol criteria 1-3)": false
+   }
+  },
+  "M0-M2+M1a": {
+   "chosen on half 0": [
+    [
+     "M2",
+     "M1a-2048"
+    ],
+    [
+     0.5,
+     2.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "M2",
+     "M1a-2048"
+    ],
+    [
+     0.5,
+     2.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "M2",
+     "M1a-2048"
+    ],
+    [
+     0.5,
+     2.0
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "dev cross-fitted bits": 4.879573706270142,
+   "dev cross-fitted minus C0": [
+    -0.11431181997779861,
+    -0.12511121240111822,
+    -0.10343265687099018
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": -0.1382846491800039,
+    "not eligible": -0.11272982922188733,
+    "novel bigram": 0.04139440244918132,
+    "freq top50": -0.12721969702712804,
+    "freq 51-500": -0.14887498079412984,
+    "freq rarer": -0.03857222638635155,
+    "pos <= 4": -0.09327474707003595,
+    "pos > 4": -0.12571451664185634
+   },
+   "grid_configs": 800,
+   "search_seconds": 325.3223021030426,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "M2": 12952,
+     "M1a-2048": 2048
+    },
+    "tables_dense_float32_MB (c and m)": 975.7232666015625,
+    "entries |w log ratio| > 0.01": 949604,
+    "centroid_MB": 1.001953125,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 127890000,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 19.899833016097546
+   },
+   "select": {
+    "select_bits": 4.901765232085131,
+    "minus C0": [
+     -0.11125316766165826,
+     -0.12272486951450598,
+     -0.09939773069794916
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": -0.12307831453862389,
+     "not eligible": -0.11051949775400058,
+     "novel bigram": 0.04346449103998452,
+     "freq top50": -0.12088223826694959,
+     "freq 51-500": -0.14434540240633612,
+     "freq rarer": -0.060750797516294426,
+     "pos <= 4": -0.10234617919544983,
+     "pos > 4": -0.11683179644133015
+    }
+   }
+  },
+  "CC-M2": {
+   "chosen on half 0": [
+    [
+     "CC-M2"
+    ],
+    [
+     1.0
+    ],
+    [
+     0.25
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "CC-M2"
+    ],
+    [
+     0.25
+    ],
+    [
+     0.25
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "CC-M2"
+    ],
+    [
+     0.5
+    ],
+    [
+     0.25
+    ]
+   ],
+   "dev cross-fitted bits": 4.989109696914148,
+   "dev cross-fitted minus C0": [
+    -0.004775829333793343,
+    -0.007123702586156836,
+    -0.00237047666582338
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": 0.001720265775402884,
+    "not eligible": -0.005204513087620931,
+    "novel bigram": 0.009124295790200654,
+    "freq top50": -0.0021887789778942063,
+    "freq 51-500": -0.005141782436852904,
+    "freq rarer": -0.018254798451730767,
+    "pos <= 4": -0.0073214950382006665,
+    "pos > 4": -0.0033960055359331174
+   },
+   "grid_configs": 20,
+   "search_seconds": 10.365008115768433,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "CC-M2": 12952
+    },
+    "tables_dense_float32_MB (c and m)": 842.5045166015625,
+    "entries |w log ratio| > 0.01": 414262,
+    "centroid_MB": 0.0,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 110428752,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 19.91920860018581
+   },
+   "select": {
+    "select_bits": 5.009464287964474,
+    "minus C0": [
+     -0.00355411178231512,
+     -0.005211300471235416,
+     -0.0018762431839636684
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": 0.003545735164725281,
+     "not eligible": -0.003994608979366037,
+     "novel bigram": 0.010769954705573887,
+     "freq top50": -0.003484517060593101,
+     "freq 51-500": -0.0024397821984439775,
+     "freq rarer": -0.008161969035085377,
+     "pos <= 4": -0.00804787514482824,
+     "pos > 4": -0.0007395760143326506
+    }
+   }
+  },
+  "CC-M1b": {
+   "chosen on half 0": [
+    [
+     "CC-M1b-2048"
+    ],
+    [
+     4.0
+    ],
+    [
+     0.25
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "CC-M1b-1024"
+    ],
+    [
+     4.0
+    ],
+    [
+     0.25
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "CC-M1b-2048"
+    ],
+    [
+     4.0
+    ],
+    [
+     0.25
+    ]
+   ],
+   "dev cross-fitted bits": 4.994932019185727,
+   "dev cross-fitted minus C0": [
+    0.0010464929377860877,
+    0.0003189561898746353,
+    0.0018044338834523447
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": 0.0037189921693481886,
+    "not eligible": 0.0008701320650726427,
+    "novel bigram": 0.0005120633774821589,
+    "freq top50": 0.002846181277550017,
+    "freq 51-500": -0.0008149273990514055,
+    "freq rarer": -0.0018775275342077457,
+    "pos <= 4": 0.0009192113886004391,
+    "pos > 4": 0.0011154831866985087
+   },
+   "grid_configs": 40,
+   "search_seconds": 19.067397117614746,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "CC-M1b-2048": 2048
+    },
+    "tables_dense_float32_MB (c and m)": 133.21875,
+    "entries |w log ratio| > 0.01": 110261,
+    "centroid_MB": 0.5009765625,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 17461248,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 18.64218746777624
+   },
+   "select": {
+    "select_bits": 5.013654035481658,
+    "minus C0": [
+     0.0006356357348698773,
+     5.14014055064634e-05,
+     0.0012217724219154478
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": 0.0015215225709860841,
+     "not eligible": 0.0005806724840949906,
+     "novel bigram": -8.011533166047437e-05,
+     "freq top50": 0.0014780802697456534,
+     "freq 51-500": 0.0005478417396379439,
+     "freq rarer": -0.0024369511915005746,
+     "pos <= 4": 0.00108291967086968,
+     "pos > 4": 0.0003554926710812683
+    }
+   }
+  },
+  "CC-M2+M1b": {
+   "chosen on half 0": [
+    [
+     "CC-M2",
+     "CC-M1b-2048"
+    ],
+    [
+     1.0,
+     4.0
+    ],
+    [
+     0.25,
+     0.25
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "CC-M2",
+     "CC-M1b-1024"
+    ],
+    [
+     0.25,
+     4.0
+    ],
+    [
+     0.25,
+     0.25
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "CC-M2",
+     "CC-M1b-2048"
+    ],
+    [
+     0.5,
+     4.0
+    ],
+    [
+     0.25,
+     0.25
+    ]
+   ],
+   "dev cross-fitted bits": 4.990304607172345,
+   "dev cross-fitted minus C0": [
+    -0.003580919075595354,
+    -0.0059935436563570005,
+    -0.00113541371469731
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": 0.005543868982685126,
+    "not eligible": -0.004183072882144044,
+    "novel bigram": 0.009668266624759211,
+    "freq top50": 0.0007669120053774287,
+    "freq 51-500": -0.005693448765017929,
+    "freq rarer": -0.020006332331140537,
+    "pos <= 4": -0.006224077397460699,
+    "pos > 4": -0.0021482514838892354
+   },
+   "grid_configs": 800,
+   "search_seconds": 329.8929169178009,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "CC-M2": 12952,
+     "CC-M1b-2048": 2048
+    },
+    "tables_dense_float32_MB (c and m)": 975.7232666015625,
+    "entries |w log ratio| > 0.01": 524523,
+    "centroid_MB": 0.5009765625,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 127890000,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 20.03679156769067
+   },
+   "select": {
+    "select_bits": 5.010243237190715,
+    "minus C0": [
+     -0.00277516255607419,
+     -0.004553813918131242,
+     -0.0010020866720012581
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": 0.005084619700345472,
+     "not eligible": -0.003262808568616283,
+     "novel bigram": 0.010694899267455078,
+     "freq top50": -0.0018517977900042802,
+     "freq 51-500": -0.0016827692213868006,
+     "freq rarer": -0.010567277647856957,
+     "pos <= 4": -0.006775965484812966,
+     "pos > 4": -0.0002693779752664098
+    }
+   }
+  },
+  "CC-M1a": {
+   "chosen on half 0": [
+    [
+     "CC-M1a-1024"
+    ],
+    [
+     0.25
+    ],
+    [
+     0.25
+    ]
+   ],
+   "chosen on half 1": [
+    [
+     "CC-M1a-1024"
+    ],
+    [
+     0.25
+    ],
+    [
+     0.25
+    ]
+   ],
+   "final (all dev)": [
+    [
+     "CC-M1a-1024"
+    ],
+    [
+     0.25
+    ],
+    [
+     0.25
+    ]
+   ],
+   "dev cross-fitted bits": 4.9846883586566335,
+   "dev cross-fitted minus C0": [
+    -0.009197167591308088,
+    -0.01201127693392077,
+    -0.00646946859168929
+   ],
+   "dev by population (minus C0)": {
+    "retrieval-eligible": -0.013903551571539467,
+    "not eligible": -0.008886588648468495,
+    "novel bigram": 0.016917800271077133,
+    "freq top50": -0.015605209270032285,
+    "freq 51-500": 0.0016370372119731645,
+    "freq rarer": -0.012484692449029921,
+    "pos <= 4": -0.011293764706044748,
+    "pos > 4": -0.008060751844169656
+   },
+   "grid_configs": 40,
+   "search_seconds": 18.93567681312561,
+   "reused": "search from the first run (stopped in capacity accounting, before select)",
+   "capacity": {
+    "table_keys": {
+     "CC-M1a-1024": 1024
+    },
+    "tables_dense_float32_MB (c and m)": 66.609375,
+    "entries |w log ratio| > 0.01": 430883,
+    "centroid_MB": 0.501953125,
+    "FR_readout_params": 1099854,
+    "added_values_dense (one log-ratio table per key)": 8730624,
+    "inference_us_per_token (lookup + reweight + renormalise, numpy, 1 thread-ish)": 18.762666499242187
+   },
+   "select": {
+    "select_bits": 5.006036863603783,
+    "minus C0": [
+     -0.006981536143005744,
+     -0.009257601334832964,
+     -0.004613884854760649
+    ],
+    "by population (minus C0)": {
+     "retrieval-eligible": -0.00777401452569695,
+     "not eligible": -0.006932368251232466,
+     "novel bigram": 0.019374961042818967,
+     "freq top50": -0.01577239124849145,
+     "freq 51-500": 0.011097834751896508,
+     "freq rarer": -0.01582127876045608,
+     "pos <= 4": -0.010282318095576752,
+     "pos > 4": -0.0049141889957748704
+    }
+   }
+  }
+ },
+ "select_read_at": "2026-12-03T23:53:10Z",
+ "C0_select_bits": 5.013018399746789,
+ "generation_arms": [
+  "CC-M2+M1b",
+  "M0-M2+M1b"
+ ],
+ "seconds": 138.14958119392395
+}

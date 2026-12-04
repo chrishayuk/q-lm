@@ -1,0 +1,15 @@
+{
+ "note": "EXPLORATORY (2026-12-03): QLM-TRANSFORM-001 stage 1, the 10k generation path (docs/qlm-transform-001-stage1-protocol.md,",
+ "cell": "10k",
+ "prompts": 121,
+ "samples_per_prompt": 8,
+ "sentences": 3,
+ "cap": 40,
+ "temperature": 1.0,
+ "cache_betas_transferred": {
+  "content": 2.663124057708125,
+  "stop": 0.42135076723409576,
+  "source": "bind-night-100k.json H1@10 cache + trigger (mean); trigger omitted"
+ },
+ "m0_tables": "runs/transform/m0-10k.npz"
+}

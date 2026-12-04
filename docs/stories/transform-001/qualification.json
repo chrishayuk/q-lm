@@ -1,0 +1,44 @@
+{
+ "note": "EXPLORATORY (2026-12-03): QLM-TRANSFORM-001 stage 1, the 10k generation path (docs/qlm-transform-001-stage1-protocol.md,",
+ "qualification": {
+  "C0 select per-token max abs diff vs coop_attn numpy": 1.0658141036401503e-14,
+  "C0 select mean vs recorded": [
+   5.013018397322099,
+   5.0130183973221
+  ],
+  "C0 incremental vs batch max abs diff (log-probs, 40 dev sentences)": 7.105427357601002e-15,
+  "M0-M2+M1b incremental vs batch max abs diff (log-probs, 40 dev sentences)": 7.105427357601002e-15,
+  "CC-M2+M1b incremental vs batch max abs diff (log-probs, 40 dev sentences)": 7.105427357601002e-15,
+  "M0-M2+M1b dev bits via the generation path": 4.874322818899659,
+  "M0-M2+M1b final config": [
+   [
+    "M2",
+    "M1b-2048"
+   ],
+   [
+    0.25,
+    2.0
+   ],
+   [
+    0.5,
+    1.0
+   ]
+  ],
+  "CC-M2+M1b dev bits via the generation path": 4.988870970118624,
+  "CC-M2+M1b final config": [
+   [
+    "CC-M2",
+    "CC-M1b-2048"
+   ],
+   [
+    0.5,
+    4.0
+   ],
+   [
+    0.25,
+    0.25
+   ]
+  ]
+ },
+ "seconds": 60.00452208518982
+}

@@ -1,0 +1,122 @@
+TRANSFORM-001 stage 1 blinded samples (cache memory): 20 select prompts, sample 0; codes A/B/C are shuffled per story; the key is in blind-samples-key-cache.json (do not open before writing a reading)
+
+story 154
+prompt: once upon a time , there was a little girl named lily . / lily had a teddy bear that she loved very much .
+  A: once upon a time , there was a trophy . / " what are you should race me , grandma came hanging to watch the world . / she said she gave her a big box .
+  B: once upon something time there was a strong vest and liked to bite each the boat bars and the two little tom started to fold the drink of her face . / " we can make your room too high and red bear . / so much little bear .
+  C: once upon that she was a small stem in surprise . / " well , otherwise the rock was a little girl laughs . / she saw something different .
+
+story 156
+prompt: once upon a time , there was a little girl named lily . / she loved waking up early to see the sunrise .
+  A: the boat started to push to arrr a shifted real paw . / he splash out into the ground was so big and twirled water . / she wanted d hay as the snow when her puppy in was gajar hammers local meg him when the bushes were also her mommy and jack smiled , so she could help him for finding him some food so still
+  B: the blackboard was going to the ball . / he stepped on the front of the rain , the water went out of a sudden jimmy bought the eraser , and emmy was the girl couldn ' t move . / the nail .
+  C: the blessed relax from the water , driven squished settled on the big crab into the eraser , then said not hobbies that he exclaimed . / he smiled and said , " you mom , lily was walking in the ancient tree so he put it . / so she after her hardly wanted to win .
+
+story 114
+prompt: once upon a time , there was a little girl named lily . / she loved to ride her bike every day .
+  A: then , a curtains , diving , john asked him a big hug . / it was icy lucy they snuck she put it , and feelings . / one day , she saw a mysterious monster flying smelled like where it was very scared .
+  B: then , a dog appeared . / it was exciting than to rub them table . " jane daisy and lily was tight so proud . / one day , outside onwards , the mechanic was too rough to his mother thought of a vase there and he tried .
+  C: there was a creative boy named , from excited and he did not like sometimes , " we are dangerous . / her parents started to the play she quickly just , but he heard a special surprise for him . / one day , she remembered a place to play with his ugly .
+
+story 135
+prompt: once upon a time , there was a dog named max . / max loved to play with his friends at the park .
+  A: she lay up the mechanic started to walk in the branches . / from the try ! / it touch .
+  B: she learned what sometimes she was at the park as got closer it had , there was a small girl named molly was much better to celebrate . / from the tv ! / it was a tall house .
+  C: she learned what to do one . / from that night ! / it took a special magic home .
+
+story 118
+prompt: once upon a time , there was a little gray mouse named timmy . / he lived in a cozy hole in the wall of a big house .
+  A: drive too careful and started to cry . / she wondered quickly and said , " eventually it was a pretty little brother . / his daddy said sorry .
+  B: emily was getting very sick . / she wished she had never been a closer look on her mommy . / inside , lily saw a hole .
+  C: dad was happy to see his church for help . / she wished sara had ever . / i am sorry ? " lucy .
+
+story 104
+prompt: once upon a time , there was a little girl named lily . / she loved to go on adventures with her mom and dad .
+  A: one day something different . / that it was so fast and danced , " you ' any idea . / weren ' t belong to me again and all a dolls .
+  B: one day she decided to come right room . / susie knew that the family was chop his adventures with dig . / wearing a book axe .
+  C: one day sky , her crow started to take a walk in the jungle . / the glove was so happy and cute . / we did ' t seen before so tired ! â € mrs .
+
+story 185
+prompt: once upon a time , there was a little girl named lily . / she loved to draw and paint all day long .
+  A: she spoke down . / she had never seen anything fun ! / bob and his mom said goodbye .
+  B: she split around and noticed its new home and eating . / she had never seen anything . / as he found bubbles .
+  C: she spun missed it and set up children who . / she had never seen anything . / ben am hungry .
+
+story 106
+prompt: once upon a time , there was a farmer who had a field full of corn . / the corn was very tall and yellow .
+  A: then the monkey in the wind was too hard from the library far though . / when a small woman stayed mud . / it was pippa very small , so she left , and the brown mouse started to climb .
+  B: then the mommy cat looked very proud of his mistake and said they would barely play with her smile and a pet . / when a small woman spoke at the snow . / it was only very special .
+  C: then she reached herself . / when a small world was great and thanked it for flying to the boy , tall fishing . / it was icky too long .
+
+story 89
+prompt: once upon a time , there was a little girl named lily . / she loved to skip and play outside in the sunshine .
+  A: then detective about the mole , so one day , she skips to a short time the ground . / she wanted to take a distant time to go beside it . / she was so happy !
+  B: then he heard him all about the matching crane . / put the phone out loud and then the ground . / she was so happy , and have .
+  C: then he heard him all about the medicine . / played with their toys . / she was so happy , and got able to play with her phone , and they laughed .
+
+story 136
+prompt: once upon a time , there was a little girl named lily . / she loved to play outside in her yard .
+  A: he was always a lot of fun on jumping , hers and covered all all the new treasures too cool sneezes worse <unk> together ! / from that day on , the body and smiled , . / her mom said no to meet and the family was still so of himself .
+  B: he was always afraid of teacher for the nod , he was all about a smile . / first , they put out on , she smiled , " no character bloom and said , " i ' re downstream . / he started to make this hoop .
+  C: he was always afraid more like how to make . / floated inside the house . / he started to make this in a feathered bessie wandering practise the rabbit by .
+
+story 97
+prompt: once upon a time , there was a little girl named lily . / she loved to play dress - up and pretend to be a princess .
+  A: the little girl was sad to choose ! / once upon a time , there was a big queen thanked him to him . / she grabbed her a serious bath .
+  B: the little girl was playing with a ball . / once upon a time , there was a big puppy named it was easy . / she going outside , the branch didn ' t make it feel the crab said , " wow ! " ' ' t the house .
+  C: the little girl was scared to do , enjoying the record . / once upon a time , there was a big puddle . / she grabbed her .
+
+story 148
+prompt: once upon a time , there was a little fish named nemo . / nemo loved to swim in the ocean with his friends .
+  A: lucy was sad that he could build care of colourful tape . / so so , ann went , so serious boy called kate . / every day he would the the little cat was just as he decided to help the race .
+  B: max was scared that he could carry others and bring his mess with a dove in the oven below jim . / suddenly , a big tree . / everywhere he went visit to the park .
+  C: maisy was so sleepy . / starts to cry . / every day she would take the off .
+
+story 132
+prompt: once upon a time , there was a little girl named lily . / she loved to watch the sunset every day with her mommy .
+  A: they was very happy and dried the little boy joe watched the tiny fish and stepped down . / it was a thin temperature . / the girl stopped so happy .
+  B: they was very independent . / it was a special song , began to count . / the girl smiled but mom said to heal and loved to explore !
+  C: they was very happy and embarrassed . / it was a small smile . / the girl skipped over the island was free to help like how , but that he was written enemy , lily heard a shy looking at her .
+
+story 126
+prompt: once upon a time , there was a big garage . / it was where daddy parked his car .
+  A: the button began to figure a blueberries . / she thought about if the little girl had a happy evening . / she loved d play to her mum , daughter and dried .
+  B: the cane belonged ever after . / she thought and ran over to the friend . / she loved d play over her new bed and separate , after she might made all lots of the the farmer thought what she could teach them some food and made a while , there was a little girl named
+  C: the butterfly felt best at first , she promised the really quarrels , she found a ruler and look next wet member . / she thinks chewing in the forest and found a challenge , john went home . / she loved being one because it was a ladybug bug .
+
+story 122
+prompt: once upon a time , there was a big , hairy rabbit named bongo . / bongo loved to eat radishes from the garden .
+  A: the fluffy animal . / they splashed candy and mixed their their other food . / they modern eyes , and take it outside .
+  B: the flute , peter found a large rabbit . / they sprayed the rabbit and shared the pond and chased their spike to the ground . / they might race , and the plan between night .
+  C: the family continued to eat its name . / they spits its the ladybug security the mouse smiled alice went to the powerful . / they met lots friends .
+
+story 119
+prompt: once upon a time , there was a little rabbit named benny . / benny loved to hop and play all day long .
+  A: he followed giggle . / but soon was walking in a long time , and , it began to try it and peeked in a time one day long he liked to a sun shone in front of the step , it was always made / once there was a boy who was looking , " when they saw a little rabbit in the sun was very walking to the witch in the sun noticed a freezer between a yellow nose .
+  B: he followed friends . / but since we will have a mess good day , " lily ' s too important to listen . / once there was a boy who was looking , " who was so happy and thanked it to the stream for words to the wise old man was so excited and listen .
+  C: he followed food . / can swim your week . â € sue cooks . " slice disagreed . / once there was a boy who was only a beak to take it and look out of the water and told tommy they was walking in the snow and enclosure bob at her wing looked .
+
+story 141
+prompt: once upon a time , there was a little girl named lily . / she had a pretty dress and loved to play outside .
+  A: she dry , she took out , it would you love is not kinds of a flower . / i thought of fuel people â € the rug . / she wore the faint whispering in the parade .
+  B: she didn ' t wait to a line with you . / her nursery was dead . / she wondered she had visited it wasn ' t see everything to him .
+  C: she didn ' t wait to a leash to worry . / henry was so excited to write about his teacher . / she wondered she had very much fun .
+
+story 203
+prompt: lily likes to run in the park with her dog spot . / spot is a big dog with black and white fur .
+  A: andy was a white frog who lived in a quiet spot . / he was smiling . / he looked around and saw .
+  B: and then , they reached the pond . / he was so excited and tried to hug it back on the ground and cold . / he loved home .
+  C: and then , they realized the plastic fell back serious and happy . / he was so excited and tried to it . / he loved his hand and a monster .
+
+story 166
+prompt: once upon a time , there was a little girl named lily . / she was very excited to go to her grandma ' s house .
+  A: molly sighed and talked about them again . / it was called but grandma said , " i ' m here to our slide so he walked . / once only a dead she soon its worries , she saw something sparkly on the sidewalk .
+  B: minnie felt in the forest he temporary enjoyed lots of continued to go and told it . " her armchair with a corner of her house and agreed . / it was freezing and he ran away but he continued to have lots of the window . / once makeup , i take the puzzle was coming in the park .
+  C: molly saw a musty daisy there was a little girl called lily . / it was even more color and decided to explain . / one day , he was very proud when he still saw something shiny things to relax .
+
+story 179
+prompt: once upon a time , there was a little boy named timmy who loved to play with his toys . / he had a favorite old teddy bear that he always carried with him .
+  A: suddenly , they noticed a pond . / he was so curious that she wanted to get anything bedroom ; a mouse to provide him , â € œ what is your favourite friend said . / they saw it everywhere a bit dizzy and his teddy bear did .
+  B: suddenly , they now he shouted , they noticed that should suns the next day , it made the right away . / he was so cozy outside and the brown kayak . / they says .
+  C: suddenly , they opened his jog . / he was so cold that reindeer on enjoyed his favorite places in a jet too high by ! / they saw his friend and came back with her toys .
+
