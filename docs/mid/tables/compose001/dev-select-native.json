@@ -1,0 +1,9416 @@
+{
+ "native": "/Users/christopherhay/chris-source/esoteric/q-lm/data/mid/bin/qlm-synth-stages-caedca2",
+ "libraries": [
+  {
+   "seed": 310,
+   "kept": 60,
+   "missing": [
+    "sumpre"
+   ]
+  },
+  {
+   "seed": 311,
+   "kept": 63,
+   "missing": [
+    "sumpre"
+   ]
+  },
+  {
+   "seed": 312,
+   "kept": 62,
+   "missing": [
+    "sumpre"
+   ]
+  },
+  {
+   "seed": 313,
+   "kept": 59,
+   "missing": [
+    "sumpre"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 2964,
+   "steps": 125163,
+   "select": null,
+   "secs": 0.0,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "rem",
+    "min2",
+    "max2",
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 188768,
+   "steps": 1489294,
+   "select": {
+    "expansions": 181080,
+    "steps": 1035889,
+    "cut": null
+   },
+   "secs": 0.02,
+   "scores": {
+    "needed": {
+     "rem": 6
+    },
+    "offered": [
+     6,
+     6,
+     4,
+     4
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "rem",
+    "absdiff",
+    "lin2,-2,0",
+    "lin1,-1,0"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 9247,
+   "steps": 526123,
+   "select": {
+    "expansions": 504,
+    "steps": 25131,
+    "cut": null
+   },
+   "secs": 0.0,
+   "scores": {
+    "needed": {
+     "rem": 7
+    },
+    "offered": [
+     7,
+     5,
+     5,
+     5
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "max2",
+    "lin3,1,-1",
+    "rem",
+    "lin0,-2,2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 11298,
+   "steps": 722869,
+   "select": null,
+   "secs": 0.0,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 424518,
+   "steps": 54268358,
+   "select": null,
+   "secs": 0.2,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "mul",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 27470,
+   "steps": 3595357,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "tri",
+    "max2",
+    "look",
+    "lin2,-2,2"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 344628042,
+   "select": {
+    "expansions": 183852,
+    "steps": 1015010,
+    "cut": null
+   },
+   "secs": 1.53,
+   "scores": {
+    "needed": {
+     "tri": 4,
+     "mul": 2,
+     "absdiff": 3
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "max2",
+    "tri",
+    "look1d",
+    "lin1,1,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 5624041,
+   "steps": 55822267,
+   "select": {
+    "expansions": 504,
+    "steps": 21771,
+    "cut": null
+   },
+   "secs": 0.27,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "mul": 2,
+     "absdiff": 2
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "look",
+    "min2",
+    "lin2,-1,0",
+    "lin2,-2,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 347245056,
+   "select": null,
+   "secs": 2.12
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 15142658,
+   "steps": 2767988107,
+   "select": null,
+   "secs": 10.52
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "max2",
+    "tri",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 26656,
+   "steps": 3010415,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "lin1,-1,-1",
+    "lin3,2,-1",
+    "dbl1",
+    "lin2,2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 759151287,
+   "select": {
+    "expansions": 191376,
+    "steps": 1052684,
+    "cut": null
+   },
+   "secs": 1.48,
+   "scores": {
+    "needed": {
+     "max2": 2,
+     "tri": 2,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "trip",
+    "lin2,1,0",
+    "add3",
+    "lin3,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 872351796,
+   "select": {
+    "expansions": 504,
+    "steps": 22317,
+    "cut": null
+   },
+   "secs": 5.06,
+   "scores": {
+    "needed": {
+     "max2": 1,
+     "tri": 2,
+     "mul": 1
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "rem",
+    "lin1,-1,-1",
+    "dbl1",
+    "lin2,2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 23747003,
+   "steps": 284669678,
+   "select": null,
+   "secs": 1.09
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 12584740,
+   "steps": 2500589184,
+   "select": null,
+   "secs": 7.99
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "rem",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 315852,
+   "steps": 20036365,
+   "select": null,
+   "secs": 0.08,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "hopplus",
+    "min2",
+    "lin1,-1,1",
+    "lin0,-1,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 26777146,
+   "steps": 213581354,
+   "select": {
+    "expansions": 180684,
+    "steps": 1048439,
+    "cut": null
+   },
+   "secs": 1.54,
+   "scores": {
+    "needed": {
+     "mul": 4,
+     "tri": 4,
+     "rem": 4
+    },
+    "offered": [
+     6,
+     6,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "min2",
+    "tri",
+    "max2",
+    "rem"
+   ],
+   "recall": 0.6666666666666666,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 11501869,
+   "steps": 108986695,
+   "select": {
+    "expansions": 504,
+    "steps": 22019,
+    "cut": null
+   },
+   "secs": 0.65,
+   "scores": {
+    "needed": {
+     "mul": 3,
+     "tri": 4,
+     "rem": 4
+    },
+    "offered": [
+     5,
+     4,
+     4,
+     4
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,2,1",
+    "tri",
+    "max2",
+    "lin1,1,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 8494108,
+   "steps": 110821762,
+   "select": null,
+   "secs": 0.46
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 18605232,
+   "steps": 3497565339,
+   "select": null,
+   "secs": 12.23
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "hop",
+    "max2",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 946881,
+   "steps": 106564752,
+   "select": null,
+   "secs": 0.43,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "hop",
+    "mul",
+    "lin1,1,-1",
+    "lin2,-1,1"
+   ],
+   "recall": 0.6666666666666666,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 296025623,
+   "select": {
+    "expansions": 179892,
+    "steps": 1039566,
+    "cut": null
+   },
+   "secs": 1.53,
+   "scores": {
+    "needed": {
+     "hop": 7,
+     "max2": 3,
+     "mul": 7
+    },
+    "offered": [
+     7,
+     7,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin3,-1,0",
+    "dbl",
+    "mul",
+    "muladd"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 710968434,
+   "select": {
+    "expansions": 504,
+    "steps": 22403,
+    "cut": null
+   },
+   "secs": 1.78,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 2,
+     "mul": 4
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,2,-1",
+    "lin2,-2,-1",
+    "tri",
+    "hop"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 522452112,
+   "select": null,
+   "secs": 1.56
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 13126727,
+   "steps": 2448020782,
+   "select": null,
+   "secs": 7.45
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "mul",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 90229,
+   "steps": 6573209,
+   "select": null,
+   "secs": 0.03,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "add3",
+    "tri",
+    "lin1,-1,0",
+    "lin1,-2,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 561672486,
+   "select": {
+    "expansions": 189792,
+    "steps": 1063595,
+    "cut": null
+   },
+   "secs": 3.49,
+   "scores": {
+    "needed": {
+     "absdiff": 2,
+     "tri": 4,
+     "mul": 2
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin2,1,0",
+    "add3",
+    "mul",
+    "hop1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 898602857,
+   "select": {
+    "expansions": 504,
+    "steps": 22365,
+    "cut": null
+   },
+   "secs": 4.76,
+   "scores": {
+    "needed": {
+     "absdiff": 1,
+     "tri": 3,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "trip",
+    "lin2,1,1",
+    "lin2,-1,1",
+    "hop"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 444861249,
+   "select": null,
+   "secs": 1.55
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 18865040,
+   "steps": 3723049395,
+   "select": null,
+   "secs": 12.73
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "absdiff",
+    "rem",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 47541,
+   "steps": 6658105,
+   "select": null,
+   "secs": 0.02,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "inc",
+    "tri",
+    "max1",
+    "lin2,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 27252001,
+   "steps": 441310435,
+   "select": {
+    "expansions": 181872,
+    "steps": 1039973,
+    "cut": null
+   },
+   "secs": 1.38,
+   "scores": {
+    "needed": {
+     "rem": 4,
+     "absdiff": 4,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "min2",
+    "lin3,-2,0",
+    "max2",
+    "rem"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 415767522,
+   "select": {
+    "expansions": 504,
+    "steps": 26718,
+    "cut": null
+   },
+   "secs": 2.09,
+   "scores": {
+    "needed": {
+     "rem": 4,
+     "absdiff": 1,
+     "mul": 3
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "hopplus",
+    "inc",
+    "tri",
+    "look1a"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 3404558,
+   "steps": 38572778,
+   "select": null,
+   "secs": 0.15
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 13530792,
+   "steps": 3427513559,
+   "select": null,
+   "secs": 9.08
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "max2",
+    "rem",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 1772128,
+   "steps": 183114776,
+   "select": null,
+   "secs": 0.41,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "max2",
+    "lin2,-1,1",
+    "lin2,-1,2",
+    "lin3,-1,2"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1464049019,
+   "select": {
+    "expansions": 177120,
+    "steps": 1021693,
+    "cut": null
+   },
+   "secs": 3.8,
+   "scores": {
+    "needed": {
+     "rem": 2,
+     "mul": 3,
+     "max2": 5
+    },
+    "offered": [
+     5,
+     5,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "max2",
+    "min2",
+    "lin3,-2,0",
+    "lin1,1,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 454282683,
+   "select": {
+    "expansions": 504,
+    "steps": 26165,
+    "cut": null
+   },
+   "secs": 2.53,
+   "scores": {
+    "needed": {
+     "rem": 0,
+     "mul": 2,
+     "max2": 5
+    },
+    "offered": [
+     5,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,2,2",
+    "lin3,-1,0",
+    "lin2,-1,2",
+    "lin3,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2265405339,
+   "select": null,
+   "secs": 4.11
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 9719231,
+   "steps": 4096046814,
+   "select": null,
+   "secs": 6.43
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "absdiff",
+    "tri",
+    "mul",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 16650291,
+   "steps": 280309665,
+   "select": null,
+   "secs": 1.13,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "lin2,1,-1",
+    "mul",
+    "lin2,-1,0",
+    "lin1,1,-1"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 528677603,
+   "select": {
+    "expansions": 174348,
+    "steps": 925380,
+    "cut": null
+   },
+   "secs": 2.33,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "absdiff": 1,
+     "max2": 1,
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin1,-1,0",
+    "absdiff",
+    "lin2,2,2",
+    "rem"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 28041239,
+   "steps": 296983105,
+   "select": {
+    "expansions": 504,
+    "steps": 22761,
+    "cut": null
+   },
+   "secs": 1.46,
+   "scores": {
+    "needed": {
+     "tri": 1,
+     "absdiff": 3,
+     "max2": 1,
+     "mul": 1
+    },
+    "offered": [
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,-1,0",
+    "lin2,-1,0",
+    "lin1,1,-1",
+    "hopplus"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 20237355,
+   "steps": 144063027,
+   "select": null,
+   "secs": 1.07
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 18392035,
+   "steps": 3186722141,
+   "select": null,
+   "secs": 12.71
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "mul",
+    "absdiff",
+    "max2",
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 26851792,
+   "steps": 364072029,
+   "select": null,
+   "secs": 1.93,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "mul",
+    "muladd",
+    "absdiff",
+    "hop1"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 790517033,
+   "select": {
+    "expansions": 187416,
+    "steps": 1049561,
+    "cut": null
+   },
+   "secs": 2.74,
+   "scores": {
+    "needed": {
+     "hop": 4,
+     "max2": 3,
+     "absdiff": 5,
+     "mul": 5
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "absdiff",
+    "lin2,-2,0",
+    "lin1,-1,0",
+    "rem"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 202190689,
+   "select": {
+    "expansions": 504,
+    "steps": 22043,
+    "cut": null
+   },
+   "secs": 1.6,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 3,
+     "absdiff": 5,
+     "mul": 3
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,1,0",
+    "add3",
+    "hopplus",
+    "lin0,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 929759014,
+   "select": null,
+   "secs": 4.31
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 17105123,
+   "steps": 3572613739,
+   "select": null,
+   "secs": 12.19
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "mul",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 726751,
+   "steps": 80440884,
+   "select": null,
+   "secs": 0.31,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "lin2,-2,1",
+    "max2",
+    "max1",
+    "lin2,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 595451739,
+   "select": {
+    "expansions": 169596,
+    "steps": 916660,
+    "cut": null
+   },
+   "secs": 2.99,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "mul": 2,
+     "absdiff": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin0,2,2",
+    "lin1,1,2",
+    "lin3,-1,2",
+    "max1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 610705755,
+   "select": {
+    "expansions": 504,
+    "steps": 20979,
+    "cut": null
+   },
+   "secs": 2.04,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 2,
+     "absdiff": 1
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,2,2",
+    "lin2,-2,1",
+    "max2",
+    "max1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 407081070,
+   "select": null,
+   "secs": 1.95
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 16744477,
+   "steps": 3063761475,
+   "select": null,
+   "secs": 11.9
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 4264023995,
+   "select": null,
+   "secs": 28.68
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "lin2,-2,0",
+    "absdiff",
+    "lin1,-1,0",
+    "hopplus"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3414442943,
+   "select": {
+    "expansions": 7862,
+    "steps": 46764,
+    "cut": null
+   },
+   "secs": 57.24,
+   "scores": {
+    "needed": {
+     "mul": 3
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin2,-2,1",
+    "tri",
+    "lin1,-1,1",
+    "lin3,1,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 9364303,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 60,
+    "steps": 2618,
+    "cut": null
+   },
+   "secs": 12.83,
+   "scores": {
+    "needed": {
+     "mul": 1
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "look1a",
+    "lin3,2,-1",
+    "lin2,-2,0",
+    "min2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3674960874,
+   "select": null,
+   "secs": 34.07
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 25582123,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 32.11
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 4999979881,
+   "select": null,
+   "secs": 26.65
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "muladd",
+    "inc",
+    "square",
+    "lin1,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 28966085,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 53046,
+    "steps": 309004,
+    "cut": null
+   },
+   "secs": 27.85,
+   "scores": {
+    "needed": {
+     "mul": 6
+    },
+    "offered": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin3,1,1",
+    "lin1,2,1",
+    "lin2,1,1",
+    "lin3,-1,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 14114777,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 226,
+    "steps": 9288,
+    "cut": null
+   },
+   "secs": 6.24,
+   "scores": {
+    "needed": {
+     "mul": 2
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "neg",
+    "lin2,-1,0",
+    "lookdbl",
+    "lin2,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1338947838,
+   "select": null,
+   "secs": 26.6
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27618063,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 29.77
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2220215680,
+   "select": null,
+   "secs": 28.5
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "lin3,-1,0",
+    "lin2,-2,2",
+    "absdiff",
+    "lin2,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 19346994,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 56382,
+    "steps": 416208,
+    "cut": null
+   },
+   "secs": 20.05,
+   "scores": {
+    "needed": {
+     "rem": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "lin2,-2,1",
+    "lin1,-1,1",
+    "absdiff",
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 20517205,
+   "steps": 2107967026,
+   "select": {
+    "expansions": 226,
+    "steps": 14412,
+    "cut": null
+   },
+   "secs": 21.13,
+   "scores": {
+    "needed": {
+     "rem": 3
+    },
+    "offered": [
+     6,
+     6,
+     4,
+     3
+    ]
+   },
+   "exact": 54,
+   "held": 60,
+   "success": false,
+   "nodes": 2
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,2,1",
+    "mulplus",
+    "lin0,2,1",
+    "hop1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 14033014,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 11.52
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 24452997,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 35.4
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 2,
+   "offered": [
+    "tri",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 7734545,
+   "steps": 831376530,
+   "select": null,
+   "secs": 4.64,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "tri",
+    "min2",
+    "max2",
+    "lin2,-2,1"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3415281590,
+   "select": {
+    "expansions": 168804,
+    "steps": 967076,
+    "cut": null
+   },
+   "secs": 29.93,
+   "scores": {
+    "needed": {
+     "mul": 4,
+     "tri": 5
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "tri",
+    "add3",
+    "trip",
+    "lin2,1,0"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3060867446,
+   "select": {
+    "expansions": 504,
+    "steps": 22671,
+    "cut": null
+   },
+   "secs": 30.14,
+   "scores": {
+    "needed": {
+     "mul": 3,
+     "tri": 6
+    },
+    "offered": [
+     6,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,1,1",
+    "lin0,2,1",
+    "hop",
+    "lin1,-1,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 23454290,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 21.88
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 28973447,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 37.71
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2495872461,
+   "select": null,
+   "secs": 23.66
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "muladd",
+    "lin3,-2,0",
+    "mul",
+    "lin2,-1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 19451388,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 7862,
+    "steps": 41483,
+    "cut": null
+   },
+   "secs": 27.8,
+   "scores": {
+    "needed": {
+     "tri": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "mul",
+    "square",
+    "muladd",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 16067189,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 60,
+    "steps": 2900,
+    "cut": null
+   },
+   "secs": 22.9,
+   "scores": {
+    "needed": {
+     "tri": 2
+    },
+    "offered": [
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,1,2",
+    "lin2,-1,1",
+    "lin3,1,-1",
+    "lin0,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 11303888,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 14.04
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27328460,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 31.43
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 310,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 4842852,
+   "steps": 32270076,
+   "select": null,
+   "secs": 0.44,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 310,
+   "arm": "pair4",
+   "library": 60,
+   "offered": [
+    "lin3,-1,1",
+    "add3",
+    "muladd",
+    "hopplus"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3579240693,
+   "select": {
+    "expansions": 184248,
+    "steps": 999090,
+    "cut": null
+   },
+   "secs": 45.03,
+   "scores": {
+    "needed": {
+     "hop": 6
+    },
+    "offered": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 310,
+   "arm": "direct4",
+   "library": 60,
+   "offered": [
+    "hop",
+    "hop1",
+    "lin0,1,2",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 10449995,
+   "steps": 317684643,
+   "select": {
+    "expansions": 504,
+    "steps": 22407,
+    "cut": null
+   },
+   "secs": 2.19,
+   "scores": {
+    "needed": {
+     "hop": 5
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 310,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lookdbl",
+    "neg",
+    "lin1,1,-1",
+    "lin3,-1,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1250531694,
+   "select": null,
+   "secs": 29.59
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 310,
+   "arm": "full",
+   "library": 60,
+   "offered": 60,
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 14984180,
+   "steps": 2578363788,
+   "select": null,
+   "secs": 13.37,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 2949,
+   "steps": 127195,
+   "select": null,
+   "secs": 0.0,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "monus",
+    "lin2,-1,0",
+    "sub3",
+    "look2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 8303327,
+   "steps": 666281822,
+   "select": {
+    "expansions": 252903,
+    "steps": 1534370,
+    "cut": null
+   },
+   "secs": 4.34,
+   "scores": {
+    "needed": {
+     "rem": 2
+    },
+    "offered": [
+     6,
+     6,
+     6,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "monus",
+    "rem",
+    "absdiff",
+    "lin1,-1,0"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 8168,
+   "steps": 444221,
+   "select": {
+    "expansions": 579,
+    "steps": 29037,
+    "cut": null
+   },
+   "secs": 0.0,
+   "scores": {
+    "needed": {
+     "rem": 5
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "look2",
+    "lin1,2,2",
+    "lin2,1,2",
+    "lookdbl"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 25964273,
+   "steps": 255172150,
+   "select": null,
+   "secs": 0.98
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 681849,
+   "steps": 80963951,
+   "select": null,
+   "secs": 0.3,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "mul",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 26767,
+   "steps": 3976719,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "look1",
+    "hop1",
+    "look11",
+    "look"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 6225150,
+   "steps": 47337965,
+   "select": {
+    "expansions": 256326,
+    "steps": 1441685,
+    "cut": null
+   },
+   "secs": 0.24,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 2,
+     "absdiff": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "mul",
+    "tri",
+    "hopplus",
+    "lin3,-1,0"
+   ],
+   "recall": 0.6666666666666666,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 606636737,
+   "select": {
+    "expansions": 579,
+    "steps": 26432,
+    "cut": null
+   },
+   "secs": 1.75,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "mul": 4,
+     "absdiff": 1
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,1,-1",
+    "lin2,-2,-1",
+    "lin1,-2,1",
+    "tri"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 29593752,
+   "steps": 241497569,
+   "select": null,
+   "secs": 1.27
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 9774069,
+   "steps": 2100164895,
+   "select": null,
+   "secs": 5.95
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "tri",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 19900,
+   "steps": 1648837,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin2,1,0",
+    "muladb",
+    "muladd",
+    "lin3,1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1275033308,
+   "select": {
+    "expansions": 235788,
+    "steps": 1277411,
+    "cut": null
+   },
+   "secs": 2.26,
+   "scores": {
+    "needed": {
+     "max2": 3,
+     "tri": 3,
+     "mul": 3
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "lin2,1,0",
+    "muladb",
+    "trip",
+    "muladd"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 29220375,
+   "steps": 543388595,
+   "select": {
+    "expansions": 579,
+    "steps": 25061,
+    "cut": null
+   },
+   "secs": 1.37,
+   "scores": {
+    "needed": {
+     "max2": 1,
+     "tri": 1,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,-2,1",
+    "lin2,2,1",
+    "lin3,-1,0",
+    "lin1,-2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 702651863,
+   "select": null,
+   "secs": 2.82
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 4341687,
+   "steps": 682372805,
+   "select": null,
+   "secs": 2.4,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "rem",
+    "tri",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 309251,
+   "steps": 13781621,
+   "select": null,
+   "secs": 0.08,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lookx",
+    "lin1,-1,2",
+    "monus",
+    "rem"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 251342123,
+   "select": {
+    "expansions": 259260,
+    "steps": 1451373,
+    "cut": null
+   },
+   "secs": 1.52,
+   "scores": {
+    "needed": {
+     "mul": 5,
+     "tri": 4,
+     "rem": 6
+    },
+    "offered": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "monus",
+    "rem",
+    "absdiff",
+    "lin1,-1,0"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 15962324,
+   "steps": 152998362,
+   "select": {
+    "expansions": 579,
+    "steps": 25240,
+    "cut": null
+   },
+   "secs": 1.03,
+   "scores": {
+    "needed": {
+     "mul": 1,
+     "tri": 1,
+     "rem": 5
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,1,-1",
+    "look11",
+    "lookx",
+    "lin2,2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 301912255,
+   "select": null,
+   "secs": 1.36
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 16744634,
+   "steps": 2478473277,
+   "select": null,
+   "secs": 11.52
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "max2",
+    "mul",
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 734078,
+   "steps": 64795342,
+   "select": null,
+   "secs": 0.32,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lookdbl",
+    "mul",
+    "hop1",
+    "sub3"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 10051858,
+   "steps": 1158129478,
+   "select": {
+    "expansions": 226497,
+    "steps": 1234263,
+    "cut": null
+   },
+   "secs": 4.22,
+   "scores": {
+    "needed": {
+     "hop": 4,
+     "max2": 3,
+     "mul": 5
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "mul",
+    "add3",
+    "lin2,1,0",
+    "muladd"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1102206503,
+   "select": {
+    "expansions": 579,
+    "steps": 25131,
+    "cut": null
+   },
+   "secs": 3.43,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 3,
+     "mul": 5
+    },
+    "offered": [
+     5,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,2,2",
+    "lin2,-1,0",
+    "lin0,-1,0",
+    "lin2,2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 543463583,
+   "select": null,
+   "secs": 1.88
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 13552285,
+   "steps": 1915848589,
+   "select": null,
+   "secs": 7.28
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "absdiff",
+    "mul",
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 86204,
+   "steps": 6272849,
+   "select": null,
+   "secs": 0.03,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin1,1,-1",
+    "mul",
+    "tri",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 361314,
+   "steps": 10729343,
+   "select": {
+    "expansions": 235299,
+    "steps": 1277660,
+    "cut": null
+   },
+   "secs": 0.07,
+   "scores": {
+    "needed": {
+     "absdiff": 2,
+     "tri": 3,
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     2
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "lin3,-2,0",
+    "lin2,-1,1",
+    "hop1",
+    "trip"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 523811291,
+   "select": {
+    "expansions": 579,
+    "steps": 25230,
+    "cut": null
+   },
+   "secs": 2.09,
+   "scores": {
+    "needed": {
+     "absdiff": 1,
+     "tri": 2,
+     "mul": 1
+    },
+    "offered": [
+     3,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "absdiff",
+    "lin2,-1,1",
+    "hop1",
+    "lin3,1,1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1120178003,
+   "select": null,
+   "secs": 2.78
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 13668113,
+   "steps": 3565267359,
+   "select": null,
+   "secs": 8.22
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "rem",
+    "absdiff",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 45567,
+   "steps": 5561516,
+   "select": null,
+   "secs": 0.02,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin3,2,-1",
+    "lin3,-1,2",
+    "lin3,1,0",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1471194150,
+   "select": {
+    "expansions": 237255,
+    "steps": 1301976,
+    "cut": null
+   },
+   "secs": 3.28,
+   "scores": {
+    "needed": {
+     "rem": 3,
+     "absdiff": 3,
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "lin3,1,0",
+    "lin3,-2,0",
+    "lin1,1,-1",
+    "max2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 585401472,
+   "select": {
+    "expansions": 579,
+    "steps": 28205,
+    "cut": null
+   },
+   "secs": 2.42,
+   "scores": {
+    "needed": {
+     "rem": 1,
+     "absdiff": 1,
+     "mul": 3
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "look11",
+    "lin3,2,-1",
+    "lin3,-1,2",
+    "lin3,1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 927557104,
+   "select": null,
+   "secs": 1.83
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 14310404,
+   "steps": 3724418269,
+   "select": null,
+   "secs": 9.89
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "max2",
+    "rem",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 1640491,
+   "steps": 145814181,
+   "select": null,
+   "secs": 0.38,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "max2",
+    "muladd",
+    "rem",
+    "lin3,-2,0"
+   ],
+   "recall": 0.6666666666666666,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1166890056,
+   "select": {
+    "expansions": 237255,
+    "steps": 1295531,
+    "cut": null
+   },
+   "secs": 2.88,
+   "scores": {
+    "needed": {
+     "rem": 5,
+     "mul": 4,
+     "max2": 5
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "max2",
+    "lin3,-2,0",
+    "sub3",
+    "mul"
+   ],
+   "recall": 0.6666666666666666,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 8037373,
+   "steps": 780614365,
+   "select": {
+    "expansions": 579,
+    "steps": 27618,
+    "cut": null
+   },
+   "secs": 3.59,
+   "scores": {
+    "needed": {
+     "rem": 1,
+     "mul": 4,
+     "max2": 7
+    },
+    "offered": [
+     7,
+     5,
+     5,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,2,0",
+    "max2",
+    "lin3,1,0",
+    "look1a"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 366445265,
+   "select": null,
+   "secs": 1.41
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 11172578,
+   "steps": 2398519045,
+   "select": null,
+   "secs": 6.02
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "mul",
+    "tri",
+    "absdiff",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 10686289,
+   "steps": 212265855,
+   "select": null,
+   "secs": 0.78,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "muladb",
+    "mul",
+    "muladd",
+    "lin1,1,-1"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 27584121,
+   "steps": 587548214,
+   "select": {
+    "expansions": 226008,
+    "steps": 1219809,
+    "cut": null
+   },
+   "secs": 1.58,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "absdiff": 2,
+     "max2": 2,
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "muladb",
+    "muladd",
+    "lin3,1,-1",
+    "mul"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1481866308,
+   "select": {
+    "expansions": 579,
+    "steps": 25474,
+    "cut": null
+   },
+   "secs": 2.11,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "absdiff": 2,
+     "max2": 1,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,-1,2",
+    "lin0,-2,-1",
+    "look11",
+    "muladb"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1527703129,
+   "select": null,
+   "secs": 1.86
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 11227119,
+   "steps": 3325691127,
+   "select": null,
+   "secs": 6.0
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "hop",
+    "mul",
+    "max2",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 353140145,
+   "select": null,
+   "secs": 1.87
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin2,1,0",
+    "mul",
+    "max2",
+    "lin3,-2,0"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 854755640,
+   "select": {
+    "expansions": 239700,
+    "steps": 1346662,
+    "cut": null
+   },
+   "secs": 2.92,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 4,
+     "absdiff": 4,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "look11",
+    "muladb",
+    "sub3",
+    "mul"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 8912205,
+   "steps": 1018893986,
+   "select": {
+    "expansions": 579,
+    "steps": 26297,
+    "cut": null
+   },
+   "secs": 4.2,
+   "scores": {
+    "needed": {
+     "hop": 2,
+     "max2": 3,
+     "absdiff": 1,
+     "mul": 3
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,-2,-1",
+    "lin0,-2,2",
+    "lin1,-2,2",
+    "lin2,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 599027040,
+   "select": null,
+   "secs": 1.57
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 14454018,
+   "steps": 2623418804,
+   "select": null,
+   "secs": 7.28
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "tri",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 695053,
+   "steps": 82844757,
+   "select": null,
+   "secs": 0.27,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "max2",
+    "mul",
+    "lin1,-1,0",
+    "lin0,1,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 10184341,
+   "steps": 97369716,
+   "select": {
+    "expansions": 248013,
+    "steps": 1355736,
+    "cut": null
+   },
+   "secs": 0.51,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "mul": 4,
+     "absdiff": 2
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "lin3,-1,2",
+    "lin0,2,1",
+    "mul",
+    "lin1,1,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 749941050,
+   "select": {
+    "expansions": 579,
+    "steps": 24649,
+    "cut": null
+   },
+   "secs": 2.19,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 3,
+     "absdiff": 2
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,-1,0",
+    "max2",
+    "sub3b",
+    "lin0,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 512601842,
+   "select": null,
+   "secs": 3.18
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 16518120,
+   "steps": 2792426184,
+   "select": null,
+   "secs": 11.69
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3580111122,
+   "select": null,
+   "secs": 25.89
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin1,-2,1",
+    "max2",
+    "lin0,1,1",
+    "lin0,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27000834,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 8665,
+    "steps": 50945,
+    "cut": null
+   },
+   "secs": 32.4,
+   "scores": {
+    "needed": {
+     "mul": 3
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "hop1",
+    "max2",
+    "lin3,-2,0",
+    "hopplus"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 5414448448,
+   "select": {
+    "expansions": 63,
+    "steps": 2683,
+    "cut": null
+   },
+   "secs": 58.3,
+   "scores": {
+    "needed": {
+     "mul": 1
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,1,-1",
+    "lin1,2,0",
+    "sub3b",
+    "lin1,2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 4117502482,
+   "select": null,
+   "secs": 43.78
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 9205049455,
+   "select": null,
+   "secs": 36.54
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 6242295559,
+   "select": null,
+   "secs": 27.22
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin0,1,-1",
+    "muladb",
+    "absdiff",
+    "lin0,2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 8852931,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 59799,
+    "steps": 324052,
+    "cut": null
+   },
+   "secs": 10.46,
+   "scores": {
+    "needed": {
+     "mul": 3
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "lin3,1,1",
+    "mul",
+    "lin2,2,1",
+    "lin0,2,1"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 13362539,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 250,
+    "steps": 10492,
+    "cut": null
+   },
+   "secs": 5.86,
+   "scores": {
+    "needed": {
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,1,1",
+    "lin1,-1,0",
+    "mul",
+    "lin1,1,-1"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 14035640,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 11.96
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 28412625,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 31.87
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2400172256,
+   "select": null,
+   "secs": 28.29
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "lin1,-2,2",
+    "lin0,1,1",
+    "lin2,1,2",
+    "trip"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 23567363,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 71314,
+    "steps": 500253,
+    "cut": null
+   },
+   "secs": 27.8,
+   "scores": {
+    "needed": {
+     "rem": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "rem",
+    "lin2,-2,1",
+    "absdiff",
+    "lin2,-1,0"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2050405822,
+   "select": {
+    "expansions": 250,
+    "steps": 15039,
+    "cut": null
+   },
+   "secs": 30.56,
+   "scores": {
+    "needed": {
+     "rem": 6
+    },
+    "offered": [
+     6,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,-2,2",
+    "look",
+    "lin0,1,1",
+    "lin2,1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 8774086456,
+   "select": null,
+   "secs": 35.08
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 9765671259,
+   "select": null,
+   "secs": 48.14
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 2,
+   "offered": [
+    "mul",
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 7973814,
+   "steps": 854680023,
+   "select": null,
+   "secs": 5.75,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "absdiff",
+    "lin1,2,-1",
+    "mul",
+    "lin2,-1,-1"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27307778,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 246057,
+    "steps": 1405902,
+    "cut": null
+   },
+   "secs": 40.44,
+   "scores": {
+    "needed": {
+     "mul": 6,
+     "tri": 4
+    },
+    "offered": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "tri",
+    "rem",
+    "mul",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 15347144,
+   "steps": 971002396,
+   "select": {
+    "expansions": 579,
+    "steps": 25611,
+    "cut": null
+   },
+   "secs": 9.61,
+   "scores": {
+    "needed": {
+     "mul": 4,
+     "tri": 6
+    },
+    "offered": [
+     6,
+     5,
+     4,
+     4
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "dbl",
+    "absdiff",
+    "lin1,2,-1",
+    "lin3,1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 6683366189,
+   "select": null,
+   "secs": 41.15
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 8311381998,
+   "select": null,
+   "secs": 53.21
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2876744733,
+   "select": null,
+   "secs": 33.17
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "max2",
+    "mul",
+    "lin1,-2,2",
+    "absdiff"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 8521757236,
+   "select": {
+    "expansions": 8665,
+    "steps": 47908,
+    "cut": null
+   },
+   "secs": 61.33,
+   "scores": {
+    "needed": {
+     "tri": 3
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "mul",
+    "look2",
+    "dbl",
+    "max2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 6068735673,
+   "select": {
+    "expansions": 63,
+    "steps": 2959,
+    "cut": null
+   },
+   "secs": 58.86,
+   "scores": {
+    "needed": {
+     "tri": 2
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,2,-1",
+    "max2",
+    "look",
+    "lookx"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 21591749,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 46.3
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 8734693624,
+   "select": null,
+   "secs": 45.74
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 311,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 3920594,
+   "steps": 29248267,
+   "select": null,
+   "secs": 0.55,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 311,
+   "arm": "pair4",
+   "library": 63,
+   "offered": [
+    "sub3",
+    "monus",
+    "look1a",
+    "lin0,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2078809796,
+   "select": {
+    "expansions": 259260,
+    "steps": 1473085,
+    "cut": null
+   },
+   "secs": 45.92,
+   "scores": {
+    "needed": {
+     "hop": 3
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 311,
+   "arm": "direct4",
+   "library": 63,
+   "offered": [
+    "look2",
+    "hop",
+    "lin3,-1,2",
+    "look1a"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 10330516,
+   "steps": 334092522,
+   "select": {
+    "expansions": 579,
+    "steps": 26472,
+    "cut": null
+   },
+   "secs": 2.09,
+   "scores": {
+    "needed": {
+     "hop": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     3
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 311,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "look1a",
+    "lin0,-1,2",
+    "look2",
+    "look"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1322921855,
+   "select": null,
+   "secs": 40.38
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 311,
+   "arm": "full",
+   "library": 63,
+   "offered": 63,
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 20225850,
+   "steps": 4022999745,
+   "select": null,
+   "secs": 27.68,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 3111,
+   "steps": 133112,
+   "select": null,
+   "secs": 0.0,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "rem",
+    "lin1,1,0",
+    "add3",
+    "lin1,-1,-1"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 193384,
+   "steps": 2094603,
+   "select": {
+    "expansions": 180008,
+    "steps": 1050588,
+    "cut": null
+   },
+   "secs": 0.03,
+   "scores": {
+    "needed": {
+     "rem": 8
+    },
+    "offered": [
+     8,
+     8,
+     8,
+     5
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "rem",
+    "lin0,1,-1",
+    "dec",
+    "lin2,-1,-1"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 5247,
+   "steps": 344030,
+   "select": {
+    "expansions": 510,
+    "steps": 25436,
+    "cut": null
+   },
+   "secs": 0.0,
+   "scores": {
+    "needed": {
+     "rem": 6
+    },
+    "offered": [
+     6,
+     5,
+     5,
+     5
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "neg",
+    "lin0,1,1",
+    "lin0,-2,-1",
+    "lin0,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 1246815,
+   "steps": 45334209,
+   "select": null,
+   "secs": 0.1
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 475735,
+   "steps": 62524508,
+   "select": null,
+   "secs": 0.24,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "mul",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 27581,
+   "steps": 3862847,
+   "select": null,
+   "secs": 0.02,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "mul",
+    "lin1,1,0",
+    "lin3,-1,1",
+    "lin0,-1,0"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 26877232,
+   "steps": 331383552,
+   "select": {
+    "expansions": 167272,
+    "steps": 885052,
+    "cut": null
+   },
+   "secs": 1.82,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 5,
+     "absdiff": 4
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "lin3,-1,0",
+    "lin1,1,0",
+    "trip",
+    "mul"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 17683545,
+   "steps": 229612085,
+   "select": {
+    "expansions": 510,
+    "steps": 22022,
+    "cut": null
+   },
+   "secs": 1.09,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 3,
+     "absdiff": 2
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,2,2",
+    "lin3,-1,1",
+    "lin0,-1,0",
+    "lin3,-1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 557875453,
+   "select": null,
+   "secs": 2.25
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 13300824,
+   "steps": 2721751195,
+   "select": null,
+   "secs": 9.91
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "tri",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 19900,
+   "steps": 1740675,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin2,1,1",
+    "lin0,2,1",
+    "lin3,1,2",
+    "muladd"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2863289532,
+   "select": {
+    "expansions": 174834,
+    "steps": 962805,
+    "cut": null
+   },
+   "secs": 3.77,
+   "scores": {
+    "needed": {
+     "max2": 2,
+     "tri": 2,
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "trip",
+    "muladd",
+    "lin3,-1,2",
+    "min2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 790960544,
+   "select": {
+    "expansions": 510,
+    "steps": 22147,
+    "cut": null
+   },
+   "secs": 2.49,
+   "scores": {
+    "needed": {
+     "max2": 2,
+     "tri": 1,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,1,1",
+    "lin2,1,-1",
+    "lin1,-1,1",
+    "lin0,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 17979876,
+   "steps": 198474116,
+   "select": null,
+   "secs": 1.09
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 11312788,
+   "steps": 3443886077,
+   "select": null,
+   "secs": 8.99,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "mul",
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 437621,
+   "steps": 72318071,
+   "select": null,
+   "secs": 0.21,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "rem",
+    "lin2,2,0",
+    "hop1",
+    "look11"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 284230382,
+   "select": {
+    "expansions": 174436,
+    "steps": 970568,
+    "cut": null
+   },
+   "secs": 1.6,
+   "scores": {
+    "needed": {
+     "mul": 5,
+     "tri": 5,
+     "rem": 7
+    },
+    "offered": [
+     7,
+     7,
+     6,
+     6
+    ]
+   }
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "monus",
+    "lin2,-2,0",
+    "absdiff",
+    "rem"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 278880587,
+   "select": {
+    "expansions": 510,
+    "steps": 22000,
+    "cut": null
+   },
+   "secs": 2.42,
+   "scores": {
+    "needed": {
+     "mul": 3,
+     "tri": 3,
+     "rem": 5
+    },
+    "offered": [
+     6,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "inc",
+    "lin0,1,-1",
+    "look1a",
+    "trip"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 815269,
+   "steps": 6934819,
+   "select": null,
+   "secs": 0.06
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 17991645,
+   "steps": 3272237692,
+   "select": null,
+   "secs": 12.78
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "hop",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 518358,
+   "steps": 30829673,
+   "select": null,
+   "secs": 0.18,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "mul",
+    "lin1,-1,0",
+    "muladd",
+    "min2"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 460371580,
+   "select": {
+    "expansions": 180406,
+    "steps": 966472,
+    "cut": null
+   },
+   "secs": 2.42,
+   "scores": {
+    "needed": {
+     "hop": 7,
+     "max2": 8,
+     "mul": 8
+    },
+    "offered": [
+     8,
+     8,
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "mul",
+    "lin2,2,0",
+    "lin3,-1,0",
+    "lin1,1,0"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 534654511,
+   "select": {
+    "expansions": 510,
+    "steps": 21949,
+    "cut": null
+   },
+   "secs": 2.57,
+   "scores": {
+    "needed": {
+     "hop": 2,
+     "max2": 2,
+     "mul": 8
+    },
+    "offered": [
+     8,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,-1,0",
+    "lin0,1,1",
+    "lin1,1,-1",
+    "mul"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 390680945,
+   "select": null,
+   "secs": 2.06
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 11701374,
+   "steps": 2452825976,
+   "select": null,
+   "secs": 8.66
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "absdiff",
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 88242,
+   "steps": 6544578,
+   "select": null,
+   "secs": 0.05,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin3,-1,0",
+    "max2",
+    "lin3,-1,-1",
+    "lin1,-1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 453213935,
+   "select": {
+    "expansions": 191550,
+    "steps": 1092130,
+    "cut": null
+   },
+   "secs": 3.14,
+   "scores": {
+    "needed": {
+     "absdiff": 2,
+     "tri": 1,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "lin3,-1,-1",
+    "mul",
+    "lin3,2,-1",
+    "lin2,1,1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 6516197,
+   "steps": 2104064977,
+   "select": {
+    "expansions": 510,
+    "steps": 22343,
+    "cut": null
+   },
+   "secs": 5.03,
+   "scores": {
+    "needed": {
+     "absdiff": 0,
+     "tri": 1,
+     "mul": 2
+    },
+    "offered": [
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,-1,-1",
+    "max1",
+    "lin1,-1,0",
+    "look11"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 290223876,
+   "select": null,
+   "secs": 1.97
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 10110297,
+   "steps": 2273805658,
+   "select": null,
+   "secs": 9.07
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "absdiff",
+    "mul",
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 46383,
+   "steps": 6405165,
+   "select": null,
+   "secs": 0.03,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin1,1,0",
+    "monus",
+    "lin2,-2,-1",
+    "lin2,-1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 387862008,
+   "select": {
+    "expansions": 184386,
+    "steps": 1146099,
+    "cut": null
+   },
+   "secs": 2.53,
+   "scores": {
+    "needed": {
+     "rem": 4,
+     "absdiff": 4,
+     "mul": 4
+    },
+    "offered": [
+     6,
+     6,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "max2",
+    "min2",
+    "lin3,-2,0",
+    "lin1,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 449678188,
+   "select": {
+    "expansions": 510,
+    "steps": 25664,
+    "cut": null
+   },
+   "secs": 3.15,
+   "scores": {
+    "needed": {
+     "rem": 3,
+     "absdiff": 1,
+     "mul": 1
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,2,0",
+    "lin3,2,-1",
+    "lin3,-1,0",
+    "lin1,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1423390584,
+   "select": null,
+   "secs": 4.69
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 11022130,
+   "steps": 2261442109,
+   "select": null,
+   "secs": 9.55
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "rem",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 1725174,
+   "steps": 157531431,
+   "select": null,
+   "secs": 0.62,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin3,-1,1",
+    "hop1",
+    "lin3,-1,2",
+    "lin0,2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 870925012,
+   "select": {
+    "expansions": 184784,
+    "steps": 1009606,
+    "cut": null
+   },
+   "secs": 3.1,
+   "scores": {
+    "needed": {
+     "rem": 2,
+     "mul": 2,
+     "max2": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "max2",
+    "lin3,-2,0",
+    "min2",
+    "lin1,-1,2"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 572219841,
+   "select": {
+    "expansions": 510,
+    "steps": 24808,
+    "cut": null
+   },
+   "secs": 4.05,
+   "scores": {
+    "needed": {
+     "rem": 0,
+     "mul": 2,
+     "max2": 6
+    },
+    "offered": [
+     6,
+     4,
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,2,0",
+    "lin2,2,-1",
+    "trip",
+    "lin3,-1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 232407848,
+   "select": null,
+   "secs": 2.03
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 10242506,
+   "steps": 2944098050,
+   "select": null,
+   "secs": 10.3
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "tri",
+    "max2",
+    "mul",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 17022300,
+   "steps": 241131688,
+   "select": null,
+   "secs": 1.52,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin2,-2,-1",
+    "trip",
+    "lin2,2,2",
+    "lin2,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 466733012,
+   "select": {
+    "expansions": 174834,
+    "steps": 981520,
+    "cut": null
+   },
+   "secs": 3.09,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "absdiff": 1,
+     "max2": 1,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "monus",
+    "rem",
+    "lin2,-2,0",
+    "absdiff"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 274900080,
+   "select": {
+    "expansions": 510,
+    "steps": 21984,
+    "cut": null
+   },
+   "secs": 2.97,
+   "scores": {
+    "needed": {
+     "tri": 1,
+     "absdiff": 3,
+     "max2": 1,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "square",
+    "monus",
+    "look1",
+    "rem"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 7631806,
+   "steps": 61490655,
+   "select": null,
+   "secs": 0.54
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 12238344,
+   "steps": 2292147958,
+   "select": null,
+   "secs": 10.89
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "max2",
+    "absdiff",
+    "mul",
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 346643907,
+   "select": null,
+   "secs": 2.78
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin1,1,0",
+    "hop1",
+    "muladd",
+    "hop"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 443330603,
+   "select": {
+    "expansions": 168466,
+    "steps": 897382,
+    "cut": null
+   },
+   "secs": 2.62,
+   "scores": {
+    "needed": {
+     "hop": 5,
+     "max2": 4,
+     "absdiff": 4,
+     "mul": 2
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "lin2,-2,0",
+    "max2",
+    "min2",
+    "lin3,-2,0"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 658664340,
+   "select": {
+    "expansions": 510,
+    "steps": 21623,
+    "cut": null
+   },
+   "secs": 5.16,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 4,
+     "absdiff": 2,
+     "mul": 1
+    },
+    "offered": [
+     5,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,2,0",
+    "lin2,-2,-1",
+    "lin1,2,1",
+    "lin3,2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1616595103,
+   "select": null,
+   "secs": 6.76
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 11466376,
+   "steps": 2212171180,
+   "select": null,
+   "secs": 12.04
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "tri",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 802816,
+   "steps": 88022656,
+   "select": null,
+   "secs": 0.53,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin2,1,1",
+    "lin1,-1,0",
+    "lin2,-2,0",
+    "lin1,-2,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 487252981,
+   "select": {
+    "expansions": 192346,
+    "steps": 1062683,
+    "cut": null
+   },
+   "secs": 3.41,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 3,
+     "absdiff": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "max1",
+    "lin3,-1,2",
+    "lin0,1,1",
+    "inc"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 29989765,
+   "steps": 447811100,
+   "select": {
+    "expansions": 510,
+    "steps": 20991,
+    "cut": null
+   },
+   "secs": 2.11,
+   "scores": {
+    "needed": {
+     "tri": 1,
+     "mul": 2,
+     "absdiff": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "looksub",
+    "lin0,-1,0",
+    "lin2,1,1",
+    "lin0,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 599520943,
+   "select": null,
+   "secs": 2.0
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 10458456,
+   "steps": 2457009802,
+   "select": null,
+   "secs": 10.6
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3723380056,
+   "select": null,
+   "secs": 43.08
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin0,-2,1",
+    "lin1,1,-1",
+    "lin2,1,-1",
+    "lin1,-2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2092934906,
+   "select": {
+    "expansions": 7958,
+    "steps": 46299,
+    "cut": null
+   },
+   "secs": 53.23,
+   "scores": {
+    "needed": {
+     "mul": 4
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "lin1,-1,1",
+    "tri",
+    "max2",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 26086639,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 62,
+    "steps": 2409,
+    "cut": null
+   },
+   "secs": 36.65,
+   "scores": {
+    "needed": {
+     "mul": 2
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,2,0",
+    "lin0,-2,-1",
+    "lin0,-2,1",
+    "lin1,1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 21595411,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 36.5
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27904911,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 43.11
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 6172667271,
+   "select": null,
+   "secs": 38.41
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "mul",
+    "square",
+    "lin3,1,1",
+    "look1a"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 18430918,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 61550,
+    "steps": 343979,
+    "cut": null
+   },
+   "secs": 16.95,
+   "scores": {
+    "needed": {
+     "mul": 7
+    },
+    "offered": [
+     7,
+     7,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "lin3,-2,0",
+    "min2",
+    "mul",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3731271145,
+   "select": {
+    "expansions": 230,
+    "steps": 9554,
+    "cut": null
+   },
+   "secs": 43.29,
+   "scores": {
+    "needed": {
+     "mul": 5
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,1,1",
+    "look1a",
+    "lin1,-1,0",
+    "look1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 12821918,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 18.51
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 9412434603,
+   "select": null,
+   "secs": 46.81
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 15231199,
+   "steps": 1322841742,
+   "select": null,
+   "secs": 20.12,
+   "exact": 54,
+   "held": 60,
+   "success": false,
+   "nodes": 3
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "inc",
+    "lin2,-1,-1",
+    "rem",
+    "lin1,-2,1"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 5817338014,
+   "select": {
+    "expansions": 57910,
+    "steps": 337273,
+    "cut": null
+   },
+   "secs": 38.43,
+   "scores": {
+    "needed": {
+     "rem": 5
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "min2",
+    "lin1,-1,1",
+    "max2",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 7362160221,
+   "select": {
+    "expansions": 230,
+    "steps": 13344,
+    "cut": null
+   },
+   "secs": 42.81,
+   "scores": {
+    "needed": {
+     "rem": 2
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,-1,1",
+    "lin0,-1,-1",
+    "tri",
+    "lin2,2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3868391712,
+   "select": null,
+   "secs": 41.04
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27799816,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 52.0
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 2,
+   "offered": [
+    "tri",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 9643730,
+   "steps": 890785600,
+   "select": null,
+   "secs": 5.88,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "lin1,1,0",
+    "lin1,2,0",
+    "lin1,1,-1",
+    "tri"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1736945010,
+   "select": {
+    "expansions": 192744,
+    "steps": 1124255,
+    "cut": null
+   },
+   "secs": 38.76,
+   "scores": {
+    "needed": {
+     "mul": 5,
+     "tri": 5
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "mul",
+    "trip",
+    "tri",
+    "lin1,2,0"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 19487992,
+   "steps": 1993650365,
+   "select": {
+    "expansions": 510,
+    "steps": 23563,
+    "cut": null
+   },
+   "secs": 16.92,
+   "scores": {
+    "needed": {
+     "mul": 5,
+     "tri": 4
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     3
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,1,0",
+    "lin3,-1,-1",
+    "lin1,-2,1",
+    "lin1,2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1822832555,
+   "select": null,
+   "secs": 38.08
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 9606231415,
+   "select": null,
+   "secs": 58.89
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2934245856,
+   "select": null,
+   "secs": 32.97
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "inc",
+    "lin0,-2,2",
+    "lin1,2,1",
+    "lin0,1,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 8748854,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 7958,
+    "steps": 42733,
+    "cut": null
+   },
+   "secs": 17.5,
+   "scores": {
+    "needed": {
+     "tri": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "square",
+    "look1a",
+    "mul",
+    "lookdbl"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 4472802192,
+   "select": {
+    "expansions": 62,
+    "steps": 2827,
+    "cut": null
+   },
+   "secs": 57.01,
+   "scores": {
+    "needed": {
+     "tri": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,-1,2",
+    "inc",
+    "lin2,-1,-1",
+    "lin3,2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 8668825444,
+   "select": null,
+   "secs": 49.04
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 28489642,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 43.49
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 312,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 3553658,
+   "steps": 32688209,
+   "select": null,
+   "secs": 0.79,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 312,
+   "arm": "pair4",
+   "library": 62,
+   "offered": [
+    "max2",
+    "min2",
+    "lin1,-2,2",
+    "look1a"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 5256913447,
+   "select": {
+    "expansions": 164884,
+    "steps": 890578,
+    "cut": null
+   },
+   "secs": 43.01,
+   "scores": {
+    "needed": {
+     "hop": 4
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 312,
+   "arm": "direct4",
+   "library": 62,
+   "offered": [
+    "max2",
+    "lin1,1,0",
+    "hop",
+    "lin3,-2,0"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 10549276,
+   "steps": 272324699,
+   "select": {
+    "expansions": 510,
+    "steps": 22010,
+    "cut": null
+   },
+   "secs": 3.17,
+   "scores": {
+    "needed": {
+     "hop": 4
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 312,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin3,2,-1",
+    "lin1,-2,2",
+    "look1a",
+    "absdiff"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 28909127,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 43.62
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 312,
+   "arm": "full",
+   "library": 62,
+   "offered": 62,
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 14271979,
+   "steps": 2428845775,
+   "select": null,
+   "secs": 14.31,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 2954,
+   "steps": 125274,
+   "select": null,
+   "secs": 0.0,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin3,-1,2",
+    "min2",
+    "lin2,-1,-1",
+    "mul"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1287613138,
+   "select": {
+    "expansions": 181814,
+    "steps": 1020380,
+    "cut": null
+   },
+   "secs": 3.08,
+   "scores": {
+    "needed": {
+     "rem": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "rem",
+    "sub3b",
+    "min2",
+    "hop"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 18871,
+   "steps": 1317018,
+   "select": {
+    "expansions": 507,
+    "steps": 24648,
+    "cut": null
+   },
+   "secs": 0.01,
+   "scores": {
+    "needed": {
+     "rem": 4
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "sub3b",
+    "lin3,-1,2",
+    "lin3,-2,0",
+    "muladd"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 26314795,
+   "steps": 3958095390,
+   "select": null,
+   "secs": 27.98
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 535175,
+   "steps": 61157908,
+   "select": null,
+   "secs": 0.31,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "tri",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 26305,
+   "steps": 3299520,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,1",
+    "absdiff",
+    "tri",
+    "monus"
+   ],
+   "recall": 0.6666666666666666,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 317696012,
+   "select": {
+    "expansions": 189661,
+    "steps": 940420,
+    "cut": null
+   },
+   "secs": 2.12,
+   "scores": {
+    "needed": {
+     "tri": 4,
+     "mul": 2,
+     "absdiff": 5
+    },
+    "offered": [
+     5,
+     5,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin3,-2,0",
+    "lin2,-1,1",
+    "mul",
+    "lin2,2,-1"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1336651168,
+   "select": {
+    "expansions": 507,
+    "steps": 21629,
+    "cut": null
+   },
+   "secs": 5.01,
+   "scores": {
+    "needed": {
+     "tri": 2,
+     "mul": 3,
+     "absdiff": 1
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "sub3b",
+    "lin2,-1,1",
+    "hop",
+    "lin3,1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1794378374,
+   "select": null,
+   "secs": 12.33
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 19146227,
+   "steps": 3595036751,
+   "select": null,
+   "secs": 16.61
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "max2",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 26033,
+   "steps": 2965585,
+   "select": null,
+   "secs": 0.01,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin3,1,0",
+    "absdiff",
+    "lin2,-2,0",
+    "sub3b"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1525187369,
+   "select": {
+    "expansions": 190487,
+    "steps": 1013359,
+    "cut": null
+   },
+   "secs": 12.34,
+   "scores": {
+    "needed": {
+     "max2": 2,
+     "tri": 3,
+     "mul": 3
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin3,-2,0",
+    "tri",
+    "min2",
+    "muladd"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 681260451,
+   "select": {
+    "expansions": 507,
+    "steps": 21724,
+    "cut": null
+   },
+   "secs": 2.68,
+   "scores": {
+    "needed": {
+     "max2": 2,
+     "tri": 2,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin2,-2,0",
+    "sub3b",
+    "look1d",
+    "lin1,-1,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 786614617,
+   "select": null,
+   "secs": 6.01
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 16322795,
+   "steps": 3904835643,
+   "select": null,
+   "secs": 14.1
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "rem",
+    "tri",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 285225,
+   "steps": 12750034,
+   "select": null,
+   "secs": 0.1,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "rem",
+    "tri",
+    "lin1,-1,-1",
+    "lin2,-1,-1"
+   ],
+   "recall": 0.6666666666666666,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 11261088,
+   "steps": 149964352,
+   "select": {
+    "expansions": 189248,
+    "steps": 965650,
+    "cut": null
+   },
+   "secs": 0.71,
+   "scores": {
+    "needed": {
+     "mul": 6,
+     "tri": 8,
+     "rem": 8
+    },
+    "offered": [
+     8,
+     8,
+     7,
+     7
+    ]
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "monus",
+    "absdiff",
+    "rem",
+    "lin2,-2,0"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 260471686,
+   "select": {
+    "expansions": 507,
+    "steps": 20994,
+    "cut": null
+   },
+   "secs": 2.5,
+   "scores": {
+    "needed": {
+     "mul": 3,
+     "tri": 4,
+     "rem": 5
+    },
+    "offered": [
+     6,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "max2",
+    "lin3,1,0",
+    "square",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 660941945,
+   "select": null,
+   "secs": 2.51
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 17697195,
+   "steps": 3297880880,
+   "select": null,
+   "secs": 15.26
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "hop",
+    "mul",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 701244,
+   "steps": 57650317,
+   "select": null,
+   "secs": 0.31,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "hop",
+    "mul",
+    "look",
+    "lin2,-1,2"
+   ],
+   "recall": 0.6666666666666666,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 628456234,
+   "select": {
+    "expansions": 192139,
+    "steps": 1008045,
+    "cut": null
+   },
+   "secs": 2.89,
+   "scores": {
+    "needed": {
+     "hop": 8,
+     "max2": 4,
+     "mul": 8
+    },
+    "offered": [
+     8,
+     8,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "trip",
+    "lin3,1,0",
+    "lookdbl"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 484839353,
+   "select": {
+    "expansions": 507,
+    "steps": 20541,
+    "cut": null
+   },
+   "secs": 1.86,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 3,
+     "mul": 5
+    },
+    "offered": [
+     5,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "look",
+    "lin2,-1,2",
+    "lin1,1,0",
+    "trip"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 26873047,
+   "steps": 228650452,
+   "select": null,
+   "secs": 1.41
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 13510561,
+   "steps": 3045348347,
+   "select": null,
+   "secs": 10.06
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "tri",
+    "absdiff",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 82324,
+   "steps": 5580571,
+   "select": null,
+   "secs": 0.04,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,-2,0",
+    "lin1,-1,1",
+    "lin1,-1,2",
+    "muladd"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 571531169,
+   "select": {
+    "expansions": 192139,
+    "steps": 1013043,
+    "cut": null
+   },
+   "secs": 3.26,
+   "scores": {
+    "needed": {
+     "absdiff": 2,
+     "tri": 2,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "square",
+    "lin0,2,0",
+    "dbl"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 3275472,
+   "steps": 65657697,
+   "select": {
+    "expansions": 507,
+    "steps": 21388,
+    "cut": null
+   },
+   "secs": 0.26,
+   "scores": {
+    "needed": {
+     "absdiff": 1,
+     "tri": 1,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "min2",
+    "tri",
+    "lin1,-2,0",
+    "look11"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 17762332,
+   "steps": 114463040,
+   "select": null,
+   "secs": 1.04
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 12287075,
+   "steps": 2708223590,
+   "select": null,
+   "secs": 10.05
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "absdiff",
+    "mul",
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 43092,
+   "steps": 4733349,
+   "select": null,
+   "secs": 0.03,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "muladd",
+    "look2",
+    "lin1,1,0",
+    "lin0,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 21665646,
+   "steps": 964133926,
+   "select": {
+    "expansions": 184292,
+    "steps": 1012935,
+    "cut": null
+   },
+   "secs": 1.91,
+   "scores": {
+    "needed": {
+     "rem": 4,
+     "absdiff": 4,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "sub3",
+    "max2",
+    "min2",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1274420039,
+   "select": {
+    "expansions": 507,
+    "steps": 24265,
+    "cut": null
+   },
+   "secs": 9.9,
+   "scores": {
+    "needed": {
+     "rem": 3,
+     "absdiff": 1,
+     "mul": 3
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "muladd",
+    "look2",
+    "lin1,1,0",
+    "lin0,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 21481354,
+   "steps": 963120991,
+   "select": null,
+   "secs": 1.87
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 18343499,
+   "steps": 4429729954,
+   "select": null,
+   "secs": 14.69
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "rem",
+    "max2",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 1484894,
+   "steps": 118099588,
+   "select": null,
+   "secs": 0.43,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "square",
+    "mul",
+    "min2",
+    "lin1,-1,2"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 24853183,
+   "steps": 338134379,
+   "select": {
+    "expansions": 181401,
+    "steps": 1037446,
+    "cut": null
+   },
+   "secs": 1.63,
+   "scores": {
+    "needed": {
+     "rem": 3,
+     "mul": 4,
+     "max2": 3
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,1",
+    "dbl",
+    "lin1,1,0",
+    "lin0,2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 6626863,
+   "steps": 73397824,
+   "select": {
+    "expansions": 507,
+    "steps": 24166,
+    "cut": null
+   },
+   "secs": 0.45,
+   "scores": {
+    "needed": {
+     "rem": 1,
+     "mul": 3,
+     "max2": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,-1,2",
+    "square",
+    "trip",
+    "lin0,-2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 5043461,
+   "steps": 64360761,
+   "select": null,
+   "secs": 0.34
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 17747449,
+   "steps": 4787643417,
+   "select": null,
+   "secs": 14.06
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "tri",
+    "absdiff",
+    "max2",
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 17078345,
+   "steps": 241649530,
+   "select": null,
+   "secs": 1.26,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "tri",
+    "sub3b",
+    "absdiff",
+    "hop"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 751896709,
+   "select": {
+    "expansions": 184705,
+    "steps": 992445,
+    "cut": null
+   },
+   "secs": 6.34,
+   "scores": {
+    "needed": {
+     "tri": 3,
+     "absdiff": 3,
+     "max2": 2,
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "hop",
+    "monus",
+    "lin2,-2,0"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 318372158,
+   "select": {
+    "expansions": 507,
+    "steps": 21867,
+    "cut": null
+   },
+   "secs": 2.7,
+   "scores": {
+    "needed": {
+     "tri": 1,
+     "absdiff": 3,
+     "max2": 1,
+     "mul": 2
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,-1,1",
+    "lin1,-2,2",
+    "lin2,1,-1",
+    "tri"
+   ],
+   "recall": 0.25,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 276467550,
+   "select": null,
+   "secs": 1.83
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 18964811,
+   "steps": 3448795351,
+   "select": null,
+   "secs": 15.87
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 4,
+   "offered": [
+    "absdiff",
+    "mul",
+    "hop",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 322652236,
+   "select": null,
+   "secs": 2.29
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,-2,0",
+    "muladd",
+    "dbl",
+    "lin0,-1,2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 28618632,
+   "steps": 296871380,
+   "select": {
+    "expansions": 190074,
+    "steps": 960243,
+    "cut": null
+   },
+   "secs": 1.77,
+   "scores": {
+    "needed": {
+     "hop": 4,
+     "max2": 4,
+     "absdiff": 4,
+     "mul": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin1,1,0",
+    "max2",
+    "muladd",
+    "absdiff"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 343777801,
+   "select": {
+    "expansions": 507,
+    "steps": 20924,
+    "cut": null
+   },
+   "secs": 2.18,
+   "scores": {
+    "needed": {
+     "hop": 3,
+     "max2": 4,
+     "absdiff": 3,
+     "mul": 2
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lookdbl",
+    "look",
+    "trip",
+    "look1d"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "by": null,
+   "expansions": 6174624,
+   "steps": 31443758,
+   "select": null,
+   "secs": 0.27
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 24919522,
+   "steps": 3372621968,
+   "select": null,
+   "secs": 20.55
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 3,
+   "offered": [
+    "mul",
+    "tri",
+    "absdiff"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "by": "terms",
+   "expansions": 594976,
+   "steps": 60589474,
+   "select": null,
+   "secs": 0.3,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "lin3,1,2",
+    "lin1,1,0",
+    "muladd"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1487560342,
+   "select": {
+    "expansions": 190900,
+    "steps": 963295,
+    "cut": null
+   },
+   "secs": 2.88,
+   "scores": {
+    "needed": {
+     "tri": 1,
+     "mul": 2,
+     "absdiff": 1
+    },
+    "offered": [
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "lin3,1,2",
+    "muladd",
+    "trip"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1571237425,
+   "select": {
+    "expansions": 507,
+    "steps": 20615,
+    "cut": null
+   },
+   "secs": 2.54,
+   "scores": {
+    "needed": {
+     "tri": 1,
+     "mul": 2,
+     "absdiff": 0
+    },
+    "offered": [
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,-1,1",
+    "mul",
+    "lin3,1,2",
+    "lin1,1,0"
+   ],
+   "recall": 0.3333333333333333,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 587567141,
+   "select": null,
+   "secs": 1.92
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "by": null,
+   "expansions": 22958868,
+   "steps": 3328500155,
+   "select": null,
+   "secs": 19.4
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3832161675,
+   "select": null,
+   "secs": 37.83
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "max2",
+    "lin1,-2,2",
+    "lin0,-1,2",
+    "lin0,-2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 29714711,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 7484,
+    "steps": 41074,
+    "cut": null
+   },
+   "secs": 53.84,
+   "scores": {
+    "needed": {
+     "mul": 2
+    },
+    "offered": [
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "sub3",
+    "max2",
+    "min2",
+    "lin3,-2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2706685139,
+   "select": {
+    "expansions": 59,
+    "steps": 2322,
+    "cut": null
+   },
+   "secs": 58.56,
+   "scores": {
+    "needed": {
+     "mul": 1
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "trip",
+    "lin0,-2,-1",
+    "lin2,-1,1",
+    "lin1,-2,-1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 5299716,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 9.94
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 23524324,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 35.29
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "mul"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 4365797884,
+   "select": null,
+   "secs": 33.92
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lookdbl",
+    "look1d",
+    "lin1,1,0",
+    "lin0,-1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1814583815,
+   "select": {
+    "expansions": 57956,
+    "steps": 278771,
+    "cut": null
+   },
+   "secs": 59.93,
+   "scores": {
+    "needed": {
+     "mul": 1
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "inc",
+    "lin3,-1,1",
+    "lin1,-1,1",
+    "lin0,-2,1"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3450874835,
+   "select": {
+    "expansions": 224,
+    "steps": 8613,
+    "cut": null
+   },
+   "secs": 45.59,
+   "scores": {
+    "needed": {
+     "mul": 3
+    },
+    "offered": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lookdbl",
+    "look1d",
+    "lin1,1,0",
+    "tri"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2766140914,
+   "select": null,
+   "secs": 58.47
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 27270010,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 42.8
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "rem"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 2361808372,
+   "select": null,
+   "secs": 39.48
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "sub3",
+    "absdiff",
+    "min2",
+    "monus"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1822432518,
+   "select": {
+    "expansions": 55692,
+    "steps": 376688,
+    "cut": null
+   },
+   "secs": 59.41,
+   "scores": {
+    "needed": {
+     "rem": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "rem",
+    "sub3",
+    "max2"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 20526861,
+   "steps": 764028930,
+   "select": {
+    "expansions": 224,
+    "steps": 13556,
+    "cut": null
+   },
+   "secs": 23.98,
+   "scores": {
+    "needed": {
+     "rem": 5
+    },
+    "offered": [
+     5,
+     5,
+     3,
+     3
+    ]
+   },
+   "exact": 53,
+   "held": 60,
+   "success": false,
+   "nodes": 2
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin1,2,1",
+    "sub3",
+    "max2",
+    "absdiff"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 25441839,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 43.39
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 26511066,
+   "steps": 10000000000,
+   "select": null,
+   "secs": 53.88
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 2,
+   "offered": [
+    "mul",
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "by": "graph",
+   "expansions": 9594164,
+   "steps": 371599876,
+   "select": null,
+   "secs": 3.72,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "sub3",
+    "max2",
+    "lin3,-2,0",
+    "min2"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1621853528,
+   "select": {
+    "expansions": 202051,
+    "steps": 1094620,
+    "cut": null
+   },
+   "secs": 47.56,
+   "scores": {
+    "needed": {
+     "mul": 6,
+     "tri": 8
+    },
+    "offered": [
+     8,
+     8,
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "tri",
+    "lin0,2,-1",
+    "lin2,-1,1",
+    "lin1,-1,1"
+   ],
+   "recall": 0.5,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 26342356,
+   "steps": 10000000000,
+   "select": {
+    "expansions": 507,
+    "steps": 21541,
+    "cut": null
+   },
+   "secs": 30.78,
+   "scores": {
+    "needed": {
+     "mul": 2,
+     "tri": 8
+    },
+    "offered": [
+     8,
+     6,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 313,
+   "arm": "random4",
+   "library": 4,
+   "offered": [
+    "lin0,-2,0",
+    "lookdbl",
+    "lin0,-1,2",
+    "lin0,-1,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1370122809,
+   "select": null,
+   "secs": 40.1
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 313,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "recall": 1.0,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 9106647651,
+   "select": null,
+   "secs": 46.13
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 313,
+   "arm": "relevant",
+   "library": 1,
+   "offered": [
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3197683304,
+   "select": null,
+   "secs": 26.12
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 313,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin3,-2,0",
+    "lin0,-2,2",
+    "absdiff",
+    "tri"
+   ],
+   "recall": 1.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3437911751,
+   "select": {
+    "expansions": 7484,
+    "steps": 40284,
+    "cut": null
+   },
+   "secs": 43.73,
+   "scores": {
+    "needed": {
+     "tri": 4
+    },
+    "offered": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 313,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "square",
+    "mul",
+    "lin1,1,0",
+    "lin0,2,0"
+   ],
+   "recall": 0.0,
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "by": null,
+   "expansions": 30000000,
+   "steps": 3291811766,
+   "select": {
+    "expansions": 59,
+    "steps": 2699,
+    "cut": null
+   },
+   "secs": 36.8,
+   "scores": {
+    "needed": {
+     "tri": 2
+    },
+    "offered": [
+     4,
+     4,
+     3,
+     3
+    ]
+   }
+  }
+ ]
+}

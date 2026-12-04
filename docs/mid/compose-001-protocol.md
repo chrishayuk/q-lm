@@ -102,3 +102,31 @@ relevant operations only. Found and exact on 60/60 held-out inputs, out of tasks
 
 Next: pair selection then dedup at four and five applications under one shared budget; more examples or held-out qualification inside
 the native search for the loop tasks.
+
+## Native engine and selection on one account (development, 2026-12-04)
+
+Native term search, selection and stages: engine PRs #23, #24 (not merged). **Parity:** all 76 recorded relevant-operation runs give the same outcome, operations used and held-out exactness
+(`tables/compose001/native-parity.json`); choices identical for tree and dedup (one stopping-rule difference of 1), steps within 1.6%. Selection: 120 of 120 ADDRESS-001 `direct` and `pair`
+selections identical in order and scores (`tables/address001/native-parity.json`), steps 15 to 34% higher (one step charged per call). Same choices take a median 31 times less time.
+The 61-capability four-call failures stay natively inside the same limits (stored terms or choices), so the Python clock was not their cause.
+The rerun of the 61-capability parity rows was stopped before completion, so its table is not recorded.
+
+`mid/compose002.py`, `tables/compose001/dev-select-native.json`: the same task formulas (seen), fresh libraries (59 to 63 capabilities) and draws, seeds 310 to 313, **seed 314 not run** (time); the
+last task of seed 313 is incomplete. One budget for selection and search: 30M choices, 10 billion steps, 3M terms, k = 4. Exact on 60/60 held-out inputs:
+
+| | 3 calls (12) | 4 calls (16) | 5 calls (16) | loops/conditions (22 to 23) |
+|---|---|---|---|---|
+| relevant only (oracle) | 12 | 16 | 13 | 7, and 1 wrong |
+| pair, k = 4 | 2 | 2 | 0 | 0 |
+| direct, k = 4 | 4 | 1 | 0 | 5, and 2 wrong |
+| random, k = 4 | 1 | 0 | 0 | 0 |
+| full library | 6 | 0 | 0 | 3 |
+| pair: all needed offered | 2 | 1 | 0 | 3 |
+
+- **Pair selection does not extend beyond two calls.** Its mean recall of what is needed is 0.27 to 0.29 at three to five calls, scarcely above chance for four of sixty with two to
+  four needed (random: 0.06 to 0.11), and it costs little (about 0.2M choices). Its scores for needed operations lie among the distractors'. Probing was never cut short.
+- **Search is not the limit once the operations are right:** the oracle solves 41 of 44 at three to five calls.
+- **The full library now fails at three calls in half the cases** (6 of 12), on stored terms; at seed 300 it was 3 of 3. The library order is shuffled here.
+- The loop and condition results are by the graph search on what the terms left; all wrong answers are `hgcd` (53 or 54 of 60), the found-but-wrong problem again.
+
+So the next question is addressing for deep compositions: scoring a capability by what its results are worth to the terms that follow, not by completing a pair.
