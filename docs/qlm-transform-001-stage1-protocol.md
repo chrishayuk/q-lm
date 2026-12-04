@@ -167,3 +167,58 @@ key is kept in a separate file that is not opened before the reading is written.
   consultation.
 - Negative and incomplete arms are kept.
 - Stage 2 and the 100k stage need their own registration, and 100k needs the user's approval.
+
+## Amendment 1 (2026-12-04, after part A, before any part-B fit)
+
+Part A is done (`docs/results/transform-001-stage1.md`). Part B, as first written, is replaced as follows, for three
+reasons.
+
+**1. Cost.**
+- The (s, rs) indicator columns number 1,081 at n_min 20, 459 at 50 and 97 at 200 (readout-split counts).
+- A 10k refit over 8,526 classes takes about 36 min at 129 columns (FR's own refit: 836 iterations, 2,161 s).
+- At 1,000+ columns, one fit would take many hours. Indicators are kept only at **n_min 200** (97 columns,
+  35% position coverage), as a secondary arm, F-M2ind.
+
+**2. Target leakage.**
+- Features derived from target statistics on the same split the readout is fitted on would leak each position's own
+  target.
+- So every part-B feature built from M0 tables uses **out-of-fold tables on the readout split**: two folds by sentence
+  index parity. Each fold's features come from the table built on the other fold.
+- Dev, select and generation use the table built on the whole readout split.
+
+**3. The question part A raised:** does a low-dimensional projection, learned by the readout, keep what the direct
+correction found?
+
+**Features** (per key type):
+- the key's M0 log-ratio row, log((c + β) / (m + β)), at the β chosen in part A for that key;
+- projected onto the top 32 right singular vectors of the full-split log-ratio table, with rows weighted by the square
+  root of the key count;
+- the result, z(k), has 32 columns; an unseen key gives 0;
+- columns are scaled to the base state's mean RMS, as H1 and K4 are.
+
+The memory read is the hard assignment (as M0). The soft top-k read is deferred.
+
+**Part-B arms:**
+- CR;
+- F-M2, CC-F-M2;
+- F-M1b, CC-F-M1b;
+- F-M2+M1b, CC-F-M2+M1b;
+- F-M1a, CC-F-M1a;
+- F-M2ind, CC-F-M2ind (as budget allows; any arm not run is listed as not run).
+
+Controls take z from their permuted-at-build tables and are looked up with the true key.
+
+**Penalty:**
+- λ_new ∈ {1e-7, 1e-6, 1e-5, 1e-4} is absolute: lam_rows in `pread.fit_grouped_native`, f = NLL + Σ lam/2 |W_r|².
+- It is chosen on dev by a **block-only fit**: FR's logits frozen as an offset, only the new rows fitted on the full
+  readout split, warm-started down the grid.
+- Then one full readout refit per arm at the chosen λ_new, from [W_FR; 0]. The base rows keep FR's penalties.
+- `complete` is required. An incomplete fit is reported as incomplete and does not count.
+
+The prediction criteria and the select reading (once, for all part-B arms) are unchanged.
+
+**Generation:** the best counting part-B arm, its control, and C0, as in part A. It is also compared with M0-M2+M1b on
+the same prompts, a paired descriptive contrast.
+
+**Cost:** per arm, the added readout parameters (32 or 64 × 8,526), the key-to-z tables (keys × 32), the fit time and
+the inference µs per token. These sit beside M0's dense tables.
