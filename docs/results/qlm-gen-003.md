@@ -126,6 +126,27 @@ clearest gain is in keeping characters (11–3) — but these are not yet cohere
 
 (Lily is the prompt here only as the suite's first prompt; nothing was tuned on it.)
 
+### Addendum (2026-12-05, after the run): H2xL+R generation
+
+H2xL+R (strongest predictive model, story bits 3.871) under the same fresh protocol (62 stories,
+`fresh/g3H2xLR.jsonl`):
+
+| measure | FR-story-open | g3H2xL | g3H2xLR |
+|---|---|---|---|
+| name recall | 0.118 | 0.128 | 0.131 |
+| name intrusion | 0.077 | 0.108 | 0.090 |
+| pronoun agreement | 0.544 | 0.575 | 0.614 |
+| immediate repeats / 100 words | 0.065 | 0.051 | 0.092 |
+| copies an earlier sentence | 0.027 | 0.016 | 0.031 |
+| distinct-2 | 0.742 | 0.741 | 0.725 |
+| J1 bits/token (secondary) | 4.255 | 4.058 | 3.932 |
+
+Blind reading, H2xL+R vs FR-story-open (seed 301, 24 pairs, a fresh independent reader; `blind-H2xLR/`): overall
+15–9, coherence 12–7 (5 ties), characters 7–6 (11), repetition 10–8 (6). 0 of 48 stories coherent as a whole. The
+readout refit improves bits, J1 and the overall preference, but not character persistence (H2xL's 11–3 does not
+recur) and slightly increases repetition measures: the gain is not yet coherence. All three readers are AI agents,
+not humans; samples are small (24 pairs).
+
 ## Strongest model and provenance
 
 H2xL: FR (ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR, id 5082d7da…, frozen: attention coop100k-FR-p.npy sha 5f96f984…,
