@@ -1,0 +1,448 @@
+{
+ "note": "EXPLORATORY (2026-12-04): QLM-TRANSFORM-001 stage 1, part B: fitted transformation features in the penalised readout",
+ "cell": "10k",
+ "manifest": {
+  "engine_module": "/Users/christopherhay/chris-source/qlm/target/pyrepr/qlm.so",
+  "attention": "native qlm.AttentionStep",
+  "readout": "native qlm.linear_grouped_tied_nll_grad (pread.fit_grouped_native)",
+  "optimiser": "SciPy L-BFGS-B (Python)",
+  "parity": {
+   "att": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 140582,
+    "pairs": 949466,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 1.3125999197042542e-14,
+    "seconds": 3.896409034729004
+   },
+   "fit": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 14199,
+    "pairs": 95751,
+    "loss_rel_diff": 0.0,
+    "grad_max_rel_diff": 8.008772118322344e-16,
+    "seconds": 0.39288902282714844
+   },
+   "sel": {
+    "states_max_abs_diff": 2.220446049250313e-16,
+    "positions": 25865,
+    "pairs": 160342,
+    "seconds": 0.05417609214782715
+   }
+  }
+ },
+ "protocol": "stage1 protocol f8c41cc + amendment 1 54054ad",
+ "arms": {
+  "CR": {
+   "blocks": [],
+   "block_info": {},
+   "added_columns": 0,
+   "added_readout_params": 0,
+   "dev_bits": 4.993885523180832,
+   "complete": true,
+   "iterations": 0,
+   "fit_seconds": 4.493126153945923,
+   "grad_max": 8.548191174959747e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 4.686945915222168,
+   "W_sha256": "a5ec0ee16bd82710ccfad9b9ab3c684b0040908ae5c7e001359f6a4be9d70b03",
+   "dev_minus_C0": 1.8061043149941725e-07
+  },
+  "F-M2+M1b": {
+   "blocks": [
+    "M2",
+    "M1b"
+   ],
+   "block_info": {
+    "M2": {
+     "keys": 12952,
+     "top32_energy_share": 0.7869569974975212,
+     "z_table_floats": 414464
+    },
+    "M1b": {
+     "keys": 2048,
+     "top32_energy_share": 0.8081969302458986,
+     "z_table_floats": 65536
+    }
+   },
+   "added_columns": 64,
+   "added_readout_params": 545664,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.917401906009296,
+     "iterations": 84,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.945737079634848,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.941989312364539,
+   "complete": true,
+   "iterations": 1222,
+   "fit_seconds": 3132.687652826309,
+   "grad_max": 9.977554335385965e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 3921.6818668842316,
+   "W_sha256": "06a9ee70ca6ac7eae6eb925e7adcec4de8e8ba9a4263455932f683efcd7b3d5e",
+   "dev_minus_C0": -0.05189603020586109
+  },
+  "CC-F-M2+M1b": {
+   "blocks": [
+    "CC-M2",
+    "CC-M1b"
+   ],
+   "block_info": {
+    "CC-M2": {
+     "keys": 12952,
+     "top32_energy_share": 0.7640149653403892,
+     "z_table_floats": 414464
+    },
+    "CC-M1b": {
+     "keys": 2048,
+     "top32_energy_share": 0.8245244484343488,
+     "z_table_floats": 65536
+    }
+   },
+   "added_columns": 64,
+   "added_readout_params": 545664,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.971700956470305,
+     "iterations": 89,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 5.016388584505195,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 5.008819739457173,
+   "complete": true,
+   "iterations": 1301,
+   "fit_seconds": 3113.4247312545776,
+   "grad_max": 9.271470660032757e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 3848.676388025284,
+   "W_sha256": "34076e9cdb61c3d6ce9d075e1540fba3f6b12ef95e77ff30579815fed966a830",
+   "dev_minus_C0": 0.01493439688677256
+  },
+  "F-M1b": {
+   "blocks": [
+    "M1b"
+   ],
+   "block_info": {
+    "M1b": {
+     "keys": 2048,
+     "top32_energy_share": 0.8081969302458986,
+     "z_table_floats": 65536
+    }
+   },
+   "added_columns": 32,
+   "added_readout_params": 272832,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.946802340174293,
+     "iterations": 62,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.958734840456456,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.964085415609531,
+   "complete": true,
+   "iterations": 948,
+   "fit_seconds": 1909.101418018341,
+   "grad_max": 9.230119524394225e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2438.01620388031,
+   "W_sha256": "1aa7bc901b1290333b989c300d3976a51d67210d07e681897fa2d100868ba97f",
+   "dev_minus_C0": -0.029799926960869527
+  },
+  "CC-F-M1b": {
+   "blocks": [
+    "CC-M1b"
+   ],
+   "block_info": {
+    "CC-M1b": {
+     "keys": 2048,
+     "top32_energy_share": 0.8245244484343488,
+     "z_table_floats": 65536
+    }
+   },
+   "added_columns": 32,
+   "added_readout_params": 272832,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.981702435548581,
+     "iterations": 60,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.999519494212666,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 5.00552893204281,
+   "complete": true,
+   "iterations": 1043,
+   "fit_seconds": 2118.8039338588715,
+   "grad_max": 8.686527580370753e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2658.967751979828,
+   "W_sha256": "eebc95680d53528990ffead19a6591545a78394bfac6d91ce67d2aa5f79a3aba",
+   "dev_minus_C0": 0.011643589472409843
+  },
+  "F-M2": {
+   "blocks": [
+    "M2"
+   ],
+   "block_info": {
+    "M2": {
+     "keys": 12952,
+     "top32_energy_share": 0.7869569974975212,
+     "z_table_floats": 414464
+    }
+   },
+   "added_columns": 32,
+   "added_readout_params": 272832,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.944431387349498,
+     "iterations": 65,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.951755784484443,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.950666221278277,
+   "complete": true,
+   "iterations": 899,
+   "fit_seconds": 1818.1114962100983,
+   "grad_max": 9.136862476310235e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2367.6356909275055,
+   "W_sha256": "7402707b99befed816129421e4f524c76e3fdd3e943dc2cbb6be0305227d3d07",
+   "dev_minus_C0": -0.043219121292123575
+  },
+  "CC-F-M2": {
+   "blocks": [
+    "CC-M2"
+   ],
+   "block_info": {
+    "CC-M2": {
+     "keys": 12952,
+     "top32_energy_share": 0.7640149653403892,
+     "z_table_floats": 414464
+    }
+   },
+   "added_columns": 32,
+   "added_readout_params": 272832,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.980616537091033,
+     "iterations": 62,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.999312771066329,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.992584274263193,
+   "complete": true,
+   "iterations": 932,
+   "fit_seconds": 1921.7004189491272,
+   "grad_max": 7.024464965525479e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2464.9567580223083,
+   "W_sha256": "267a87e12bc67aef8d9e1a47c8432726cffac4612ebfa498c0b779625ef03a26",
+   "dev_minus_C0": -0.0013010683072067764
+  },
+  "F-M1a": {
+   "blocks": [
+    "M1a"
+   ],
+   "block_info": {
+    "M1a": {
+     "keys": 2048,
+     "top32_energy_share": 0.7221412503428913,
+     "z_table_floats": 65536
+    }
+   },
+   "added_columns": 32,
+   "added_readout_params": 272832,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.922912574108242,
+     "iterations": 71,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.926832746652009,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.933334537810684,
+   "complete": true,
+   "iterations": 973,
+   "fit_seconds": 1966.8113539218903,
+   "grad_max": 7.403304522730718e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2564.4211151599884,
+   "W_sha256": "bed39896e075946a3563dcdafa589030ae0f0625c168c59e51c23c8d925014a3",
+   "dev_minus_C0": -0.06055080475971586
+  },
+  "CC-F-M1a": {
+   "blocks": [
+    "CC-M1a"
+   ],
+   "block_info": {
+    "CC-M1a": {
+     "keys": 2048,
+     "top32_energy_share": 0.6893512536367802,
+     "z_table_floats": 65536
+    }
+   },
+   "added_columns": 32,
+   "added_readout_params": 272832,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.974788389018594,
+     "iterations": 68,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.992482308104662,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.989833324236535,
+   "complete": true,
+   "iterations": 931,
+   "fit_seconds": 1851.8455669879913,
+   "grad_max": 9.804244885557229e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2456.418823003769,
+   "W_sha256": "c0b1a44cb161a7c52ea2651c746c4d5ad32d31f47493374b39a6403b245ab5ca",
+   "dev_minus_C0": -0.004052018333864815
+  },
+  "F-M2ind": {
+   "blocks": [
+    "M2ind"
+   ],
+   "block_info": {
+    "M2ind": {
+     "pairs": 97,
+     "z_table_floats": 0
+    }
+   },
+   "added_columns": 97,
+   "added_readout_params": 827022,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.974772566614715,
+     "iterations": 52,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 4.992768487235697,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.9606016324309,
+   "complete": true,
+   "iterations": 776,
+   "fit_seconds": 2089.9295580387115,
+   "grad_max": 8.424943943267709e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2746.6151406764984,
+   "W_sha256": "b1e86ed9aef8411acae8d7405f3550fc85f9ec02c2752e8712a55ca8e84353c8",
+   "dev_minus_C0": -0.033283710139500045
+  },
+  "CC-F-M2ind": {
+   "blocks": [
+    "CC-M2ind"
+   ],
+   "block_info": {
+    "CC-M2ind": {
+     "pairs": 97,
+     "z_table_floats": 0
+    }
+   },
+   "added_columns": 97,
+   "added_readout_params": 827022,
+   "block_only_path": [
+    {
+     "lam": 0.0001,
+     "dev_bits": 4.991981838590651,
+     "iterations": 50,
+     "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+     "lam": 1e-05,
+     "dev_bits": 5.020765542969654,
+     "iterations": 100,
+     "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+   ],
+   "lam_new": 0.0001,
+   "dev_bits": 4.985966485188488,
+   "complete": true,
+   "iterations": 784,
+   "fit_seconds": 2104.4568650722504,
+   "grad_max": 9.853333725598956e-08,
+   "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+   "wall_seconds": 2637.7052540779114,
+   "W_sha256": "958c00c69505f4603d94827cb0f25035dab706295c2982c46420cc92f62406c1",
+   "dev_minus_C0": -0.007918857381912225
+  }
+ },
+ "beta (from part A)": {
+  "M2": 1.0,
+  "M1b": 1.0,
+  "M1a": 1.0
+ },
+ "C0_dev_bits": 4.9938853425704
+}
