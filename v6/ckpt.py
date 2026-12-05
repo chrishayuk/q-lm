@@ -101,10 +101,22 @@ def load(path, verify=True):
     return man, arrays, vocab
 
 
-def derive(src, out, note, attention=None, readout=None, replace=None, add=None):
+def engine_revision():
+    """The qlm engine's revision (`qlm.ENGINE_REVISION`, a git commit, "-dirty" if built from a modified tree), or
+    None when the engine is not importable or predates the constant."""
+    try:
+        import qlm
+    except ImportError:
+        return None
+    return getattr(qlm, "ENGINE_REVISION", None)
+
+
+def derive(src, out, note, attention=None, readout=None, replace=None, add=None, config_add=None, provenance_add=None):
     """A new checkpoint from `src`: the same arrays, vocabulary and data, with an attention section
     in its config (the engine's AttentionConfig checkpoint form; floats as strings) and optionally
-    a replaced readout `w`. Provenance records the source checkpoint id and the reason."""
+    a replaced readout `w`. Provenance records the source checkpoint id and the reason.
+    `config_add`: config keys the source lacks (e.g. a story section with its requires list; no floats);
+    `provenance_add`: further provenance. The engine revision is recorded when the engine is importable."""
     man, arrays, vocab = load(src)
     config = dict(man["config"])
     if attention is not None:
@@ -123,10 +135,29 @@ def derive(src, out, note, attention=None, readout=None, replace=None, add=None)
     for name, arr in (add or {}).items():  # arrays the source lacks, e.g. query-dependent band offsets qb
         assert name not in arrays, f"{name} exists in the source: use replace"
         arrays[name] = np.asarray(arr, dtype=np.float64)
+    for k, v in (config_add or {}).items():
+        assert k not in config, f"config.{k} exists in the source"
+        assert "float" not in _types(v), f"config.{k}: no floats in hashed content"
+        config[k] = v
     here = os.path.dirname(os.path.abspath(__file__))
     prov = {"producer": "v6/ckpt.py derive", "derived_from": man["checkpoint_id"], "note": note,
             "research_revision": research_revision(os.path.join(here, ".."))}
+    rev = engine_revision()
+    if rev is not None:
+        prov["engine_revision"] = rev
+    for k, v in (provenance_add or {}).items():
+        assert k not in prov, k
+        assert "float" not in _types(v), f"provenance.{k}: no floats in hashed content"
+        prov[k] = v
     return save(out, arrays, vocab, config, man["data"], prov)
+
+
+def _types(v):
+    if isinstance(v, dict):
+        return set().union(*map(_types, v.values())) if v else set()
+    if isinstance(v, (list, tuple)):
+        return set().union(*map(_types, v)) if v else set()
+    return {type(v).__name__}
 
 
 def from_fblock(G, out, argv, here):

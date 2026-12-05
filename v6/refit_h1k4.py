@@ -8,8 +8,9 @@ Fitted on dev 0-999 (82 stories) by L-BFGS, two fits: (bc, bs, bt, b2) with b_in
 ("signed + in-sentence term"). Select read: bits overall and on eligible / pronoun-like tokens.
 Generation arms (suffix @H1@3+K4@3): signed-refit, signed-inpen; same prompts, seeds, T = 1.
 Usage: [GENMODEL_RO=30000] [REFIT_DEV_CHUNKS=256] [REFIT_NO_GEN=1] python3 v6/refit_h1k4.py (30k: outputs refit-h1k4-ro30k.json, arms @ro30k-H1@3+K4@3). Output: docs/tables/explore/refit-h1k4.json; docs/stories/gen-bind/<arm>@H1@3+K4@3.jsonl.
-Prototype status: mechanism prototype; story memory with a learned in-sentence repetition term on the H1+K4 readout
--> not ported; parity: none."""
+Prototype status: mechanism prototype, kept as the numpy reference; story memory with a learned in-sentence repetition
+term on the H1+K4 readout -> qlm-block::story (StoryMemory, StorySession, score_story; checkpoint section story/1, FR's
+in ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story by v6/derive_story_fr.py); parity: v6/story_fr_parity.py."""
 import json, math, os, sys, time
 
 import numpy as np
