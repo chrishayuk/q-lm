@@ -305,6 +305,7 @@ def main():
     ap.add_argument("--seed0", type=int, default=1)
     ap.add_argument("--out", default=os.path.join(ROOT, "docs/stories/qlm-gen-001"))
     ap.add_argument("--policy", default=None, help="a JSON policy overriding ARMS[arm]")
+    ap.add_argument("--prompt", default=None, help="one prompt text instead of a prompt set")
     a = ap.parse_args()
     global DEV0
     DEV0 = a.dev0
@@ -322,7 +323,7 @@ def main():
         model.delta = opening_delta(model)
     if pol["story"]:
         model.m = model.m.with_story_params(**{k: model.fitted[k] * f for k, f in pol["story"].items()})
-    ps = prompts(a.prompts, a.dev)
+    ps = [(a.prompt, "given prompt")] if a.prompt else prompts(a.prompts, a.dev)
     t0, n_tok = time.time(), 0
     with open(os.path.join(a.out, f"{a.arm}.jsonl"), "w") as f:
         for i, (text, what) in enumerate(ps):
@@ -335,7 +336,7 @@ def main():
     wall = time.time() - t0
     meta = {"arm": a.arm, "policy": pol, "story_params": model.m.story()["params"] if model.m.story() else None, "checkpoint": pol["model"], "checkpoint_id": model.m.id,
             "engine_module": qlm.__file__, "engine_revision": os.environ.get("QLM_ENGINE_REV"),
-            "research_revision": git_rev(ROOT), "prompts": a.prompts, "dev0": a.dev0, "n_prompts": len(ps), "seeds": a.seeds,
+            "research_revision": git_rev(ROOT), "prompts": a.prompt or a.prompts, "dev0": a.dev0, "n_prompts": len(ps), "seeds": a.seeds,
             "seed0": a.seed0, "length_rule": {"min_words": MIN_WORDS, "max_words": MAX_WORDS, "max_sentences": MAX_SENT,
                                               "sentence_cap": SENT_CAP},
             "generated_tokens": n_tok, "wall_s": round(wall, 2), "tokens_per_s": round(n_tok / wall, 1),

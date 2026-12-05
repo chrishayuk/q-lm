@@ -1,0 +1,1681 @@
+{
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+ "checkpoint_id": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+ "binary": "/tmp/claude-501/s/563689119057/scratchpad/qlm-attend",
+ "prompts": [
+  {
+   "prefix": "tom had a red ball and lucy had a blue ball , and tom played with the",
+   "baseline": {
+    "top": [
+     [
+      "ball",
+      0.0538
+     ],
+     [
+      "other",
+      0.027999999999999997
+     ],
+     [
+      "toy",
+      0.0225
+     ],
+     [
+      "big",
+      0.0184
+     ],
+     [
+      "sun",
+      0.0171
+     ]
+    ],
+    "p": {
+     "red": 0.0027,
+     "blue": 0.0021,
+     "ball": 0.0538,
+     "yellow": 0.0016
+    }
+   },
+   "attend": [
+    {
+     "position": 1,
+     "word": "tom",
+     "named": false,
+     "top": [
+      [
+       "best",
+       0.0705
+      ],
+      [
+       "dog",
+       0.0429
+      ],
+      [
+       "little",
+       0.0369
+      ],
+      [
+       "friends",
+       0.0358
+      ],
+      [
+       "twins",
+       0.0311
+      ]
+     ],
+     "p": {
+      "red": 0.0032,
+      "blue": 0.0009,
+      "ball": 0.0027,
+      "yellow": 0.0005
+     }
+    },
+    {
+     "position": 2,
+     "word": "had",
+     "named": false,
+     "top": [
+      [
+       "most",
+       0.3214
+      ],
+      [
+       "best",
+       0.1957
+      ],
+      [
+       "fun",
+       0.050300000000000004
+      ],
+      [
+       "perfect",
+       0.021099999999999997
+      ],
+      [
+       "idea",
+       0.018600000000000002
+      ]
+     ],
+     "p": {
+      "red": 0.0086,
+      "blue": 0.0023,
+      "ball": 0.0019,
+      "yellow": 0.0048
+     }
+    },
+    {
+     "position": 3,
+     "word": "a",
+     "named": false,
+     "top": [
+      [
+       "boat",
+       0.0851
+      ],
+      [
+       "little",
+       0.0663
+      ],
+      [
+       "boy",
+       0.0599
+      ],
+      [
+       "cat",
+       0.0553
+      ],
+      [
+       "dog",
+       0.0548
+      ]
+     ],
+     "p": {
+      "red": 0.0067,
+      "blue": 0.0009,
+      "ball": 0.0311,
+      "yellow": 0.0015
+     }
+    },
+    {
+     "position": 4,
+     "word": "red",
+     "named": true,
+     "top": [
+      [
+       "yellow",
+       0.4183
+      ],
+      [
+       "green",
+       0.0803
+      ],
+      [
+       "red",
+       0.0709
+      ],
+      [
+       "blue",
+       0.0683
+      ],
+      [
+       "shiny",
+       0.0403
+      ]
+     ],
+     "p": {
+      "red": 0.0709,
+      "blue": 0.0683,
+      "ball": 0.0254,
+      "yellow": 0.4183
+     }
+    },
+    {
+     "position": 5,
+     "word": "ball",
+     "named": false,
+     "top": [
+      [
+       "floor",
+       0.06509999999999999
+      ],
+      [
+       "dog",
+       0.0643
+      ],
+      [
+       "car",
+       0.0349
+      ],
+      [
+       "water",
+       0.0263
+      ],
+      [
+       "bear",
+       0.0255
+      ]
+     ],
+     "p": {
+      "red": 0.0183,
+      "blue": 0.02,
+      "ball": 0.0204,
+      "yellow": 0.0084
+     }
+    },
+    {
+     "position": 6,
+     "word": "and",
+     "named": false,
+     "top": [
+      [
+       "other",
+       0.0487
+      ],
+      [
+       "sun",
+       0.042800000000000005
+      ],
+      [
+       "little",
+       0.037000000000000005
+      ],
+      [
+       "dog",
+       0.0301
+      ],
+      [
+       "motor",
+       0.028999999999999998
+      ]
+     ],
+     "p": {
+      "red": 0.001,
+      "blue": 0.0028000000000000004,
+      "ball": 0.0048,
+      "yellow": 0.0031
+     }
+    },
+    {
+     "position": 7,
+     "word": "lucy",
+     "named": false,
+     "top": [
+      [
+       "bird",
+       0.045899999999999996
+      ],
+      [
+       "best",
+       0.0453
+      ],
+      [
+       "little",
+       0.030299999999999997
+      ],
+      [
+       "park",
+       0.0297
+      ],
+      [
+       "puppy",
+       0.0233
+      ]
+     ],
+     "p": {
+      "red": 0.0025,
+      "blue": 0.0006,
+      "ball": 0.0013,
+      "yellow": 0.0004
+     }
+    },
+    {
+     "position": 8,
+     "word": "had",
+     "named": false,
+     "top": [
+      [
+       "most",
+       0.3214
+      ],
+      [
+       "best",
+       0.1957
+      ],
+      [
+       "fun",
+       0.050300000000000004
+      ],
+      [
+       "perfect",
+       0.021099999999999997
+      ],
+      [
+       "idea",
+       0.018600000000000002
+      ]
+     ],
+     "p": {
+      "red": 0.0086,
+      "blue": 0.0023,
+      "ball": 0.0019,
+      "yellow": 0.0048
+     }
+    },
+    {
+     "position": 9,
+     "word": "a",
+     "named": false,
+     "top": [
+      [
+       "boat",
+       0.0851
+      ],
+      [
+       "little",
+       0.0663
+      ],
+      [
+       "boy",
+       0.0599
+      ],
+      [
+       "cat",
+       0.0553
+      ],
+      [
+       "dog",
+       0.0548
+      ]
+     ],
+     "p": {
+      "red": 0.0067,
+      "blue": 0.0009,
+      "ball": 0.0311,
+      "yellow": 0.0015
+     }
+    },
+    {
+     "position": 10,
+     "word": "blue",
+     "named": true,
+     "top": [
+      [
+       "yellow",
+       0.32380000000000003
+      ],
+      [
+       "green",
+       0.1274
+      ],
+      [
+       "blue",
+       0.098
+      ],
+      [
+       "red",
+       0.0762
+      ],
+      [
+       "shiny",
+       0.0512
+      ]
+     ],
+     "p": {
+      "red": 0.0762,
+      "blue": 0.098,
+      "ball": 0.015300000000000001,
+      "yellow": 0.32380000000000003
+     }
+    },
+    {
+     "position": 11,
+     "word": "ball",
+     "named": false,
+     "top": [
+      [
+       "floor",
+       0.06509999999999999
+      ],
+      [
+       "dog",
+       0.0643
+      ],
+      [
+       "car",
+       0.0349
+      ],
+      [
+       "water",
+       0.0263
+      ],
+      [
+       "bear",
+       0.0255
+      ]
+     ],
+     "p": {
+      "red": 0.0183,
+      "blue": 0.02,
+      "ball": 0.0204,
+      "yellow": 0.0084
+     }
+    },
+    {
+     "position": 12,
+     "word": ",",
+     "named": false,
+     "top": [
+      [
+       "little",
+       0.13119999999999998
+      ],
+      [
+       "bird",
+       0.0369
+      ],
+      [
+       "boy",
+       0.0333
+      ],
+      [
+       "wind",
+       0.0217
+      ],
+      [
+       "bear",
+       0.0216
+      ]
+     ],
+     "p": {
+      "red": 0.0002,
+      "blue": 0.0002,
+      "ball": 0.0096,
+      "yellow": 0.0034000000000000002
+     }
+    },
+    {
+     "position": 13,
+     "word": "and",
+     "named": false,
+     "top": [
+      [
+       "other",
+       0.0487
+      ],
+      [
+       "sun",
+       0.042800000000000005
+      ],
+      [
+       "little",
+       0.037000000000000005
+      ],
+      [
+       "dog",
+       0.0301
+      ],
+      [
+       "motor",
+       0.028999999999999998
+      ]
+     ],
+     "p": {
+      "red": 0.001,
+      "blue": 0.0028000000000000004,
+      "ball": 0.0048,
+      "yellow": 0.0031
+     }
+    },
+    {
+     "position": 14,
+     "word": "tom",
+     "named": false,
+     "top": [
+      [
+       "best",
+       0.0705
+      ],
+      [
+       "dog",
+       0.0429
+      ],
+      [
+       "little",
+       0.0369
+      ],
+      [
+       "friends",
+       0.0358
+      ],
+      [
+       "twins",
+       0.0311
+      ]
+     ],
+     "p": {
+      "red": 0.0032,
+      "blue": 0.0009,
+      "ball": 0.0027,
+      "yellow": 0.0005
+     }
+    },
+    {
+     "position": 15,
+     "word": "played",
+     "named": false,
+     "top": [
+      [
+       "game",
+       0.2597
+      ],
+      [
+       "day",
+       0.0876
+      ],
+      [
+       "garden",
+       0.050300000000000004
+      ],
+      [
+       "park",
+       0.04769999999999999
+      ],
+      [
+       "ball",
+       0.0292
+      ]
+     ],
+     "p": {
+      "red": 0.0001,
+      "blue": 0.0001,
+      "ball": 0.0292,
+      "yellow": 0.0001
+     }
+    },
+    {
+     "position": 16,
+     "word": "with",
+     "named": false,
+     "top": [
+      [
+       "other",
+       0.061200000000000004
+      ],
+      [
+       "blocks",
+       0.032400000000000005
+      ],
+      [
+       "ball",
+       0.03
+      ],
+      [
+       "smile",
+       0.0297
+      ],
+      [
+       "big",
+       0.02
+      ]
+     ],
+     "p": {
+      "red": 0.0088,
+      "blue": 0.0055000000000000005,
+      "ball": 0.03,
+      "yellow": 0.004699999999999999
+     }
+    }
+   ],
+   "continuations": {
+    "baseline": "ball . / he was so happy to have her . /",
+    "red": "yellow collar . / they had been to the park , the little girl was so happy . /",
+    "blue": "yellow collar . / they had been to the park , the little girl was so happy . /"
+   }
+  },
+  {
+   "prefix": "the girl had a big red hat and a small green bag , and she put on her",
+   "baseline": {
+    "top": [
+     [
+      "shoes",
+      0.08039999999999999
+     ],
+     [
+      "face",
+      0.051
+     ],
+     [
+      "hand",
+      0.0305
+     ],
+     [
+      "bed",
+      0.0253
+     ],
+     [
+      "hands",
+      0.0229
+     ]
+    ],
+    "p": {
+     "red": 0.0037,
+     "green": 0.0008,
+     "hat": 0.0039000000000000003,
+     "bag": 0.0032
+    }
+   },
+   "attend": [
+    {
+     "position": 1,
+     "word": "the",
+     "named": false,
+     "top": [
+      [
+       "friends",
+       0.11230000000000001
+      ],
+      [
+       "friend",
+       0.0574
+      ],
+      [
+       "mom",
+       0.0557
+      ],
+      [
+       "parents",
+       0.0425
+      ],
+      [
+       "brother",
+       0.0395
+      ]
+     ],
+     "p": {
+      "red": 0.014499999999999999,
+      "green": 0.0054,
+      "hat": 0.0013,
+      "bag": 0.001
+     }
+    },
+    {
+     "position": 2,
+     "word": "girl",
+     "named": false,
+     "top": [
+      [
+       "mommy",
+       0.1826
+      ],
+      [
+       "parents",
+       0.0748
+      ],
+      [
+       "mom",
+       0.0717
+      ],
+      [
+       "face",
+       0.0513
+      ],
+      [
+       "family",
+       0.0506
+      ]
+     ],
+     "p": {
+      "red": 0.0004,
+      "green": 0.0,
+      "hat": 0.0007000000000000001,
+      "bag": 0.0001
+     }
+    },
+    {
+     "position": 3,
+     "word": "had",
+     "named": false,
+     "top": [
+      [
+       "own",
+       0.4635
+      ],
+      [
+       "best",
+       0.08529999999999999
+      ],
+      [
+       "favorite",
+       0.0483
+      ],
+      [
+       "friends",
+       0.0305
+      ],
+      [
+       "hair",
+       0.0262
+      ]
+     ],
+     "p": {
+      "red": 0.0038,
+      "green": 0.0002,
+      "hat": 0.0014000000000000002,
+      "bag": 0.0001
+     }
+    },
+    {
+     "position": 4,
+     "word": "a",
+     "named": false,
+     "top": [
+      [
+       "special",
+       0.1808
+      ],
+      [
+       "friend",
+       0.0737
+      ],
+      [
+       "little",
+       0.057
+      ],
+      [
+       "house",
+       0.0331
+      ],
+      [
+       "family",
+       0.0304
+      ]
+     ],
+     "p": {
+      "red": 0.0154,
+      "green": 0.0040999999999999995,
+      "hat": 0.0023,
+      "bag": 0.0068000000000000005
+     }
+    },
+    {
+     "position": 5,
+     "word": "big",
+     "named": false,
+     "top": [
+      [
+       "red",
+       0.08310000000000001
+      ],
+      [
+       "mom",
+       0.06849999999999999
+      ],
+      [
+       "parents",
+       0.054900000000000004
+      ],
+      [
+       "blue",
+       0.0435
+      ],
+      [
+       "green",
+       0.042199999999999994
+      ]
+     ],
+     "p": {
+      "red": 0.08310000000000001,
+      "green": 0.042199999999999994,
+      "hat": 0.01,
+      "bag": 0.0021
+     }
+    },
+    {
+     "position": 6,
+     "word": "red",
+     "named": true,
+     "top": [
+      [
+       "yellow",
+       0.3632
+      ],
+      [
+       "red",
+       0.10400000000000001
+      ],
+      [
+       "green",
+       0.066
+      ],
+      [
+       "blue",
+       0.04
+      ],
+      [
+       "hat",
+       0.0378
+      ]
+     ],
+     "p": {
+      "red": 0.10400000000000001,
+      "green": 0.066,
+      "hat": 0.0378,
+      "bag": 0.0001
+     }
+    },
+    {
+     "position": 7,
+     "word": "hat",
+     "named": true,
+     "top": [
+      [
+       "mom",
+       0.08710000000000001
+      ],
+      [
+       "head",
+       0.0537
+      ],
+      [
+       "face",
+       0.053200000000000004
+      ],
+      [
+       "hand",
+       0.0409
+      ],
+      [
+       "hat",
+       0.0407
+      ]
+     ],
+     "p": {
+      "red": 0.0066,
+      "green": 0.0137,
+      "hat": 0.0407,
+      "bag": 0.0013
+     }
+    },
+    {
+     "position": 8,
+     "word": "and",
+     "named": false,
+     "top": [
+      [
+       "friends",
+       0.17149999999999999
+      ],
+      [
+       "mom",
+       0.1525
+      ],
+      [
+       "mommy",
+       0.0875
+      ],
+      [
+       "dad",
+       0.059800000000000006
+      ],
+      [
+       "mum",
+       0.0536
+      ]
+     ],
+     "p": {
+      "red": 0.0005,
+      "green": 0.0002,
+      "hat": 0.0009,
+      "bag": 0.0001
+     }
+    },
+    {
+     "position": 9,
+     "word": "a",
+     "named": false,
+     "top": [
+      [
+       "special",
+       0.1808
+      ],
+      [
+       "friend",
+       0.0737
+      ],
+      [
+       "little",
+       0.057
+      ],
+      [
+       "house",
+       0.0331
+      ],
+      [
+       "family",
+       0.0304
+      ]
+     ],
+     "p": {
+      "red": 0.0154,
+      "green": 0.0040999999999999995,
+      "hat": 0.0023,
+      "bag": 0.0068000000000000005
+     }
+    },
+    {
+     "position": 10,
+     "word": "small",
+     "named": false,
+     "top": [
+      [
+       "parents",
+       0.1038
+      ],
+      [
+       "mom",
+       0.064
+      ],
+      [
+       "red",
+       0.054900000000000004
+      ],
+      [
+       "dog",
+       0.051100000000000007
+      ],
+      [
+       "cat",
+       0.0466
+      ]
+     ],
+     "p": {
+      "red": 0.054900000000000004,
+      "green": 0.012199999999999999,
+      "hat": 0.0073,
+      "bag": 0.0009
+     }
+    },
+    {
+     "position": 11,
+     "word": "green",
+     "named": true,
+     "top": [
+      [
+       "yellow",
+       0.32780000000000004
+      ],
+      [
+       "green",
+       0.0932
+      ],
+      [
+       "red",
+       0.0771
+      ],
+      [
+       "blue",
+       0.0391
+      ],
+      [
+       "hat",
+       0.0231
+      ]
+     ],
+     "p": {
+      "red": 0.0771,
+      "green": 0.0932,
+      "hat": 0.0231,
+      "bag": 0.0002
+     }
+    },
+    {
+     "position": 12,
+     "word": "bag",
+     "named": true,
+     "top": [
+      [
+       "toys",
+       0.1425
+      ],
+      [
+       "mom",
+       0.0738
+      ],
+      [
+       "face",
+       0.06309999999999999
+      ],
+      [
+       "favorite",
+       0.0591
+      ],
+      [
+       "room",
+       0.0557
+      ]
+     ],
+     "p": {
+      "red": 0.0007000000000000001,
+      "green": 0.0001,
+      "hat": 0.0005,
+      "bag": 0.0007000000000000001
+     }
+    },
+    {
+     "position": 13,
+     "word": ",",
+     "named": false,
+     "top": [
+      [
+       "mom",
+       0.34619999999999995
+      ],
+      [
+       "mommy",
+       0.14679999999999999
+      ],
+      [
+       "mum",
+       0.0484
+      ],
+      [
+       "dad",
+       0.041299999999999996
+      ],
+      [
+       "parents",
+       0.036699999999999997
+      ]
+     ],
+     "p": {
+      "red": 0.0002,
+      "green": 0.0001,
+      "hat": 0.0002,
+      "bag": 0.0
+     }
+    },
+    {
+     "position": 14,
+     "word": "and",
+     "named": false,
+     "top": [
+      [
+       "friends",
+       0.17149999999999999
+      ],
+      [
+       "mom",
+       0.1525
+      ],
+      [
+       "mommy",
+       0.0875
+      ],
+      [
+       "dad",
+       0.059800000000000006
+      ],
+      [
+       "mum",
+       0.0536
+      ]
+     ],
+     "p": {
+      "red": 0.0005,
+      "green": 0.0002,
+      "hat": 0.0009,
+      "bag": 0.0001
+     }
+    },
+    {
+     "position": 15,
+     "word": "she",
+     "named": false,
+     "top": [
+      [
+       "mom",
+       0.6578
+      ],
+      [
+       "mommy",
+       0.0596
+      ],
+      [
+       "mum",
+       0.0325
+      ],
+      [
+       "parents",
+       0.023799999999999998
+      ],
+      [
+       "dad",
+       0.0233
+      ]
+     ],
+     "p": {
+      "red": 0.0007000000000000001,
+      "green": 0.0,
+      "hat": 0.0002,
+      "bag": 0.0001
+     }
+    },
+    {
+     "position": 16,
+     "word": "put",
+     "named": false,
+     "top": [
+      [
+       "shoes",
+       0.0781
+      ],
+      [
+       "toys",
+       0.0768
+      ],
+      [
+       "hand",
+       0.06480000000000001
+      ],
+      [
+       "hands",
+       0.0507
+      ],
+      [
+       "pocket",
+       0.029300000000000003
+      ]
+     ],
+     "p": {
+      "red": 0.0108,
+      "green": 0.0006,
+      "hat": 0.0059,
+      "bag": 0.018600000000000002
+     }
+    },
+    {
+     "position": 17,
+     "word": "on",
+     "named": false,
+     "top": [
+      [
+       "face",
+       0.244
+      ],
+      [
+       "way",
+       0.1417
+      ],
+      [
+       "adventure",
+       0.102
+      ],
+      [
+       "shoes",
+       0.0574
+      ],
+      [
+       "journey",
+       0.053399999999999996
+      ]
+     ],
+     "p": {
+      "red": 0.0001,
+      "green": 0.0002,
+      "hat": 0.0004,
+      "bag": 0.0002
+     }
+    }
+   ],
+   "continuations": {
+    "baseline": "shoes and went back to the park . / she asked it if it was a great day . /",
+    "red": "yellow dress up . / i can see the man , so he decided to give it . /",
+    "hat": "mom and they both watched . / then he said , \" mom , she noticed that he wanted to go on her dad was very proud of her bedroom and she decided to share it with a bucket . /",
+    "green": "yellow dress up . / i can see the man , so he decided to give it . /",
+    "bag": "toys and use a toy . / then he said , \" mom , she noticed that he wanted to go on her dad was very proud of her bedroom and she decided to share it with a bucket . /"
+   }
+  },
+  {
+   "prefix": "the dog wanted to play with the cat , so the dog ran to the",
+   "baseline": {
+    "top": [
+     [
+      "park",
+      0.1101
+     ],
+     [
+      "store",
+      0.0349
+     ],
+     [
+      "kitchen",
+      0.0246
+     ],
+     [
+      "tree",
+      0.0197
+     ],
+     [
+      "other",
+      0.0141
+     ]
+    ],
+    "p": {
+     "park": 0.1101,
+     "cat": 0.0036,
+     "dog": 0.0115,
+     "tree": 0.0197
+    }
+   },
+   "attend": [
+    {
+     "position": 1,
+     "word": "the",
+     "named": false,
+     "top": [
+      [
+       "girl",
+       0.0864
+      ],
+      [
+       "boy",
+       0.0827
+      ],
+      [
+       "dog",
+       0.04190000000000001
+      ],
+      [
+       "man",
+       0.0412
+      ],
+      [
+       "boat",
+       0.038599999999999995
+      ]
+     ],
+     "p": {
+      "park": 0.0003,
+      "cat": 0.024700000000000003,
+      "dog": 0.04190000000000001,
+      "tree": 0.005
+     }
+    },
+    {
+     "position": 2,
+     "word": "dog",
+     "named": true,
+     "top": [
+      [
+       "cat",
+       0.2159
+      ],
+      [
+       "dog",
+       0.0868
+      ],
+      [
+       "little",
+       0.0355
+      ],
+      [
+       "best",
+       0.0339
+      ],
+      [
+       "bear",
+       0.0213
+      ]
+     ],
+     "p": {
+      "park": 0.0021,
+      "cat": 0.2159,
+      "dog": 0.0868,
+      "tree": 0.0026
+     }
+    },
+    {
+     "position": 3,
+     "word": "wanted",
+     "named": false,
+     "top": [
+      [
+       "best",
+       0.036699999999999997
+      ],
+      [
+       "slide",
+       0.0323
+      ],
+      [
+       "little",
+       0.0207
+      ],
+      [
+       "show",
+       0.02
+      ],
+      [
+       "new",
+       0.0194
+      ]
+     ],
+     "p": {
+      "park": 0.0148,
+      "cat": 0.0027,
+      "dog": 0.0023,
+      "tree": 0.0042
+     }
+    },
+    {
+     "position": 4,
+     "word": "to",
+     "named": false,
+     "top": [
+      [
+       "park",
+       0.5061
+      ],
+      [
+       "store",
+       0.1085
+      ],
+      [
+       "surprise",
+       0.0524
+      ],
+      [
+       "top",
+       0.0304
+      ],
+      [
+       "hospital",
+       0.0232
+      ]
+     ],
+     "p": {
+      "park": 0.5061,
+      "cat": 0.0006,
+      "dog": 0.0013,
+      "tree": 0.0046
+     }
+    },
+    {
+     "position": 5,
+     "word": "play",
+     "named": true,
+     "top": [
+      [
+       "game",
+       0.2909
+      ],
+      [
+       "piano",
+       0.0706
+      ],
+      [
+       "day",
+       0.061900000000000004
+      ],
+      [
+       "ball",
+       0.057800000000000004
+      ],
+      [
+       "swings",
+       0.0353
+      ]
+     ],
+     "p": {
+      "park": 0.0335,
+      "cat": 0.0033,
+      "dog": 0.0033,
+      "tree": 0.0005
+     }
+    },
+    {
+     "position": 6,
+     "word": "with",
+     "named": false,
+     "top": [
+      [
+       "other",
+       0.0616
+      ],
+      [
+       "blocks",
+       0.032
+      ],
+      [
+       "ball",
+       0.030299999999999997
+      ],
+      [
+       "smile",
+       0.0298
+      ],
+      [
+       "big",
+       0.0203
+      ]
+     ],
+     "p": {
+      "park": 0.0006,
+      "cat": 0.0026,
+      "dog": 0.009000000000000001,
+      "tree": 0.0009
+     }
+    },
+    {
+     "position": 7,
+     "word": "the",
+     "named": false,
+     "top": [
+      [
+       "girl",
+       0.0864
+      ],
+      [
+       "boy",
+       0.0827
+      ],
+      [
+       "dog",
+       0.04190000000000001
+      ],
+      [
+       "man",
+       0.0412
+      ],
+      [
+       "boat",
+       0.038599999999999995
+      ]
+     ],
+     "p": {
+      "park": 0.0003,
+      "cat": 0.024700000000000003,
+      "dog": 0.04190000000000001,
+      "tree": 0.005
+     }
+    },
+    {
+     "position": 8,
+     "word": "cat",
+     "named": true,
+     "top": [
+      [
+       "cat",
+       0.1437
+      ],
+      [
+       "dog",
+       0.0711
+      ],
+      [
+       "little",
+       0.0426
+      ],
+      [
+       "best",
+       0.0329
+      ],
+      [
+       "squirrel",
+       0.0262
+      ]
+     ],
+     "p": {
+      "park": 0.0012,
+      "cat": 0.1437,
+      "dog": 0.0711,
+      "tree": 0.0034000000000000002
+     }
+    },
+    {
+     "position": 9,
+     "word": ",",
+     "named": false,
+     "top": [
+      [
+       "little",
+       0.1336
+      ],
+      [
+       "bird",
+       0.0379
+      ],
+      [
+       "boy",
+       0.0336
+      ],
+      [
+       "bear",
+       0.0219
+      ],
+      [
+       "wind",
+       0.0217
+      ]
+     ],
+     "p": {
+      "park": 0.0003,
+      "cat": 0.0171,
+      "dog": 0.0172,
+      "tree": 0.0003
+     }
+    },
+    {
+     "position": 10,
+     "word": "so",
+     "named": false,
+     "top": [
+      [
+       "little",
+       0.2504
+      ],
+      [
+       "girl",
+       0.09699999999999999
+      ],
+      [
+       "boy",
+       0.0286
+      ],
+      [
+       "princess",
+       0.0223
+      ],
+      [
+       "wind",
+       0.0194
+      ]
+     ],
+     "p": {
+      "park": 0.0016,
+      "cat": 0.0015,
+      "dog": 0.0167,
+      "tree": 0.0005
+     }
+    },
+    {
+     "position": 11,
+     "word": "the",
+     "named": false,
+     "top": [
+      [
+       "girl",
+       0.0864
+      ],
+      [
+       "boy",
+       0.0827
+      ],
+      [
+       "dog",
+       0.04190000000000001
+      ],
+      [
+       "man",
+       0.0412
+      ],
+      [
+       "boat",
+       0.038599999999999995
+      ]
+     ],
+     "p": {
+      "park": 0.0003,
+      "cat": 0.024700000000000003,
+      "dog": 0.04190000000000001,
+      "tree": 0.005
+     }
+    },
+    {
+     "position": 12,
+     "word": "dog",
+     "named": true,
+     "top": [
+      [
+       "cat",
+       0.2159
+      ],
+      [
+       "dog",
+       0.0868
+      ],
+      [
+       "little",
+       0.0355
+      ],
+      [
+       "best",
+       0.0339
+      ],
+      [
+       "bear",
+       0.0213
+      ]
+     ],
+     "p": {
+      "park": 0.0021,
+      "cat": 0.2159,
+      "dog": 0.0868,
+      "tree": 0.0026
+     }
+    },
+    {
+     "position": 13,
+     "word": "ran",
+     "named": false,
+     "top": [
+      [
+       "slide",
+       0.0377
+      ],
+      [
+       "kitchen",
+       0.0332
+      ],
+      [
+       "grass",
+       0.0217
+      ],
+      [
+       "boat",
+       0.021099999999999997
+      ],
+      [
+       "hill",
+       0.0199
+      ]
+     ],
+     "p": {
+      "park": 0.0154,
+      "cat": 0.0002,
+      "dog": 0.0026,
+      "tree": 0.016399999999999998
+     }
+    },
+    {
+     "position": 14,
+     "word": "to",
+     "named": false,
+     "top": [
+      [
+       "park",
+       0.5061
+      ],
+      [
+       "store",
+       0.1085
+      ],
+      [
+       "surprise",
+       0.0524
+      ],
+      [
+       "top",
+       0.0304
+      ],
+      [
+       "hospital",
+       0.0232
+      ]
+     ],
+     "p": {
+      "park": 0.5061,
+      "cat": 0.0006,
+      "dog": 0.0013,
+      "tree": 0.0046
+     }
+    }
+   ],
+   "continuations": {
+    "baseline": "park . / he was so happy to have her . /",
+    "dog": "cat and very excited to go for the moon . / the little girl was so happy . /",
+    "play": "game . / he was so happy to have her . /",
+    "cat": "cat and very excited to go for the moon . / the little girl was so happy . /"
+   }
+  }
+ ]
+}
