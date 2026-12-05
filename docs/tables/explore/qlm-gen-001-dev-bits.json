@@ -1,0 +1,10 @@
+{
+ "split": "dev 0-999 lines (83 stories, 14199 tokens)",
+ "bits_per_token": {
+  "fitted": 4.0551,
+  "in_sentence x6": 4.1312,
+  "cache 0.75/0.5, in x5": 4.1426,
+  "cache 0.5": 4.1274,
+  "no memory (all 0)": 4.4568
+ }
+}
