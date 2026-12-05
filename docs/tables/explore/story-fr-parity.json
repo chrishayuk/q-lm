@@ -2,11 +2,11 @@
  "note": "EXPLORATORY (2026-12-05): parity of the engine's story execution (qlm-block::story, StorySession / score_stories)",
  "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story",
  "engine": {
-  "module": "/Users/christopherhay/chris-source/qlm-consol/target/repr5/qlm.so",
-  "revision": "0ca086f32ea6e6fcf467d18163caad69860ea2d5"
+  "module": "/Users/christopherhay/chris-source/qlm-consol/target/repr-main/qlm.so",
+  "revision": "b038707d4edaa3f86b0d9a5501352d49c42e5db7"
  },
  "research_revision": {
-  "commit": "8fbe783ab34d0b3dc72d987b66f79d07f329b4a2",
+  "commit": "5045782e7f59c9abfc44dc5bfd8767d08c54e5e4",
   "dirty": true
  },
  "params": [
@@ -114,5 +114,5 @@
   "divergence_margins": []
  },
  "fails": [],
- "seconds": 254
+ "seconds": 294
 }

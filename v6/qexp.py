@@ -37,14 +37,17 @@ class Exp:
         self.train = [enc(s) for s in core.train]
         self.fit = [enc(core.dev[i]) for i in range(0, 1000)]
         self.sel = [enc(core.dev[i]) for i in range(1000, 3000)]
-        self.logf = open(f"docs/tables/{name}.log", "a")
+        # QEXP_LOG=- logs to stdout only: for code that executes an experiment's definitions without running it (e.g.
+        # v6/story_ref.py), so a reference load never appends to the experiment's tracked run log
+        self.logf = None if os.environ.get("QEXP_LOG") == "-" else open(f"docs/tables/{name}.log", "a")
         self._groups()
 
     def log(self, *a):
         s = " ".join(str(x) for x in a)
         print(s, flush=True)
-        self.logf.write(s + "\n")
-        self.logf.flush()
+        if self.logf is not None:
+            self.logf.write(s + "\n")
+            self.logf.flush()
 
     def _groups(self):
         story = [int(x) for x in open("data/ts/dev.txt.story")]
