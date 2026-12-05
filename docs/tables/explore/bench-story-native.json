@@ -1,0 +1,47 @@
+{
+ "engine_module": "/Users/christopherhay/chris-source/qlm-consol/target/repr-main/qlm.so",
+ "engine_revision": "b038707d4edaa3f86b0d9a5501352d49c42e5db7",
+ "machine": "Apple M3 Max",
+ "cores": 16,
+ "checkpoints": {
+  "FR": {
+   "path": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+   "size_mb": 52.0,
+   "load_s": 0.126,
+   "peak_rss_gb_after_load": 0.128,
+   "id": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+   "score_parallel_tok_s": 53081,
+   "score_session_tok_s": 1228,
+   "generate_tok_s": 1197,
+   "scaling_ms_per_token": {
+    "0-250": 0.8137,
+    "250-500": 0.813,
+    "500-1000": 0.8116,
+    "1000-2000": 0.8105,
+    "2000-3000": 0.8135
+   },
+   "stories": 83,
+   "tokens": 14199
+  },
+  "FR-story": {
+   "path": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story",
+   "size_mb": 94.9,
+   "load_s": 0.239,
+   "peak_rss_gb_after_load": 0.207,
+   "id": "0d3e1592562e2358127afec95ad186e1db0692dc86539bbd59e96c381d5d428e",
+   "score_parallel_tok_s": 44884,
+   "score_session_tok_s": 1114,
+   "generate_tok_s": 1095,
+   "scaling_ms_per_token": {
+    "0-250": 0.8939,
+    "250-500": 0.899,
+    "500-1000": 0.8974,
+    "1000-2000": 0.8913,
+    "2000-3000": 0.8906
+   },
+   "stories": 83,
+   "tokens": 14199
+  }
+ },
+ "peak_rss_gb_process": 0.46
+}
