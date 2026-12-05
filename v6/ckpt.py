@@ -111,11 +111,13 @@ def engine_revision():
     return getattr(qlm, "ENGINE_REVISION", None)
 
 
-def derive(src, out, note, attention=None, readout=None, replace=None, add=None, config_add=None, provenance_add=None):
+def derive(src, out, note, attention=None, readout=None, replace=None, add=None, config_add=None, provenance_add=None,
+           config_replace=None):
     """A new checkpoint from `src`: the same arrays, vocabulary and data, with an attention section
     in its config (the engine's AttentionConfig checkpoint form; floats as strings) and optionally
     a replaced readout `w`. Provenance records the source checkpoint id and the reason.
     `config_add`: config keys the source lacks (e.g. a story section with its requires list; no floats);
+    `config_replace`: config keys the source has, replaced (e.g. a longer requires list; no floats);
     `provenance_add`: further provenance. The engine revision is recorded when the engine is importable."""
     man, arrays, vocab = load(src)
     config = dict(man["config"])
@@ -137,6 +139,10 @@ def derive(src, out, note, attention=None, readout=None, replace=None, add=None,
         arrays[name] = np.asarray(arr, dtype=np.float64)
     for k, v in (config_add or {}).items():
         assert k not in config, f"config.{k} exists in the source"
+        assert "float" not in _types(v), f"config.{k}: no floats in hashed content"
+        config[k] = v
+    for k, v in (config_replace or {}).items():
+        assert k in config, f"config.{k} is not in the source: use config_add"
         assert "float" not in _types(v), f"config.{k}: no floats in hashed content"
         config[k] = v
     here = os.path.dirname(os.path.abspath(__file__))

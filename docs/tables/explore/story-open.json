@@ -1,0 +1,19 @@
+{
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+ "checkpoint_id": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa",
+ "source_id": "0d3e1592562e2358127afec95ad186e1db0692dc86539bbd59e96c381d5d428e",
+ "engine_module": "/private/tmp/claude-501/s/563689119057/scratchpad/ext-open/qlm.so",
+ "parity": {
+  "positions": 15092,
+  "max_abs_logp_diff": 6.039613253960852e-14
+ },
+ "bits": {
+  "tokens": 25865,
+  "fr_story": 4.07125336971998,
+  "fr_story_open": 4.066131701754424,
+  "delta": -0.005121667965556211,
+  "opening_tokens": 1877,
+  "opening_fr_story": 4.582957359572254,
+  "opening_fr_story_open": 4.512380938725632
+ }
+}

@@ -237,3 +237,11 @@ GEN-001 leading arm, "once upon a time , there was a little girl named lily .":
 - a refit of a tied readout on FR (each 100k readout refit costs about an hour of CPU);
 - a sharp-local-read second block;
 - the opening-prior port (see the session report).
+
+## Addendum: the sentence-opening prior, ported (2026-12-05)
+
+The GEN-001 opening prior fits the story probability-operator architecture cleanly. It is now an optional final step of the engine's story memory (qlm PR #39 `engine/story-opening`, feature `story-opening/1`). The weight stays at 1.0, the GEN-001 screening value; it was not refitted.
+- Derived checkpoint: `ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open`. It is exploratory, built by `v6/derive_story_open.py`, and FR and FR-story are unchanged.
+- Parity with the numpy harness step: max |Δ log p| 6.0e-14 over 15,092 dev positions.
+- Story bits, dev lines 1000–2999 (25,865 tokens): 4.0713 → 4.0661 (−0.0051). Sentence-opening tokens (1,877): 4.583 → 4.512 (−0.071).
+- Record: `docs/tables/explore/story-open.json`.
