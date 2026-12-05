@@ -1,0 +1,36 @@
+{
+ "arm": "fr-T1",
+ "policy": {
+  "model": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+  "T": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "min_p": 0.0,
+  "rep": 0.0,
+  "story": {},
+  "cache_cap": 0,
+  "open_prior": 0.0,
+  "in_content": 0.0
+ },
+ "story_params": null,
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+ "checkpoint_id": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+ "engine_module": "/Users/christopherhay/chris-source/qlm-consol/target/repr-sp/qlm.so",
+ "engine_revision": "5216d781192370fd1cdd76fe73e2bd740277e39c",
+ "research_revision": "9d6b71f62c3812ddd4542921ac529f05efbc2718",
+ "prompts": "all",
+ "dev0": 25,
+ "n_prompts": 42,
+ "seeds": 4,
+ "seed0": 101,
+ "length_rule": {
+  "min_words": 120,
+  "max_words": 220,
+  "max_sentences": 24,
+  "sentence_cap": 40
+ },
+ "generated_tokens": 27329,
+ "wall_s": 24.51,
+ "tokens_per_s": 1115.0,
+ "peak_rss_gb": 0.17
+}

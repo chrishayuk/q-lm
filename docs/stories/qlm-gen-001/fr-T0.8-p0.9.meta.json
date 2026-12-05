@@ -1,0 +1,30 @@
+{
+ "arm": "fr-T0.8-p0.9",
+ "policy": {
+  "model": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+  "T": 0.8,
+  "top_p": 0.9,
+  "top_k": 0,
+  "min_p": 0.0,
+  "rep": 0.0
+ },
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+ "checkpoint_id": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+ "engine_module": "/Users/christopherhay/chris-source/qlm-consol/target/repr-main/qlm.so",
+ "engine_revision": "b038707d4edaa3f86b0d9a5501352d49c42e5db7",
+ "research_revision": "9d6b71f62c3812ddd4542921ac529f05efbc2718",
+ "prompts": "all",
+ "n_prompts": 32,
+ "seeds": 4,
+ "seed0": 1,
+ "length_rule": {
+  "min_words": 120,
+  "max_words": 220,
+  "max_sentences": 24,
+  "sentence_cap": 40
+ },
+ "generated_tokens": 20852,
+ "wall_s": 29.49,
+ "tokens_per_s": 707.0,
+ "peak_rss_gb": 0.18
+}
