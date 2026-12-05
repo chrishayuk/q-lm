@@ -301,7 +301,7 @@ was never written. No inference baseline has been measured; none is reported her
 | `v6/gen_mix.py` | experiment harness; generation with the jointly fitted memory and the learned mechanism selection (prototypes in v6/bind_mix.py, not ported). |
 | `v6/gen_model.py` | experiment harness; generation with the H1+K4 readout (prototype features of v6/ctx10k.py: H1 -> qlm-block::role; K4 not ported). |
 | `v6/gen_slots.py` | experiment harness; generation with entity slots (prototype in v6/entity_slots.py, not ported). |
-| `v6/refit_h1k4.py` | mechanism prototype; story memory with a learned in-sentence repetition term on the H1+K4 readout -> not ported; parity: none. |
+| `v6/refit_h1k4.py` | mechanism prototype, kept as the numpy reference; story memory -> qlm-block::story (qlm #29, #30); parity: v6/story_fr_parity.py. |
 | `v6/slot_lm.py` | mechanism prototype; entity slots on natural text -> not ported; parity: none. |
 | `v6/story_vs_tf.py` | experiment harness; comparison of Q-LM story memory with story-trained transformers (reads their saved per-token costs; no neural code). |
 | `v6/tf_memory_h1k4.py` | comparator or judge (neural, evaluation only); Q-LM's story memory applied to the transformer references; no neural code on the Q-LM path. |
@@ -312,3 +312,16 @@ was never written. No inference baseline has been measured; none is reported her
 | `v6/transform_partb.py` | mechanism prototype (numpy features; native readout fit through pread.fit_grouped_native). |
 | `tools/attn_values_parity.py` | experiment harness; engine parity: qlm-block::fit::attention's value table against v6/coop_attn.py's numpy both-pathway read and gradient (coop_attn.py's `reads`, `loss_grad`, `VAL`). |
 | `tools/bench_inference.py` | comparator or judge (neural, evaluation only); inference timing of the Q-LM engine CLI and the transformer comparators; uses qlm-cli::block (bench, score), qlm-block::session. |
+
+### Story memory ported (2026-12-05, consolidation steps 3 to 5)
+
+The FR story memory runs natively: qlm-block `correct` (additive logit evidence; class-preserving redistribution;
+explicit ordering) and `story` (StoryState, StoryMemory, StorySession, score_story; checkpoint section `story/1`),
+qlm PRs #29 and #30. `v6/derive_story_fr.py` derived `ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story` (id `0d3e1592`,
+exploratory; FR `5082d7da` unchanged and still the frozen model). `v6/story_fr_parity.py`
+(`docs/tables/explore/story-fr-parity.json`): engine select 4.071199252045678 against the recorded 4.0711992520456795
+(per token at most 4.7e-13 bits); full distributions to 2.5e-13; state transitions equal; all 968 recorded seeded
+generation samples (`signed-inpen@ro30k-H1@3+K4@3-coopFR.jsonl`) reproduced exactly; malformed sections refused.
+Research scripts may now score and generate stories through the engine (`BlockModel.score_stories`,
+`story_session`; CLI `qlm story`), with an engine build from the consolidation branch until #27 to #30 merge
+(QLM_REPR). The numpy copies listed above stay as references; none was deleted. confirm5 was not read.

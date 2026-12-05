@@ -119,7 +119,7 @@ def ref_dist(t, x):
     if gs is not None and b2 != 0:
         q = p * np.exp(b2 * gs)
         cm, qm = np.bincount(CLS, p, minlength=64), np.bincount(CLS, q, minlength=64)
-        p = q * (cm / qm)[CLS]
+        p = q * (cm / np.maximum(qm, 1e-300))[CLS]  # as the reference (v6/refit_h1k4.py step)
     return p
 
 
@@ -131,7 +131,8 @@ for si, st in enumerate(stories[: args.detail]):
     for k, s in enumerate(st):
         for y in s:
             p = ref_dist(TE[i], x)
-            worst = max(worst, float(np.max(np.abs(np.exp(ses.next_log_probs()) - p))))
+            dp = float(np.max(np.abs(np.exp(ses.next_log_probs()) - p)))
+            worst = max(worst, dp if dp == dp else math.inf)  # a NaN fails
             pushed.append(ses.push(y))
             i += 1
         for w in s:

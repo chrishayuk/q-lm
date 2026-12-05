@@ -1,0 +1,118 @@
+{
+ "note": "EXPLORATORY (2026-12-05): parity of the engine's story execution (qlm-block::story, StorySession / score_stories)",
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story",
+ "engine": {
+  "module": "/Users/christopherhay/chris-source/qlm-consol/target/repr5/qlm.so",
+  "revision": "0ca086f32ea6e6fcf467d18163caad69860ea2d5"
+ },
+ "research_revision": {
+  "commit": "8fbe783ab34d0b3dc72d987b66f79d07f329b4a2",
+  "dirty": true
+ },
+ "params": [
+  2.7213416486065447,
+  0.4309592699233392,
+  1.4797648917324027,
+  2.011526321466189,
+  0.5288712035818445
+ ],
+ "max_tokens": 100000,
+ "checks": {
+  "tables are the reference's": {
+   "ok": true,
+   "trigger_nnz": 2111821,
+   "signed_nnz": 682028
+  },
+  "reference reproduces the recorded select bits": {
+   "ok": true,
+   "reference": 4.0711992520456795
+  },
+  "engine story-level select bits within 1e-4 of the recorded": {
+   "ok": true,
+   "engine": 4.071199252045678
+  },
+  "correction stage: reference bits on engine base logits = engine (1e-10 bits)": {
+   "ok": true,
+   "max_abs_bits": 4.652077334466043e-13
+  },
+  "full distributions = reference (1e-12)": {
+   "ok": true,
+   "max_abs_prob": 2.4946711363327267e-13,
+   "stories": 12
+  },
+  "state transitions = reference hist / hsent after every sentence": {
+   "ok": true
+  },
+  "incremental (StorySession) = full path (score_stories), identical": {
+   "ok": true
+  },
+  "seeded generation: every divergence is a sampling-boundary case (margin < 1e-6)": {
+   "ok": true,
+   "identical_samples": "968/968",
+   "divergences": 0,
+   "largest_margin": 0.0
+  },
+  "empty history: the block's own distribution": {
+   "ok": true
+  },
+  "sentence boundary: after END the base logits restart (= run of the next sentence, position 0)": {
+   "ok": true
+  },
+  "unknown words (<unk>) score as ordinary tokens": {
+   "ok": true
+  },
+  "refused: token past END": {
+   "ok": true
+  },
+  "refused: story past max_tokens": {
+   "ok": true
+  },
+  "malformed checkpoint refused: no requires": {
+   "ok": true,
+   "error": "config.story without story/1 in config.requires (an engine without story memory would ignore it)"
+  },
+  "malformed checkpoint refused: requires without section": {
+   "ok": true,
+   "error": "config.requires lists story/1 but there is no config.story"
+  },
+  "malformed checkpoint refused: non-numeric coefficient": {
+   "ok": true,
+   "error": "config.story.params.trigger: \"x\" is not a number"
+  },
+  "malformed checkpoint refused: unknown version": {
+   "ok": true,
+   "error": "config.story.version must be 1"
+  },
+  "malformed checkpoint refused: class id out of range": {
+   "ok": true,
+   "error": "story_classes: 64 is not an index below 64"
+  },
+  "malformed checkpoint refused: truncated indptr": {
+   "ok": true,
+   "error": "story_trigger_indptr has shape [8526], expected a vector of 8527"
+  },
+  "FR unchanged: id, no story memory, identical sentence model": {
+   "ok": true
+  }
+ },
+ "select": {
+  "stories": 145,
+  "tokens": 25781,
+  "recorded": 4.0711992520456795,
+  "reference_recomputed": 4.0711992520456795,
+  "engine": 4.071199252045678,
+  "engine_minus_reference": -1.7763568394002505e-15,
+  "per_token_max_abs_bits": 4.650446694398624e-13,
+  "per_token_p99_abs_bits": 3.1468161409975453e-13
+ },
+ "base_logits_max_abs_numpy_vs_engine": 3.552713678800501e-14,
+ "generation": {
+  "samples": 968,
+  "identical_samples": 968,
+  "sentences": 2904,
+  "identical_sentences": 2904,
+  "divergence_margins": []
+ },
+ "fails": [],
+ "seconds": 254
+}

@@ -254,6 +254,23 @@
     "interventions": 60,
     "max_abs_diff_nats": 2.291500322826323e-13
    }
+  },
+  "ro30000-H1@3+K4@3-coopFR-story": {
+   "path": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story",
+   "checkpoint_id": "0d3e1592562e2358127afec95ad186e1db0692dc86539bbd59e96c381d5d428e",
+   "status": "exploratory: FR plus its refitted story memory (config.story, requires story/1); FR unchanged and frozen",
+   "derived_from": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+   "producer": "v6/derive_story_fr.py",
+   "story_select_recorded": 4.0711992520456795,
+   "story_select_engine": 4.071199252045678,
+   "story_select_max_token_abs_diff": 4.650446694398624e-13,
+   "generation_identical_samples": "968/968",
+   "parity": "docs/tables/explore/story-fr-parity.json (v6/story_fr_parity.py)",
+   "engine_revision": "0ca086f32ea6e6fcf467d18163caad69860ea2d5",
+   "research_revision": {
+    "commit": "8fbe783ab34d0b3dc72d987b66f79d07f329b4a2",
+    "dirty": false
+   }
   }
  }
 }
