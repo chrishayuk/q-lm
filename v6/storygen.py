@@ -46,7 +46,12 @@ SUITE = [
 ]
 
 BASE = {"model": FRS, "T": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "rep": 0.0, "story": {}, "cache_cap": 0,
-        "open_prior": 0.0, "in_content": 0.0}
+        "open_prior": 0.0, "in_content": 0.0, "induction": 0.0}
+# induction lam > 0 (QLM-GEN-002 SCREENING, applied here, first of the harness steps): the engine's distribution p is
+# mixed with an induction copy distribution, p' = (1 - lam) p + lam p_ind, where p_ind(y) is the share of y among the
+# words that followed earlier occurrences of the current word in the story so far (pairs within a sentence; none at a
+# sentence start, nor when the current word has not occurred before). Counted from the story, no parameters but lam
+# (chosen on dev 0-999 in v6/gen002_ctx.py: 0.1 for FR-story). Not in the engine.
 # in_content x > 0 (SCREENING, applied here): an extra in-sentence penalty on content words only (the checkpoint's
 # stopword mask): logit -= x * log1p(m), m the word's count in the current sentence; the engine's in-sentence term
 # covers every token (function words and punctuation included).
@@ -107,6 +112,10 @@ ARMS = {
     "fr-s08-open1": {**S08, "model": FR, "open_prior": 1.0},
     # round 5: the full cache, capped at a few occurrences, with the opening prior
     "s08-in6-open1-cap3": {**S08, "story": {"in_sentence": 6.0}, "open_prior": 1.0, "cache_cap": 3},
+    # QLM-GEN-002 (screening): induction copying on top of GEN-001's leading arm, and on the raw engine
+    "g2-ind0.1": {**S08, "story": {"in_sentence": 6.0}, "open_prior": 1.0, "cache_cap": 3, "induction": 0.1},
+    "g2-ind0.2": {**S08, "story": {"in_sentence": 6.0}, "open_prior": 1.0, "cache_cap": 3, "induction": 0.2},
+    "g2-frs-ind0.1": {**BASE, "induction": 0.1},
     "s08-in6-open1-cap2": {**S08, "story": {"in_sentence": 6.0}, "open_prior": 1.0, "cache_cap": 2},
     "s08-c0.85-in5-open1": {**S08, "story": {"cache_content": 0.85, "cache_stop": 0.5, "in_sentence": 5.0}, "open_prior": 1.0},
     "s08-ic2.7-open1-cap3": {**S08, "in_content": 2.7, "open_prior": 1.0, "cache_cap": 3},
@@ -219,17 +228,29 @@ def generate(model, prompt_text, seed, pidx, pol):
             sents.append(cur)
             cur = []
     prompt = sents + ([cur] if cur else [])
+    cont = {}  # induction statistics: word id -> ids that followed it (within a sentence)
+
+    def note(ids):
+        for a_, b_ in zip(ids, ids[1:]):
+            cont.setdefault(a_, []).append(b_)
+
     for sent in sents:
         for t in model.ids(sent):
             s.push_unscored(t)
         s.push_unscored(model.END)
+        note(model.ids(sent) + [model.END])
     for t in model.ids(cur):
         s.push_unscored(t)
+    note(model.ids(cur))
     counts, gen, line, caps, words = {}, [], list(cur), 0, 0
     partial = bool(cur)
     cp = model.m.story()["params"] if pol["cache_cap"] else None
     while True:
         lp = np.asarray(s.next_log_probs())
+        if pol["induction"] and line and cont.get(model.index.get(line[-1], -1)):
+            c = cont[model.index[line[-1]]]
+            pind = np.bincount(c, minlength=len(lp)) / len(c)
+            lp = np.log(np.maximum((1 - pol["induction"]) * np.exp(lp) + pol["induction"] * pind, 1e-300))
         if pol["in_content"] and line:
             for w in set(line):
                 t = model.index.get(w)
@@ -254,6 +275,8 @@ def generate(model, prompt_text, seed, pidx, pol):
         if t != model.END and len(line) >= SENT_CAP:
             t, caps = model.END, caps + 1
         s.push_unscored(t)
+        if line:
+            cont.setdefault(model.index.get(line[-1], -1), []).append(t)
         if t == model.END:
             gen.append(line[len(cur):] if partial else line)
             partial, line = False, []

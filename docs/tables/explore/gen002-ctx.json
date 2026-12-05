@@ -1,0 +1,153 @@
+{
+ "checkpoints": {
+  "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+  "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story": "0d3e1592562e2358127afec95ad186e1db0692dc86539bbd59e96c381d5d428e"
+ },
+ "engine_module": "/Users/christopherhay/chris-source/qlm-consol/target/repr-sp/qlm.so",
+ "E_binding_in_first_pass": {
+  "read": {
+   "items": 96,
+   "frac_binding_direction": 1.0,
+   "mean": 0.03806243353967417
+  },
+  "role": {
+   "items": 96,
+   "frac_binding_direction": 0.6145833333333334,
+   "mean": -6.023420330410922e-08
+  }
+ },
+ "F_induction": {
+  "FR-story | story history | all": {
+   "lam": 0.1,
+   "tokens": 25865,
+   "eligible_frac": 0.5153295959791223,
+   "bits_all_base": 4.07125336971998,
+   "bits_all_mix": 4.01376321910967,
+   "delta_all": -0.057490150610310486,
+   "bits_eligible_base": 4.389819183881478,
+   "bits_eligible_mix": 4.2782592209783585,
+   "p_ind_top_correct_frac_eligible": 0.27729011928876884
+  },
+  "FR-story | story history | content_current": {
+   "lam": 0.1,
+   "tokens": 25865,
+   "eligible_frac": 0.37923835298666153,
+   "bits_all_base": 4.07125336971998,
+   "bits_all_mix": 4.020311928480675,
+   "delta_all": -0.05094144123930544,
+   "bits_eligible_base": 5.242450774469753,
+   "bits_eligible_mix": 5.108125116639737,
+   "p_ind_top_correct_frac_eligible": 0.17116933428484046
+  },
+  "FR-story | story history | function_current": {
+   "lam": 0.05,
+   "tokens": 25865,
+   "eligible_frac": 0.13609124299246086,
+   "bits_all_base": 4.07125336971998,
+   "bits_all_mix": 4.065569110542645,
+   "delta_all": -0.005684259177335171,
+   "bits_eligible_base": 2.0138352997677327,
+   "bits_eligible_mix": 1.9720672987388175,
+   "p_ind_top_correct_frac_eligible": 0.5730113636363636
+  },
+  "FR-story | sentence history | all": {
+   "lam": 0.01,
+   "tokens": 25865,
+   "eligible_frac": 0.058418712545911466,
+   "bits_all_base": 4.07125336971998,
+   "bits_all_mix": 4.0695448015291875,
+   "delta_all": -0.001708568190792903,
+   "bits_eligible_base": 5.165343375362255,
+   "bits_eligible_mix": 5.136096442036723,
+   "p_ind_top_correct_frac_eligible": 0.08074123097286565
+  },
+  "FR-story | sentence history | content_current": {
+   "lam": 0.01,
+   "tokens": 25865,
+   "eligible_frac": 0.04075004832785618,
+   "bits_all_base": 4.07125336971998,
+   "bits_all_mix": 4.070018332685948,
+   "delta_all": -0.0012350370340321604,
+   "bits_eligible_base": 5.5110954597750625,
+   "bits_eligible_mix": 5.480787838441815,
+   "p_ind_top_correct_frac_eligible": 0.07874762808349146
+  },
+  "FR-story | sentence history | function_current": {
+   "lam": 0.0,
+   "tokens": 25865,
+   "eligible_frac": 0.017668664218055286,
+   "bits_all_base": 4.07125336971998,
+   "bits_all_mix": 4.07125336971998,
+   "delta_all": 0.0,
+   "bits_eligible_base": 4.367919530786545,
+   "bits_eligible_mix": 4.367919530786545,
+   "p_ind_top_correct_frac_eligible": 0.08533916849015317
+  },
+  "FR | story history | all": {
+   "lam": 0.15,
+   "tokens": 25865,
+   "eligible_frac": 0.5153295959791223,
+   "bits_all_base": 4.410616370134139,
+   "bits_all_mix": 4.235158673956039,
+   "delta_all": -0.1754576961781007,
+   "bits_eligible_base": 4.824643388953386,
+   "bits_eligible_mix": 4.484166735667574,
+   "p_ind_top_correct_frac_eligible": 0.27729011928876884
+  },
+  "FR | story history | content_current": {
+   "lam": 0.15,
+   "tokens": 25865,
+   "eligible_frac": 0.37923835298666153,
+   "bits_all_base": 4.410616370134139,
+   "bits_all_mix": 4.252277913874842,
+   "delta_all": -0.15833845625929754,
+   "bits_eligible_base": 5.762706781238402,
+   "bits_eligible_mix": 5.3451897895831095,
+   "p_ind_top_correct_frac_eligible": 0.17116933428484046
+  },
+  "FR | story history | function_current": {
+   "lam": 0.1,
+   "tokens": 25865,
+   "eligible_frac": 0.13609124299246086,
+   "bits_all_base": 4.410616370134139,
+   "bits_all_mix": 4.393719712993885,
+   "delta_all": -0.016896657140254234,
+   "bits_eligible_base": 2.210591168804603,
+   "bits_eligible_mix": 2.0864343401305443,
+   "p_ind_top_correct_frac_eligible": 0.5730113636363636
+  },
+  "FR | sentence history | all": {
+   "lam": 0.02,
+   "tokens": 25865,
+   "eligible_frac": 0.058418712545911466,
+   "bits_all_base": 4.410616370134139,
+   "bits_all_mix": 4.408125891818756,
+   "delta_all": -0.0024904783153836263,
+   "bits_eligible_base": 5.736723819478447,
+   "bits_eligible_mix": 5.694092302848788,
+   "p_ind_top_correct_frac_eligible": 0.08074123097286565
+  },
+  "FR | sentence history | content_current": {
+   "lam": 0.02,
+   "tokens": 25865,
+   "eligible_frac": 0.04075004832785618,
+   "bits_all_base": 4.410616370134139,
+   "bits_all_mix": 4.408653733179849,
+   "delta_all": -0.001962636954289998,
+   "bits_eligible_base": 6.208729199739774,
+   "bits_eligible_mix": 6.160566386814995,
+   "p_ind_top_correct_frac_eligible": 0.07874762808349146
+  },
+  "FR | sentence history | function_current": {
+   "lam": 0.0,
+   "tokens": 25865,
+   "eligible_frac": 0.017668664218055286,
+   "bits_all_base": 4.410616370134139,
+   "bits_all_mix": 4.410616370134139,
+   "delta_all": 0.0,
+   "bits_eligible_base": 4.648116224740071,
+   "bits_eligible_mix": 4.648116224740071,
+   "p_ind_top_correct_frac_eligible": 0.08533916849015317
+  }
+ }
+}

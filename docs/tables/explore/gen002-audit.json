@@ -1,0 +1,233 @@
+{
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR",
+ "checkpoint_id": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+ "engine_module": "/Users/christopherhay/chris-source/qlm-consol/target/repr-sp/qlm.so",
+ "parity": {
+  "logits_vs_engine": 0.0,
+  "read_and_k4_vs_engine_routes": 6.661338147750939e-16,
+  "forced_vs_cli_attend_max_abs_p": {
+   "dog": 2.8632924858738862e-05,
+   "to": 3.316011764373239e-05
+  }
+ },
+ "A_identical_tokens": {
+  "prefix": "tom had a red ball and lucy had a blue ball , and tom played with the",
+  "repeated": [
+   {
+    "word": "a",
+    "nodes": [
+     2,
+     8
+    ],
+    "forced_distribution_max_abs_diff": 0.0,
+    "h1_posterior_tv": 2.972716266135721e-06,
+    "first_pass_read_cosine": 0.952326234795151
+   },
+   {
+    "word": "and",
+    "nodes": [
+     5,
+     12
+    ],
+    "forced_distribution_max_abs_diff": 0.0,
+    "h1_posterior_tv": 0.5949849419012596,
+    "first_pass_read_cosine": 0.6423956576274348
+   },
+   {
+    "word": "ball",
+    "nodes": [
+     4,
+     10
+    ],
+    "forced_distribution_max_abs_diff": 0.0,
+    "h1_posterior_tv": 0.06661621860657527,
+    "first_pass_read_cosine": 0.9639194417861622
+   },
+   {
+    "word": "had",
+    "nodes": [
+     1,
+     7
+    ],
+    "forced_distribution_max_abs_diff": 0.0,
+    "h1_posterior_tv": 0.000467847935051272,
+    "first_pass_read_cosine": 0.8118483198069616
+   },
+   {
+    "word": "tom",
+    "nodes": [
+     0,
+     13
+    ],
+    "forced_distribution_max_abs_diff": 0.0,
+    "h1_posterior_tv": 0.39598690100106765,
+    "first_pass_read_cosine": NaN
+   }
+  ],
+  "reference": {
+   "h1_posterior_tv_red_vs_blue": 0.04344458107284298,
+   "first_pass_read_cosine_red_vs_blue": 0.9729107272040983
+  }
+ },
+ "B_readout_copy_capacity": {
+  "words": 1339,
+  "read_pathway_rank_of_itself": {
+   "median": 411.0,
+   "top1": 0.014936519790888723,
+   "top10": 0.09185959671396565
+  },
+  "value_identifies_word_nearest_neighbour": 0.9947722180731889,
+  "nearest_other_value_cosine_median": 0.8023471394797879,
+  "cos_value_vs_readout_column_median": NaN,
+  "top_prediction_value_cosine_to_read_word_median": 0.08892911588215596,
+  "oracle_value_rank_of_itself": {
+   "median": 1.0,
+   "top1": 0.5997012696041822,
+   "top10": 0.8469006721433906
+  },
+  "examples": {
+   "lily": {
+    "rank_of_itself": 981,
+    "top3": [
+     "twins",
+     "were",
+     "spike"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9570044319423139
+   },
+   "mom": {
+    "rank_of_itself": 8465,
+    "top3": [
+     "dad",
+     "can",
+     "grandpa"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9676537889569408
+   },
+   "tom": {
+    "rank_of_itself": 45,
+    "top3": [
+     "twins",
+     "spike",
+     "mia"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9798963896345736
+   },
+   "park": {
+    "rank_of_itself": 293,
+    "top3": [
+     "full",
+     "lots",
+     "noticed"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.920993061888044
+   },
+   "dog": {
+    "rank_of_itself": 85,
+    "top3": [
+     "who",
+     "for",
+     "by"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9541705552107016
+   },
+   "ball": {
+    "rank_of_itself": 52,
+    "top3": [
+     "too",
+     "fast",
+     "whistle"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.8591304313231022
+   },
+   "cat": {
+    "rank_of_itself": 32,
+    "top3": [
+     "who",
+     "for",
+     "by"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9541705552107016
+   },
+   "tree": {
+    "rank_of_itself": 19,
+    "top3": [
+     "many",
+     "saw",
+     "filled"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.840815450238301
+   },
+   "box": {
+    "rank_of_itself": 158,
+    "top3": [
+     "saw",
+     "filled",
+     "started"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.8022849279271762
+   },
+   "red": {
+    "rank_of_itself": 5,
+    "top3": [
+     "yellow",
+     "has",
+     "green"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9577391867419722
+   },
+   "green": {
+    "rank_of_itself": 3,
+    "top3": [
+     "yellow",
+     "has",
+     "green"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9625816044747674
+   },
+   "blue": {
+    "rank_of_itself": 6,
+    "top3": [
+     "yellow",
+     "green",
+     "has"
+    ],
+    "oracle_value_rank": 1,
+    "nearest_other_cosine": 0.9577391867419722
+   }
+  }
+ },
+ "C_copy_events_dev": {
+  "events": 123,
+  "bits_engine_route": 7.1304785431912645,
+  "bits_oracle_addressing": 6.896518539164652,
+  "bits_control_route_other_word": 8.840075790746123,
+  "bits_oracle_addressing_and_value": 1.754168139932399,
+  "engine_route_weight_on_y_mean": 0.13245603756743732,
+  "frac_improved_by_oracle_addressing": 0.5040650406504065,
+  "read_norm_median": 0.6033741220655158
+ },
+ "D_binding_pairs": {
+  "pairs": 96,
+  "binding_sensitivity_nats_engine_route": {
+   "mean": 2.8512007569740185e-12,
+   "sd": 0.03558492332919414
+  },
+  "binding_sensitivity_nats_oracle_addressing": {
+   "mean": 1.299363330660477,
+   "sd": 1.8111450967616518
+  },
+  "attribute_choice_correct_engine_route": 0.5
+ }
+}
