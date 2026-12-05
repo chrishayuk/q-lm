@@ -23,13 +23,7 @@
     "sensitivity_sd": 0.03558492332919394,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.0
-   },
-   "select_bits": 4.410616370134147,
-   "select_minus_A": [
-    0.0,
-    0.0,
-    0.0
-   ]
+   }
   },
   "C": {
    "dev_bits": 4.402169238722335,
@@ -64,13 +58,7 @@
     "sensitivity_sd": 0.10012585277530882,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.0
-   },
-   "select_bits": 4.364575042496015,
-   "select_minus_A": [
-    -0.04604132763813211,
-    -0.05676135934820351,
-    -0.03540060828009544
-   ]
+   }
   },
   "Cc": {
    "dev_bits": 4.4416533659903585,
@@ -105,13 +93,7 @@
     "sensitivity_sd": 0.03558492332919368,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.0
-   },
-   "select_bits": 4.3927698530276755,
-   "select_minus_A": [
-    -0.017846517106471376,
-    -0.02605916670230103,
-    -0.009332433167352128
-   ]
+   }
   },
   "Eu": {
    "dev_bits": 4.448753689410022,
@@ -147,13 +129,7 @@
     "sensitivity_sd": 0.04856529160876271,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.00455371281292918
-   },
-   "select_bits": 4.4044500407605005,
-   "select_minus_A": [
-    -0.006166329373646418,
-    -0.009161478400544452,
-    -0.003257419723728894
-   ]
+   }
   },
   "E": {
    "dev_bits": 4.397694778992202,
@@ -189,13 +165,7 @@
     "sensitivity_sd": 0.09876735099559138,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.004704429489837432
-   },
-   "select_bits": 4.360670384896376,
-   "select_minus_A": [
-    -0.04994598523777083,
-    -0.06247993661974251,
-    -0.037333355968518625
-   ]
+   }
   },
   "H2": {
    "dev_bits": 4.379132944605812,
@@ -230,13 +200,7 @@
     "sensitivity_sd": 0.06676872720918005,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.0
-   },
-   "select_bits": 4.346323557593668,
-   "select_minus_A": [
-    -0.06429281254047944,
-    -0.07528094856125485,
-    -0.053541183424879686
-   ]
+   }
   },
   "Cr": {
    "dev_bits": 4.400703764609951,
@@ -272,13 +236,7 @@
     "sensitivity_sd": 0.09866372981534878,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.0
-   },
-   "select_bits": 4.363044195421339,
-   "select_minus_A": [
-    -0.04757217471280828,
-    -0.058179002488391196,
-    -0.03703377764003498
-   ]
+   }
   },
   "Ex": {
    "dev_bits": 4.3987589100617885,
@@ -317,13 +275,7 @@
     "sensitivity_sd": 0.13361755215598298,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.1457440300142675
-   },
-   "select_bits": 4.365728450513796,
-   "select_minus_A": [
-    -0.04488791962035167,
-    -0.05355168273132284,
-    -0.0361218676852612
-   ]
+   }
   },
   "H2x": {
    "dev_bits": 4.346756978598914,
@@ -364,13 +316,7 @@
     "sensitivity_sd": 0.08830802325432414,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.11881264729851004
-   },
-   "select_bits": 4.325366688525239,
-   "select_minus_A": [
-    -0.08524968160890772,
-    -0.09870321074074663,
-    -0.07209988868394387
-   ]
+   }
   },
   "H3x": {
    "dev_bits": 4.346158046954668,
@@ -412,13 +358,7 @@
     "sensitivity_sd": 0.09334119028159445,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.1169160103525641
-   },
-   "select_bits": 4.323550904280541,
-   "select_minus_A": [
-    -0.08706546585360637,
-    -0.10223857601141201,
-    -0.07184581639184054
-   ]
+   }
   },
   "H2xa": {
    "dev_bits": 4.344002866092058,
@@ -464,13 +404,7 @@
     "sensitivity_sd": 0.0820331636862582,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.0
-   },
-   "select_bits": 4.323116671374803,
-   "select_minus_A": [
-    -0.0874996987593445,
-    -0.09724683907802448,
-    -0.07789327157849006
-   ]
+   }
   },
   "H2xL": {
    "dev_bits": 4.248177635986647,
@@ -516,13 +450,15 @@
     "sensitivity_sd": 0.12601309862894805,
     "attribute_correct": 0.5,
     "contextual_identity_rel_value_difference_median": 0.11587949334947957
-   },
-   "select_bits": 4.220758934746621,
-   "select_minus_A": [
-    -0.18985743538752653,
-    -0.2102124810290048,
-    -0.17093287511853425
-   ]
+   }
+  },
+  "H2xL+R": {
+   "dev_bits": 4.228677727226172,
+   "complete": false,
+   "iterations": 546,
+   "seconds": 3239.7564101219177,
+   "stop": "BUDGET STOP (deadline): last iterate kept",
+   "params": 1099648
   }
  },
  "parity": {

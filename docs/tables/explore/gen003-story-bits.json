@@ -95,5 +95,13 @@
   "copy_bits": 3.683577819203553,
   "later_sentences_bits": 4.060617858102483,
   "seconds": 34.95652794837952
+ },
+ "H2xL+R": {
+  "tokens": 25865,
+  "story_bits": 3.871163690217845,
+  "copy_events": 9809,
+  "copy_bits": 3.678933951524332,
+  "later_sentences_bits": 4.037307891508634,
+  "seconds": 12.944315195083618
  }
 }

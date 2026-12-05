@@ -50,6 +50,7 @@ on the arm's sentence logits; FR-story-open = 4.0661, reproduced by the numpy pa
 | H2xa | H2x + head-2 addressing learned | 1.10M (+357) | 4.3440 | — | 3.9943 | — |
 | C+R | C, then readout refit (incomplete at deadline) | 546k + readout | 4.3582 | 4.3231 (-0.087 [-0.097, -0.078]) | 3.9897 | 6.86 (17) |
 | H2xL | H2x mechanism fitted on 100k training sentences (from H2x) | 1.10M | 4.2482 | 4.2208 (-0.190 [-0.210, -0.171]) | 3.8904 | 6.47 (12) |
+| H2xL+R | H2xL, then readout refit on 30k sentences (stopped at its 21:50 deadline, not converged) | 1.10M + readout | 4.2287 | not read (select was read once, before this arm finished) | 3.8712 | — |
 
 Negative and null results are kept: the current-word control (Cc), context-only values (Eu), the third long-range
 head (H3x: no gain over H2x), and the stronger penalty (Cr: same as C).
