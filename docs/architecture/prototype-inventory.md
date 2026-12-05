@@ -37,11 +37,11 @@ value tables, not PPMI-SVD; the PPMI-SVD embeddings (`v6/embed.py`) are **not po
 embedding matrix). For the readout, only the objective and gradient are native: SciPy's L-BFGS, the grouping of
 unseen classes and the lambda search stay in Python (`v6/pread.py`), by the engine's design.
 
-**Porting priority (2026-12-03).** Native PPMI-SVD construction (`v6/embed.py`: PPMI with context smoothing,
-truncated SVD) is the priority engine implementation task: it is foundational, and with it a complete base language
-model can be trained and run without Python. Qualify it against `v6/embed.py` (parity) like the other ports. The
-story memory, trigger, copy-pointer and binding prototypes below are open hypotheses and stay in Python until they
-have stronger evidence; do not port unqualified mechanisms merely to remove Python.
+**Porting priority (2026-12-03; superseded 2026-12-05, see "Consolidation update" below).** Native PPMI-SVD
+construction (`v6/embed.py`) was named the priority port. The 2026-12-05 consolidation reorders this: the FR story
+memory (story counts, PMI triggers, signed class-preserving correction, in-sentence repetition) is ported first as two
+general probability operators and a story state, then native statistical representation construction (co-occurrence
+counts, PPMI, SVD, k-means) is the next workstream. Unqualified mechanisms still stay in Python.
 
 **Prototyped but not ported** (file in brackets; "excluded" and "archived" follow the AGENTS.md ruling):
 
@@ -237,3 +237,78 @@ have stronger evidence; do not port unqualified mechanisms merely to remove Pyth
 | `tools/sel_prep.py` | builds the selection stories (data-ts-sel) | none | no | none |
 | `tools/story_ids.py` | recovers story boundaries for data-ts | none | no | none |
 | `tools/ts_prep.py` | data-ts preprocessing for TinyStories stories | none | no | none |
+
+## Consolidation update (2026-12-05)
+
+Reconciled against q-lm `1eddea9` and qlm main `12c9add` (engine inventory: qlm `docs/INVENTORY.md`). 22 Python files
+written since 2026-12-02 were missing above; they are listed here with their own `Prototype status:` lines.
+
+**What "FR" is.** Two things carry the name. The 100k FR is COOP-ATTN-001's cooperative attention step plus a readout
+refit on the converged 30k-readout H1@3+K4@3 (`v6/coop_attn.py`, COOPCELL=100k; checkpoint
+`ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR`, built by `DERIVE_RO=30000 DERIVE_COOP=FR v6/derive_ctx100k_k4.py`; select
+4.4106, `docs/results/day-2026-12-03.md` §6-7). The 10k FR (`runs/explore/coop10k-FR-{p,W}.npy`) has no checkpoint;
+it is TRANSFORM-001's frozen base. The FR checkpoint holds no story memory: its five fitted parameters
+(bc, bs, bt, b2, b_in) are recorded only in `docs/tables/explore/refit-h1k4-ro30k-coopFR-dev256.json` (story-level
+select 4.0712, exploratory), and its PMI tables and 64 classes are rebuilt on every run. FR generation
+(`v6/gen_model.py`) rebuilds FR's features in numpy.
+
+**Story memory: duplicated implementations (to be replaced by the native port, qlm PRs 3-5).**
+
+| mechanism | copies | in FR? | port |
+|---|---|---|---|
+| story cache, saturating log(1+n) | `cache_night.py:118`, `trigger_night.py:208`, `bind_night.py:390`, `gen_bind.py:96`, `refit_h1k4.py:88`, `:135` | yes (story arm) | additive logit evidence over a story state |
+| PMI triggers | `trigger_night.py:112`, `bind_night.py:245` | yes | additive logit evidence; tables stored sparse in a derived checkpoint |
+| signed class-preserving correction (recency, not binding: `night-2026-12-03.md` §6) | `bind_night.py`, `gen_bind.py`, `refit_h1k4.py` (2), `bind_mix.py`, `gen_mix.py` | yes | class-preserving redistribution |
+| in-sentence repetition (b_in) | `refit_h1k4.py` only | yes | additive logit evidence |
+| 64-class k-means of the embeddings | `bind_night.py:339`, `gen_bind.py:59` | yes (classes of the signed correction) | class map stored in the derived checkpoint |
+
+`v6/refit_h1k4.py` is the parity reference for the port (it states the full formula). The numpy copies stay as
+references; the research path moves to the engine once parity holds.
+
+**Deferred (2026-12-05 decision):** M0 dense residual tables (976 MB dense at 10k: investigate sparse or compressed
+forms first), M1/M2 (qualification outstanding; Part B select not read), M3 (not implemented), copy pointer (subsumed by
+the cache), entity slots (generation regression), statistical mechanism selection (no generation benefit). These are
+research prototypes, not architectural components.
+
+**Engine state rebuilt in Python** (counts by regex over v6; categories overlap). The native interfaces exist in Rust
+for most of these but were not exposed to Python; qlm PR 2 exposes them:
+
+| state | sites | native |
+|---|---|---|
+| HMM forward filtering (`v5/hmm.py` `H.forward`) | 22 | `qlm.Hmm.forward`; `qlm-block::role` |
+| role projection P from log(A E) by SVD | 16 | none (the engine consumes `*_p`) |
+| role normalisation mu, scl | 11 | the engine stores and applies them; not exposed |
+| readout logits / softmax | ~15 | objective and gradient native; logits for a given X, W not exposed |
+| attended-role attention weights | ~10 | `AttentionStep(values=T).read`; per-pair weights not exposed |
+| TRANSFORM key computation | 4 | none (deferred) |
+
+**Inference benchmark.** `tools/bench_inference.py` (2026-12-03) is committed as written. Its run did not complete:
+`runs/bench-inference/len-*.txt` hold only its generated input sentences, and `docs/tables/bench-inference.json`
+was never written. No inference baseline has been measured; none is reported here.
+
+**Files added since 2026-12-02.**
+
+| file | prototype status |
+|---|---|
+| `v6/bind_mix.py` | mechanism prototype; joint memory/copy fit and an EM-estimated copy-versus-generate mixture -> not ported; parity: none. |
+| `v6/bind_suite.py` | experiment harness; binding diagnostics for the story memory, copy pointer and signed trigger (prototypes in v6/bind_night.py and v6/gen_bind.py, not ported). |
+| `v6/coop_attn.py` | mechanism prototype; cooperative attention credit through the augmented (embedding + attended role) value; numpy reference; at 100k the step runs on qlm-block::fit::attention's value table (parity asserted in check). |
+| `v6/derive_ctx100k_k4.py` | experiment harness; native checkpoint and parity of qlm-block::role (occurrence + attended blocks) with v6/ctx10k.py arm K4 and v6/gen_model.py; uses qlm-block::fit::attention, qlm-block::model, qlm-block::role. |
+| `v6/entity_slots.py` | mechanism prototype; entity slots with attention-attached evidence and PMI pronoun routing -> not ported; parity: none. |
+| `v6/gen_bind.py` | experiment harness; generation with the story cache, the learned copy pointer and the signed previous-sentence trigger (prototypes in v6/bind_night.py, not ported); uses qlm-block::fit::attention, qlm-block::readout::linear, qlm-block::hmm through v6/bind_night.py's models. |
+| `v6/gen_bind_score.py` | comparator or judge (neural, evaluation only); scores v6/gen_bind.py's generations with J1 and a story-trained transformer judge. |
+| `v6/gen_bind_tf.py` | comparator or judge (neural, evaluation only); transformer story-generation controls. |
+| `v6/gen_mix.py` | experiment harness; generation with the jointly fitted memory and the learned mechanism selection (prototypes in v6/bind_mix.py, not ported). |
+| `v6/gen_model.py` | experiment harness; generation with the H1+K4 readout (prototype features of v6/ctx10k.py: H1 -> qlm-block::role; K4 not ported). |
+| `v6/gen_slots.py` | experiment harness; generation with entity slots (prototype in v6/entity_slots.py, not ported). |
+| `v6/refit_h1k4.py` | mechanism prototype; story memory with a learned in-sentence repetition term on the H1+K4 readout -> not ported; parity: none. |
+| `v6/slot_lm.py` | mechanism prototype; entity slots on natural text -> not ported; parity: none. |
+| `v6/story_vs_tf.py` | experiment harness; comparison of Q-LM story memory with story-trained transformers (reads their saved per-token costs; no neural code). |
+| `v6/tf_memory_h1k4.py` | comparator or judge (neural, evaluation only); Q-LM's story memory applied to the transformer references; no neural code on the Q-LM path. |
+| `v6/transform_diag.py` | diagnostic; numpy; no fitted parameters beyond the two-number (beta, w) cross-fitted grid choice. |
+| `v6/transform_gen.py` | experiment harness (numpy); M0 is a mechanism prototype, not ported. |
+| `v6/transform_m0.py` | mechanism prototype (numpy); not ported. A table-lookup correction to the readout's distribution. |
+| `v6/transform_m4probe.py` | diagnostic; numpy/scipy; the fitted corrections are discarded. |
+| `v6/transform_partb.py` | mechanism prototype (numpy features; native readout fit through pread.fit_grouped_native). |
+| `tools/attn_values_parity.py` | experiment harness; engine parity: qlm-block::fit::attention's value table against v6/coop_attn.py's numpy both-pathway read and gradient (coop_attn.py's `reads`, `loss_grad`, `VAL`). |
+| `tools/bench_inference.py` | comparator or judge (neural, evaluation only); inference timing of the Q-LM engine CLI and the transformer comparators; uses qlm-cli::block (bench, score), qlm-block::session. |
