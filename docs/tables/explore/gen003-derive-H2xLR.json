@@ -1,0 +1,20 @@
+{
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+ "checkpoint_id": "60cba131d359ebd5da3264bd71f869d4f0410b360058936afd9b93d9904cc2e1",
+ "source": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+ "source_id": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa",
+ "arm": "H2xL+R",
+ "parity_logits_max_abs_diff_200_dev_sentences": 3.197442310920451e-14,
+ "parity_positions": 2508,
+ "story_bits_dev1000_2999": {
+  "tokens": 25865,
+  "fr_story_open": 4.066131701754424,
+  "arm_engine": 3.871163690217845,
+  "arm_numpy": 3.871163690217845
+ },
+ "score_stories_tokens_per_s": {
+  "fr_story_open": 33812.128394593834,
+  "arm": 31965.370585028802,
+  "note": "parallel score_stories, this machine, shared"
+ }
+}

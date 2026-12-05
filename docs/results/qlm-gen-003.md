@@ -158,6 +158,15 @@ FR-story-open's story memory (ckpt/…-coopFR-story-open, id fa8beefa…). It is
 The engine can already hold arm C's kind (a learned value table, `values/1`): ckpt/…-coopFR-story-open-g3C (id
 0975537d…), engine parity exact, story bits 4.0319.
 
+### Native port (qlm draft PR #42, stacked on #41)
+
+H2xL and H2xL+R are engine checkpoints (`ckpt/…-coopFR-story-open-g3H2xL`, id 1d79f06a…;
+`…-g3H2xLR`, id 60cba131…; derived by `v6/gen003_derive_heads.py`, unpublished). Logits equal the numpy
+research model to 3.0e-14 and 3.2e-14 (200 dev sentences). Story bits through the engine's own story path are 3.890449 and
+3.871164, identical to the numpy values. **Measured inference cost:** single-thread generation ~1,055 and ~1,066 tokens/s
+against FR-story-open's ~1,070 (same CLI, 400 samples, two repeats); parallel story scoring ~4% slower. The Costs
+section's estimate below is superseded: the richer architecture costs about the same as FR at inference.
+
 ## Costs
 
 - Learning: frozen-readout arms 25–50 min each on 30k sentences (5.6 s per objective evaluation alone, ~35 s under
