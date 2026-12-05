@@ -29,7 +29,12 @@ import qlm  # noqa: E402
 FR = "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR"
 FRS = FR + "-story"
 IDS = {FR: "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
-       FRS: "0d3e1592562e2358127afec95ad186e1db0692dc86539bbd59e96c381d5d428e"}
+       FRS: "0d3e1592562e2358127afec95ad186e1db0692dc86539bbd59e96c381d5d428e",
+       FRS + "-open": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa"}  # v6/derive_story_open.py
+# exploratory derived checkpoints (QLM-GEN-003): recorded by their derivation in docs/tables/explore/gen003-derive-*.json
+for _f in sorted(__import__("glob").glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs/tables/explore/gen003-derive-*.json"))):
+    _r = json.load(open(_f))
+    IDS[_r["checkpoint"]] = _r["checkpoint_id"]
 MIN_WORDS, MAX_WORDS, MAX_SENT, SENT_CAP = 120, 220, 24, 40
 MAX_TOKENS = 4000  # the story bound given to the engine (well above MAX_WORDS with punctuation)
 
@@ -246,7 +251,10 @@ def generate(model, prompt_text, seed, pidx, pol):
     partial = bool(cur)
     cp = model.m.story()["params"] if pol["cache_cap"] else None
     while True:
-        lp = np.asarray(s.next_log_probs())
+        if getattr(model, "lm", None):  # a research sentence model (QLM-GEN-003): its logits, the engine's story memory
+            lp = np.asarray(s.log_probs_from(np.ascontiguousarray(model.lm(list(s.current)), dtype=float)))
+        else:
+            lp = np.asarray(s.next_log_probs())
         if pol["induction"] and line and cont.get(model.index.get(line[-1], -1)):
             c = cont[model.index[line[-1]]]
             pind = np.bincount(c, minlength=len(lp)) / len(c)
@@ -342,6 +350,9 @@ def main():
     pol = {**BASE, **pol}
     os.makedirs(a.out, exist_ok=True)
     model = Model(pol["model"])
+    if pol.get("lm"):  # QLM-GEN-003: v6/gen003.py's arm as the sentence model (story memory from pol["model"])
+        import gen003
+        model.lm = gen003.sentence_lm(pol["lm"])
     if pol["open_prior"]:
         model.delta = opening_delta(model)
     if pol["story"]:

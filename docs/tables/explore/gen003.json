@@ -1,0 +1,534 @@
+{
+ "note": "EXPLORATORY (2026-12-05, QLM-GEN-003: learned value transformations). What attention READS, at FR's attention.",
+ "lambda": 1e-07,
+ "arms": {
+  "A": {
+   "dev_bits": 4.456763964983255,
+   "params": 0,
+   "what": "FR as is",
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 7.130478543191265,
+    "rank_route_median": 19.0,
+    "bits_oracle_addressing": 6.896518539164652,
+    "rank_oracle_addressing_median": 14.0,
+    "bits_oracle_addressing_aligned_value": 1.754168139932399,
+    "read_pathway_rank_of_itself_median": 411.0,
+    "read_pathway_rank_top10": 0.09185959671396565
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 2.85093707900567e-12,
+    "sensitivity_sd": 0.03558492332919394,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.0
+   },
+   "select_bits": 4.410616370134147,
+   "select_minus_A": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "C": {
+   "dev_bits": 4.402169238722335,
+   "params": 545728,
+   "best_iter": 20,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4075",
+    "20: 4.4022",
+    "30: 4.4082",
+    "40: 4.4179",
+    "50: 4.4323"
+   ],
+   "seconds": 1865.18114900589,
+   "complete": true,
+   "theta_norm": 18.26631807863171,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 7.032170097604529,
+    "rank_route_median": 20.0,
+    "bits_oracle_addressing": 6.7603967087398855,
+    "rank_oracle_addressing_median": 13.0,
+    "bits_oracle_addressing_aligned_value": 1.56335051742609,
+    "read_pathway_rank_of_itself_median": 356.0,
+    "read_pathway_rank_top10": 0.10604929051530994
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 3.7220782012070686e-12,
+    "sensitivity_sd": 0.10012585277530882,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.0
+   },
+   "select_bits": 4.364575042496015,
+   "select_minus_A": [
+    -0.04604132763813211,
+    -0.05676135934820351,
+    -0.03540060828009544
+   ]
+  },
+  "Cc": {
+   "dev_bits": 4.4416533659903585,
+   "params": 545728,
+   "best_iter": 20,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4445",
+    "20: 4.4417",
+    "30: 4.4445",
+    "40: 4.4546",
+    "50: 4.4553"
+   ],
+   "seconds": 1961.0451447963715,
+   "complete": true,
+   "theta_norm": 7.214563622819653,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 7.15906599382456,
+    "rank_route_median": 16.0,
+    "bits_oracle_addressing": 6.881271162038566,
+    "rank_oracle_addressing_median": 12.0,
+    "bits_oracle_addressing_aligned_value": 1.8299705146525116,
+    "read_pathway_rank_of_itself_median": 411.0,
+    "read_pathway_rank_top10": 0.09185959671396565
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 2.8508399344910154e-12,
+    "sensitivity_sd": 0.03558492332919368,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.0
+   },
+   "select_bits": 4.3927698530276755,
+   "select_minus_A": [
+    -0.017846517106471376,
+    -0.02605916670230103,
+    -0.009332433167352128
+   ]
+  },
+  "Eu": {
+   "dev_bits": 4.448753689410022,
+   "params": 2048,
+   "best_iter": 30,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4504",
+    "20: 4.4504",
+    "30: 4.4488",
+    "40: 4.4494",
+    "50: 4.4494",
+    "60: 4.4494"
+   ],
+   "seconds": 2315.307914018631,
+   "complete": true,
+   "theta_norm": 3.8892260956135796,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 7.095328977954235,
+    "rank_route_median": 18.0,
+    "bits_oracle_addressing": 7.06984723467372,
+    "rank_oracle_addressing_median": 15.0,
+    "bits_oracle_addressing_aligned_value": 1.6254122030005547,
+    "read_pathway_rank_of_itself_median": 411.0,
+    "read_pathway_rank_top10": 0.09185959671396565
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 7.128723537401053e-12,
+    "sensitivity_sd": 0.04856529160876271,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.00455371281292918
+   },
+   "select_bits": 4.4044500407605005,
+   "select_minus_A": [
+    -0.006166329373646418,
+    -0.009161478400544452,
+    -0.003257419723728894
+   ]
+  },
+  "E": {
+   "dev_bits": 4.397694778992202,
+   "params": 547776,
+   "best_iter": 30,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4100",
+    "20: 4.4001",
+    "30: 4.3977",
+    "40: 4.3990",
+    "50: 4.4028",
+    "60: 4.4071"
+   ],
+   "seconds": 2328.7895431518555,
+   "complete": true,
+   "theta_norm": 16.772964742290252,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 7.033199899975661,
+    "rank_route_median": 19.0,
+    "bits_oracle_addressing": 6.881904647867755,
+    "rank_oracle_addressing_median": 13.0,
+    "bits_oracle_addressing_aligned_value": 1.4887287798262774,
+    "read_pathway_rank_of_itself_median": 355.0,
+    "read_pathway_rank_top10": 0.10828976848394324
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": -4.4580209893988844e-11,
+    "sensitivity_sd": 0.09876735099559138,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.004704429489837432
+   },
+   "select_bits": 4.360670384896376,
+   "select_minus_A": [
+    -0.04994598523777083,
+    -0.06247993661974251,
+    -0.037333355968518625
+   ]
+  },
+  "H2": {
+   "dev_bits": 4.379132944605812,
+   "params": 1091456,
+   "best_iter": 20,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4003",
+    "20: 4.3791",
+    "30: 4.3913",
+    "40: 4.3928",
+    "50: 4.4110"
+   ],
+   "seconds": 1636.5769910812378,
+   "complete": true,
+   "theta_norm": 11.449151149856448,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 6.885567884736537,
+    "rank_route_median": 13.0,
+    "bits_oracle_addressing": 6.735574993859107,
+    "rank_oracle_addressing_median": 14.0,
+    "bits_oracle_addressing_aligned_value": 1.6141857453354025,
+    "read_pathway_rank_of_itself_median": 372.0,
+    "read_pathway_rank_top10": 0.1075429424943988
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": -4.622876155953767e-13,
+    "sensitivity_sd": 0.06676872720918005,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.0
+   },
+   "select_bits": 4.346323557593668,
+   "select_minus_A": [
+    -0.06429281254047944,
+    -0.07528094856125485,
+    -0.053541183424879686
+   ]
+  },
+  "Cr": {
+   "dev_bits": 4.400703764609951,
+   "params": 545728,
+   "best_iter": 20,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4073",
+    "20: 4.4007",
+    "30: 4.4024",
+    "40: 4.4094",
+    "50: 4.4154"
+   ],
+   "seconds": 1730.4921679496765,
+   "complete": true,
+   "theta_norm": 17.95168299531059,
+   "lambda": 1e-05,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 7.029700597229341,
+    "rank_route_median": 20.0,
+    "bits_oracle_addressing": 6.74886120776178,
+    "rank_oracle_addressing_median": 13.0,
+    "bits_oracle_addressing_aligned_value": 1.5664231365020571,
+    "read_pathway_rank_of_itself_median": 355.0,
+    "read_pathway_rank_top10": 0.10604929051530994
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 3.72486301062717e-12,
+    "sensitivity_sd": 0.09866372981534878,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.0
+   },
+   "select_bits": 4.363044195421339,
+   "select_minus_A": [
+    -0.04757217471280828,
+    -0.058179002488391196,
+    -0.03703377764003498
+   ]
+  },
+  "Ex": {
+   "dev_bits": 4.3987589100617885,
+   "params": 8192,
+   "best_iter": 60,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.4212",
+    "20: 4.4051",
+    "30: 4.4008",
+    "40: 4.3995",
+    "50: 4.3989",
+    "60: 4.3988",
+    "70: 4.4004",
+    "80: 4.3994",
+    "90: 4.3997"
+   ],
+   "seconds": 2959.9247739315033,
+   "complete": true,
+   "theta_norm": 8.870361416568146,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 6.941997587527021,
+    "rank_route_median": 17.0,
+    "bits_oracle_addressing": 7.120056656500294,
+    "rank_oracle_addressing_median": 13.0,
+    "bits_oracle_addressing_aligned_value": 1.557698116657021,
+    "read_pathway_rank_of_itself_median": 411.0,
+    "read_pathway_rank_top10": 0.09185959671396565
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 3.143236848099362e-05,
+    "sensitivity_sd": 0.13361755215598298,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.1457440300142675
+   },
+   "select_bits": 4.365728450513796,
+   "select_minus_A": [
+    -0.04488791962035167,
+    -0.05355168273132284,
+    -0.0361218676852612
+   ]
+  },
+  "H2x": {
+   "dev_bits": 4.346756978598914,
+   "params": 1099648,
+   "best_iter": 30,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.3792",
+    "20: 4.3485",
+    "30: 4.3468",
+    "40: 4.3498",
+    "50: 4.3581",
+    "60: 4.3672"
+   ],
+   "seconds": 1656.2664210796356,
+   "complete": true,
+   "theta_norm": 12.330243528215243,
+   "lambda": {
+    "dV": 1e-06,
+    "V2": 1e-06,
+    "Ux": 1e-07
+   },
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 6.778905496373235,
+    "rank_route_median": 11.0,
+    "bits_oracle_addressing": 7.0874450820715635,
+    "rank_oracle_addressing_median": 15.0,
+    "bits_oracle_addressing_aligned_value": 1.5158071963778303,
+    "read_pathway_rank_of_itself_median": 387.0,
+    "read_pathway_rank_top10": 0.10156833457804332
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 1.0415629959958927e-05,
+    "sensitivity_sd": 0.08830802325432414,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.11881264729851004
+   },
+   "select_bits": 4.325366688525239,
+   "select_minus_A": [
+    -0.08524968160890772,
+    -0.09870321074074663,
+    -0.07209988868394387
+   ]
+  },
+  "H3x": {
+   "dev_bits": 4.346158046954668,
+   "params": 1645376,
+   "best_iter": 30,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.4568",
+    "10: 4.3787",
+    "20: 4.3488",
+    "30: 4.3462",
+    "40: 4.3468",
+    "50: 4.3595",
+    "60: 4.3724"
+   ],
+   "seconds": 1460.233759880066,
+   "complete": true,
+   "theta_norm": 12.373264126055426,
+   "lambda": {
+    "dV": 1e-06,
+    "V2": 1e-06,
+    "V3": 1e-06,
+    "Ux": 1e-07
+   },
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 6.763813785501036,
+    "rank_route_median": 10.0,
+    "bits_oracle_addressing": 7.023655312223151,
+    "rank_oracle_addressing_median": 15.0,
+    "bits_oracle_addressing_aligned_value": 1.495560927097836,
+    "read_pathway_rank_of_itself_median": 391.0,
+    "read_pathway_rank_top10": 0.09858103061986558
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 8.684946769847249e-06,
+    "sensitivity_sd": 0.09334119028159445,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.1169160103525641
+   },
+   "select_bits": 4.323550904280541,
+   "select_minus_A": [
+    -0.08706546585360637,
+    -0.10223857601141201,
+    -0.07184581639184054
+   ]
+  },
+  "H2xa": {
+   "dev_bits": 4.344002866092058,
+   "from": "H2x",
+   "params_learned": 357,
+   "best_iter": 35,
+   "stop": "iteration cap",
+   "trajectory": [
+    "0: 4.3468",
+    "5: 4.3469",
+    "10: 4.3443",
+    "15: 4.3447",
+    "20: 4.3442",
+    "25: 4.3441",
+    "30: 4.3440",
+    "35: 4.3440"
+   ],
+   "seconds": 747.6745641231537,
+   "complete": true,
+   "what": "H2x's tables and second-pass transform, head 2's addressing learned (M, qb; band biases fixed)"
+  },
+  "C+R": {
+   "dev_bits": 4.358161616752868,
+   "complete": false,
+   "iterations": 398,
+   "seconds": 6430.30299782753,
+   "stop": "BUDGET STOP (deadline): last iterate kept",
+   "params": 545728,
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 6.863424229168018,
+    "rank_route_median": 17.0,
+    "bits_oracle_addressing": 6.4705986636463395,
+    "rank_oracle_addressing_median": 12.0,
+    "bits_oracle_addressing_aligned_value": 1.1890340237147072,
+    "read_pathway_rank_of_itself_median": 334.0,
+    "read_pathway_rank_top10": 0.11053024645257654
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 2.714689584237817e-12,
+    "sensitivity_sd": 0.0820331636862582,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.0
+   },
+   "select_bits": 4.323116671374803,
+   "select_minus_A": [
+    -0.0874996987593445,
+    -0.09724683907802448,
+    -0.07789327157849006
+   ]
+  },
+  "H2xL": {
+   "dev_bits": 4.248177635986647,
+   "params": 1099648,
+   "best_iter": 60,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.3468",
+    "10: 4.3034",
+    "20: 4.2802",
+    "30: 4.2712",
+    "40: 4.2582",
+    "50: 4.2568",
+    "60: 4.2482",
+    "70: 4.2482",
+    "80: 4.2495",
+    "90: 4.2485"
+   ],
+   "seconds": 4046.910126209259,
+   "complete": true,
+   "theta_norm": 23.912416194748708,
+   "lambda": {
+    "dV": 1e-06,
+    "V2": 1e-06,
+    "Ux": 1e-07
+   },
+   "train_sentences": 100000,
+   "init": "H2x",
+   "copy_events_dev": {
+    "events": 123,
+    "route_weight_on_y_mean": 0.1324560375674373,
+    "bits_route": 6.466109805177485,
+    "rank_route_median": 12.0,
+    "bits_oracle_addressing": 6.619441697891299,
+    "rank_oracle_addressing_median": 14.0,
+    "bits_oracle_addressing_aligned_value": 1.53100355399095,
+    "read_pathway_rank_of_itself_median": 402.0,
+    "read_pathway_rank_top10": 0.0948469006721434
+   },
+   "binding": {
+    "pairs": 96,
+    "sensitivity_nats_mean": 3.836623401703062e-05,
+    "sensitivity_sd": 0.12601309862894805,
+    "attribute_correct": 0.5,
+    "contextual_identity_rel_value_difference_median": 0.11587949334947957
+   },
+   "select_bits": 4.220758934746621,
+   "select_minus_A": [
+    -0.18985743538752653,
+    -0.2102124810290048,
+    -0.17093287511853425
+   ]
+  }
+ },
+ "parity": {
+  "frame_vs_coop_state_max_abs_diff": 1.0269562977782698e-15,
+  "fr_dev_bits": 4.456763964983255,
+  "frame_vs_engine_states_first_sentence": 1.6653345369377348e-16
+ },
+ "select_read_at": "2026-12-05T20:56:00Z"
+}

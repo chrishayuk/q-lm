@@ -1,0 +1,22 @@
+{
+ "overall": {
+  "base": 10,
+  "H2x": 13,
+  "tie": 1
+ },
+ "coherence": {
+  "base": 8,
+  "H2x": 12,
+  "tie": 4
+ },
+ "characters": {
+  "base": 9,
+  "H2x": 9,
+  "tie": 6
+ },
+ "repetition": {
+  "base": 9,
+  "H2x": 9,
+  "tie": 6
+ }
+}

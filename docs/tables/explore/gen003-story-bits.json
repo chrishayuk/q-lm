@@ -1,0 +1,99 @@
+{
+ "A": {
+  "tokens": 25865,
+  "story_bits": 4.066131701754424,
+  "copy_events": 9809,
+  "copy_bits": 3.8356620778869153,
+  "later_sentences_bits": 4.235492540881268,
+  "seconds": 277.5646858215332,
+  "engine_max_abs_diff": 1.0125233984581428e-13
+ },
+ "H2x": {
+  "tokens": 25865,
+  "story_bits": 3.995936626229634,
+  "copy_events": 9809,
+  "copy_bits": 3.8104788474566047,
+  "later_sentences_bits": 4.168579882590819,
+  "seconds": 58.002036809921265
+ },
+ "H2": {
+  "tokens": 25865,
+  "story_bits": 4.008792690763279,
+  "copy_events": 9809,
+  "copy_bits": 3.808439467470226,
+  "later_sentences_bits": 4.181935535765363,
+  "seconds": 50.199552059173584
+ },
+ "Ex": {
+  "tokens": 25865,
+  "story_bits": 4.03334634743871,
+  "copy_events": 9809,
+  "copy_bits": 3.834832095478822,
+  "later_sentences_bits": 4.205409047550681,
+  "seconds": 67.31416177749634
+ },
+ "C": {
+  "tokens": 25865,
+  "story_bits": 4.031943794374261,
+  "copy_events": 9809,
+  "copy_bits": 3.837745406274838,
+  "later_sentences_bits": 4.204565501561195,
+  "seconds": 66.17206406593323
+ },
+ "Cc": {
+  "tokens": 25865,
+  "story_bits": 4.048650096447779,
+  "copy_events": 9809,
+  "copy_bits": 3.830136615468998,
+  "later_sentences_bits": 4.216863578296385,
+  "seconds": 76.97364282608032
+ },
+ "C+R": {
+  "tokens": 25865,
+  "story_bits": 3.989664040448739,
+  "copy_events": 9809,
+  "copy_bits": 3.790407867960332,
+  "later_sentences_bits": 4.159773549256043,
+  "seconds": 31.88078808784485
+ },
+ "H2xa": {
+  "tokens": 25865,
+  "story_bits": 3.994310312813849,
+  "copy_events": 9809,
+  "copy_bits": 3.809701156430003,
+  "later_sentences_bits": 4.166831638197177,
+  "seconds": 31.476880073547363
+ },
+ "H3x": {
+  "tokens": 25865,
+  "story_bits": 3.990792309898606,
+  "copy_events": 9809,
+  "copy_bits": 3.802141650870411,
+  "later_sentences_bits": 4.1633364026862445,
+  "seconds": 31.57391905784607
+ },
+ "E": {
+  "tokens": 25865,
+  "story_bits": 4.025963752834754,
+  "copy_events": 9809,
+  "copy_bits": 3.839658185909528,
+  "later_sentences_bits": 4.1984865318045115,
+  "seconds": 31.213993072509766
+ },
+ "Eu": {
+  "tokens": 25865,
+  "story_bits": 4.060943133915146,
+  "copy_events": 9809,
+  "copy_bits": 3.8451583691701035,
+  "later_sentences_bits": 4.231153047593461,
+  "seconds": 30.86806607246399
+ },
+ "H2xL": {
+  "tokens": 25865,
+  "story_bits": 3.8904491018653524,
+  "copy_events": 9809,
+  "copy_bits": 3.683577819203553,
+  "later_sentences_bits": 4.060617858102483,
+  "seconds": 34.95652794837952
+ }
+}

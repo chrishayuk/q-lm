@@ -1,0 +1,12 @@
+{
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3C",
+ "checkpoint_id": "0975537d3beaa9bf5294722b561915753adac2fbb4e56ebd227470d69d2c5114",
+ "source": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+ "source_id": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa",
+ "parity_max_abs_diff_200_dev_sentences": 0.0,
+ "story_bits_dev1000_2999": {
+  "tokens": 25865,
+  "fr_story_open": 4.066131701754424,
+  "arm": 4.031943794374261
+ }
+}
