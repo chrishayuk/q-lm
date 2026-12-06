@@ -11,6 +11,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.chdir(os.path.dirname(HERE))
+TRAIN = "--train" in sys.argv  # read before gen003's import, which rewrites sys.argv
 import storygen as sg  # noqa: E402
 import gen003 as G3  # noqa: E402
 
@@ -19,7 +20,7 @@ m = sg.qlm.BlockModel(sg.FRS + "-open-g3H2xL")
 th = G3.theta("H2xL")
 W = np.ascontiguousarray(G3.WF)
 out = {"load_average_at_start": os.getloadavg(), "cpus": os.cpu_count()}
-splits = [("dev0-999", G3.F_fit, G3.SRC["fit"])] + ([("train30k", G3.F_ro, G3.SRC["ro"])] if "--train" in sys.argv else [])
+splits = [("dev0-999", G3.F_fit, G3.SRC["fit"])] + ([("train30k", G3.F_ro, G3.SRC["ro"])] if TRAIN else [])
 for name, Ff, src in splits:
     seqs = [list(map(int, s)) for s in src]
     r = {"positions": int(sum(map(len, seqs)))}

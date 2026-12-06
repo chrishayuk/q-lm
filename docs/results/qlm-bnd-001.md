@@ -131,4 +131,37 @@ Generation (the same policy as BND-001, `prev_addr`):
 | story judge bits per token | 3.83 | 3.80 | 3.45 | **3.17** |
 | coherence gain | 1.28 | 1.30 | 1.49 | 1.51 |
 
-Blind horizon reading (PREV vs PQC): PENDING.
+Blind horizon reading (`docs/stories/bnd-002/blind/`: seed 301, 31 prompts × 4 arms, two new AI readers, B in
+reverse, private working directories; agreement exact 84%, within one 93%):
+
+| arm | horizon, A / B | first sentence breaks, A / B | character first breaks (A + B) | loop first breaks (A + B) |
+|---|---|---|---|---|
+| PREV T0.8 | 0.90 / 1.03 | 48% / 48% | 17 | 2 |
+| PQC T0.8 | 1.00 / 1.16 | 42% / 39% | 11 | 6 |
+| PREV T0.6 | 1.39 / 1.00 | 26% / 32% | 9 | 11 |
+| PQC T0.6 | 1.32 / 1.45 | 26% / 26% | **4** | 16 |
+
+Paired, PQC vs PREV: +0.11 sentences at T0.8 (se 0.26; 13 better, 10 worse), +0.19 at T0.6 (se 0.31; 14/10). The
+direction matches the bits, but it is not significant at 31 prompts. Character first breaks fall again, by 35-55%.
+Loops replace them as the first failure after nonsense. At T0.6 the character class is almost gone: 4 of 62
+readings. (The two reading sets used different readers. PREV T0.8 was read at 0.77-1.00 in BND-001 and 0.90-1.03 here,
+so the scale is consistent.)
+
+## Where this leaves coherence (overnight summary, 2026-12-06)
+
+| change | dev bits vs H2x | horizon Δ (paired, blind) | character first breaks |
+|---|---|---|---|
+| cooler decoding (T0.6/p0.8) | – | +0.44 to +0.76 | about the same |
+| uniform previous-sentence read (PREV) | −0.059 | **+0.50** (T0.8) | −36% / −65% |
+| addressed read (PQC) on top | −0.085 | +0.11 / +0.19 (n.s.) | a further −35% / −55% |
+
+Character consistency across sentences is now largely solved at T0.6. Pronoun agreement is 0.96. **The remaining
+first failures are within-sentence nonsense (≈70%) and loops (≈20%).** Loops come from the same reuse the read
+encourages. Next steps, in order:
+(1) Fit the cross-sentence read jointly with the story cache, the in-sentence penalty and the readout. At present
+    they double-count reuse.
+(2) Port the previous-sentence read to the engine as a story-level head over the previous sentence. This is the
+    second-pass, multi-head machinery of PR #42 with a cross-sentence candidate set.
+(3) Within-sentence well-formedness remains the largest class. That is a sentence-model question (H2xL's 100k data,
+    the second contextual block) rather than a boundary one.
+

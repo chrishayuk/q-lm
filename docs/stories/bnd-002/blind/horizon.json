@@ -1,0 +1,110 @@
+{
+ "PREV T0.8": {
+  "A": {
+   "horizon_mean": 0.9032258064516129,
+   "first_sentence_breaks": 0.4838709677419355,
+   "types": {
+    "nonsense": 20,
+    "character": 8,
+    "contradiction": 2,
+    "loop": 1
+   }
+  },
+  "B": {
+   "horizon_mean": 1.032258064516129,
+   "first_sentence_breaks": 0.4838709677419355,
+   "types": {
+    "nonsense": 20,
+    "character": 9,
+    "contradiction": 1,
+    "loop": 1
+   }
+  }
+ },
+ "PQC T0.8": {
+  "A": {
+   "horizon_mean": 1.0,
+   "first_sentence_breaks": 0.41935483870967744,
+   "types": {
+    "nonsense": 23,
+    "character": 5,
+    "loop": 2,
+    "contradiction": 1
+   }
+  },
+  "B": {
+   "horizon_mean": 1.1612903225806452,
+   "first_sentence_breaks": 0.3870967741935484,
+   "types": {
+    "nonsense": 19,
+    "character": 6,
+    "drift": 1,
+    "loop": 4,
+    "contradiction": 1
+   }
+  }
+ },
+ "PREV T0.6": {
+  "A": {
+   "horizon_mean": 1.3870967741935485,
+   "first_sentence_breaks": 0.25806451612903225,
+   "types": {
+    "nonsense": 17,
+    "loop": 6,
+    "contradiction": 4,
+    "character": 4
+   }
+  },
+  "B": {
+   "horizon_mean": 1.0,
+   "first_sentence_breaks": 0.3225806451612903,
+   "types": {
+    "nonsense": 19,
+    "loop": 5,
+    "contradiction": 2,
+    "character": 5
+   }
+  }
+ },
+ "PQC T0.6": {
+  "A": {
+   "horizon_mean": 1.3225806451612903,
+   "first_sentence_breaks": 0.25806451612903225,
+   "types": {
+    "nonsense": 21,
+    "contradiction": 1,
+    "loop": 7,
+    "character": 2
+   }
+  },
+  "B": {
+   "horizon_mean": 1.4516129032258065,
+   "first_sentence_breaks": 0.25806451612903225,
+   "types": {
+    "nonsense": 19,
+    "contradiction": 1,
+    "loop": 9,
+    "character": 2
+   }
+  }
+ },
+ "paired": {
+  "PQC T0.8 - PREV T0.8": {
+   "diff": 0.11290322580645161,
+   "se": 0.26305655532742084,
+   "better": 13,
+   "worse": 10
+  },
+  "PQC T0.6 - PREV T0.6": {
+   "diff": 0.1935483870967742,
+   "se": 0.3116703346528211,
+   "better": 14,
+   "worse": 10
+  }
+ },
+ "agreement": {
+  "exact": 0.8387096774193549,
+  "within_1": 0.9274193548387096,
+  "corr": 0.7520718595427878
+ }
+}

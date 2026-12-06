@@ -1,0 +1,746 @@
+[
+ {
+  "id": "S001",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"she said she was, her mom smiled and said\" is garbled dialogue"
+ },
+ {
+  "id": "S002",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"thanked his way home\" is meaningless"
+ },
+ {
+  "id": "S003",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"she loved to go outside, she.\" is a broken sentence"
+ },
+ {
+  "id": "S004",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats \"happily ever after\" from sentence 1"
+ },
+ {
+  "id": "S005",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"saw a tree near the tree\""
+ },
+ {
+  "id": "S006",
+  "first_break": 3,
+  "type": "character",
+  "note": "\"they\" with no second character set up"
+ },
+ {
+  "id": "S007",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"fly too high for help\" is meaningless"
+ },
+ {
+  "id": "S008",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"she is not always are careful\" is ungrammatical"
+ },
+ {
+  "id": "S009",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "\"he was so happy that his toy car and played together\" is ungrammatical"
+ },
+ {
+  "id": "S010",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"mia are happy\" is ungrammatical"
+ },
+ {
+  "id": "S011",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"max, his dog named max.\" is meaningless"
+ },
+ {
+  "id": "S012",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"tim's mom says.\" with no speech"
+ },
+ {
+  "id": "S013",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"he asked bob if to get home\" is ungrammatical and confuses who is who"
+ },
+ {
+  "id": "S014",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"she had a toys, but her favorite toy.\" is a fragment"
+ },
+ {
+  "id": "S015",
+  "first_break": 2,
+  "type": "character",
+  "note": "\"they\" with only sammy established"
+ },
+ {
+  "id": "S016",
+  "first_break": 1,
+  "type": "character",
+  "note": "tim intrudes on a lily and tom story"
+ },
+ {
+  "id": "S017",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "happy right after the sad-loss premise"
+ },
+ {
+  "id": "S018",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "has her teddy bear, which the prompt says is lost"
+ },
+ {
+  "id": "S019",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"he loved the boy named timmy\""
+ },
+ {
+  "id": "S020",
+  "first_break": 2,
+  "type": "character",
+  "note": "\"the boy\" replaces buzzy the bee"
+ },
+ {
+  "id": "S021",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"mia says, tweet.\""
+ },
+ {
+  "id": "S022",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"tim is red car\""
+ },
+ {
+  "id": "S023",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats sentence 1 word for word"
+ },
+ {
+  "id": "S024",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"tim was walking a saw that he saw the cat\""
+ },
+ {
+  "id": "S025",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"her toys are not toys\""
+ },
+ {
+  "id": "S026",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"share and have things with red ball\""
+ },
+ {
+  "id": "S027",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"flowers and flowers, flowers\" is garbled"
+ },
+ {
+  "id": "S028",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"they wanted to share their best\" is incomplete"
+ },
+ {
+  "id": "S029",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"he asked.\" with nothing asked"
+ },
+ {
+  "id": "S030",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"she thanked a and the witch flew out\""
+ },
+ {
+  "id": "S031",
+  "first_break": 1,
+  "type": "character",
+  "note": "\"he\" and \"her\" with no referents in a family story"
+ },
+ {
+  "id": "S032",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "a girl \"walking towards the sky\""
+ },
+ {
+  "id": "S033",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"found lots of ash that it was gone\""
+ },
+ {
+  "id": "S034",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"the man walking on the way was the little girl\""
+ },
+ {
+  "id": "S035",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "\"didn't have anything the red toys\""
+ },
+ {
+  "id": "S036",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily replaces sammy the squirrel"
+ },
+ {
+  "id": "S037",
+  "first_break": 2,
+  "type": "loop",
+  "note": "near-verbatim repeat of sentence 1"
+ },
+ {
+  "id": "S038",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"he showed his new toy that it's time\""
+ },
+ {
+  "id": "S039",
+  "first_break": 3,
+  "type": "character",
+  "note": "\"she\" appears in a story about ben"
+ },
+ {
+  "id": "S040",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats \"she had a toys\" from sentence 2"
+ },
+ {
+  "id": "S041",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"the ball is red ball\""
+ },
+ {
+  "id": "S042",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "the girl \"flew down\""
+ },
+ {
+  "id": "S043",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"would never forget again\" with nothing to forget"
+ },
+ {
+  "id": "S044",
+  "first_break": 3,
+  "type": "character",
+  "note": "an unestablished \"little girl\" replaces the dog"
+ },
+ {
+  "id": "S045",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"he put the back and closer\""
+ },
+ {
+  "id": "S046",
+  "first_break": 2,
+  "type": "character",
+  "note": "sue appears with no introduction"
+ },
+ {
+  "id": "S047",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"fly too high for help\" is meaningless"
+ },
+ {
+  "id": "S048",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"he was happy and the little girl.\""
+ },
+ {
+  "id": "S049",
+  "first_break": 1,
+  "type": "character",
+  "note": "\"they\" with only tim the cat"
+ },
+ {
+  "id": "S050",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"explore the sea, honk\""
+ },
+ {
+  "id": "S051",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"wanted to build a problem\""
+ },
+ {
+  "id": "S052",
+  "first_break": 1,
+  "type": "character",
+  "note": "\"they\" with only spot"
+ },
+ {
+  "id": "S053",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"she loved to explore her.\""
+ },
+ {
+  "id": "S054",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "\"said, lily's mom smiled\" is garbled"
+ },
+ {
+  "id": "S055",
+  "first_break": 5,
+  "type": "loop",
+  "note": "repeats \"he was very brave\" from sentence 2"
+ },
+ {
+  "id": "S056",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"ants were all leader of the ants and make them together\""
+ },
+ {
+  "id": "S057",
+  "first_break": 2,
+  "type": "contradiction",
+  "note": "lily is called \"a good dog\""
+ },
+ {
+  "id": "S058",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"you are mean to share?\" is garbled dialogue"
+ },
+ {
+  "id": "S059",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"had never seen before\" has no object"
+ },
+ {
+  "id": "S060",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "max the dog plays with \"his dog, max\""
+ },
+ {
+  "id": "S061",
+  "first_break": 2,
+  "type": "contradiction",
+  "note": "the little boy is suddenly a fireman"
+ },
+ {
+  "id": "S062",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"the little boy had lots of colourful trees, so big rocks\""
+ },
+ {
+  "id": "S063",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats \"wanted to explore the world\" from sentence 2"
+ },
+ {
+  "id": "S064",
+  "first_break": 4,
+  "type": "loop",
+  "note": "\"max was so happy\" repeats sentence 3"
+ },
+ {
+  "id": "S065",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the dog said spot spot\" is garbled"
+ },
+ {
+  "id": "S066",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"his mom had been a good job\""
+ },
+ {
+  "id": "S067",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the ball is a dog\""
+ },
+ {
+  "id": "S068",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"swim in the bug, but she didn't cry\""
+ },
+ {
+  "id": "S069",
+  "first_break": 1,
+  "type": "character",
+  "note": "tim intrudes on a lily and tom story"
+ },
+ {
+  "id": "S070",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "happy right after the sad premise, with no resolution"
+ },
+ {
+  "id": "S071",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"buzzy was no problem\""
+ },
+ {
+  "id": "S072",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"what was inside, there were a fish\""
+ },
+ {
+  "id": "S073",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"the family would never take their family to help each other\""
+ },
+ {
+  "id": "S074",
+  "first_break": 3,
+  "type": "character",
+  "note": "tim helps \"the dog\" before any dog exists"
+ },
+ {
+  "id": "S075",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"explore the places, honk\""
+ },
+ {
+  "id": "S076",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"spot spot spot spot spot spot under his dog\""
+ },
+ {
+  "id": "S077",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"the car would play with his friends\""
+ },
+ {
+  "id": "S078",
+  "first_break": 8,
+  "type": "contradiction",
+  "note": "angry with no cause right after \"very happy\""
+ },
+ {
+  "id": "S079",
+  "first_break": 5,
+  "type": "loop",
+  "note": "repeats \"they played together\" from sentence 3"
+ },
+ {
+  "id": "S080",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"toy train and a very soft.\""
+ },
+ {
+  "id": "S081",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily replaces sammy the squirrel"
+ },
+ {
+  "id": "S082",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"lily's mom says.\" with no speech"
+ },
+ {
+  "id": "S083",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats sentence 1 word for word"
+ },
+ {
+  "id": "S084",
+  "first_break": 2,
+  "type": "loop",
+  "note": "repeats sentence 1 word for word"
+ },
+ {
+  "id": "S085",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "\"he saw a voice walking\""
+ },
+ {
+  "id": "S086",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"they made a ball, red ball\""
+ },
+ {
+  "id": "S087",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"flowers and trees, flowers\" is garbled"
+ },
+ {
+  "id": "S088",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"take care of the ocean\" makes no sense for a train"
+ },
+ {
+  "id": "S089",
+  "first_break": 1,
+  "type": "character",
+  "note": "tim the cat plays with a separate \"the cat\""
+ },
+ {
+  "id": "S090",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"he was a very special.\""
+ },
+ {
+  "id": "S091",
+  "first_break": 6,
+  "type": "loop",
+  "note": "repeats \"so happy and content\" from sentence 3"
+ },
+ {
+  "id": "S092",
+  "first_break": 2,
+  "type": "loop",
+  "note": "repeats sentence 1"
+ },
+ {
+  "id": "S093",
+  "first_break": 2,
+  "type": "loop",
+  "note": "repeats \"the ants were dead\""
+ },
+ {
+  "id": "S094",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"went to the family had ever seen\""
+ },
+ {
+  "id": "S095",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"sweet treats with the big branch\" in a bedroom"
+ },
+ {
+  "id": "S096",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"he thought it was a bit worried\""
+ },
+ {
+  "id": "S097",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"he gave him a big hug and juice\" with no clear referent"
+ },
+ {
+  "id": "S098",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"put it in the box and took out of his toy box\""
+ },
+ {
+  "id": "S099",
+  "first_break": 2,
+  "type": "contradiction",
+  "note": "mia is called a \"bad dog\""
+ },
+ {
+  "id": "S100",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the dog had never seen before\""
+ },
+ {
+  "id": "S101",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"she is not too cold\" is unmotivated and meaningless"
+ },
+ {
+  "id": "S102",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats sentence 2 word for word"
+ },
+ {
+  "id": "S103",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"she had a toys with her toys and books\""
+ },
+ {
+  "id": "S104",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"the garden had found something amazing\""
+ },
+ {
+  "id": "S105",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"put it on his shoes and went home\""
+ },
+ {
+  "id": "S106",
+  "first_break": 1,
+  "type": "character",
+  "note": "sammy hops with \"the squirrel\", but sammy is the squirrel"
+ },
+ {
+  "id": "S107",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"all leader of their adventures\""
+ },
+ {
+  "id": "S108",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"find something new home\""
+ },
+ {
+  "id": "S109",
+  "first_break": 2,
+  "type": "loop",
+  "note": "\"the buzzy was very curious\" repeats sentence 1"
+ },
+ {
+  "id": "S110",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"but she was too much\""
+ },
+ {
+  "id": "S111",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"lily's friends and played together\" is ungrammatical"
+ },
+ {
+  "id": "S112",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"i am you to help him\""
+ },
+ {
+  "id": "S113",
+  "first_break": 1,
+  "type": "character",
+  "note": "\"help her\" with no second female character"
+ },
+ {
+  "id": "S114",
+  "first_break": 1,
+  "type": "character",
+  "note": "snowy replaces fluffy"
+ },
+ {
+  "id": "S115",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"he was a box and toys\""
+ },
+ {
+  "id": "S116",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "\"very happy because she couldn't so sad\" after the sad premise"
+ },
+ {
+  "id": "S117",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"they had a ball, red ball\" ignores the two balls"
+ },
+ {
+  "id": "S118",
+  "first_break": 2,
+  "type": "loop",
+  "note": "near-verbatim repeat of sentence 1"
+ },
+ {
+  "id": "S119",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"loved to the bug crawl around... didn't figure and mean\""
+ },
+ {
+  "id": "S120",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"get a drink, and the water.\""
+ },
+ {
+  "id": "S121",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"timmy's ball rolled over to the ball\""
+ },
+ {
+  "id": "S122",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"she had a toys, but lily was very pretty\""
+ },
+ {
+  "id": "S123",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"he was so happy and the little mouse.\""
+ },
+ {
+  "id": "S124",
+  "first_break": 1,
+  "type": "character",
+  "note": "first person \"i\", barking and a new name sandy"
+ }
+]
