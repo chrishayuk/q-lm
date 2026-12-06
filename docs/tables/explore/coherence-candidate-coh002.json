@@ -1,5 +1,5 @@
 {
- "name": "COHERENCE-002 candidate: BND-004 best + INT second block (BLK-001) + 3-sentence read window (exploratory, not a checkpoint)",
+ "name": "COHERENCE-002 candidate: BND-004 best + INT second block (BLK-001), previous-sentence read (window 1) (exploratory, not a checkpoint)",
  "status": "EXPLORATORY; development prompts only; numpy research model",
  "sentence_model": "H2xL+R (gen003 arm H2xL: tables from training sentences 0-99,999; readout refit +R), frozen",
  "boundary_read": {
@@ -12,10 +12,10 @@
   "top_p": 0.8,
   "seed0": 301
  },
- "command": "QLM_REPR=<engine ext eef83d5-lineage e1b36cb> python3 v6/storygen.py int32-w3 --prompts dev --dev 30 --dev0 49 --seeds 2 --seed0 401 --policy '{\"model\": \"ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open\", \"T\": 0.6, \"top_p\": 0.8, \"story\": {\"in_sentence\": 6.0, \"cache_content\": 0.0}, \"cache_cap\": 3, \"lm\": \"H2xL+R\", \"prev_read\": \"runs/explore/bnd001-PREV@H2xLR.npy\", \"prev_addr\": [\"PQC\", \"runs/explore/bnd002-PQC@H2xLR.npy\"], \"block2\": [\"INT\", \"runs/explore/blk001-INT.npy\", 32], \"prev_window\": 3}'",
+ "command": "QLM_REPR=<engine ext eef83d5-lineage e1b36cb> python3 v6/storygen.py int32 --prompts dev --dev 30 --dev0 49 --seeds 2 --seed0 401 --policy '{\"model\": \"ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open\", \"T\": 0.6, \"top_p\": 0.8, \"story\": {\"in_sentence\": 6.0, \"cache_content\": 0.0}, \"cache_cap\": 3, \"lm\": \"H2xL+R\", \"prev_read\": \"runs/explore/bnd001-PREV@H2xLR.npy\", \"prev_addr\": [\"PQC\", \"runs/explore/bnd002-PQC@H2xLR.npy\"], \"block2\": [\"INT\", \"runs/explore/blk001-INT.npy\", 32]}'",
  "engine": "qlm PR #42 branch engine/heads-context at e1b36cb (python extension built from it); QUALIFIED at eef83d5",
  "q_lm_revision": "fdc4dfbd565d3e7845bc717a3ec4362e87a0e3f9",
- "results": "docs/results/qlm-coherence-002.md",
+ "results": "docs/results/qlm-coherence-002.md: pooled blind horizon 2.74 vs 2.22 (4 seeds 401-404, 4 readers); a 3-sentence window was negative",
  "sha256": {
   "runs/explore/gen003-H2xL.npy": "9720bb97a83831bbda5d4429da1cf8f38580e132180872cb410696a9647f685d",
   "runs/explore/gen003-H2xL+R-W.npy": "cce6d9e681eabe081bbb2f65dfe25b457027b9620180d46afa062a1b1b336f8a",
@@ -32,5 +32,5 @@
   "runs/explore/blk001-norm.npz": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb"
  },
  "block2": "v6/blk001.py INT (m=32, 16,384 parameters) on H2xL+R + PQC@H2xLR, training sentences 0-29,999; dev 4.0489",
- "prev_window": 3
+ "prev_window": 1
 }
