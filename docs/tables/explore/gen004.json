@@ -1,0 +1,203 @@
+{
+ "note": "EXPLORATORY (2026-12-05, QLM-GEN-004 step 1): contextual addressing. Does a head whose query and key are",
+ "arms": {
+  "V3": {
+   "dev_bits": 4.334081484951598,
+   "delta_vs_H2x": -0.012675493647315683,
+   "rank": 0,
+   "qk_params": 0,
+   "value_params": 545728,
+   "best_iter": 10,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.3468",
+    "10: 4.3341",
+    "20: 4.3375",
+    "30: 4.3601",
+    "40: 4.3849"
+   ],
+   "gradcheck": 1.0579433416089129e-08,
+   "seconds": 1820.4192321300507,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000
+  },
+  "CQK": {
+   "dev_bits": 4.334324568892299,
+   "delta_vs_H2x": -0.012432409706614855,
+   "rank": 8,
+   "qk_params": 2048,
+   "value_params": 545728,
+   "best_iter": 10,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.3468",
+    "10: 4.3343",
+    "20: 4.3409",
+    "30: 4.3649",
+    "40: 4.4006"
+   ],
+   "gradcheck": 1.9366682435112442e-06,
+   "seconds": 1976.5966360569,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000
+  },
+  "LQK": {
+   "dev_bits": 4.335056005856216,
+   "delta_vs_H2x": -0.011700972742698212,
+   "rank": 16,
+   "qk_params": 2048,
+   "value_params": 545728,
+   "best_iter": 10,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.3468",
+    "10: 4.3351",
+    "20: 4.3432",
+    "30: 4.3827",
+    "40: 4.4140"
+   ],
+   "gradcheck": 2.561569539987233e-06,
+   "seconds": 2048.172532081604,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000
+  },
+  "LQK1": {
+   "dev_bits": 4.340767096830769,
+   "delta_vs_H2x": -0.005989881768145189,
+   "rank": 16,
+   "qk_params": 2048,
+   "value_params": 0,
+   "best_iter": 30,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.3579",
+    "10: 4.3411",
+    "20: 4.3413",
+    "30: 4.3408",
+    "40: 4.3414",
+    "50: 4.3411",
+    "60: 4.3409"
+   ],
+   "gradcheck": 1.6017963348278643e-07,
+   "seconds": 1553.5752770900726,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000,
+   "binding": {
+    "pairs": 96,
+    "signed_sensitivity_nats_mean": -8.141168033058236e-06,
+    "sd": 0.0876864925419399,
+    "se": 0.00894946516925481,
+    "attribute_correct": 0.5,
+    "head3_mass_on_queried_attribute": 0.004079632383933566,
+    "head3_mass_on_other_attribute": 0.004079632383947317
+   }
+  },
+  "CQK1": {
+   "dev_bits": 4.334661608116321,
+   "delta_vs_H2x": -0.012095370482592571,
+   "rank": 8,
+   "qk_params": 2048,
+   "value_params": 0,
+   "best_iter": 80,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.3542",
+    "10: 4.3426",
+    "20: 4.3410",
+    "30: 4.3380",
+    "40: 4.3363",
+    "50: 4.3355",
+    "60: 4.3352",
+    "70: 4.3349",
+    "80: 4.3347",
+    "90: 4.3348",
+    "100: 4.3347",
+    "110: 4.3349"
+   ],
+   "gradcheck": 5.018811341143472e-08,
+   "seconds": 2376.4619569778442,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000,
+   "binding": {
+    "pairs": 96,
+    "signed_sensitivity_nats_mean": 1.2417406447815896e-05,
+    "sd": 0.0827204534182705,
+    "se": 0.008442620923601138,
+    "attribute_correct": 0.5,
+    "head3_mass_on_queried_attribute": 0.002400334843061296,
+    "head3_mass_on_other_attribute": 0.0024009038507059387
+   }
+  },
+  "CQK1@0": {
+   "binding": {
+    "pairs": 96,
+    "signed_sensitivity_nats_mean": 1.0415629960014439e-05,
+    "sd": 0.08830802325432437,
+    "se": 0.009012899881955246,
+    "attribute_correct": 0.5,
+    "head3_mass_on_queried_attribute": 0.0034404388950340973,
+    "head3_mass_on_other_attribute": 0.0034404388950372744
+   }
+  }
+ },
+ "base": {
+  "arm": "H2x (GEN-003, frozen)",
+  "dev_bits": 4.346756978598914
+ },
+ "classes": {
+  "share": {
+   "copy": 0.007183604479188675,
+   "new": 0.4205929995070075,
+   "function": 0.5722233960138038
+  },
+  "CQK1": {
+   "copy": {
+    "H2x": 7.042724456981831,
+    "arm": 7.028222207440258,
+    "delta": -0.01450224954157261
+   },
+   "new": {
+    "H2x": 6.933250663384621,
+    "arm": 6.929650283319892,
+    "delta": -0.0036003800647307588
+   },
+   "function": {
+    "H2x": 2.4117995671115056,
+    "arm": 2.3934904635690377,
+    "delta": -0.018309103542467932
+   },
+   "all": {
+    "H2x": 4.346756978598922,
+    "arm": 4.334661608116327,
+    "delta": -0.012095370482594861
+   }
+  },
+  "LQK1": {
+   "copy": {
+    "H2x": 7.042724456981831,
+    "arm": 7.089697739445613,
+    "delta": 0.04697328246378252
+   },
+   "new": {
+    "H2x": 6.933250663384621,
+    "arm": 6.932540266114042,
+    "delta": -0.0007103972705800133
+   },
+   "function": {
+    "H2x": 2.4117995671115056,
+    "arm": 2.4012642915992166,
+    "delta": -0.010535275512288757
+   },
+   "all": {
+    "H2x": 4.346756978598922,
+    "arm": 4.340767096830773,
+    "delta": -0.005989881768148754
+   }
+  }
+ }
+}

@@ -36,8 +36,13 @@ res = json.load(open(OUT)) if os.path.exists(OUT) else {"note": __doc__.split("\
 LAMBDA = float(os.environ.get("GEN004_LAMBDA", "1e-7"))
 DEADLINE = float(os.environ.get("GEN004_DEADLINE", "4102444800"))
 RANK = {"CQK": 8, "LQK": 16, "V3": 0}  # CQK1 / LQK1 use CQK's / LQK's rank and features
-WF = G3.WF
-TH = G3.theta("H2x")
+# GEN004_BASE (default H2x): the frozen base the addressing arms are fitted on; H2xL / H2xL+R repeat the
+# addressing-only arms (CQK1, LQK1) on GEN-003's stronger bases (their tables and, for +R, readout). Results and saved
+# parameters of a non-default base carry the suffix "@<base>".
+BASE = os.environ.get("GEN004_BASE", "H2x")
+SUF = "" if BASE == "H2x" else "@" + BASE.replace("+", "")
+WF = G3.readout(BASE)
+TH = G3.theta(BASE)
 
 
 def save():
@@ -249,7 +254,10 @@ def gradcheck(h, x):
 if STAGE == "fit":
     Fr, Ff = G3.F_ro(), G3.F_fit()
     base_dev = G3.bits(Ff, TH, WF)
-    res["base"] = {"arm": "H2x (GEN-003, frozen)", "dev_bits": base_dev}
+    if SUF:
+        res.setdefault("bases", {})[BASE] = {"dev_bits": base_dev}
+    else:
+        res["base"] = {"arm": "H2x (GEN-003, frozen)", "dev_bits": base_dev}
     for arm in ARGS:
         t0 = time.time()
         h, hd = make(Fr, arm), make(Ff, arm)
@@ -287,20 +295,20 @@ if STAGE == "fit":
             stop = str(r_.message)
         except Stop as s_:
             stop = str(s_)
-        np.save(f"runs/explore/gen004-{arm}.npy", best[1])
-        res["arms"][arm] = {"dev_bits": best[0], "delta_vs_H2x": best[0] - base_dev, "rank": RANK[arm[:3]], "qk_params": 2 * h.din * h.r,
+        np.save(f"runs/explore/gen004-{arm}{SUF}.npy", best[1])
+        res["arms"][arm + SUF] = {"base": BASE, "dev_bits": best[0], "delta_vs_H2x": best[0] - base_dev, "rank": RANK[arm[:3]], "qk_params": 2 * h.din * h.r,
                             "value_params": 0 if isinstance(h, Head1Re) else (V + 2) * D, "best_iter": best[2], "stop": stop, "trajectory": hist, "gradcheck": gc,
                             "seconds": time.time() - t0, "complete": stop != "deadline", "lambda": LAMBDA, "train_sentences": G3.NRO}
         save()
-        print(f"{arm}: dev {best[0]:.4f} (H2x {base_dev:.4f}; {stop}; {time.time() - t0:.0f}s)", flush=True)
+        print(f"{arm}{SUF}: dev {best[0]:.4f} ({BASE} {base_dev:.4f}; {stop}; {time.time() - t0:.0f}s)", flush=True)
 
 elif STAGE == "probe":
     import gen002_audit as g2a  # noqa: E402  (the GEN-002 minimal-pair vocabulary)
     idx = {w: i for i, w in enumerate(open(os.path.join(G3.FRCK, "vocab.txt")).read().splitlines())}
     for arm in ARGS:
         # ARM@0: the arm's structure at zero query-key parameters (exactly H2x), the probe's reference
-        x = np.zeros(2 * 128 * 8) if arm == "CQK1@0" else np.load(f"runs/explore/gen004-{arm}.npy")
-        arm, tag = (arm[:-2], arm) if arm.endswith("@0") else (arm, arm)
+        x = np.zeros(2 * 128 * 8) if arm == "CQK1@0" else np.load(f"runs/explore/gen004-{arm}{SUF}.npy")
+        arm, tag = (arm[:-2], arm + SUF) if arm.endswith("@0") else (arm, arm + SUF)
         sens, corr, mass_q, mass_o, swap_shift = [], [], [], [], []
         for oi, o in enumerate(g2a.OBJS):
             for a1, a2 in g2a.ATTRS:
@@ -362,10 +370,10 @@ elif STAGE == "classes":
     out = {"share": {c: float(np.mean(cls == c)) for c in ("copy", "new", "function")}}
     for arm in ARGS:
         h = make(Ff, arm)
-        b0, b1 = pos_bits(h, np.zeros_like(np.load(f"runs/explore/gen004-{arm}.npy"))), pos_bits(h, np.load(f"runs/explore/gen004-{arm}.npy"))
-        out[arm] = {c: {"H2x": float(b0[cls == c].mean()), "arm": float(b1[cls == c].mean()), "delta": float((b1 - b0)[cls == c].mean())}
+        b0, b1 = pos_bits(h, np.zeros_like(np.load(f"runs/explore/gen004-{arm}{SUF}.npy"))), pos_bits(h, np.load(f"runs/explore/gen004-{arm}{SUF}.npy"))
+        out[arm + SUF] = {c: {"H2x": float(b0[cls == c].mean()), "arm": float(b1[cls == c].mean()), "delta": float((b1 - b0)[cls == c].mean())}
                     for c in ("copy", "new", "function")}
-        out[arm]["all"] = {"H2x": float(b0.mean()), "arm": float(b1.mean()), "delta": float((b1 - b0).mean())}
-        print(arm, json.dumps(out[arm]), flush=True)
-    res["classes"] = out
+        out[arm + SUF]["all"] = {"H2x": float(b0.mean()), "arm": float(b1.mean()), "delta": float((b1 - b0).mean())}
+        print(arm + SUF, json.dumps(out[arm + SUF]), flush=True)
+    res["classes" + SUF] = out
     save()
