@@ -1,0 +1,300 @@
+{
+ "A": {
+  "tokens": 25865,
+  "bits": {
+   "sentence_model": 4.410616370134148,
+   "with_story_memory": 4.066131701754424
+  },
+  "by_class": {
+   "within": {
+    "tokens": 141,
+    "share": 0.005451382176686642,
+    "sentence_model": 6.453141986436308,
+    "with_story_memory": 5.487369228238359,
+    "story_memory_gain": 0.9657727581979492,
+    "share_of_total_bits_with_memory": 0.007356807157724469
+   },
+   "cross": {
+    "tokens": 3497,
+    "share": 0.13520201043881694,
+    "sentence_model": 7.545793923415358,
+    "with_story_memory": 5.043227649992719,
+    "story_memory_gain": 2.502566273422639,
+    "share_of_total_bits_with_memory": 0.16769120318592834
+   },
+   "new": {
+    "tokens": 7050,
+    "share": 0.2725691088343321,
+    "sentence_model": 6.816058858752176,
+    "with_story_memory": 6.8812985620515486,
+    "story_memory_gain": -0.06523970329937256,
+    "share_of_total_bits_with_memory": 0.4612810293065714
+   },
+   "function": {
+    "tokens": 15177,
+    "share": 0.5867774985501644,
+    "sentence_model": 2.5518773861135857,
+    "with_story_memory": 2.5200932628456627,
+    "story_memory_gain": 0.031784123267923015,
+    "share_of_total_bits_with_memory": 0.36367096034977586
+   }
+  },
+  "by_sentence_index": {
+   "0": {
+    "tokens": 1701,
+    "sentence_model": 1.6615908963889463,
+    "with_story_memory": 1.6602320446932632
+   },
+   "1": {
+    "tokens": 1515,
+    "sentence_model": 4.07504091122466,
+    "with_story_memory": 3.7757225672567585
+   },
+   "2": {
+    "tokens": 1907,
+    "sentence_model": 4.096421337573673,
+    "with_story_memory": 3.943141995768188
+   },
+   "3": {
+    "tokens": 1689,
+    "sentence_model": 4.584624807003341,
+    "with_story_memory": 4.250248890453349
+   },
+   "4": {
+    "tokens": 1767,
+    "sentence_model": 4.462851993637846,
+    "with_story_memory": 4.11127555419537
+   },
+   "5": {
+    "tokens": 1685,
+    "sentence_model": 4.624785391316848,
+    "with_story_memory": 4.268759580333651
+   },
+   "6": {
+    "tokens": 1780,
+    "sentence_model": 4.642895888127947,
+    "with_story_memory": 4.257897158908044
+   },
+   "7": {
+    "tokens": 1750,
+    "sentence_model": 4.73845326960812,
+    "with_story_memory": 4.3148317740551105
+   }
+  },
+  "by_position": {
+   "0": {
+    "tokens": 2000,
+    "sentence_model": 5.217590860672738,
+    "with_story_memory": 4.533846922101329
+   },
+   "1": {
+    "tokens": 2000,
+    "sentence_model": 5.348324533275499,
+    "with_story_memory": 4.925111730706712
+   },
+   "2": {
+    "tokens": 2000,
+    "sentence_model": 3.56269624530233,
+    "with_story_memory": 3.3811906016012365
+   },
+   "3": {
+    "tokens": 1998,
+    "sentence_model": 4.624963925597213,
+    "with_story_memory": 4.216968581066589
+   },
+   "4": {
+    "tokens": 1963,
+    "sentence_model": 4.678029566448678,
+    "with_story_memory": 4.307245767504826
+   },
+   "5": {
+    "tokens": 1899,
+    "sentence_model": 4.313746735929223,
+    "with_story_memory": 4.028831489283338
+   },
+   "6": {
+    "tokens": 1799,
+    "sentence_model": 4.683779702525374,
+    "with_story_memory": 4.3233811196930745
+   },
+   "7": {
+    "tokens": 1679,
+    "sentence_model": 4.507321156239004,
+    "with_story_memory": 4.194516179186616
+   },
+   "8": {
+    "tokens": 1583,
+    "sentence_model": 4.527411412943328,
+    "with_story_memory": 4.259038616983202
+   },
+   "9": {
+    "tokens": 1450,
+    "sentence_model": 4.216772171402063,
+    "with_story_memory": 3.9627987869537304
+   },
+   "10": {
+    "tokens": 1310,
+    "sentence_model": 4.306170727237536,
+    "with_story_memory": 3.9924972511904078
+   },
+   "11": {
+    "tokens": 1155,
+    "sentence_model": 4.139165975434878,
+    "with_story_memory": 3.845529339976628
+   }
+  },
+  "later_sentences_first3_positions": {
+   "sentence_model": 4.8896202427203725,
+   "with_story_memory": 4.432043182921634
+  }
+ },
+ "H2xL+R": {
+  "tokens": 25865,
+  "bits": {
+   "sentence_model": 4.19813411139804,
+   "with_story_memory": 3.871163690217845
+  },
+  "by_class": {
+   "within": {
+    "tokens": 141,
+    "share": 0.005451382176686642,
+    "sentence_model": 5.968884890286462,
+    "with_story_memory": 5.07604184204242,
+    "story_memory_gain": 0.8928430482440426,
+    "share_of_total_bits_with_memory": 0.007148094536986243
+   },
+   "cross": {
+    "tokens": 3497,
+    "share": 0.13520201043881694,
+    "sentence_model": 7.401283978340038,
+    "with_story_memory": 4.938299882847898,
+    "story_memory_gain": 2.46298409549214,
+    "share_of_total_bits_with_memory": 0.17247218814279533
+   },
+   "new": {
+    "tokens": 7050,
+    "share": 0.2725691088343321,
+    "sentence_model": 6.508220719606657,
+    "with_story_memory": 6.591239867979091,
+    "story_memory_gain": -0.08301914837243451,
+    "share_of_total_bits_with_memory": 0.4640900051496614
+   },
+   "function": {
+    "tokens": 15177,
+    "share": 0.5867774985501644,
+    "sentence_model": 2.3705528020226563,
+    "with_story_memory": 2.350560136270994,
+    "story_memory_gain": 0.019992665751662475,
+    "share_of_total_bits_with_memory": 0.356289712170557
+   }
+  },
+  "by_sentence_index": {
+   "0": {
+    "tokens": 1701,
+    "sentence_model": 1.5113547018033902,
+    "with_story_memory": 1.5109588224984816
+   },
+   "1": {
+    "tokens": 1515,
+    "sentence_model": 3.8016282862739605,
+    "with_story_memory": 3.5330895830718254
+   },
+   "2": {
+    "tokens": 1907,
+    "sentence_model": 3.8143382000176276,
+    "with_story_memory": 3.6820241295056184
+   },
+   "3": {
+    "tokens": 1689,
+    "sentence_model": 4.332711937484739,
+    "with_story_memory": 4.021626619881168
+   },
+   "4": {
+    "tokens": 1767,
+    "sentence_model": 4.217006637135643,
+    "with_story_memory": 3.8819668857186085
+   },
+   "5": {
+    "tokens": 1685,
+    "sentence_model": 4.359701961758328,
+    "with_story_memory": 4.018518905682852
+   },
+   "6": {
+    "tokens": 1780,
+    "sentence_model": 4.4219829403404,
+    "with_story_memory": 4.062977266701897
+   },
+   "7": {
+    "tokens": 1750,
+    "sentence_model": 4.529868638513199,
+    "with_story_memory": 4.129096402728215
+   }
+  },
+  "by_position": {
+   "0": {
+    "tokens": 2000,
+    "sentence_model": 5.215001126869399,
+    "with_story_memory": 4.531576971766194
+   },
+   "1": {
+    "tokens": 2000,
+    "sentence_model": 5.340509648514817,
+    "with_story_memory": 4.916996740262974
+   },
+   "2": {
+    "tokens": 2000,
+    "sentence_model": 3.4934148271556498,
+    "with_story_memory": 3.3043712640151983
+   },
+   "3": {
+    "tokens": 1998,
+    "sentence_model": 4.45868102617324,
+    "with_story_memory": 4.05955183720292
+   },
+   "4": {
+    "tokens": 1963,
+    "sentence_model": 4.369001397157257,
+    "with_story_memory": 4.017606912661039
+   },
+   "5": {
+    "tokens": 1899,
+    "sentence_model": 4.003184582814767,
+    "with_story_memory": 3.7355558229313552
+   },
+   "6": {
+    "tokens": 1799,
+    "sentence_model": 4.370477353376597,
+    "with_story_memory": 4.046508843346916
+   },
+   "7": {
+    "tokens": 1679,
+    "sentence_model": 4.247167701061091,
+    "with_story_memory": 3.9568811359753164
+   },
+   "8": {
+    "tokens": 1583,
+    "sentence_model": 4.23121193967915,
+    "with_story_memory": 3.98528261494454
+   },
+   "9": {
+    "tokens": 1450,
+    "sentence_model": 3.971219065315195,
+    "with_story_memory": 3.7430482492655854
+   },
+   "10": {
+    "tokens": 1310,
+    "sentence_model": 4.016722813539302,
+    "with_story_memory": 3.731806214686453
+   },
+   "11": {
+    "tokens": 1155,
+    "sentence_model": 3.8092494061438362,
+    "with_story_memory": 3.5350801452324108
+   }
+  },
+  "later_sentences_first3_positions": {
+   "sentence_model": 4.861121029863125,
+   "with_story_memory": 4.400833365380306
+  }
+ }
+}

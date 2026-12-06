@@ -46,6 +46,37 @@ Break types (reader A / B, all arms): nonsense 137 / 127, character 38 / 48, dri
    whether the nonsense comes from sampling the distribution's tail (decoding diagnostic, below), and which positions
    and constructions break sentences.
 
+## Sentence-boundary information (`v6/coh_boundary.py`, `docs/tables/explore/coherence-boundary.json`)
+
+Dev stories (dev lines 1000-2999, 25,865 tokens). Each token is classed by what earlier text in the story could tell:
+a content word already in the sentence (within), a content word seen only in earlier sentences (cross), a new
+content word, or a function token. Scored by the sentence model alone and with FR's story memory.
+
+| class | share of tokens | bits: FR sentence model / + story memory | H2xL+R / + memory | share of bits (FR + memory) |
+|---|---|---|---|---|
+| within | 0.5% | 6.45 / 5.49 | 5.97 / 5.08 | 0.7% |
+| cross | 13.5% | 7.55 / 5.04 | 7.40 / 4.94 | 16.8% |
+| new | 27.3% | 6.82 / 6.88 | 6.51 / 6.59 | 46.1% |
+| function | 58.7% | 2.55 / 2.52 | 2.37 / 2.35 | 36.4% |
+| all | | 4.41 / 4.07 | 4.20 / 3.87 | |
+
+The first three positions of later sentences: 4.89 bits by the sentence model, 4.43 with memory (all positions: 4.41 / 4.07).
+
+What crosses the boundary:
+- **The boundary loses repeated content.** 13.5% of tokens are content words seen only in earlier sentences, for
+  example the character's name or the object. The sentence model pays 7.5 bits for each. Story memory recovers
+  2.5 bits but still pays 5.0, a copy far from exact. H2xL+R's within-sentence gains barely touch this class
+  (7.40 bits).
+- **Sentence openings are the costliest positions**, and memory helps them most (−0.7 bits at position 0).
+- **Function words and new content words** carry 82% of the bits, and memory cannot help either. In generation,
+  these are where the sentence-internal nonsense comes from.
+
+Implication: the horizon (most first breaks are within-sentence nonsense) and the bits agree. Within-sentence
+well-formedness is the first constraint. Carrying entities across the boundary is the second: it is worth up to
+~0.5 bits per token overall if copying were exact (13.5% × ~4 bits), and it underlies the character breaks (about 25%).
+Training contextual computation on continuous multi-sentence text targets the second constraint, not the first.
+
 ## Follow-up: decoding diagnostic
 
-PENDING
+PENDING (QLM-COHERENCE-002: T 0.6 / top-p 0.8 vs T 0.8 / top-p 0.9, FR-story-open and H2xL+R, seed 301, blind
+readers).
