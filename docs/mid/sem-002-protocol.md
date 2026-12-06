@@ -1,6 +1,6 @@
 # MID-SEM-002: conditions, effects that call acquired programs, a later learner, several readings (protocol, 2026-12-06)
 
-Written after MID-SEM-001's single scoring of set S and its failure reading, and before pack D or set S2 existed. Script `mid/sem002.py` (it does not change
+Written after MID-SEM-001's single scoring of set S and its failure reading, and before pack D or set S2 was delivered. Script `mid/sem002.py` (it does not change
 `mid/sem001.py`; it replaces the term space, the effect search and the effect application by wrapping them). Status: EXPLORATORY.
 
 ## Why
