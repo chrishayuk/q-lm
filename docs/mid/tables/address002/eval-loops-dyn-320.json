@@ -1,0 +1,843 @@
+{
+ "native": "/Users/christopherhay/chris-source/esoteric/q-lm-mid/data/mid/bin/qlm-synth-stages-caedca2",
+ "budget": {
+  "expansions": 30000000,
+  "steps": 10000000000,
+  "terms": 3000000,
+  "probe_expansions": 20000000,
+  "dom_cap": 256,
+  "depth": 3,
+  "k": 4
+ },
+ "libraries": [
+  {
+   "seed": 320,
+   "kept": 58,
+   "missing": [
+    "sumpre"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "dyn",
+   "library": 58,
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      30675,
+      5183505
+     ],
+     "tables": [
+      30432,
+      16169341
+     ],
+     "backward": [
+      6164601,
+      0
+     ],
+     "match": [
+      13774760,
+      0
+     ]
+    },
+    "expansions": 20000468,
+    "steps": 21352846,
+    "stored": 4053,
+    "f1": 84,
+    "domain": [
+     -11,
+     120
+    ],
+    "rows": 7608,
+    "rates": {
+     "LOAD": [
+      1118,
+      0
+     ],
+     "look11": [
+      1118,
+      0
+     ],
+     "look1p": [
+      1118,
+      0
+     ],
+     "hop1": [
+      194532,
+      0
+     ],
+     "look1d": [
+      1118,
+      0
+     ],
+     "look1": [
+      1118,
+      0
+     ],
+     "look1a": [
+      1118,
+      0
+     ],
+     "looksub": [
+      194532,
+      51
+     ],
+     "lin2,2,2": [
+      194532,
+      127
+     ],
+     "lin0,-2,1": [
+      194532,
+      174
+     ],
+     "lin0,2,1": [
+      194532,
+      261
+     ],
+     "rem": [
+      194532,
+      316
+     ]
+    }
+   },
+   "ranked": [
+    [
+     "monus",
+     16.12
+    ],
+    [
+     "absdiff",
+     16.12
+    ],
+    [
+     "max2",
+     16.12
+    ],
+    [
+     "hop1",
+     16.12
+    ],
+    [
+     "look11",
+     16.12
+    ],
+    [
+     "muladb",
+     16.12
+    ],
+    [
+     "lin1,-1,1",
+     16.12
+    ],
+    [
+     "min2",
+     16.12
+    ]
+   ],
+   "offered": [
+    "monus",
+    "absdiff",
+    "max2",
+    "hop1"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "secs": 33.32,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1681141500,
+   "recall": 0.0,
+   "wall": 596.0
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "dyn",
+   "library": 58,
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      112642,
+      18442329
+     ],
+     "tables": [
+      46928,
+      46425404
+     ],
+     "backward": [
+      14101837,
+      0
+     ],
+     "match": [
+      5748414,
+      0
+     ]
+    },
+    "expansions": 20009821,
+    "steps": 64867733,
+    "stored": 18845,
+    "f1": 219,
+    "domain": [
+     -9,
+     246
+    ],
+    "rows": 6704,
+    "rates": {
+     "LOAD": [
+      1219,
+      0
+     ],
+     "look1a": [
+      1219,
+      0
+     ],
+     "trip": [
+      1219,
+      0
+     ],
+     "dbl": [
+      1219,
+      0
+     ],
+     "hop1": [
+      543674,
+      0
+     ],
+     "dbl1": [
+      1219,
+      0
+     ],
+     "min2": [
+      543674,
+      0
+     ],
+     "lin0,-1,2": [
+      543674,
+      0
+     ],
+     "look1": [
+      1219,
+      0
+     ],
+     "lin3,-1,0": [
+      543674,
+      0
+     ],
+     "lin0,2,0": [
+      543674,
+      0
+     ],
+     "rem": [
+      543674,
+      0
+     ]
+    }
+   },
+   "ranked": [
+    [
+     "muladb",
+     19.6
+    ],
+    [
+     "add3",
+     19.6
+    ],
+    [
+     "lin2,1,1",
+     19.6
+    ],
+    [
+     "lin2,2,-1",
+     19.6
+    ],
+    [
+     "monus",
+     19.6
+    ],
+    [
+     "lin3,-1,2",
+     19.6
+    ],
+    [
+     "lin2,-1,1",
+     19.6
+    ],
+    [
+     "lin3,-1,1",
+     19.6
+    ]
+   ],
+   "offered": [
+    "muladb",
+    "add3",
+    "lin2,1,1",
+    "lin2,2,-1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 40.34,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 4041901899,
+   "recall": 0.0,
+   "wall": 368.3
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "dyn",
+   "library": 58,
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      94792,
+      24210526
+     ],
+     "tables": [
+      68465,
+      56183466
+     ],
+     "backward": [
+      11405656,
+      0
+     ],
+     "match": [
+      8434622,
+      0
+     ]
+    },
+    "expansions": 20003535,
+    "steps": 80393992,
+    "stored": 13116,
+    "f1": 184,
+    "domain": [
+     -25,
+     156
+    ],
+    "rows": 13693,
+    "rates": {
+     "LOAD": [
+      1096,
+      0
+     ],
+     "look1a": [
+      1096,
+      0
+     ],
+     "look1": [
+      1096,
+      0
+     ],
+     "look11": [
+      1096,
+      0
+     ],
+     "look1d": [
+      1096,
+      0
+     ],
+     "look1p": [
+      1096,
+      0
+     ],
+     "hop1": [
+      412096,
+      0
+     ],
+     "looksub": [
+      412096,
+      254
+     ],
+     "hop": [
+      412096,
+      1282
+     ],
+     "lin0,2,0": [
+      412096,
+      1692
+     ],
+     "lin0,2,2": [
+      412096,
+      1692
+     ],
+     "mul": [
+      412096,
+      1826
+     ]
+    }
+   },
+   "ranked": [
+    [
+     "monus",
+     11.54
+    ],
+    [
+     "hop",
+     11.54
+    ],
+    [
+     "rem",
+     11.54
+    ],
+    [
+     "look11",
+     8.85
+    ],
+    [
+     "lookdbl",
+     8.85
+    ],
+    [
+     "hop1",
+     8.85
+    ],
+    [
+     "trip",
+     8.85
+    ],
+    [
+     "look",
+     8.83
+    ]
+   ],
+   "offered": [
+    "monus",
+    "hop",
+    "rem",
+    "look11"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 94.13,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1532045609,
+   "recall": 1.0,
+   "wall": 977.4
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "dyn",
+   "library": 58,
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      252775,
+      43027145
+     ],
+     "tables": [
+      15108,
+      2109577
+     ],
+     "backward": [
+      3887437,
+      0
+     ],
+     "match": [
+      15855980,
+      0
+     ]
+    },
+    "expansions": 20011300,
+    "steps": 45136722,
+    "stored": 40277,
+    "f1": 370,
+    "domain": [
+     -11,
+     30
+    ],
+    "rows": 7554,
+    "rates": {
+     "LOAD": [
+      193,
+      0
+     ],
+     "lin0,2,2": [
+      144750,
+      0
+     ],
+     "looksub": [
+      144750,
+      0
+     ],
+     "trip": [
+      193,
+      0
+     ],
+     "lin0,2,1": [
+      144750,
+      0
+     ],
+     "lin2,-2,2": [
+      144750,
+      0
+     ],
+     "look11": [
+      193,
+      0
+     ],
+     "look1a": [
+      193,
+      0
+     ],
+     "look1": [
+      193,
+      0
+     ],
+     "hop1": [
+      144750,
+      0
+     ],
+     "look1p": [
+      193,
+      0
+     ],
+     "dbl": [
+      193,
+      0
+     ]
+    }
+   },
+   "ranked": [
+    [
+     "monus",
+     12.32
+    ],
+    [
+     "hop",
+     12.32
+    ],
+    [
+     "min2",
+     11.9
+    ],
+    [
+     "mul",
+     11.9
+    ],
+    [
+     "muladb",
+     11.88
+    ],
+    [
+     "lin1,-1,1",
+     11.47
+    ],
+    [
+     "lookx",
+     10.05
+    ],
+    [
+     "rem",
+     9.83
+    ]
+   ],
+   "offered": [
+    "monus",
+    "hop",
+    "min2",
+    "mul"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 45.23,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 944198934,
+   "recall": 0.5,
+   "wall": 521.9
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "dyn",
+   "library": 58,
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      30675,
+      5793829
+     ],
+     "tables": [
+      26871,
+      10501191
+     ],
+     "backward": [
+      8546149,
+      0
+     ],
+     "match": [
+      11404858,
+      0
+     ]
+    },
+    "expansions": 20008553,
+    "steps": 16295020,
+    "stored": 4033,
+    "f1": 84,
+    "domain": [
+     -15,
+     84
+    ],
+    "rows": 8957,
+    "rates": {
+     "LOAD": [
+      1419,
+      0
+     ],
+     "look11": [
+      1419,
+      0
+     ],
+     "look1a": [
+      1419,
+      0
+     ],
+     "hop1": [
+      246906,
+      0
+     ],
+     "look1": [
+      1419,
+      0
+     ],
+     "look1d": [
+      1419,
+      0
+     ],
+     "look1p": [
+      1419,
+      0
+     ],
+     "lin0,-2,1": [
+      246906,
+      261
+     ],
+     "lin0,2,1": [
+      246906,
+      348
+     ],
+     "lin0,2,0": [
+      246906,
+      435
+     ],
+     "lin0,2,2": [
+      246906,
+      435
+     ],
+     "lin2,2,2": [
+      246906,
+      607
+     ]
+    }
+   },
+   "ranked": [
+    [
+     "monus",
+     14.04
+    ],
+    [
+     "hop",
+     14.04
+    ],
+    [
+     "mul",
+     13.79
+    ],
+    [
+     "lin1,-1,1",
+     13.79
+    ],
+    [
+     "min2",
+     13.54
+    ],
+    [
+     "lin3,1,1",
+     13.5
+    ],
+    [
+     "muladb",
+     13.42
+    ],
+    [
+     "lookx",
+     13.39
+    ]
+   ],
+   "offered": [
+    "monus",
+    "hop",
+    "mul",
+    "lin1,-1,1"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "secs": 53.06,
+   "by": null,
+   "expansions": 30000000,
+   "steps": 1303589050,
+   "recall": 0.0,
+   "wall": 569.4
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "dyn",
+   "library": 58,
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      274503,
+      44816543
+     ],
+     "tables": [
+      14736,
+      4603284
+     ],
+     "backward": [
+      4006128,
+      0
+     ],
+     "match": [
+      15876551,
+      0
+     ]
+    },
+    "expansions": 20171918,
+    "steps": 49419827,
+    "stored": 47916,
+    "f1": 402,
+    "domain": [
+     -15,
+     56
+    ],
+    "rows": 7368,
+    "rates": {
+     "LOAD": [
+      205,
+      0
+     ],
+     "hop1": [
+      166870,
+      0
+     ],
+     "lin2,-2,2": [
+      166870,
+      0
+     ],
+     "look1": [
+      205,
+      0
+     ],
+     "lin0,2,2": [
+      166870,
+      0
+     ],
+     "lin2,2,2": [
+      166870,
+      0
+     ],
+     "dbl": [
+      205,
+      0
+     ],
+     "lin0,2,1": [
+      166870,
+      0
+     ],
+     "dbl1": [
+      205,
+      0
+     ],
+     "look1d": [
+      205,
+      0
+     ],
+     "lin0,-2,1": [
+      166870,
+      0
+     ],
+     "lin0,2,0": [
+      166870,
+      0
+     ]
+    }
+   },
+   "ranked": [
+    [
+     "monus",
+     12.26
+    ],
+    [
+     "hop",
+     12.26
+    ],
+    [
+     "lookx",
+     11.44
+    ],
+    [
+     "rem",
+     9.91
+    ],
+    [
+     "lin3,1,2",
+     9.91
+    ],
+    [
+     "lin2,1,2",
+     9.91
+    ],
+    [
+     "lin2,1,1",
+     9.91
+    ],
+    [
+     "lin1,-1,1",
+     9.91
+    ]
+   ],
+   "offered": [
+    "monus",
+    "hop",
+    "lookx",
+    "rem"
+   ],
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "secs": 1.04,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "by": "search",
+   "expansions": 23662218,
+   "steps": 106035303,
+   "recall": 1.0,
+   "wall": 462.0
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "summary_of": "docs/mid/tables/sem001/eval-s6-s7-sem009-shuf.json",
+ "sha256": "58a01bbaf6fc55b0447ce5a845ca301dd129440bfefcfd638f1ebe01c67bb518",
+ "content": {
+  "code": {
+   "sem001.py": "55d4a0eb1ce5564d",
+   "sem002.py": "521be5680388e1ca",
+   "sem004.py": "f29f0cc889ed03c3",
+   "sem007.py": "b999ab1b5560b995",
+   "sem008.py": "9e104e09c9d95b3f",
+   "sem009.py": "bbc9defb921fab29"
+  },
+  "train": [
+   "evalS",
+   "evalS2",
+   "evalS3",
+   "evalS4",
+   "evalS5"
+  ],
+  "arm": "shuf+words",
+  "search": {
+   "K": 16,
+   "MARGIN": 3.0,
+   "TOP": 5
+  },
+  "libraries": {
+   "seven": {
+    "acquisition": {},
+    "round 1": {
+     "stories": 800,
+     "verified": 658,
+     "sentences": 3848,
+     "sentence_operation_right": 0.958,
+     "stories_all_operations_right": 572
+    },
+    "round 2": {
+     "stories": 800,
+     "verified": 716,
+     "sentences": 4235,
+     "sentence_operation_right": 0.959,
+     "stories_all_operations_right": 627
+    },
+    "binder": {
+     "own": 945,
+     "transfer": 432,
+     "q_count": 146,
+     "some": 120,
+     "total": 128,
+     "more": 163,
+     "q_total": 150,
+     "fewer": 145,
+     "q_diff": 291,
+     "lose": 546,
+     "gain": 460,
+     "times": 180,
+     "q_max": 129,
+     "leftover": 181
+    },
+    "round 3 (unsaid roles allowed)": {
+     "stories": 800,
+     "verified": 773,
+     "sentences": 4600,
+     "sentence_operation_right": 0.962,
+     "stories_all_operations_right": 679,
+     "sentences_with_an_unsaid_role": 79
+    },
+    "unsaid cost": {
+     "_omitted": "list",
+     "entries": 22
+    }
+   }
+  },
+  "sets": {
+   "evalS6": {
+    "sha256": "996db9fced5785034dbfed29c991caff8e348bbb59c71ae3804a0e538e52c820",
+    "systems": {
+     "seven: own": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: consolidated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: stories-1": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: stories-2": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: +binder": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: +unsaid": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   },
+   "evalS7": {
+    "sha256": "909957cf1007cf0cbb12ddd82a96647a3e23cfc485ca3ae98f500f9ab052ed1f",
+    "systems": {
+     "seven: own": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: consolidated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: stories-1": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: stories-2": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: +binder": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: +unsaid": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   }
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 1105198,
+    "acquired": 287129,
+    "refused": 141
+   },
+   "distinct": {
+    "supplied": 15086,
+    "acquired": 9788,
+    "refused": 22
+   },
+   "share": {
+    "supplied": 0.7937,
+    "acquired": 0.2062,
+    "refused": 0.0001
+   },
+   "acquired_steps_executed": 133223,
+   "acquired_max_steps": 1049,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

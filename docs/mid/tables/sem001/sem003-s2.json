@@ -1,0 +1,1945 @@
+{
+ "set": "evalS2",
+ "letters": "ABCD",
+ "min": 4,
+ "induced": {
+  "A": [
+   {
+    "name": "u1:[\"n\"]",
+    "n": 50,
+    "gold": {
+     "own": 50
+    }
+   },
+   {
+    "name": "u1:[[\"ADD\", \"n\", \"x\"]]",
+    "n": 50,
+    "gold": {
+     "gain": 50
+    }
+   },
+   {
+    "name": "u1:[[\"SUB\", \"x\", \"n\"]]",
+    "n": 50,
+    "gold": {
+     "lose": 50
+    }
+   },
+   {
+    "name": "q1:[\"x\"]",
+    "n": 50,
+    "gold": {
+     "q_count": 50
+    }
+   }
+  ],
+  "B": [
+   {
+    "name": "u2:[\"KEEP\", [\"ADD\", \"n\", \"x\"]]",
+    "n": 50,
+    "gold": {
+     "more": 50
+    }
+   },
+   {
+    "name": "u2:[\"KEEP\", [\"SUB\", \"x\", \"n\"]]",
+    "n": 50,
+    "gold": {
+     "fewer": 50
+    }
+   },
+   {
+    "name": "u2:[[\"ADD\", \"n\", \"x\"], [\"SUB\", \"y\", \"n\"]]",
+    "n": 50,
+    "gold": {
+     "transfer": 50
+    }
+   },
+   {
+    "name": "q2:[[\"SUB\", \"x\", \"y\"]]",
+    "n": 50,
+    "gold": {
+     "q_diff": 50
+    }
+   }
+  ],
+  "C": [
+   {
+    "name": "u1:[\"UNKNOWN\"]",
+    "n": 50,
+    "gold": {
+     "some": 50
+    }
+   },
+   {
+    "name": "u2:[\"KEEP\", [\"SUB\", \"n\", \"x\"]]",
+    "n": 50,
+    "gold": {
+     "total": 50
+    }
+   },
+   {
+    "name": "q2:[[\"ADD\", \"x\", \"y\"]]",
+    "n": 50,
+    "gold": {
+     "q_total": 50
+    }
+   }
+  ],
+  "D": [
+   {
+    "name": "u1:[[\"rem\", \"x\", \"n\"]]",
+    "n": 50,
+    "gold": {
+     "leftover": 50
+    }
+   },
+   {
+    "name": "u2:[\"KEEP\", [\"mul\", \"n\", \"x\"]]",
+    "n": 50,
+    "gold": {
+     "times": 50
+    }
+   },
+   {
+    "name": "q2:[\"x\"]",
+    "n": 50,
+    "gold": {
+     "q_max": 50
+    }
+   },
+   {
+    "name": "q2:[[\"SUB\", \"x\", \"y\"]]",
+    "n": 50,
+    "gold": {
+     "q_gap": 50
+    }
+   }
+  ]
+ },
+ "systems": {
+  "induced inventory": {
+   "answer": 0.856,
+   "states": 0.838,
+   "rows": [
+    {
+     "id": "S2-001",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-002",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-003",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-004",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-005",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-006",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-007",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-008",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-009",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-010",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-011",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-012",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-013",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-014",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-015",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-016",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-017",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-018",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-019",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-020",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-021",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-022",
+     "answer": true,
+     "states": false
+    },
+    {
+     "id": "S2-023",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-024",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-025",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-026",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-027",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-028",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-029",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-030",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-031",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-032",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-033",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-034",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-035",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-036",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-037",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-038",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-039",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-040",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-041",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-042",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-043",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-044",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-045",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-046",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-047",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-048",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-049",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-050",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-051",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-052",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-053",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-054",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-055",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-056",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-057",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-058",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-059",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-060",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-061",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-062",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-063",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-064",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-065",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-066",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-067",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-068",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-069",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-070",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-071",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-072",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-073",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-074",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-075",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-076",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-077",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-078",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-079",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-080",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-081",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-082",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-083",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-084",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-085",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-086",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-087",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-088",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-089",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-090",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-091",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-092",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-093",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-094",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-095",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-096",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-097",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-098",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-099",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-100",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-101",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-102",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-103",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-104",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-105",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-106",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-107",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-108",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-109",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-110",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-111",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-112",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-113",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-114",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-115",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-116",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-117",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-118",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-119",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-120",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-121",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-122",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-123",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-124",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-125",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-126",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-127",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-128",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-129",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-130",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-131",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-132",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-133",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-134",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-135",
+     "answer": true,
+     "states": false
+    },
+    {
+     "id": "S2-136",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-137",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-138",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-139",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-140",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-141",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-142",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-143",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-144",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-145",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-146",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-147",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-148",
+     "answer": true,
+     "states": false
+    },
+    {
+     "id": "S2-149",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-150",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-151",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-152",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-153",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-154",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-155",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-156",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-157",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-158",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-159",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-160",
+     "answer": true,
+     "states": true
+    }
+   ]
+  },
+  "supplied inventory": {
+   "answer": 0.856,
+   "states": 0.838,
+   "rows": [
+    {
+     "id": "S2-001",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-002",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-003",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-004",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-005",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-006",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-007",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-008",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-009",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-010",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-011",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-012",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-013",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-014",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-015",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-016",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-017",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-018",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-019",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-020",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-021",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-022",
+     "answer": true,
+     "states": false
+    },
+    {
+     "id": "S2-023",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-024",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-025",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-026",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-027",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-028",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-029",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-030",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-031",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-032",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-033",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-034",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-035",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-036",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-037",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-038",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-039",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-040",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-041",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-042",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-043",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-044",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-045",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-046",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-047",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-048",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-049",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-050",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-051",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-052",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-053",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-054",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-055",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-056",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-057",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-058",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-059",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-060",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-061",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-062",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-063",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-064",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-065",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-066",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-067",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-068",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-069",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-070",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-071",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-072",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-073",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-074",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-075",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-076",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-077",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-078",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-079",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-080",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-081",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-082",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-083",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-084",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-085",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-086",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-087",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-088",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-089",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-090",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-091",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-092",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-093",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-094",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-095",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-096",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-097",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-098",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-099",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-100",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-101",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-102",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-103",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-104",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-105",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-106",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-107",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-108",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-109",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-110",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-111",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-112",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-113",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-114",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-115",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-116",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-117",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-118",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-119",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-120",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-121",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-122",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-123",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-124",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-125",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-126",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-127",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-128",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-129",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-130",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-131",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-132",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-133",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-134",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-135",
+     "answer": true,
+     "states": false
+    },
+    {
+     "id": "S2-136",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-137",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-138",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-139",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-140",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-141",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-142",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-143",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-144",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-145",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-146",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-147",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-148",
+     "answer": true,
+     "states": false
+    },
+    {
+     "id": "S2-149",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-150",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-151",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-152",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-153",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-154",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-155",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-156",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-157",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-158",
+     "answer": true,
+     "states": true
+    },
+    {
+     "id": "S2-159",
+     "answer": false,
+     "states": false
+    },
+    {
+     "id": "S2-160",
+     "answer": true,
+     "states": true
+    }
+   ]
+  }
+ },
+ "operations": {
+  "A-induced": {
+   "q1:[\"x\"]": {
+    "terms": [
+     "x"
+    ],
+    "pre": [
+     "known"
+    ],
+    "examples": 50
+   },
+   "u1:[\"n\"]": {
+    "terms": [
+     "n"
+    ],
+    "pre": [
+     "unknown"
+    ],
+    "examples": 50
+   },
+   "u1:[[\"ADD\", \"n\", \"x\"]]": {
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known"
+    ],
+    "examples": 50
+   },
+   "u1:[[\"SUB\", \"x\", \"n\"]]": {
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known"
+    ],
+    "examples": 50
+   }
+  },
+  "B-induced": {
+   "q2:[[\"SUB\", \"x\", \"y\"]]": {
+    "terms": [
+     [
+      "absdiff",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "examples": 50
+   },
+   "u2:[\"KEEP\", [\"ADD\", \"n\", \"x\"]]": {
+    "terms": [
+     "KEEP",
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "examples": 50
+   },
+   "u2:[\"KEEP\", [\"SUB\", \"x\", \"n\"]]": {
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "examples": 50
+   },
+   "u2:[[\"ADD\", \"n\", \"x\"], [\"SUB\", \"y\", \"n\"]]": {
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ],
+     [
+      "SUB",
+      "y",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "examples": 50
+   }
+  },
+  "C-induced": {
+   "q2:[[\"ADD\", \"x\", \"y\"]]": {
+    "terms": [
+     [
+      "ADD",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "examples": 50
+   },
+   "u1:[\"UNKNOWN\"]": {
+    "terms": [
+     "UNKNOWN"
+    ],
+    "pre": [
+     "unknown"
+    ],
+    "examples": 50
+   },
+   "u2:[\"KEEP\", [\"SUB\", \"n\", \"x\"]]": {
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "examples": 50
+   }
+  },
+  "D-induced": {
+   "q2:[\"x\"]": {
+    "terms": [
+     [
+      "max2",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "examples": 50
+   },
+   "q2:[[\"SUB\", \"x\", \"y\"]]": {
+    "terms": [
+     [
+      "absdiff",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "examples": 50
+   },
+   "u1:[[\"rem\", \"x\", \"n\"]]": {
+    "terms": [
+     [
+      "rem",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known"
+    ],
+    "examples": 50
+   },
+   "u2:[\"KEEP\", [\"mul\", \"n\", \"x\"]]": {
+    "terms": [
+     "KEEP",
+     [
+      "mul",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "examples": 50
+   }
+  }
+ }
+}

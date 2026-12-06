@@ -1,0 +1,42 @@
+set D: 48 tasks; budget {'expansions': 12000000, 'steps': 10000000000, 'terms': 3000000, 'probe_expansions': 8000000, 'dom_cap': 256, 'depth': 3, 'k': 4, 'secs': 600, 'py_secs': 900}
+
+| arm | 3 (0) | 4 (0) | 5 (0) | **all** | wrong | wrong, extrapolation only | not found |
+|---|---|---|---|---|---|---|---|
+| full | 12 | 5 | 0 | **17** of 48 | 0 | 0 | 31 |
+| pair4 | 7 | 5 | 1 | **13** of 48 | 1 | 0 | 34 |
+| widen | 10 | 7 | 0 | **17** of 48 | 0 | 0 | 31 |
+| dyn | 16 | 15 | 7 | **38** of 48 | 0 | 0 | 10 |
+
+mark primary: dyn 38 against 80% of the oracle's 0 = 0.0: PASS
+mark above full: dyn 38 against 17: PASS
+mark above widen: dyn 38 against 17: PASS
+mark above pair4: dyn 38 against 13: PASS
+dyn exact and oracle not: ['d3a_0', 'd3a_1', 'd3a_2', 'd3a_3', 'd3a_4', 'd3a_5', 'd3a_6', 'd3a_7', 'd3b_0', 'd3b_1', 'd3b_2', 'd3b_3', 'd3b_4', 'd3b_5', 'd3b_6', 'd3b_7', 'd4a_0', 'd4a_1', 'd4a_2', 'd4a_3', 'd4a_4', 'd4a_5', 'd4a_6', 'd4a_7', 'd4b_0', 'd4b_1', 'd4b_2', 'd4b_3', 'd4b_4', 'd4b_5', 'd4b_7', 'd5a_2', 'd5a_4', 'd5a_6', 'd5b_1', 'd5b_2', 'd5b_3', 'd5b_4']; oracle exact and dyn not: []
+
+tasks not exact with no capability: 48; exact among them: none 0, relevant 0, full 17, pair4 13, widen 17, dyn 38
+
+dyn: how {('derivation', 'derived', 'exact'): 36, ('forward', 'forward', 'exact'): 2, (None, 'no derivation', 'not found'): 10}
+
+| arm | exact by terms / graph / forward / derivation / search | recall of the defining capabilities (mean) | median expansions, all runs | median expansions when exact | median steps when exact | guards |
+|---|---|---|---|---|---|---|
+| full | 17 / 0 / 0 / 0 / 0 | nan | 12,000,000 | 927,397 | 16,256,952 | 0 |
+| pair4 | 12 / 1 / 0 / 0 / 0 | nan | 12,000,000 | 432,466 | 4,642,225 | 0 |
+| widen | 15 / 2 / 0 / 0 / 0 | nan | 11,999,998 | 1,917,283 | 103,577,077 | 0 |
+| dyn | 0 / 0 / 2 / 36 / 0 | nan | 255,518 | 189,780 | 20,685,608 | 0 |
+
+wrong programs:
+  pair4 d3a_6: found_but_wrong: interpolation; train [64, 64] interp [31, 32] extrap [29, 32]; by graph; 
+
+not found by dyn:
+  d4b_6: no derivation; cost {'forward': [128664, 20484993], 'tables': [2988, 1551505], 'backward': [762866, 0], 'match': [7118509, 0]}; fallback offered ['arithmetic.multiply', 'logic.majority3', 'logic.if_then_else', 'arithmetic.quotient'] recall None
+  d5a_0: no derivation; cost {'forward': [128060, 20517215], 'tables': [4064, 2622280], 'backward': [1179844, 0], 'match': [6719990, 0]}; fallback offered ['logic.between', 'logic.majority3', 'logic.if_then_else', 'arithmetic.multiply'] recall None
+  d5a_1: no derivation; cost {'forward': [128060, 20104834], 'tables': [1968, 291832], 'backward': [409383, 0], 'match': [7624280, 0]}; fallback offered ['program.josephus', 'arithmetic.less_than', 'logic.if_then_else', 'arithmetic.quotient'] recall None
+  d5a_3: no derivation; cost {'forward': [128664, 21151876], 'tables': [4492, 2618863], 'backward': [906170, 0], 'match': [7055471, 0]}; fallback offered ['logic.majority3', 'logic.if_then_else', 'arithmetic.multiply', 'arithmetic.quotient'] recall None
+  d5a_5: no derivation; cost {'forward': [129268, 20171453], 'tables': [3832, 2414219], 'backward': [656050, 0], 'match': [7280728, 0]}; fallback offered ['logic.majority3', 'logic.if_then_else', 'arithmetic.multiply', 'program.josephus'] recall None
+  d5a_7: no derivation; cost {'forward': [128060, 20332949], 'tables': [3840, 2667323], 'backward': [4391753, 0], 'match': [3521008, 0]}; fallback offered ['arithmetic.multiply', 'logic.majority3', 'logic.if_then_else', 'program.josephus'] recall None
+  d5b_0: no derivation; cost {'forward': [128664, 19997131], 'tables': [3736, 2803034], 'backward': [3161593, 0], 'match': [4711993, 0]}; fallback offered ['arithmetic.abs_diff', 'arithmetic.quotient', 'logic.if_then_else', 'logic.nand'] recall None
+  d5b_5: no derivation; cost {'forward': [127456, 20091250], 'tables': [5040, 6047715], 'backward': [4686, 0], 'match': [0, 0]}; fallback offered ['arithmetic.multiply', 'arithmetic.double', 'arithmetic.successor', 'program.clamp'] recall None
+  d5b_6: no derivation; cost {'forward': [128664, 20004715], 'tables': [2384, 402814], 'backward': [411673, 0], 'match': [7634355, 0]}; fallback offered ['arithmetic.multiply', 'arithmetic.min2', 'arithmetic.remainder', 'arithmetic.triangular'] recall None
+  d5b_7: no derivation; cost {'forward': [128664, 20212774], 'tables': [4599, 5660882], 'backward': [9101, 0], 'match': [0, 0]}; fallback offered ['arithmetic.triangular', 'arithmetic.square', 'arithmetic.less_than', 'program.sign'] recall None
+
+dyn mean cost per run (expansions, steps): {'forward': (123346, 19554974), 'tables': (2314, 1270860), 'backward': (296022, 0), 'match': (1434262, 0)}

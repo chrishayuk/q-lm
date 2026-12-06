@@ -1,0 +1,26 @@
+{
+ "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open": {
+  "id": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa",
+  "story_bits": 4.066131701754424,
+  "recorded": 4.0661,
+  "tokens": 25865
+ },
+ "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3C": {
+  "id": "0975537d3beaa9bf5294722b561915753adac2fbb4e56ebd227470d69d2c5114",
+  "story_bits": 4.031943794374261,
+  "recorded": 4.0319,
+  "tokens": 25865
+ },
+ "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xL": {
+  "id": "1d79f06acbeb0889ccd6d23f39c6aaa60422cda53304d82f385bb15ca2fe098f",
+  "story_bits": 3.890449101865353,
+  "recorded": 3.890449,
+  "tokens": 25865
+ },
+ "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR": {
+  "id": "60cba131d359ebd5da3264bd71f869d4f0410b360058936afd9b93d9904cc2e1",
+  "story_bits": 3.871163690217845,
+  "recorded": 3.871164,
+  "tokens": 25865
+ }
+}

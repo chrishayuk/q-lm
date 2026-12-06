@@ -29,9 +29,25 @@ search over programs ranked by examples reproduced is the precedent.
 
     python3 mid/compute004.py OUT.json [task ...]
 """
-import json, math, random, sys, time
+import json, math, os, random, sys, time
 
 import z3
+
+# QUOT and MOD: Euclidean for every non-zero divisor (x = q*y + r, 0 <= r < |y|), the engine's contract and the standard since
+# 2026-12-06 (docs/mid/mod-quot-2026-12-06.md). C004_DIV=nonneg restores the contract of the recorded runs up to that date
+# (defined only for x >= 0 and y > 0, where the two agree), for reproducing them.
+DIV = os.environ.get("C004_DIV", "euclidean")
+assert DIV in ("euclidean", "nonneg"), DIV
+
+
+def z3_quot_rem(x, y):
+    """(q, r) as signed bit-vector terms; meaningful where the validity constraint of the mode holds."""
+    if DIV == "nonneg":
+        return z3.UDiv(x, y), z3.URem(x, y)
+    t = z3.SRem(x, y)                                # sign of the dividend
+    r = z3.If(t < 0, t + z3.If(y < 0, -y, y), t)
+    return (x - r) / y, r                          # `/` is signed division on bit-vectors; x - r is a multiple of y
+
 
 W = 12                      # bit-vector width; reset per synthesis call from the examples' magnitudes
 BOUND = 1 << (W - 3)        # values must stay within +-BOUND during synthesis (no wrap-around)
@@ -147,9 +163,10 @@ def execute(prog, ex, D, budget, library=(), calls=None, out_reg=0):
         elif op == "SUB": v = x - y
         elif op == "MUL": v = x * y
         elif op in ("QUOT", "MOD"):
-            if x < 0 or y <= 0:
+            if y == 0 or (DIV == "nonneg" and (x < 0 or y < 0)):
                 return None, "div"
-            v = x // y if op == "QUOT" else x % y
+            r_ = x % abs(y)                          # Euclidean: x = q*y + r, 0 <= r < |y|
+            v = (x - r_) // y if op == "QUOT" else r_
         else:  # an acquired library program, executed exactly
             v = call_library(library[int(op[1:])], x, y, calls, int(op[1:]))
             if v is None:
@@ -237,8 +254,8 @@ def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max
                 if name == "ADD": res.append(x + y)
                 elif name == "SUB": res.append(x - y)
                 elif name == "MUL": res.append(x * y)
-                elif name == "QUOT": res.append(z3.UDiv(x, y))
-                elif name == "MOD": res.append(z3.URem(x, y))
+                elif name == "QUOT": res.append(z3_quot_rem(x, y)[0])
+                elif name == "MOD": res.append(z3_quot_rem(x, y)[1])
                 elif name.startswith("L") and name != "LOAD":
                     res.append(F[int(name[1:])](x, y))
                 elif name == "LOAD":
@@ -250,7 +267,7 @@ def synthesise(task, k, examples, timeout_ms, library=(), ops_override=None, max
             # validity of the executed instruction on this example
             for j, name in enumerate(ops):
                 if name in ("QUOT", "MOD"):
-                    s.add(z3.Implies(z3.And(z3.Not(halted), o == j), z3.And(x >= 0, y > 0)))
+                    s.add(z3.Implies(z3.And(z3.Not(halted), o == j), z3.And(x >= 0, y > 0) if DIV == "nonneg" else y != 0))
                 if name == "LOAD":
                     s.add(z3.Implies(z3.And(z3.Not(halted), o == j), z3.And(x >= 0, x < bv(len(mem)))))
             s.add(z3.Implies(z3.Not(halted), z3.And(val < bv(BOUND), val > bv(-BOUND))))

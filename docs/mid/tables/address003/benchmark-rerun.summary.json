@@ -1,0 +1,64 @@
+{
+ "summary_of": "docs/mid/tables/address003/benchmark-rerun.json",
+ "sha256": "bfae85fbeba19347ac065cf665cb8c8399527ef891015e3be73725e16b8d715e",
+ "content": {
+  "experiment": "MID-CURRICULUM-002",
+  "argv": [
+   "experiments/curriculum002/run.py",
+   "midtrain/data/v0.2",
+   "experiments/curriculum001/runs/main.json",
+   "/private/tmp/claude-501/s/052278350454/scratchpad/addr003/repro.json"
+  ],
+  "engine": "qlm-synth-stages-caedca2",
+  "engine_sha256": "c6222ff095c42dcd856dc2583999e49816b83049b250c620365d8a430e21608b",
+  "corpus": {
+   "version": "0.2",
+   "seed": "0",
+   "generator_sha256": "8669e07c825625db644724c47a42e4e61df597427dcdb7f6e67fb1bb9009ae2f"
+  },
+  "library_from": {
+   "file": "main.json",
+   "sha256": "9b743beae843b2679634fb7f29a06e61f1add5a9f2acc3921f70da5b8fd497c3",
+   "operations": {
+    "_omitted": "list",
+    "entries": 33
+   }
+  },
+  "settings": {
+   "const": [
+    0,
+    1
+   ],
+   "scratch": 2,
+   "budget": {
+    "base": 64,
+    "per_size": 16
+   },
+   "call": {
+    "base": 6,
+    "per_unit": 4,
+    "max": 16384
+   },
+   "plan": {
+    "max_nodes": 4,
+    "max_expansions_per_query": 2000000,
+    "max_steps_per_query": 2000000000,
+    "max_rounds": 30,
+    "result_bits": 4096,
+    "work_bits": 8192,
+    "order": "reuse_first",
+    "call_slots": 262144
+   },
+   "secs": 20,
+   "work": 2000000
+  },
+  "rows": {
+   "_omitted": "list",
+   "entries": 348
+  },
+  "skipped": {
+   "_omitted": "list",
+   "entries": 22
+  }
+ }
+}

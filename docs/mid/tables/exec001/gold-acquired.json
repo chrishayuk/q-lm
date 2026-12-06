@@ -1,0 +1,46 @@
+{
+ "dev-authored": {
+  "items": 300,
+  "gold_exact_by_acquired": 300,
+  "bad": [],
+  "calls": {
+   "supplied": 90,
+   "acquired": 360
+  },
+  "max_steps": 54,
+  "steps": 1081
+ },
+ "A": {
+  "items": 250,
+  "gold_exact_by_acquired": 250,
+  "bad": [],
+  "calls": {
+   "supplied": 82,
+   "acquired": 308
+  },
+  "max_steps": 96,
+  "steps": 3298
+ },
+ "B": {
+  "items": 250,
+  "gold_exact_by_acquired": 250,
+  "bad": [],
+  "calls": {
+   "supplied": 92,
+   "acquired": 298
+  },
+  "max_steps": 480,
+  "steps": 5801
+ },
+ "E": {
+  "items": 200,
+  "gold_exact_by_acquired": 200,
+  "bad": [],
+  "calls": {
+   "supplied": 66,
+   "acquired": 254
+  },
+  "max_steps": 540,
+  "steps": 3894
+ }
+}

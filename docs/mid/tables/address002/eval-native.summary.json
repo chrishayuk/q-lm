@@ -1,0 +1,43 @@
+{
+ "summary_of": "docs/mid/tables/address002/eval-native.json",
+ "sha256": "12c016f5acc9391c5ca30610c62b41beb1045ac6b22c82eaad8252e389eb488c",
+ "content": {
+  "native": "/Users/christopherhay/chris-source/esoteric/q-lm-mid/data/mid/bin/qlm-synth-stages-caedca2",
+  "budget": {
+   "expansions": 30000000,
+   "steps": 10000000000,
+   "terms": 3000000,
+   "probe_expansions": 20000000,
+   "dom_cap": 256,
+   "depth": 3,
+   "k": 4
+  },
+  "libraries": [
+   {
+    "seed": 320,
+    "kept": 58,
+    "missing": [
+     "sumpre"
+    ]
+   },
+   {
+    "seed": 321,
+    "kept": 59,
+    "missing": [
+     "sumpre"
+    ]
+   },
+   {
+    "seed": 322,
+    "kept": 59,
+    "missing": [
+     "sumpre"
+    ]
+   }
+  ],
+  "rows": {
+   "_omitted": "list",
+   "entries": 241
+  }
+ }
+}

@@ -1,0 +1,2507 @@
+{
+ "native": "/Users/christopherhay/chris-source/qlm-midq/target-rel/release/qlm-synth",
+ "rows": [
+  {
+   "file": "dev-relevant.json",
+   "task": "maxdiff",
+   "seed": 100,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 90633,
+    "steps": 7072634,
+    "secs": 1.0,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 90633,
+    "steps": 7074026,
+    "secs": 0.051,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 33669120,
+    "kept": 88185
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "maxdiff",
+   "seed": 100,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 7918,
+    "steps": 762713,
+    "secs": 0.1,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 7918,
+    "steps": 764105,
+    "secs": 0.01,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 9093120,
+    "kept": 2105
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "hopdiff",
+   "seed": 100,
+   "arm": "tree",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 159705,
+    "steps": 13796675,
+    "secs": 1.7,
+    "success": true,
+    "used": [
+     "absdiff",
+     "hop"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 159705,
+    "steps": 13798199,
+    "secs": 0.097,
+    "success": true,
+    "used": [
+     "absdiff",
+     "hop"
+    ],
+    "restarts": 0,
+    "rss": 35487744,
+    "kept": 134470
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "hopdiff",
+   "seed": 100,
+   "arm": "dedup",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 26997,
+    "steps": 2111736,
+    "secs": 0.3,
+    "success": true,
+    "used": [
+     "absdiff",
+     "hop"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 26997,
+    "steps": 2113260,
+    "secs": 0.024,
+    "success": true,
+    "used": [
+     "absdiff",
+     "hop"
+    ],
+    "restarts": 0,
+    "rss": 11993088,
+    "kept": 7040
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "prodrem",
+   "seed": 100,
+   "arm": "tree",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 101951,
+    "steps": 9365196,
+    "secs": 1.2,
+    "success": true,
+    "used": [
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 101951,
+    "steps": 9365439,
+    "secs": 0.056,
+    "success": true,
+    "used": [
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 32833536,
+    "kept": 99303
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "prodrem",
+   "seed": 100,
+   "arm": "dedup",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 15378,
+    "steps": 1631576,
+    "secs": 0.2,
+    "success": true,
+    "used": [
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 15378,
+    "steps": 1632149,
+    "secs": 0.015,
+    "success": true,
+    "used": [
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 11173888,
+    "kept": 4281
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "sqdiff",
+   "seed": 100,
+   "arm": "tree",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 189110,
+    "steps": 21185191,
+    "secs": 2.4,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 189110,
+    "steps": 21186587,
+    "secs": 0.153,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 36716544,
+    "kept": 186047
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "sqdiff",
+   "seed": 100,
+   "arm": "dedup",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 23471,
+    "steps": 2933209,
+    "secs": 0.3,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 23471,
+    "steps": 2934605,
+    "secs": 0.024,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 12042240,
+    "kept": 6783
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "maxhops",
+   "seed": 100,
+   "arm": "tree",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 158661,
+    "steps": 13599811,
+    "secs": 1.7,
+    "success": true,
+    "used": [
+     "hop",
+     "max2"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 158661,
+    "steps": 13601287,
+    "secs": 0.093,
+    "success": true,
+    "used": [
+     "hop",
+     "max2"
+    ],
+    "restarts": 0,
+    "rss": 35520512,
+    "kept": 132314
+   }
+  },
+  {
+   "file": "dev-relevant.json",
+   "task": "maxhops",
+   "seed": 100,
+   "arm": "dedup",
+   "caps": 2,
+   "py": {
+    "status": "found",
+    "choices": 27141,
+    "steps": 2131512,
+    "secs": 0.3,
+    "success": true,
+    "used": [
+     "hop",
+     "max2"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 27141,
+    "steps": 2132988,
+    "secs": 0.025,
+    "success": true,
+    "used": [
+     "hop",
+     "max2"
+    ],
+    "restarts": 0,
+    "rss": 12550144,
+    "kept": 7256
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3a",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 1,
+   "py": {
+    "status": "found",
+    "choices": 4340,
+    "steps": 26010,
+    "secs": 0.0,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": 1
+   },
+   "rs": {
+    "status": "found",
+    "choices": 4289,
+    "steps": 26141,
+    "secs": 0.002,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": 1,
+    "rss": 7733248,
+    "kept": 852
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3a",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 1,
+   "py": {
+    "status": "found",
+    "choices": 4340,
+    "steps": 26010,
+    "secs": 0.0,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": 1
+   },
+   "rs": {
+    "status": "found",
+    "choices": 4289,
+    "steps": 26141,
+    "secs": 0.002,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": 1,
+    "rss": 7716864,
+    "kept": 852
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3a",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 1,
+   "py": {
+    "status": "found",
+    "choices": 2954,
+    "steps": 123203,
+    "secs": 0.0,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 2954,
+    "steps": 123734,
+    "secs": 0.003,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 7831552,
+    "kept": 754
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3a",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 1,
+   "py": {
+    "status": "found",
+    "choices": 12786,
+    "steps": 522258,
+    "secs": 0.1,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 12786,
+    "steps": 522601,
+    "secs": 0.006,
+    "success": true,
+    "used": [
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 13303808,
+    "kept": 12352
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3b",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 60998,
+    "steps": 947786,
+    "secs": 0.1,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1
+   },
+   "rs": {
+    "status": "found",
+    "choices": 60954,
+    "steps": 948617,
+    "secs": 0.014,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1,
+    "rss": 10616832,
+    "kept": 9219
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3b",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 60998,
+    "steps": 947786,
+    "secs": 0.1,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1
+   },
+   "rs": {
+    "status": "found",
+    "choices": 60954,
+    "steps": 948617,
+    "secs": 0.014,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1,
+    "rss": 10584064,
+    "kept": 9219
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3b",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 38987,
+    "steps": 5189842,
+    "secs": 0.6,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 38987,
+    "steps": 5191098,
+    "secs": 0.04,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 14729216,
+    "kept": 14853
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3b",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 208937,
+    "steps": 24558916,
+    "secs": 3.0,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 208937,
+    "steps": 24560172,
+    "secs": 0.124,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 37814272,
+    "kept": 205374
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3c",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 18538,
+    "steps": 166894,
+    "secs": 0.0,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "found",
+    "choices": 18498,
+    "steps": 167072,
+    "secs": 0.004,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 8421376,
+    "kept": 4370
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3c",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 18538,
+    "steps": 166894,
+    "secs": 0.0,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "found",
+    "choices": 18498,
+    "steps": 167072,
+    "secs": 0.004,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 8437760,
+    "kept": 4370
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3c",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 19820,
+    "steps": 1759038,
+    "secs": 0.3,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 19820,
+    "steps": 1760306,
+    "secs": 0.017,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 11714560,
+    "kept": 6028
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d3c",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 150769,
+    "steps": 12009701,
+    "secs": 1.9,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 150769,
+    "steps": 12010969,
+    "secs": 0.082,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 35946496,
+    "kept": 147205
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4a",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 830011,
+    "steps": 28904410,
+    "secs": 3.0,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "found",
+    "choices": 829915,
+    "steps": 28793736,
+    "secs": 0.205,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 5,
+    "rss": 32505856,
+    "kept": 88973
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4a",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 830011,
+    "steps": 28904410,
+    "secs": 3.1,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "found",
+    "choices": 829915,
+    "steps": 28793736,
+    "secs": 0.207,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 5,
+    "rss": 36814848,
+    "kept": 88973
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4a",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 410230,
+    "steps": 68536776,
+    "secs": 5.4,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 410230,
+    "steps": 68472491,
+    "secs": 0.472,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 38322176,
+    "kept": 97555
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4a",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3030545,
+    "steps": 132221331,
+    "secs": 37.9,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3030545,
+    "steps": 132193085,
+    "secs": 1.973,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 428736512,
+    "kept": 3000000
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4b",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1761142,
+    "steps": 19858700,
+    "secs": 5.3,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1761075,
+    "steps": 19862384,
+    "secs": 0.672,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 5,
+    "rss": 61308928,
+    "kept": 196482
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4b",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1761142,
+    "steps": 19858700,
+    "secs": 5.4,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1761075,
+    "steps": 19862384,
+    "secs": 0.736,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 5,
+    "rss": 62783488,
+    "kept": 196482
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4b",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 520466,
+    "steps": 31631813,
+    "secs": 6.1,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 520466,
+    "steps": 31633897,
+    "secs": 0.746,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 63242240,
+    "kept": 175703
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4b",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3039452,
+    "steps": 152981468,
+    "secs": 34.2,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3039452,
+    "steps": 152981468,
+    "secs": 3.304,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 487358464,
+    "kept": 3000000
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4c",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 209001,
+    "steps": 1941358,
+    "secs": 0.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "found",
+    "choices": 208956,
+    "steps": 1942624,
+    "secs": 0.04,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2,
+    "rss": 19873792,
+    "kept": 42429
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4c",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 209001,
+    "steps": 1941358,
+    "secs": 0.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "found",
+    "choices": 208956,
+    "steps": 1942624,
+    "secs": 0.039,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2,
+    "rss": 17285120,
+    "kept": 42429
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4c",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 148352,
+    "steps": 9675984,
+    "secs": 1.8,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 148352,
+    "steps": 9677166,
+    "secs": 0.16,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 36257792,
+    "kept": 71903
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4c",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1620592,
+    "steps": 82216571,
+    "secs": 18.0,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1620592,
+    "steps": 82217753,
+    "secs": 1.804,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 289964032,
+    "kept": 1617198
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4d",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 168575,
+    "steps": 3680187,
+    "secs": 0.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 4
+   },
+   "rs": {
+    "status": "found",
+    "choices": 168509,
+    "steps": 3664030,
+    "secs": 0.043,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 4,
+    "rss": 12517376,
+    "kept": 18858
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4d",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 168575,
+    "steps": 3680187,
+    "secs": 0.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 4
+   },
+   "rs": {
+    "status": "found",
+    "choices": 168509,
+    "steps": 3664030,
+    "secs": 0.042,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 4,
+    "rss": 13926400,
+    "kept": 18858
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4d",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 64224,
+    "steps": 7579208,
+    "secs": 0.8,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 64224,
+    "steps": 7572620,
+    "secs": 0.062,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 18841600,
+    "kept": 25529
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d4d",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 476620,
+    "steps": 44023319,
+    "secs": 5.7,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 476620,
+    "steps": 43981554,
+    "secs": 0.544,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 125485056,
+    "kept": 430055
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5a",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1762862,
+    "steps": 37148837,
+    "secs": 4.1,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 3
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1762785,
+    "steps": 37063261,
+    "secs": 0.442,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 3,
+    "rss": 30457856,
+    "kept": 104194
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5a",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1762862,
+    "steps": 37148837,
+    "secs": 3.9,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 3
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1762785,
+    "steps": 37063261,
+    "secs": 0.517,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 3,
+    "rss": 25526272,
+    "kept": 104194
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5a",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1670429,
+    "steps": 149962186,
+    "secs": 10.2,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1670429,
+    "steps": 149870567,
+    "secs": 1.264,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 69287936,
+    "kept": 149338
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5a",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3043407,
+    "steps": 154308166,
+    "secs": 33.9,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3043407,
+    "steps": 154268407,
+    "secs": 1.465,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 783695872,
+    "kept": 3000000
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5b",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 4,
+   "py": {
+    "status": "found",
+    "choices": 18587911,
+    "steps": 89026277,
+    "secs": 18.0,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "found",
+    "choices": 18587864,
+    "steps": 89028655,
+    "secs": 1.122,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2,
+    "rss": 42926080,
+    "kept": 226594
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5b",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: choices",
+    "choices": 10000001,
+    "steps": 68115152,
+    "secs": 11.7,
+    "success": null,
+    "used": [],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "out_of_budget: expansions",
+    "choices": 10000000,
+    "steps": 68117195,
+    "secs": 1.526,
+    "success": null,
+    "used": [],
+    "restarts": 2,
+    "rss": 44744704,
+    "kept": 226593
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5b",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 4,
+   "py": {
+    "status": "found",
+    "choices": 25268825,
+    "steps": 381193307,
+    "secs": 46.6,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 25268825,
+    "steps": 381195437,
+    "secs": 10.616,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 251789312,
+    "kept": 635006
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5b",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3005333,
+    "steps": 160325686,
+    "secs": 37.4,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3005333,
+    "steps": 160325686,
+    "secs": 5.545,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 522305536,
+    "kept": 3000000
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5c",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: choices",
+    "choices": 30000001,
+    "steps": 164856954,
+    "secs": 32.4,
+    "success": null,
+    "used": [],
+    "restarts": 3
+   },
+   "rs": {
+    "status": "out_of_budget: expansions",
+    "choices": 30000000,
+    "steps": 164859338,
+    "secs": 7.81,
+    "success": null,
+    "used": [],
+    "restarts": 3,
+    "rss": 131809280,
+    "kept": 675617
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5c",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: choices",
+    "choices": 10000001,
+    "steps": 64250073,
+    "secs": 12.2,
+    "success": null,
+    "used": [],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "out_of_budget: expansions",
+    "choices": 10000000,
+    "steps": 64251130,
+    "secs": 2.397,
+    "success": null,
+    "used": [],
+    "restarts": 2,
+    "rss": 80003072,
+    "kept": 490804
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5c",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: choices",
+    "choices": 30000001,
+    "steps": 465445041,
+    "secs": 65.0,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: expansions",
+    "choices": 30000000,
+    "steps": 465445041,
+    "secs": 7.69,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 444432384,
+    "kept": 1113216
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5c",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3059143,
+    "steps": 175848144,
+    "secs": 37.1,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3059143,
+    "steps": 175848144,
+    "secs": 4.52,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 569835520,
+    "kept": 3000000
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5d",
+   "seed": 300,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1210765,
+    "steps": 16739464,
+    "secs": 2.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1210717,
+    "steps": 16740576,
+    "secs": 0.555,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1,
+    "rss": 32817152,
+    "kept": 121084
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5d",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1210765,
+    "steps": 16739464,
+    "secs": 2.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1210717,
+    "steps": 16740576,
+    "secs": 0.519,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 1,
+    "rss": 32768000,
+    "kept": 121084
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5d",
+   "seed": 300,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1433609,
+    "steps": 132739340,
+    "secs": 15.3,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1433609,
+    "steps": 132740914,
+    "secs": 3.702,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 173916160,
+    "kept": 438466
+   }
+  },
+  {
+   "file": "dev-deep.json",
+   "task": "d5d",
+   "seed": 300,
+   "arm": "tree",
+   "caps": 3,
+   "py": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3003241,
+    "steps": 135084785,
+    "secs": 31.7,
+    "success": null,
+    "used": [],
+    "restarts": null
+   },
+   "rs": {
+    "status": "out_of_budget: terms kept",
+    "choices": 3003241,
+    "steps": 135084785,
+    "secs": 4.584,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 459685888,
+    "kept": 3000000
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4a",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 792735,
+    "steps": 19059223,
+    "secs": 2.3,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "found",
+    "choices": 792664,
+    "steps": 18945190,
+    "secs": 0.275,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 5,
+    "rss": 25706496,
+    "kept": 68421
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4a",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 397396,
+    "steps": 45189248,
+    "secs": 4.0,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 397396,
+    "steps": 45126992,
+    "secs": 0.465,
+    "success": true,
+    "used": [
+     "mul",
+     "rem",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 36257792,
+    "kept": 83639
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4b",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 2518248,
+    "steps": 25246863,
+    "secs": 6.5,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "found",
+    "choices": 2518180,
+    "steps": 25251035,
+    "secs": 1.827,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 5,
+    "rss": 73547776,
+    "kept": 210704
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4b",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 493805,
+    "steps": 26902022,
+    "secs": 5.3,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 493805,
+    "steps": 26903962,
+    "secs": 0.64,
+    "success": true,
+    "used": [
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 54099968,
+    "kept": 162019
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4c",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 71515,
+    "steps": 543856,
+    "secs": 0.1,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "found",
+    "choices": 71475,
+    "steps": 544073,
+    "secs": 0.013,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 10829824,
+    "kept": 18781
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4c",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 82424,
+    "steps": 5671859,
+    "secs": 0.9,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 82424,
+    "steps": 5673147,
+    "secs": 0.068,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 22331392,
+    "kept": 31285
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4d",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 110513,
+    "steps": 1887643,
+    "secs": 0.3,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "found",
+    "choices": 110467,
+    "steps": 1879781,
+    "secs": 0.031,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 2,
+    "rss": 10846208,
+    "kept": 11022
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d4d",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 41955,
+    "steps": 4965994,
+    "secs": 0.5,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 41955,
+    "steps": 4962111,
+    "secs": 0.048,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 13893632,
+    "kept": 12305
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5a",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 2561337,
+    "steps": 49406886,
+    "secs": 4.6,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 4
+   },
+   "rs": {
+    "status": "found",
+    "choices": 2561246,
+    "steps": 49261111,
+    "secs": 1.253,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 4,
+    "rss": 30818304,
+    "kept": 97310
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5a",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 1521708,
+    "steps": 131088334,
+    "secs": 8.5,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 1521708,
+    "steps": 131007641,
+    "secs": 2.21,
+    "success": true,
+    "used": [
+     "max2",
+     "mul",
+     "rem"
+    ],
+    "restarts": 0,
+    "rss": 60506112,
+    "kept": 131171
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5b",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 4,
+   "py": {
+    "status": "found",
+    "choices": 7868572,
+    "steps": 51741911,
+    "secs": 7.6,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "found",
+    "choices": 7868525,
+    "steps": 51743399,
+    "secs": 1.748,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 2,
+    "rss": 35815424,
+    "kept": 134379
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5b",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 4,
+   "py": {
+    "status": "found",
+    "choices": 9334090,
+    "steps": 174656801,
+    "secs": 16.7,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 9334090,
+    "steps": 174658767,
+    "secs": 4.34,
+    "success": true,
+    "used": [
+     "absdiff",
+     "max2",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 91144192,
+    "kept": 212076
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5c",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 4,
+   "py": {
+    "status": "out_of_budget: choices",
+    "choices": 30000001,
+    "steps": 156462001,
+    "secs": 31.0,
+    "success": null,
+    "used": [],
+    "restarts": 5
+   },
+   "rs": {
+    "status": "out_of_budget: expansions",
+    "choices": 30000000,
+    "steps": 156466273,
+    "secs": 5.548,
+    "success": null,
+    "used": [],
+    "restarts": 5,
+    "rss": 103677952,
+    "kept": 405153
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5c",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 4,
+   "py": {
+    "status": "found",
+    "choices": 22777445,
+    "steps": 295776853,
+    "secs": 39.1,
+    "success": true,
+    "used": [
+     "absdiff",
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 22777445,
+    "steps": 295778933,
+    "secs": 8.026,
+    "success": true,
+    "used": [
+     "absdiff",
+     "hop",
+     "max2",
+     "mul"
+    ],
+    "restarts": 0,
+    "rss": 220577792,
+    "kept": 523857
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5d",
+   "seed": 301,
+   "arm": "growing",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 436924,
+    "steps": 6309990,
+    "secs": 0.8,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "found",
+    "choices": 436884,
+    "steps": 6310262,
+    "secs": 0.076,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 15155200,
+    "kept": 54394
+   }
+  },
+  {
+   "file": "dev-deep-seed301.json",
+   "task": "d5d",
+   "seed": 301,
+   "arm": "dedup",
+   "caps": 3,
+   "py": {
+    "status": "found",
+    "choices": 578955,
+    "steps": 63046174,
+    "secs": 6.1,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": null
+   },
+   "rs": {
+    "status": "found",
+    "choices": 578955,
+    "steps": 63047891,
+    "secs": 0.895,
+    "success": true,
+    "used": [
+     "absdiff",
+     "mul",
+     "tri"
+    ],
+    "restarts": 0,
+    "rss": 58327040,
+    "kept": 115228
+   }
+  },
+  {
+   "file": "dev-deep-loops.json",
+   "task": "hfact",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 1,
+   "py": {
+    "status": "exhausted",
+    "choices": 56788,
+    "steps": 219919,
+    "secs": 0.1,
+    "success": null,
+    "used": [],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "exhausted",
+    "choices": 56788,
+    "steps": 219919,
+    "secs": 0.004,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 7389184,
+    "kept": 1576
+   }
+  },
+  {
+   "file": "dev-deep-loops.json",
+   "task": "hpow",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 1,
+   "py": {
+    "status": "exhausted",
+    "choices": 262745,
+    "steps": 995261,
+    "secs": 0.2,
+    "success": null,
+    "used": [],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "exhausted",
+    "choices": 262745,
+    "steps": 995261,
+    "secs": 0.012,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 8044544,
+    "kept": 5150
+   }
+  },
+  {
+   "file": "dev-deep-loops.json",
+   "task": "hgcd",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 1,
+   "py": {
+    "status": "exhausted",
+    "choices": 643595,
+    "steps": 4909778,
+    "secs": 1.1,
+    "success": null,
+    "used": [],
+    "restarts": 8
+   },
+   "rs": {
+    "status": "exhausted",
+    "choices": 643518,
+    "steps": 4831170,
+    "secs": 0.074,
+    "success": null,
+    "used": [],
+    "restarts": 8,
+    "rss": 10420224,
+    "kept": 6756
+   }
+  },
+  {
+   "file": "dev-deep-loops.json",
+   "task": "hcond",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 2,
+   "py": {
+    "status": "exhausted",
+    "choices": 8979150,
+    "steps": 79875589,
+    "secs": 10.1,
+    "success": null,
+    "used": [],
+    "restarts": 4
+   },
+   "rs": {
+    "status": "exhausted",
+    "choices": 8979120,
+    "steps": 79877003,
+    "secs": 1.667,
+    "success": null,
+    "used": [],
+    "restarts": 4,
+    "rss": 38551552,
+    "kept": 63278
+   }
+  },
+  {
+   "file": "dev-deep-loops.json",
+   "task": "hsumtri",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 1,
+   "py": {
+    "status": "exhausted",
+    "choices": 34336,
+    "steps": 146278,
+    "secs": 0.0,
+    "success": null,
+    "used": [],
+    "restarts": 0
+   },
+   "rs": {
+    "status": "exhausted",
+    "choices": 34336,
+    "steps": 146276,
+    "secs": 0.003,
+    "success": null,
+    "used": [],
+    "restarts": 0,
+    "rss": 7323648,
+    "kept": 1256
+   }
+  },
+  {
+   "file": "dev-deep-loops.json",
+   "task": "hhopif",
+   "seed": 300,
+   "arm": "growing@third",
+   "caps": 1,
+   "py": {
+    "status": "exhausted",
+    "choices": 6276997,
+    "steps": 22581359,
+    "secs": 5.3,
+    "success": null,
+    "used": [],
+    "restarts": 2
+   },
+   "rs": {
+    "status": "exhausted",
+    "choices": 6276990,
+    "steps": 22583045,
+    "secs": 0.848,
+    "success": null,
+    "used": [],
+    "restarts": 2,
+    "rss": 20480000,
+    "kept": 41702
+   }
+  }
+ ]
+}

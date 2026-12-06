@@ -1,0 +1,11 @@
+{
+ "summary_of": "docs/mid/tables/sem001/dev.json",
+ "sha256": "cf75603c1d1af7a958a758c27aa13a5fd1628e2af1d26eaa7cec8abc56c8203a",
+ "content": {
+  "base": "ckpt/ctx100k-H1@3+K4@3",
+  "rows": {
+   "_omitted": "list",
+   "entries": 120
+  }
+ }
+}

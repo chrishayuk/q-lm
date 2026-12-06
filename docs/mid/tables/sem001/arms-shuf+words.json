@@ -1,0 +1,292 @@
+[
+ {
+  "arm": "shuf+words",
+  "n": 5,
+  "seed": 0,
+  "evalS greedy": {
+   "answer": 0.594,
+   "trace": 0.394,
+   "pron": 0.411,
+   "nopron": 0.829
+  },
+  "evalS beam": {
+   "answer": 0.594,
+   "trace": 0.394,
+   "pron": 0.411,
+   "nopron": 0.829
+  },
+  "evalS2 greedy": {
+   "answer": 0.294,
+   "trace": 0.169,
+   "pron": 0.296,
+   "nopron": 0.288
+  },
+  "evalS2 beam": {
+   "answer": 0.306,
+   "trace": 0.181,
+   "pron": 0.306,
+   "nopron": 0.308
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 5,
+  "seed": 1,
+  "evalS greedy": {
+   "answer": 0.662,
+   "trace": 0.625,
+   "pron": 0.522,
+   "nopron": 0.843
+  },
+  "evalS beam": {
+   "answer": 0.662,
+   "trace": 0.625,
+   "pron": 0.522,
+   "nopron": 0.843
+  },
+  "evalS2 greedy": {
+   "answer": 0.331,
+   "trace": 0.3,
+   "pron": 0.343,
+   "nopron": 0.308
+  },
+  "evalS2 beam": {
+   "answer": 0.4,
+   "trace": 0.356,
+   "pron": 0.37,
+   "nopron": 0.462
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 5,
+  "seed": 2,
+  "evalS greedy": {
+   "answer": 0.637,
+   "trace": 0.512,
+   "pron": 0.556,
+   "nopron": 0.743
+  },
+  "evalS beam": {
+   "answer": 0.65,
+   "trace": 0.519,
+   "pron": 0.567,
+   "nopron": 0.757
+  },
+  "evalS2 greedy": {
+   "answer": 0.194,
+   "trace": 0.131,
+   "pron": 0.194,
+   "nopron": 0.192
+  },
+  "evalS2 beam": {
+   "answer": 0.212,
+   "trace": 0.144,
+   "pron": 0.194,
+   "nopron": 0.25
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 10,
+  "seed": 0,
+  "evalS greedy": {
+   "answer": 0.787,
+   "trace": 0.738,
+   "pron": 0.7,
+   "nopron": 0.9
+  },
+  "evalS beam": {
+   "answer": 0.787,
+   "trace": 0.738,
+   "pron": 0.7,
+   "nopron": 0.9
+  },
+  "evalS2 greedy": {
+   "answer": 0.756,
+   "trace": 0.7,
+   "pron": 0.741,
+   "nopron": 0.788
+  },
+  "evalS2 beam": {
+   "answer": 0.762,
+   "trace": 0.7,
+   "pron": 0.741,
+   "nopron": 0.808
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 10,
+  "seed": 1,
+  "evalS greedy": {
+   "answer": 0.7,
+   "trace": 0.637,
+   "pron": 0.544,
+   "nopron": 0.9
+  },
+  "evalS beam": {
+   "answer": 0.7,
+   "trace": 0.637,
+   "pron": 0.544,
+   "nopron": 0.9
+  },
+  "evalS2 greedy": {
+   "answer": 0.475,
+   "trace": 0.419,
+   "pron": 0.463,
+   "nopron": 0.5
+  },
+  "evalS2 beam": {
+   "answer": 0.475,
+   "trace": 0.419,
+   "pron": 0.463,
+   "nopron": 0.5
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 10,
+  "seed": 2,
+  "evalS greedy": {
+   "answer": 0.662,
+   "trace": 0.625,
+   "pron": 0.567,
+   "nopron": 0.786
+  },
+  "evalS beam": {
+   "answer": 0.681,
+   "trace": 0.631,
+   "pron": 0.589,
+   "nopron": 0.8
+  },
+  "evalS2 greedy": {
+   "answer": 0.456,
+   "trace": 0.319,
+   "pron": 0.444,
+   "nopron": 0.481
+  },
+  "evalS2 beam": {
+   "answer": 0.456,
+   "trace": 0.325,
+   "pron": 0.444,
+   "nopron": 0.481
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 20,
+  "seed": 0,
+  "evalS greedy": {
+   "answer": 0.844,
+   "trace": 0.806,
+   "pron": 0.756,
+   "nopron": 0.957
+  },
+  "evalS beam": {
+   "answer": 0.85,
+   "trace": 0.806,
+   "pron": 0.767,
+   "nopron": 0.957
+  },
+  "evalS2 greedy": {
+   "answer": 0.769,
+   "trace": 0.738,
+   "pron": 0.704,
+   "nopron": 0.904
+  },
+  "evalS2 beam": {
+   "answer": 0.794,
+   "trace": 0.762,
+   "pron": 0.741,
+   "nopron": 0.904
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 20,
+  "seed": 1,
+  "evalS greedy": {
+   "answer": 0.844,
+   "trace": 0.794,
+   "pron": 0.744,
+   "nopron": 0.971
+  },
+  "evalS beam": {
+   "answer": 0.85,
+   "trace": 0.794,
+   "pron": 0.756,
+   "nopron": 0.971
+  },
+  "evalS2 greedy": {
+   "answer": 0.744,
+   "trace": 0.706,
+   "pron": 0.676,
+   "nopron": 0.885
+  },
+  "evalS2 beam": {
+   "answer": 0.75,
+   "trace": 0.713,
+   "pron": 0.685,
+   "nopron": 0.885
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 20,
+  "seed": 2,
+  "evalS greedy": {
+   "answer": 0.819,
+   "trace": 0.769,
+   "pron": 0.733,
+   "nopron": 0.929
+  },
+  "evalS beam": {
+   "answer": 0.825,
+   "trace": 0.769,
+   "pron": 0.744,
+   "nopron": 0.929
+  },
+  "evalS2 greedy": {
+   "answer": 0.738,
+   "trace": 0.706,
+   "pron": 0.694,
+   "nopron": 0.827
+  },
+  "evalS2 beam": {
+   "answer": 0.775,
+   "trace": 0.744,
+   "pron": 0.741,
+   "nopron": 0.846
+  }
+ },
+ {
+  "arm": "shuf+words",
+  "n": 50,
+  "seed": 0,
+  "evalS greedy": {
+   "answer": 0.863,
+   "trace": 0.838,
+   "pron": 0.778,
+   "nopron": 0.971
+  },
+  "evalS beam": {
+   "answer": 0.869,
+   "trace": 0.838,
+   "pron": 0.789,
+   "nopron": 0.971
+  },
+  "evalS2 greedy": {
+   "answer": 0.844,
+   "trace": 0.831,
+   "pron": 0.796,
+   "nopron": 0.942
+  },
+  "evalS2 beam": {
+   "answer": 0.881,
+   "trace": 0.869,
+   "pron": 0.833,
+   "nopron": 0.981
+  }
+ }
+]

@@ -1,0 +1,175 @@
+{
+ "argv": [
+  [
+   "mid/ground004.py",
+   "eval",
+   "/private/tmp/claude-501/s/052278350454/scratchpad/g4r/f-chosen.json",
+   "data/mid/dev-authored,data/mid/authored/a,data/mid/authored/b,data/mid/authored/e",
+   "data/mid/authored/f"
+  ]
+ ],
+ "lam": 0.1,
+ "engine": {
+  "dir": "/private/tmp/claude-501/s/052278350454/scratchpad/g4r/eng",
+  "sha256": "565614e2d43c8200eb576d8daa2c760d075734c2821c3e51085d25b7b44b91fa",
+  "revision": "2d1cbb2970487448a2c72d3af9fdcfe597b41dbb-dirty"
+ },
+ "execution": "native (ground003.calc); acquired programs checked on a grid to 60",
+ "code": [
+  {
+   "ground004.py": "56fb4bb9fd93fca11acb0847f2cba86350c52eb9593f5e3eb46bcd9a961969e7",
+   "ground003.py": "1a3cbb6f52d2c4acf20d0ad09934f5d53b08d68eb34399460d6a1ee6ed49cc38",
+   "ground002.py": "a8a4162ff26ba7fba720c971ed885c8452bb7041ac7098328c7ec309175a2bcb",
+   "ground001.py": "b52e8970a583ce45aaba548ab942671ad61f08f3f545778cb87910d50b327ca4"
+  }
+ ],
+ "data": {
+  "data/mid/dev-authored": "10a1fd0ed7b8a54dca667cb6d2e1f4241453e584219155b66624519819df76b0",
+  "data/mid/authored/a": "bcccbc9b828c012340e1ba776ca8737b42197b9c2c9405c6356b64b62782abf7",
+  "data/mid/authored/b": "996f360995b662bdd2e01595fd9bb65f4110ebb952dac852d0ae0def8ab2ff83",
+  "data/mid/authored/e": "b723ccb57ad020261da36da6443970555a592b2d1976079730ee5d6ade0bfddb",
+  "data/mid/authored/f": "86a89ec516554078668020ef2dca5d0fa0ed1085e32e7295de1507d00e161b52"
+ },
+ "checkpoints": {
+  "h2xl": {
+   "path": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xL",
+   "id": "1d79f06acbeb0889ccd6d23f39c6aaa60422cda53304d82f385bb15ca2fe098f",
+   "shuffle": null,
+   "embeddings_only": false
+  }
+ },
+ "chance": {
+  "data/mid/dev-authored": {
+   "single": 0.1412,
+   "double": 0.0458
+  },
+  "data/mid/authored/a": {
+   "single": 0.1439,
+   "double": 0.0314
+  },
+  "data/mid/authored/b": {
+   "single": 0.1118,
+   "double": 0.0264
+  },
+  "data/mid/authored/e": {
+   "single": 0.1343,
+   "double": 0.0299
+  },
+  "data/mid/authored/f": {
+   "single": 0.1155,
+   "double": 0.0328
+  }
+ },
+ "rows": [
+  {
+   "rep": "h2xl+words",
+   "kind": "direct",
+   "lam_b": 0.1,
+   "seed": 1,
+   "held": "data/mid/authored/f",
+   "train": 1000,
+   "params": 96927,
+   "n": 200,
+   "single": 0.6,
+   "double": 0.583,
+   "expr_single": 0.537,
+   "expr_double": 0.508,
+   "struct": 0.78,
+   "op1": 0.78,
+   "op2_double": 0.658,
+   "quantities": 0.69,
+   "bind_given_ops": 0.875,
+   "sentence": null,
+   "feat_secs": 26.9,
+   "fit_secs": 47.2
+  },
+  {
+   "rep": "h2xl+words",
+   "kind": "direct",
+   "lam_b": 0.1,
+   "seed": 2,
+   "held": "data/mid/authored/f",
+   "train": 1000,
+   "params": 96927,
+   "n": 200,
+   "single": 0.6,
+   "double": 0.583,
+   "expr_single": 0.537,
+   "expr_double": 0.508,
+   "struct": 0.78,
+   "op1": 0.78,
+   "op2_double": 0.658,
+   "quantities": 0.69,
+   "bind_given_ops": 0.875,
+   "sentence": null,
+   "feat_secs": 1.0,
+   "fit_secs": 47.0
+  },
+  {
+   "rep": "h2xl+words",
+   "kind": "direct",
+   "lam_b": 0.1,
+   "seed": 3,
+   "held": "data/mid/authored/f",
+   "train": 1000,
+   "params": 96927,
+   "n": 200,
+   "single": 0.6,
+   "double": 0.583,
+   "expr_single": 0.537,
+   "expr_double": 0.508,
+   "struct": 0.78,
+   "op1": 0.78,
+   "op2_double": 0.658,
+   "quantities": 0.69,
+   "bind_given_ops": 0.875,
+   "sentence": null,
+   "feat_secs": 1.8,
+   "fit_secs": 39.8
+  },
+  {
+   "rep": "h2xl+words",
+   "kind": "direct",
+   "lam_b": 0.1,
+   "seed": 4,
+   "held": "data/mid/authored/f",
+   "train": 1000,
+   "params": 96927,
+   "n": 200,
+   "single": 0.6,
+   "double": 0.583,
+   "expr_single": 0.537,
+   "expr_double": 0.508,
+   "struct": 0.78,
+   "op1": 0.78,
+   "op2_double": 0.658,
+   "quantities": 0.69,
+   "bind_given_ops": 0.875,
+   "sentence": null,
+   "feat_secs": 1.6,
+   "fit_secs": 39.5
+  },
+  {
+   "rep": "h2xl+words",
+   "kind": "direct",
+   "lam_b": 0.1,
+   "seed": 5,
+   "held": "data/mid/authored/f",
+   "train": 1000,
+   "params": 96927,
+   "n": 200,
+   "single": 0.6,
+   "double": 0.583,
+   "expr_single": 0.537,
+   "expr_double": 0.508,
+   "struct": 0.78,
+   "op1": 0.78,
+   "op2_double": 0.658,
+   "quantities": 0.69,
+   "bind_given_ops": 0.875,
+   "sentence": null,
+   "feat_secs": 1.3,
+   "fit_secs": 43.1
+  }
+ ]
+}

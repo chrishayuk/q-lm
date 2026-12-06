@@ -1,0 +1,341 @@
+{
+ "summary_of": "docs/mid/tables/sem001/sem004-s.json",
+ "sha256": "7b55db613eff22bb045f5a242e3e62210b307f8e23bea5836566517b1269143a",
+ "content": {
+  "set": "evalS",
+  "lessons": 50,
+  "curriculum": [
+   {
+    "taught": "gain",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:gain": 50
+    },
+    "read_as": "statement",
+    "explained": 1.0,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "lose",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:lose": 50
+    },
+    "read_as": "statement",
+    "explained": 1.0,
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "q_total",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:q_total": 50
+    },
+    "read_as": "question",
+    "explained": 1.0,
+    "terms": [
+     [
+      "ADD",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "symmetric": true
+   },
+   {
+    "taught": "q_diff",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:q_diff": 50
+    },
+    "read_as": "question",
+    "explained": 1.0,
+    "terms": [
+     [
+      "absdiff",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "symmetric": true
+   },
+   {
+    "taught": "transfer",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:transfer": 50
+    },
+    "read_as": "statement",
+    "explained": 1.0,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ],
+     [
+      "SUB",
+      "y",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "more",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:more": 48
+    },
+    "read_as": "statement",
+    "explained": 0.96,
+    "terms": [
+     "KEEP",
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "fewer",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:fewer": 49
+    },
+    "read_as": "statement",
+    "explained": 0.98,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "total",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:total": 50
+    },
+    "read_as": "statement",
+    "explained": 1.0,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "times",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:times": 50
+    },
+    "read_as": "statement",
+    "explained": 1.0,
+    "terms": [
+     "KEEP",
+     [
+      "mul",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "leftover",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:leftover": 49
+    },
+    "read_as": "statement",
+    "explained": 0.98,
+    "terms": [
+     [
+      "rem",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known"
+    ],
+    "symmetric": false
+   },
+   {
+    "taught": "q_max",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:q_max": 50
+    },
+    "read_as": "question",
+    "explained": 1.0,
+    "terms": [
+     [
+      "max2",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "symmetric": true
+   },
+   {
+    "taught": "q_gap",
+    "lessons": 50,
+    "library_read_them_as": {
+     "L:q_gap": 50
+    },
+    "read_as": "question",
+    "explained": 1.0,
+    "terms": [
+     [
+      "absdiff",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ],
+    "symmetric": true
+   }
+  ],
+  "documents": {
+   "seed": "f88dd75321c807c74860f1af67f6d59f11220d8bb356431365b841b6e262d23d",
+   "L:gain": "4eb8afbf4575775e504fe9ad2bfc499050ece26349274ab0f0e5b2da34a8729b",
+   "L:lose": "0b01a142e4c5f6b0b42866564311afe07c66cc3b395e9ea977ebdd2bb67aef1c",
+   "L:q_total": "4fa334631bcbfd04cc777329c7d7eac59634b90fad54ee3824e31aa62b0f4a89",
+   "L:q_diff": "18e63fd1dadb0ca58b4c3bece59ae1818d3b3a07327968429ac78318be2d64f1",
+   "L:transfer": "04c1293584c0f31fe17708651685bb1814ba4ad976dabb6dd28ebf6d5f9c067b",
+   "L:more": "dbdf66f1361373695d4ac31859e06e3e614425f7ca4d52e7192ee64ce2bf7f2d",
+   "L:fewer": "beeeb4e83c4412e4cddd3d6540a8cd9483557c7262aaa4b789d354abbe82dd99",
+   "L:total": "d4a18259a87bd92517d84640bea9503bf8d206ba423daae281c3fe8bfcdeeebb",
+   "L:times": "503caee03370ab268a671caf16ff8943d08887df372d44b0c93ff5dda3b0df4d",
+   "L:leftover": "138a0da823602ca991bff125a32291e7a557107d84891532f92fab1e5fad8f30",
+   "L:q_max": "0e786f815734263062e27dd7581d0c140bf731df454c14794761c4b05356495d",
+   "L:q_gap": "2e8d9156f11bd77616dfde901efe52a0f98965d52d29b87ec6cc19dfeeb9f481"
+  },
+  "systems": {
+   "lessons: fitted against earlier sentences, later first": {
+    "answer": 0.787,
+    "states": 0.575,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   },
+   "lessons: fitted against earlier sentences, by log-odds": {
+    "answer": 0.269,
+    "states": 0.3,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   },
+   "lessons: background only, by log-odds": {
+    "answer": 0.781,
+    "states": 0.594,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   },
+   "lessons: background only, later first": {
+    "answer": 0.169,
+    "states": 0.138,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   },
+   "lessons: background only, later first + `some`": {
+    "answer": 0.169,
+    "states": 0.194,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   },
+   "lessons (later first) + `some` (state-supervised)": {
+    "answer": 0.8,
+    "states": 0.762,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   },
+   "state-supervised documents A+B+C+D": {
+    "answer": 0.931,
+    "states": 0.906,
+    "rows": {
+     "_omitted": "list",
+     "entries": 160
+    }
+   }
+  }
+ }
+}

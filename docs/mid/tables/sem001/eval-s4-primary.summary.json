@@ -1,0 +1,111 @@
+{
+ "summary_of": "docs/mid/tables/sem001/eval-s4-primary.json",
+ "sha256": "e3ce154377d7acd9c9d6406706cc00820fd187330fcc698776db99a5d88239d6",
+ "content": {
+  "set": "data/mid/sem/evalS4/items.jsonl",
+  "set_sha256": "40c9f374c4f4543a0c8b27743eddb5843a4cc2571112ae04ee077aa86868cb71",
+  "code": {
+   "sem001.py": "55d4a0eb1ce5564d",
+   "sem002.py": "521be5680388e1ca",
+   "sem003.py": "bb1c558f8759b92c",
+   "sem006.py": "bd6c3365f341a919"
+  },
+  "documents": {
+   "A-induced": "7f1183460993e5558bddbbe1b63038de99e6bf6e2589ec6ab3bfcf467d6457a7",
+   "B-induced": "532ce55e2b7557e10ab82cf51fa44bb9c26de4382a284d04e27684789eb04810",
+   "C-induced": "3a4248ad96a057c7e93dab472661d2430de7243fd5705225952e68a0ae6fb8ed",
+   "D-induced": "a04db7b38e4e466da98cb93983f8796740ce1d72ea6470e75d2592c80a9e3d55"
+  },
+  "systems": {
+   "induced, beam (primary)": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, greedy": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "supplied inventory, beam": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "supplied inventory, greedy": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, reverse order": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, greedy, no definedness": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, no reference": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "joint, beam": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, without A": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, without B": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, without C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, without D": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, words": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, shuf+words": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "induced, beam, no conditions": {
+    "_omitted": "list",
+    "entries": 160
+   }
+  },
+  "stories": {
+   "_omitted": "list",
+   "entries": 160
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 5158685,
+    "acquired": 521346,
+    "refused": 1465
+   },
+   "distinct": {
+    "supplied": 22562,
+    "acquired": 10668,
+    "refused": 45
+   },
+   "share": {
+    "supplied": 0.908,
+    "acquired": 0.0918,
+    "refused": 0.0003
+   },
+   "acquired_steps_executed": 189625,
+   "acquired_max_steps": 484,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

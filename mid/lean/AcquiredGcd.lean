@@ -28,7 +28,8 @@ theorem gcd_loop (b : Nat) (a : Nat) (R : Nat → Int) (fuel : Nat)
       run p_c004_gcd_0 [] g (if (b : Int) < (b : Int) - (a : Int) % (b : Int) then 3
           else if (b : Int) = (b : Int) - (a : Int) % (b : Int) then 3 else 0)
         (upd (upd (upd R 0 (b : Int)) 1 ((a : Int) % (b : Int))) 2 ((b : Int) - (a : Int) % (b : Int))) := by
-    simp [run, p_c004_gcd_0, eval, upd, h1, h2, h3, h4, hb]
+    have hb0 : b ≠ 0 := by omega
+    simp [run, p_c004_gcd_0, eval, upd, h1, h2, h3, h4, hb0]
   rw [hstep, hr]
   by_cases hz : a % b = 0
   · obtain ⟨g', rfl⟩ : ∃ g', g = g' + 1 := ⟨g - 1, by omega⟩

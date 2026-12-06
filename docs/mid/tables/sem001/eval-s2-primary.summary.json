@@ -1,0 +1,349 @@
+{
+ "summary_of": "docs/mid/tables/sem001/eval-s2-primary.json",
+ "sha256": "1330c7009495750c60226df6cc9330b2ee11624e79cb8df3e30670a87c0fd869",
+ "content": {
+  "arm": "emb+words",
+  "lam": 0.1,
+  "n": 50,
+  "letters": "ABCD",
+  "set": "data/mid/sem/evalS2/items.jsonl",
+  "set_sha256": "977e06500dfefce42a7b6923f3a02c2b8e456e5d9f884485990fbf1fa9f34390",
+  "documents": {
+   "A": "0637c73c48c821d21d0c5dc7ed55d5fe0b3fcc9bcb70218bf9192bf09cf4aa1a",
+   "B": "ec4422b54472d1d99ca531fbc0045854ea278cbf08c196960f61aee70404cd1c",
+   "C": "23d4ad08b866881f4216a7b47a3e322eef0faa51bfe898fb52c8e218bb59c39c",
+   "D": "361ab7d538278ec617354125a9b94377845e03fae3eaf2f67d88130367dbf98b"
+  },
+  "effects": {
+   "gain": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 2,
+    "pre": [
+     "known"
+    ]
+   },
+   "lose": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 3,
+    "pre": [
+     "known"
+    ]
+   },
+   "own": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     "n"
+    ],
+    "symmetric": false,
+    "alternatives": 6,
+    "pre": [
+     "unknown"
+    ]
+   },
+   "q_count": {
+    "kind": "query",
+    "arity": 1,
+    "terms": [
+     "x"
+    ],
+    "symmetric": false,
+    "alternatives": 6,
+    "pre": [
+     "known"
+    ]
+   },
+   "fewer": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 41,
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   },
+   "more": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 41,
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   },
+   "q_diff": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "absdiff",
+      "x",
+      "y"
+     ]
+    ],
+    "symmetric": true,
+    "alternatives": 4,
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "transfer": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ],
+     [
+      "SUB",
+      "y",
+      "n"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 12,
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "q_total": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "ADD",
+      "x",
+      "y"
+     ]
+    ],
+    "symmetric": true,
+    "alternatives": 2,
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "some": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     "UNKNOWN"
+    ],
+    "symmetric": false,
+    "alternatives": 1,
+    "pre": [
+     "unknown"
+    ]
+   },
+   "total": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "n",
+      "x"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 41,
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   },
+   "leftover": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "rem",
+      "x",
+      "n"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 1,
+    "pre": [
+     "known"
+    ]
+   },
+   "q_gap": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "absdiff",
+      "x",
+      "y"
+     ]
+    ],
+    "symmetric": true,
+    "alternatives": 4,
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "q_max": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "max2",
+      "x",
+      "y"
+     ]
+    ],
+    "symmetric": true,
+    "alternatives": 30,
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "times": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "mul",
+      "n",
+      "x"
+     ]
+    ],
+    "symmetric": false,
+    "alternatives": 41,
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   }
+  },
+  "systems": {
+   "merged": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, reverse order": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, beam": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without A": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without B": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without D": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "joint": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "no definedness": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "no exchange": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "no reference": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, no conditions": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, beam, no conditions": {
+    "_omitted": "list",
+    "entries": 160
+   }
+  },
+  "stories": {
+   "_omitted": "list",
+   "entries": 160
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 637087,
+    "acquired": 72970,
+    "refused": 184
+   },
+   "distinct": {
+    "supplied": 14972,
+    "acquired": 6493,
+    "refused": 24
+   },
+   "share": {
+    "supplied": 0.897,
+    "acquired": 0.1027,
+    "refused": 0.0003
+   },
+   "acquired_steps_executed": 98478,
+   "acquired_max_steps": 122,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

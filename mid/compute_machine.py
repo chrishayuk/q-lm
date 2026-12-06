@@ -23,8 +23,8 @@ class Machine:
         if op == "ADD": v = x + y
         elif op == "SUB": v = x - y
         elif op == "MUL": v = x * y
-        elif op == "DIV": v = x // y if y else None
-        elif op == "MOD": v = x % y if y else None
+        elif op == "DIV": v = (x - x % abs(y)) // y if y else None        # Euclidean (standard of 2026-12-06): x = q*y + r, 0 <= r < |y|
+        elif op == "MOD": v = x % abs(y) if y else None
         elif op == "LOAD": v = self.m[x] if 0 <= x < len(self.m) else None
         else: raise ValueError(op)
         if v is None:

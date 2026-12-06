@@ -1,0 +1,254 @@
+{
+ "summary_of": "docs/mid/tables/sem001/posthoc-s-sem002.json",
+ "sha256": "cdd72f513d500ebc91ec52351db1f8ffdc9f8f7de80bf07eff97a4586224fffb",
+ "content": {
+  "arm": "emb+words",
+  "lam": 0.1,
+  "n": 50,
+  "letters": "ABC",
+  "set": "data/mid/sem/evalS/items.jsonl",
+  "set_sha256": "5876839f1aea9ae35258c705e296ab6fdbce2246bd3b95eddb934a9fba054e9a",
+  "documents": {
+   "A": "1462753052f8304fbf0782e5b84c2061c51d2da77c6b2500ac443ebbb014cd0b",
+   "B": "a27148a50710c6f8cf1498c73fc7d49cde31b4f3cc77f4e10871cd880c58c354",
+   "C": "daafd7052994e51fe46279fd86719d9f4f69265007468118deadd59eb58c810a"
+  },
+  "effects": {
+   "gain": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known"
+    ]
+   },
+   "lose": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known"
+    ]
+   },
+   "own": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     "n"
+    ],
+    "pre": [
+     "unknown"
+    ]
+   },
+   "q_count": {
+    "kind": "query",
+    "arity": 1,
+    "terms": [
+     "x"
+    ],
+    "pre": [
+     "known"
+    ]
+   },
+   "fewer": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   },
+   "more": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   },
+   "q_diff": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "transfer": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ],
+     [
+      "SUB",
+      "y",
+      "n"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "q_total": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "ADD",
+      "x",
+      "y"
+     ]
+    ],
+    "pre": [
+     "known",
+     "known"
+    ]
+   },
+   "some": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     "UNKNOWN"
+    ],
+    "pre": [
+     "unknown"
+    ]
+   },
+   "total": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "n",
+      "x"
+     ]
+    ],
+    "pre": [
+     "known",
+     "unknown"
+    ]
+   }
+  },
+  "systems": {
+   "merged": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, reverse order": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, beam": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without A": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without B": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "without C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "joint": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "no definedness": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "no exchange": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "no reference": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, no conditions": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "merged, beam, no conditions": {
+    "_omitted": "list",
+    "entries": 160
+   }
+  },
+  "stories": {
+   "_omitted": "list",
+   "entries": 160
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 418976,
+    "acquired": 37084,
+    "refused": 116
+   },
+   "distinct": {
+    "supplied": 9501,
+    "acquired": 3573,
+    "refused": 15
+   },
+   "share": {
+    "supplied": 0.9185,
+    "acquired": 0.0813,
+    "refused": 0.0003
+   },
+   "acquired_steps_executed": 45469,
+   "acquired_max_steps": 120,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

@@ -1,0 +1,9319 @@
+{
+ "set": "D",
+ "native": "qlm-synth-stages-caedca2",
+ "budget": {
+  "expansions": 12000000,
+  "steps": 10000000000,
+  "terms": 3000000,
+  "probe_expansions": 8000000,
+  "dom_cap": 256,
+  "depth": 3,
+  "k": 4,
+  "secs": 600,
+  "py_secs": 900
+ },
+ "seed": 330,
+ "library": [
+  {
+   "name": "arithmetic.successor",
+   "id": "3e06a9f07fc2ec258ef649a21de8d44ea8197c2b8221e4bb42ffca94bcf681fb"
+  },
+  {
+   "name": "arithmetic.predecessor",
+   "id": "9c868355b1e6b74e34bd3b6d4f58f6e75cc73fe6aeba016acd5b8d8ed564fe17"
+  },
+  {
+   "name": "arithmetic.add",
+   "id": "aec86a21694e492c3d677a7f83cc069cce1b0ee6108d2bde0172948052c159ae"
+  },
+  {
+   "name": "arithmetic.subtract",
+   "id": "836e8138bbb2009f23e41a22324b659b6fb530b9a4da29c592cd65eb4d9bd3e1"
+  },
+  {
+   "name": "arithmetic.double",
+   "id": "b29ab228d2184d66f9ef3130a76e273c73c8ee95853e78463b00db2ab0d70b3f"
+  },
+  {
+   "name": "arithmetic.is_zero",
+   "id": "a291af2f3dba619be6f145231883bacc3459c446c5593beddce993c3bc09381d"
+  },
+  {
+   "name": "arithmetic.less_than",
+   "id": "4350cd39d448ae3671dbe6b42b054b5569eed3839f0bfab775df193825a21a85"
+  },
+  {
+   "name": "arithmetic.compare",
+   "id": "a86a3dafa19b0b5f52a04457a5ec14744c4be38be2b8a95752009cf3328d1b55"
+  },
+  {
+   "name": "arithmetic.max2",
+   "id": "7c28f2f5e4255487a2a58bff72d189475808618688d3935268fd0e6270ee3ac6"
+  },
+  {
+   "name": "arithmetic.min2",
+   "id": "7def59da75b20960f6e7a645685a8c57ab8d0bed48b817d9691a3f7a100df6d9"
+  },
+  {
+   "name": "arithmetic.abs_diff",
+   "id": "8335ee1017af3cd926a20b89fcd813feb56dce47b090cb50e700ed53f0b9c416"
+  },
+  {
+   "name": "arithmetic.monus",
+   "id": "576d44aa6704bdd520bd192a7e2e68116dc752d5b8246645e78dea4f2b93e785"
+  },
+  {
+   "name": "arithmetic.multiply",
+   "id": "e9cefbd0934cb1b536b389913053d8e2867f1c70e5ac4c0f9a5c713667321cbd"
+  },
+  {
+   "name": "arithmetic.square",
+   "id": "404740f911bbcc977c6a3472399edd7838ae0e3d69f5352c40b2b13c65469cad"
+  },
+  {
+   "name": "arithmetic.triangular",
+   "id": "d2a4b9c8adc8985cc8094707566168b16bcaba16725ad86c02c131d364fe3a52"
+  },
+  {
+   "name": "arithmetic.quotient",
+   "id": "28e135309c7965796b1a06b4e1665b5306530c6ea9e7719e9f9f3648c17bbe50"
+  },
+  {
+   "name": "arithmetic.remainder",
+   "id": "006286976fc0291123816a43c63ab6f6f6f8422459bfb1d38ddb8a5babf2a1e2"
+  },
+  {
+   "name": "arithmetic.divides",
+   "id": "1b5636bf48461a0a260d6680fcd58139e491bbcc2cf843dfd02e7a4ef3020d3b"
+  },
+  {
+   "name": "arithmetic.mod_add",
+   "id": "d72d428ebfb9d369b6a03bf7dc7d6b4d21fc8fa012e3523f8efc8d2f834aa10e"
+  },
+  {
+   "name": "logic.not",
+   "id": "b5799851a79485671bcbf9f2e0f12bb4a34b246dce1196d51ecc54cbe4cd60c5"
+  },
+  {
+   "name": "logic.and",
+   "id": "ec265d2add19a16b7e4ea7f105dc3653f5a4d78513fb8aabf7f91c63a0db0dd0"
+  },
+  {
+   "name": "logic.or",
+   "id": "7cc7e2ce4dfe938bb87295082772603bb01f36dc41aa4ff4de7d6f724b560089"
+  },
+  {
+   "name": "logic.nand",
+   "id": "a6b2e772403272fced6ccdace7b0c1932b2e9f1971d04dffa8d63a43def6f9ce"
+  },
+  {
+   "name": "logic.xor",
+   "id": "d51a4a9b7f8d4c4f1758b9e6ab8e69556eefded5a532c7e3888aa0150d974037"
+  },
+  {
+   "name": "logic.implies",
+   "id": "ad40ffd1562df56f8f411f8a80d613d38331206a632b1ff9613263b4a6576749"
+  },
+  {
+   "name": "logic.majority3",
+   "id": "03ec8e1a6263908923fb62777d58c829c7366a348b7ac2bb168cbbdb8d42f538"
+  },
+  {
+   "name": "logic.equal",
+   "id": "f8b31f5da5460b6332af55ee2b1d024b627daeafc654d66caf4f194129aa27ae"
+  },
+  {
+   "name": "logic.not_equal",
+   "id": "d51a4a9b7f8d4c4f1758b9e6ab8e69556eefded5a532c7e3888aa0150d974037"
+  },
+  {
+   "name": "logic.if_then_else",
+   "id": "4caf7ffbcbfca3bcd45b1a8ca39731d9c562fd4d4065ac8393b5edc2936a8dfe"
+  },
+  {
+   "name": "logic.between",
+   "id": "2efee529adc44cc734b2f8bf7132e82d89d3b23174824706ccc3cdf6458f4775"
+  },
+  {
+   "name": "program.sign",
+   "id": "79de5d5a2e3bbf332d59ab5dfca3fe0c080ddcecf15fc5dce7b2b1e0c7cc950e"
+  },
+  {
+   "name": "program.clamp",
+   "id": "267e8e1f5755947e98d459789be7b38edc7334319d859ad1d837b49068e48a41"
+  },
+  {
+   "name": "program.josephus",
+   "id": "eb3da4404b6b83d2ede8a004ce77ef8b6039363eade20a90f87241989312aafc"
+  }
+ ],
+ "generation": null,
+ "slice": [
+  0,
+  48
+ ],
+ "rows": [
+  {
+   "task": "d3a_0",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 270648,
+   "steps": 3144581,
+   "secs": 0.03,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.multiply",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.multiply",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.2
+  },
+  {
+   "task": "d3a_0",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.if_then_else",
+    "arithmetic.multiply",
+    "arithmetic.max2",
+    "logic.nand"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1570867600,
+   "secs": 38.56,
+   "select": {
+    "expansions": 88917,
+    "steps": 520317,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 38.6
+  },
+  {
+   "task": "d3a_0",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 16,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.09,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 6875376,
+   "steps": 901082703,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": true,
+     "expansions": 830919,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 19.6
+  },
+  {
+   "task": "d3a_0",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20681270
+     ],
+     "tables": [
+      1974,
+      302299
+     ],
+     "backward": [
+      9218,
+      0
+     ],
+     "match": [
+      200743,
+      0
+     ]
+    },
+    "expansions": 339995,
+    "steps": 20983569,
+    "stored": 14251,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 987
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('arithmetic.multiply', ('in', 1), ('in', 2)), ('arithmetic.monus', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 339995,
+   "steps": 20983569,
+   "recall": null,
+   "wall": 3.4
+  },
+  {
+   "task": "d3a_1",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 3083834,
+   "steps": 70162994,
+   "secs": 0.34,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.4
+  },
+  {
+   "task": "d3a_1",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.quotient",
+    "logic.if_then_else",
+    "arithmetic.subtract",
+    "arithmetic.double"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1220881783,
+   "secs": 37.19,
+   "select": {
+    "expansions": 94578,
+    "steps": 461535,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.2
+  },
+  {
+   "task": "d3a_1",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.quotient",
+    "logic.if_then_else",
+    "arithmetic.subtract",
+    "arithmetic.double",
+    "arithmetic.successor",
+    "arithmetic.abs_diff",
+    "logic.or",
+    "arithmetic.add"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.03,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 3338409,
+   "steps": 338986435,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": true,
+     "expansions": 267476,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 11.1
+  },
+  {
+   "task": "d3a_1",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20684096
+     ],
+     "tables": [
+      1884,
+      267280
+     ],
+     "backward": [
+      8670,
+      0
+     ],
+     "match": [
+      82099,
+      0
+     ]
+    },
+    "expansions": 220713,
+    "steps": 20951376,
+    "stored": 13974,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 942
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('SUB', ('arithmetic.abs_diff', ('in', 1), ('in', 2)), ('in', 3)), ('in', 2))",
+   "offered": [
+    "arithmetic.abs_diff"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 220713,
+   "steps": 20951376,
+   "recall": null,
+   "wall": 3.1
+  },
+  {
+   "task": "d3a_2",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1544457053,
+   "secs": 43.77,
+   "select": null,
+   "recall": null,
+   "wall": 43.8
+  },
+  {
+   "task": "d3a_2",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.if_then_else",
+    "logic.between",
+    "arithmetic.abs_diff",
+    "logic.majority3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1462718911,
+   "secs": 45.38,
+   "select": {
+    "expansions": 95910,
+    "steps": 438130,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 45.4
+  },
+  {
+   "task": "d3a_2",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.31,
+   "expansions": 11999998,
+   "steps": 1584107265,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 40.4
+  },
+  {
+   "task": "d3a_2",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      126248,
+      20120690
+     ],
+     "tables": [
+      1826,
+      278042
+     ],
+     "backward": [
+      5098,
+      0
+     ],
+     "match": [
+      39868,
+      0
+     ]
+    },
+    "expansions": 173040,
+    "steps": 20398732,
+    "stored": 14196,
+    "f1": 207,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 913
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('arithmetic.max2', ('in', 2), ('in', 3)), ('arithmetic.monus', ('in', 1), ('in', 2)))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 173040,
+   "steps": 20398732,
+   "recall": null,
+   "wall": 4.4
+  },
+  {
+   "task": "d3a_3",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 292406,
+   "steps": 3974020,
+   "secs": 0.05,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp"
+   ],
+   "needed": [
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.2
+  },
+  {
+   "task": "d3a_3",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.monus",
+    "logic.not",
+    "arithmetic.subtract",
+    "logic.xor"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 297180,
+   "steps": 2322485,
+   "secs": 0.04,
+   "select": {
+    "expansions": 94578,
+    "steps": 508496,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 5,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.3
+  },
+  {
+   "task": "d3a_3",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.monus",
+    "logic.not",
+    "arithmetic.subtract",
+    "logic.xor"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.03,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 5,
+   "by": "terms",
+   "expansions": 297180,
+   "steps": 2322485,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 202602,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d3a_3",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20670431
+     ],
+     "tables": [
+      1590,
+      230757
+     ],
+     "backward": [
+      9129,
+      0
+     ],
+     "match": [
+      166095,
+      0
+     ]
+    },
+    "expansions": 305478,
+    "steps": 20901188,
+    "stored": 15141,
+    "f1": 211,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 795
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('ADD', ('program.clamp', ('in', 2), ('const', 0), ('in', 3)), ('program.clamp', ('in', 1), ('const', 0), ('in', 2)))",
+   "offered": [
+    "program.clamp"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp"
+   ],
+   "needed": [
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 305478,
+   "steps": 20901188,
+   "recall": null,
+   "wall": 5.5
+  },
+  {
+   "task": "d3a_4",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 595745,
+   "steps": 10956936,
+   "secs": 0.06,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d3a_4",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.add",
+    "logic.if_then_else",
+    "arithmetic.abs_diff"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 142777,
+   "steps": 945896,
+   "secs": 0.01,
+   "select": {
+    "expansions": 94578,
+    "steps": 310094,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3a_4",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.add",
+    "logic.if_then_else",
+    "arithmetic.abs_diff"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.01,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 142777,
+   "steps": 945896,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 48199,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3a_4",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20629233
+     ],
+     "tables": [
+      1352,
+      163126
+     ],
+     "backward": [
+      4533,
+      0
+     ],
+     "match": [
+      36241,
+      0
+     ]
+    },
+    "expansions": 170790,
+    "steps": 20792359,
+    "stored": 14726,
+    "f1": 211,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 676
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.max2', ('ADD', ('in', 1), ('in', 2)), ('arithmetic.abs_diff', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.max2"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff",
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.abs_diff",
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 170790,
+   "steps": 20792359,
+   "recall": null,
+   "wall": 3.0
+  },
+  {
+   "task": "d3a_5",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 11713,
+   "steps": 139159,
+   "secs": 0.0,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 2,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3a_5",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.nand",
+    "logic.implies",
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 92215,
+   "steps": 568644,
+   "secs": 0.01,
+   "select": {
+    "expansions": 88917,
+    "steps": 533704,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 2,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3a_5",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.nand",
+    "logic.implies",
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.0,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 2,
+   "by": "terms",
+   "expansions": 92215,
+   "steps": 568644,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 3298,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3a_5",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "forward",
+    "cost": {
+     "forward": [
+      20151,
+      2583683
+     ],
+     "tables": [
+      0,
+      0
+     ],
+     "backward": [
+      0,
+      0
+     ],
+     "match": [
+      0,
+      0
+     ]
+    },
+    "expansions": 20151,
+    "steps": 2583683,
+    "stored": 4388,
+    "f1": 208,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 0
+   },
+   "ranked": [],
+   "found": true,
+   "by": "forward",
+   "term": "('program.clamp', ('arithmetic.max2', ('in', 1), ('in', 3)), ('const', 0), ('in', 2))",
+   "offered": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 20151,
+   "steps": 2583683,
+   "recall": null,
+   "wall": 0.5
+  },
+  {
+   "task": "d3a_6",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 920391,
+   "steps": 18571212,
+   "secs": 0.13,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d3a_6",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.triangular",
+    "arithmetic.predecessor",
+    "arithmetic.subtract"
+   ],
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "expansions": 11506569,
+   "steps": 1235459587,
+   "secs": 36.04,
+   "select": {
+    "expansions": 90915,
+    "steps": 570946,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    31,
+    32
+   ],
+   "extrap": [
+    29,
+    32
+   ],
+   "called": [],
+   "needed": [],
+   "outcome": "found_but_wrong: interpolation",
+   "success": false,
+   "nodes": 2,
+   "by": "graph",
+   "recall": null,
+   "wall": 36.0
+  },
+  {
+   "task": "d3a_6",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 16,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.03,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 6335510,
+   "steps": 626077988,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": true,
+     "expansions": 290053,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 17.4
+  },
+  {
+   "task": "d3a_6",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      19927652
+     ],
+     "tables": [
+      2126,
+      359009
+     ],
+     "backward": [
+      9060,
+      0
+     ],
+     "match": [
+      287159,
+      0
+     ]
+    },
+    "expansions": 426405,
+    "steps": 20286661,
+    "stored": 15032,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 1063
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.monus', ('SUB', ('in', 1), ('arithmetic.max2', ('in', 2), ('in', 3))), ('in', 2))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 426405,
+   "steps": 20286661,
+   "recall": null,
+   "wall": 3.7
+  },
+  {
+   "task": "d3a_7",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 567,
+   "steps": 10979,
+   "secs": 0.0,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp"
+   ],
+   "needed": [
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 1,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3a_7",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.between",
+    "logic.majority3",
+    "arithmetic.successor",
+    "arithmetic.compare"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 1630964,
+   "steps": 70391087,
+   "secs": 0.26,
+   "select": {
+    "expansions": 89916,
+    "steps": 607326,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "logic.between",
+    "logic.majority3"
+   ],
+   "needed": [
+    "logic.between",
+    "logic.majority3"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.3
+  },
+  {
+   "task": "d3a_7",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.between",
+    "logic.majority3",
+    "arithmetic.successor",
+    "arithmetic.compare"
+   ],
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "secs": 1.18,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [],
+   "needed": [],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 2,
+   "by": "graph",
+   "expansions": 1277149,
+   "steps": 90924349,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 1187233,
+     "terms": "out_of_budget: expansions",
+     "graph": "found"
+    }
+   ],
+   "recall": null,
+   "wall": 1.2
+  },
+  {
+   "task": "d3a_7",
+   "apps": 3,
+   "shape": "d3a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "forward",
+    "cost": {
+     "forward": [
+      1220,
+      196232
+     ],
+     "tables": [
+      0,
+      0
+     ],
+     "backward": [
+      0,
+      0
+     ],
+     "match": [
+      0,
+      0
+     ]
+    },
+    "expansions": 1220,
+    "steps": 196232,
+    "stored": 215,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 0
+   },
+   "ranked": [],
+   "found": true,
+   "by": "forward",
+   "term": "('program.clamp', ('in', 1), ('const', 0), ('in', 2))",
+   "offered": [
+    "program.clamp"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp"
+   ],
+   "needed": [
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 1220,
+   "steps": 196232,
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3b_0",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 2992355,
+   "steps": 55035630,
+   "secs": 0.35,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.min2"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.min2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.4
+  },
+  {
+   "task": "d3b_0",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.or",
+    "logic.if_then_else",
+    "arithmetic.add",
+    "arithmetic.successor"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1375585553,
+   "secs": 36.12,
+   "select": {
+    "expansions": 88251,
+    "steps": 552967,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 36.1
+  },
+  {
+   "task": "d3b_0",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 10.33,
+   "expansions": 11999999,
+   "steps": 1626729090,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 42.4
+  },
+  {
+   "task": "d3b_0",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      129268,
+      20119429
+     ],
+     "tables": [
+      1954,
+      278853
+     ],
+     "backward": [
+      9170,
+      0
+     ],
+     "match": [
+      241278,
+      0
+     ]
+    },
+    "expansions": 381670,
+    "steps": 20398282,
+    "stored": 16591,
+    "f1": 212,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 977
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.min2', ('ADD', ('in', 2), ('in', 3)), ('arithmetic.multiply', ('in', 1), ('in', 1)))",
+   "offered": [
+    "arithmetic.min2",
+    "arithmetic.multiply"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.min2"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.min2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 381670,
+   "steps": 20398282,
+   "recall": null,
+   "wall": 5.4
+  },
+  {
+   "task": "d3b_1",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1403861646,
+   "secs": 34.68,
+   "select": null,
+   "recall": null,
+   "wall": 34.7
+  },
+  {
+   "task": "d3b_1",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.abs_diff",
+    "arithmetic.subtract",
+    "arithmetic.monus"
+   ],
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "expansions": 4925220,
+   "steps": 116826187,
+   "secs": 2.73,
+   "select": {
+    "expansions": 95244,
+    "steps": 560923,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [],
+   "needed": [],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 2,
+   "by": "graph",
+   "recall": null,
+   "wall": 2.7
+  },
+  {
+   "task": "d3b_1",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.abs_diff",
+    "arithmetic.subtract",
+    "arithmetic.monus"
+   ],
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "secs": 2.58,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [],
+   "needed": [],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 2,
+   "by": "graph",
+   "expansions": 1917283,
+   "steps": 103577077,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 1822039,
+     "terms": "out_of_budget: expansions",
+     "graph": "found"
+    }
+   ],
+   "recall": null,
+   "wall": 2.6
+  },
+  {
+   "task": "d3b_1",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      129268,
+      20383866
+     ],
+     "tables": [
+      1592,
+      197497
+     ],
+     "backward": [
+      8601,
+      0
+     ],
+     "match": [
+      205022,
+      0
+     ]
+    },
+    "expansions": 344483,
+    "steps": 20581363,
+    "stored": 16187,
+    "f1": 212,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 796
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.min2', ('arithmetic.max2', ('in', 2), ('in', 3)), ('ADD', ('in', 1), ('const', 1)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.min2"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.min2"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.min2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 344483,
+   "steps": 20581363,
+   "recall": null,
+   "wall": 3.5
+  },
+  {
+   "task": "d3b_2",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1024526587,
+   "secs": 36.98,
+   "select": null,
+   "recall": null,
+   "wall": 37.0
+  },
+  {
+   "task": "d3b_2",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.min2",
+    "program.clamp",
+    "logic.majority3",
+    "arithmetic.square"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 902321551,
+   "secs": 37.0,
+   "select": {
+    "expansions": 88917,
+    "steps": 323149,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.0
+  },
+  {
+   "task": "d3b_2",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.06,
+   "expansions": 11999997,
+   "steps": 1002750378,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 39.3
+  },
+  {
+   "task": "d3b_2",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20462739
+     ],
+     "tables": [
+      1448,
+      207820
+     ],
+     "backward": [
+      4707,
+      0
+     ],
+     "match": [
+      8094,
+      0
+     ]
+    },
+    "expansions": 142309,
+    "steps": 20670559,
+    "stored": 14842,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 724
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('arithmetic.square', ('in', 1)), ('arithmetic.multiply', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.multiply",
+    "arithmetic.square"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.square",
+    "arithmetic.multiply",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.square",
+    "arithmetic.multiply",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 142309,
+   "steps": 20670559,
+   "recall": null,
+   "wall": 5.5
+  },
+  {
+   "task": "d3b_3",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 1873511,
+   "steps": 38548915,
+   "secs": 0.15,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.2
+  },
+  {
+   "task": "d3b_3",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.successor",
+    "arithmetic.add",
+    "logic.majority3",
+    "arithmetic.abs_diff"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1074660304,
+   "secs": 37.1,
+   "select": {
+    "expansions": 94578,
+    "steps": 309560,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.1
+  },
+  {
+   "task": "d3b_3",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.successor",
+    "arithmetic.add",
+    "logic.majority3",
+    "arithmetic.abs_diff",
+    "arithmetic.subtract",
+    "arithmetic.max2",
+    "logic.if_then_else",
+    "arithmetic.double"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.02,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 3291143,
+   "steps": 318751428,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": true,
+     "expansions": 220210,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 7.3
+  },
+  {
+   "task": "d3b_3",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      20524325
+     ],
+     "tables": [
+      1320,
+      176332
+     ],
+     "backward": [
+      4495,
+      0
+     ],
+     "match": [
+      16921,
+      0
+     ]
+    },
+    "expansions": 150192,
+    "steps": 20700657,
+    "stored": 14567,
+    "f1": 209,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 660
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.max2', ('ADD', ('in', 1), ('in', 1)), ('ADD', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.max2"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 150192,
+   "steps": 20700657,
+   "recall": null,
+   "wall": 4.3
+  },
+  {
+   "task": "d3b_4",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 2837778,
+   "steps": 31944141,
+   "secs": 0.32,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.triangular",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.triangular",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.3
+  },
+  {
+   "task": "d3b_4",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.triangular",
+    "arithmetic.less_than",
+    "arithmetic.is_zero"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 408557,
+   "steps": 2758843,
+   "secs": 0.05,
+   "select": {
+    "expansions": 89583,
+    "steps": 487452,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d3b_4",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.triangular",
+    "arithmetic.less_than",
+    "arithmetic.is_zero"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.04,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "expansions": 408557,
+   "steps": 2758843,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 318974,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d3b_4",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      126852,
+      20103539
+     ],
+     "tables": [
+      1770,
+      261674
+     ],
+     "backward": [
+      8978,
+      0
+     ],
+     "match": [
+      102878,
+      0
+     ]
+    },
+    "expansions": 240478,
+    "steps": 20365213,
+    "stored": 13434,
+    "f1": 208,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 885
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.monus', ('arithmetic.triangular', ('in', 1)), ('arithmetic.max2', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 240478,
+   "steps": 20365213,
+   "recall": null,
+   "wall": 5.2
+  },
+  {
+   "task": "d3b_5",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1714387230,
+   "secs": 38.31,
+   "select": null,
+   "recall": null,
+   "wall": 38.3
+  },
+  {
+   "task": "d3b_5",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.divides",
+    "logic.equal",
+    "program.clamp"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 3836468,
+   "steps": 48775369,
+   "secs": 0.24,
+   "select": {
+    "expansions": 95244,
+    "steps": 676408,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff",
+    "program.clamp"
+   ],
+   "needed": [
+    "arithmetic.abs_diff",
+    "program.clamp"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 5,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.3
+  },
+  {
+   "task": "d3b_5",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.91,
+   "expansions": 12000000,
+   "steps": 1973825567,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 39.0
+  },
+  {
+   "task": "d3b_5",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      20608001
+     ],
+     "tables": [
+      1646,
+      250687
+     ],
+     "backward": [
+      9175,
+      0
+     ],
+     "match": [
+      42706,
+      0
+     ]
+    },
+    "expansions": 180983,
+    "steps": 20858688,
+    "stored": 13810,
+    "f1": 209,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 823
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.monus', ('ADD', ('in', 1), ('const', 1)), ('arithmetic.abs_diff', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.monus"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.abs_diff",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 180983,
+   "steps": 20858688,
+   "recall": null,
+   "wall": 3.0
+  },
+  {
+   "task": "d3b_6",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 332761,
+   "steps": 3539672,
+   "secs": 0.03,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d3b_6",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.triangular",
+    "arithmetic.subtract",
+    "arithmetic.is_zero"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1392059277,
+   "secs": 50.75,
+   "select": {
+    "expansions": 95577,
+    "steps": 338826,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 50.8
+  },
+  {
+   "task": "d3b_6",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 5.93,
+   "expansions": 11999997,
+   "steps": 1117237876,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "exhausted",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 32.8
+  },
+  {
+   "task": "d3b_6",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      20615709
+     ],
+     "tables": [
+      1614,
+      636687
+     ],
+     "backward": [
+      4774,
+      0
+     ],
+     "match": [
+      13052,
+      0
+     ]
+    },
+    "expansions": 146896,
+    "steps": 21252396,
+    "stored": 13871,
+    "f1": 209,
+    "domain": [
+     -6,
+     63
+    ],
+    "rows": 807
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.multiply', ('arithmetic.triangular', ('in', 1)), ('arithmetic.monus', ('in', 2), ('in', 3)))",
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.multiply",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 146896,
+   "steps": 21252396,
+   "recall": null,
+   "wall": 2.9
+  },
+  {
+   "task": "d3b_7",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 3059953,
+   "steps": 54274877,
+   "secs": 0.23,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.2
+  },
+  {
+   "task": "d3b_7",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "program.clamp",
+    "arithmetic.double",
+    "arithmetic.add",
+    "logic.majority3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 855138966,
+   "secs": 31.54,
+   "select": {
+    "expansions": 95244,
+    "steps": 316534,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 31.6
+  },
+  {
+   "task": "d3b_7",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.05,
+   "expansions": 12000000,
+   "steps": 1082139000,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 30.9
+  },
+  {
+   "task": "d3b_7",
+   "apps": 3,
+   "shape": "d3b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      129268,
+      20334213
+     ],
+     "tables": [
+      1240,
+      160061
+     ],
+     "backward": [
+      4489,
+      0
+     ],
+     "match": [
+      54029,
+      0
+     ]
+    },
+    "expansions": 189026,
+    "steps": 20494274,
+    "stored": 15297,
+    "f1": 212,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 620
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('SUB', ('arithmetic.monus', ('in', 2), ('in', 3)), ('in', 1)), ('in', 1))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.monus"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 189026,
+   "steps": 20494274,
+   "recall": null,
+   "wall": 3.0
+  },
+  {
+   "task": "d4a_0",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1435995338,
+   "secs": 36.89,
+   "select": null,
+   "recall": null,
+   "wall": 36.9
+  },
+  {
+   "task": "d4a_0",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.remainder",
+    "program.clamp",
+    "logic.majority3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1349251574,
+   "secs": 37.85,
+   "select": {
+    "expansions": 94578,
+    "steps": 496640,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.9
+  },
+  {
+   "task": "d4a_0",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 10.19,
+   "expansions": 11999998,
+   "steps": 1329263931,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 36.6
+  },
+  {
+   "task": "d4a_0",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      126852,
+      20095821
+     ],
+     "tables": [
+      2556,
+      442699
+     ],
+     "backward": [
+      164715,
+      0
+     ],
+     "match": [
+      4366401,
+      0
+     ]
+    },
+    "expansions": 4660524,
+    "steps": 20538520,
+    "stored": 14784,
+    "f1": 208,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 1278
+   },
+   "ranked": [
+    [
+     "arithmetic.triangular",
+     4.96
+    ],
+    [
+     "logic.and",
+     4.96
+    ],
+    [
+     "arithmetic.multiply",
+     4.96
+    ],
+    [
+     "arithmetic.min2",
+     4.45
+    ],
+    [
+     "logic.majority3",
+     3.76
+    ],
+    [
+     "program.sign",
+     3.76
+    ],
+    [
+     "program.josephus",
+     3.76
+    ],
+    [
+     "logic.if_then_else",
+     3.76
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.triangular', ('SUB', ('arithmetic.abs_diff', ('program.clamp', ('in', 1), ('const', 0), ('in', 3)), ('in', 2)), ('arithmetic.monus', ('in', 2), ('in', 1))))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.monus",
+    "arithmetic.triangular",
+    "program.clamp"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp",
+    "arithmetic.abs_diff",
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "program.clamp",
+    "arithmetic.abs_diff",
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 4660524,
+   "steps": 20538520,
+   "recall": null,
+   "wall": 20.9
+  },
+  {
+   "task": "d4a_1",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 3847505,
+   "steps": 51876099,
+   "secs": 0.25,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.3
+  },
+  {
+   "task": "d4a_1",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "program.clamp",
+    "logic.majority3",
+    "arithmetic.monus",
+    "arithmetic.abs_diff"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1236768474,
+   "secs": 38.26,
+   "select": {
+    "expansions": 90915,
+    "steps": 445389,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 38.3
+  },
+  {
+   "task": "d4a_1",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 10.68,
+   "expansions": 11999999,
+   "steps": 1491349678,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 41.3
+  },
+  {
+   "task": "d4a_1",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      19963088
+     ],
+     "tables": [
+      1236,
+      415459
+     ],
+     "backward": [
+      9019,
+      0
+     ],
+     "match": [
+      5344,
+      0
+     ]
+    },
+    "expansions": 143055,
+    "steps": 20378547,
+    "stored": 14564,
+    "f1": 209,
+    "domain": [
+     -6,
+     66
+    ],
+    "rows": 618
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.triangular', ('arithmetic.max2', ('ADD', ('in', 1), ('in', 2)), ('in', 3)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 143055,
+   "steps": 20378547,
+   "recall": null,
+   "wall": 2.8
+  },
+  {
+   "task": "d4a_2",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1606739623,
+   "secs": 36.92,
+   "select": null,
+   "recall": null,
+   "wall": 36.9
+  },
+  {
+   "task": "d4a_2",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.or",
+    "arithmetic.triangular",
+    "arithmetic.add",
+    "logic.majority3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1213713756,
+   "secs": 40.15,
+   "select": {
+    "expansions": 90915,
+    "steps": 429708,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 40.2
+  },
+  {
+   "task": "d4a_2",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.or",
+    "arithmetic.triangular",
+    "arithmetic.add",
+    "logic.majority3",
+    "logic.nand",
+    "logic.xor",
+    "program.clamp",
+    "arithmetic.min2"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.01,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "program.clamp",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 3162293,
+   "steps": 314893472,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": true,
+     "expansions": 94107,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 8.3
+  },
+  {
+   "task": "d4a_2",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      19829030
+     ],
+     "tables": [
+      1384,
+      458508
+     ],
+     "backward": [
+      9060,
+      0
+     ],
+     "match": [
+      132053,
+      0
+     ]
+    },
+    "expansions": 270557,
+    "steps": 20287538,
+    "stored": 15705,
+    "f1": 210,
+    "domain": [
+     -6,
+     66
+    ],
+    "rows": 692
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.triangular', ('ADD', ('program.clamp', ('in', 1), ('const', 0), ('in', 2)), ('in', 3)))",
+   "offered": [
+    "arithmetic.triangular",
+    "program.clamp"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "program.clamp",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 270557,
+   "steps": 20287538,
+   "recall": null,
+   "wall": 3.4
+  },
+  {
+   "task": "d4a_3",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1701986279,
+   "secs": 38.84,
+   "select": null,
+   "recall": null,
+   "wall": 38.9
+  },
+  {
+   "task": "d4a_3",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "logic.if_then_else",
+    "arithmetic.max2",
+    "arithmetic.subtract"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1273089029,
+   "secs": 36.96,
+   "select": {
+    "expansions": 89583,
+    "steps": 426958,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.0
+  },
+  {
+   "task": "d4a_3",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.79,
+   "expansions": 11999999,
+   "steps": 1726383460,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 36.7
+  },
+  {
+   "task": "d4a_3",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      129268,
+      20120719
+     ],
+     "tables": [
+      1888,
+      718825
+     ],
+     "backward": [
+      76797,
+      0
+     ],
+     "match": [
+      1840953,
+      0
+     ]
+    },
+    "expansions": 2048906,
+    "steps": 20839544,
+    "stored": 15988,
+    "f1": 212,
+    "domain": [
+     -6,
+     66
+    ],
+    "rows": 944
+   },
+   "ranked": [
+    [
+     "arithmetic.quotient",
+     4.0
+    ],
+    [
+     "logic.majority3",
+     4.0
+    ],
+    [
+     "logic.if_then_else",
+     4.0
+    ],
+    [
+     "arithmetic.multiply",
+     3.68
+    ],
+    [
+     "logic.nand",
+     2.99
+    ],
+    [
+     "arithmetic.max2",
+     2.99
+    ],
+    [
+     "logic.or",
+     2.99
+    ],
+    [
+     "logic.between",
+     2.99
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.triangular', ('ADD', ('program.clamp', ('in', 1), ('const', 0), ('in', 3)), ('program.clamp', ('in', 1), ('const', 0), ('in', 2))))",
+   "offered": [
+    "arithmetic.triangular",
+    "program.clamp"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "program.clamp",
+    "arithmetic.triangular"
+   ],
+   "needed": [
+    "program.clamp",
+    "arithmetic.triangular"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 2048906,
+   "steps": 20839544,
+   "recall": null,
+   "wall": 12.3
+  },
+  {
+   "task": "d4a_4",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 686583,
+   "steps": 10388792,
+   "secs": 0.07,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d4a_4",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.or",
+    "arithmetic.double",
+    "arithmetic.monus",
+    "logic.between"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 1817028,
+   "steps": 32566263,
+   "secs": 0.22,
+   "select": {
+    "expansions": 95244,
+    "steps": 558558,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.2
+  },
+  {
+   "task": "d4a_4",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.13,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 9903946,
+   "steps": 1465124481,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": true,
+     "expansions": 880135,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 25.1
+  },
+  {
+   "task": "d4a_4",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      20559975
+     ],
+     "tables": [
+      1764,
+      294440
+     ],
+     "backward": [
+      9047,
+      0
+     ],
+     "match": [
+      98366,
+      0
+     ]
+    },
+    "expansions": 236633,
+    "steps": 20854415,
+    "stored": 14280,
+    "f1": 209,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 882
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.double', ('arithmetic.monus', ('in', 1), ('arithmetic.max2', ('in', 2), ('in', 3))))",
+   "offered": [
+    "arithmetic.double",
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 236633,
+   "steps": 20854415,
+   "recall": null,
+   "wall": 3.3
+  },
+  {
+   "task": "d4a_5",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1509593384,
+   "secs": 33.73,
+   "select": null,
+   "recall": null,
+   "wall": 33.7
+  },
+  {
+   "task": "d4a_5",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.square",
+    "arithmetic.max2",
+    "logic.if_then_else"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 158133,
+   "steps": 1588650,
+   "secs": 0.01,
+   "select": {
+    "expansions": 89583,
+    "steps": 395887,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d4a_5",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.square",
+    "arithmetic.max2",
+    "logic.if_then_else"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.01,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 158133,
+   "steps": 1588650,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 68550,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d4a_5",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      129268,
+      20358707
+     ],
+     "tables": [
+      3084,
+      2032142
+     ],
+     "backward": [
+      8601,
+      0
+     ],
+     "match": [
+      27937,
+      0
+     ]
+    },
+    "expansions": 168890,
+    "steps": 22390849,
+    "stored": 16186,
+    "f1": 212,
+    "domain": [
+     -6,
+     144
+    ],
+    "rows": 771
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.square', ('arithmetic.max2', ('ADD', ('in', 1), ('in', 3)), ('in', 2)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.square"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 168890,
+   "steps": 22390849,
+   "recall": null,
+   "wall": 3.2
+  },
+  {
+   "task": "d4a_6",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 2490686008,
+   "secs": 40.53,
+   "select": null,
+   "recall": null,
+   "wall": 40.5
+  },
+  {
+   "task": "d4a_6",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.min2",
+    "logic.if_then_else",
+    "logic.nand",
+    "logic.implies"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1720636665,
+   "secs": 37.76,
+   "select": {
+    "expansions": 95577,
+    "steps": 638108,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.8
+  },
+  {
+   "task": "d4a_6",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 9.19,
+   "expansions": 11999997,
+   "steps": 2306247864,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976105,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 39.3
+  },
+  {
+   "task": "d4a_6",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20784438
+     ],
+     "tables": [
+      8547,
+      10604312
+     ],
+     "backward": [
+      10002,
+      0
+     ],
+     "match": [
+      608,
+      0
+     ]
+    },
+    "expansions": 147821,
+    "steps": 31388750,
+    "stored": 14902,
+    "f1": 211,
+    "domain": [
+     -6,
+     249
+    ],
+    "rows": 1221
+   },
+   "ranked": [
+    [
+     "arithmetic.square",
+     0.41
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.square', ('SUB', ('arithmetic.multiply', ('in', 1), ('in', 2)), ('logic.if_then_else', ('in', 2), ('arithmetic.monus', ('in', 1), ('in', 3)), ('in', 2))))",
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.multiply",
+    "arithmetic.square",
+    "logic.if_then_else"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "logic.if_then_else",
+    "arithmetic.square"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "logic.if_then_else",
+    "arithmetic.square"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 147821,
+   "steps": 31388750,
+   "recall": null,
+   "wall": 6.5
+  },
+  {
+   "task": "d4a_7",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 927397,
+   "steps": 16256952,
+   "secs": 0.07,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.min2",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.min2",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d4a_7",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "logic.or",
+    "arithmetic.double",
+    "arithmetic.triangular"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1247761471,
+   "secs": 34.92,
+   "select": {
+    "expansions": 95244,
+    "steps": 484325,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 34.9
+  },
+  {
+   "task": "d4a_7",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 16,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.01,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.min2",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.min2",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "expansions": 6136355,
+   "steps": 614999489,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": true,
+     "expansions": 88733,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 16.3
+  },
+  {
+   "task": "d4a_7",
+   "apps": 4,
+   "shape": "d4a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20171860
+     ],
+     "tables": [
+      1464,
+      211399
+     ],
+     "backward": [
+      9218,
+      0
+     ],
+     "match": [
+      50949,
+      0
+     ]
+    },
+    "expansions": 189691,
+    "steps": 20383259,
+    "stored": 15159,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 732
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.double', ('ADD', ('arithmetic.min2', ('in', 1), ('in', 3)), ('in', 2)))",
+   "offered": [
+    "arithmetic.double",
+    "arithmetic.min2"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.min2",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.min2",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 189691,
+   "steps": 20383259,
+   "recall": null,
+   "wall": 3.3
+  },
+  {
+   "task": "d4b_0",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1662203835,
+   "secs": 36.41,
+   "select": null,
+   "recall": null,
+   "wall": 36.4
+  },
+  {
+   "task": "d4b_0",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.or",
+    "logic.and",
+    "program.clamp",
+    "arithmetic.max2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1300849733,
+   "secs": 33.4,
+   "select": {
+    "expansions": 90915,
+    "steps": 447886,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 33.4
+  },
+  {
+   "task": "d4b_0",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.26,
+   "expansions": 11999999,
+   "steps": 1538861732,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 34.0
+  },
+  {
+   "task": "d4b_0",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      20370458
+     ],
+     "tables": [
+      1614,
+      226529
+     ],
+     "backward": [
+      9019,
+      0
+     ],
+     "match": [
+      7145,
+      0
+     ]
+    },
+    "expansions": 145234,
+    "steps": 20596987,
+    "stored": 14513,
+    "f1": 209,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 807
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.max2', ('SUB', ('arithmetic.triangular', ('in', 1)), ('in', 2)), ('ADD', ('in', 3), ('in', 3)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 145234,
+   "steps": 20596987,
+   "recall": null,
+   "wall": 2.6
+  },
+  {
+   "task": "d4b_1",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 957108,
+   "steps": 14865411,
+   "secs": 0.07,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 3,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d4b_1",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.mod_add",
+    "arithmetic.successor",
+    "logic.implies"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 432466,
+   "steps": 4158420,
+   "secs": 0.03,
+   "select": {
+    "expansions": 94578,
+    "steps": 660715,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d4b_1",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.mod_add",
+    "arithmetic.successor",
+    "logic.implies"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.02,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "expansions": 432466,
+   "steps": 4158420,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 337888,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d4b_1",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20417850
+     ],
+     "tables": [
+      2096,
+      1015572
+     ],
+     "backward": [
+      9165,
+      0
+     ],
+     "match": [
+      49943,
+      0
+     ]
+    },
+    "expansions": 189868,
+    "steps": 21433422,
+    "stored": 14920,
+    "f1": 211,
+    "domain": [
+     -6,
+     70
+    ],
+    "rows": 1048
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.double', ('arithmetic.monus', ('arithmetic.multiply', ('in', 1), ('in', 2)), ('in', 3)))",
+   "offered": [
+    "arithmetic.double",
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.monus",
+    "arithmetic.double"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 189868,
+   "steps": 21433422,
+   "recall": null,
+   "wall": 2.9
+  },
+  {
+   "task": "d4b_2",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 2124789,
+   "steps": 28858960,
+   "secs": 0.13,
+   "select": null,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d4b_2",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.quotient",
+    "arithmetic.add",
+    "arithmetic.double",
+    "arithmetic.multiply"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 1471677,
+   "steps": 14004960,
+   "secs": 0.06,
+   "select": {
+    "expansions": 91248,
+    "steps": 406072,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.quotient"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.quotient"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 5,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d4b_2",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 6.07,
+   "expansions": 12000000,
+   "steps": 1293781807,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977188,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977188,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977188,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977188,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 24.8
+  },
+  {
+   "task": "d4b_2",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20263812
+     ],
+     "tables": [
+      1230,
+      217050
+     ],
+     "backward": [
+      8359,
+      0
+     ],
+     "match": [
+      40070,
+      0
+     ]
+    },
+    "expansions": 178323,
+    "steps": 20480862,
+    "stored": 15603,
+    "f1": 211,
+    "domain": [
+     -6,
+     43
+    ],
+    "rows": 615
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('ADD', ('arithmetic.monus', ('ADD', ('in', 1), ('const', 1)), ('in', 2)), ('arithmetic.multiply', ('in', 3), ('in', 3)))",
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 178323,
+   "steps": 20480862,
+   "recall": null,
+   "wall": 2.8
+  },
+  {
+   "task": "d4b_3",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1511977677,
+   "secs": 30.15,
+   "select": null,
+   "recall": null,
+   "wall": 30.2
+  },
+  {
+   "task": "d4b_3",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.xor",
+    "logic.or",
+    "arithmetic.monus",
+    "logic.not_equal"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1081873728,
+   "secs": 28.78,
+   "select": {
+    "expansions": 94578,
+    "steps": 685209,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 28.8
+  },
+  {
+   "task": "d4b_3",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.38,
+   "expansions": 11999998,
+   "steps": 1426628108,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 29.1
+  },
+  {
+   "task": "d4b_3",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      129268,
+      20503842
+     ],
+     "tables": [
+      2348,
+      421564
+     ],
+     "backward": [
+      9206,
+      0
+     ],
+     "match": [
+      221471,
+      0
+     ]
+    },
+    "expansions": 362293,
+    "steps": 20925406,
+    "stored": 15525,
+    "f1": 212,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 1174
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.monus', ('arithmetic.min2', ('arithmetic.square', ('in', 1)), ('in', 2)), ('ADD', ('in', 3), ('const', 1)))",
+   "offered": [
+    "arithmetic.min2",
+    "arithmetic.monus",
+    "arithmetic.square"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.square",
+    "arithmetic.min2",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.square",
+    "arithmetic.min2",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 362293,
+   "steps": 20925406,
+   "recall": null,
+   "wall": 3.3
+  },
+  {
+   "task": "d4b_4",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1516492526,
+   "secs": 31.51,
+   "select": null,
+   "recall": null,
+   "wall": 31.5
+  },
+  {
+   "task": "d4b_4",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.successor",
+    "arithmetic.square",
+    "arithmetic.add",
+    "logic.or"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1829138099,
+   "secs": 37.23,
+   "select": {
+    "expansions": 91914,
+    "steps": 429944,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 37.2
+  },
+  {
+   "task": "d4b_4",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.successor",
+    "arithmetic.square",
+    "arithmetic.add",
+    "logic.or",
+    "arithmetic.double",
+    "arithmetic.multiply",
+    "arithmetic.triangular",
+    "arithmetic.divides"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.04,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "expansions": 3454171,
+   "steps": 377973893,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977021,
+     "terms": "exhausted",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": true,
+     "expansions": 385236,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 7.4
+  },
+  {
+   "task": "d4b_4",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20013815
+     ],
+     "tables": [
+      2524,
+      1814479
+     ],
+     "backward": [
+      9101,
+      0
+     ],
+     "match": [
+      66759,
+      0
+     ]
+    },
+    "expansions": 207048,
+    "steps": 21828294,
+    "stored": 16037,
+    "f1": 211,
+    "domain": [
+     -6,
+     150
+    ],
+    "rows": 631
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.multiply', ('ADD', ('arithmetic.triangular', ('in', 1)), ('in', 2)), ('ADD', ('in', 3), ('const', 1)))",
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 207048,
+   "steps": 21828294,
+   "recall": null,
+   "wall": 2.9
+  },
+  {
+   "task": "d4b_5",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1041717437,
+   "secs": 24.41,
+   "select": null,
+   "recall": null,
+   "wall": 24.4
+  },
+  {
+   "task": "d4b_5",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.if_then_else",
+    "arithmetic.max2",
+    "arithmetic.min2",
+    "arithmetic.monus"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 414639,
+   "steps": 4642225,
+   "secs": 0.03,
+   "select": {
+    "expansions": 88917,
+    "steps": 297520,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d4b_5",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.if_then_else",
+    "arithmetic.max2",
+    "arithmetic.min2",
+    "arithmetic.monus"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.03,
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 4,
+   "by": "terms",
+   "expansions": 414639,
+   "steps": 4642225,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 325722,
+     "terms": "found",
+     "graph": null
+    }
+   ],
+   "recall": null,
+   "wall": 0.0
+  },
+  {
+   "task": "d4b_5",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20478119
+     ],
+     "tables": [
+      1284,
+      175982
+     ],
+     "backward": [
+      4470,
+      0
+     ],
+     "match": [
+      10865,
+      0
+     ]
+    },
+    "expansions": 145283,
+    "steps": 20654101,
+    "stored": 14622,
+    "f1": 211,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 642
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('ADD', ('arithmetic.max2', ('ADD', ('in', 1), ('in', 1)), ('in', 2)), ('ADD', ('in', 3), ('in', 3)))",
+   "offered": [
+    "arithmetic.max2"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2"
+   ],
+   "needed": [
+    "arithmetic.max2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 145283,
+   "steps": 20654101,
+   "recall": null,
+   "wall": 2.7
+  },
+  {
+   "task": "d4b_6",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1585692767,
+   "secs": 32.86,
+   "select": null,
+   "recall": null,
+   "wall": 32.9
+  },
+  {
+   "task": "d4b_6",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.triangular",
+    "arithmetic.less_than",
+    "arithmetic.remainder"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1424328008,
+   "secs": 34.67,
+   "select": {
+    "expansions": 89583,
+    "steps": 555808,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 34.7
+  },
+  {
+   "task": "d4b_6",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.09,
+   "expansions": 11999999,
+   "steps": 1403248560,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 30.0
+  },
+  {
+   "task": "d4b_6",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128664,
+      20484993
+     ],
+     "tables": [
+      2988,
+      1551505
+     ],
+     "backward": [
+      762866,
+      0
+     ],
+     "match": [
+      7118509,
+      0
+     ]
+    },
+    "expansions": 8013027,
+    "steps": 22036498,
+    "stored": 14979,
+    "f1": 211,
+    "domain": [
+     -6,
+     101
+    ],
+    "rows": 996
+   },
+   "ranked": [
+    [
+     "arithmetic.multiply",
+     10.38
+    ],
+    [
+     "logic.majority3",
+     10.38
+    ],
+    [
+     "logic.if_then_else",
+     10.38
+    ],
+    [
+     "arithmetic.quotient",
+     10.38
+    ],
+    [
+     "arithmetic.monus",
+     6.5
+    ],
+    [
+     "arithmetic.max2",
+     6.5
+    ],
+    [
+     "arithmetic.less_than",
+     6.5
+    ],
+    [
+     "logic.and",
+     6.5
+    ]
+   ],
+   "offered": [
+    "arithmetic.multiply",
+    "logic.majority3",
+    "logic.if_then_else",
+    "arithmetic.quotient"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 11.19,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 528915711,
+   "recall": null,
+   "wall": 44.4
+  },
+  {
+   "task": "d4b_7",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1213273824,
+   "secs": 22.64,
+   "select": null,
+   "recall": null,
+   "wall": 22.7
+  },
+  {
+   "task": "d4b_7",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.quotient",
+    "arithmetic.add",
+    "logic.nand",
+    "arithmetic.abs_diff"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 682158311,
+   "secs": 20.12,
+   "select": {
+    "expansions": 95244,
+    "steps": 315241,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 20.1
+  },
+  {
+   "task": "d4b_7",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 4.92,
+   "expansions": 12000000,
+   "steps": 1147801885,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 20.7
+  },
+  {
+   "task": "d4b_7",
+   "apps": 4,
+   "shape": "d4b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20633537
+     ],
+     "tables": [
+      1326,
+      158816
+     ],
+     "backward": [
+      4470,
+      0
+     ],
+     "match": [
+      16017,
+      0
+     ]
+    },
+    "expansions": 150477,
+    "steps": 20792353,
+    "stored": 14716,
+    "f1": 211,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 663
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.monus', ('ADD', ('ADD', ('in', 1), ('in', 2)), ('const', 1)), ('arithmetic.triangular', ('in', 3)))",
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 150477,
+   "steps": 20792353,
+   "recall": null,
+   "wall": 2.8
+  },
+  {
+   "task": "d5a_0",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1935848567,
+   "secs": 31.42,
+   "select": null,
+   "recall": null,
+   "wall": 31.4
+  },
+  {
+   "task": "d5a_0",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.multiply",
+    "logic.or",
+    "logic.between"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 2170394203,
+   "secs": 27.87,
+   "select": {
+    "expansions": 88917,
+    "steps": 591661,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 27.9
+  },
+  {
+   "task": "d5a_0",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.97,
+   "expansions": 11999997,
+   "steps": 2158458329,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 31.0
+  },
+  {
+   "task": "d5a_0",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128060,
+      20517215
+     ],
+     "tables": [
+      4064,
+      2622280
+     ],
+     "backward": [
+      1179844,
+      0
+     ],
+     "match": [
+      6719990,
+      0
+     ]
+    },
+    "expansions": 8031958,
+    "steps": 23139495,
+    "stored": 15282,
+    "f1": 210,
+    "domain": [
+     -6,
+     120
+    ],
+    "rows": 1016
+   },
+   "ranked": [
+    [
+     "logic.between",
+     12.66
+    ],
+    [
+     "logic.majority3",
+     12.66
+    ],
+    [
+     "logic.if_then_else",
+     12.66
+    ],
+    [
+     "arithmetic.multiply",
+     12.66
+    ],
+    [
+     "program.josephus",
+     12.66
+    ],
+    [
+     "arithmetic.quotient",
+     8.81
+    ],
+    [
+     "logic.or",
+     7.38
+    ],
+    [
+     "arithmetic.max2",
+     7.38
+    ]
+   ],
+   "offered": [
+    "logic.between",
+    "logic.majority3",
+    "logic.if_then_else",
+    "arithmetic.multiply"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 10.94,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 718183388,
+   "recall": null,
+   "wall": 45.0
+  },
+  {
+   "task": "d5a_1",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 2122159602,
+   "secs": 33.05,
+   "select": null,
+   "recall": null,
+   "wall": 33.1
+  },
+  {
+   "task": "d5a_1",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.less_than",
+    "arithmetic.is_zero",
+    "arithmetic.compare",
+    "logic.between"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 2135735354,
+   "secs": 30.77,
+   "select": {
+    "expansions": 90915,
+    "steps": 528033,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 30.8
+  },
+  {
+   "task": "d5a_1",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.85,
+   "expansions": 11999999,
+   "steps": 2707965065,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 32.2
+  },
+  {
+   "task": "d5a_1",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128060,
+      20104834
+     ],
+     "tables": [
+      1968,
+      291832
+     ],
+     "backward": [
+      409383,
+      0
+     ],
+     "match": [
+      7624280,
+      0
+     ]
+    },
+    "expansions": 8163691,
+    "steps": 20396666,
+    "stored": 15199,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 984
+   },
+   "ranked": [
+    [
+     "program.josephus",
+     10.08
+    ],
+    [
+     "arithmetic.less_than",
+     10.08
+    ],
+    [
+     "logic.if_then_else",
+     10.08
+    ],
+    [
+     "arithmetic.quotient",
+     10.08
+    ],
+    [
+     "logic.nand",
+     9.76
+    ],
+    [
+     "arithmetic.triangular",
+     9.76
+    ],
+    [
+     "logic.and",
+     9.76
+    ],
+    [
+     "arithmetic.square",
+     9.76
+    ]
+   ],
+   "offered": [
+    "program.josephus",
+    "arithmetic.less_than",
+    "logic.if_then_else",
+    "arithmetic.quotient"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 10.81,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 609535479,
+   "recall": null,
+   "wall": 38.5
+  },
+  {
+   "task": "d5a_2",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 2306218040,
+   "secs": 33.32,
+   "select": null,
+   "recall": null,
+   "wall": 33.3
+  },
+  {
+   "task": "d5a_2",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.subtract",
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1394425768,
+   "secs": 24.22,
+   "select": {
+    "expansions": 88917,
+    "steps": 473674,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 24.2
+  },
+  {
+   "task": "d5a_2",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.95,
+   "expansions": 11999997,
+   "steps": 1923757613,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977770,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 31.2
+  },
+  {
+   "task": "d5a_2",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20354059
+     ],
+     "tables": [
+      2266,
+      350321
+     ],
+     "backward": [
+      126419,
+      0
+     ],
+     "match": [
+      3035009,
+      0
+     ]
+    },
+    "expansions": 3291754,
+    "steps": 20704380,
+    "stored": 14322,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 1133
+   },
+   "ranked": [
+    [
+     "arithmetic.square",
+     5.38
+    ],
+    [
+     "arithmetic.remainder",
+     5.38
+    ],
+    [
+     "logic.and",
+     4.68
+    ],
+    [
+     "arithmetic.triangular",
+     4.68
+    ],
+    [
+     "arithmetic.min2",
+     4.12
+    ],
+    [
+     "logic.majority3",
+     3.36
+    ],
+    [
+     "program.josephus",
+     3.36
+    ],
+    [
+     "program.clamp",
+     3.36
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.monus', ('arithmetic.monus', ('arithmetic.triangular', ('in', 1)), ('arithmetic.max2', ('arithmetic.triangular', ('in', 3)), ('in', 1))), ('in', 2))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.monus",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.max2",
+    "arithmetic.monus"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 3291754,
+   "steps": 20704380,
+   "recall": null,
+   "wall": 13.3
+  },
+  {
+   "task": "d5a_3",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 2016955894,
+   "secs": 28.42,
+   "select": null,
+   "recall": null,
+   "wall": 28.4
+  },
+  {
+   "task": "d5a_3",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.majority3",
+    "arithmetic.abs_diff",
+    "arithmetic.quotient",
+    "logic.or"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1166289269,
+   "secs": 27.03,
+   "select": {
+    "expansions": 100905,
+    "steps": 492311,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 27.0
+  },
+  {
+   "task": "d5a_3",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.13,
+   "expansions": 11999997,
+   "steps": 1794161548,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2974773,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2974773,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2974773,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2974773,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 28.4
+  },
+  {
+   "task": "d5a_3",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128664,
+      21151876
+     ],
+     "tables": [
+      4492,
+      2618863
+     ],
+     "backward": [
+      906170,
+      0
+     ],
+     "match": [
+      7055471,
+      0
+     ]
+    },
+    "expansions": 8094797,
+    "steps": 23770739,
+    "stored": 13507,
+    "f1": 211,
+    "domain": [
+     -6,
+     121
+    ],
+    "rows": 1123
+   },
+   "ranked": [
+    [
+     "logic.majority3",
+     9.04
+    ],
+    [
+     "logic.if_then_else",
+     9.04
+    ],
+    [
+     "arithmetic.multiply",
+     9.04
+    ],
+    [
+     "arithmetic.quotient",
+     9.04
+    ],
+    [
+     "logic.nand",
+     8.74
+    ],
+    [
+     "arithmetic.monus",
+     8.74
+    ],
+    [
+     "arithmetic.compare",
+     8.74
+    ],
+    [
+     "program.josephus",
+     8.74
+    ]
+   ],
+   "offered": [
+    "logic.majority3",
+    "logic.if_then_else",
+    "arithmetic.multiply",
+    "arithmetic.quotient"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 9.8,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 559173029,
+   "recall": null,
+   "wall": 40.0
+  },
+  {
+   "task": "d5a_4",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1414613662,
+   "secs": 28.08,
+   "select": null,
+   "recall": null,
+   "wall": 28.1
+  },
+  {
+   "task": "d5a_4",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.between",
+    "logic.implies",
+    "arithmetic.quotient",
+    "arithmetic.divides"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1174154102,
+   "secs": 25.67,
+   "select": {
+    "expansions": 94578,
+    "steps": 309839,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 25.7
+  },
+  {
+   "task": "d5a_4",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 6.96,
+   "expansions": 11999998,
+   "steps": 1642230868,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 27.1
+  },
+  {
+   "task": "d5a_4",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      127456,
+      20640496
+     ],
+     "tables": [
+      1868,
+      289408
+     ],
+     "backward": [
+      140991,
+      0
+     ],
+     "match": [
+      1195230,
+      0
+     ]
+    },
+    "expansions": 1465545,
+    "steps": 20929904,
+    "stored": 14072,
+    "f1": 209,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 934
+   },
+   "ranked": [
+    [
+     "arithmetic.quotient",
+     4.45
+    ],
+    [
+     "logic.majority3",
+     4.45
+    ],
+    [
+     "logic.if_then_else",
+     4.45
+    ],
+    [
+     "logic.or",
+     2.26
+    ],
+    [
+     "arithmetic.is_zero",
+     2.26
+    ],
+    [
+     "logic.and",
+     2.26
+    ],
+    [
+     "logic.between",
+     2.26
+    ],
+    [
+     "arithmetic.compare",
+     2.26
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('SUB', ('arithmetic.max2', ('arithmetic.triangular', ('in', 1)), ('in', 2)), ('ADD', ('in', 1), ('in', 3))), ('in', 3))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.max2",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.triangular",
+    "arithmetic.max2",
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.triangular",
+    "arithmetic.max2",
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 1465545,
+   "steps": 20929904,
+   "recall": null,
+   "wall": 8.1
+  },
+  {
+   "task": "d5a_5",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1377085154,
+   "secs": 28.48,
+   "select": null,
+   "recall": null,
+   "wall": 28.5
+  },
+  {
+   "task": "d5a_5",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.double",
+    "arithmetic.multiply",
+    "logic.majority3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1260626552,
+   "secs": 29.3,
+   "select": {
+    "expansions": 89583,
+    "steps": 532721,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 29.3
+  },
+  {
+   "task": "d5a_5",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.17,
+   "expansions": 11999999,
+   "steps": 1295682070,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 28.6
+  },
+  {
+   "task": "d5a_5",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      129268,
+      20171453
+     ],
+     "tables": [
+      3832,
+      2414219
+     ],
+     "backward": [
+      656050,
+      0
+     ],
+     "match": [
+      7280728,
+      0
+     ]
+    },
+    "expansions": 8069878,
+    "steps": 22585672,
+    "stored": 16124,
+    "f1": 212,
+    "domain": [
+     -6,
+     126
+    ],
+    "rows": 958
+   },
+   "ranked": [
+    [
+     "logic.majority3",
+     11.31
+    ],
+    [
+     "logic.if_then_else",
+     11.31
+    ],
+    [
+     "arithmetic.multiply",
+     11.31
+    ],
+    [
+     "program.josephus",
+     11.31
+    ],
+    [
+     "arithmetic.quotient",
+     8.62
+    ],
+    [
+     "logic.nand",
+     6.7
+    ],
+    [
+     "arithmetic.abs_diff",
+     6.7
+    ],
+    [
+     "logic.or",
+     6.7
+    ]
+   ],
+   "offered": [
+    "logic.majority3",
+    "logic.if_then_else",
+    "arithmetic.multiply",
+    "program.josephus"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 10.31,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 463982099,
+   "recall": null,
+   "wall": 39.6
+  },
+  {
+   "task": "d5a_6",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1010036334,
+   "secs": 27.94,
+   "select": null,
+   "recall": null,
+   "wall": 27.9
+  },
+  {
+   "task": "d5a_6",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.double",
+    "arithmetic.successor",
+    "arithmetic.square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1594613285,
+   "secs": 27.69,
+   "select": {
+    "expansions": 94578,
+    "steps": 305144,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 27.7
+  },
+  {
+   "task": "d5a_6",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 6.65,
+   "expansions": 11999998,
+   "steps": 970399686,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "exhausted",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976355,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 26.2
+  },
+  {
+   "task": "d5a_6",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20337865
+     ],
+     "tables": [
+      1532,
+      782897
+     ],
+     "backward": [
+      1436230,
+      0
+     ],
+     "match": [
+      600347,
+      0
+     ]
+    },
+    "expansions": 2166773,
+    "steps": 21120762,
+    "stored": 15233,
+    "f1": 211,
+    "domain": [
+     -6,
+     72
+    ],
+    "rows": 766
+   },
+   "ranked": [
+    [
+     "logic.if_then_else",
+     4.97
+    ],
+    [
+     "arithmetic.quotient",
+     4.97
+    ],
+    [
+     "arithmetic.multiply",
+     3.88
+    ],
+    [
+     "logic.majority3",
+     3.88
+    ],
+    [
+     "logic.nand",
+     1.76
+    ],
+    [
+     "arithmetic.is_zero",
+     1.76
+    ],
+    [
+     "logic.between",
+     1.76
+    ],
+    [
+     "logic.and",
+     1.76
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('ADD', ('ADD', ('arithmetic.max2', ('ADD', ('in', 1), ('in', 1)), ('in', 2)), ('arithmetic.multiply', ('in', 1), ('in', 3))), ('arithmetic.multiply', ('in', 1), ('in', 3)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.multiply"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 2166773,
+   "steps": 21120762,
+   "recall": null,
+   "wall": 26.9
+  },
+  {
+   "task": "d5a_7",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1691913074,
+   "secs": 34.55,
+   "select": null,
+   "recall": null,
+   "wall": 34.6
+  },
+  {
+   "task": "d5a_7",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.and",
+    "logic.xor",
+    "program.sign",
+    "arithmetic.predecessor"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1486719760,
+   "secs": 39.61,
+   "select": {
+    "expansions": 95244,
+    "steps": 510818,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 39.6
+  },
+  {
+   "task": "d5a_7",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.51,
+   "expansions": 12000000,
+   "steps": 1499917071,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "exhausted",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 32.9
+  },
+  {
+   "task": "d5a_7",
+   "apps": 5,
+   "shape": "d5a",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128060,
+      20332949
+     ],
+     "tables": [
+      3840,
+      2667323
+     ],
+     "backward": [
+      4391753,
+      0
+     ],
+     "match": [
+      3521008,
+      0
+     ]
+    },
+    "expansions": 8044661,
+    "steps": 23000272,
+    "stored": 14928,
+    "f1": 210,
+    "domain": [
+     -6,
+     132
+    ],
+    "rows": 960
+   },
+   "ranked": [
+    [
+     "arithmetic.multiply",
+     15.78
+    ],
+    [
+     "logic.majority3",
+     15.78
+    ],
+    [
+     "logic.if_then_else",
+     15.78
+    ],
+    [
+     "program.josephus",
+     15.78
+    ],
+    [
+     "arithmetic.quotient",
+     14.79
+    ],
+    [
+     "arithmetic.successor",
+     13.77
+    ],
+    [
+     "arithmetic.monus",
+     13.69
+    ],
+    [
+     "arithmetic.compare",
+     13.69
+    ]
+   ],
+   "offered": [
+    "arithmetic.multiply",
+    "logic.majority3",
+    "logic.if_then_else",
+    "program.josephus"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 12.01,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 566885608,
+   "recall": null,
+   "wall": 68.2
+  },
+  {
+   "task": "d5b_0",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1122680031,
+   "secs": 24.67,
+   "select": null,
+   "recall": null,
+   "wall": 24.7
+  },
+  {
+   "task": "d5b_0",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "logic.not",
+    "arithmetic.add",
+    "arithmetic.is_zero",
+    "logic.between"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1175176802,
+   "secs": 23.01,
+   "select": {
+    "expansions": 89583,
+    "steps": 366150,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 23.0
+  },
+  {
+   "task": "d5b_0",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 5.59,
+   "expansions": 11999999,
+   "steps": 1300809052,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 23.1
+  },
+  {
+   "task": "d5b_0",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128664,
+      19997131
+     ],
+     "tables": [
+      3736,
+      2803034
+     ],
+     "backward": [
+      3161593,
+      0
+     ],
+     "match": [
+      4711993,
+      0
+     ]
+    },
+    "expansions": 8005986,
+    "steps": 22800165,
+    "stored": 15334,
+    "f1": 211,
+    "domain": [
+     -6,
+     144
+    ],
+    "rows": 934
+   },
+   "ranked": [
+    [
+     "arithmetic.abs_diff",
+     13.17
+    ],
+    [
+     "arithmetic.quotient",
+     13.17
+    ],
+    [
+     "logic.if_then_else",
+     13.17
+    ],
+    [
+     "logic.nand",
+     13.17
+    ],
+    [
+     "arithmetic.compare",
+     13.17
+    ],
+    [
+     "program.josephus",
+     13.17
+    ],
+    [
+     "logic.between",
+     12.38
+    ],
+    [
+     "arithmetic.monus",
+     12.38
+    ]
+   ],
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.quotient",
+    "logic.if_then_else",
+    "logic.nand"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 7.86,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 323300197,
+   "recall": null,
+   "wall": 56.5
+  },
+  {
+   "task": "d5b_1",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1764831031,
+   "secs": 32.93,
+   "select": null,
+   "recall": null,
+   "wall": 32.9
+  },
+  {
+   "task": "d5b_1",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.square",
+    "arithmetic.multiply",
+    "arithmetic.min2",
+    "logic.if_then_else"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1606052354,
+   "secs": 32.89,
+   "select": {
+    "expansions": 89583,
+    "steps": 651631,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 32.9
+  },
+  {
+   "task": "d5b_1",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.48,
+   "expansions": 11999999,
+   "steps": 1848866948,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 34.5
+  },
+  {
+   "task": "d5b_1",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20505201
+     ],
+     "tables": [
+      5978,
+      8817944
+     ],
+     "backward": [
+      11243,
+      0
+     ],
+     "match": [
+      5895,
+      0
+     ]
+    },
+    "expansions": 151176,
+    "steps": 29323145,
+    "stored": 14790,
+    "f1": 210,
+    "domain": [
+     -6,
+     249
+    ],
+    "rows": 854
+   },
+   "ranked": [
+    [
+     "arithmetic.multiply",
+     4.97
+    ],
+    [
+     "arithmetic.min2",
+     4.97
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.multiply', ('arithmetic.multiply', ('arithmetic.triangular', ('arithmetic.abs_diff', ('in', 2), ('in', 3))), ('arithmetic.min2', ('in', 1), ('in', 2))), ('arithmetic.min2', ('in', 1), ('in', 2)))",
+   "offered": [
+    "arithmetic.abs_diff",
+    "arithmetic.min2",
+    "arithmetic.multiply",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff",
+    "arithmetic.triangular",
+    "arithmetic.min2",
+    "arithmetic.multiply"
+   ],
+   "needed": [
+    "arithmetic.abs_diff",
+    "arithmetic.triangular",
+    "arithmetic.min2",
+    "arithmetic.multiply"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 151176,
+   "steps": 29323145,
+   "recall": null,
+   "wall": 3.1
+  },
+  {
+   "task": "d5b_2",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1489532190,
+   "secs": 31.0,
+   "select": null,
+   "recall": null,
+   "wall": 31.0
+  },
+  {
+   "task": "d5b_2",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.successor",
+    "logic.implies",
+    "arithmetic.less_than",
+    "arithmetic.subtract"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1564439874,
+   "secs": 35.6,
+   "select": {
+    "expansions": 95244,
+    "steps": 463585,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 35.6
+  },
+  {
+   "task": "d5b_2",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 6.86,
+   "expansions": 12000000,
+   "steps": 1409415278,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "exhausted",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 29.3
+  },
+  {
+   "task": "d5b_2",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20058784
+     ],
+     "tables": [
+      2022,
+      322819
+     ],
+     "backward": [
+      81254,
+      0
+     ],
+     "match": [
+      3053813,
+      0
+     ]
+    },
+    "expansions": 3265149,
+    "steps": 20381603,
+    "stored": 15588,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 1011
+   },
+   "ranked": [
+    [
+     "logic.and",
+     4.68
+    ],
+    [
+     "arithmetic.min2",
+     4.12
+    ],
+    [
+     "logic.majority3",
+     3.77
+    ],
+    [
+     "arithmetic.quotient",
+     3.77
+    ],
+    [
+     "logic.if_then_else",
+     3.77
+    ],
+    [
+     "program.josephus",
+     3.43
+    ],
+    [
+     "program.clamp",
+     3.43
+    ],
+    [
+     "arithmetic.multiply",
+     3.12
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.min2', ('arithmetic.min2', ('arithmetic.square', ('arithmetic.max2', ('in', 1), ('in', 2))), ('ADD', ('in', 3), ('in', 3))), ('ADD', ('in', 2), ('in', 2)))",
+   "offered": [
+    "arithmetic.max2",
+    "arithmetic.min2",
+    "arithmetic.square"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.max2",
+    "arithmetic.square",
+    "arithmetic.min2"
+   ],
+   "needed": [
+    "arithmetic.max2",
+    "arithmetic.square",
+    "arithmetic.min2"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 3265149,
+   "steps": 20381603,
+   "recall": null,
+   "wall": 12.3
+  },
+  {
+   "task": "d5b_3",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1057938395,
+   "secs": 26.99,
+   "select": null,
+   "recall": null,
+   "wall": 27.0
+  },
+  {
+   "task": "d5b_3",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.add",
+    "arithmetic.subtract",
+    "arithmetic.triangular",
+    "arithmetic.max2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1014706406,
+   "secs": 31.34,
+   "select": {
+    "expansions": 89583,
+    "steps": 323430,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 31.4
+  },
+  {
+   "task": "d5b_3",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 5.76,
+   "expansions": 11999999,
+   "steps": 954794511,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977604,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 25.7
+  },
+  {
+   "task": "d5b_3",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128060,
+      20381784
+     ],
+     "tables": [
+      1484,
+      201919
+     ],
+     "backward": [
+      4693,
+      0
+     ],
+     "match": [
+      22243,
+      0
+     ]
+    },
+    "expansions": 156480,
+    "steps": 20583703,
+    "stored": 15055,
+    "f1": 210,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 742
+   },
+   "ranked": [],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.abs_diff', ('ADD', ('SUB', ('in', 3), ('in', 1)), ('const', 1)), ('ADD', ('in', 1), ('in', 2)))",
+   "offered": [
+    "arithmetic.abs_diff"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.abs_diff"
+   ],
+   "needed": [
+    "arithmetic.abs_diff"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 156480,
+   "steps": 20583703,
+   "recall": null,
+   "wall": 2.8
+  },
+  {
+   "task": "d5b_4",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1426038193,
+   "secs": 25.99,
+   "select": null,
+   "recall": null,
+   "wall": 26.0
+  },
+  {
+   "task": "d5b_4",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.compare",
+    "arithmetic.divides",
+    "arithmetic.subtract",
+    "logic.equal"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 940056142,
+   "secs": 28.12,
+   "select": {
+    "expansions": 90915,
+    "steps": 367341,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 28.1
+  },
+  {
+   "task": "d5b_4",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 5.32,
+   "expansions": 11999999,
+   "steps": 1140302990,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977271,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 24.4
+  },
+  {
+   "task": "d5b_4",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "derived",
+    "cost": {
+     "forward": [
+      128664,
+      20081208
+     ],
+     "tables": [
+      1280,
+      177605
+     ],
+     "backward": [
+      64782,
+      0
+     ],
+     "match": [
+      834618,
+      0
+     ]
+    },
+    "expansions": 1029344,
+    "steps": 20258813,
+    "stored": 15731,
+    "f1": 211,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 640
+   },
+   "ranked": [
+    [
+     "logic.or",
+     1.73
+    ],
+    [
+     "logic.equal",
+     1.73
+    ],
+    [
+     "arithmetic.compare",
+     1.73
+    ],
+    [
+     "logic.xor",
+     1.73
+    ],
+    [
+     "logic.between",
+     1.73
+    ],
+    [
+     "logic.nand",
+     1.08
+    ],
+    [
+     "arithmetic.abs_diff",
+     1.08
+    ],
+    [
+     "logic.majority3",
+     1.08
+    ]
+   ],
+   "found": true,
+   "by": "derivation",
+   "term": "('arithmetic.successor', ('ADD', ('arithmetic.triangular', ('arithmetic.monus', ('in', 2), ('in', 3))), ('ADD', ('in', 1), ('in', 2))))",
+   "offered": [
+    "arithmetic.monus",
+    "arithmetic.successor",
+    "arithmetic.triangular"
+   ],
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.monus",
+    "arithmetic.triangular",
+    "arithmetic.successor"
+   ],
+   "needed": [
+    "arithmetic.monus",
+    "arithmetic.triangular",
+    "arithmetic.successor"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "expansions": 1029344,
+   "steps": 20258813,
+   "recall": null,
+   "wall": 5.8
+  },
+  {
+   "task": "d5b_5",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1046814262,
+   "secs": 27.08,
+   "select": null,
+   "recall": null,
+   "wall": 27.1
+  },
+  {
+   "task": "d5b_5",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.double",
+    "arithmetic.add",
+    "arithmetic.successor"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1611662071,
+   "secs": 35.8,
+   "select": {
+    "expansions": 95910,
+    "steps": 345350,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 35.8
+  },
+  {
+   "task": "d5b_5",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 6.04,
+   "expansions": 11999998,
+   "steps": 1035482155,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976022,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 25.7
+  },
+  {
+   "task": "d5b_5",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      127456,
+      20091250
+     ],
+     "tables": [
+      5040,
+      6047715
+     ],
+     "backward": [
+      4686,
+      0
+     ],
+     "match": [
+      0,
+      0
+     ]
+    },
+    "expansions": 137182,
+    "steps": 26138965,
+    "stored": 14994,
+    "f1": 209,
+    "domain": [
+     -6,
+     249
+    ],
+    "rows": 720
+   },
+   "ranked": [],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.double",
+    "arithmetic.successor",
+    "program.clamp"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 27.45,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 968586316,
+   "recall": null,
+   "wall": 30.3
+  },
+  {
+   "task": "d5b_6",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1832870303,
+   "secs": 37.83,
+   "select": null,
+   "recall": null,
+   "wall": 37.8
+  },
+  {
+   "task": "d5b_6",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.triangular",
+    "logic.or",
+    "logic.nand",
+    "arithmetic.abs_diff"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1286960318,
+   "secs": 29.06,
+   "select": {
+    "expansions": 95244,
+    "steps": 457586,
+    "cut": null
+   },
+   "recall": null,
+   "wall": 29.1
+  },
+  {
+   "task": "d5b_6",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 9.67,
+   "expansions": 12000000,
+   "steps": 1596336956,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2976189,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 33.1
+  },
+  {
+   "task": "d5b_6",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128664,
+      20004715
+     ],
+     "tables": [
+      2384,
+      402814
+     ],
+     "backward": [
+      411673,
+      0
+     ],
+     "match": [
+      7634355,
+      0
+     ]
+    },
+    "expansions": 8177076,
+    "steps": 20407529,
+    "stored": 15296,
+    "f1": 211,
+    "domain": [
+     -6,
+     36
+    ],
+    "rows": 1192
+   },
+   "ranked": [
+    [
+     "arithmetic.multiply",
+     12.24
+    ],
+    [
+     "arithmetic.min2",
+     12.24
+    ],
+    [
+     "arithmetic.remainder",
+     12.24
+    ],
+    [
+     "arithmetic.triangular",
+     11.6
+    ],
+    [
+     "arithmetic.quotient",
+     11.6
+    ],
+    [
+     "arithmetic.less_than",
+     11.6
+    ],
+    [
+     "arithmetic.compare",
+     11.6
+    ],
+    [
+     "logic.and",
+     10.77
+    ]
+   ],
+   "offered": [
+    "arithmetic.multiply",
+    "arithmetic.min2",
+    "arithmetic.remainder",
+    "arithmetic.triangular"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 8.55,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 595891894,
+   "recall": null,
+   "wall": 44.3
+  },
+  {
+   "task": "d5b_7",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "full",
+   "library": 33,
+   "need": [],
+   "offered": 33,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 12000000,
+   "steps": 1550299775,
+   "secs": 35.1,
+   "select": null,
+   "recall": null,
+   "wall": 35.1
+  },
+  {
+   "task": "d5b_7",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "pair4",
+   "library": 33,
+   "need": [],
+   "offered": [
+    "arithmetic.square",
+    "arithmetic.add",
+    "logic.or",
+    "arithmetic.multiply"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 3014294,
+   "steps": 25029278,
+   "secs": 0.09,
+   "select": {
+    "expansions": 88251,
+    "steps": 429967,
+    "cut": null
+   },
+   "train": [
+    64,
+    64
+   ],
+   "interp": [
+    32,
+    32
+   ],
+   "extrap": [
+    32,
+    32
+   ],
+   "called": [
+    "arithmetic.multiply",
+    "arithmetic.square"
+   ],
+   "needed": [
+    "arithmetic.multiply",
+    "arithmetic.square"
+   ],
+   "outcome": "found_exact",
+   "success": true,
+   "nodes": 5,
+   "by": "terms",
+   "recall": null,
+   "wall": 0.1
+  },
+  {
+   "task": "d5b_7",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "widen",
+   "library": 33,
+   "need": [],
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 12.39,
+   "expansions": 11999999,
+   "steps": 1492534335,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 2977937,
+     "terms": "out_of_budget: expansions",
+     "graph": "out_of_budget"
+    }
+   ],
+   "recall": null,
+   "wall": 47.4
+  },
+  {
+   "task": "d5b_7",
+   "apps": 5,
+   "shape": "d5b",
+   "arm": "dyn",
+   "library": 33,
+   "need": [],
+   "dyn": {
+    "status": "no derivation",
+    "cost": {
+     "forward": [
+      128664,
+      20212774
+     ],
+     "tables": [
+      4599,
+      5660882
+     ],
+     "backward": [
+      9101,
+      0
+     ],
+     "match": [
+      0,
+      0
+     ]
+    },
+    "expansions": 142364,
+    "steps": 25873656,
+    "stored": 15777,
+    "f1": 211,
+    "domain": [
+     -6,
+     249
+    ],
+    "rows": 657
+   },
+   "ranked": [],
+   "offered": [
+    "arithmetic.triangular",
+    "arithmetic.square",
+    "arithmetic.less_than",
+    "program.sign"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "secs": 67.68,
+   "by": null,
+   "expansions": 12000000,
+   "steps": 1756964141,
+   "recall": null,
+   "wall": 72.3
+  }
+ ]
+}
