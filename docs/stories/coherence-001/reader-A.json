@@ -1,0 +1,1304 @@
+[
+ {
+  "id": "S001",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"share her eyes\" is meaningless; unclear who they are"
+ },
+ {
+  "id": "S002",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled sentence about mommy, daddy and ice-cream"
+ },
+ {
+  "id": "S003",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Broken sentence with stray quote, meaningless"
+ },
+ {
+  "id": "S004",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he had seen a ball, ben!\" is incoherent; new name"
+ },
+ {
+  "id": "S005",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"what bloom saw flowers and flowers\" is meaningless"
+ },
+ {
+  "id": "S006",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"they say goodbye and the little girl\" is ungrammatical"
+ },
+ {
+  "id": "S007",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unattributed speech \"looking for us\" makes no sense"
+ },
+ {
+  "id": "S008",
+  "first_break": 4,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim (he) becomes \"she\""
+ },
+ {
+  "id": "S009",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Moral statement is garbled repetition of \"kind\""
+ },
+ {
+  "id": "S010",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled sentence mixing bear, timmy and her mom"
+ },
+ {
+  "id": "S011",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced monster replaces timmy as protagonist"
+ },
+ {
+  "id": "S012",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"they make noises and dragons\" is meaningless"
+ },
+ {
+  "id": "S013",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"what bloom saw beautiful flowers\" is meaningless"
+ },
+ {
+  "id": "S014",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Mia put mia in a jar; garbled speech"
+ },
+ {
+  "id": "S015",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unintroduced little girl; \"he began to shine\" meaningless"
+ },
+ {
+  "id": "S016",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"i you m sorry, lily\" ungrammatical; lily unintroduced"
+ },
+ {
+  "id": "S017",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the moral of the story is a bit dizzy\""
+ },
+ {
+  "id": "S018",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"took his mom and it walked home to fly down\""
+ },
+ {
+  "id": "S019",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the mouse is happy and had ever seen\" is broken"
+ },
+ {
+  "id": "S020",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unknown binky, truncated apology; meaningless"
+ },
+ {
+  "id": "S021",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"it was so many people to hear them\""
+ },
+ {
+  "id": "S022",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced monster replaces timmy as protagonist"
+ },
+ {
+  "id": "S023",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he told her a toy that she started to move\""
+ },
+ {
+  "id": "S024",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Puppy told them to admire their hands; garbled"
+ },
+ {
+  "id": "S025",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"i don't give you\" is meaningless"
+ },
+ {
+  "id": "S026",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"sorry, i can not nice\" is ungrammatical"
+ },
+ {
+  "id": "S027",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Lily's speech about knob on knee is meaningless"
+ },
+ {
+  "id": "S028",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fixing \"your shrimp\" comes from nowhere"
+ },
+ {
+  "id": "S029",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Bee suddenly has a daughter and pet; garbled"
+ },
+ {
+  "id": "S030",
+  "first_break": 4,
+  "type": "loop",
+  "whole_story_coherent": false,
+  "note": "Repeats \"both shared their lunch\""
+ },
+ {
+  "id": "S031",
+  "first_break": 3,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Buzzy the bee becomes \"the little boy\""
+ },
+ {
+  "id": "S032",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Broken quotes, \"i need to work\", meaningless"
+ },
+ {
+  "id": "S033",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"she saw it anywhere\" is meaningless"
+ },
+ {
+  "id": "S034",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Sad girl suddenly excited; garbled clause"
+ },
+ {
+  "id": "S035",
+  "first_break": 2,
+  "type": "loop",
+  "whole_story_coherent": false,
+  "note": "Repeats \"said, hi!\""
+ },
+ {
+  "id": "S036",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the triangle was a very light\" is meaningless"
+ },
+ {
+  "id": "S037",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fragment \"mia.\" says nothing"
+ },
+ {
+  "id": "S038",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"you should be fixed and smiled\" is meaningless"
+ },
+ {
+  "id": "S039",
+  "first_break": 6,
+  "type": "loop",
+  "whole_story_coherent": false,
+  "note": "Repeats \"played all day\" pattern, garbled"
+ },
+ {
+  "id": "S040",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"solve the phone from her dad\" is meaningless"
+ },
+ {
+  "id": "S041",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"flowers had a pink flowers in <unk>\""
+ },
+ {
+  "id": "S042",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"ran away from the dog barks and runs to\""
+ },
+ {
+  "id": "S043",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced little girl replaces timmy"
+ },
+ {
+  "id": "S044",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"they loved to play in the family\""
+ },
+ {
+  "id": "S045",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"told him a story that to help the dog\""
+ },
+ {
+  "id": "S046",
+  "first_break": 2,
+  "type": "loop",
+  "whole_story_coherent": false,
+  "note": "Second \"learned that ... careful and listen\" moral"
+ },
+ {
+  "id": "S047",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Fluffy (she) thanks \"the bunny\", identity confused"
+ },
+ {
+  "id": "S048",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"she couldn't listen to see it again\""
+ },
+ {
+  "id": "S049",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mia smiled and thanked mia, mia\""
+ },
+ {
+  "id": "S050",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim the cat speaks as \"she\"; about a dog"
+ },
+ {
+  "id": "S051",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"felt a pain and drop it\" unclear"
+ },
+ {
+  "id": "S052",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"waved her arms and so cozy\""
+ },
+ {
+  "id": "S053",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unattributed fragment about an unintroduced boy"
+ },
+ {
+  "id": "S054",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fragment \"the little dog.\""
+ },
+ {
+  "id": "S055",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mia breathes mia's cup\""
+ },
+ {
+  "id": "S056",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Max replaces lily as protagonist"
+ },
+ {
+  "id": "S057",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"together he was ants\""
+ },
+ {
+  "id": "S058",
+  "first_break": 7,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unintroduced bear \"sorry for helping me\""
+ },
+ {
+  "id": "S059",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"a small endless sunny, the pirate\""
+ },
+ {
+  "id": "S060",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the red ball has a pink car\""
+ },
+ {
+  "id": "S061",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "\"the mommy was proud of himself\"; timmy gone"
+ },
+ {
+  "id": "S062",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim the boy barks"
+ },
+ {
+  "id": "S063",
+  "first_break": 5,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"helped the sound of a beautiful drove off\""
+ },
+ {
+  "id": "S064",
+  "first_break": 4,
+  "type": "contradiction",
+  "whole_story_coherent": false,
+  "note": "They no longer see the truck they just saw"
+ },
+ {
+  "id": "S065",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the most spot from a garden ... how he wrote\""
+ },
+ {
+  "id": "S066",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced lily appears in lucy's place"
+ },
+ {
+  "id": "S067",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"i are sorry for mom\" is meaningless"
+ },
+ {
+  "id": "S068",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Fluffy shifts from \"she\" to \"his\""
+ },
+ {
+  "id": "S069",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Empty quotation; unclear who hugged whom"
+ },
+ {
+  "id": "S070",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"any ants or ants?\" with unknown lila"
+ },
+ {
+  "id": "S071",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Ben referred to as \"she\""
+ },
+ {
+  "id": "S072",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he is the best car\""
+ },
+ {
+  "id": "S073",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"escape but it was too better\""
+ },
+ {
+  "id": "S074",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Sad emma becomes \"they were so excited\"; garbled"
+ },
+ {
+  "id": "S075",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"perfect family would love out of them\""
+ },
+ {
+  "id": "S076",
+  "first_break": 5,
+  "type": "contradiction",
+  "whole_story_coherent": false,
+  "note": "The family thanks \"the family again\""
+ },
+ {
+  "id": "S077",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"stop and truck\" is meaningless"
+ },
+ {
+  "id": "S078",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Spot the dog is \"named tim\""
+ },
+ {
+  "id": "S079",
+  "first_break": 5,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Puppy appears as already known, takes over"
+ },
+ {
+  "id": "S080",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim the boy barks"
+ },
+ {
+  "id": "S081",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim replaces lily as protagonist"
+ },
+ {
+  "id": "S082",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"did not see the sun again\" is meaningless here"
+ },
+ {
+  "id": "S083",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mia will not get hurt mia\""
+ },
+ {
+  "id": "S084",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "The home is \"sweet and juicy\""
+ },
+ {
+  "id": "S085",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he learned the lesson : good\""
+ },
+ {
+  "id": "S086",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"felt a way he could find a game\""
+ },
+ {
+  "id": "S087",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"good to mail a , .\" is broken"
+ },
+ {
+  "id": "S088",
+  "first_break": 5,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the moral of the story is not scary\""
+ },
+ {
+  "id": "S089",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Empty quotation; unclear who hugged whom"
+ },
+ {
+  "id": "S090",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"so happy to worry and came out of its new flowers\""
+ },
+ {
+  "id": "S091",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Sad emma; \"they were so excited\", garbled"
+ },
+ {
+  "id": "S092",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"it was a very hot and the cane\""
+ },
+ {
+  "id": "S093",
+  "first_break": 3,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced girl \"proud of himself\" replaces bug"
+ },
+ {
+  "id": "S094",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mia's mom took mia\" mia says"
+ },
+ {
+  "id": "S095",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled lesson sentence"
+ },
+ {
+  "id": "S096",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Thanks unintroduced bear \"for saving him\"; confused"
+ },
+ {
+  "id": "S097",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he was so sad, she quickly put the stick back\""
+ },
+ {
+  "id": "S098",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mouse flew down to the mouse\""
+ },
+ {
+  "id": "S099",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Mouse says \"i am you too\" to a doll"
+ },
+ {
+  "id": "S100",
+  "first_break": 3,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Rabbit (he) becomes \"she\""
+ },
+ {
+  "id": "S101",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"it was just behind a .\" broken speech"
+ },
+ {
+  "id": "S102",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"what about this food\" makes no sense"
+ },
+ {
+  "id": "S103",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Long garbled sentence about mommy's friends"
+ },
+ {
+  "id": "S104",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Mia replaces lily as tom's twin"
+ },
+ {
+  "id": "S105",
+  "first_break": 4,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Rabbit becomes \"the little boy\""
+ },
+ {
+  "id": "S106",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"it was so sweet and juicy\" has no referent"
+ },
+ {
+  "id": "S107",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Mia replaces lily"
+ },
+ {
+  "id": "S108",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the man smiled and said.\" empty; man unintroduced"
+ },
+ {
+  "id": "S109",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"excited to explore and the squirrel\""
+ },
+ {
+  "id": "S110",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim replaces lily as protagonist"
+ },
+ {
+  "id": "S111",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fragment \"mia.\" says nothing"
+ },
+ {
+  "id": "S112",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"it was just seen!\" meaningless"
+ },
+ {
+  "id": "S113",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the flowers infants bloom and put them together\""
+ },
+ {
+  "id": "S114",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"gave him to the dog was not a little boy\""
+ },
+ {
+  "id": "S115",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"it was a very important.\" incomplete"
+ },
+ {
+  "id": "S116",
+  "first_break": 5,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"get the box and honest things\""
+ },
+ {
+  "id": "S117",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he tried to open it, but then we're good!\""
+ },
+ {
+  "id": "S118",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"followed the rabbit if way to have lots of fun\""
+ },
+ {
+  "id": "S119",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim replaces lily as protagonist"
+ },
+ {
+  "id": "S120",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced max and \"she\" replace dragon and mouse"
+ },
+ {
+  "id": "S121",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unknown binky \"too sunny to relax\""
+ },
+ {
+  "id": "S122",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he held the ball and blue\""
+ },
+ {
+  "id": "S123",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"as they walked back home, it was a bug!\""
+ },
+ {
+  "id": "S124",
+  "first_break": 1,
+  "type": "drift",
+  "whole_story_coherent": false,
+  "note": "Jumps to \"she came in the pool\""
+ },
+ {
+  "id": "S125",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Lucy replaces lily"
+ },
+ {
+  "id": "S126",
+  "first_break": 5,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the end, they had a plan\" mid-story"
+ },
+ {
+  "id": "S127",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled flowers sentence introducing ali"
+ },
+ {
+  "id": "S128",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unintroduced bear; \"she had never seen before\""
+ },
+ {
+  "id": "S129",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"she put it in a hand\""
+ },
+ {
+  "id": "S130",
+  "first_break": 5,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled rabbit speech \"you can trust them\""
+ },
+ {
+  "id": "S131",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Sue replaces lily"
+ },
+ {
+  "id": "S132",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"they gave spot to go back at the store\""
+ },
+ {
+  "id": "S133",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"have things that they could be mean\""
+ },
+ {
+  "id": "S134",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"very special, but he knew that she hugged her\""
+ },
+ {
+  "id": "S135",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"lily and the motor, but it was so happy\""
+ },
+ {
+  "id": "S136",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"packed up as the splitting and took it inside\""
+ },
+ {
+  "id": "S137",
+  "first_break": 4,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"had been hair for a long as he could help\""
+ },
+ {
+  "id": "S138",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled flight sentence ending \"a little girl named lily\""
+ },
+ {
+  "id": "S139",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Bob the sheep becomes a frog"
+ },
+ {
+  "id": "S140",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "A rabbit replaces sammy the squirrel"
+ },
+ {
+  "id": "S141",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"as fast as they could find the ash\""
+ },
+ {
+  "id": "S142",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"they hugged him\" with no referents"
+ },
+ {
+  "id": "S143",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"i have a big, because it was so weird\""
+ },
+ {
+  "id": "S144",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim the cat speaks as \"she\""
+ },
+ {
+  "id": "S145",
+  "first_break": 6,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Thanks an unexplained \"ben\""
+ },
+ {
+  "id": "S146",
+  "first_break": 3,
+  "type": "contradiction",
+  "whole_story_coherent": false,
+  "note": "Happy reunion immediately becomes \"not happy\""
+ },
+ {
+  "id": "S147",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Lucy replaces lily"
+ },
+ {
+  "id": "S148",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fragment \"lily's mom.\""
+ },
+ {
+  "id": "S149",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"eating lots of dolls\""
+ },
+ {
+  "id": "S150",
+  "first_break": 4,
+  "type": "drift",
+  "whole_story_coherent": false,
+  "note": "Shifts to unrelated lily and ben"
+ },
+ {
+  "id": "S151",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced lily apologises for nothing"
+ },
+ {
+  "id": "S152",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"she knew that was very proud of her\""
+ },
+ {
+  "id": "S153",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fragment \"as he enjoyed his new wand!\""
+ },
+ {
+  "id": "S154",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mia breathes mia's dress\""
+ },
+ {
+  "id": "S155",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"timmy's family, they said no\" garbled"
+ },
+ {
+  "id": "S156",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"they said goodbye to the way\""
+ },
+ {
+  "id": "S157",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the sun started to dig around\""
+ },
+ {
+  "id": "S158",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"bob had so much.\" incomplete"
+ },
+ {
+  "id": "S159",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Binky replaces fluffy"
+ },
+ {
+  "id": "S160",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"did not hear the ants on each other\""
+ },
+ {
+  "id": "S161",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he had learned to be important\""
+ },
+ {
+  "id": "S162",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Opens with garbled moral about a funny sound"
+ },
+ {
+  "id": "S163",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"buzzy told the boy was scared\""
+ },
+ {
+  "id": "S164",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unintroduced \"she had helped the truck\""
+ },
+ {
+  "id": "S165",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Fragment \"mia.\" says nothing"
+ },
+ {
+  "id": "S166",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"i can use a your toy\" garbled speech"
+ },
+ {
+  "id": "S167",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unintroduced man \"so happy to be able\""
+ },
+ {
+  "id": "S168",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"he was so happy and they hugged it\""
+ },
+ {
+  "id": "S169",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Tim the cat speaks as \"she\""
+ },
+ {
+  "id": "S170",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"put on her dress - and mia\" garbled"
+ },
+ {
+  "id": "S171",
+  "first_break": 5,
+  "type": "loop",
+  "whole_story_coherent": false,
+  "note": "Repeats \"a blue ball\" and contradicts tom's red ball"
+ },
+ {
+  "id": "S172",
+  "first_break": 1,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Unintroduced little girl replaces timmy"
+ },
+ {
+  "id": "S173",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"dreaming of when they looked out\" garbled"
+ },
+ {
+  "id": "S174",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"buzzy's mum and the motor was very important\""
+ },
+ {
+  "id": "S175",
+  "first_break": 2,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Unattributed fragment \"you can be!\""
+ },
+ {
+  "id": "S176",
+  "first_break": 4,
+  "type": "loop",
+  "whole_story_coherent": false,
+  "note": "Repeats \"both talked and laughed\""
+ },
+ {
+  "id": "S177",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"the triangle was a toy box\""
+ },
+ {
+  "id": "S178",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"she knew that was too late\" no context"
+ },
+ {
+  "id": "S179",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Ants: \"he\" and careful with no referent"
+ },
+ {
+  "id": "S180",
+  "first_break": 3,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"share your with our love\" garbled speech"
+ },
+ {
+  "id": "S181",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "Garbled sentence about fight and excitement"
+ },
+ {
+  "id": "S182",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Bob becomes \"she\""
+ },
+ {
+  "id": "S183",
+  "first_break": 2,
+  "type": "character",
+  "whole_story_coherent": false,
+  "note": "Fluffy is separated from \"he\" who has fluffy"
+ },
+ {
+  "id": "S184",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"amazing sight - and her way to the river\""
+ },
+ {
+  "id": "S185",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"buzzy told \u2122 s parents ... made the earth\""
+ },
+ {
+  "id": "S186",
+  "first_break": 1,
+  "type": "nonsense",
+  "whole_story_coherent": false,
+  "note": "\"mia breathes leo's dress\""
+ }
+]

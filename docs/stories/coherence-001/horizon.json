@@ -1,0 +1,113 @@
+{
+ "FR-story-open": {
+  "A": {
+   "stories": 62,
+   "horizon_sentences_mean": 0.7580645161290323,
+   "horizon_sentences_median": 0.0,
+   "share_breaking_in_first_sentence": 0.5806451612903226,
+   "share_horizon_ge_3": 0.0967741935483871,
+   "horizon_words_mean": 5.935483870967742,
+   "types": {
+    "nonsense": 47,
+    "character": 12,
+    "loop": 2,
+    "drift": 1
+   }
+  },
+  "B": {
+   "stories": 62,
+   "horizon_sentences_mean": 0.5161290322580645,
+   "horizon_sentences_median": 0.0,
+   "share_breaking_in_first_sentence": 0.6451612903225806,
+   "share_horizon_ge_3": 0.03225806451612903,
+   "horizon_words_mean": 4.048387096774194,
+   "types": {
+    "contradiction": 1,
+    "nonsense": 42,
+    "character": 15,
+    "loop": 1,
+    "drift": 3
+   }
+  }
+ },
+ "H2xL": {
+  "A": {
+   "stories": 62,
+   "horizon_sentences_mean": 1.1451612903225807,
+   "horizon_sentences_median": 1.0,
+   "share_breaking_in_first_sentence": 0.41935483870967744,
+   "share_horizon_ge_3": 0.1774193548387097,
+   "horizon_words_mean": 10.274193548387096,
+   "types": {
+    "nonsense": 46,
+    "character": 13,
+    "loop": 3
+   }
+  },
+  "B": {
+   "stories": 62,
+   "horizon_sentences_mean": 0.7580645161290323,
+   "horizon_sentences_median": 0.0,
+   "share_breaking_in_first_sentence": 0.532258064516129,
+   "share_horizon_ge_3": 0.08064516129032258,
+   "horizon_words_mean": 6.096774193548387,
+   "types": {
+    "nonsense": 43,
+    "character": 17,
+    "drift": 2
+   }
+  }
+ },
+ "H2xL+R": {
+  "A": {
+   "stories": 62,
+   "horizon_sentences_mean": 0.9193548387096774,
+   "horizon_sentences_median": 0.0,
+   "share_breaking_in_first_sentence": 0.5483870967741935,
+   "share_horizon_ge_3": 0.14516129032258066,
+   "horizon_words_mean": 7.82258064516129,
+   "types": {
+    "nonsense": 44,
+    "character": 13,
+    "contradiction": 3,
+    "drift": 1,
+    "loop": 1
+   }
+  },
+  "B": {
+   "stories": 62,
+   "horizon_sentences_mean": 0.5161290322580645,
+   "horizon_sentences_median": 0.0,
+   "share_breaking_in_first_sentence": 0.6612903225806451,
+   "share_horizon_ge_3": 0.03225806451612903,
+   "horizon_words_mean": 4.016129032258065,
+   "types": {
+    "nonsense": 42,
+    "character": 16,
+    "contradiction": 2,
+    "drift": 2
+   }
+  }
+ },
+ "paired_vs_FR": {
+  "H2xL": {
+   "mean_horizon_diff_sentences": 0.31451612903225806,
+   "se": 0.14325753813550962,
+   "n": 62,
+   "better": 23,
+   "worse": 14
+  },
+  "H2xL+R": {
+   "mean_horizon_diff_sentences": 0.08064516129032258,
+   "se": 0.16749055727943557,
+   "n": 62,
+   "better": 17,
+   "worse": 18
+  }
+ },
+ "agreement": {
+  "exact_first_break": 0.7849462365591398,
+  "within_1": 0.8924731182795699,
+  "spearman_like_corr": 0.7099704154490465
+ }
+}
