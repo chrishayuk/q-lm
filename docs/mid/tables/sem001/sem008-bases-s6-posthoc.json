@@ -1,0 +1,32 @@
+{
+ "ckpt/ctx100k-H1@3+K4@3": {
+  "dim": 64,
+  "merged": 0.613,
+  "local": 0.637,
+  "global": 0.688
+ },
+ "ckpt/ctx10k-H1": {
+  "dim": 32,
+  "merged": 0.544,
+  "local": 0.625,
+  "global": 0.625
+ },
+ "ckpt/ctx100k-ro30000-H1@3+K4@3": {
+  "dim": 64,
+  "merged": 0.613,
+  "local": 0.637,
+  "global": 0.688
+ },
+ "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xL": {
+  "dim": 64,
+  "merged": 0.613,
+  "local": 0.637,
+  "global": 0.688
+ },
+ "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR": {
+  "dim": 64,
+  "merged": 0.613,
+  "local": 0.637,
+  "global": 0.688
+ }
+}
