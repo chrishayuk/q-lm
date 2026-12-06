@@ -166,6 +166,34 @@
    "complete": true,
    "lambda": 1e-07,
    "train_sentences": 30000
+  },
+  "CQK1@H2xLR": {
+   "base": "H2xL+R",
+   "dev_bits": 4.222170713737707,
+   "delta_vs_H2x": -0.006507013488464608,
+   "rank": 8,
+   "qk_params": 2048,
+   "value_params": 0,
+   "best_iter": 70,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.2389",
+    "10: 4.2282",
+    "20: 4.2255",
+    "30: 4.2232",
+    "40: 4.2229",
+    "50: 4.2230",
+    "60: 4.2225",
+    "70: 4.2222",
+    "80: 4.2224",
+    "90: 4.2225",
+    "100: 4.2227"
+   ],
+   "gradcheck": 5.419157562516802e-08,
+   "seconds": 2072.1593430042267,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000
   }
  },
  "base": {

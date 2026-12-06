@@ -96,4 +96,14 @@ asked about.
 
 ## Repeat on the stronger bases
 
-CQK1 and LQK1 on H2xL+R (`GEN004_BASE=H2xL+R`, suffix `@H2xLR`): PENDING.
+CQK1 and LQK1 on H2xL+R (`GEN004_BASE=H2xL+R`, suffix `@H2xLR`: H2xL's tables from 100k sentences and the refitted
+readout, all frozen; the Q and K fit on the same 30k sentences):
+
+| arm | best dev bits | vs H2xL+R 4.2287 | best iteration |
+|---|---|---|---|
+| CQK1@H2xLR | 4.2222 | -0.0065 | 70 |
+| LQK1@H2xLR | 4.2242 | -0.0045 | 20 |
+
+On the stronger base, contextual still beats lexical, but by less: 1.4× rather than 2×, and both gains are about half
+their size on H2x. Some of what contextual addressing found on H2x, H2xL's larger value tables already supply.
+H2xL was not repeated separately: H2xL+R contains its tables.
