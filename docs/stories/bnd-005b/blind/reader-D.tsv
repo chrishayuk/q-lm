@@ -1,0 +1,282 @@
+S282	3	nonsense	2	n	2	"i will be my friend" meaningless
+S281	2	nonsense	2	n	1	subjectless fragment
+S280	2	loop	5	n	2	restates sentence 1; later queen becomes he
+S279	3	character	5	n	3	told "him", then a man appears
+S278	3	loop	5	y	4	restates the toy box
+S277	4	loop	5	y	4	repeats "they are happy"
+S276	5	loop	5	y	4	restates having fun
+S275	3	loop	5	y	3	restates playing with family in park
+S274	6	character	5	y	5	mom appears, thanked for helping each other
+S273	4	character	5	n	3	"the man" never introduced
+S272	2	nonsense	3	y	2	in the garden yet "got around her room"
+S271	2	nonsense	4	y	2	"tom is a fork"
+S270	2	character	5	y	4	"visit her" with no referent, repeats every day
+S269	3	character	4	n	3	new friend also called timmy
+S268	5	loop	5	y	4	repeats "they are happy"
+S267	2	nonsense	2	y	2	"sorry for being to make a good time"
+S266	2	nonsense	2	y	3	"his dad's bow and a bow"
+S265	2	nonsense	4	y	5	"find a big garden with her" dangling
+S264	7	loop	5	y	5	restates going to the park
+S263	3	loop	5	y	3	restates having a helicopter
+S262	1	drift	5	n	2	grateful for whose help; nothing links to corn
+S261	1	nonsense	4	y	3	"big vine lying tree"
+S260	1	character	4	n	3	lady becomes "he"
+S259	3	loop	4	y	3	repeats sentence 1
+S258	1	character	5	n	3	queen referred to as he
+S257	2	character	3	n	2	mia never introduced
+S256	1	character	4	n	3	"his garden"; then lily and a boy appear
+S255	2	nonsense	1	n	1	garbled dialogue, addresses mom
+S254	2	nonsense	1	y	1	"they were sorry and lily"
+S253	2	character	2	n	1	bobo replaces chirpy
+S252	4	loop	5	y	3	restates eating; dinner becomes lunch
+S251	3	character	5	n	2	sara and tom appear
+S250	1	loop	5	y	2	restates the prompt
+S249	1	nonsense	2	n	3	"max said , max"
+S248	2	nonsense	3	y	2	"tom says , tom says"
+S247	1	character	4	n	2	"he" with no referent; fox appears
+S246	3	loop	5	y	3	repeats "they were happy"
+S245	1	nonsense	4	y	2	"they were all and their toys"
+S244	2	nonsense	5	y	4	"help her" with no referent
+S243	2	nonsense	4	n	4	"a little boy named mrs"; switches to timmy
+S242	3	nonsense	4	y	2	continues after "the end"; "done their special picnic"
+S241	2	nonsense	3	y	2	"the race was the wind"
+S240	4	contradiction	4	y	3	proud, then "done the wrong thing"
+S239	4	character	5	n	2	after "the end", unknown "they" and uncle
+S238	1	character	4	n	3	lady becomes bob / he
+S237	1	nonsense	3	y	1	"they are many friends like to play"
+S236	1	contradiction	4	y	4	elderly man is three years old
+S235	3	loop	4	y	3	repeats sentence 2
+S234	5	loop	5	y	3	repeats "they are happy"
+S233	1	nonsense	1	n	1	max says "okay , max"
+S232	1	nonsense	3	n	3	"loved to play with ." incomplete; then tim
+S231	3	loop	4	n	2	restates finding pond
+S230	1	character	1	n	1	ben never introduced
+S229	4	loop	5	y	4	restates box filled with flowers
+S228	3	nonsense	3	y	2	"pretend that are a big box"
+S227	4	loop	4	y	3	restates having fun; then "never been fun"
+S226	3	loop	5	y	4	repeats "they have fun"
+S225	3	nonsense	2	n	2	"she says , ben says"
+S224	4	nonsense	4	n	5	"asked the old , what was inside"
+S223	3	nonsense	4	y	4	"saw a big helicopter up", restating
+S222	5	loop	4	y	3	repeats "they were happy"
+S221	1	nonsense	1	y	1	"very loud and the blocks"
+S220	2	character	5	n	1	"he" with no referent
+S219	2	nonsense	3	n	2	"timmy's mom said timmy"
+S218	5	character	5	n	3	butterfly never introduced
+S217	4	loop	5	y	3	repeats "they have fun"
+S216	2	drift	3	y	2	no lesson to forget
+S215	4	loop	5	y	3	repeats sentence 2
+S214	2	character	4	n	2	timmy/tim confusion, then cat
+S213	1	contradiction	5	y	1	likes cars but says they are not fun
+S212	5	loop	5	y	4	repeats "they have fun"
+S211	3	drift	4	n	3	"the little girl ... what she had done" unmotivated
+S210	5	drift	5	y	4	suddenly sorry for no reason
+S209	3	nonsense	2	n	2	"thank you for me"
+S208	3	character	3	n	2	dragon thanks "the dragon"
+S207	5	character	5	n	3	shopkeeper appears
+S206	2	contradiction	4	y	3	excited then sad about unknown "it"
+S205	1	nonsense	3	y	2	"tom is a good star"
+S204	4	contradiction	4	y	3	says she did not want to play
+S203	5	character	5	n	4	they see "ben and lily"
+S202	2	nonsense	5	y	2	"they were yellow and green"
+S201	3	loop	5	y	3	restates friends
+S200	1	nonsense	3	y	3	wanted to catch a tree
+S199	4	contradiction	4	y	3	learned he should not be careful
+S198	2	nonsense	2	y	2	"they were red and yellow , ben"
+S197	1	character	3	n	2	"he" with no referent; little girl
+S196	6	nonsense	5	y	4	"a red car that it liked to play with the toys"
+S195	4	loop	5	y	3	restates the prompt
+S194	3	nonsense	2	n	2	"i did not mean to you"
+S193	3	loop	5	y	3	repeats "they have fun"
+S192	2	loop	4	y	2	restates sentence 1
+S191	2	loop	5	y	3	restates playing with ball
+S190	7	loop	5	y	5	restates being happy / fun
+S189	1	nonsense	1	y	1	"ben says ." with nothing said
+S188	4	nonsense	4	y	4	"told him that he had been ."
+S187	6	loop	5	y	6	restates having a new friend
+S186	3	nonsense	4	y	4	"a helicopter for his helicopter"
+S185	3	nonsense	4	y	3	"helped her mom's room"
+S184	1	nonsense	4	y	2	"they like to play with ." incomplete
+S183	3	character	5	n	2	ben addressed, never introduced
+S182	3	nonsense	4	y	3	"go back on the tree , but then his friend was a little cat"
+S181	1	character	4	n	3	"he" with no referent
+S180	1	character	5	n	3	billy the goat becomes timmy
+S179	3	drift	4	y	3	"can we fix it" with nothing broken
+S178	1	character	5	n	5	chirpy replaced by jack
+S177	2	character	5	n	2	"the girl" never introduced
+S176	4	loop	5	y	4	restates having fun
+S175	3	nonsense	2	y	2	"sam says ." with nothing said
+S174	5	nonsense	4	y	4	"found a new time"
+S173	1	contradiction	5	n	4	elderly man three years old; then lucy
+S172	4	nonsense	5	y	3	"watched as it flew away", no referent
+S171	1	nonsense	3	n	2	"a man said goodbye by himself"
+S170	1	nonsense	4	y	4	"feed her" with no referent
+S169	2	character	4	n	1	addresses sara, not mia
+S168	1	character	4	n	3	"the children" never introduced
+S167	4	character	4	n	2	dog appears unintroduced
+S166	1	contradiction	5	y	2	queen excited to see the queen
+S165	1	nonsense	4	n	2	incomplete sentence; lucy replaces chirpy
+S164	4	nonsense	4	y	3	"a bad cough and a dragon"
+S163	6	loop	5	y	4	repeats "proud of their work"
+S162	1	nonsense	3	n	2	sentence without subject
+S161	2	character	4	n	1	lady thanks "the lady"
+S160	2	character	5	n	2	ben replaces tom
+S159	2	nonsense	4	y	3	"told him to the firemen"
+S158	1	character	5	n	3	lady becomes he
+S157	2	nonsense	2	y	2	"they breathes the surface"
+S156	1	contradiction	5	y	4	lady is three years old
+S155	1	character	3	n	2	princess becomes he
+S154	4	nonsense	4	n	3	"put on her toys and eat snacks with their toys"
+S153	1	drift	4	n	2	"everyone loved the story"; then a little girl
+S152	1	character	5	n	3	"he" with no referent
+S151	5	loop	5	y	4	repeats "they are happy"
+S150	3	contradiction	3	y	2	anxious queen suddenly very happy, then repeats
+S149	9	nonsense	5	y	6	continues after "the end"; "proud of her ."
+S148	6	loop	4	y	5	repeats "they are happy"
+S147	3	loop	5	y	2	repeats "they have fun"
+S146	3	loop	5	y	3	repeats "they have fun"
+S145	1	nonsense	2	y	1	max speaks about himself in third person, garbled
+S144	1	nonsense	3	n	2	"have a big ." incomplete
+S143	3	nonsense	4	y	3	"see what it had been"
+S142	2	nonsense	4	n	3	incomplete "while they were playing" clause
+S141	1	character	4	n	3	billy the goat becomes timmy
+S140	2	nonsense	4	n	2	"sue says , tom and sue"; then mia
+S139	4	nonsense	3	y	5	"took the spoon to a box and put it on his shoes"
+S138	2	loop	5	y	2	repeats sentence 1
+S137	2	nonsense	5	y	2	"help him" with no referent
+S136	1	nonsense	1	y	1	"flapping their arms in half"
+S135	2	nonsense	4	n	2	"play with it" no referent; then ben
+S134	7	drift	5	y	4	parade becomes a picnic
+S133	1	loop	5	y	3	restates the prompt
+S132	4	nonsense	3	y	3	"timmy's car played with his toy car"
+S131	1	nonsense	2	n	2	"what it was going on a castle"
+S130	4	contradiction	5	y	4	"they are not fun"
+S129	3	nonsense	4	y	2	"the parade was happy to be free"
+S128	1	nonsense	2	y	2	"a parade wearing cherished parade"
+S127	2	nonsense	2	n	2	"sam says ." with nothing said
+S126	5	loop	5	y	5	repeats sentence 3
+S125	2	contradiction	4	n	2	queen is a little girl; "him"
+S124	1	character	2	n	1	ben never introduced; "sam sees ben and sam"
+S123	5	loop	5	y	4	restates fun
+S122	1	nonsense	3	n	2	"squeezed snacks snacks"
+S121	1	nonsense	3	y	2	"having a big park and noticed that was playing"
+S120	1	nonsense	4	y	3	"see that the store with her mommy"
+S119	1	contradiction	4	n	3	naughty crane is kind and compassionate
+S118	2	loop	5	y	2	restates being happy
+S117	4	character	5	n	4	frog thanks "the frog"
+S116	3	loop	5	y	3	repeats sentence 2
+S115	2	loop	5	y	2	restates playing together
+S114	4	loop	5	y	4	repeats sentence 1
+S113	1	character	2	n	1	lady is "he ... herself"
+S112	5	character	4	n	4	the little girl appears
+S111	1	contradiction	1	n	1	elderly man is "a happy little girl named sue"
+S110	2	nonsense	4	y	2	"they are not a dog"
+S109	1	nonsense	3	y	3	"eat snacks and start snacks"
+S108	1	character	4	n	3	tom renamed timmy
+S107	4	nonsense	3	y	4	"decided to keep himself"
+S106	3	nonsense	3	y	3	"very happy and their toys"
+S105	4	nonsense	4	y	3	"learned that being important ... and others"
+S104	2	nonsense	5	n	3	the garden "was a little girl named lily"
+S103	2	loop	5	n	2	restates farmer happy; then a little boy
+S102	3	character	4	n	2	elderly lady's mom, child-like story
+S101	2	loop	4	y	3	restates finding the box
+S100	1	character	5	n	3	cat and dog replace chirpy
+S099	1	nonsense	2	y	2	"they breathes the pool"
+S098	1	character	5	n	2	"she" appears with no referent
+S097	1	nonsense	4	n	2	"eat his adventures"; then max
+S096	1	nonsense	1	y	1	"a big black car and the best way ever"
+S095	3	loop	5	y	3	repeats "they are happy"
+S094	2	nonsense	4	y	2	"they are a bad dog"
+S093	4	drift	5	y	3	"find the perfect match" unrelated
+S092	5	loop	5	y	4	restates not wanting to play
+S091	6	character	4	y	4	kind knight appears
+S090	2	nonsense	2	y	2	"went to his new toy and a hat"
+S089	1	drift	4	n	2	thanks "the plant" for nothing; shopkeeper, frog
+S088	5	drift	4	y	4	"proud of his work" at the park
+S087	2	nonsense	5	y	1	"they are not toys"
+S086	2	nonsense	4	n	2	"not nice and sam was"
+S085	3	nonsense	4	y	3	"happy and their friends"
+S084	2	nonsense	4	y	3	"see the world with her" dangling
+S083	3	character	2	n	2	ben never introduced
+S082	3	nonsense	3	y	2	"proud of their work had learned"
+S081	4	nonsense	4	n	3	lion appears; "what will i have it"
+S080	3	drift	4	y	3	thanked the squirrel for unexplained help
+S079	3	contradiction	5	y	2	happy then "not nice"
+S078	2	nonsense	3	y	4	"it had a big yellow garden"
+S077	2	loop	4	n	1	repeats running to mia; then sara
+S076	5	nonsense	4	y	4	"learned that being careful not to be kind"
+S075	1	nonsense	3	n	2	"max said , max , max"
+S074	7	loop	5	y	6	repeats sentence 5
+S073	3	contradiction	4	n	2	excited then "not happy"
+S072	2	nonsense	3	y	3	"a lot of fun and the ball"
+S071	2	nonsense	5	y	2	"play with us" has no referent
+S070	1	character	1	n	1	ben never introduced
+S069	3	character	4	n	1	continues after "the end"; a lady appears
+S068	1	character	2	n	1	thanks an owl never introduced
+S067	3	nonsense	5	y	3	"went to the box and found a way home"
+S066	2	character	3	n	1	tom renamed timmy; lesson from nowhere
+S065	3	character	5	n	2	"the little girl" not introduced
+S064	4	nonsense	3	y	3	"they had fun and the end"
+S063	1	character	4	n	2	queen becomes he
+S062	1	nonsense	5	y	3	eat the toys
+S061	2	loop	5	n	1	repeats sentence 1; then a man
+S060	4	nonsense	3	y	3	"can i have a surprise for you"
+S059	3	nonsense	3	y	3	"but he was very high"
+S058	1	character	5	n	4	billy the goat becomes timmy
+S057	1	nonsense	4	y	1	"they are many friends"
+S056	2	nonsense	4	n	1	"asked him to the surprise"; then a girl and bird
+S055	5	loop	5	y	4	restates wanting to help the dog
+S054	1	nonsense	4	n	2	"excited to hear it" no referent; dragon appears
+S053	1	nonsense	3	n	2	"ben like their moms are not dirty"
+S052	3	character	5	n	2	fairy appears
+S051	1	nonsense	3	y	2	"they were sorry and ben"
+S050	6	nonsense	5	y	5	"she had to keep her room"
+S049	3	loop	5	y	2	restates playing together
+S048	1	loop	3	y	1	restates the prompt
+S047	1	character	5	n	2	"he" with no referent
+S046	1	nonsense	4	n	1	farmer's house "with his beak"
+S045	3	character	4	n	2	"the man" appears; "and his whistling"
+S044	3	loop	5	y	2	repeats "they have fun"
+S043	1	nonsense	3	y	3	"always looking for a long time"
+S042	3	nonsense	4	n	2	"sam says ." then mia
+S041	6	nonsense	5	y	5	"proud for her"
+S040	3	loop	5	y	2	repeats "learned to be careful"
+S039	5	loop	5	y	4	repeats sentence 2
+S038	2	nonsense	1	y	1	"they did not mean or hurt"
+S037	2	nonsense	4	n	2	"thank you for me"; sara and ben
+S036	3	loop	5	y	2	repeats "tom and mia are friends"
+S035	2	nonsense	3	y	3	no verb: "friends playing with his new toy car"
+S034	2	nonsense	5	y	1	"they are not toys and books"
+S033	5	character	5	y	4	"they" thank lily, who is one of them
+S032	1	character	4	n	2	"the children" instead of animal friends
+S031	4	nonsense	4	y	3	"they are many cars and trucks"
+S030	3	nonsense	4	y	3	"they are the comet"
+S029	1	character	5	n	1	little girl replaces chirpy
+S028	1	character	5	n	1	ben never introduced
+S027	1	nonsense	2	n	2	"always feeling friends"
+S026	3	nonsense	3	y	2	"but we can get some ."; then hospital
+S025	4	character	4	n	2	continues after "the end"; shopkeeper appears
+S024	2	nonsense	4	y	2	"they breathes the pool is broken"
+S023	1	nonsense	2	y	1	"squeezed snacks until the entire film"
+S022	4	loop	5	y	5	restates the prompt
+S021	2	nonsense	2	y	2	"it wasn't not mean to break"
+S020	4	loop	4	y	3	restates having fun
+S019	1	nonsense	1	y	1	"they swims under the pool"
+S018	4	character	5	n	2	ben never introduced
+S017	1	loop	4	n	1	restates the prompt; then "she"
+S016	2	nonsense	2	y	1	"when his friend , the best bike"
+S015	1	character	5	n	1	"thanked her" with no referent
+S014	2	nonsense	3	y	3	"sam says , ben says"
+S013	2	nonsense	2	n	1	"a very special and that they had never made the dragon"
+S012	2	nonsense	4	y	2	"the queen and a queen ."
+S011	2	loop	5	y	2	repeats sentence 1
+S010	5	nonsense	4	y	4	"so happy that she had to wait for the next time"
+S009	3	nonsense	3	n	2	dragon "trying to print"
+S008	4	character	4	y	4	"he was so proud of herself"
+S007	2	contradiction	4	y	3	mom tells the boy he is a good dog
+S006	2	loop	5	y	3	restates sentence 1
+S005	1	character	4	n	2	"the teacher" never introduced
+S004	1	nonsense	4	n	3	"loved to eat his goat and timmy"
+S003	2	nonsense	3	y	2	"proud of her ." dangling
+S002	3	loop	4	y	3	restates playing together
+S001	4	nonsense	3	y	3	"ben says ." with nothing said

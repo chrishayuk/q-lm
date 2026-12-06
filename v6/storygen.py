@@ -266,7 +266,12 @@ def generate(model, prompt_text, seed, pidx, pol):
         remember(model.ids(sent) + [model.END])
     if getattr(model, "set_prev", None):  # BND-001: the last complete prompt sentence, if any
         model.hist = []  # COHERENCE-002: the earlier sentences of this story (for a read window over several)
-        model.set_prev(model.ids(sents[-1]) if sents else [])
+        if getattr(model, "hist_all", False):  # BND-005: every complete prompt sentence, in order
+            model.gm.reset()
+            for sent in sents:
+                model.set_prev(model.ids(sent))
+        else:
+            model.set_prev(model.ids(sents[-1]) if sents else [])
     counts, gen, line, caps, words = {}, [], list(cur), 0, 0
     partial = bool(cur)
     cp = model.m.story()["params"] if pol["cache_cap"] else None
@@ -367,6 +372,10 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "docs/stories/qlm-gen-001"))
     ap.add_argument("--policy", default=None, help="a JSON policy overriding ARMS[arm]")
     ap.add_argument("--prompt", default=None, help="one prompt text instead of a prompt set")
+    ap.add_argument("--prompt-file", default=None, help="a prompt pool (training-corpus pretrain/data/devprompts-v1/prompts.tsv): "
+                    "row, story, sentences, distinct, prompt; with --rows A:B and --distinct")
+    ap.add_argument("--rows", default=None)
+    ap.add_argument("--distinct", action="store_true")
     a = ap.parse_args()
     global DEV0
     DEV0 = a.dev0
@@ -439,22 +448,48 @@ def main():
                 model.prev_bias = (VP[toks].mean(0) @ WR[gen003.D:2 * gen003.D]) if toks else 0.0
 
             model.lm, model.set_prev = lm_prev, set_prev
+        if pol.get("hist"):  # QLM-BND-005: the distance-aware story read (v6/hist.py), INT and readout from one state file
+            import hist as HH
+            gm = HH.GenModel(gen003, pol["lm"], pol["hist"], pol["prev_read"], len(model.vocab))
+            model.gm = gm
+
+            def set_hist(ids):
+                gm.push(ids)
+
+            model.lm, model.set_prev, model.hist_all = gm.logits, set_hist, True
     if pol["open_prior"]:
         model.delta = opening_delta(model)
     if pol["story"]:
         model.m = model.m.with_story_params(**{k: model.fitted[k] * f for k, f in pol["story"].items()})
     ps = [(a.prompt, "given prompt")] if a.prompt else prompts(a.prompts, a.dev)
+    pidx = None
+    if a.prompt_file:  # the pool's rows keep their own index (prompt_index = pool row), so arms and runs pair by row
+        rows = [l.rstrip("\n").split("\t") for l in open(a.prompt_file) if not l.startswith("#")]
+        lo, hi = map(int, a.rows.split(":")) if a.rows else (0, len(rows))
+        rows = [r for r in rows if lo <= int(r[0]) < hi and (not a.distinct or r[3] == "1")]
+        ps, pidx = [(r[4], f"pool story {r[1]}") for r in rows], [int(r[0]) for r in rows]
     t0, n_tok = time.time(), 0
     with open(os.path.join(a.out, f"{a.arm}.jsonl"), "w") as f:
         for i, (text, what) in enumerate(ps):
             for k in range(a.seeds):
                 seed = a.seed0 + k
-                r = generate(model, text, seed, i, pol)
+                pi = pidx[i] if pidx else i
+                r = generate(model, text, seed, pi, pol)
                 n_tok += sum(len(x) + 1 for x in r["gen"])
-                f.write(json.dumps({"arm": a.arm, "prompt_index": i, "prompt_text": text, "tests": what, "seed": seed,
+                f.write(json.dumps({"arm": a.arm, "prompt_index": pi, "prompt_text": text, "tests": what, "seed": seed,
                                     **r}) + "\n")
     wall = time.time() - t0
-    meta = {"arm": a.arm, "policy": pol, "story_params": model.m.story()["params"] if model.m.story() else None, "checkpoint": pol["model"], "checkpoint_id": model.m.id,
+    import hashlib
+    files = [v for v in pol.values() if isinstance(v, str) and os.path.isfile(os.path.join(ROOT, v))]
+    files += [x for v in pol.values() if isinstance(v, list) for x in v if isinstance(x, str) and os.path.isfile(os.path.join(ROOT, x))]
+    if pol.get("lm"):  # the sentence model's tables and readout, and the INT block's fixed standardisation
+        base = pol["lm"].split("+")[0]
+        files += [f for f in (f"runs/explore/gen003-{base}.npy", f"runs/explore/gen003-{pol['lm']}-W.npy", "runs/explore/coop100k-FR-p.npy",
+                              "runs/explore/coop100k-FR-W.npy", "runs/explore/blk001-norm.npz") if os.path.isfile(os.path.join(ROOT, f))]
+    if a.prompt_file:
+        files.append(os.path.abspath(a.prompt_file))
+    arts = {f: hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() for f in sorted(set(files))}
+    meta = {"arm": a.arm, "policy": pol, "artifacts": arts, "prompt_file": a.prompt_file, "rows": a.rows, "distinct": a.distinct, "story_params": model.m.story()["params"] if model.m.story() else None, "checkpoint": pol["model"], "checkpoint_id": model.m.id,
             "engine_module": qlm.__file__, "engine_revision": os.environ.get("QLM_ENGINE_REV"),
             "research_revision": git_rev(ROOT), "prompts": a.prompt or a.prompts, "dev0": a.dev0, "n_prompts": len(ps), "seeds": a.seeds,
             "seed0": a.seed0, "length_rule": {"min_words": MIN_WORDS, "max_words": MAX_WORDS, "max_sentences": MAX_SENT,

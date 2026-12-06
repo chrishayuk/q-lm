@@ -1,0 +1,5 @@
+130a131,134
+> if os.environ.get("QLM_V1_CONSTS"):  # QLM-CORPUS-002 tail: v1 representations held fixed
+>     _c = np.load(os.environ["QLM_V1_CONSTS"])
+>     TP = _c["TP"]
+>     NORM = {"H1": (_c["H1MU"], float(_c["H1S"])), "K4": (_c["K4MU"], float(_c["K4S"]))}

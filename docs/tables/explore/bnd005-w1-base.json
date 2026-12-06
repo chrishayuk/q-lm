@@ -1,0 +1,31 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-BND-005): the distance-aware story read (v6/hist.py), fitted WITH the INT block",
+ "name": "w1-base",
+ "dev_bits": 4.048876261898555,
+ "by_class": {
+  "function": 2.185980302682809,
+  "copy": 6.5665607742190195,
+  "cross1": 7.106267498601478,
+  "cross2": NaN,
+  "new": 6.472212223325942
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.0,
+  "new": 0.3753785477850553
+ },
+ "beta": [
+  0.0
+ ],
+ "M_norm": [
+  0.0
+ ],
+ "T_norm": [
+  0.0
+ ],
+ "win": 1,
+ "stage": "eval",
+ "from": null
+}

@@ -1,0 +1,29 @@
+{
+ "name": "BND-005 candidate: H2xL+R + distance-aware 3-sentence story read (dv3) + INT (blk001-INT, not refitted) (exploratory, not a checkpoint)",
+ "status": "EXPLORATORY; development prompts only; numpy research model (engine port: qlm draft PR #54, parity 4e-14)",
+ "state_file": "runs/explore/bnd005-dv3.npz (Q, K, U, beta, M, T=0, INT, W, win=3); dev 0-999: 3.9496 bits",
+ "fit": "v6/bnd005.py fit dv3 --win 3 --pqc runs/explore/bnd002-PQC@H2xLR-w3.npy --groups Q,K,U,beta,M --minutes 55 --slice 30000:60000",
+ "decoding": {
+  "T": 0.6,
+  "top_p": 0.8
+ },
+ "command": "QLM_REPR=<engine ext> python3 v6/storygen.py dv3 --prompt-file ~/chris-source/training-corpus/pretrain/data/devprompts-v1/prompts.tsv --rows 0:64 --distinct --seeds 2 --seed0 601 --out docs/stories/bnd-005b --policy '{\"model\": \"ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open\", \"T\": 0.6, \"top_p\": 0.8, \"story\": {\"in_sentence\": 6.0, \"cache_content\": 0.0}, \"cache_cap\": 3, \"lm\": \"H2xL+R\", \"prev_read\": \"runs/explore/bnd001-PREV@H2xLR.npy\", \"hist\": \"runs/explore/bnd005-dv3.npz\"}'",
+ "results": "docs/results/qlm-bnd-005.md: fresh prompts (47 distinct, 94 stories, readers C and D): horizon 1.73 vs baseline 1.56; same character 0.69 vs 0.56; progress 3.00 vs 2.62",
+ "not_adopted": {
+  "runs/explore/bnd005-dv3-int.npz": "INT refitted at dv3's states: dev 3.9005, but reads like the baseline (negative in blind reading)",
+  "runs/explore/bnd005-tr1.npz": "state transitions alone: dev 4.0402, negative"
+ },
+ "sha256": {
+  "runs/explore/gen003-H2xL.npy": "9720bb97a83831bbda5d4429da1cf8f38580e132180872cb410696a9647f685d",
+  "runs/explore/gen003-H2xL+R-W.npy": "cce6d9e681eabe081bbb2f65dfe25b457027b9620180d46afa062a1b1b336f8a",
+  "runs/explore/bnd001-PREV@H2xLR.npy": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "runs/explore/bnd002-PQC@H2xLR-w3.npy": "36b98f4657f008fc2df54d09be34367b90f0781f8c3b906be4bcf188abedee41",
+  "runs/explore/blk001-INT.npy": "487c49d0eef8fafe3d65e649c814a05868aa584ba3d575a97afa110ff817f823",
+  "runs/explore/blk001-norm.npz": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb",
+  "runs/explore/bnd005-dv3.npz": "36f7bc8b12835af4b5907822c93a08ef809ec7408dd0917d44bbac72c3d5a7e3",
+  "runs/explore/bnd005-dv3-int.npz": "93b1433c9068d7f61f07eb593a3cbfd41031d515ea601e6052a2b60033bead33",
+  "runs/explore/bnd005-tr1.npz": "9fff04c3041362defb581f91158ba27d639595f8f36726f722a96c9ea5ab01e1",
+  "runs/explore/coop100k-FR-p.npy": "5f96f98468d83545c8cbb6f726f729d9b4fca6873c7d139f1d106795f56d2106",
+  "runs/explore/coop100k-FR-W.npy": "039a57d70be5d2fe7337cb55a9b7e99be2833b58f4f987ab15371e98f59625b5"
+ }
+}

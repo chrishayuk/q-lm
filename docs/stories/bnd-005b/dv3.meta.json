@@ -1,0 +1,63 @@
+{
+ "arm": "dv3",
+ "policy": {
+  "model": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+  "T": 0.6,
+  "top_p": 0.8,
+  "top_k": 0,
+  "min_p": 0.0,
+  "rep": 0.0,
+  "story": {
+   "in_sentence": 6.0,
+   "cache_content": 0.0
+  },
+  "cache_cap": 3,
+  "open_prior": 0.0,
+  "in_content": 0.0,
+  "induction": 0.0,
+  "copy_block": null,
+  "lm": "H2xL+R",
+  "prev_read": "runs/explore/bnd001-PREV@H2xLR.npy",
+  "hist": "runs/explore/bnd005-dv3.npz"
+ },
+ "artifacts": {
+  "/Users/christopherhay/chris-source/training-corpus/pretrain/data/devprompts-v1/prompts.tsv": "5da64d7d54e29bff3f6f5eaec0f6f966d02a10be400a87f0ecef95283a427dba",
+  "runs/explore/blk001-norm.npz": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb",
+  "runs/explore/bnd001-PREV@H2xLR.npy": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "runs/explore/bnd005-dv3.npz": "36f7bc8b12835af4b5907822c93a08ef809ec7408dd0917d44bbac72c3d5a7e3",
+  "runs/explore/coop100k-FR-W.npy": "039a57d70be5d2fe7337cb55a9b7e99be2833b58f4f987ab15371e98f59625b5",
+  "runs/explore/coop100k-FR-p.npy": "5f96f98468d83545c8cbb6f726f729d9b4fca6873c7d139f1d106795f56d2106",
+  "runs/explore/gen003-H2xL+R-W.npy": "cce6d9e681eabe081bbb2f65dfe25b457027b9620180d46afa062a1b1b336f8a",
+  "runs/explore/gen003-H2xL.npy": "9720bb97a83831bbda5d4429da1cf8f38580e132180872cb410696a9647f685d"
+ },
+ "prompt_file": "/Users/christopherhay/chris-source/training-corpus/pretrain/data/devprompts-v1/prompts.tsv",
+ "rows": "0:64",
+ "distinct": true,
+ "story_params": {
+  "cache_content": 0.0,
+  "cache_stop": 0.4309592699233392,
+  "trigger": 1.4797648917324027,
+  "signed": 2.011526321466189,
+  "in_sentence": 3.173227221491067
+ },
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+ "checkpoint_id": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa",
+ "engine_module": "/private/tmp/claude-501/s/563689119057/scratchpad/ext-plan2/qlm.so",
+ "engine_revision": null,
+ "research_revision": "689e8f85f1d64ce5e4abdeb30b0f81939143a724",
+ "prompts": "all",
+ "dev0": 0,
+ "n_prompts": 47,
+ "seeds": 2,
+ "seed0": 601,
+ "length_rule": {
+  "min_words": 120,
+  "max_words": 220,
+  "max_sentences": 24,
+  "sentence_cap": 40
+ },
+ "generated_tokens": 14866,
+ "wall_s": 307.87,
+ "tokens_per_s": 48.3,
+ "peak_rss_gb": 7.129
+}

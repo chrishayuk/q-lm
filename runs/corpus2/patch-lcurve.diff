@@ -1,0 +1,3 @@
+88a89,90
+> if os.environ.get("QLM_V1_CONSTS"):  # QLM-CORPUS-002 tail: v1 representations held fixed
+>     EMB = np.load(os.environ["QLM_V1_CONSTS"])["EMB"]

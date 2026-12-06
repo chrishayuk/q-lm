@@ -1,0 +1,55 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-BND-005): the distance-aware story read (v6/hist.py), fitted WITH the INT block",
+ "name": "tr1",
+ "dev_bits": 4.0401813821755965,
+ "by_class": {
+  "function": 2.184706870099522,
+  "copy": 6.518832374151599,
+  "cross1": 7.02476166198383,
+  "cross2": NaN,
+  "new": 6.461721245177409
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.0,
+  "new": 0.3753785477850553
+ },
+ "beta": [
+  0.0
+ ],
+ "M_norm": [
+  0.0
+ ],
+ "T_norm": [
+  0.5272102770244079
+ ],
+ "win": 1,
+ "stage": "fit",
+ "groups": [
+  "T"
+ ],
+ "from": "runs/explore/bnd002-PQC@H2xLR.npy",
+ "start_dev_bits": 4.048876261898555,
+ "best_iter": 20,
+ "stop": "early stopping (dev 0-999)",
+ "trajectory": [
+  "0: 4.0489",
+  "5: 4.0446",
+  "10: 4.0425",
+  "15: 4.0414",
+  "20: 4.0402",
+  "25: 4.0422",
+  "30: 4.0433",
+  "35: 4.0445",
+  "40: 4.0449"
+ ],
+ "gradcheck": 1.6592530174640856e-07,
+ "lambda": 1e-06,
+ "params": 12288,
+ "seconds": 2813.5979990959167,
+ "train_sentences": 30000,
+ "train_slice": "30000:60000",
+ "int": true
+}

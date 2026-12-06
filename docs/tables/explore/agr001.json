@@ -1,0 +1,197 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-AGR-001): why does the sentence model fail agreement across intervening words?",
+ "kinds": {
+  "agreement, adjacent": {
+   "pairs": 240,
+   "correct_base": 0.925,
+   "correct_INT": 0.875,
+   "margin_nats_INT": 3.6686128934056796,
+   "A_terms_of_the_margin_nats": {
+    "e(cur)": 3.527666907517021,
+    "r": 0.0,
+    "H1": 0.04275933907057796,
+    "K4": 0.0,
+    "INT": 0.09818664681807962,
+    "bias": 0.0
+   },
+   "B_read_weight_subject_distractor_other": {
+    "head1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "head2": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "C_probe_subject_number": {
+    "e(cur)": 0.95,
+    "r": 0.5,
+    "H1": 0.8,
+    "K4": 0.5,
+    "whole state": 0.95,
+    "state after INT": 1.0
+   },
+   "D_patch_subject_nats": {
+    "total": 7.337225786811358,
+    "e(cur)": 7.40645453808745,
+    "r": 0.0,
+    "H1": -0.06922875127609224,
+    "K4": 0.0
+   }
+  },
+  "agreement, prepositional phrase (distractor)": {
+   "pairs": 120,
+   "correct_base": 0.0,
+   "correct_INT": 0.0,
+   "margin_nats_INT": -3.3441414435700354,
+   "A_terms_of_the_margin_nats": {
+    "e(cur)": -2.4591831824176884,
+    "r": -0.2424000261095877,
+    "H1": -0.5960193326886838,
+    "K4": 0.15943093260116178,
+    "INT": -0.20596983495523738,
+    "bias": 0.0
+   },
+   "B_read_weight_subject_distractor_other": {
+    "head1": [
+     0.269,
+     0.0,
+     0.731
+    ],
+    "head2": [
+     0.046,
+     0.0,
+     0.954
+    ]
+   },
+   "C_probe_subject_number": {
+    "e(cur)": 1.0,
+    "r": 1.0,
+    "H1": 1.0,
+    "K4": 0.8666666666666667,
+    "whole state": 1.0,
+    "state after INT": 1.0
+   },
+   "C_probe_distractor_number": {
+    "e(cur)": 1.0,
+    "r": 1.0,
+    "H1": 1.0,
+    "K4": 0.8666666666666667,
+    "whole state": 1.0
+   },
+   "D_patch_subject_nats": {
+    "total": 1.0918103614167198,
+    "e(cur)": 0.0,
+    "r": 0.8609331736596204,
+    "H1": -0.004100056516697381,
+    "K4": 0.22594815280284192
+   },
+   "D_patch_distractor_nats": {
+    "total": 4.791053805898093,
+    "e(cur)": 4.289314856762192,
+    "r": 0.018351318746840584,
+    "H1": 0.74171911940606,
+    "K4": -0.17397851301081566
+   }
+  },
+  "agreement, relative clause (distractor)": {
+   "pairs": 120,
+   "correct_base": 0.5,
+   "correct_INT": 0.5,
+   "margin_nats_INT": 0.15140915766106786,
+   "A_terms_of_the_margin_nats": {
+    "e(cur)": 0.0,
+    "r": 0.012706437891204491,
+    "H1": 5.92644179657024e-09,
+    "K4": 0.1457487544721289,
+    "INT": -0.007046040628707393,
+    "bias": 0.0
+   },
+   "B_read_weight_subject_distractor_other": {
+    "head1": [
+     0.0,
+     0.239,
+     0.761
+    ],
+    "head2": [
+     0.0,
+     0.08,
+     0.92
+    ]
+   },
+   "C_probe_subject_number": {
+    "e(cur)": 0.5,
+    "r": 1.0,
+    "H1": 0.85,
+    "K4": 1.0,
+    "whole state": 1.0,
+    "state after INT": 1.0
+   },
+   "C_probe_distractor_number": {
+    "e(cur)": 1.0,
+    "r": 1.0,
+    "H1": 1.0,
+    "K4": 1.0,
+    "whole state": 1.0
+   },
+   "D_patch_subject_nats": {
+    "total": 0.380748473878889,
+    "e(cur)": 0.0,
+    "r": 0.38073418416923105,
+    "H1": -3.7007434154171884e-18,
+    "K4": 1.4418906600671688e-05
+   },
+   "D_patch_distractor_nats": {
+    "total": 0.7620481713439062,
+    "e(cur)": 0.018775919886010708,
+    "r": -0.08703449469492157,
+    "H1": 1.4109763625832212,
+    "K4": -0.07786600455740755
+   }
+  },
+  "has / have": {
+   "pairs": 100,
+   "correct_base": 0.8,
+   "correct_INT": 0.8,
+   "margin_nats_INT": 1.418779274923395,
+   "A_terms_of_the_margin_nats": {
+    "e(cur)": 1.247507925403747,
+    "r": 0.0,
+    "H1": 0.05882240395083599,
+    "K4": 0.0,
+    "INT": 0.11244894556881325,
+    "bias": 0.0
+   },
+   "B_read_weight_subject_distractor_other": {
+    "head1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "head2": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "C_probe_subject_number": {
+    "e(cur)": 0.95,
+    "r": 0.5,
+    "H1": 0.8,
+    "K4": 0.5,
+    "whole state": 0.95,
+    "state after INT": 1.0
+   },
+   "D_patch_subject_nats": {
+    "total": 2.8375585498467912,
+    "e(cur)": 2.898793712679816,
+    "r": 0.0,
+    "H1": -0.06123516283302337,
+    "K4": 0.0
+   }
+  }
+ }
+}

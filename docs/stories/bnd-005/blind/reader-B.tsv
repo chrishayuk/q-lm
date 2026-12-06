@@ -1,0 +1,198 @@
+S198	2	nonsense	3	y	2	garbled "mom and dad took her cake with a table"
+S197	4	nonsense	3	y	3	"started to cry and her toys" incomplete
+S196	2	contradiction	5	y	3	in the garden yet blocks on her dresser
+S195	2	character	5	n	3	"him"/the man never introduced
+S194	4	character	4	n	3	bath request and unknown lady, off story
+S193	2	nonsense	4	n	1	"asked her to mia" meaningless
+S192	3	drift	4	n	2	found the toy again, no toy before
+S191	2	nonsense	3	y	2	"friends to play" has no verb
+S190	4	nonsense	3	n	3	quote is just "lily and ben", ben new
+S189	3	nonsense	3	y	3	fragment "max's friends ."
+S188	3	drift	5	y	4	"get it" with nothing to refer to
+S187	5	nonsense	4	y	3	"proud to himself"
+S186	3	character	5	n	3	lily addresses lily; then ben appears
+S185	4	drift	5	y	4	"picked it up" nothing to pick, bow on floor
+S184	6	nonsense	5	y	3	"gave the violin a wonderful adventure"
+S183	3	drift	5	y	3	excited to see mom's room, not the box
+S182	5	drift	5	y	4	new friend never appeared
+S181	6	nonsense	5	y	4	"you are not good at ." then ben appears
+S180	6	nonsense	5	y	3	garbled moral sentence
+S179	7	contradiction	5	y	5	wanted to play then didn't want to
+S178	2	contradiction	4	y	3	didn't want a walk then wanted a walk
+S177	5	character	5	n	3	ben appears unexplained, mom apologises
+S176	6	drift	5	y	4	new friend from nowhere
+S175	2	nonsense	3	y	3	"friends to play" has no verb
+S174	4	character	5	y	3	lily sees "lily's room"
+S173	1	character	4	n	3	pip becomes kitty
+S172	4	drift	5	y	3	mom says he was not mean, unmotivated
+S171	5	drift	5	y	4	doll and fan from nowhere
+S170	2	nonsense	4	y	3	"what's a great idea !" asked of mum
+S169	5	character	5	n	3	little girl and ben appear
+S168	3	nonsense	4	y	2	"he had a big , red sea"
+S167	4	character	5	n	3	asks a rabbit never introduced
+S166	6	nonsense	5	y	4	"her mum had never seen before"
+S165	2	character	3	n	2	thanked "him", nobody introduced
+S164	8	nonsense	5	y	5	"he had never seen before" fragment, then loops
+S163	1	nonsense	2	n	2	"he was always a special day"
+S162	2	drift	4	n	1	"climb it" has no referent
+S161	6	nonsense	5	y	5	dog's speech garbled
+S160	5	character	5	n	4	ben appears inside odd quote
+S159	4	character	5	n	4	old man never introduced
+S158	3	drift	5	y	2	sudden "i'm sorry , lily", then loop
+S157	3	drift	5	y	3	garden then happy to see her room
+S156	5	nonsense	4	y	4	"play with your ball , my car" said by mom
+S155	1	character	5	n	3	princess becomes "he"
+S154	3	drift	5	y	3	"i love you too" does not answer mom's request
+S153	3	nonsense	4	n	2	"a big trip on the table"
+S152	2	nonsense	4	n	3	"lily and her mom told her"
+S151	2	drift	4	n	1	unmotivated apology, then man/lily/mom
+S150	3	loop	3	y	2	"flew away , and the bird flew away"
+S149	4	character	4	y	3	lily says sorry to lily
+S148	3	nonsense	3	y	3	"amazed to see what he saw a big tree"
+S147	2	nonsense	4	y	2	"but then , a lion ." fragment
+S146	5	loop	5	y	4	repeats sentence 4
+S145	3	nonsense	4	y	3	"asked her to get it , what was wrong"
+S144	6	character	5	y	5	thanked "her", nobody there
+S143	3	nonsense	4	y	2	"she saw lily's mom said"
+S142	3	character	4	n	2	the man never introduced
+S141	5	loop	5	y	4	restates sentence 2
+S140	2	loop	4	n	2	restates robot was happy; later becomes a bird
+S139	2	contradiction	5	y	3	"happy to be a bit scared"
+S138	5	character	5	y	3	the lion thanks "the lion"
+S137	4	nonsense	4	y	4	asked her mom , "lily said ."
+S136	7	nonsense	5	y	4	"thank you to me", then ben
+S135	3	drift	4	n	2	money for his mom, unrelated
+S134	2	nonsense	4	y	5	"lily's mom to play" has no verb
+S133	3	loop	5	y	3	restates tom was happy
+S132	2	nonsense	4	y	3	"she was very fast and ."
+S131	7	character	5	y	4	thanked "her", nobody introduced
+S130	5	loop	5	y	4	repeats she was very happy
+S129	4	loop	5	y	5	exact repeat of sentence 3
+S128	3	drift	5	y	2	comet from nowhere
+S127	2	character	4	n	2	goat replaced by little girl
+S126	4	loop	5	y	4	exact repeat of sentence 3
+S125	4	character	5	n	3	"a doll and ben"
+S124	2	character	5	n	2	goat replaced by little girl
+S123	3	character	2	n	2	timmy becomes "the little girl"
+S122	6	drift	5	y	3	monster and garbled speech
+S121	2	nonsense	4	y	3	"told him to play with him"
+S120	5	drift	5	y	4	unmotivated apologies begin
+S119	2	nonsense	4	y	4	fragment "timmy's friends ."
+S118	6	loop	5	y	4	repeats "can we fix it"
+S117	2	nonsense	4	n	2	"he was a very deep and the park"
+S116	6	contradiction	5	y	5	goes to her room again and sees a mess
+S115	4	nonsense	3	y	3	"never seen his friends again and the amazing day"
+S114	2	nonsense	2	y	3	"mom said to him ." incomplete
+S113	4	character	4	n	3	lily, lady and fairy appear
+S112	1	character	3	n	2	"she"/"her" with only a robot introduced
+S111	4	character	5	n	3	the boy appears unexplained
+S110	7	nonsense	5	y	5	"took it to her surprise"
+S109	4	contradiction	5	y	4	tiny bird becomes a big bird
+S108	4	loop	5	y	4	exact repeat of sentence 3
+S107	5	nonsense	4	y	3	"mom , we're welcome !"
+S106	3	nonsense	4	n	2	"it was a toy car and wanted to play with it"; then "he"
+S105	6	nonsense	5	y	4	"could help his mom and dad smiled"
+S104	3	nonsense	3	y	3	"see what it was coming from the tree"
+S103	3	nonsense	4	y	3	"didn't know what it was", no referent
+S102	4	character	5	n	3	timmy appears, then lily
+S101	4	nonsense	4	n	4	"a good thing and the girl", then fairy
+S100	2	nonsense	3	y	2	toy "very kind and helpful to make"
+S099	6	drift	5	y	4	switches to quarrel over a toy
+S098	4	nonsense	4	y	3	"what's my name is max"
+S097	4	character	5	n	3	rabbit and a bath from nowhere
+S096	2	nonsense	3	y	2	"lily's mom to her room" no verb
+S095	5	nonsense	4	y	4	"learned that being careful not to listen"
+S094	4	loop	5	y	3	repeats sentence 2
+S093	2	nonsense	4	y	3	"big hill with her toys and run to play"
+S092	4	loop	5	n	3	restates big smile; later monster and girl
+S091	4	nonsense	4	y	5	ball "too high for the ball"
+S090	5	loop	5	y	4	exact repeat of sentence 4
+S089	6	loop	5	y	5	restates wonderful time
+S088	1	nonsense	4	y	3	"see that it had a wonderful day"
+S087	5	loop	5	y	6	restates he was scared
+S086	4	character	5	n	3	"the little boy" appears
+S085	3	drift	5	n	3	hunt for "your watch", then tom
+S084	2	nonsense	4	y	3	fragment "timmy's friends ."
+S083	3	character	4	n	3	ben appears unexplained
+S082	4	character	5	n	3	"asked her to help ben", ben new
+S081	8	loop	5	y	6	exact repeat of sentence 7
+S080	2	nonsense	3	y	2	fragment "timmy's friends ."
+S079	2	nonsense	4	y	3	"asked his dad for a long time"
+S078	1	character	4	n	2	"help him", nobody introduced
+S077	5	contradiction	5	y	5	excited then upset and crying
+S076	3	nonsense	3	y	4	"new friend , a big hug"
+S075	8	loop	5	y	5	repeats he was so excited
+S074	2	character	4	n	3	pip becomes timmy, fragment
+S073	3	character	5	n	3	the fox never introduced
+S072	4	nonsense	3	y	3	asked her mom , "lily said ."
+S071	3	nonsense	4	y	3	"new friend , a big hug"
+S070	2	character	3	y	2	lion thanks "the lion"
+S069	2	character	5	n	2	shopkeeper never introduced
+S068	2	character	4	n	2	pip becomes timmy, fragment
+S067	4	character	4	n	3	goat story switches to a bird
+S066	5	drift	5	y	4	ball from nowhere, then a dog
+S065	4	nonsense	4	n	3	"i will not mean to break your cracker"
+S064	4	loop	4	y	3	restates wanting to play with toys
+S063	1	nonsense	2	y	2	garbled opening sentence
+S062	4	nonsense	4	n	3	"why are you ?", dog runs to tom
+S061	4	nonsense	4	y	3	"you are a good thing"
+S060	4	nonsense	4	y	4	"favorite toy was a long time ... listen to your room"
+S059	3	loop	5	y	3	restates sentence 2
+S058	1	nonsense	4	y	4	"very brave and jack"
+S057	4	nonsense	3	y	3	"ran to her and asked her friends"
+S056	4	nonsense	4	n	3	"share it with a big box", then ben
+S055	4	nonsense	4	y	4	"put the grass and took a big garden"
+S054	5	nonsense	4	y	4	"he had never seen before" fragment
+S053	5	nonsense	4	y	3	"i'm a good dinner", then lady
+S052	4	character	4	n	3	ben appears in broken quote
+S051	4	nonsense	4	y	3	"glad you are doing such ."
+S050	1	character	4	n	2	"she" with only a robot introduced
+S049	2	nonsense	3	n	2	"can we help me ?", painter appears
+S048	6	nonsense	5	y	4	"thank you to the little girl"
+S047	8	nonsense	5	y	6	"lily and her mommy hugged her"
+S046	3	nonsense	3	n	2	"yes , we can't slide down", then ben
+S045	6	character	4	y	4	tom appears unexplained
+S044	5	loop	5	y	4	repeats "you are a good friend"
+S043	6	loop	5	y	5	restates she was so happy
+S042	6	loop	5	y	5	restates wonderful day, garbled tail
+S041	4	drift	5	n	3	unmotivated apology, then the man
+S040	3	nonsense	3	y	3	"he was a very scared of the park"
+S039	4	drift	5	y	3	"i love you too" to nobody
+S038	2	nonsense	4	n	3	"have her doll to ben"
+S037	6	nonsense	5	y	5	"sharing is caring to you"
+S036	4	contradiction	4	y	3	so happy that she started to cry
+S035	4	drift	4	y	3	"great idea" with no idea given
+S034	3	nonsense	4	y	3	"see what it was too small , timmy"
+S033	4	drift	5	y	3	mom sorry, unrelated to dog
+S032	2	loop	5	y	3	restates wanting a new toy
+S031	4	nonsense	4	n	3	garbled speech, ben appears
+S030	3	nonsense	4	y	3	car "could not play with his toy car"
+S029	2	nonsense	3	n	2	"asked her to ben"
+S028	4	loop	5	y	4	repeats sentence 3
+S027	1	nonsense	3	y	2	"the bird was a very special ."
+S026	5	nonsense	4	y	5	"big , round box and fluffy"
+S025	2	nonsense	3	n	2	"a very deep and the neighbourhood"
+S024	1	character	2	y	2	lion scaring "the lion"
+S023	3	contradiction	4	y	3	never been with toys though she has toys
+S022	9	character	5	y	7	"helped him", nobody there
+S021	2	character	4	y	4	lily sees "a little girl named lily"
+S020	5	drift	5	y	3	mom says "i love you too" unprompted, loops
+S019	3	loop	4	y	2	restates great time
+S018	5	drift	5	y	4	apology loop begins
+S017	6	nonsense	5	y	5	asked her mom , "lily said ."
+S016	4	nonsense	4	y	5	"to see that the butterfly ." fragment
+S015	5	nonsense	4	y	4	"friends to play with his ball" no verb
+S014	2	nonsense	4	y	3	"a big garden in the garden"
+S013	3	character	4	n	2	goat becomes "they"
+S012	2	drift	5	y	3	"give her a cup", no one and no cup
+S011	3	nonsense	4	y	4	"careful and not to play with his friends"
+S010	2	drift	5	n	3	leaves the goat for a girl named lucy
+S009	2	nonsense	3	n	2	"went to his friends and play with him"
+S008	5	nonsense	4	y	3	"lily was too heavy"
+S007	1	nonsense	2	y	2	"he was very much ."
+S006	7	drift	4	y	5	"we are sorry" loop from nowhere
+S005	3	loop	5	y	4	exact repeat of sentence 2
+S004	1	character	4	n	2	"she" with only a robot, then a boy
+S003	3	nonsense	4	n	2	asked the lion , "tim said ."
+S002	5	character	5	n	4	the little girl replaces tom
+S001	3	nonsense	3	n	3	"it was a very dark and white"

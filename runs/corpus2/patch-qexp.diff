@@ -1,0 +1,4 @@
+66c66
+<         assert len(pos) == 25865
+---
+>         assert len(pos) == 25865 or os.environ.get("QLM_V1_CONSTS")  # QLM-CORPUS-002: v2 dev text

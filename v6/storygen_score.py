@@ -100,6 +100,25 @@ def text_measures(r):
     m["distinct-2"] = len(set(bg)) / max(len(bg), 1)
     content = [w for w in alpha if w not in g_stop]
     m["top content word share"] = max((content.count(w) for w in set(content)), default=0) / max(len(content), 1)
+    # QLM-BND-005 (2026-12-06): restatement, persistence and progression, from the text alone (content words: alphabetic,
+    # outside the 150 most frequent training words; no lexicon)
+    cw = lambda s: set(w for w in s if w.isalpha() and w not in g_stop)  # noqa: E731
+    earlier, rest, novel = [cw(s) for s in r["prompt"]], [], []
+    seen = set().union(*earlier) if earlier else set()
+    for s in gen:
+        c = cw(s)
+        # a restatement: not an exact copy, but at least 2 content words and 60% overlap (Jaccard) with an earlier sentence
+        rest.append(len(c) >= 2 and tuple(s) not in [tuple(x) for x in r["prompt"]] and any(len(c & e) / len(c | e) >= 0.6 for e in earlier if e))
+        novel.append(len(c - seen) / len(c) if c else 0.0)
+        earlier.append(c)
+        seen |= c
+    m["restates an earlier sentence"] = float(np.mean(rest))
+    m["new content share per sentence"] = float(np.mean(novel))
+    m["sentences with new content"] = float(np.mean([x > 0 for x in novel]))
+    pc = set().union(*[cw(s) for s in r["prompt"]]) if r["prompt"] else set()
+    if pc and len(gen) >= 4:
+        late = set(w for s in gen[len(gen) // 2:] for w in s)
+        m["prompt content persisting late"] = len(pc & late) / len(pc)
     m["short sentences"] = float(np.mean([len(s) <= 4 for s in gen]))
     m["hits cap"] = float(np.mean([len(s) >= CAP for s in gen]))
     m["restarts"] = float(np.mean([" ".join(s).startswith("once upon a time") for s in gen]))
