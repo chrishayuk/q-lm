@@ -179,6 +179,15 @@ def program(term, caps, n_in):
     return dict(frame=dict(data=data, constants=M.CONST), nodes=[[*n, data, data, [i + 1] * 3] for i, n in enumerate(nodes)], operations=[by[n]["op"] for n in used]), used
 
 
+def print_of(op, memo={}):
+    """What an operation computes on a small grid: used only to NAME the operations of a returned program."""
+    i = op["interface"]
+    key = json.dumps([op["nodes"], op["frame"], i["inputs"]])
+    if key not in memo:
+        memo[key] = (len(i["inputs"]),) + tuple(M.execute(dict(op, out=i["output"]), list(zip(i["inputs"], v)), [], 4096, [0]) for v in itertools.product((0, 1, 2, 3, 5), repeat=len(i["inputs"])))
+    return memo[key]
+
+
 def score(prog, data, names):
     """found_exact needs every training, interpolation and extrapolation example right (curriculum001.classify)."""
     parts = {part: R.exact(prog, data[part]) for part in ("train", "interp", "extrap")}
@@ -220,7 +229,8 @@ def native(task, caps, select=None, exp=E, steps=ST):
         row["scores"] = {caps[j]["name"]: x for j, x in enumerate(r["selection"]["scores"])}
     if r["found"]:
         prog = r["program"]
-        row.update(score(prog, task["data"], row["offered"]), nodes=len(prog["nodes"]), by="terms" if r["terms"]["status"] == "found" else "graph")
+        names = [next((c["name"] for c in caps if print_of(c["op"]) == print_of(o)), "?") for o in prog.get("operations", [])]   # by behaviour: the engine renames registers and lists operations in its own order
+        row.update(score(prog, task["data"], names), nodes=len(prog["nodes"]), by="terms" if r["terms"]["status"] == "found" else "graph")
     return row
 
 

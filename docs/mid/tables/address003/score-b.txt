@@ -1,0 +1,57 @@
+set B: 87 tasks; budget {'expansions': 12000000, 'steps': 10000000000, 'terms': 3000000, 'probe_expansions': 8000000, 'dom_cap': 256, 'depth': 3, 'k': 4, 'secs': 600, 'py_secs': 900}
+
+| arm | left (36) | right (5) | after (24) | before (22) | **all** | wrong | wrong, extrapolation only | not found |
+|---|---|---|---|---|---|---|---|---|
+| none | 15 | 0 | 11 | 8 | **34** of 87 | 2 | 0 | 51 |
+| relevant | 36 | 5 | 24 | 22 | **87** of 87 | 0 | 0 | 0 |
+| full | 36 | 5 | 24 | 22 | **87** of 87 | 0 | 0 | 0 |
+| pair4 | 34 | 3 | 24 | 20 | **81** of 87 | 1 | 0 | 5 |
+| widen | 36 | 5 | 24 | 21 | **86** of 87 | 1 | 0 | 0 |
+| dyn | 36 | 5 | 24 | 22 | **87** of 87 | 0 | 0 | 0 |
+
+mark primary: dyn 87 against 80% of the oracle's 87 = 69.6: PASS
+mark above full: dyn 87 against 87: FAIL
+mark above widen: dyn 87 against 86: PASS
+mark above pair4: dyn 87 against 81: PASS
+dyn exact and oracle not: []; oracle exact and dyn not: []
+
+tasks not exact with no capability: 53; exact among them: none 0, relevant 53, full 53, pair4 48, widen 52, dyn 53
+
+dyn: how {('forward', 'forward', 'exact'): 87}
+
+| arm | exact by terms / graph / forward / derivation / search | recall of the defining capabilities (mean) | median expansions, all runs | median expansions when exact | median steps when exact | guards |
+|---|---|---|---|---|---|---|
+| none | 4 / 30 / 0 / 0 / 0 | 0.00 | 12,000,000 | 192,491 | 12,201,236 | 0 |
+| relevant | 87 / 0 / 0 / 0 / 0 | 1.00 | 572 | 572 | 4,767 | 0 |
+| full | 87 / 0 / 0 / 0 / 0 | 1.00 | 20,250 | 20,250 | 246,745 | 0 |
+| pair4 | 80 / 1 / 0 / 0 / 0 | 0.89 | 88,479 | 25,802 | 183,293 | 0 |
+| widen | 86 / 0 / 0 / 0 / 0 | 0.94 | 88,479 | 68,448 | 333,544 | 0 |
+| dyn | 0 / 0 / 87 / 0 / 0 | 0.71 | 25,648 | 25,648 | 2,195,799 | 0 |
+
+wrong programs:
+  none composite.auto_before_max2_double: found_but_wrong: interpolation; train [33, 33] interp [15, 16] extrap [32, 32]; by graph; 
+  none composite.auto_before_min2_square: found_but_wrong: interpolation; train [33, 33] interp [14, 16] extrap [29, 32]; by graph; 
+  pair4 composite.auto_before_min2_square: found_but_wrong: interpolation; train [33, 33] interp [14, 16] extrap [29, 32]; by graph; 
+  widen composite.auto_before_min2_square: found_but_wrong: interpolation; train [33, 33] interp [14, 16] extrap [29, 32]; by graph; 
+
+not found by dyn:
+
+dyn mean cost per run (expansions, steps): {'forward': (35068, 4867067), 'tables': (0, 0), 'backward': (0, 0), 'match': (0, 0)}
+
+needs of the exact programs (defining capabilities both / some / none needed):
+  none: {'none': 34}
+  relevant: {'none': 3, 'some': 32, 'both': 52}
+  full: {'none': 6, 'some': 39, 'both': 42}
+  dyn: {'none': 6, 'some': 39, 'both': 42}
+
+reproduction of the benchmark's arms (reported -> rerun), by outcome:
+  A: found_but_wrong: interpolation 4 -> 4; found_exact 33 -> 33; out_of_budget: search 50 -> 48; out_of_budget: wall clock 0 -> 2
+     cells run again 87; changed 2: auto_right_monus_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_before_monus_triangular: out_of_budget: search -> out_of_budget: wall clock
+  P: found_but_wrong: interpolation 9 -> 7; found_exact 60 -> 53; found_exact_interp: wrong on extrapolation 1 -> 1; out_of_budget: search 10 -> 0; out_of_budget: wall clock 7 -> 26
+     cells run again 87; changed 19: auto_left_multiply_monus: found_exact -> out_of_budget: wall clock; auto_left_abs_diff_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_max2: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_min2: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_abs_diff: found_exact -> out_of_budget: wall clock; auto_left_monus_min2: found_but_wrong: interpolation -> out_of_budget: wall clock; auto_left_monus_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_right_monus_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_right_monus_max2: found_exact -> out_of_budget: wall clock; auto_right_monus_min2: out_of_budget: search -> out_of_budget: wall clock; auto_right_monus_monus: found_exact -> out_of_budget: wall clock; auto_after_square_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_max2: found_exact -> out_of_budget: wall clock; auto_before_multiply_square: out_of_budget: search -> out_of_budget: wall clock; auto_before_multiply_triangular: out_of_budget: search -> out_of_budget: wall clock; auto_before_abs_diff_square: found_exact -> out_of_budget: wall clock; auto_before_abs_diff_triangular: found_exact -> out_of_budget: wall clock; auto_before_monus_square: found_but_wrong: interpolation -> out_of_budget: wall clock; auto_before_monus_triangular: out_of_budget: search -> out_of_budget: wall clock
+  P+8: found_but_wrong: interpolation 6 -> 6; found_exact 45 -> 34; found_exact_interp: wrong on extrapolation 1 -> 1; out_of_budget: search 15 -> 0; out_of_budget: wall clock 20 -> 46
+     cells run again 87; changed 26: auto_left_add_min2: found_exact -> out_of_budget: wall clock; auto_left_add_abs_diff: found_exact -> out_of_budget: wall clock; auto_left_add_monus: found_exact -> out_of_budget: wall clock; auto_left_multiply_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_left_multiply_max2: out_of_budget: search -> out_of_budget: wall clock; auto_left_max2_add: found_exact -> out_of_budget: wall clock; auto_left_max2_multiply: found_exact -> out_of_budget: wall clock; auto_left_max2_abs_diff: found_exact -> out_of_budget: wall clock; auto_left_max2_monus: found_exact -> out_of_budget: wall clock; auto_left_min2_add: found_exact -> out_of_budget: wall clock; auto_left_min2_min2: found_exact -> out_of_budget: wall clock; auto_left_min2_monus: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_monus: out_of_budget: search -> out_of_budget: wall clock; auto_left_monus_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_left_monus_max2: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_min2: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_max2: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_monus: found_exact -> out_of_budget: wall clock; auto_before_multiply_square: out_of_budget: search -> out_of_budget: wall clock; auto_before_min2_triangular: found_exact -> out_of_budget: wall clock; auto_before_abs_diff_square: out_of_budget: search -> out_of_budget: wall clock; auto_before_abs_diff_triangular: out_of_budget: search -> out_of_budget: wall clock
+  ALL: found_but_wrong: interpolation 5 -> 4; found_exact 31 -> 27; found_exact_interp: wrong on extrapolation 1 -> 1; out_of_budget: search 24 -> 2; out_of_budget: wall clock 26 -> 53
+     cells run again 87; changed 31: auto_left_add_min2: out_of_budget: wall clock -> out_of_budget: search; auto_left_add_abs_diff: out_of_budget: wall clock -> out_of_budget: search; auto_left_max2_max2: found_but_wrong: interpolation -> out_of_budget: wall clock; auto_left_min2_max2: found_exact -> out_of_budget: wall clock; auto_left_min2_monus: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_add: found_exact -> out_of_budget: wall clock; auto_left_abs_diff_max2: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_left_abs_diff_monus: out_of_budget: search -> out_of_budget: wall clock; auto_left_monus_add: found_exact -> out_of_budget: wall clock; auto_left_monus_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_left_monus_max2: out_of_budget: search -> out_of_budget: wall clock; auto_left_monus_min2: out_of_budget: search -> out_of_budget: wall clock; auto_left_monus_monus: out_of_budget: search -> out_of_budget: wall clock; auto_right_monus_min2: out_of_budget: search -> out_of_budget: wall clock; auto_right_monus_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_right_monus_monus: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_max2: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_after_square_monus: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_multiply: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_max2: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_abs_diff: out_of_budget: search -> out_of_budget: wall clock; auto_after_triangular_monus: out_of_budget: search -> out_of_budget: wall clock; auto_before_multiply_square: out_of_budget: search -> out_of_budget: wall clock; auto_before_multiply_triangular: out_of_budget: search -> out_of_budget: wall clock; auto_before_max2_triangular: found_exact -> out_of_budget: wall clock; auto_before_abs_diff_triangular: out_of_budget: search -> out_of_budget: wall clock; auto_before_monus_square: out_of_budget: search -> out_of_budget: wall clock; auto_before_monus_triangular: out_of_budget: search -> out_of_budget: wall clock
+
+whole library: graph search only (reported ALL) 31; with the term stage (full) 87

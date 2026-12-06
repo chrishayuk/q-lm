@@ -1,0 +1,35 @@
+set X: 24 tasks; budget {'expansions': 12000000, 'steps': 10000000000, 'terms': 3000000, 'probe_expansions': 8000000, 'dom_cap': 256, 'depth': 3, 'k': 4, 'secs': 600, 'py_secs': 900}
+
+| arm | 3 (8) | 4 (8) | 5 (8) | **all** | wrong | wrong, extrapolation only | not found |
+|---|---|---|---|---|---|---|---|
+| relevant | 8 | 8 | 3 | **19** of 24 | 0 | 0 | 5 |
+| full | 5 | 1 | 1 | **7** of 24 | 0 | 0 | 17 |
+| pair4 | 3 | 2 | 1 | **6** of 24 | 0 | 0 | 18 |
+| widen | 6 | 2 | 1 | **9** of 24 | 0 | 0 | 15 |
+| dyn | 8 | 8 | 6 | **22** of 24 | 0 | 0 | 2 |
+
+mark primary: dyn 22 against 80% of the oracle's 19 = 15.2: PASS
+mark above full: dyn 22 against 7: PASS
+mark above widen: dyn 22 against 9: PASS
+mark above pair4: dyn 22 against 6: PASS
+dyn exact and oracle not: ['x5b1', 'x5b2', 'x5b4']; oracle exact and dyn not: []
+
+tasks not exact with no capability: 24; exact among them: none 0, relevant 19, full 7, pair4 6, widen 9, dyn 22
+
+dyn: how {('derivation', 'derived', 'exact'): 21, ('forward', 'forward', 'exact'): 1, (None, 'no derivation', 'not found'): 2}
+
+| arm | exact by terms / graph / forward / derivation / search | recall of the defining capabilities (mean) | median expansions, all runs | median expansions when exact | median steps when exact | guards |
+|---|---|---|---|---|---|---|
+| relevant | 19 / 0 / 0 / 0 / 0 | 1.00 | 41,048 | 19,434 | 201,741 | 0 |
+| full | 7 / 0 / 0 / 0 / 0 | 1.00 | 12,000,000 | 733,198 | 12,877,014 | 0 |
+| pair4 | 6 / 0 / 0 / 0 / 0 | 0.36 | 12,000,000 | 907,366 | 10,770,336 | 0 |
+| widen | 8 / 1 / 0 / 0 / 0 | 0.90 | 11,999,997 | 3,235,114 | 326,344,521 | 0 |
+| dyn | 0 / 0 / 1 / 21 / 0 | 0.55 | 265,166 | 238,281 | 20,634,244 | 0 |
+
+wrong programs:
+
+not found by dyn:
+  x5a1: no derivation; cost {'forward': [128060, 19963495], 'tables': [4291, 4518905], 'backward': [4451, 0], 'match': [0, 0]}; fallback offered ['logic.nand', 'program.josephus', 'arithmetic.compare', 'logic.equal'] recall 0.0
+  x5a2: no derivation; cost {'forward': [128664, 20049739], 'tables': [1970, 293763], 'backward': [266905, 0], 'match': [7609086, 0]}; fallback offered ['logic.not_equal', 'program.josephus', 'logic.majority3', 'logic.if_then_else'] recall 0.0
+
+dyn mean cost per run (expansions, steps): {'forward': (124496, 19569020), 'tables': (2336, 1223699), 'backward': (43730, 0), 'match': (896949, 0)}
