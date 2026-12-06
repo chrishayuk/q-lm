@@ -1,0 +1,1539 @@
+{
+ "argv": [
+  "mid/ground005_eval.py",
+  "eval",
+  "/private/tmp/claude-501/s/052278350454/scratchpad/g4open/g4-words.json",
+  "data/mid/dev-authored,data/mid/authored/a,data/mid/authored/b,data/mid/authored/e",
+  "data/mid/sealed-eval-v2"
+ ],
+ "execution": "native",
+ "aggregates": [
+  {
+   "loaded": 200,
+   "file": {
+    "single": 120,
+    "double": 80
+   },
+   "single": {
+    "n_loaded": 120,
+    "n": 120,
+    "answer": 0.475,
+    "expression": 0.3917,
+    "by_operation": {
+     "absdiff": {
+      "n": 24,
+      "answer": 0.542,
+      "expression": 0.5
+     },
+     "add": {
+      "n": 24,
+      "answer": 0.375,
+      "expression": 0.292
+     },
+     "max2": {
+      "n": 24,
+      "answer": 0.417,
+      "expression": 0.333
+     },
+     "mul": {
+      "n": 24,
+      "answer": 0.417,
+      "expression": 0.417
+     },
+     "rem": {
+      "n": 24,
+      "answer": 0.625,
+      "expression": 0.417
+     }
+    }
+   },
+   "double": {
+    "n_loaded": 80,
+    "n": 80,
+    "answer": 0.35,
+    "expression": 0.3125,
+    "by_operation": {
+     "absdiff>absdiff": {
+      "n": 3,
+      "answer": 0.0,
+      "expression": 0.0
+     },
+     "absdiff>mul": {
+      "n": 6,
+      "answer": 0.167,
+      "expression": 0.167
+     },
+     "absdiff>rem": {
+      "n": 5,
+      "answer": 0.8,
+      "expression": 0.6
+     },
+     "add>absdiff": {
+      "n": 8,
+      "answer": 0.125,
+      "expression": 0.125
+     },
+     "add>max2": {
+      "n": 4,
+      "answer": 0.0,
+      "expression": 0.0
+     },
+     "add>mul": {
+      "n": 7,
+      "answer": 0.286,
+      "expression": 0.286
+     },
+     "add>rem": {
+      "n": 6,
+      "answer": 0.5,
+      "expression": 0.333
+     },
+     "max2>absdiff": {
+      "n": 3,
+      "answer": 0.0,
+      "expression": 0.0
+     },
+     "max2>add": {
+      "n": 5,
+      "answer": 0.4,
+      "expression": 0.4
+     },
+     "max2>mul": {
+      "n": 5,
+      "answer": 0.0,
+      "expression": 0.0
+     },
+     "mul>absdiff": {
+      "n": 8,
+      "answer": 0.375,
+      "expression": 0.375
+     },
+     "mul>add": {
+      "n": 7,
+      "answer": 0.286,
+      "expression": 0.286
+     },
+     "mul>max2": {
+      "n": 3,
+      "answer": 0.667,
+      "expression": 0.333
+     },
+     "mul>rem": {
+      "n": 6,
+      "answer": 0.833,
+      "expression": 0.833
+     },
+     "rem>add": {
+      "n": 4,
+      "answer": 0.75,
+      "expression": 0.75
+     }
+    }
+   }
+  }
+ ],
+ "items": [
+  [
+   {
+    "id": "g4-067",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-188",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-102",
+    "op1": "max2",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-194",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-112",
+    "op1": "add",
+    "op2": "max2",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-122",
+    "op1": "rem",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-014",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-003",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-065",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-045",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-137",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-171",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-129",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-077",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-159",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-168",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-046",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-131",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-031",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-004",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-160",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-016",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-043",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-127",
+    "op1": "mul",
+    "op2": "max2",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-187",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-163",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-048",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-111",
+    "op1": "max2",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-006",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-195",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-038",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-123",
+    "op1": "max2",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-013",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-037",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-154",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-070",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-062",
+    "op1": "mul",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-196",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-033",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-173",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-172",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-061",
+    "op1": "mul",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-011",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-145",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-161",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-053",
+    "op1": "add",
+    "op2": "mul",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-126",
+    "op1": "mul",
+    "op2": "max2",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-107",
+    "op1": "max2",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-074",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-114",
+    "op1": "add",
+    "op2": "max2",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-106",
+    "op1": "max2",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-096",
+    "op1": "mul",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-104",
+    "op1": "max2",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-146",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-044",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-001",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-162",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-193",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-017",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-081",
+    "op1": "absdiff",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-103",
+    "op1": "max2",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-039",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-157",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-177",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-136",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-079",
+    "op1": "absdiff",
+    "op2": "mul",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-116",
+    "op1": "absdiff",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-020",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-015",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-178",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-147",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-180",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-066",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-085",
+    "op1": "add",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-166",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-047",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-105",
+    "op1": "max2",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-080",
+    "op1": "absdiff",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-055",
+    "op1": "add",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-197",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-086",
+    "op1": "add",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-119",
+    "op1": "rem",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-110",
+    "op1": "max2",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-134",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-143",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-034",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-019",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-141",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-124",
+    "op1": "max2",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-176",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-064",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-084",
+    "op1": "absdiff",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-149",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-101",
+    "op1": "absdiff",
+    "op2": "rem",
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-156",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-073",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-028",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-185",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-113",
+    "op1": "add",
+    "op2": "max2",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-052",
+    "op1": "add",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-175",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-005",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-030",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-184",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-100",
+    "op1": "absdiff",
+    "op2": "rem",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-099",
+    "op1": "absdiff",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-132",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-125",
+    "op1": "max2",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-199",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-135",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-179",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-121",
+    "op1": "rem",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-035",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-049",
+    "op1": "add",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-170",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-139",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-150",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-133",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-128",
+    "op1": "mul",
+    "op2": "max2",
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-022",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-082",
+    "op1": "absdiff",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-078",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-010",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-083",
+    "op1": "absdiff",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-165",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-120",
+    "op1": "rem",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-090",
+    "op1": "add",
+    "op2": "rem",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-069",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-054",
+    "op1": "add",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-091",
+    "op1": "mul",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-095",
+    "op1": "mul",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-042",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-094",
+    "op1": "mul",
+    "op2": "rem",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-117",
+    "op1": "absdiff",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-200",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-158",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-026",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-181",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-148",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-075",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-059",
+    "op1": "mul",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-153",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-018",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-050",
+    "op1": "add",
+    "op2": "mul",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-093",
+    "op1": "mul",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-076",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-142",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-021",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-097",
+    "op1": "absdiff",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-032",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-138",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-118",
+    "op1": "absdiff",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-012",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-068",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-089",
+    "op1": "add",
+    "op2": "rem",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-092",
+    "op1": "mul",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-025",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-098",
+    "op1": "absdiff",
+    "op2": "rem",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-183",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-191",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-087",
+    "op1": "add",
+    "op2": "rem",
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-182",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-040",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-169",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-088",
+    "op1": "add",
+    "op2": "rem",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-186",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-041",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-002",
+    "op1": "add",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-072",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-151",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-115",
+    "op1": "add",
+    "op2": "max2",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-057",
+    "op1": "mul",
+    "op2": "add",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-108",
+    "op1": "max2",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-192",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-167",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-051",
+    "op1": "add",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-144",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-198",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-155",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-130",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-060",
+    "op1": "mul",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-056",
+    "op1": "mul",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-024",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-008",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-009",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-109",
+    "op1": "max2",
+    "op2": "mul",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-152",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-023",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-140",
+    "op1": "absdiff",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-174",
+    "op1": "max2",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-027",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-189",
+    "op1": "rem",
+    "op2": null,
+    "answer": true,
+    "expression": false
+   },
+   {
+    "id": "g4-036",
+    "op1": "mul",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-058",
+    "op1": "mul",
+    "op2": "add",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-063",
+    "op1": "mul",
+    "op2": "absdiff",
+    "answer": true,
+    "expression": true
+   },
+   {
+    "id": "g4-071",
+    "op1": "add",
+    "op2": "absdiff",
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-190",
+    "op1": "rem",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-007",
+    "op1": "add",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-029",
+    "op1": "mul",
+    "op2": null,
+    "answer": false,
+    "expression": false
+   },
+   {
+    "id": "g4-164",
+    "op1": "max2",
+    "op2": null,
+    "answer": true,
+    "expression": true
+   }
+  ]
+ ]
+}

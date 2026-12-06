@@ -25,3 +25,8 @@ A second fresh agent solved every item from its text alone before seeing a label
 - **Exposure to the learner's author, from the audit report:** the counts above, the list of the 15 operation pairs, and two passing words about recurring plot types
   ("leftover", "slowest of two"). No item text. Neither the pairs nor those plots may be used to choose training clauses or held-out pairs. The first version of
   `mid/ground002.py` (clauses, seeds, held-out-pair rule) was written before the report arrived.
+
+## Opened (2026-12-06)
+
+G4 (`items-v2.jsonl`, 26fa2b30…f5f5ee) was opened once on 2026-12-06 at 09:24Z, on the user's decision, with the round-2 learner frozen beforehand ([freeze](ground-001-g4-freeze.md), [result](ground-001-g4.md)):
+one operation 0.517 answers / 0.467 expressions, two operations 0.400 / 0.350. **The set is spent** and is development data from now on; a further integrated measurement needs a new sealed set by another author.

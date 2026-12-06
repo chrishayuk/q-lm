@@ -1,0 +1,25 @@
+{
+ "order": [
+  "supplied",
+  "acquired"
+ ],
+ "contract": "own",
+ "calls": {
+  "supplied": 106465,
+  "acquired": 418040,
+  "refused": 46
+ },
+ "distinct": {
+  "supplied": 12782,
+  "acquired": 48235,
+  "refused": 23
+ },
+ "share": {
+  "supplied": 0.203,
+  "acquired": 0.7969,
+  "refused": 0.0001
+ },
+ "acquired_steps_executed": 7788829,
+ "acquired_max_steps": 16081,
+ "distinct_beyond_own_contract": 0
+}
