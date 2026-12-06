@@ -87,7 +87,7 @@ Reading:
   **PREV is the first architectural change in the series to extend the coherence horizon.** Its gain is about the
   size of the decoding gain. It works by removing character breaks: −36% at T0.8, −65% at T0.6. With those gone,
   sentence-internal nonsense is what is left. The repetition the automatic measures show arrives *after* the first
-  break in most stories: loop first breaks are 2 → 2 (T0.8) and 7 → 7 (T0.6), A + B.
+  break in most stories: loop first breaks are 0 → 2 (T0.8) and 7 → 7 (T0.6), A + B.
 
 ## What it means
 

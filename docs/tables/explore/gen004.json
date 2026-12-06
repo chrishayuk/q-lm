@@ -143,6 +143,29 @@
     "head3_mass_on_queried_attribute": 0.0034404388950340973,
     "head3_mass_on_other_attribute": 0.0034404388950372744
    }
+  },
+  "LQK1@H2xLR": {
+   "base": "H2xL+R",
+   "dev_bits": 4.2242175051494915,
+   "delta_vs_H2x": -0.004460222076680509,
+   "rank": 16,
+   "qk_params": 2048,
+   "value_params": 0,
+   "best_iter": 20,
+   "stop": "early stopping (dev 0-999)",
+   "trajectory": [
+    "0: 4.2395",
+    "10: 4.2258",
+    "20: 4.2242",
+    "30: 4.2243",
+    "40: 4.2249",
+    "50: 4.2252"
+   ],
+   "gradcheck": 1.217630383037221e-07,
+   "seconds": 1201.4747278690338,
+   "complete": true,
+   "lambda": 1e-07,
+   "train_sentences": 30000
   }
  },
  "base": {
@@ -198,6 +221,11 @@
     "arm": 4.340767096830773,
     "delta": -0.005989881768148754
    }
+  }
+ },
+ "bases": {
+  "H2xL+R": {
+   "dev_bits": 4.228677727226172
   }
  }
 }
