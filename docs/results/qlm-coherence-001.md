@@ -109,7 +109,12 @@ Reading:
 3. Cooler decoding exposes the next failures: **character errors** (wrong-gender pronouns, intruding names; now the
    largest class for reader B) and **loops**. These are the cross-sentence failures that the boundary diagnostic and
    contextual binding address.
-4. Caveats: AI readers, 31 prompts, one seed; T 0.6 was chosen ad hoc, not tuned, and nothing was selected on it.
+4. **The cost is later in the story.** By the automatic measures (`v6/storygen_score.py`; both seeds, 62 stories per arm),
+   T 0.6 stories copy an earlier sentence in 31% (FR) / 22% (H2xL+R) of sentences, against 3% at T 0.8, and
+   distinct-2 drops from 0.73 to 0.37 / 0.42. Cooler decoding buys a longer opening at the price of loops. H2xL+R
+   loops less than FR at T 0.6 and keeps pronouns consistent more often (0.71 vs 0.65). Anti-repetition decoding that
+   is not specific to stories (a sentence-level copy penalty) is the obvious next decoding step.
+5. Caveats: AI readers, 31 prompts, one seed; T 0.6 was chosen ad hoc, not tuned, and nothing was selected on it.
 
 Recommendation for the 13 December stopping point:
 - Treat decoding as part of the system. Tune it on development prompts by a horizon-style measure, with the confirm5
