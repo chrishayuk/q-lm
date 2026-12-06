@@ -210,3 +210,40 @@ T0.6/p0.8 with min-p 0.1, against T0.6/p0.8. **Negative:**
 - Every cooler or tighter variant raises copied sentences (0.23 → 0.26-0.46) and name intrusion (0.13 → 0.19-0.29).
 - It also raises short sentences, with no gain in J1 (3.39 → 3.41-3.47).
 - T0.6/p0.8 stays the operating point. Not blind-read: the automatic measures leave no candidate.
+
+## BND-004: the boundary read on the stronger sentence model, and the overall comparison
+
+PREV and PQC refitted on H2xL+R (`BND_BASE=H2xL+R`: H2xL's 100k-sentence tables and refitted readout, frozen; the
+boundary read fit on the same 30k continuous sentences):
+
+| model | dev bits (0-999) | vs its base |
+|---|---|---|
+| H2xL+R (base) | 4.2287 | |
+| + PREV (uniform previous-sentence read) | 4.1594 | −0.069 |
+| **+ PQC (addressed)** | **4.1289** | **−0.100** (PQC alone −0.031) |
+
+4.1289 is the lowest dev figure in the series (FR 4.41, H2x 4.35). Cross-class bits: 8.34 → 7.58 → 7.13.
+
+Final blind reading (`docs/stories/bnd-004/blind/`; seed 301, 31 prompts × 4; two new readers, private directories;
+agreement exact 81%, within one 88%). The anchor is **GEN-003's starting point**: FR-story-open at T0.8, the stories
+COHERENCE-001 measured.
+
+| arm | horizon (sentences), A / B | first sentence breaks, A / B | character first breaks (A + B) |
+|---|---|---|---|
+| FR-story-open T0.8 (start) | 0.39 / 0.32 | 71% / 77% | 22 |
+| H2x + PQC, T0.6, cache 0 | 1.26 / 1.77 | 29% / 26% | 5 |
+| H2xL+R + PREV, T0.6, cache 0 | 1.52 / 1.42 | 29% / 32% | 10 |
+| **H2xL+R + PQC, T0.6, cache 0** | **1.74 / 1.87** | **29% / 26%** | **5** |
+
+Paired against the start (readers averaged): H2x+PQC +1.16 (se 0.28; 21/3); H2xL+R+PREV +1.11 (se 0.30; 21/4);
+**H2xL+R+PQC +1.45 sentences (se 0.32; 22 better, 3 worse)**. H2xL+R+PQC vs H2x+PQC: +0.29 (se 0.32); vs
+H2xL+R+PREV: +0.34 (se 0.29). Both point the right way and neither is significant alone.
+
+**Overnight outcome: the coherence horizon went from about 0.36 to about 1.8 sentences (5×).** Pronoun agreement
+went from 0.61-0.64 to 1.00. Character first breaks fell 77%. Within-sentence nonsense remains the first failure
+in about 65% of stories (40 of 62 readings), followed by contradictions, mostly the "emma was sad" prompt turning
+happy at once. No story is coherent throughout; the best stories hold 5-9 sentences.
+
+Caveats: exploratory, development prompts only. AI readers, 31 prompts, one seed per arm. The research model runs in
+numpy (the previous-sentence read is not in the engine). The decoding operating point and cache scale were picked
+ad hoc on a handful of screens, not tuned, and nothing touched select or confirm5. No checkpoint was written.
