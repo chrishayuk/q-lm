@@ -19,7 +19,8 @@ import collections, sys
 MODES = ("supplied", "acquired", "verified", "unverified-native")
 SUPPLIED = {"add": lambda x, y: x + y, "sub": lambda x, y: x - y}                # the engine's ADD and SUB
 NATIVE = {"mul": lambda x, y: x * y, "absdiff": lambda x, y: abs(x - y), "max2": lambda x, y: max(x, y),
-          "rem": lambda x, y: x % y if y > 0 and x >= 0 else None, "tri": lambda n: n * (n + 1) // 2}
+          "rem": lambda x, y: x % abs(y) if y else None,          # Euclidean, as the engine's MOD (until 2026-12-06: refused x < 0 and y < 0)
+          "tri": lambda n: n * (n + 1) // 2}
 # capability identity -> (native name, domain of the theorem, where it is proved). Only identities listed here can be `verified`.
 # a4e11056...: the multiplication acquired for GROUND-001 (address001.build, seed 100); docs/mid/tables/exec001/GroundMul.lean.
 PROOFS = {"a4e11056b50f2499cc61a6799bdedde124a686729e5bdede15a84c0f9a18a9b6":

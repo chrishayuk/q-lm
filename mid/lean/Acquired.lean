@@ -22,8 +22,8 @@ def eval (M : List Int) (n : Node) (R : Nat → Int) : Option Int :=
   | .add => some (R n.a + R n.b)
   | .sub => some (R n.a - R n.b)
   | .mul => some (R n.a * R n.b)
-  | .quot => if 0 ≤ R n.a ∧ 0 < R n.b then some (R n.a / R n.b) else none
-  | .mod => if 0 ≤ R n.a ∧ 0 < R n.b then some (R n.a % R n.b) else none
+  | .quot => if R n.b ≠ 0 then some (R n.a / R n.b) else none
+  | .mod => if R n.b ≠ 0 then some (R n.a % R n.b) else none
   | .load => if 0 ≤ R n.a ∧ R n.a < M.length then M[(R n.a).toNat]? else none
 
 /-- Runs program `P` from node `pc` with `fuel` actions (instructions and the halt). -/

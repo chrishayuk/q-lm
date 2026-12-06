@@ -1,7 +1,8 @@
 """Executes acquired programs under the ENGINE's arithmetic contract (Euclidean QUOT and MOD; undefined for a zero divisor).
 
-`compute004.execute`, the reference judge of COMPUTE-004, 009 and CONFIRM-009, refuses a negative dividend or divisor.
-It is left as it is, so the recorded results stay reproducible; new experiments judge with this one.
+Until 2026-12-06 `compute004.execute`, the reference judge of COMPUTE-004, 009 and CONFIRM-009, refused a negative dividend or
+divisor. It is Euclidean too now; `C004_DIV=nonneg` restores the old contract for reproducing the recorded runs
+(docs/mid/mod-quot-2026-12-06.md).
 
     python3 mid/judge.py        self-check
 """
