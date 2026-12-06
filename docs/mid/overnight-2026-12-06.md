@@ -25,6 +25,9 @@ All marks pass, but S3 is easy (every full reader and words alone also score 0.9
   scores **0.381** (0.325 greedy), against 0.856 to 0.988 on the three plainer sets. What breaks is recognising the operation in a new kind of sentence (`lose` right in 0.65 of sentences, `times` 0.56); effects, state,
   merging, order independence and pack removal behave as before, and definedness and conditions matter most there (0.031 and 0.188 without). Words alone score the same (0.362): the frozen base does not supply the breadth.
   **Finding 1 in the table above is therefore scoped to wording of the training packs' kind.**
+- **Breadth is not repaired by merging further learners (SEM-007, [sem-007.md](sem-007.md)).** Three second-generation learners trained on deliberately varied sentences, merged in without refitting: 0.425 on a fresh hard set S5
+  against 0.394 for the original four (mark of +0.10 failed); one learner per pack fitted on half of each generation does better (0.494), and the merged library loses 0.03 to 0.06 on the plain sets.
+  Merging holds for different operations; two separately fitted documents for the same operation are not calibrated against each other.
 
 - **Pre-training's contribution to semantic acquisition is small and not robust.** On S the embeddings add 0.05 to 0.08 over words and over the shuffled control at every training size. On S2 the gain exists only at
   5 and 10 examples and is within the spread of seeds; at 50, words alone is ahead (0.875 against 0.856). The primary arm (emb+words) was a development choice that S2 does not support.
@@ -80,6 +83,11 @@ Open: MOD semantics (engine Euclidean; Z3 and Lean references refuse negative di
 2. Arbitration among many one-operation documents (SEM-004), with a calibration that does not need the other documents' data.
 3. ADDRESS-002's two shapes outside the mechanism; held-out draws that separate SUB from absdiff.
 4. Semantic operations whose effects are loops (acquired through the graph synthesiser), to join the two tracks beyond straight-line calls.
+
+## From the corpus session (its own repository; not verified here)
+
+MID-CURRICULUM-002 reports a ready selection benchmark: 87 generated two-capability tasks, 60 exact with the two right operations offered, 31 with all 33 (an unranked library cancels its own benefit).
+It would be a natural next test for ADDRESS-002's mechanism. Report: `training-corpus/reports/2026-12-06-overnight.md`.
 
 ## Documents
 
