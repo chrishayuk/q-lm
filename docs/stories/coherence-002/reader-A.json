@@ -1,0 +1,746 @@
+[
+ {
+  "id": "S001",
+  "first_break": 3,
+  "type": "loop",
+  "note": "sentence 3 repeats sentence 2 verbatim"
+ },
+ {
+  "id": "S002",
+  "first_break": 1,
+  "type": "character",
+  "note": "mia appears, not in prompt (lily and tom)"
+ },
+ {
+  "id": "S003",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"said goodbye to the way\" meaningless"
+ },
+ {
+  "id": "S004",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "\"that was the perfect family would love out of them\" ungrammatical"
+ },
+ {
+  "id": "S005",
+  "first_break": 6,
+  "type": "nonsense",
+  "note": "\"can we play with me?\" meaningless"
+ },
+ {
+  "id": "S006",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "farmer's line \"what you can nap\" meaningless"
+ },
+ {
+  "id": "S007",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "apology to the truck meaningless"
+ },
+ {
+  "id": "S008",
+  "first_break": 2,
+  "type": "character",
+  "note": "little girl appears unestablished"
+ },
+ {
+  "id": "S009",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"she buzzy knew that his friends had never seen before\""
+ },
+ {
+  "id": "S010",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "sad girl suddenly happy with new friend, unmotivated"
+ },
+ {
+  "id": "S011",
+  "first_break": 3,
+  "type": "character",
+  "note": "unintroduced little boy"
+ },
+ {
+  "id": "S012",
+  "first_break": 1,
+  "type": "character",
+  "note": "new name \"zizz\" intrudes"
+ },
+ {
+  "id": "S013",
+  "first_break": 3,
+  "type": "character",
+  "note": "unestablished \"she\" speaks"
+ },
+ {
+  "id": "S014",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"mia breathes leo's dress\""
+ },
+ {
+  "id": "S015",
+  "first_break": 5,
+  "type": "loop",
+  "note": "repeats sentence 4 verbatim"
+ },
+ {
+  "id": "S016",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"mia breathes mia's cup ... did not hear her leg\""
+ },
+ {
+  "id": "S017",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "sad emma suddenly happy, no reason"
+ },
+ {
+  "id": "S018",
+  "first_break": 3,
+  "type": "character",
+  "note": "male rabbit becomes \"she\""
+ },
+ {
+  "id": "S019",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "fragment \"as he enjoyed his new wand!\""
+ },
+ {
+  "id": "S020",
+  "first_break": 5,
+  "type": "loop",
+  "note": "repeats sentence 3 verbatim"
+ },
+ {
+  "id": "S021",
+  "first_break": 2,
+  "type": "character",
+  "note": "unestablished \"she\" alongside sammy"
+ },
+ {
+  "id": "S022",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"felt a pain and drop it\" meaningless"
+ },
+ {
+  "id": "S023",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "garbled clause, \"she\" and \"the splitting\""
+ },
+ {
+  "id": "S024",
+  "first_break": 3,
+  "type": "contradiction",
+  "note": "\"were so happy\" right after \"were not happy\""
+ },
+ {
+  "id": "S025",
+  "first_break": 3,
+  "type": "character",
+  "note": "unintroduced rabbit"
+ },
+ {
+  "id": "S026",
+  "first_break": 1,
+  "type": "character",
+  "note": "unintroduced monster instead of timmy"
+ },
+ {
+  "id": "S027",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"they make noises and dragons\""
+ },
+ {
+  "id": "S028",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"saw a big bug on the way to get\""
+ },
+ {
+  "id": "S029",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "unestablished they/him, empty quote"
+ },
+ {
+  "id": "S030",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"they played together and toys\""
+ },
+ {
+  "id": "S031",
+  "first_break": 4,
+  "type": "loop",
+  "note": "repeats sentence 3 verbatim"
+ },
+ {
+  "id": "S032",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"hi, i am you!\""
+ },
+ {
+  "id": "S033",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the flowers were flowers and flowers\""
+ },
+ {
+  "id": "S034",
+  "first_break": 1,
+  "type": "character",
+  "note": "male cat tim called \"she\""
+ },
+ {
+  "id": "S035",
+  "first_break": 3,
+  "type": "loop",
+  "note": "near-verbatim repeat of sentence 2"
+ },
+ {
+  "id": "S036",
+  "first_break": 2,
+  "type": "character",
+  "note": "lila and ben intrude into an ant story"
+ },
+ {
+  "id": "S037",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "fragment \"buzzy's friends .\""
+ },
+ {
+  "id": "S038",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"timmy's family, they said no\" with nothing to refuse"
+ },
+ {
+  "id": "S039",
+  "first_break": 2,
+  "type": "contradiction",
+  "note": "sheep bob becomes a frog"
+ },
+ {
+  "id": "S040",
+  "first_break": 4,
+  "type": "loop",
+  "note": "repeats sentence 3 verbatim"
+ },
+ {
+  "id": "S041",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "garbled sentence with <unk> and new name ali"
+ },
+ {
+  "id": "S042",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"stop and truck\", unintroduced sam"
+ },
+ {
+  "id": "S043",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"did not hear the ants on each other\""
+ },
+ {
+  "id": "S044",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"mia put mia in the jar ...\" garbled"
+ },
+ {
+  "id": "S045",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"she knew that was very proud of her\" ungrammatical"
+ },
+ {
+  "id": "S046",
+  "first_break": 1,
+  "type": "character",
+  "note": "lucy replaces lily"
+ },
+ {
+  "id": "S047",
+  "first_break": 1,
+  "type": "character",
+  "note": "lucy replaces lily, plus a monster"
+ },
+ {
+  "id": "S048",
+  "first_break": 1,
+  "type": "character",
+  "note": "unestablished \"she\" speaks; tim is male"
+ },
+ {
+  "id": "S049",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "fragment \"he was so happy and the puppy\""
+ },
+ {
+  "id": "S050",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"decided to solve the phone from her dad\""
+ },
+ {
+  "id": "S051",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the ball was a red ball and blue\""
+ },
+ {
+  "id": "S052",
+  "first_break": 2,
+  "type": "character",
+  "note": "bunny becomes \"he\" and watches \"the bunny\" hop away"
+ },
+ {
+  "id": "S053",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"they should not slide, spot and jack\" with new name"
+ },
+ {
+  "id": "S054",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "fragment \"max's mom and dad .\""
+ },
+ {
+  "id": "S055",
+  "first_break": 1,
+  "type": "character",
+  "note": "fluffy thanks \"the bunny\", a second bunny that does not exist"
+ },
+ {
+  "id": "S056",
+  "first_break": 1,
+  "type": "character",
+  "note": "\"the mommy was proud of himself\"; timmy absent"
+ },
+ {
+  "id": "S057",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"they put their toy box and a box\""
+ },
+ {
+  "id": "S058",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"i have a big, because it was so weird\""
+ },
+ {
+  "id": "S059",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "garbled sentence about mouse hopping"
+ },
+ {
+  "id": "S060",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the ball was a red car and blue ball\""
+ },
+ {
+  "id": "S061",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"so excited that he could have it back\": no he, no it"
+ },
+ {
+  "id": "S062",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "goes to her teddy bear although it is lost"
+ },
+ {
+  "id": "S063",
+  "first_break": 2,
+  "type": "character",
+  "note": "bunny switches to \"he\""
+ },
+ {
+  "id": "S064",
+  "first_break": 1,
+  "type": "drift",
+  "note": "train gives an unmentioned dog a new tail"
+ },
+ {
+  "id": "S065",
+  "first_break": 3,
+  "type": "loop",
+  "note": "\"they are sorry\" repeated verbatim"
+ },
+ {
+  "id": "S066",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "fragment \"she was so happy and the dragon\""
+ },
+ {
+  "id": "S067",
+  "first_break": 4,
+  "type": "loop",
+  "note": "repeats sentence 3 verbatim"
+ },
+ {
+  "id": "S068",
+  "first_break": 1,
+  "type": "character",
+  "note": "\"max's mom called her\": no such her"
+ },
+ {
+  "id": "S069",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "unmotivated apology plus \"thank you and sweet\""
+ },
+ {
+  "id": "S070",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "first-person \"i have a friend\" out of nowhere"
+ },
+ {
+  "id": "S071",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"he saw a big tree and said .\" says nothing"
+ },
+ {
+  "id": "S072",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"mia and mia are happy\""
+ },
+ {
+  "id": "S073",
+  "first_break": 1,
+  "type": "character",
+  "note": "binky replaces fluffy"
+ },
+ {
+  "id": "S074",
+  "first_break": 1,
+  "type": "character",
+  "note": "lily thanks a nonexistent \"little girl\""
+ },
+ {
+  "id": "S075",
+  "first_break": 4,
+  "type": "loop",
+  "note": "near-verbatim repeat of sentence 3"
+ },
+ {
+  "id": "S076",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "boy tim barks like a dog"
+ },
+ {
+  "id": "S077",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"excited to explore and the squirrel\""
+ },
+ {
+  "id": "S078",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily intrudes (prompt has tom and lucy)"
+ },
+ {
+  "id": "S079",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"no, i'm looking for us.\""
+ },
+ {
+  "id": "S080",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"she waved her arms and so cozy\""
+ },
+ {
+  "id": "S081",
+  "first_break": 3,
+  "type": "character",
+  "note": "lily becomes \"he\""
+ },
+ {
+  "id": "S082",
+  "first_break": 4,
+  "type": "character",
+  "note": "unestablished \"she\" in ben's story"
+ },
+ {
+  "id": "S083",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"get the box and honest things\""
+ },
+ {
+  "id": "S084",
+  "first_break": 4,
+  "type": "loop",
+  "note": "repeats sentence 2 verbatim"
+ },
+ {
+  "id": "S085",
+  "first_break": 1,
+  "type": "character",
+  "note": "unestablished \"he\" in lily's story"
+ },
+ {
+  "id": "S086",
+  "first_break": 2,
+  "type": "character",
+  "note": "tim intrudes"
+ },
+ {
+  "id": "S087",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"they were happy and had never seen .\""
+ },
+ {
+  "id": "S088",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily becomes \"he\""
+ },
+ {
+  "id": "S089",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"mia and mia are twins\""
+ },
+ {
+  "id": "S090",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"took his mom and it walked home to fly down\""
+ },
+ {
+  "id": "S091",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "\"shared their ice cream, but it was just seen!\""
+ },
+ {
+  "id": "S092",
+  "first_break": 2,
+  "type": "loop",
+  "note": "repeats sentence 1 verbatim"
+ },
+ {
+  "id": "S093",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"he had learned to be important\""
+ },
+ {
+  "id": "S094",
+  "first_break": 1,
+  "type": "character",
+  "note": "max replaces lily, garbled clause"
+ },
+ {
+  "id": "S095",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the flowers infants bloom\""
+ },
+ {
+  "id": "S096",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "garbled dress/mirror sentence"
+ },
+ {
+  "id": "S097",
+  "first_break": 1,
+  "type": "character",
+  "note": "unestablished they/him in lily's story"
+ },
+ {
+  "id": "S098",
+  "first_break": 1,
+  "type": "character",
+  "note": "unestablished little girl replaces timmy"
+ },
+ {
+  "id": "S099",
+  "first_break": 1,
+  "type": "drift",
+  "note": "abrupt \"she came in the pool\" with no link to the balls"
+ },
+ {
+  "id": "S100",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"eating lots of dolls\""
+ },
+ {
+  "id": "S101",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"hi, lily's mom took turns to play with the train\""
+ },
+ {
+  "id": "S102",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"wanted to give it back\": no referent, unmotivated"
+ },
+ {
+  "id": "S103",
+  "first_break": 3,
+  "type": "character",
+  "note": "unestablished \"they\" thank the dog for a walk"
+ },
+ {
+  "id": "S104",
+  "first_break": 1,
+  "type": "character",
+  "note": "unestablished little girl replaces timmy"
+ },
+ {
+  "id": "S105",
+  "first_break": 9,
+  "type": "nonsense",
+  "note": "\"proud of himself for a little boy\""
+ },
+ {
+  "id": "S106",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"he learned the lesson : good .\""
+ },
+ {
+  "id": "S107",
+  "first_break": 1,
+  "type": "character",
+  "note": "male cat tim called \"she\""
+ },
+ {
+  "id": "S108",
+  "first_break": 2,
+  "type": "loop",
+  "note": "near-verbatim repeat of sentence 1"
+ },
+ {
+  "id": "S109",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"max and max were so happy\""
+ },
+ {
+  "id": "S110",
+  "first_break": 2,
+  "type": "character",
+  "note": "lila and ben intrude into an ant story"
+ },
+ {
+  "id": "S111",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"followed the rabbit if way\""
+ },
+ {
+  "id": "S112",
+  "first_break": 1,
+  "type": "character",
+  "note": "male cat tim called \"she\""
+ },
+ {
+  "id": "S113",
+  "first_break": 1,
+  "type": "character",
+  "note": "mia replaces lily"
+ },
+ {
+  "id": "S114",
+  "first_break": 2,
+  "type": "character",
+  "note": "unestablished \"she\" and her daughter"
+ },
+ {
+  "id": "S115",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"i want to see the knob on my knee\" quote makes no sense"
+ },
+ {
+  "id": "S116",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "\"mia had a big, \" mia says .\""
+ },
+ {
+  "id": "S117",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"the flowers were all mixed it with them\""
+ },
+ {
+  "id": "S118",
+  "first_break": 4,
+  "type": "character",
+  "note": "unestablished \"he\" among the ants"
+ },
+ {
+  "id": "S119",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"so he went to the tent and they saw a big family\""
+ },
+ {
+  "id": "S120",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "\"they were so proud of himself\""
+ },
+ {
+  "id": "S121",
+  "first_break": 1,
+  "type": "character",
+  "note": "unestablished \"they\" share rice; spot absent"
+ },
+ {
+  "id": "S122",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "fragment \"they have fun and their mom\""
+ },
+ {
+  "id": "S123",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"he gave the horn .\" incomplete"
+ },
+ {
+  "id": "S124",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "\"they played with the big\""
+ }
+]

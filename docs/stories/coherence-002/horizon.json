@@ -1,0 +1,118 @@
+{
+ "FR-story-open T0.6": {
+  "A": {
+   "horizon_mean": 1.3548387096774193,
+   "first_sentence_breaks": 0.3225806451612903,
+   "types": {
+    "nonsense": 15,
+    "loop": 6,
+    "contradiction": 2,
+    "character": 8
+   }
+  },
+  "B": {
+   "horizon_mean": 1.1290322580645162,
+   "first_sentence_breaks": 0.45161290322580644,
+   "types": {
+    "nonsense": 13,
+    "character": 11,
+    "loop": 5,
+    "contradiction": 2
+   }
+  }
+ },
+ "FR-story-open T0.8": {
+  "A": {
+   "horizon_mean": 0.4838709677419355,
+   "first_sentence_breaks": 0.7096774193548387,
+   "types": {
+    "character": 11,
+    "nonsense": 16,
+    "contradiction": 3,
+    "drift": 1
+   }
+  },
+  "B": {
+   "horizon_mean": 0.4838709677419355,
+   "first_sentence_breaks": 0.6774193548387096,
+   "types": {
+    "character": 10,
+    "nonsense": 16,
+    "contradiction": 3,
+    "drift": 2
+   }
+  }
+ },
+ "H2xL+R T0.6": {
+  "A": {
+   "horizon_mean": 1.4516129032258065,
+   "first_sentence_breaks": 0.3870967741935484,
+   "types": {
+    "loop": 6,
+    "nonsense": 15,
+    "contradiction": 1,
+    "character": 9
+   }
+  },
+  "B": {
+   "horizon_mean": 0.9354838709677419,
+   "first_sentence_breaks": 0.4838709677419355,
+   "types": {
+    "loop": 4,
+    "nonsense": 13,
+    "contradiction": 1,
+    "character": 13
+   }
+  }
+ },
+ "H2xL+R T0.8": {
+  "A": {
+   "horizon_mean": 0.5806451612903226,
+   "first_sentence_breaks": 0.6129032258064516,
+   "types": {
+    "character": 11,
+    "nonsense": 19,
+    "drift": 1
+   }
+  },
+  "B": {
+   "horizon_mean": 0.3870967741935484,
+   "first_sentence_breaks": 0.7096774193548387,
+   "types": {
+    "character": 11,
+    "nonsense": 20
+   }
+  }
+ },
+ "paired": {
+  "FR-story-open T0.6 - FR-story-open T0.8": {
+   "diff": 0.7580645161290323,
+   "se": 0.262198078023696,
+   "better": 19,
+   "worse": 4
+  },
+  "H2xL+R T0.6 - H2xL+R T0.8": {
+   "diff": 0.7096774193548387,
+   "se": 0.24182793308375888,
+   "better": 15,
+   "worse": 5
+  },
+  "H2xL+R T0.8 - FR-story-open T0.8": {
+   "diff": 0.0,
+   "se": 0.1981093431112147,
+   "better": 9,
+   "worse": 6
+  },
+  "H2xL+R T0.6 - FR-story-open T0.6": {
+   "diff": -0.04838709677419355,
+   "se": 0.2746990911963992,
+   "better": 9,
+   "worse": 9
+  }
+ },
+ "agreement": {
+  "exact": 0.8548387096774194,
+  "within_1": 0.9354838709677419,
+  "corr": 0.667171688829668
+ }
+}

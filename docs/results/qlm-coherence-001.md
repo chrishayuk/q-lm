@@ -76,7 +76,44 @@ well-formedness is the first constraint. Carrying entities across the boundary i
 ~0.5 bits per token overall if copying were exact (13.5% × ~4 bits), and it underlies the character breaks (about 25%).
 Training contextual computation on continuous multi-sentence text targets the second constraint, not the first.
 
-## Follow-up: decoding diagnostic
+## Follow-up: decoding diagnostic (QLM-COHERENCE-002, `docs/stories/coherence-002/`)
 
-PENDING (QLM-COHERENCE-002: T 0.6 / top-p 0.8 vs T 0.8 / top-p 0.9, FR-story-open and H2xL+R, seed 301, blind
-readers).
+FR-story-open and H2xL+R at T 0.8 / top-p 0.9 (the GEN-003 stories) and at T 0.6 / top-p 0.8 (new; otherwise the same
+policy, the native engine). Seed 301, 31 prompts each: 124 stories, shuffled and blind to two new AI readers (B in
+reverse). Same protocol and types. Each reader had a private working directory, with no collision this time.
+
+| arm | horizon (sentences), A / B | first sentence breaks, A / B |
+|---|---|---|
+| FR-story-open T0.8 | 0.48 / 0.48 | 71% / 68% |
+| FR-story-open T0.6 | 1.35 / 1.13 | 32% / 45% |
+| H2xL+R T0.8 | 0.58 / 0.39 | 61% / 71% |
+| H2xL+R T0.6 | 1.45 / 0.94 | 39% / 48% |
+
+Paired by prompt (readers averaged), in sentences:
+
+| comparison | difference | se | stories better / worse |
+|---|---|---|---|
+| FR, T0.6 vs T0.8 | +0.76 | 0.26 | 19 / 4 |
+| H2xL+R, T0.6 vs T0.8 | +0.71 | 0.24 | 15 / 5 |
+| H2xL+R vs FR at T0.8 | +0.00 | 0.20 | |
+| H2xL+R vs FR at T0.6 | −0.05 | 0.27 | |
+
+Agreement: exact 85%, within one 94%. Under cooler decoding the nonsense share of first breaks falls, and loops
+appear: 10–12 of 62 stories.
+
+Reading:
+1. **Decoding moves the horizon more than any architecture has so far.** About +0.7 sentences, roughly 2.5 times the
+   horizon at T 0.8. A large part of the sentence-internal nonsense is sampled from the distribution's tail.
+2. **The architectures do not differ in horizon** at either temperature, despite H2xL+R's 0.2 bits per token. The
+   bits it gains are not where the first break happens.
+3. Cooler decoding exposes the next failures: **character errors** (wrong-gender pronouns, intruding names; now the
+   largest class for reader B) and **loops**. These are the cross-sentence failures that the boundary diagnostic and
+   contextual binding address.
+4. Caveats: AI readers, 31 prompts, one seed; T 0.6 was chosen ad hoc, not tuned, and nothing was selected on it.
+
+Recommendation for the 13 December stopping point:
+- Treat decoding as part of the system. Tune it on development prompts by a horizon-style measure, with the confirm5
+  seal kept.
+- Report horizon at more than one temperature.
+- Aim the remaining architectural time at character consistency: binding name and gender across sentences, and the
+  cross-sentence content-copy class (13.5% of tokens).
