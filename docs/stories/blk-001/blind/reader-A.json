@@ -1,0 +1,962 @@
+[
+ {
+  "id": "S001",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 'excited to see what the other animals' ungrammatical"
+ },
+ {
+  "id": "S002",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 mom says fragment 'lily's toys'"
+ },
+ {
+  "id": "S003",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'see the rabbit hopped up and down' ungrammatical"
+ },
+ {
+  "id": "S004",
+  "first_break": 4,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s4 'so heavy that he couldn't help him' meaningless"
+ },
+ {
+  "id": "S005",
+  "first_break": 5,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s5 lily apologises to lily"
+ },
+ {
+  "id": "S006",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'that's my doll is mine' ungrammatical"
+ },
+ {
+  "id": "S007",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s2 'who was always help others when they needed to be friends'"
+ },
+ {
+  "id": "S008",
+  "first_break": 8,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s8 'thanked her for the kind man' no man established"
+ },
+ {
+  "id": "S009",
+  "first_break": 6,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 tom intrudes"
+ },
+ {
+  "id": "S010",
+  "first_break": 4,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s4 'i can't you share my doll' ungrammatical"
+ },
+ {
+  "id": "S011",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s2 fragment 'timmy's toys and books'"
+ },
+ {
+  "id": "S012",
+  "first_break": 4,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 ben intrudes"
+ },
+ {
+  "id": "S013",
+  "first_break": 4,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 unmotivated sharing moral, undefined 'they'"
+ },
+ {
+  "id": "S014",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'see what it was a big tree'"
+ },
+ {
+  "id": "S015",
+  "first_break": 2,
+  "type": "loop",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s2 verbatim repeat of s1"
+ },
+ {
+  "id": "S016",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s3 'lily's mom asked her mom' meaningless"
+ },
+ {
+  "id": "S017",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'he was swinging and swing'"
+ },
+ {
+  "id": "S018",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 1,
+  "n_judged": 5,
+  "note": "s2 fragment 'timmy's doll' then loops"
+ },
+ {
+  "id": "S019",
+  "first_break": 2,
+  "type": "character",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 mom tells timmy to play with timmy"
+ },
+ {
+  "id": "S020",
+  "first_break": 4,
+  "type": "loop",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 verbatim repeat of s3"
+ },
+ {
+  "id": "S021",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'lily , doll' meaningless"
+ },
+ {
+  "id": "S022",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 'timmy's friends he asked him' ungrammatical"
+ },
+ {
+  "id": "S023",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'you are my toys'"
+ },
+ {
+  "id": "S024",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 fragment 'timmy's friends to play with him'"
+ },
+ {
+  "id": "S025",
+  "first_break": 2,
+  "type": "contradiction",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s2 'not upset anymore' with no upset established"
+ },
+ {
+  "id": "S026",
+  "first_break": 6,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 mom apologises out of nowhere, then loops"
+ },
+ {
+  "id": "S027",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'she had a toy car , ben'"
+ },
+ {
+  "id": "S028",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s3 'knew that the other things to do'"
+ },
+ {
+  "id": "S029",
+  "first_break": 2,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s2 lily addresses herself"
+ },
+ {
+  "id": "S030",
+  "first_break": 4,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s4 ben intrudes"
+ },
+ {
+  "id": "S031",
+  "first_break": 4,
+  "type": "loop",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 restates s3 near-verbatim"
+ },
+ {
+  "id": "S032",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'told her to mia's house' ungrammatical"
+ },
+ {
+  "id": "S033",
+  "first_break": 1,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s1 timmy replaces pip the bird"
+ },
+ {
+  "id": "S034",
+  "first_break": 6,
+  "type": "loop",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 verbatim repeat of s5"
+ },
+ {
+  "id": "S035",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'no , it was all kinds of things' meaningless"
+ },
+ {
+  "id": "S036",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'make it feel better' no referent"
+ },
+ {
+  "id": "S037",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'have a toys , but timmy didn't mean'"
+ },
+ {
+  "id": "S038",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'took a bite and then they saw a big hug'"
+ },
+ {
+  "id": "S039",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'asked her mom if she could do'"
+ },
+ {
+  "id": "S040",
+  "first_break": 8,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s8 sad dog smiles, 'why are you ?'"
+ },
+ {
+  "id": "S041",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'asked the old man what he was doing and decided to do'"
+ },
+ {
+  "id": "S042",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'asked her to mia'"
+ },
+ {
+  "id": "S043",
+  "first_break": 2,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 unexplained little boy appears in lion story"
+ },
+ {
+  "id": "S044",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s2 'she had a doll , ben'"
+ },
+ {
+  "id": "S045",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 fragment 'if she could play with'"
+ },
+ {
+  "id": "S046",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'asked her to mia'"
+ },
+ {
+  "id": "S047",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'the same toy' with no referent"
+ },
+ {
+  "id": "S048",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'that's great to play with him' no referent"
+ },
+ {
+  "id": "S049",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 laser / mum sentence meaningless"
+ },
+ {
+  "id": "S050",
+  "first_break": 4,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s4 fragment 'saw a big apple and said .'"
+ },
+ {
+  "id": "S051",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 fragment 'one day , lily's mom .'"
+ },
+ {
+  "id": "S052",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'mom and dad told him to help him' as timmy's speech"
+ },
+ {
+  "id": "S053",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'she was a toy car , but ben has an box'"
+ },
+ {
+  "id": "S054",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s3 'listen for the bird and so happy'"
+ },
+ {
+  "id": "S055",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'go home and put a new stick' just after setting out"
+ },
+ {
+  "id": "S056",
+  "first_break": 8,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s8 'i am my name ?'"
+ },
+ {
+  "id": "S057",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 fragment 'timmy's mom to play with'"
+ },
+ {
+  "id": "S058",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'don't have the spoon to each other'"
+ },
+ {
+  "id": "S059",
+  "first_break": 3,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'help him' with no other character"
+ },
+ {
+  "id": "S060",
+  "first_break": 4,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 benny (a rabbit) takes 'the rabbit'"
+ },
+ {
+  "id": "S061",
+  "first_break": 4,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s4 'a big tree in the sky'"
+ },
+ {
+  "id": "S062",
+  "first_break": 3,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 timmy apologises to lily, who doesn't exist"
+ },
+ {
+  "id": "S063",
+  "first_break": 4,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 thanks a helper who doesn't exist"
+ },
+ {
+  "id": "S064",
+  "first_break": 3,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 'meet the new friend' after finding a key"
+ },
+ {
+  "id": "S065",
+  "first_break": 5,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s5 thanks 'the man' (he is the man)"
+ },
+ {
+  "id": "S066",
+  "first_break": 1,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s1 'he was a very special thing for him'"
+ },
+ {
+  "id": "S067",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'asked her mum , \" she said .'"
+ },
+ {
+  "id": "S068",
+  "first_break": 6,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 'went to the park and his dad'"
+ },
+ {
+  "id": "S069",
+  "first_break": 2,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 thanks a nonexistent boy 'and his home'"
+ },
+ {
+  "id": "S070",
+  "first_break": 6,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 tom intrudes"
+ },
+ {
+  "id": "S071",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s2 fragment 'timmy's toys and books'"
+ },
+ {
+  "id": "S072",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'she had a toys and books'"
+ },
+ {
+  "id": "S073",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s3 'can we play with ?'"
+ },
+ {
+  "id": "S074",
+  "first_break": 3,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 unmotivated apology to mom, then lily intrudes"
+ },
+ {
+  "id": "S075",
+  "first_break": 3,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 unmotivated apology for a doll, then lily intrudes"
+ },
+ {
+  "id": "S076",
+  "first_break": 4,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s4 fragment 'mom's dog'"
+ },
+ {
+  "id": "S077",
+  "first_break": 2,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 hugs/thanks a nonexistent helper"
+ },
+ {
+  "id": "S078",
+  "first_break": 6,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 runs to 'the little girl' (a second girl appears)"
+ },
+ {
+  "id": "S079",
+  "first_break": 2,
+  "type": "contradiction",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'lily was a doll'"
+ },
+ {
+  "id": "S080",
+  "first_break": 4,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 confused timmy tells mom 'don't worry', apologies follow"
+ },
+ {
+  "id": "S081",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 fragment 'timmy's house to play with his toys'"
+ },
+ {
+  "id": "S082",
+  "first_break": 6,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 'the monster' appears unintroduced"
+ },
+ {
+  "id": "S083",
+  "first_break": 6,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 'thanked her for the little girl and soon'"
+ },
+ {
+  "id": "S084",
+  "first_break": 5,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s5 'the sock was sad' unmotivated"
+ },
+ {
+  "id": "S085",
+  "first_break": 3,
+  "type": "drift",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s3 unattributed apology, then sara/ben intrude"
+ },
+ {
+  "id": "S086",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'she was a doll , lily and ben are twins'"
+ },
+ {
+  "id": "S087",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'asked her to ben'"
+ },
+ {
+  "id": "S088",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'forget to be time'"
+ },
+ {
+  "id": "S089",
+  "first_break": 4,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s4 unintroduced bird addressed"
+ },
+ {
+  "id": "S090",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 fragment 'one day , timmy's friends .'"
+ },
+ {
+  "id": "S091",
+  "first_break": 1,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s1 'so happy to be together' with no one"
+ },
+ {
+  "id": "S092",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s3 'i'm sorry for her' meaningless reply"
+ },
+ {
+  "id": "S093",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 'she was a box'"
+ },
+ {
+  "id": "S094",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s3 'didn't mean to be sad'"
+ },
+ {
+  "id": "S095",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 'she took her mom's room'"
+ },
+ {
+  "id": "S096",
+  "first_break": 1,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s1 thanks a nonexistent kind man"
+ },
+ {
+  "id": "S097",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'told him , \" he says .'"
+ },
+ {
+  "id": "S098",
+  "first_break": 1,
+  "type": "character",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s1 the robot thanks 'the robot'"
+ },
+ {
+  "id": "S099",
+  "first_break": 5,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s5 ben intrudes"
+ },
+ {
+  "id": "S100",
+  "first_break": 3,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 ben intrudes"
+ },
+ {
+  "id": "S101",
+  "first_break": 5,
+  "type": "character",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s5 unintroduced man, then boy becomes girl"
+ },
+ {
+  "id": "S102",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 angry and 'did not mean to break' unestablished doll"
+ },
+ {
+  "id": "S103",
+  "first_break": 1,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s1 'loved to paint and his compassion'"
+ },
+ {
+  "id": "S104",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'asked her to ben'"
+ },
+ {
+  "id": "S105",
+  "first_break": 2,
+  "type": "character",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s2 mom tells timmy to play with timmy"
+ },
+ {
+  "id": "S106",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 'told him , \" lily said .'"
+ },
+ {
+  "id": "S107",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'thank you , and lily's okay' to no one"
+ },
+ {
+  "id": "S108",
+  "first_break": 3,
+  "type": "drift",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s3 unmotivated apology, then ben/tom intrude"
+ },
+ {
+  "id": "S109",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'excited to see that it's very much'"
+ },
+ {
+  "id": "S110",
+  "first_break": 6,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s6 fragment 'you are my best .'"
+ },
+ {
+  "id": "S111",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s2 'started to get a better place'"
+ },
+ {
+  "id": "S112",
+  "first_break": 7,
+  "type": "nonsense",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s7 'tim likes to tell his dog'"
+ },
+ {
+  "id": "S113",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s2 'explore a big , but he didn't know'"
+ },
+ {
+  "id": "S114",
+  "first_break": 3,
+  "type": "loop",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s3 repeats s1"
+ },
+ {
+  "id": "S115",
+  "first_break": 3,
+  "type": "drift",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 premature 'the end .' then story continues"
+ },
+ {
+  "id": "S116",
+  "first_break": 2,
+  "type": "loop",
+  "well_formed_of_first5": 5,
+  "n_judged": 5,
+  "note": "s2 verbatim repeat of s1"
+ },
+ {
+  "id": "S117",
+  "first_break": 5,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s5 'she was a beautiful thing she saw it and her brother'"
+ },
+ {
+  "id": "S118",
+  "first_break": 1,
+  "type": "nonsense",
+  "well_formed_of_first5": 3,
+  "n_judged": 5,
+  "note": "s1 'paint with his own'"
+ },
+ {
+  "id": "S119",
+  "first_break": 3,
+  "type": "nonsense",
+  "well_formed_of_first5": 4,
+  "n_judged": 5,
+  "note": "s3 'what is mean .'"
+ },
+ {
+  "id": "S120",
+  "first_break": 2,
+  "type": "nonsense",
+  "well_formed_of_first5": 2,
+  "n_judged": 5,
+  "note": "s2 'being good to always be kind and others when they share'"
+ }
+]

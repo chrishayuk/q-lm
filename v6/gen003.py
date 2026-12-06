@@ -44,9 +44,13 @@ OUT = "docs/tables/explore/gen003.json"
 FRCK = "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR"
 
 os.environ["COOPCELL"] = "100k"
+_ARGV = sys.argv  # coop_attn.py reads its stage from sys.argv: set it for the exec only, then restore the caller's
 sys.argv = ["coop_attn.py", "gen003"]
 G = {"__file__": os.path.join(HERE, "coop_attn.py"), "__name__": "coop_defs"}
-exec(compile(open(os.path.join(HERE, "coop_attn.py")).read().split('\nif STAGE == "check":')[0], os.path.join(HERE, "coop_attn.py"), "exec"), G)
+try:
+    exec(compile(open(os.path.join(HERE, "coop_attn.py")).read().split('\nif STAGE == "check":')[0], os.path.join(HERE, "coop_attn.py"), "exec"), G)
+finally:
+    sys.argv = _ARGV
 qlm, DATA, SRC, EMB, D, V, TP, NORM, H1RAW = (G[k] for k in ("qlm", "DATA", "SRC", "EMB", "D", "V", "TP", "NORM", "H1RAW"))
 attend_np, split, pairs, cur_role, pread = G["attend_np"], G["split"], G["G"]["pairs"], G["cur_role"], G["pread"]
 V1 = V + 1

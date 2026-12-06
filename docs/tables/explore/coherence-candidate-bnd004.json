@@ -1,0 +1,32 @@
+{
+ "name": "BND-004 best (exploratory candidate, not a checkpoint)",
+ "status": "EXPLORATORY; development prompts only; numpy research model",
+ "sentence_model": "H2xL+R (gen003 arm H2xL: tables from training sentences 0-99,999; readout refit +R), frozen",
+ "boundary_read": {
+  "PREV": "v6/bnd001.py PREV, BND_BASE=H2xL+R (VP table)",
+  "PQC": "v6/bnd002.py PQC, BND_BASE=H2xL+R (Q 128x8, K 64x8), dev 4.1289"
+ },
+ "story_memory": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open with story cache_content x0.0 (other story params at fitted values), cache_cap 3",
+ "decoding": {
+  "T": 0.6,
+  "top_p": 0.8,
+  "seed0": 301
+ },
+ "command": "QLM_REPR=<engine ext eef83d5-lineage e1b36cb> python3 v6/storygen.py LRQ-T06c0 --prompts all --dev 24 --dev0 25 --seeds 2 --seed0 301 --policy '{\"model\": \"ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open\", \"T\": 0.6, \"top_p\": 0.8, \"story\": {\"in_sentence\": 6.0, \"cache_content\": 0.0}, \"cache_cap\": 3, \"lm\": \"H2xL+R\", \"prev_read\": \"runs/explore/bnd001-PREV@H2xLR.npy\", \"prev_addr\": [\"PQC\", \"runs/explore/bnd002-PQC@H2xLR.npy\"]}'",
+ "engine": "qlm PR #42 branch engine/heads-context at e1b36cb (python extension built from it); QUALIFIED at eef83d5",
+ "q_lm_revision": "fdc4dfbd565d3e7845bc717a3ec4362e87a0e3f9",
+ "results": "docs/results/qlm-bnd-001.md (BND-004); blind horizon 1.74/1.87 (two readers), seed 301, 31 prompts",
+ "sha256": {
+  "runs/explore/gen003-H2xL.npy": "9720bb97a83831bbda5d4429da1cf8f38580e132180872cb410696a9647f685d",
+  "runs/explore/gen003-H2xL+R-W.npy": "cce6d9e681eabe081bbb2f65dfe25b457027b9620180d46afa062a1b1b336f8a",
+  "runs/explore/bnd001-PREV@H2xLR.npy": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "runs/explore/bnd002-PQC@H2xLR.npy": "0718963cbf128c590d527a02a257965762b7a8d1895670cbce10eeacfeb3cf39",
+  "runs/explore/coop100k-FR-p.npy": "5f96f98468d83545c8cbb6f726f729d9b4fca6873c7d139f1d106795f56d2106",
+  "runs/explore/coop100k-FR-W.npy": "039a57d70be5d2fe7337cb55a9b7e99be2833b58f4f987ab15371e98f59625b5",
+  "data/ts/train.txt": "785582fd7c83cddb6a0fc4f294e2dd8280a704e912e4266ceb7e03f4c6fc121c",
+  "data/ts/train.txt.story": "f91605fc319738b6d7b1b3637f014899f16b41516ea4478767c86447dc657908",
+  "data/ts/dev.txt": "f15607e5f1b912ae7fac6cef623a221bbb60b2159111fd2cabfc82d438a5cccf",
+  "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open/manifest.json": "85548c441aa2d6d9ed1c46957a1865fb095ef45c66595063a4e3dd7071ec6e6f",
+  "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open/vocab.txt": "04c64ac6abfa9e3e8cf3f7dfeddc2e9d31c13451d990cf6ea16a363ed9cafbf3"
+ }
+}

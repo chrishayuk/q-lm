@@ -393,7 +393,31 @@ def main():
                 xa = np.load(PA[1])
                 Qa, Ka = xa[:128 * 8].reshape(128, 8), xa[128 * 8:].reshape(gen003.D, 8)
 
+            BK = pol.get("block2")  # QLM-BLK-001: [arm, path]: the second contextual block (v6/block2.py) on the full state
+            if BK:
+                if len(BK) > 2:  # the INT rank it was fitted at
+                    os.environ["BLK_M"] = str(BK[2])
+                import block2
+                assert PA, "block2 was fitted on H2xL+R + PQC"
+                xb, nrm = np.load(BK[1]), np.load("runs/explore/blk001-norm.npz")
+
+            def lm_block2(prefix):
+                seq = list(prefix) + [gen003.V]
+                F = gen003.frame(gen003.pairs_safe([seq]), [seq], gen003.pF, p2=gen003.p2_of(pol["lm"]))
+                X = gen003.X_of(F, gen003.theta(pol["lm"]))
+                if model.prev_toks is not None:  # the previous-sentence read at every position (as in the fit)
+                    sc = (F["X0"][:, gen003.D:] @ Qa) @ (gen003.EMB[model.prev_toks] @ Ka).T
+                    b = np.exp(sc - sc.max(1, keepdims=True))
+                    b /= b.sum(1, keepdims=True)
+                    X[:, gen003.D:2 * gen003.D] += b @ VP[model.prev_toks]
+                S = (X - nrm["mu"]) / nrm["sd"]
+                pr = block2.Pairs(F["d"]["pos"], F["kn"], len(seq))
+                X[:, :block2.DO] += block2.forward(BK[0], xb, S, pr)
+                return X[len(prefix)] @ WR[:-1] + WR[-1]
+
             def lm_prev(prefix):
+                if BK:
+                    return lm_block2(prefix)
                 if not PA or model.prev_toks is None:
                     return base_lm(prefix) + model.prev_bias
                 seq = list(prefix) + [gen003.V]

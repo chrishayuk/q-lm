@@ -1,0 +1,20 @@
+{
+ "passed": {
+  "n": 44,
+  "model_bits_per_token": 2.485505826943873,
+  "J1_bits_per_token": 2.736560940964392,
+  "model_sentence_bits": 23.725282893555143
+ },
+ "nonsense": {
+  "n": 22,
+  "model_bits_per_token": 2.886393774032762,
+  "J1_bits_per_token": 3.7855243592401764,
+  "model_sentence_bits": 32.799929250372294
+ },
+ "real (dev)": {
+  "n": 300,
+  "model_bits_per_token": 4.108021144659265,
+  "J1_bits_per_token": 3.677952363707026,
+  "model_sentence_bits": 53.03455297755112
+ }
+}
