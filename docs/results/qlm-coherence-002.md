@@ -20,7 +20,9 @@ named QLM-COHERENCE-002.)
    - Stacking a second INT stage gains nothing.
    - Rank 128 is barely better than rank 32.
    - Half the story cache does not restore names.
-   - An unfitted 3-sentence read window trades character breaks for loops (horizon −0.22).
+   - A 3-sentence read window trades character breaks for restatement loops: unfitted, horizon −0.22. With the
+     addressing fitted (dev 4.0925, the best first block), the horizon is neutral (+0.03), with character breaks
+     31 → 14 and loops 7 → 39.
 4. **Cost of INT.** Character first breaks rise from 39 to 64: stock names intrude. The next target is cross-sentence,
    not sentence form.
 
@@ -201,6 +203,42 @@ exact copies 0.144 → 0.079, J1 2.975 → 2.795. Only the readers found the loo
 lesson: reuse of story content and loops are one mechanism, and an unfitted read of more history strengthens both. A
 history read must be *fitted* (its addressing learns what to continue rather than restate) before it can be judged.
 
+
+### Fitted: the PQC addressing refitted over the last three sentences (`docs/stories/blk-003/`)
+
+`BND_BASE=H2xL+R BND_WIN=3 v6/bnd002.py PQC`: the same PREV values (frozen) and the same addressing form, with the
+addressing fitted over the last three sentences of the story. Training sentences 0-29,999; early stopping on dev
+0-999; stopped at the 30-minute deadline (iteration 85). INT stays as fitted on window-1 states.
+
+| read | dev bits | cross-sentence words |
+|---|---|---|
+| PQC, previous sentence | 4.1289 | 7.13 |
+| uniform over the last 3 sentences (unfitted) | 4.1381 | 7.72 |
+| **PQC fitted over the last 3 sentences** | **4.0925** | **7.09** |
+
+The fitted history read is the best first block in bits (−0.036 against the 1-sentence PQC). In generation (INT on top,
+seeds 401-402, two new readers G in order and H reversed; agreement 80% exact, 93% within one):
+
+| | INT | INT + fitted 3-sentence read |
+|---|---|---|
+| horizon, G / H | 2.55 / 2.63 | 2.53 / 2.72 |
+| well-formed of first 5, G / H | 0.843 / 0.857 | 0.833 / 0.843 |
+| first breaks: character (G + H) | 31 | **14** |
+| first breaks: loop (G + H) | 7 | **39** |
+
+Paired horizon +0.03 (se 0.24): **neutral**. Fitting the addressing halves character breaks, as the unfitted window
+did, and restatement loops replace them almost one for one. Automatic measures again favoured it (name recall
+0.18 → 0.32, intrusion 0.18 → 0.13). The loop is not cured by fitting the addressing alone, because predictive loss
+rewards re-reading earlier content. Two untested remedies:
+
+1. A **cooperative refit** of INT and the readout at the new read's states. INT was fitted with window-1 states.
+2. Making the read **distinguish "mentioned" from "just said"**. The read's value could carry the sentence distance (a
+   per-distance value table, the same form as PREV), so the readout can learn that restating the last sentence is
+   unlikely while reusing its entities is likely.
+
+The second is the general mechanism a transformer gets from position-aware values. It is the recommended next
+experiment.
+
 ## Representative unedited generations (seeds 401-402; readers A, B)
 
 INT's two best stories, its median and its worst, each beside the base story for the same prompt and seed (first eight
@@ -277,7 +315,8 @@ PROMPT: once upon a time , there was a big , strong robot made of steel .
 
 ## Next highest-value experiment
 
-**Fit a cooperative story read over a longer history with the INT block in place.** Refit PREV and PQC on a window of
+**A distance-aware story read over a longer history, fitted cooperatively with the INT block in place** (see the
+fitted-window result: fitted addressing alone moves character breaks into loops). Refit PREV and PQC on a window of
 the last 2-3 sentences, with INT downstream (the chain rule through INT's bilinear form is closed-form), then refit
 INT and the readout. Today's evidence is that INT fixes sentence form (+0.48 well-formed sentences of 5) and the
 remaining first breaks are characters (stock names) and, given more history, restatement loops. Both are

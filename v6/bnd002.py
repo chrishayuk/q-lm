@@ -22,14 +22,15 @@ import gen003 as G3  # noqa: E402
 
 qlm, D, V, sp = G3.qlm, G3.D, G3.V, G3.sp
 BASE = os.environ.get("BND_BASE", "H2x")  # as bnd001.py: the frozen base; non-default results carry "@<base>"
-SUF = "" if BASE == "H2x" else "@" + BASE.replace("+", "")
+WIN = int(os.environ.get("BND_WIN", "1"))  # COHERENCE-002: read over the last WIN sentences
+SUF = ("" if BASE == "H2x" else "@" + BASE.replace("+", "")) + ("" if WIN == 1 else f"-w{WIN}")
 WF = G3.readout(BASE)
 TH = G3.theta(BASE)
 OUT = "docs/tables/explore/bnd002.json"
 LAMBDA = float(os.environ.get("BND_LAMBDA", "1e-6"))
 DEADLINE = float(os.environ.get("BND_DEADLINE", "4102444800"))
 RANK = {"PQC": 8, "PQL": 12}
-VP = np.load(f"runs/explore/bnd001-PREV{SUF}.npy").reshape(V + 2, D)
+VP = np.load(f"runs/explore/bnd001-PREV{SUF.split('-w')[0]}.npy").reshape(V + 2, D)  # previous-sentence values (frozen, any window)
 _src = open(os.path.join(HERE, "bnd001.py")).read()
 sys.argv = [sys.argv[0], "PREV"]  # satisfies bnd001's argument check (its main() is not run)
 _ns = {"__name__": "bnd001_defs", "__file__": os.path.join(HERE, "bnd001.py")}
@@ -42,7 +43,12 @@ class Arm:
         self.Xb, self.y = G3.X_of(F, TH), F["y"]
         pos, w, o = [], [], 0
         for i, s in enumerate(seqs):
-            toks = [x for x in seqs[src[i]] if x < len(_ns["vocab"])] if src[i] >= 0 else []
+            toks, j = [], i  # the last WIN sentences of the story (WIN = 1: the previous sentence, as BND-002)
+            for _ in range(WIN):
+                j = src[j]
+                if j < 0:
+                    break
+                toks = [x for x in seqs[j] if x < len(_ns["vocab"])] + toks
             for t in range(len(s)):
                 if toks:
                     pos += [o + t] * len(toks)

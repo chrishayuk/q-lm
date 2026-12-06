@@ -1,0 +1,71 @@
+{
+ "int32": {
+  "G": {
+   "horizon_mean": 2.55,
+   "first_sentence_breaks": 0.1,
+   "well_formed_first5": 0.8433333333333334,
+   "types": {
+    "loop": 4,
+    "nonsense": 36,
+    "character": 14,
+    "contradiction": 3,
+    "drift": 3
+   }
+  },
+  "H": {
+   "horizon_mean": 2.6333333333333333,
+   "first_sentence_breaks": 0.1,
+   "well_formed_first5": 0.8566666666666667,
+   "types": {
+    "nonsense": 39,
+    "loop": 3,
+    "character": 17,
+    "contradiction": 1
+   }
+  }
+ },
+ "int32-w3fit": {
+  "G": {
+   "horizon_mean": 2.533333333333333,
+   "first_sentence_breaks": 0.06666666666666667,
+   "well_formed_first5": 0.8333333333333334,
+   "types": {
+    "loop": 21,
+    "nonsense": 30,
+    "character": 7,
+    "drift": 1,
+    "contradiction": 1
+   }
+  },
+  "H": {
+   "horizon_mean": 2.716666666666667,
+   "first_sentence_breaks": 0.08333333333333333,
+   "well_formed_first5": 0.8433333333333334,
+   "types": {
+    "loop": 18,
+    "nonsense": 32,
+    "character": 7,
+    "contradiction": 3
+   }
+  }
+ },
+ "paired": {
+  "horizon: int32-w3fit - int32": {
+   "diff": 0.03333333333333333,
+   "se_by_prompt": 0.2390514460732915,
+   "better": 23,
+   "worse": 20
+  },
+  "well-formed: int32-w3fit - int32": {
+   "diff": -0.058333333333333334,
+   "se_by_prompt": 0.12496167995004988,
+   "better": 17,
+   "worse": 21
+  }
+ },
+ "agreement": {
+  "exact": 0.8,
+  "within_1": 0.925,
+  "corr": 0.8986901200590053
+ }
+}
