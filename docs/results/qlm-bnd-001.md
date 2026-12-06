@@ -1,0 +1,86 @@
+# QLM-BND-001: reading across the sentence boundary
+
+Status: EXPLORATORY, 2026-12-06. Training sentences 0-29,999; early stopping on dev 0-999. Select and confirm5 are
+not read. No checkpoint was written or changed. Script: `v6/bnd001.py`; table: `docs/tables/explore/bnd001.json`.
+
+## Question
+
+QLM-COHERENCE-001 found that content words seen only in earlier sentences are 13.5% of tokens and cost 7.5 bits,
+and that character errors are the second failure, after within-sentence nonsense. Does training on *continuous*
+multi-sentence text, so that a position can read the previous sentence, recover that information? And is any gain
+continuity, or just capacity?
+
+## Mechanism
+
+Base: GEN-003's H2x, frozen (FR attention and readout; dV, V2, Ux). One added read from the previous sentence of the
+same story: r_t += Σ_j b_j VP[w_j], with b uniform over that sentence's tokens. This is a weighted read of a learned
+table VP (8,530 × 64 = 545,920 parameters). VP is learned by local credit through the frozen readout (the chain rule
+across one frozen stage), with no neural layer.
+
+| arm | what is read |
+|---|---|
+| PREV | the previous sentence of the same story (none at a story's first sentence; 91.7% of dev sentences have one) |
+| OTHER | control: the previous sentence of a different story (a fixed shift by half the corpus, checked never to land in the same story). Same positions read, same token statistics, same parameters, no continuity |
+
+Same optimiser (L-BFGS), penalty (1e-6), data and early stopping. Gradient checks: 1.5e-8 and 1.6e-8.
+
+## Results
+
+| arm | best dev bits | vs H2x 4.3468 | best iteration | trajectory |
+|---|---|---|---|---|
+| **PREV** | **4.2879** | **−0.0589** | 25 | 5: 4.3175, 10: 4.2955, 15: 4.2903, 25: 4.2879, 40: 4.3040 |
+| OTHER | 4.3468 | 0.0000 | 0 | 5: 4.3499, 10: 4.3656, 15: 4.3799 (only worse) |
+
+**All of the gain is continuity.** The same table reading another story's sentence never improves on H2x. In bits,
+PREV is about 5× GEN-004's best addressing gain and 3× GEN-003's whole value-table gain.
+
+By dev class (classes by the true previous sentence):
+
+| class | share | H2x | PREV | Δ |
+|---|---|---|---|---|
+| cross (content word in the previous sentence, not yet in this one) | 4.5% | 8.48 | 7.87 | **−0.61** |
+| copy (content word earlier in this sentence) | 0.7% | 7.04 | 6.83 | −0.21 |
+| new content word | 37.5% | 6.75 | 6.74 | −0.01 |
+| function | 57.2% | 2.41 | 2.36 | −0.05 |
+
+The gain is where the boundary diagnostic said the loss was. Previous-sentence content words become 0.6 bits cheaper,
+and function words improve too: pronouns and articles follow from who and what the previous sentence was about.
+
+## Generation (`v6/storygen.py` policy `prev_read`; H2x as the sentence model, FR-story-open's story memory)
+
+The same 62 prompts × seeds as GEN-003; T 0.8 / top-p 0.9 is GEN-003's H2x arm as recorded. Automatic measures
+(`v6/storygen_score.py`):
+
+| measure | H2x T0.8 | +PREV T0.8 | H2x T0.6 | +PREV T0.6 |
+|---|---|---|---|---|
+| pronoun agreement | 0.635 | **0.866** | 0.706 | **0.925** |
+| name recall | 0.120 | 0.126 | 0.155 | 0.211 |
+| name intrusion | 0.112 | 0.155 | 0.048 | 0.105 |
+| immediate repeats per 100 words | 0.11 | 0.60 | 0.70 | 2.17 |
+| copies an earlier sentence | 0.011 | 0.104 | 0.179 | 0.303 |
+| distinct-2 | 0.756 | 0.593 | 0.431 | 0.390 |
+| J1 bits per token (grammar; lower better) | 4.05 | 4.43 | 3.49 | 4.22 |
+| story judge bits per token | 4.08 | 3.83 | 3.34 | 3.45 |
+| coherence gain (alone − in story) | 0.84 | 1.28 | 1.07 | 1.49 |
+
+Reading:
+- **Character consistency improves sharply.** Pronoun agreement rises by 0.22-0.23 at both temperatures, the largest
+  movement on any character measure in the series. The story judge finds sentences much more predictable from the
+  story so far (coherence gain +0.4).
+- **Repetition and grammar get worse.** The uniform read boosts every previous-sentence word at every position. The
+  boost does not depend on whether the word has already been used, so generation re-emits words and sentences.
+  Immediate repeats rise 3-6×, and J1 is worse. An intruding name, once generated, is carried forward, so name
+  intrusion rises.
+- Blind horizon reading: PENDING.
+
+## What it means
+
+1. **The sentence boundary is a real and large information loss, and continuous training text recovers it.** The
+   recovery is genuine continuity, not capacity (OTHER = 0).
+2. **Uniform reads are the crude first version.** The obvious next step is to address the previous sentence:
+   contextual query-key (GEN-004's CQK, now across the boundary) instead of a uniform bag. Reads should also be fitted
+   *jointly* with the in-sentence penalty and story memory. At present the read and the cache double-count reuse.
+   Both are direct follow-ups for the 13 December stopping point.
+3. This is the first mechanism in the series that moves a character-consistency measure substantially. It also
+   shows the loop-entity coupling COHERENCE-002 found (`copy_block`), from the other side: what helps entities be
+   reused also helps words be re-emitted.

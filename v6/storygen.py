@@ -264,6 +264,8 @@ def generate(model, prompt_text, seed, pidx, pol):
 
     for sent in sents:
         remember(model.ids(sent) + [model.END])
+    if getattr(model, "set_prev", None):  # BND-001: the last complete prompt sentence, if any
+        model.set_prev(model.ids(sents[-1]) if sents else [])
     counts, gen, line, caps, words = {}, [], list(cur), 0, 0
     partial = bool(cur)
     cp = model.m.story()["params"] if pol["cache_cap"] else None
@@ -311,6 +313,8 @@ def generate(model, prompt_text, seed, pidx, pol):
             cont.setdefault(model.index.get(line[-1], -1), []).append(t)
         if t == model.END:
             remember(model.ids(line) + [model.END])
+            if getattr(model, "set_prev", None):
+                model.set_prev(model.ids(line))
             gen.append(line[len(cur):] if partial else line)
             partial, line = False, []
             words = sum(w.isalpha() for x in gen for w in x)
@@ -378,6 +382,19 @@ def main():
     if pol.get("lm"):  # QLM-GEN-003: v6/gen003.py's arm as the sentence model (story memory from pol["model"])
         import gen003
         model.lm = gen003.sentence_lm(pol["lm"])
+        if pol.get("prev_read"):  # QLM-BND-001: the previous sentence's read (v6/bnd001.py's VP table)
+            VP = np.load(pol["prev_read"]).reshape(gen003.V + 2, gen003.D)
+            WR = gen003.readout(pol["lm"])
+            base_lm = model.lm
+
+            def lm_prev(prefix):
+                return base_lm(prefix) + model.prev_bias
+
+            def set_prev(ids):
+                toks = [w for w in ids if w < len(model.vocab)]
+                model.prev_bias = (VP[toks].mean(0) @ WR[gen003.D:2 * gen003.D]) if toks else 0.0
+
+            model.lm, model.set_prev = lm_prev, set_prev
     if pol["open_prior"]:
         model.delta = opening_delta(model)
     if pol["story"]:
