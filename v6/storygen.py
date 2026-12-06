@@ -387,11 +387,27 @@ def main():
             WR = gen003.readout(pol["lm"])
             base_lm = model.lm
 
+            PA = pol.get("prev_addr")  # QLM-BND-002: [arm, path]: addressed read, b = softmax((s1(t) Q).(e(w) K)) (PQC)
+            if PA:
+                assert PA[0] == "PQC", PA
+                xa = np.load(PA[1])
+                Qa, Ka = xa[:128 * 8].reshape(128, 8), xa[128 * 8:].reshape(gen003.D, 8)
+
             def lm_prev(prefix):
-                return base_lm(prefix) + model.prev_bias
+                if not PA or model.prev_toks is None:
+                    return base_lm(prefix) + model.prev_bias
+                seq = list(prefix) + [gen003.V]
+                F = gen003.frame(gen003.pairs_safe([seq]), [seq], gen003.pF, p2=gen003.p2_of(pol["lm"]))
+                z = gen003.X_of(F, gen003.theta(pol["lm"]))[len(prefix)] @ WR[:-1] + WR[-1]
+                s1 = F["X0"][len(prefix), gen003.D:]
+                sc = (s1 @ Qa) @ (gen003.EMB[model.prev_toks] @ Ka).T
+                b = np.exp(sc - sc.max())
+                b /= b.sum()
+                return z + (b @ VP[model.prev_toks]) @ WR[gen003.D:2 * gen003.D]
 
             def set_prev(ids):
                 toks = [w for w in ids if w < len(model.vocab)]
+                model.prev_toks = np.asarray(toks, dtype=np.int64) if toks else None
                 model.prev_bias = (VP[toks].mean(0) @ WR[gen003.D:2 * gen003.D]) if toks else 0.0
 
             model.lm, model.set_prev = lm_prev, set_prev

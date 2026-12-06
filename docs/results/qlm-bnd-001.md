@@ -100,3 +100,35 @@ Reading:
 3. This is the first mechanism in the series that moves a character-consistency measure substantially. It also
    shows the loop-entity coupling COHERENCE-002 found (`copy_block`), from the other side: what helps entities be
    reused also helps words be re-emitted.
+
+# QLM-BND-002: addressing the previous sentence
+
+Script: `v6/bnd002.py`; table: `docs/tables/explore/bnd002.json`. PREV's table VP is frozen, and only the addressing
+over the previous sentence's tokens is learned: b_tj = softmax_j((q_t Q)·(e(w_j) K)). This is GEN-004's
+addressing-only design applied across the boundary. With zero parameters the read is uniform, which is exactly PREV
+(checked: 4.2879; zero-parameter generation reproduces PREV's stories token for token).
+
+| arm | query | params | best dev bits | vs uniform PREV 4.2879 | vs H2x 4.3468 | best iteration |
+|---|---|---|---|---|---|---|
+| **PQC** | s1(t): the position's first-pass state (contextual) | 1,536 (rank 8) | **4.2620** | **−0.0259** | **−0.0848** | 70 |
+| PQL | e(cur_t): the current word (lexical control) | 1,536 (rank 12) | 4.2734 | −0.0145 | −0.0734 | 60 |
+
+Gradient checks: 6.5e-7 and 7.0e-7. The gain is on the cross class: previous-sentence content words go from 7.87 bits
+(uniform) to 7.50 (PQC) and 7.53 (PQL). PQC also gains on function words (2.365 → 2.348). **Contextual addressing
+again beats lexical at matched parameters (1.8×)**, here where what is read is the previous sentence's entities.
+
+Generation (the same policy as BND-001, `prev_addr`):
+
+| measure | PREV T0.8 | PQC T0.8 | PREV T0.6 | PQC T0.6 |
+|---|---|---|---|---|
+| pronoun agreement | 0.866 | **0.928** | 0.925 | **0.959** |
+| name recall | 0.126 | 0.108 | 0.211 | 0.264 |
+| name intrusion | 0.155 | 0.123 | 0.105 | 0.132 |
+| immediate repeats per 100 words | 0.60 | 0.80 | 2.17 | **0.51** |
+| copies an earlier sentence | 0.104 | 0.158 | 0.303 | 0.386 |
+| short sentences | 0.110 | 0.157 | 0.141 | 0.168 |
+| J1 bits per token | 4.43 | 4.37 | 4.22 | 4.00 |
+| story judge bits per token | 3.83 | 3.80 | 3.45 | **3.17** |
+| coherence gain | 1.28 | 1.30 | 1.49 | 1.51 |
+
+Blind horizon reading (PREV vs PQC): PENDING.
