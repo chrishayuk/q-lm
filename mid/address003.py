@@ -149,6 +149,18 @@ def set_x():
     return out, log
 
 
+def set_d():
+    """ADDRESS-004: the corpus session's sealed deeper set, public part only (task ids, inputs, example rows). The defining
+    capabilities and reference terms are not released, so `need` is empty and the relevant and reference arms cannot run."""
+    base = CORPUS + "/experiments/select_deep/release/"
+    by = {}
+    for line in open(base + "deep-examples.jsonl"):
+        r = json.loads(line)
+        by.setdefault(r["task"], {"train": [], "interp": [], "extrap": []})[r["part"]].append(
+            dict(inputs=[[i + 1, int(v)] for i, v in enumerate(r["input"])], memory=[], output=int(r["output"]), budget=R.budget(r["size"]), size=r["size"]))
+    return [dict(name=t["task"], need=[], data=by[t["task"]], ref=None, apps=int(t["task"][1]), shape=t["task"].split("_")[0]) for t in json.load(open(base + "deep-public.json"))]
+
+
 # ---------------------------------------------------------------- programs and scoring (the benchmark's rule)
 def program(term, caps, n_in):
     """A term as a program graph: register 0 the answer, 1..n the inputs, one register per further application (after compose001.program)."""
@@ -285,7 +297,7 @@ def one(task, lib, arm, memo, shared):
             row.update({k: v for k, v in r.items() if k not in ("scores", "select", "expansions", "steps")})
             row.update(by="search" if r["found"] else None, expansions=d.exp + r["expansions"], steps=d.steps + r["steps"])
     off = row.get("offered")
-    row["recall"] = None if not isinstance(off, list) else sum(n in off for n in need) / len(need)
+    row["recall"] = None if not isinstance(off, list) or not need else sum(n in off for n in need) / len(need)
     if isinstance(off, list) and len(off) > 8:
         row["offered"] = len(off)
     row["wall"] = round(time.time() - t0, 1)
@@ -297,6 +309,8 @@ def main():
     lib = library()
     if which == "B":
         tasks, log = set_b(), None
+    elif which == "D":
+        tasks, log = set_d(), None
     else:
         tasks, log = set_x()
     lo, hi = (int(x) for x in ARGV[4].split(":")) if len(ARGV) > 4 else (0, len(tasks))
