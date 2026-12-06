@@ -1,0 +1,215 @@
+{
+ "summary_of": "docs/mid/tables/sem001/sem007-dev.json",
+ "sha256": "fbc16b9fb7eba17a0860a89d55bf4e4e63c16de49445528b11d340e7697a1cc9",
+ "content": {
+  "code": {
+   "sem001.py": "55d4a0eb1ce5564d",
+   "sem002.py": "521be5680388e1ca",
+   "sem007.py": "b999ab1b5560b995"
+  },
+  "packs": {
+   "A": "b0b6262f28351cf4c964beb2d8daab17d049204763f3638314c63c8c6b4bbcdd",
+   "B": "6694816c1959fa9323b6127b31a236ba90537b4a7cf5d406e1948208111c5605",
+   "C": "402e5e89778ece9e6df0b60ed9abf366e62a589ff63f9eee63dbcc5675628019",
+   "D": "b65cf6e4b7bde694563a41d039e304dd022faabbc8f38337e656049315806d26",
+   "A2": "b7ab296c2da82d2d4b169c80f772d1a62ceb966d09860a9e07e89ad1ebd08892",
+   "B2": "036725574cabc4721c4c44180830a47d678fa7cbe76c9da460a7d034f4d3b2b1",
+   "D2": "e38dfce4800f7596f44c28d3645eec609e9a9ac79479ba61ecfaecd329ee095d"
+  },
+  "documents": {
+   "A": "0637c73c48c821d21d0c5dc7ed55d5fe0b3fcc9bcb70218bf9192bf09cf4aa1a",
+   "B": "ec4422b54472d1d99ca531fbc0045854ea278cbf08c196960f61aee70404cd1c",
+   "C": "23d4ad08b866881f4216a7b47a3e322eef0faa51bfe898fb52c8e218bb59c39c",
+   "D": "361ab7d538278ec617354125a9b94377845e03fae3eaf2f67d88130367dbf98b",
+   "A2": "0126bab646f267c36592ffc58e34ce9b03cb1fe76d841ff6267e864ff0cca404",
+   "B2": "355849f5e7814ff6532f94d8979615d04a5c4202e4a6dd384cd49871e728e0e2",
+   "D2": "3ba2c1a2de6b000a6ce354098bb52e1dadb18a9c3cbf864e8f43d1116b53599f"
+  },
+  "sets": {
+   "evalS4": {
+    "sha256": "40c9f374c4f4543a0c8b27743eddb5843a4cc2571112ae04ee077aa86868cb71",
+    "systems": {
+     "four documents (A B C D), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "four documents (A B C D), greedy": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents merged, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents merged, greedy": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven, reverse order, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "second generation (A2 B2 C D2), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed (four learners, 25 + 25), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents, words, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents, shuf+words, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A2, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A and A2, beam": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   },
+   "evalS3": {
+    "sha256": "d1ca26e0950342bd21c0d446ae4caf8f6de39099209d04ece650749d8d38ce55",
+    "systems": {
+     "four documents (A B C D), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "four documents (A B C D), greedy": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents merged, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents merged, greedy": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven, reverse order, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "second generation (A2 B2 C D2), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed (four learners, 25 + 25), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents, words, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents, shuf+words, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A2, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A and A2, beam": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   },
+   "evalS2": {
+    "sha256": "977e06500dfefce42a7b6923f3a02c2b8e456e5d9f884485990fbf1fa9f34390",
+    "systems": {
+     "four documents (A B C D), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "four documents (A B C D), greedy": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents merged, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents merged, greedy": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven, reverse order, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "second generation (A2 B2 C D2), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed (four learners, 25 + 25), beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents, words, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven documents, shuf+words, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A2, beam": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven without A and A2, beam": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   }
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 2268329,
+    "acquired": 325523,
+    "refused": 503
+   },
+   "distinct": {
+    "supplied": 17361,
+    "acquired": 8215,
+    "refused": 30
+   },
+   "share": {
+    "supplied": 0.8743,
+    "acquired": 0.1255,
+    "refused": 0.0002
+   },
+   "acquired_steps_executed": 126321,
+   "acquired_max_steps": 334,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

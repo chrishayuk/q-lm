@@ -1,0 +1,653 @@
+{
+ "summary_of": "docs/mid/tables/ground001/g4-primary.items.json",
+ "sha256": "6a306e442ed8b43afe41e3ca55f7a992cb82a06154f76556f1ac533d0f111f73",
+ "content": {
+  "argv": [
+   "mid/ground005_eval.py",
+   "eval",
+   "/private/tmp/claude-501/s/052278350454/scratchpad/g4open/g4-primary.json",
+   "data/mid/dev-authored,data/mid/authored/a,data/mid/authored/b,data/mid/authored/e",
+   "data/mid/sealed-eval-v2"
+  ],
+  "execution": "native",
+  "aggregates": [
+   {
+    "loaded": 200,
+    "file": {
+     "single": 120,
+     "double": 80
+    },
+    "single": {
+     "n_loaded": 120,
+     "n": 120,
+     "answer": 0.5167,
+     "expression": 0.4667,
+     "by_operation": {
+      "absdiff": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.417
+      },
+      "add": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.375
+      },
+      "max2": {
+       "n": 24,
+       "answer": 0.583,
+       "expression": 0.542
+      },
+      "mul": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.542
+      },
+      "rem": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.458
+      }
+     }
+    },
+    "double": {
+     "n_loaded": 80,
+     "n": 80,
+     "answer": 0.4,
+     "expression": 0.35,
+     "by_operation": {
+      "absdiff>absdiff": {
+       "n": 3,
+       "answer": 0.333,
+       "expression": 0.0
+      },
+      "absdiff>mul": {
+       "n": 6,
+       "answer": 0.5,
+       "expression": 0.5
+      },
+      "absdiff>rem": {
+       "n": 5,
+       "answer": 0.8,
+       "expression": 0.8
+      },
+      "add>absdiff": {
+       "n": 8,
+       "answer": 0.125,
+       "expression": 0.125
+      },
+      "add>max2": {
+       "n": 4,
+       "answer": 0.25,
+       "expression": 0.0
+      },
+      "add>mul": {
+       "n": 7,
+       "answer": 0.429,
+       "expression": 0.429
+      },
+      "add>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.5
+      },
+      "max2>absdiff": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "max2>add": {
+       "n": 5,
+       "answer": 0.4,
+       "expression": 0.4
+      },
+      "max2>mul": {
+       "n": 5,
+       "answer": 0.2,
+       "expression": 0.2
+      },
+      "mul>absdiff": {
+       "n": 8,
+       "answer": 0.5,
+       "expression": 0.375
+      },
+      "mul>add": {
+       "n": 7,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>max2": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.667
+      },
+      "rem>add": {
+       "n": 4,
+       "answer": 1.0,
+       "expression": 1.0
+      }
+     }
+    }
+   },
+   {
+    "loaded": 200,
+    "file": {
+     "single": 120,
+     "double": 80
+    },
+    "single": {
+     "n_loaded": 120,
+     "n": 120,
+     "answer": 0.5167,
+     "expression": 0.4667,
+     "by_operation": {
+      "absdiff": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.417
+      },
+      "add": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.375
+      },
+      "max2": {
+       "n": 24,
+       "answer": 0.583,
+       "expression": 0.542
+      },
+      "mul": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.542
+      },
+      "rem": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.458
+      }
+     }
+    },
+    "double": {
+     "n_loaded": 80,
+     "n": 80,
+     "answer": 0.4,
+     "expression": 0.35,
+     "by_operation": {
+      "absdiff>absdiff": {
+       "n": 3,
+       "answer": 0.333,
+       "expression": 0.0
+      },
+      "absdiff>mul": {
+       "n": 6,
+       "answer": 0.5,
+       "expression": 0.5
+      },
+      "absdiff>rem": {
+       "n": 5,
+       "answer": 0.8,
+       "expression": 0.8
+      },
+      "add>absdiff": {
+       "n": 8,
+       "answer": 0.125,
+       "expression": 0.125
+      },
+      "add>max2": {
+       "n": 4,
+       "answer": 0.25,
+       "expression": 0.0
+      },
+      "add>mul": {
+       "n": 7,
+       "answer": 0.429,
+       "expression": 0.429
+      },
+      "add>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.5
+      },
+      "max2>absdiff": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "max2>add": {
+       "n": 5,
+       "answer": 0.4,
+       "expression": 0.4
+      },
+      "max2>mul": {
+       "n": 5,
+       "answer": 0.2,
+       "expression": 0.2
+      },
+      "mul>absdiff": {
+       "n": 8,
+       "answer": 0.5,
+       "expression": 0.375
+      },
+      "mul>add": {
+       "n": 7,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>max2": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.667
+      },
+      "rem>add": {
+       "n": 4,
+       "answer": 1.0,
+       "expression": 1.0
+      }
+     }
+    }
+   },
+   {
+    "loaded": 200,
+    "file": {
+     "single": 120,
+     "double": 80
+    },
+    "single": {
+     "n_loaded": 120,
+     "n": 120,
+     "answer": 0.5167,
+     "expression": 0.4667,
+     "by_operation": {
+      "absdiff": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.417
+      },
+      "add": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.375
+      },
+      "max2": {
+       "n": 24,
+       "answer": 0.583,
+       "expression": 0.542
+      },
+      "mul": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.542
+      },
+      "rem": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.458
+      }
+     }
+    },
+    "double": {
+     "n_loaded": 80,
+     "n": 80,
+     "answer": 0.4,
+     "expression": 0.35,
+     "by_operation": {
+      "absdiff>absdiff": {
+       "n": 3,
+       "answer": 0.333,
+       "expression": 0.0
+      },
+      "absdiff>mul": {
+       "n": 6,
+       "answer": 0.5,
+       "expression": 0.5
+      },
+      "absdiff>rem": {
+       "n": 5,
+       "answer": 0.8,
+       "expression": 0.8
+      },
+      "add>absdiff": {
+       "n": 8,
+       "answer": 0.125,
+       "expression": 0.125
+      },
+      "add>max2": {
+       "n": 4,
+       "answer": 0.25,
+       "expression": 0.0
+      },
+      "add>mul": {
+       "n": 7,
+       "answer": 0.429,
+       "expression": 0.429
+      },
+      "add>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.5
+      },
+      "max2>absdiff": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "max2>add": {
+       "n": 5,
+       "answer": 0.4,
+       "expression": 0.4
+      },
+      "max2>mul": {
+       "n": 5,
+       "answer": 0.2,
+       "expression": 0.2
+      },
+      "mul>absdiff": {
+       "n": 8,
+       "answer": 0.5,
+       "expression": 0.375
+      },
+      "mul>add": {
+       "n": 7,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>max2": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.667
+      },
+      "rem>add": {
+       "n": 4,
+       "answer": 1.0,
+       "expression": 1.0
+      }
+     }
+    }
+   },
+   {
+    "loaded": 200,
+    "file": {
+     "single": 120,
+     "double": 80
+    },
+    "single": {
+     "n_loaded": 120,
+     "n": 120,
+     "answer": 0.5167,
+     "expression": 0.4667,
+     "by_operation": {
+      "absdiff": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.417
+      },
+      "add": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.375
+      },
+      "max2": {
+       "n": 24,
+       "answer": 0.583,
+       "expression": 0.542
+      },
+      "mul": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.542
+      },
+      "rem": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.458
+      }
+     }
+    },
+    "double": {
+     "n_loaded": 80,
+     "n": 80,
+     "answer": 0.4,
+     "expression": 0.35,
+     "by_operation": {
+      "absdiff>absdiff": {
+       "n": 3,
+       "answer": 0.333,
+       "expression": 0.0
+      },
+      "absdiff>mul": {
+       "n": 6,
+       "answer": 0.5,
+       "expression": 0.5
+      },
+      "absdiff>rem": {
+       "n": 5,
+       "answer": 0.8,
+       "expression": 0.8
+      },
+      "add>absdiff": {
+       "n": 8,
+       "answer": 0.125,
+       "expression": 0.125
+      },
+      "add>max2": {
+       "n": 4,
+       "answer": 0.25,
+       "expression": 0.0
+      },
+      "add>mul": {
+       "n": 7,
+       "answer": 0.429,
+       "expression": 0.429
+      },
+      "add>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.5
+      },
+      "max2>absdiff": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "max2>add": {
+       "n": 5,
+       "answer": 0.4,
+       "expression": 0.4
+      },
+      "max2>mul": {
+       "n": 5,
+       "answer": 0.2,
+       "expression": 0.2
+      },
+      "mul>absdiff": {
+       "n": 8,
+       "answer": 0.5,
+       "expression": 0.375
+      },
+      "mul>add": {
+       "n": 7,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>max2": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.667
+      },
+      "rem>add": {
+       "n": 4,
+       "answer": 1.0,
+       "expression": 1.0
+      }
+     }
+    }
+   },
+   {
+    "loaded": 200,
+    "file": {
+     "single": 120,
+     "double": 80
+    },
+    "single": {
+     "n_loaded": 120,
+     "n": 120,
+     "answer": 0.5167,
+     "expression": 0.4667,
+     "by_operation": {
+      "absdiff": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.417
+      },
+      "add": {
+       "n": 24,
+       "answer": 0.458,
+       "expression": 0.375
+      },
+      "max2": {
+       "n": 24,
+       "answer": 0.583,
+       "expression": 0.542
+      },
+      "mul": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.542
+      },
+      "rem": {
+       "n": 24,
+       "answer": 0.542,
+       "expression": 0.458
+      }
+     }
+    },
+    "double": {
+     "n_loaded": 80,
+     "n": 80,
+     "answer": 0.4,
+     "expression": 0.35,
+     "by_operation": {
+      "absdiff>absdiff": {
+       "n": 3,
+       "answer": 0.333,
+       "expression": 0.0
+      },
+      "absdiff>mul": {
+       "n": 6,
+       "answer": 0.5,
+       "expression": 0.5
+      },
+      "absdiff>rem": {
+       "n": 5,
+       "answer": 0.8,
+       "expression": 0.8
+      },
+      "add>absdiff": {
+       "n": 8,
+       "answer": 0.125,
+       "expression": 0.125
+      },
+      "add>max2": {
+       "n": 4,
+       "answer": 0.25,
+       "expression": 0.0
+      },
+      "add>mul": {
+       "n": 7,
+       "answer": 0.429,
+       "expression": 0.429
+      },
+      "add>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.5
+      },
+      "max2>absdiff": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "max2>add": {
+       "n": 5,
+       "answer": 0.4,
+       "expression": 0.4
+      },
+      "max2>mul": {
+       "n": 5,
+       "answer": 0.2,
+       "expression": 0.2
+      },
+      "mul>absdiff": {
+       "n": 8,
+       "answer": 0.5,
+       "expression": 0.375
+      },
+      "mul>add": {
+       "n": 7,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>max2": {
+       "n": 3,
+       "answer": 0.0,
+       "expression": 0.0
+      },
+      "mul>rem": {
+       "n": 6,
+       "answer": 0.667,
+       "expression": 0.667
+      },
+      "rem>add": {
+       "n": 4,
+       "answer": 1.0,
+       "expression": 1.0
+      }
+     }
+    }
+   }
+  ],
+  "items": [
+   {
+    "_omitted": "list",
+    "entries": 200
+   },
+   {
+    "_omitted": "list",
+    "entries": 200
+   },
+   {
+    "_omitted": "list",
+    "entries": 200
+   },
+   {
+    "_omitted": "list",
+    "entries": 200
+   },
+   {
+    "_omitted": "list",
+    "entries": 200
+   }
+  ]
+ }
+}

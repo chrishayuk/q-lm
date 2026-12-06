@@ -1,0 +1,215 @@
+{
+ "store": "MID_ARTIFACTS (see mid/artifacts.py)",
+ "files": [
+  {
+   "path": "docs/mid/tables/address002/eval-native.json",
+   "bytes": 109670,
+   "sha256": "12c016f5acc9391c5ca30610c62b41beb1045ac6b22c82eaad8252e389eb488c",
+   "summary": "docs/mid/tables/address002/eval-native.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/address003/benchmark-rerun.json",
+   "bytes": 819783,
+   "sha256": "bfae85fbeba19347ac065cf665cb8c8399527ef891015e3be73725e16b8d715e",
+   "summary": "docs/mid/tables/address003/benchmark-rerun.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/address003/eval-b.json",
+   "bytes": 407823,
+   "sha256": "fb4170e1658676195ffe4fccc549722d92da65005efe2fb39acaf3871321920a",
+   "summary": "docs/mid/tables/address003/eval-b.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/address003/eval-x.json",
+   "bytes": 111458,
+   "sha256": "2339275f55d8345f5f86c68478b3fa1b36949443b8a3790f5209b6dddb72f159",
+   "summary": "docs/mid/tables/address003/eval-x.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/address003/set-x.json",
+   "bytes": 295259,
+   "sha256": "72778b4b754901a6ae912cc1251fc54403c1203bbbaf5e4ce12029fd8838df6a",
+   "summary": "docs/mid/tables/address003/set-x.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/exec001/curves.json",
+   "bytes": 230311,
+   "sha256": "f73ff8b3216a06325bd9e70c6eb078207596645b30dbe4a440522101338b4b79",
+   "summary": "docs/mid/tables/exec001/curves.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/ground001/g4-primary.items.json",
+   "bytes": 122766,
+   "sha256": "6a306e442ed8b43afe41e3ca55f7a992cb82a06154f76556f1ac533d0f111f73",
+   "summary": "docs/mid/tables/ground001/g4-primary.items.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/dev.json",
+   "bytes": 275744,
+   "sha256": "cf75603c1d1af7a958a758c27aa13a5fd1628e2af1d26eaa7cec8abc56c8203a",
+   "summary": "docs/mid/tables/sem001/dev.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-ctx+emb+words-50.json",
+   "bytes": 615695,
+   "sha256": "2d18d3952f26476bc5fee7e74441a1c9c57a830663e249ca7b72340a32a5c39b",
+   "summary": "docs/mid/tables/sem001/eval-s-ctx+emb+words-50.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-emb+words-10.json",
+   "bytes": 616528,
+   "sha256": "a9ef163ad79d31b5bca944cb53b6e6ac3e58f4b865e4c55193f8ab7f147c7b45",
+   "summary": "docs/mid/tables/sem001/eval-s-emb+words-10.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-emb+words-20.json",
+   "bytes": 616095,
+   "sha256": "0674933c6013a03ddb1abb8484cac812a6780d43032a590aeb55961871c0635b",
+   "summary": "docs/mid/tables/sem001/eval-s-emb+words-20.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-emb+words-5.json",
+   "bytes": 616662,
+   "sha256": "b53b0d10dcdf6d93fd808ec8b16a89e822c09f3ba7a28066a27fa0b61a16a411",
+   "summary": "docs/mid/tables/sem001/eval-s-emb+words-5.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-emb-50.json",
+   "bytes": 615945,
+   "sha256": "84bdbb5f83d8f13e2761d3237cd39ce3c8471e550f05c8a125e95d5dc29a864d",
+   "summary": "docs/mid/tables/sem001/eval-s-emb-50.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-primary.json",
+   "bytes": 615650,
+   "sha256": "4a86803fabf36c99655da0bcd53f15fe367cff34068aa6a5806a472d9611e8bb",
+   "summary": "docs/mid/tables/sem001/eval-s-primary.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-shuf+words-10.json",
+   "bytes": 616517,
+   "sha256": "7db0dc28af89591c376c235c8db5d39b523af87d19043740e842df9ad94c70a6",
+   "summary": "docs/mid/tables/sem001/eval-s-shuf+words-10.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-shuf+words-20.json",
+   "bytes": 616433,
+   "sha256": "a0338c17f5dff1bb2b94629ec3636cf9c271574c502ddd4d47158822b8e37c18",
+   "summary": "docs/mid/tables/sem001/eval-s-shuf+words-20.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-shuf+words-50.json",
+   "bytes": 616004,
+   "sha256": "c094e3000f5bdcf4cc22e9f2b06b340032e9e5ae240db34bde8e586dfa732f9f",
+   "summary": "docs/mid/tables/sem001/eval-s-shuf+words-50.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-words-10.json",
+   "bytes": 616810,
+   "sha256": "1dfc71f9ae9f5435c778423d78bb34e5e5f4ae4b6d4c7443f64750752c521ac6",
+   "summary": "docs/mid/tables/sem001/eval-s-words-10.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-words-20.json",
+   "bytes": 616322,
+   "sha256": "d444581dc4b737176fba4234f263653479e317a6fd095a076b9e967005873cd2",
+   "summary": "docs/mid/tables/sem001/eval-s-words-20.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s-words-50.json",
+   "bytes": 615975,
+   "sha256": "a807e57ba6896a038334e5b0bfc84f071dfed6c1001540a3e95e91b230f1adcd",
+   "summary": "docs/mid/tables/sem001/eval-s-words-50.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s2-primary.json",
+   "bytes": 730409,
+   "sha256": "1330c7009495750c60226df6cc9330b2ee11624e79cb8df3e30670a87c0fd869",
+   "summary": "docs/mid/tables/sem001/eval-s2-primary.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s3-primary.json",
+   "bytes": 1010648,
+   "sha256": "1ab2993554205793162046ba208746e1206850f775dbfdd6c68da8d6d34bfabf",
+   "summary": "docs/mid/tables/sem001/eval-s3-primary.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s4-primary.json",
+   "bytes": 1136474,
+   "sha256": "e3ce154377d7acd9c9d6406706cc00820fd187330fcc698776db99a5d88239d6",
+   "summary": "docs/mid/tables/sem001/eval-s4-primary.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s5-primary.json",
+   "bytes": 781514,
+   "sha256": "645ca375c148b4ca4a0cc0a42fbf98c67497ed7d15ea2a049f0942b07d3fde6e",
+   "summary": "docs/mid/tables/sem001/eval-s5-primary.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s6-s7-sem008.json",
+   "bytes": 1677754,
+   "sha256": "5a25184383abab4920795f05509dc995707ac92d8b00f96f09bb3d74fe7cc1fb",
+   "summary": "docs/mid/tables/sem001/eval-s6-s7-sem008.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s6-s7-sem009-shuf.json",
+   "bytes": 770837,
+   "sha256": "58a01bbaf6fc55b0447ce5a845ca301dd129440bfefcfd638f1ebe01c67bb518",
+   "summary": "docs/mid/tables/sem001/eval-s6-s7-sem009-shuf.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s6-s7-sem009-words.json",
+   "bytes": 771271,
+   "sha256": "1996c3f4a686201886778a0d3efed42d299a52c7ffad071735fe8df426141ba6",
+   "summary": "docs/mid/tables/sem001/eval-s6-s7-sem009-words.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/eval-s6-s7-sem009.json",
+   "bytes": 1545005,
+   "sha256": "16b83099d1529fb30d21af0eb71155015f1d7c77a18831a93e88e9773e1ab68b",
+   "summary": "docs/mid/tables/sem001/eval-s6-s7-sem009.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/posthoc-s-sem002.json",
+   "bytes": 615658,
+   "sha256": "cdd72f513d500ebc91ec52351db1f8ffdc9f8f7de80bf07eff97a4586224fffb",
+   "summary": "docs/mid/tables/sem001/posthoc-s-sem002.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/sem004-s.json",
+   "bytes": 205910,
+   "sha256": "7b55db613eff22bb045f5a242e3e62210b307f8e23bea5836566517b1269143a",
+   "summary": "docs/mid/tables/sem001/sem004-s.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/sem004-s2.json",
+   "bytes": 236157,
+   "sha256": "010dfe7b17c8e1b491eac52057920c402888c0dbcddc23470a4bec85df94c0ea",
+   "summary": "docs/mid/tables/sem001/sem004-s2.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/sem005-dev.json",
+   "bytes": 870808,
+   "sha256": "d8c70c82fdbff1f1744deb7f608d3af64490723fd972083d724c29ce651a0d5e",
+   "summary": "docs/mid/tables/sem001/sem005-dev.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/sem007-dev.json",
+   "bytes": 2202953,
+   "sha256": "fbc16b9fb7eba17a0860a89d55bf4e4e63c16de49445528b11d340e7697a1cc9",
+   "summary": "docs/mid/tables/sem001/sem007-dev.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/sem008-dev.json",
+   "bytes": 3233209,
+   "sha256": "3231cfa7dd95e2564457c66441748142eab8191ddd8aed0a9a299f3dcc6766f4",
+   "summary": "docs/mid/tables/sem001/sem008-dev.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem001/sem009-dev-holdS5.json",
+   "bytes": 777120,
+   "sha256": "d08c441550c0ce965d24426c50b9a2f181f2d0a6059f8a42e4c75db31f55c0ff",
+   "summary": "docs/mid/tables/sem001/sem009-dev-holdS5.summary.json"
+  }
+ ]
+}

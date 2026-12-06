@@ -1,0 +1,190 @@
+{
+ "summary_of": "docs/mid/tables/sem001/eval-s-primary.json",
+ "sha256": "4a86803fabf36c99655da0bcd53f15fe367cff34068aa6a5806a472d9611e8bb",
+ "content": {
+  "arm": "emb+words",
+  "lam": 0.1,
+  "n": 50,
+  "base": "ckpt/ctx100k-H1@3+K4@3",
+  "set_sha256": "5876839f1aea9ae35258c705e296ab6fdbce2246bd3b95eddb934a9fba054e9a",
+  "documents": {
+   "A": "6b854792420b90be98e71315a540710fad01af58827d12ffde38350c36f95046",
+   "B": "8289314262c3b1487e917553405c25786163686d0e00cd1791075badaf8059ad",
+   "C": "84c76d2c25a116796964256db2687c0f9530a2383824219ac7ae03dbd6213bfe",
+   "joint": "0129688f0441feae4725fd3408e539a333be05bf99b9a3c5a08ee74bddccb222"
+  },
+  "effects": {
+   "gain": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ]
+   },
+   "lose": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ]
+   },
+   "own": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     "n"
+    ]
+   },
+   "q_count": {
+    "kind": "query",
+    "arity": 1,
+    "terms": [
+     "x"
+    ]
+   },
+   "fewer": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "x",
+      "n"
+     ]
+    ]
+   },
+   "more": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "ADD",
+      "n",
+      "x"
+     ]
+    ]
+   },
+   "q_diff": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "SUB",
+      "x",
+      "y"
+     ]
+    ]
+   },
+   "transfer": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     [
+      "ADD",
+      "n",
+      "x"
+     ],
+     [
+      "SUB",
+      "y",
+      "n"
+     ]
+    ]
+   },
+   "q_total": {
+    "kind": "query",
+    "arity": 2,
+    "terms": [
+     [
+      "ADD",
+      "x",
+      "y"
+     ]
+    ]
+   },
+   "some": {
+    "kind": "update",
+    "arity": 1,
+    "terms": [
+     "UNKNOWN"
+    ]
+   },
+   "total": {
+    "kind": "update",
+    "arity": 2,
+    "terms": [
+     "KEEP",
+     [
+      "SUB",
+      "n",
+      "x"
+     ]
+    ]
+   }
+  },
+  "stories": {
+   "_omitted": "list",
+   "entries": 160
+  },
+  "systems": {
+   "A": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "B": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "A+B": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "A+C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "B+C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "A+B+C": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "C+B+A (order)": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "joint": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "A+B+C no definedness": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "A+B+C no exchange": {
+    "_omitted": "list",
+    "entries": 160
+   },
+   "A+B+C no reference": {
+    "_omitted": "list",
+    "entries": 160
+   }
+  }
+ }
+}

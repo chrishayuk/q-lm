@@ -1,0 +1,372 @@
+{
+ "summary_of": "docs/mid/tables/sem001/sem009-dev-holdS5.json",
+ "sha256": "d08c441550c0ce965d24426c50b9a2f181f2d0a6059f8a42e4c75db31f55c0ff",
+ "content": {
+  "code": {
+   "sem001.py": "55d4a0eb1ce5564d",
+   "sem002.py": "521be5680388e1ca",
+   "sem004.py": "f29f0cc889ed03c3",
+   "sem007.py": "b999ab1b5560b995",
+   "sem008.py": "9e104e09c9d95b3f",
+   "sem009.py": "68662a3564375392"
+  },
+  "train": [
+   "evalS",
+   "evalS2",
+   "evalS3",
+   "evalS4"
+  ],
+  "search": {
+   "K": 16,
+   "MARGIN": 3.0,
+   "TOP": 5
+  },
+  "libraries": {
+   "seven": {
+    "acquisition": {},
+    "round 1": {
+     "stories": 640,
+     "verified": 575,
+     "sentences": 3258,
+     "sentence_operation_right": 0.98,
+     "stories_all_operations_right": 541
+    },
+    "round 2": {
+     "stories": 640,
+     "verified": 608,
+     "sentences": 3479,
+     "sentence_operation_right": 0.978,
+     "stories_all_operations_right": 568
+    },
+    "binder": {
+     "own": 801,
+     "transfer": 362,
+     "q_count": 140,
+     "some": 119,
+     "total": 124,
+     "more": 138,
+     "q_total": 128,
+     "fewer": 119,
+     "q_diff": 242,
+     "gain": 361,
+     "lose": 407,
+     "times": 145,
+     "q_max": 99,
+     "leftover": 143
+    },
+    "round 3 (unsaid roles allowed)": {
+     "stories": 640,
+     "verified": 632,
+     "sentences": 3631,
+     "sentence_operation_right": 0.979,
+     "stories_all_operations_right": 590,
+     "sentences_with_an_unsaid_role": 39
+    },
+    "unsaid cost": {
+     "_omitted": "list",
+     "entries": 22
+    }
+   },
+   "answers": {
+    "acquisition": {
+     "gain": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "ADD",
+        "n",
+        "x"
+       ]
+      ],
+      "pre": [
+       "known"
+      ]
+     },
+     "lose": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "SUB",
+        "x",
+        "n"
+       ]
+      ],
+      "pre": [
+       "known"
+      ]
+     },
+     "q_total": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "ADD",
+        "x",
+        "y"
+       ]
+      ],
+      "pre": [
+       "known",
+       "known"
+      ]
+     },
+     "q_diff": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "absdiff",
+        "x",
+        "y"
+       ]
+      ],
+      "pre": [
+       "known",
+       "known"
+      ]
+     },
+     "transfer": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "ADD",
+        "n",
+        "x"
+       ],
+       [
+        "SUB",
+        "y",
+        "n"
+       ]
+      ],
+      "pre": [
+       "known",
+       "known"
+      ]
+     },
+     "more": {
+      "explained": 0.96,
+      "terms": [
+       "KEEP",
+       [
+        "ADD",
+        "n",
+        "x"
+       ]
+      ],
+      "pre": [
+       "known",
+       "unknown"
+      ]
+     },
+     "fewer": {
+      "explained": 0.98,
+      "terms": [
+       "KEEP",
+       [
+        "SUB",
+        "x",
+        "n"
+       ]
+      ],
+      "pre": [
+       "known",
+       "unknown"
+      ]
+     },
+     "total": {
+      "explained": 1.0,
+      "terms": [
+       "KEEP",
+       [
+        "SUB",
+        "n",
+        "x"
+       ]
+      ],
+      "pre": [
+       "known",
+       "unknown"
+      ]
+     },
+     "times": {
+      "explained": 1.0,
+      "terms": [
+       "KEEP",
+       [
+        "mul",
+        "n",
+        "x"
+       ]
+      ],
+      "pre": [
+       "known",
+       "unknown"
+      ]
+     },
+     "leftover": {
+      "explained": 0.98,
+      "terms": [
+       [
+        "rem",
+        "x",
+        "n"
+       ]
+      ],
+      "pre": [
+       "known"
+      ]
+     },
+     "q_max": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "max2",
+        "x",
+        "y"
+       ]
+      ],
+      "pre": [
+       "known",
+       "known"
+      ]
+     },
+     "q_gap": {
+      "explained": 1.0,
+      "terms": [
+       [
+        "absdiff",
+        "x",
+        "y"
+       ]
+      ],
+      "pre": [
+       "known",
+       "known"
+      ]
+     }
+    },
+    "round 1": {
+     "stories": 640,
+     "verified": 571,
+     "sentences": 3227,
+     "sentence_operation_right": 0.977,
+     "stories_all_operations_right": 531
+    },
+    "round 2": {
+     "stories": 640,
+     "verified": 579,
+     "sentences": 3284,
+     "sentence_operation_right": 0.974,
+     "stories_all_operations_right": 534
+    },
+    "binder": {
+     "own": 772,
+     "transfer": 341,
+     "q_count": 126,
+     "some": 116,
+     "total": 123,
+     "more": 141,
+     "q_total": 121,
+     "fewer": 114,
+     "q_diff": 234,
+     "gain": 337,
+     "lose": 343,
+     "times": 140,
+     "q_max": 99,
+     "leftover": 141
+    },
+    "round 3 (unsaid roles allowed)": {
+     "stories": 640,
+     "verified": 623,
+     "sentences": 3568,
+     "sentence_operation_right": 0.971,
+     "stories_all_operations_right": 564,
+     "sentences_with_an_unsaid_role": 47
+    },
+    "unsaid cost": {
+     "_omitted": "list",
+     "entries": 22
+    }
+   }
+  },
+  "sets": {
+   "evalS5": {
+    "sha256": "1d49d67db2cb35c2ece56412c6ebc839dd46a2051b48db7435ef6bada1062355",
+    "systems": {
+     "seven: own": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: consolidated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: stories-1": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: stories-2": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: +binder": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "seven: +unsaid": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "answers: own": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "answers: consolidated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "answers: stories-1": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "answers: stories-2": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "answers: +binder": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "answers: +unsaid": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   }
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 1625218,
+    "acquired": 442417,
+    "refused": 141
+   },
+   "distinct": {
+    "supplied": 17646,
+    "acquired": 11751,
+    "refused": 22
+   },
+   "share": {
+    "supplied": 0.786,
+    "acquired": 0.214,
+    "refused": 0.0001
+   },
+   "acquired_steps_executed": 190223,
+   "acquired_max_steps": 1980,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

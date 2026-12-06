@@ -1,0 +1,15 @@
+{
+ "summary_of": "docs/mid/tables/address003/set-x.json",
+ "sha256": "72778b4b754901a6ae912cc1251fc54403c1203bbbaf5e4ce12029fd8838df6a",
+ "content": {
+  "rule": "mid/address003.py set_x, Rng labels address003/X/<template>",
+  "tasks": {
+   "_omitted": "list",
+   "entries": 24
+  },
+  "generation": {
+   "_omitted": "list",
+   "entries": 25
+  }
+ }
+}

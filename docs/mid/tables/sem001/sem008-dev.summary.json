@@ -1,0 +1,440 @@
+{
+ "summary_of": "docs/mid/tables/sem001/sem008-dev.json",
+ "sha256": "3231cfa7dd95e2564457c66441748142eab8191ddd8aed0a9a299f3dcc6766f4",
+ "content": {
+  "code": {
+   "sem001.py": "55d4a0eb1ce5564d",
+   "sem002.py": "521be5680388e1ca",
+   "sem007.py": "b999ab1b5560b995",
+   "sem008.py": "9e104e09c9d95b3f"
+  },
+  "settings": {
+   "alpha": 0.5,
+   "tau": 0.25,
+   "rho": 0.1,
+   "lam": 0.1,
+   "arm": "emb+words"
+  },
+  "info": {
+   "groups": {
+    "A.gain, A2.gain": 2,
+    "A.lose, A2.lose": 2,
+    "A.own, A2.own": 2,
+    "A.q_count, A2.q_count": 2,
+    "B.fewer, B2.fewer": 2,
+    "B.more, B2.more": 2,
+    "B.q_diff, D.q_gap, B2.q_diff, D2.q_gap": 4,
+    "B.transfer, B2.transfer": 2,
+    "C.q_total": 1,
+    "C.some": 1,
+    "C.total": 1,
+    "D.leftover, D2.leftover": 2,
+    "D.q_max, D2.q_max": 2,
+    "D.times, D2.times": 2
+   },
+   "families": [
+    [
+     "A",
+     "A2"
+    ],
+    [
+     "B",
+     "B2",
+     "D",
+     "D2"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "documents": {
+    "A": "0637c73c48c821d21d0c5dc7ed55d5fe0b3fcc9bcb70218bf9192bf09cf4aa1a",
+    "B": "ec4422b54472d1d99ca531fbc0045854ea278cbf08c196960f61aee70404cd1c",
+    "C": "23d4ad08b866881f4216a7b47a3e322eef0faa51bfe898fb52c8e218bb59c39c",
+    "D": "361ab7d538278ec617354125a9b94377845e03fae3eaf2f67d88130367dbf98b",
+    "A2": "0126bab646f267c36592ffc58e34ce9b03cb1fe76d841ff6267e864ff0cca404",
+    "B2": "355849f5e7814ff6532f94d8979615d04a5c4202e4a6dd384cd49871e728e0e2",
+    "D2": "3ba2c1a2de6b000a6ce354098bb52e1dadb18a9c3cbf864e8f43d1116b53599f"
+   },
+   "calibration": {
+    "A": {
+     "gain": [
+      4.088793440099288,
+      -12.142894626293781
+     ],
+     "lose": [
+      2.210324335221018,
+      -5.900599193488608
+     ],
+     "own": [
+      1.8650205094941983,
+      -4.3426923724848105
+     ],
+     "q_count": [
+      8.101603373673164,
+      -9.326177758562945
+     ]
+    },
+    "B": {
+     "fewer": [
+      6.546362860092935,
+      -23.456168533122646
+     ],
+     "more": [
+      6.80122740232359,
+      -23.500530602582757
+     ],
+     "q_diff": [
+      1.6657460233719834,
+      -3.476354014995991
+     ],
+     "transfer": [
+      1.806105843497774,
+      -4.228382544579311
+     ]
+    },
+    "C": {
+     "q_total": [
+      15.875713635133014,
+      -16.91409310707383
+     ],
+     "some": [
+      3.8762945253906382,
+      -2.3314297003508413
+     ],
+     "total": [
+      8.660594266950692,
+      -16.507825819457487
+     ]
+    },
+    "D": {
+     "leftover": [
+      5.410749961351983,
+      -14.40218250202986
+     ],
+     "q_gap": [
+      1.2194763718630888,
+      -3.0055424756846967
+     ],
+     "q_max": [
+      1.081948915673451,
+      -2.60165360884243
+     ],
+     "times": [
+      1.9019840305572446,
+      -3.7561590718415463
+     ]
+    },
+    "A2": {
+     "gain": [
+      1.6030705108373178,
+      -4.0544801243439
+     ],
+     "lose": [
+      0.9429189487205571,
+      -1.9228658283634572
+     ],
+     "own": [
+      1.7313545976550024,
+      -4.424510273185444
+     ],
+     "q_count": [
+      14.407123687978682,
+      -7.454058367788607
+     ]
+    },
+    "B2": {
+     "fewer": [
+      1.2083850424454141,
+      -3.1941647190196485
+     ],
+     "more": [
+      1.496765521888026,
+      -4.323601735621267
+     ],
+     "q_diff": [
+      5.321416297192809,
+      -12.677415045210562
+     ],
+     "transfer": [
+      5.798166322470542,
+      -17.82124232238192
+     ]
+    },
+    "D2": {
+     "leftover": [
+      4.510995409269146,
+      -12.911249375574226
+     ],
+     "q_gap": [
+      0.8667503750640044,
+      -1.783215025363493
+     ],
+     "q_max": [
+      0.9519671630191422,
+      -2.189972396342715
+     ],
+     "times": [
+      1.3683547879988782,
+      -2.6367447139707085
+     ]
+    }
+   }
+  },
+  "sets": {
+   "evalS5": {
+    "sha256": "1d49d67db2cb35c2ece56412c6ebc839dd46a2051b48db7435ef6bada1062355",
+    "systems": {
+     "four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "merged": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "calibrated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats-four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "global": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "pooled": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   },
+   "evalS4": {
+    "sha256": "40c9f374c4f4543a0c8b27743eddb5843a4cc2571112ae04ee077aa86868cb71",
+    "systems": {
+     "four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "merged": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "calibrated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats-four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "global": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "pooled": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   },
+   "evalS3": {
+    "sha256": "d1ca26e0950342bd21c0d446ae4caf8f6de39099209d04ece650749d8d38ce55",
+    "systems": {
+     "four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "merged": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "calibrated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats-four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "global": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "pooled": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   },
+   "evalS2": {
+    "sha256": "977e06500dfefce42a7b6923f3a02c2b8e456e5d9f884485990fbf1fa9f34390",
+    "systems": {
+     "four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "merged": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "calibrated": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats-four": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "global": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "mixed": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "pooled": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "local:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:words": {
+      "_omitted": "list",
+      "entries": 160
+     },
+     "stats:shuf+words": {
+      "_omitted": "list",
+      "entries": 160
+     }
+    }
+   }
+  },
+  "execution": {
+   "order": [
+    "supplied",
+    "acquired"
+   ],
+   "contract": "own",
+   "calls": {
+    "supplied": 4204097,
+    "acquired": 607502,
+    "refused": 905
+   },
+   "distinct": {
+    "supplied": 20697,
+    "acquired": 10425,
+    "refused": 35
+   },
+   "share": {
+    "supplied": 0.8736,
+    "acquired": 0.1262,
+    "refused": 0.0002
+   },
+   "acquired_steps_executed": 175644,
+   "acquired_max_steps": 681,
+   "distinct_beyond_own_contract": 0
+  }
+ }
+}

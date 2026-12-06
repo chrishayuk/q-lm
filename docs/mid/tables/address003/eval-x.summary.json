@@ -1,0 +1,36 @@
+{
+ "summary_of": "docs/mid/tables/address003/eval-x.json",
+ "sha256": "2339275f55d8345f5f86c68478b3fa1b36949443b8a3790f5209b6dddb72f159",
+ "content": {
+  "set": "X",
+  "native": "qlm-synth-stages-caedca2",
+  "budget": {
+   "expansions": 12000000,
+   "steps": 10000000000,
+   "terms": 3000000,
+   "probe_expansions": 8000000,
+   "dom_cap": 256,
+   "depth": 3,
+   "k": 4,
+   "secs": 600,
+   "py_secs": 900
+  },
+  "seed": 330,
+  "library": {
+   "_omitted": "list",
+   "entries": 33
+  },
+  "generation": {
+   "_omitted": "list",
+   "entries": 25
+  },
+  "slice": [
+   0,
+   24
+  ],
+  "rows": {
+   "_omitted": "list",
+   "entries": 120
+  }
+ }
+}
