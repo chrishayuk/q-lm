@@ -1,0 +1,14 @@
+{
+ "positions": 14199,
+ "states_max_abs_diff": 4.218847493575595e-15,
+ "loss_rel_diff": 3.016283007262634e-16,
+ "grad_rel_diff": {
+  "values (dV)": 6.843698514843219e-15,
+  "context (Ux)": 5.717310638088496e-15,
+  "head2 values (V2)": 3.9131620777620074e-15
+ },
+ "seconds_per_evaluation": {
+  "native": 7.373276948928833,
+  "numpy": 1.2982840538024902
+ }
+}
