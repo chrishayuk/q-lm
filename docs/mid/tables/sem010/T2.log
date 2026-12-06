@@ -1,0 +1,10 @@
+seven
+  round 1 {'stories': 1600, 'verified': 1220, 'sentences': 7640, 'sentence_operation_right': 0.958, 'stories_all_operations_right': 1039}
+  round 2 {'stories': 1600, 'verified': 1344, 'sentences': 8496, 'sentence_operation_right': 0.956, 'stories_all_operations_right': 1146}
+  round 3 {'stories': 1600, 'verified': 1509, 'sentences': 9606, 'sentence_operation_right': 0.96, 'stories_all_operations_right': 1290, 'sentences_with_an_unsaid_role': 223}
+evalS8  seven: own               answer 0.305 states 0.255 operations 0.773
+evalS8  seven: consolidated      answer 0.34 states 0.295 operations 0.783
+evalS8  seven: stories-1         answer 0.385 states 0.375 operations 0.788
+evalS8  seven: stories-2         answer 0.415 states 0.4 operations 0.807
+evalS8  seven: +binder           answer 0.455 states 0.435 operations 0.825
+evalS8  seven: +unsaid           answer 0.465 states 0.49 operations 0.868

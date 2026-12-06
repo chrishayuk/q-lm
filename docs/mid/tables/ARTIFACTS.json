@@ -210,6 +210,36 @@
    "bytes": 777120,
    "sha256": "d08c441550c0ce965d24426c50b9a2f181f2d0a6059f8a42e4c75db31f55c0ff",
    "summary": "docs/mid/tables/sem001/sem009-dev-holdS5.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem010/eval-s8-T0.json",
+   "bytes": 482648,
+   "sha256": "4cc5010a1bbf1357301f9d30179a715beb36004cb8040fd4b9f769a4dc5f9a02",
+   "summary": "docs/mid/tables/sem010/eval-s8-T0.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem010/eval-s8-T1.json",
+   "bytes": 482915,
+   "sha256": "c0e7a3ef0ad6efd3e62ba60249ed2e8fa2320288881aa0a7c063ade2887939f6",
+   "summary": "docs/mid/tables/sem010/eval-s8-T1.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem010/eval-s8-T2-shuf+words.json",
+   "bytes": 484679,
+   "sha256": "fab21bad87ec6ae564eacb4b633442dffe89798eea67d64a7a74484a20e618f7",
+   "summary": "docs/mid/tables/sem010/eval-s8-T2-shuf+words.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem010/eval-s8-T2-words.json",
+   "bytes": 484366,
+   "sha256": "9b6aa88f0fef4225397739b41f26e7b45aff4701d53a56a19da472705dd07198",
+   "summary": "docs/mid/tables/sem010/eval-s8-T2-words.summary.json"
+  },
+  {
+   "path": "docs/mid/tables/sem010/eval-s8-T2.json",
+   "bytes": 482918,
+   "sha256": "10b614fcc5c9aeeeb1c3d55b1656b9a74e4b24e8409ac30d987f6e6268e960f4",
+   "summary": "docs/mid/tables/sem010/eval-s8-T2.summary.json"
   }
  ]
 }
