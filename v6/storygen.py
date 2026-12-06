@@ -51,7 +51,12 @@ SUITE = [
 ]
 
 BASE = {"model": FRS, "T": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "rep": 0.0, "story": {}, "cache_cap": 0,
-        "open_prior": 0.0, "in_content": 0.0, "induction": 0.0}
+        "open_prior": 0.0, "in_content": 0.0, "induction": 0.0,
+        "copy_block": None}
+# copy_block [n, x] (SCREENING, QLM-COHERENCE-002, applied here, not in the engine): a soft penalty on repeating an
+# earlier sentence. logit -= x for every token that would complete an n-gram (sentence-start padded, END included)
+# already present in an earlier sentence of the story (prompt or generated). Generic (no lexicon, no story knowledge);
+# it targets the loops cooler decoding exposes.
 # induction lam > 0 (QLM-GEN-002 SCREENING, applied here, first of the harness steps): the engine's distribution p is
 # mixed with an induction copy distribution, p' = (1 - lam) p + lam p_ind, where p_ind(y) is the share of y among the
 # words that followed earlier occurrences of the current word in the story so far (pairs within a sentence; none at a
@@ -247,6 +252,18 @@ def generate(model, prompt_text, seed, pidx, pol):
     for t in model.ids(cur):
         s.push_unscored(t)
     note(model.ids(cur))
+    cb = pol.get("copy_block")
+    seen = {}  # copy_block: (n-1)-token prefix -> ids completing an n-gram seen in an earlier sentence
+
+    def remember(ids):
+        if cb:
+            n = int(cb[0])
+            pad = [-1] * (n - 1) + list(ids)
+            for k in range(len(ids)):
+                seen.setdefault(tuple(pad[k:k + n - 1]), set()).add(pad[k + n - 1])
+
+    for sent in sents:
+        remember(model.ids(sent) + [model.END])
     counts, gen, line, caps, words = {}, [], list(cur), 0, 0
     partial = bool(cur)
     cp = model.m.story()["params"] if pol["cache_cap"] else None
@@ -275,6 +292,13 @@ def generate(model, prompt_text, seed, pidx, pol):
             for w, n, _ in s.story_counts():
                 if n > c:
                     lp[w] -= (cp["cache_stop"] if model.stop[w] else cp["cache_content"]) * (np.log1p(n) - np.log1p(c))
+        if cb:
+            n = int(cb[0])
+            ctx = ([-1] * (n - 1) + model.ids(line))[-(n - 1):]
+            nxt = seen.get(tuple(ctx))
+            if nxt:
+                lp = lp.copy()
+                lp[list(nxt)] -= float(cb[1])
         p = transform(lp, pol, counts, model.content)
         u = rng.random()
         t = int(min(np.searchsorted(np.cumsum(p), u, side="right"), len(p) - 1))
@@ -286,6 +310,7 @@ def generate(model, prompt_text, seed, pidx, pol):
         if line:
             cont.setdefault(model.index.get(line[-1], -1), []).append(t)
         if t == model.END:
+            remember(model.ids(line) + [model.END])
             gen.append(line[len(cur):] if partial else line)
             partial, line = False, []
             words = sum(w.isalpha() for x in gen for w in x)

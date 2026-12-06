@@ -112,9 +112,16 @@ Reading:
 4. **The cost is later in the story.** By the automatic measures (`v6/storygen_score.py`; both seeds, 62 stories per arm),
    T 0.6 stories copy an earlier sentence in 31% (FR) / 22% (H2xL+R) of sentences, against 3% at T 0.8, and
    distinct-2 drops from 0.73 to 0.37 / 0.42. Cooler decoding buys a longer opening at the price of loops. H2xL+R
-   loops less than FR at T 0.6 and keeps pronouns consistent more often (0.71 vs 0.65). Anti-repetition decoding that
-   is not specific to stories (a sentence-level copy penalty) is the obvious next decoding step.
-5. Caveats: AI readers, 31 prompts, one seed; T 0.6 was chosen ad hoc, not tuned, and nothing was selected on it.
+   loops less than FR at T 0.6 and keeps pronouns consistent more often (0.71 vs 0.65).
+5. **Blocking copies trades loops for character errors (negative).** A generic soft penalty on completing an n-gram
+   seen in an earlier sentence (`copy_block`, screening option in `v6/storygen.py`; n=4 penalty 4, n=3 penalty 3; T 0.6)
+   removes copied sentences: 22-31% → 0%, and distinct-2 0.37-0.42 → 0.72-0.79. But **name intrusion rises from
+   4-5% to 22-26%** and pronoun agreement falls from 0.65-0.71 to 0.53-0.59. J1 also worsens, 3.3-3.7 → 3.7-4.1 bits.
+   Blocking "lily was ..." when it would repeat blocks the name, so the sampler reaches for another name. **Loops
+   and entity reuse are one mechanism here.** The model has no separate state for "who the story is about", so
+   suppressing repetition suppresses the character. This is a direct argument for an entity state that
+   persists across sentences, and against fixing coherence in decoding.
+6. Caveats: AI readers, 31 prompts, one seed; T 0.6 was chosen ad hoc, not tuned, and nothing was selected on it.
 
 Recommendation for the 13 December stopping point:
 - Treat decoding as part of the system. Tune it on development prompts by a horizon-style measure, with the confirm5
