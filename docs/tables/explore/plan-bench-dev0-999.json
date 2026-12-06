@@ -1,17 +1,17 @@
 {
  "load_average_at_start": [
-  41.1494140625,
-  36.56005859375,
-  40.83203125
+  4.7333984375,
+  5.6328125,
+  9.322265625
  ],
  "cpus": 16,
  "dev0-999": {
   "positions": 14199,
-  "compile_s": 0.23832297325134277,
+  "compile_s": 0.12142419815063477,
   "plan_bytes": 42700952,
-  "plan_s_per_eval": 0.9550552368164062,
-  "native_uncached_s_per_eval": 1.7284250259399414,
-  "numpy_sparse_s_per_eval": 0.7681229114532471,
+  "plan_s_per_eval": 0.4054679870605469,
+  "native_uncached_s_per_eval": 0.6201930046081543,
+  "numpy_sparse_s_per_eval": 0.26952409744262695,
   "plan_vs_native_bitwise": true,
   "plan_vs_numpy": {
    "states_max_abs": 4.218847493575595e-15,
@@ -21,9 +21,9 @@
   }
  },
  "load_average_at_end": [
-  48.08251953125,
-  38.26025390625,
-  41.3603515625
+  4.7333984375,
+  5.6328125,
+  9.322265625
  ],
- "peak_rss_gb": 7.600029696
+ "peak_rss_gb": 7.96868608
 }

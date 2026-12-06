@@ -1,0 +1,44 @@
+{
+ "load_average_at_start": [
+  8.7822265625,
+  6.22509765625,
+  8.95458984375
+ ],
+ "cpus": 16,
+ "dev0-999": {
+  "positions": 14199,
+  "compile_s": 0.2215428352355957,
+  "plan_bytes": 42700952,
+  "plan_s_per_eval": 0.7212040424346924,
+  "native_uncached_s_per_eval": 0.7814531326293945,
+  "numpy_sparse_s_per_eval": 0.3274879455566406,
+  "plan_vs_native_bitwise": true,
+  "plan_vs_numpy": {
+   "states_max_abs": 4.218847493575595e-15,
+   "values": 6.6845427354282606e-15,
+   "context": 5.98956352561652e-15,
+   "head2_values": 3.4007241866265067e-15
+  }
+ },
+ "train30k": {
+  "positions": 396605,
+  "compile_s": 1.138592004776001,
+  "plan_bytes": 1179225480,
+  "plan_s_per_eval": 8.839364767074585,
+  "native_uncached_s_per_eval": 21.27588415145874,
+  "numpy_sparse_s_per_eval": 8.92724895477295,
+  "plan_vs_native_bitwise": true,
+  "plan_vs_numpy": {
+   "states_max_abs": 4.440892098500626e-15,
+   "values": 2.5290014022301416e-14,
+   "context": 5.585566211438265e-14,
+   "head2_values": 1.7266744150217823e-14
+  }
+ },
+ "load_average_at_end": [
+  35.41064453125,
+  15.8671875,
+  12.31787109375
+ ],
+ "peak_rss_gb": 12.066144256
+}
