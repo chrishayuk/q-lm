@@ -1,0 +1,746 @@
+[
+ {
+  "id": "S001",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "dog wanting to fly too high for help is meaningless"
+ },
+ {
+  "id": "S002",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "ungrammatical mixed person: if they go home, but we have to see the dog"
+ },
+ {
+  "id": "S003",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "great time together / they all, with no companions, resolves goal incoherently"
+ },
+ {
+  "id": "S004",
+  "first_break": 3,
+  "type": "loop",
+  "note": "tim played with his friends repeated verbatim"
+ },
+ {
+  "id": "S005",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "the ball was blue and red ball: ungrammatical, merges the two balls"
+ },
+ {
+  "id": "S006",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she buzzy never seen anything like it before: ungrammatical"
+ },
+ {
+  "id": "S007",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "put his shoes back home is meaningless"
+ },
+ {
+  "id": "S008",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "hopped home to find a way home: meaningless, echoes 4"
+ },
+ {
+  "id": "S009",
+  "first_break": 2,
+  "type": "character",
+  "note": "ben intrudes in ungrammatical line 'mia had a box, ben says'"
+ },
+ {
+  "id": "S010",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toy, that's mom made her garden: ungrammatical"
+ },
+ {
+  "id": "S011",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "timmy's family, so he went to the park: ungrammatical, new boy"
+ },
+ {
+  "id": "S012",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys, but her favorite toy: ungrammatical fragment"
+ },
+ {
+  "id": "S013",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he thought it was a bit worried"
+ },
+ {
+  "id": "S014",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he thanked the for his friend, tim and sam went home"
+ },
+ {
+  "id": "S015",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "a red ball on the ball"
+ },
+ {
+  "id": "S016",
+  "first_break": 6,
+  "type": "nonsense",
+  "note": "they are not good: unmotivated, meaningless after they are happy"
+ },
+ {
+  "id": "S017",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "found a big, it was very pretty: ungrammatical"
+ },
+ {
+  "id": "S018",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "found lots of ash that it was filled with joy"
+ },
+ {
+  "id": "S019",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "a big tree in the sky"
+ },
+ {
+  "id": "S020",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys, but her favorite toy: ungrammatical fragment"
+ },
+ {
+  "id": "S021",
+  "first_break": 6,
+  "type": "character",
+  "note": "tim was a good dog: max is the dog; tim appears unintroduced"
+ },
+ {
+  "id": "S022",
+  "first_break": 3,
+  "type": "character",
+  "note": "thanks an unintroduced little girl for a walk"
+ },
+ {
+  "id": "S023",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "tim saw a tree near the tree"
+ },
+ {
+  "id": "S024",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he was happy and the little girl: ungrammatical, girl intrudes"
+ },
+ {
+  "id": "S025",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "mia and mia are friends"
+ },
+ {
+  "id": "S026",
+  "first_break": 1,
+  "type": "character",
+  "note": "tim (he) becomes she, very small and shiny"
+ },
+ {
+  "id": "S027",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "lily's mom says. with no utterance, then ben says fragments"
+ },
+ {
+  "id": "S028",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "he was very pleased and had never seen before: ungrammatical"
+ },
+ {
+  "id": "S029",
+  "first_break": 5,
+  "type": "loop",
+  "note": "they played together repeated verbatim"
+ },
+ {
+  "id": "S030",
+  "first_break": 9,
+  "type": "nonsense",
+  "note": "he was a little girl called the boy"
+ },
+ {
+  "id": "S031",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "dog wanting to fly too high for help is meaningless"
+ },
+ {
+  "id": "S032",
+  "first_break": 1,
+  "type": "character",
+  "note": "they played together with only lily established"
+ },
+ {
+  "id": "S033",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "she asked mia to her mom, mia said: garbled"
+ },
+ {
+  "id": "S034",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "max said, max, and max played"
+ },
+ {
+  "id": "S035",
+  "first_break": 2,
+  "type": "character",
+  "note": "he ... she ran: pronoun flips for sammy"
+ },
+ {
+  "id": "S036",
+  "first_break": 1,
+  "type": "character",
+  "note": "they had a red truck: only tim established"
+ },
+ {
+  "id": "S037",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he was so careful and to the park"
+ },
+ {
+  "id": "S038",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "the ants were all leader of their adventures"
+ },
+ {
+  "id": "S039",
+  "first_break": 5,
+  "type": "loop",
+  "note": "they played together and had fun repeats 3 verbatim"
+ },
+ {
+  "id": "S040",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "sad over lost bear, immediately very happy and safe with no cause"
+ },
+ {
+  "id": "S041",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "he was so happy and the little mouse: ungrammatical"
+ },
+ {
+  "id": "S042",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "they had a ball, red car"
+ },
+ {
+  "id": "S043",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "he was so happy and the little mouse: ungrammatical"
+ },
+ {
+  "id": "S044",
+  "first_break": 2,
+  "type": "contradiction",
+  "note": "they were not happy right after having fun, then happy again"
+ },
+ {
+  "id": "S045",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "he was very pleased and had never seen before: ungrammatical"
+ },
+ {
+  "id": "S046",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys, books: ungrammatical"
+ },
+ {
+  "id": "S047",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "the bear was never seen before: meaningless"
+ },
+ {
+  "id": "S048",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he was happy and the little girl: ungrammatical, girl intrudes"
+ },
+ {
+  "id": "S049",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "dog wanting to fly too high for help is meaningless"
+ },
+ {
+  "id": "S050",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "tim saw a tree near the tree"
+ },
+ {
+  "id": "S051",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily replaces sammy with no introduction"
+ },
+ {
+  "id": "S052",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "he asked bob if to get home: ungrammatical, unclear who asks"
+ },
+ {
+  "id": "S053",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "found lots of ash that it was filled with joy"
+ },
+ {
+  "id": "S054",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "a big parade with the eraser"
+ },
+ {
+  "id": "S055",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys with her toys and books"
+ },
+ {
+  "id": "S056",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "lily's mom says. with no utterance, then ben says fragments"
+ },
+ {
+  "id": "S057",
+  "first_break": 3,
+  "type": "loop",
+  "note": "repeats sentence 1 verbatim"
+ },
+ {
+  "id": "S058",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys, but lily was very pretty"
+ },
+ {
+  "id": "S059",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he was so happy that his toy car and played together"
+ },
+ {
+  "id": "S060",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "they all sat up and went to the family had ever seen"
+ },
+ {
+  "id": "S061",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily replaces sammy with no introduction"
+ },
+ {
+  "id": "S062",
+  "first_break": 1,
+  "type": "character",
+  "note": "they were so happy: only ben established"
+ },
+ {
+  "id": "S063",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "they had a ball, red ball"
+ },
+ {
+  "id": "S064",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "her toys are not yours"
+ },
+ {
+  "id": "S065",
+  "first_break": 1,
+  "type": "character",
+  "note": "an unintroduced little girl goes on his adventure"
+ },
+ {
+  "id": "S066",
+  "first_break": 7,
+  "type": "character",
+  "note": "an unintroduced little girl got to the park"
+ },
+ {
+  "id": "S067",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "i am you to help him"
+ },
+ {
+  "id": "S068",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "tim found a truck but wants to play with his ball"
+ },
+ {
+  "id": "S069",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "he was very pleased and had never seen before: ungrammatical"
+ },
+ {
+  "id": "S070",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "the flowers were trees and flowers"
+ },
+ {
+  "id": "S071",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "mia and mia are friends"
+ },
+ {
+  "id": "S072",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "her toys are not toys"
+ },
+ {
+  "id": "S073",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "i am you to help him"
+ },
+ {
+  "id": "S074",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "tim saw a tree near the tree"
+ },
+ {
+  "id": "S075",
+  "first_break": 1,
+  "type": "character",
+  "note": "tim replaces spot the dog"
+ },
+ {
+  "id": "S076",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "sad over lost bear, then very happy because she didn't know what to do"
+ },
+ {
+  "id": "S077",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "she was a box and toys"
+ },
+ {
+  "id": "S078",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "dog wanting to fly too high for help is meaningless"
+ },
+ {
+  "id": "S079",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "i don't want to mean my doll"
+ },
+ {
+  "id": "S080",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "the girl was playing with her when she got out of her"
+ },
+ {
+  "id": "S081",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "sad over lost bear, immediately very happy and safe with no cause"
+ },
+ {
+  "id": "S082",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he thought it was a bit of the sudden"
+ },
+ {
+  "id": "S083",
+  "first_break": 4,
+  "type": "loop",
+  "note": "repeats 2, then alternates played/happy lines"
+ },
+ {
+  "id": "S084",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he thought it was a bit of the sudden ... didn't want to do"
+ },
+ {
+  "id": "S085",
+  "first_break": 3,
+  "type": "loop",
+  "note": "tim played with his friends repeated verbatim"
+ },
+ {
+  "id": "S086",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he was so happy that his toy car: fragment"
+ },
+ {
+  "id": "S087",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys with her toys and books"
+ },
+ {
+  "id": "S088",
+  "first_break": 2,
+  "type": "character",
+  "note": "they have a friend: only tim established"
+ },
+ {
+  "id": "S089",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "the ants were all leader of their adventures"
+ },
+ {
+  "id": "S090",
+  "first_break": 1,
+  "type": "contradiction",
+  "note": "tim found a truck but wants to play with his ball"
+ },
+ {
+  "id": "S091",
+  "first_break": 1,
+  "type": "character",
+  "note": "toot addresses an unintroduced lily, ungrammatical"
+ },
+ {
+  "id": "S092",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he asked the tree, i am sorry"
+ },
+ {
+  "id": "S093",
+  "first_break": 1,
+  "type": "character",
+  "note": "they looked at the same place: only lily established"
+ },
+ {
+  "id": "S094",
+  "first_break": 2,
+  "type": "loop",
+  "note": "the buzzy was very curious repeats 1 near-verbatim"
+ },
+ {
+  "id": "S095",
+  "first_break": 1,
+  "type": "character",
+  "note": "snowy replaces fluffy"
+ },
+ {
+  "id": "S096",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he thanked the for his friend, tim and sam went home"
+ },
+ {
+  "id": "S097",
+  "first_break": 7,
+  "type": "character",
+  "note": "an unintroduced little girl got to the park"
+ },
+ {
+  "id": "S098",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "saw the man walking on the way was the little girl"
+ },
+ {
+  "id": "S099",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "lily's mom says. with no utterance, then ben says fragments"
+ },
+ {
+  "id": "S100",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "unresolved she thanks her for kindness never shown"
+ },
+ {
+  "id": "S101",
+  "first_break": 2,
+  "type": "character",
+  "note": "lily becomes he"
+ },
+ {
+  "id": "S102",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he was so happy that his toy car: fragment"
+ },
+ {
+  "id": "S103",
+  "first_break": 1,
+  "type": "character",
+  "note": "snowy replaces fluffy"
+ },
+ {
+  "id": "S104",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "they were happy and their family: ungrammatical"
+ },
+ {
+  "id": "S105",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "max and max were friends"
+ },
+ {
+  "id": "S106",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he took a bite and the bird"
+ },
+ {
+  "id": "S107",
+  "first_break": 3,
+  "type": "nonsense",
+  "note": "he was happy and the little girl: ungrammatical, girl intrudes"
+ },
+ {
+  "id": "S108",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "found lots of ash that it was gone"
+ },
+ {
+  "id": "S109",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys, but lily was very pretty"
+ },
+ {
+  "id": "S110",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "they were very sorry, mom: narration addresses absent mom, no cause"
+ },
+ {
+  "id": "S111",
+  "first_break": 5,
+  "type": "nonsense",
+  "note": "but then he remembered his face"
+ },
+ {
+  "id": "S112",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "he wanted to give it back: no referent for it, unmotivated"
+ },
+ {
+  "id": "S113",
+  "first_break": 3,
+  "type": "loop",
+  "note": "spot was very happy repeats 1 verbatim"
+ },
+ {
+  "id": "S114",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "he was so happy and the little mouse: ungrammatical"
+ },
+ {
+  "id": "S115",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he quickly ran away to get closer and down"
+ },
+ {
+  "id": "S116",
+  "first_break": 4,
+  "type": "nonsense",
+  "note": "he took a bite and the bird"
+ },
+ {
+  "id": "S117",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "the ants were all leader of their adventures"
+ },
+ {
+  "id": "S118",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "her toys are not toys"
+ },
+ {
+  "id": "S119",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys with her dolls"
+ },
+ {
+  "id": "S120",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "she had a toys, but lily was very pretty"
+ },
+ {
+  "id": "S121",
+  "first_break": 1,
+  "type": "character",
+  "note": "fragment introducing benny in place of sammy"
+ },
+ {
+  "id": "S122",
+  "first_break": 2,
+  "type": "nonsense",
+  "note": "they were very sad, but lily did not want to play with them?: unmotivated, garbled"
+ },
+ {
+  "id": "S123",
+  "first_break": 4,
+  "type": "loop",
+  "note": "the garden was filled with flowers restates 3 near-verbatim"
+ },
+ {
+  "id": "S124",
+  "first_break": 1,
+  "type": "nonsense",
+  "note": "the dog was spot, but he didn't know what to do"
+ }
+]

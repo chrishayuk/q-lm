@@ -165,3 +165,42 @@ encourages. Next steps, in order:
 (3) Within-sentence well-formedness remains the largest class. That is a sentence-model question (H2xL's 100k data,
     the second contextual block) rather than a boundary one.
 
+
+## BND-003 screen: the story cache double-counts reuse
+
+PQC at T0.6 with FR's fitted cache coefficient for content words, `cache_content`, scaled. This is the existing
+calibration hook `with_story_params`, not a new rule. The scale was chosen ad hoc (1, 0.5, 0), not tuned, and nothing
+was selected on it.
+
+| measure (62 stories) | PQC (cache 1) | cache 0.5 | cache 0 |
+|---|---|---|---|
+| pronoun agreement | 0.959 | 0.979 | **0.986** |
+| name intrusion | 0.132 | 0.132 | 0.126 |
+| copies an earlier sentence | 0.386 | 0.351 | **0.228** |
+| immediate repeats per 100 words | 0.51 | 0.02 | 0.65 |
+| distinct-2 | 0.405 | 0.463 | **0.527** |
+| top content word share | 0.431 | 0.418 | **0.277** |
+| J1 bits per token | 4.00 | 3.52 | **3.39** |
+| story judge bits per token | 3.17 | 2.87 | 2.88 |
+
+With the previous-sentence read carrying entities, the cache's content term is redundant for characters: pronoun
+agreement rises with it off. It is responsible for much of the looping. Blind reading (`docs/stories/bnd-003/blind/`,
+seed 301, with H2x T0.6 as anchor; two new readers, private directories; agreement exact 82%):
+
+| arm (T0.6) | horizon, A / B | first sentence breaks, A / B | character / loop first breaks (A + B) |
+|---|---|---|---|
+| H2x | 0.87 / 0.68 | 55% / 61% | 23 / 5 |
+| PQC | 1.52 / 1.42 | 26% / 23% | 4 / 10 |
+| PQC, cache 0.5 | 1.74 / 1.42 | 26% / 26% | 8 / 6 |
+| PQC, cache 0 | 1.65 / 1.42 | 29% / 29% | 6 / 2 |
+
+Paired: **PQC vs H2x: +0.69 sentences (se 0.29; 18 better, 6 worse)**; PQC with cache 0 vs H2x: +0.76 (se 0.29; 20/6).
+Cache scaling vs PQC: +0.06 / +0.11 (n.s.). The first break barely moves, because loops were rarely the *first*
+failure: they go from 10 to 2 and nonsense takes their place. The benefit is later in the story, where the automatic
+measures see it (copies 0.39 → 0.23). This confirms step (1) above: fit the read with the cache rather than on top
+of it.
+
+**Best configuration tonight (exploratory, development prompts only):** H2x sentence model + PQC previous-sentence
+read + T0.6/p0.8 + cache_content 0. The horizon is about 1.5 sentences against 0.5 for GEN-003's stories at T0.8, a
+threefold gain. Pronoun agreement is 0.99, and character breaks are nearly eliminated. Within-sentence nonsense is
+now ~80% of first breaks: the next target.
