@@ -21,6 +21,11 @@ All marks pass, but S3 is easy (every full reader and words alone also score 0.9
 
 ## What failed or did not hold (kept on the record)
 
+- **The semantic system does not survive unfamiliar wording (SEM-006, set S4).** On a fourth set written to a deliberately harder brief (mixed tenses, many constructions per operation, elliptical sentences) the frozen system
+  scores **0.381** (0.325 greedy), against 0.856 to 0.988 on the three plainer sets. What breaks is recognising the operation in a new kind of sentence (`lose` right in 0.65 of sentences, `times` 0.56); effects, state,
+  merging, order independence and pack removal behave as before, and definedness and conditions matter most there (0.031 and 0.188 without). Words alone score the same (0.362): the frozen base does not supply the breadth.
+  **Finding 1 in the table above is therefore scoped to wording of the training packs' kind.**
+
 - **Pre-training's contribution to semantic acquisition is small and not robust.** On S the embeddings add 0.05 to 0.08 over words and over the shuffled control at every training size. On S2 the gain exists only at
   5 and 10 examples and is within the spread of seeds; at 50, words alone is ahead (0.875 against 0.856). The primary arm (emb+words) was a development choice that S2 does not support.
 - **Contextual states never beat input embeddings** (semantic track), and no checkpoint ordering shows in grounding. The attention-read block that distinguishes FR, g3C and H2xL scores at shuffled level alone.
@@ -70,6 +75,7 @@ Open: MOD semantics (engine Euclidean; Z3 and Lean references refuse negative di
 
 ## Next experiments, in the order I would run them
 
+0. Breadth of wording before anything else (S4): several authors per operation, acquisition from stories with answers at scale (SEM-004 needs no sentence labels), roles filled from state when a sentence omits them.
 1. Semantic: multiple kinds of thing and two numbers per sentence; restated counts (which the acquired conditions would wrongly refuse); stories by a non-Claude author. A fresh set is needed: S and S2 are spent.
 2. Arbitration among many one-operation documents (SEM-004), with a calibration that does not need the other documents' data.
 3. ADDRESS-002's two shapes outside the mechanism; held-out draws that separate SUB from absdiff.

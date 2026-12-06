@@ -124,6 +124,7 @@ embeddings only.
 | capability | status |
 |---|---|
 | semantic operations acquired separately and merged without refitting (SEM-001/002) | shown on two independent story sets, each scored once: 0.912 and 0.856 answers; pack removal removes the capability |
+| the same on a harder set with varied wording (S4) | **0.381: recognition of unfamiliar sentences fails**; merging and state mechanisms hold |
 | semantic effects that call acquired programs, no native arithmetic | shown (learner D: mul, rem, max2, absdiff) |
 | inventory of operations induced from unlabelled transitions (SEM-003) | all 15 groups pure; exploratory |
 | effects from stories and answers only, cumulatively (SEM-004) | all 12 effects right; arbitration among one-operation documents open |
