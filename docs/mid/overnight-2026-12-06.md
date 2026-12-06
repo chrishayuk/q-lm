@@ -2,6 +2,7 @@
 
 Branch `mid/phase2-2026-12-06` of q-lm (local commits 9ace7d7 to this one; nothing pushed, no PR, no engine change). Engine `qlm` main b038707 read only. Every figure below is a pilot unless marked.
 Five tracks ran in parallel; each has its own document, linked in the headings.
+**Continued in [day-2026-12-06.md](day-2026-12-06.md)** (the user's decisions carried out: G4 opened, SEM-008/009, ADDRESS-003, engine PRs). The decisions listed below are answered there.
 
 ## The findings, in order of weight
 
