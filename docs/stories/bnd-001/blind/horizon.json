@@ -1,0 +1,114 @@
+{
+ "H2x T0.8": {
+  "A": {
+   "horizon_mean": 0.3548387096774194,
+   "first_sentence_breaks": 0.7741935483870968,
+   "types": {
+    "nonsense": 20,
+    "character": 11
+   }
+  },
+  "B": {
+   "horizon_mean": 0.41935483870967744,
+   "first_sentence_breaks": 0.7419354838709677,
+   "types": {
+    "nonsense": 19,
+    "contradiction": 1,
+    "character": 11
+   }
+  }
+ },
+ "H2x+PREV T0.8": {
+  "A": {
+   "horizon_mean": 1.0,
+   "first_sentence_breaks": 0.5161290322580645,
+   "types": {
+    "nonsense": 22,
+    "contradiction": 1,
+    "character": 7,
+    "loop": 1
+   }
+  },
+  "B": {
+   "horizon_mean": 0.7741935483870968,
+   "first_sentence_breaks": 0.5483870967741935,
+   "types": {
+    "nonsense": 22,
+    "character": 7,
+    "contradiction": 1,
+    "loop": 1
+   }
+  }
+ },
+ "H2x T0.6": {
+  "A": {
+   "horizon_mean": 0.5161290322580645,
+   "first_sentence_breaks": 0.6129032258064516,
+   "types": {
+    "character": 12,
+    "nonsense": 14,
+    "loop": 3,
+    "contradiction": 1,
+    "drift": 1
+   }
+  },
+  "B": {
+   "horizon_mean": 1.1290322580645162,
+   "first_sentence_breaks": 0.5161290322580645,
+   "types": {
+    "character": 11,
+    "nonsense": 15,
+    "loop": 4,
+    "contradiction": 1
+   }
+  }
+ },
+ "H2x+PREV T0.6": {
+  "A": {
+   "horizon_mean": 1.0,
+   "first_sentence_breaks": 0.3225806451612903,
+   "types": {
+    "nonsense": 22,
+    "character": 4,
+    "loop": 2,
+    "drift": 1,
+    "contradiction": 2
+   }
+  },
+  "B": {
+   "horizon_mean": 1.1935483870967742,
+   "first_sentence_breaks": 0.3225806451612903,
+   "types": {
+    "nonsense": 17,
+    "loop": 5,
+    "character": 4,
+    "contradiction": 5
+   }
+  }
+ },
+ "paired": {
+  "H2x+PREV T0.8 - H2x T0.8": {
+   "diff": 0.5,
+   "se": 0.2613035971671135,
+   "better": 15,
+   "worse": 5
+  },
+  "H2x+PREV T0.6 - H2x T0.6": {
+   "diff": 0.27419354838709675,
+   "se": 0.26824670645786924,
+   "better": 12,
+   "worse": 10
+  },
+  "H2x T0.6 - H2x T0.8": {
+   "diff": 0.43548387096774194,
+   "se": 0.23843343504701203,
+   "better": 13,
+   "worse": 4
+  }
+ },
+ "agreement": {
+  "exact": 0.8064516129032258,
+  "within_1": 0.9032258064516129,
+  "corr": 0.6578778127067639
+ }
+}

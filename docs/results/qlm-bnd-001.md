@@ -71,7 +71,23 @@ Reading:
   boost does not depend on whether the word has already been used, so generation re-emits words and sentences.
   Immediate repeats rise 3-6×, and J1 is worse. An intruding name, once generated, is carried forward, so name
   intrusion rises.
-- Blind horizon reading: PENDING.
+- **Blind horizon reading** (`docs/stories/bnd-001/blind/`: seed 301, 31 prompts × 4 arms, shuffled; two new AI
+  readers, B reading in reverse, each with a private working directory; the COHERENCE-001 protocol; agreement exact
+  81%, within one 90%):
+
+  | arm | horizon (sentences), A / B | first sentence breaks, A / B | character first breaks (A + B) |
+  |---|---|---|---|
+  | H2x T0.8 | 0.35 / 0.42 | 77% / 74% | 22 |
+  | **H2x+PREV T0.8** | **1.00 / 0.77** | 52% / 55% | **14** |
+  | H2x T0.6 | 0.52 / 1.13 | 61% / 52% | 23 |
+  | **H2x+PREV T0.6** | **1.00 / 1.19** | **32% / 32%** | **8** |
+
+  Paired by prompt (readers averaged): **+PREV vs H2x at T0.8: +0.50 sentences (se 0.26; 15 better, 5 worse)**;
+  at T0.6: +0.27 (se 0.27; 12/10). For scale, cooler decoding, H2x T0.6 vs T0.8: +0.44 (se 0.24).
+  **PREV is the first architectural change in the series to extend the coherence horizon.** Its gain is about the
+  size of the decoding gain. It works by removing character breaks: −36% at T0.8, −65% at T0.6. With those gone,
+  sentence-internal nonsense is what is left. The repetition the automatic measures show arrives *after* the first
+  break in most stories: loop first breaks are 2 → 2 (T0.8) and 7 → 7 (T0.6), A + B.
 
 ## What it means
 
