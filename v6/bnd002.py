@@ -20,13 +20,16 @@ ARGS = sys.argv[1:]  # before gen003's import, which rewrites sys.argv
 assert ARGS and all(a in ("PQC", "PQL") for a in ARGS), ARGS
 import gen003 as G3  # noqa: E402
 
-qlm, D, V, sp, WF = G3.qlm, G3.D, G3.V, G3.sp, G3.WF
-TH = G3.theta("H2x")
+qlm, D, V, sp = G3.qlm, G3.D, G3.V, G3.sp
+BASE = os.environ.get("BND_BASE", "H2x")  # as bnd001.py: the frozen base; non-default results carry "@<base>"
+SUF = "" if BASE == "H2x" else "@" + BASE.replace("+", "")
+WF = G3.readout(BASE)
+TH = G3.theta(BASE)
 OUT = "docs/tables/explore/bnd002.json"
 LAMBDA = float(os.environ.get("BND_LAMBDA", "1e-6"))
 DEADLINE = float(os.environ.get("BND_DEADLINE", "4102444800"))
 RANK = {"PQC": 8, "PQL": 12}
-VP = np.load("runs/explore/bnd001-PREV.npy").reshape(V + 2, D)
+VP = np.load(f"runs/explore/bnd001-PREV{SUF}.npy").reshape(V + 2, D)
 _src = open(os.path.join(HERE, "bnd001.py")).read()
 sys.argv = [sys.argv[0], "PREV"]  # satisfies bnd001's argument check (its main() is not run)
 _ns = {"__name__": "bnd001_defs", "__file__": os.path.join(HERE, "bnd001.py")}
@@ -143,15 +146,15 @@ def main():
             stop = str(r_.message)
         except Stop as s_:
             stop = str(s_)
-        np.save(f"runs/explore/bnd002-{arm}.npy", best[1])
+        np.save(f"runs/explore/bnd002-{arm}{SUF}.npy", best[1])
         b1 = hd.tok_bits(best[1])
         byc = {c: {"uniform": float(b_uniform[cls == c].mean()), "arm": float(b1[cls == c].mean())} for c in ("cross", "copy", "new", "function")}
         cur = json.load(open(OUT)) if os.path.exists(OUT) else {"note": __doc__.split("\n")[0], "arms": {}}
-        cur["arms"][arm] = {"dev_bits": best[0], "uniform_PREV_dev_bits": float(b_uniform.mean()), "best_iter": best[2], "stop": stop,
+        cur["arms"][arm + SUF] = {"base": BASE, "dev_bits": best[0], "uniform_PREV_dev_bits": float(b_uniform.mean()), "best_iter": best[2], "stop": stop,
                             "trajectory": hist, "by_class": byc, "gradcheck": worst, "lambda": LAMBDA, "params": n, "rank": hd.r,
                             "seconds": time.time() - t0, "train_sentences": len(tr)}
         json.dump(cur, open(OUT, "w"), indent=1)
-        print(arm, json.dumps(byc), f"dev {best[0]:.4f} vs uniform {b_uniform.mean():.4f}", flush=True)
+        print(arm + SUF, json.dumps(byc), f"dev {best[0]:.4f} vs uniform {b_uniform.mean():.4f}", flush=True)
 
 
 main()

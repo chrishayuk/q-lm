@@ -204,3 +204,9 @@ of it.
 read + T0.6/p0.8 + cache_content 0. The horizon is about 1.5 sentences against 0.5 for GEN-003's stories at T0.8, a
 threefold gain. Pronoun agreement is 0.99, and character breaks are nearly eliminated. Within-sentence nonsense is
 now ~80% of first breaks: the next target.
+
+Decoding screen on that configuration (automatic measures only; 62 stories each): T0.5/p0.8, T0.6/p0.6 and
+T0.6/p0.8 with min-p 0.1, against T0.6/p0.8. **Negative:**
+- Every cooler or tighter variant raises copied sentences (0.23 → 0.26-0.46) and name intrusion (0.13 → 0.19-0.29).
+- It also raises short sentences, with no gain in J1 (3.39 → 3.41-3.47).
+- T0.6/p0.8 stays the operating point. Not blind-read: the automatic measures leave no candidate.

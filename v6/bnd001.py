@@ -28,8 +28,11 @@ import gen003 as G3  # noqa: E402
 
 qlm, D, V = G3.qlm, G3.D, G3.V
 sp = G3.sp
-WF = G3.WF
-TH = G3.theta("H2x")
+# BND_BASE (default H2x): the frozen base (its tables and, for +R, readout); non-default results carry "@<base>"
+BASE = os.environ.get("BND_BASE", "H2x")
+SUF = "" if BASE == "H2x" else "@" + BASE.replace("+", "")
+WF = G3.readout(BASE)
+TH = G3.theta(BASE)
 OUT = "docs/tables/explore/bnd001.json"
 LAMBDA = float(os.environ.get("BND_LAMBDA", "1e-6"))
 DEADLINE = float(os.environ.get("BND_DEADLINE", "4102444800"))
@@ -168,17 +171,17 @@ def main():
             stop = str(r_.message)
         except Stop as s_:
             stop = str(s_)
-        np.save(f"runs/explore/bnd001-{arm}.npy", best[1])
+        np.save(f"runs/explore/bnd001-{arm}{SUF}.npy", best[1])
         b1 = hd.tok_bits(best[1])
         byc = {c: {"H2x": float(b0[cls == c].mean()), "arm": float(b1[cls == c].mean())} for c in ("cross", "copy", "new", "function")}
         cur = json.load(open(OUT)) if os.path.exists(OUT) else res
-        cur.setdefault("arms", {})[arm] = {"dev_bits": best[0], "H2x_dev_bits": float(b0.mean()), "best_iter": best[2], "stop": stop,
+        cur.setdefault("arms", {})[arm + SUF] = {"base": BASE, "dev_bits": best[0], "H2x_dev_bits": float(b0.mean()), "best_iter": best[2], "stop": stop,
                                           "trajectory": hist, "by_class": byc, "gradcheck": worst, "lambda": LAMBDA,
                                           "params": len(x0), "seconds": time.time() - t0, "train_sentences": len(tr)}
         for k in ("note", "dev_class_share", "dev_sentences_with_previous"):
             cur[k] = res[k]
         json.dump(cur, open(OUT, "w"), indent=1)
-        print(arm, json.dumps(cur["arms"][arm]["by_class"]), f"dev {best[0]:.4f} vs H2x {b0.mean():.4f}", flush=True)
+        print(arm + SUF, json.dumps(cur["arms"][arm + SUF]["by_class"]), f"dev {best[0]:.4f} vs H2x {b0.mean():.4f}", flush=True)
 
 
 main()
