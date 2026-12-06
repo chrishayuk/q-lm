@@ -1,0 +1,3179 @@
+{
+ "native": "/Users/christopherhay/chris-source/esoteric/q-lm-mid/data/mid/bin/qlm-synth-stages-caedca2",
+ "budget": {
+  "expansions": 30000000,
+  "steps": 10000000000,
+  "terms": 3000000,
+  "probe_expansions": 20000000,
+  "dom_cap": 256,
+  "depth": 3,
+  "k": 4
+ },
+ "libraries": [
+  {
+   "seed": 322,
+   "kept": 59,
+   "missing": [
+    "sumpre"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "rem"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 2954,
+   "steps": 125699,
+   "secs": 0.0,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.4
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "sel3",
+    "add3",
+    "rem",
+    "mul"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 257090,
+   "steps": 4173960,
+   "secs": 0.07,
+   "select": {
+    "expansions": 219194,
+    "steps": 1266090,
+    "cut": null
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin0,1,-1",
+    "lin2,-1,-1",
+    "rem",
+    "lin2,-2,0"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 8765,
+   "steps": 565012,
+   "secs": 0.01,
+   "select": {
+    "expansions": 531,
+    "steps": 25799,
+    "cut": null
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.1
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin1,2,0",
+    "lin0,2,1",
+    "sel3",
+    "lin1,-2,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 1486394115,
+   "secs": 39.22,
+   "select": null,
+   "recall": 0.0,
+   "wall": 39.6
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 541719,
+   "steps": 59291426,
+   "secs": 1.14,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 2.4
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": [
+    "sel3",
+    "add3",
+    "rem",
+    "mul"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.03,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "expansions": 257090,
+   "steps": 4173960,
+   "stages": [
+    {
+     "k": 4,
+     "found": true,
+     "expansions": 37896,
+     "terms": "found"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 0.3
+  },
+  {
+   "task": "d3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "sel3",
+    "add3",
+    "rem",
+    "mul"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 0.03,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "expansions": 3638192,
+   "steps": 18239405,
+   "stages": [
+    {
+     "probe_expansions": 3381102,
+     "probe_steps": 14065445
+    }
+   ],
+   "recall": 1.0,
+   "wall": 11.6
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "tri",
+    "mul",
+    "absdiff"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 26064,
+   "steps": 3165138,
+   "secs": 0.02,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 1.1
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "add3",
+    "lin2,-1,-1",
+    "lin2,1,-1",
+    "lin1,2,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 690055390,
+   "secs": 17.47,
+   "select": {
+    "expansions": 209765,
+    "steps": 1133072,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 18.4
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "sub3",
+    "lin2,-1,-1",
+    "tri"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 442430164,
+   "secs": 14.38,
+   "select": {
+    "expansions": 531,
+    "steps": 22894,
+    "cut": null
+   },
+   "recall": 0.6666666666666666,
+   "wall": 15.2
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "look1p",
+    "lin2,-2,0",
+    "sub3",
+    "add3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 745461059,
+   "secs": 25.26,
+   "select": null,
+   "recall": 0.0,
+   "wall": 26.1
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 19254865,
+   "steps": 3129909490,
+   "secs": 61.19,
+   "select": null,
+   "recall": 1.0,
+   "wall": 62.0
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 20.7,
+   "expansions": 29999997,
+   "steps": 2561838522,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7447558,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7447558,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7447558,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7447558,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.6666666666666666,
+   "wall": 72.1
+  },
+  {
+   "task": "d3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "add3",
+    "lin2,-1,-1",
+    "lin2,1,-1",
+    "lin1,2,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 17.27,
+   "expansions": 30000000,
+   "steps": 693687533,
+   "stages": [
+    {
+     "probe_expansions": 1481834,
+     "probe_steps": 7590382
+    }
+   ],
+   "recall": 0.0,
+   "wall": 23.3
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "tri",
+    "mul",
+    "max2"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 19660,
+   "steps": 1537226,
+   "secs": 0.02,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.9
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "lin1,2,0",
+    "mul",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 15754977,
+   "steps": 278224159,
+   "secs": 3.86,
+   "select": {
+    "expansions": 224582,
+    "steps": 1209114,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 4.9
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "lin1,2,0",
+    "trip",
+    "add3"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 19901879,
+   "steps": 178075790,
+   "secs": 5.91,
+   "select": {
+    "expansions": 531,
+    "steps": 22829,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 7.0
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "rem",
+    "neg",
+    "lin1,1,-1",
+    "lin2,1,0"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 11956709,
+   "steps": 106254550,
+   "secs": 2.79,
+   "select": null,
+   "recall": 0.0,
+   "wall": 3.9
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 11504346,
+   "steps": 1928853411,
+   "secs": 29.07,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 30.2
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 1.76,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "expansions": 23469014,
+   "steps": 1903050242,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": true,
+     "expansions": 912870,
+     "terms": "found"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 47.6
+  },
+  {
+   "task": "d3c",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "lin1,2,0",
+    "mul",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "secs": 4.13,
+   "expansions": 16965893,
+   "steps": 282614463,
+   "stages": [
+    {
+     "probe_expansions": 1210916,
+     "probe_steps": 4390304
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 9.8
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "mul",
+    "tri",
+    "rem"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 378136,
+   "steps": 51688325,
+   "secs": 0.5,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 1.2
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "rem",
+    "lin1,-1,0",
+    "sub3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 464836760,
+   "secs": 14.82,
+   "select": {
+    "expansions": 200336,
+    "steps": 1099674,
+    "cut": null
+   },
+   "recall": 0.6666666666666666,
+   "wall": 15.8
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin1,-1,0",
+    "absdiff",
+    "mul",
+    "lin2,-2,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 261052799,
+   "secs": 8.1,
+   "select": {
+    "expansions": 531,
+    "steps": 22671,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 9.2
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin1,-1,0",
+    "neg",
+    "sub3",
+    "lin1,2,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 258686304,
+   "secs": 8.8,
+   "select": null,
+   "recall": 0.0,
+   "wall": 9.9
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 16548257,
+   "steps": 3455880165,
+   "secs": 51.71,
+   "select": null,
+   "recall": 1.0,
+   "wall": 52.8
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 8,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "secs": 4.99,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "expansions": 10406550,
+   "steps": 629686771,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7449916,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": true,
+     "expansions": 2756298,
+     "terms": "found"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 17.7
+  },
+  {
+   "task": "d4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "mul",
+    "rem",
+    "lin1,-1,0",
+    "sub3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 14.26,
+   "expansions": 30000000,
+   "steps": 465774512,
+   "stages": [
+    {
+     "probe_expansions": 1283334,
+     "probe_steps": 5486613
+    }
+   ],
+   "recall": 0.6666666666666666,
+   "wall": 20.8
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "mul",
+    "hop",
+    "max2"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 497544,
+   "steps": 26400100,
+   "secs": 0.7,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 1.5
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "rem",
+    "lin0,-1,0",
+    "lin3,1,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 22666663,
+   "steps": 587412931,
+   "secs": 5.19,
+   "select": {
+    "expansions": 205724,
+    "steps": 1042459,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 6.3
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "mul",
+    "tri",
+    "lin2,1,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 2190885065,
+   "secs": 11.8,
+   "select": {
+    "expansions": 531,
+    "steps": 22092,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 12.8
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "rem",
+    "lin0,-1,0",
+    "lin3,1,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 22460939,
+   "steps": 586370472,
+   "secs": 5.15,
+   "select": null,
+   "recall": 0.0,
+   "wall": 6.3
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 11928929,
+   "steps": 2032606729,
+   "secs": 32.11,
+   "select": null,
+   "recall": 1.0,
+   "wall": 33.2
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 16.19,
+   "expansions": 30000000,
+   "steps": 4093242232,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7448569,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7448569,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7448569,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7448569,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 48.8
+  },
+  {
+   "task": "d4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "rem",
+    "lin0,-1,0",
+    "lin3,1,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "secs": 2.07,
+   "expansions": 23081235,
+   "steps": 589223761,
+   "stages": [
+    {
+     "probe_expansions": 414572,
+     "probe_steps": 1810830
+    }
+   ],
+   "recall": 0.0,
+   "wall": 4.1
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "mul",
+    "tri",
+    "absdiff"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 78272,
+   "steps": 5495621,
+   "secs": 0.06,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 0.1
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "tri",
+    "sub3",
+    "lin0,2,2",
+    "lin2,-1,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 619002158,
+   "secs": 7.81,
+   "select": {
+    "expansions": 214704,
+    "steps": 1145250,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 7.9
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "dbl",
+    "sel3",
+    "lin2,-1,1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 2022976371,
+   "secs": 19.72,
+   "select": {
+    "expansions": 531,
+    "steps": 22746,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 20.0
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "lin2,1,2",
+    "lin2,-1,0",
+    "dbl"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 1339042810,
+   "secs": 3.74,
+   "select": null,
+   "recall": 0.3333333333333333,
+   "wall": 3.8
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 14367259,
+   "steps": 2702419911,
+   "secs": 13.29,
+   "select": null,
+   "recall": 1.0,
+   "wall": 13.3
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 6.93,
+   "expansions": 30000000,
+   "steps": 2842587004,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 23.1
+  },
+  {
+   "task": "d4c",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "tri",
+    "sub3",
+    "sel3",
+    "lin1,-1,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 16.9,
+   "expansions": 30000000,
+   "steps": 1833336154,
+   "stages": [
+    {
+     "probe_expansions": 3126558,
+     "probe_steps": 14194310
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 20.4
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "mul",
+    "rem"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 43074,
+   "steps": 5780156,
+   "secs": 0.03,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 0.1
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "max2",
+    "absdiff",
+    "lin1,2,0"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 24255054,
+   "steps": 239339177,
+   "secs": 2.26,
+   "select": {
+    "expansions": 209316,
+    "steps": 1247290,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 2.3
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "max2",
+    "lin1,1,-1",
+    "sub3",
+    "lin1,-1,1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 355610456,
+   "secs": 4.26,
+   "select": {
+    "expansions": 531,
+    "steps": 27526,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 4.3
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin0,-1,1",
+    "lin2,1,0",
+    "lin0,2,1",
+    "hop"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 13370315,
+   "steps": 185876746,
+   "secs": 1.24,
+   "select": null,
+   "recall": 0.0,
+   "wall": 1.3
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 19742469,
+   "steps": 4781253537,
+   "secs": 22.19,
+   "select": null,
+   "recall": 1.0,
+   "wall": 22.2
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 7.29,
+   "expansions": 30000000,
+   "steps": 2978476174,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7447671,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7447671,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7447671,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7447671,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.6666666666666666,
+   "wall": 20.7
+  },
+  {
+   "task": "d4d",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "max2",
+    "absdiff",
+    "lin2,1,-1",
+    "lin2,-1,1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 4.33,
+   "expansions": 30000000,
+   "steps": 722895492,
+   "stages": [
+    {
+     "probe_expansions": 1919312,
+     "probe_steps": 7329105
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 6.3
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "max2",
+    "mul",
+    "rem"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 1484618,
+   "steps": 144364975,
+   "secs": 0.53,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5,
+   "recall": 1.0,
+   "wall": 0.5
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "max2",
+    "lin1,1,-1",
+    "sub3",
+    "hop1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 569579974,
+   "secs": 6.36,
+   "select": {
+    "expansions": 214704,
+    "steps": 1154164,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 6.4
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin1,2,1",
+    "lin2,-1,2",
+    "max1",
+    "max2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 1049649740,
+   "secs": 4.56,
+   "select": {
+    "expansions": 531,
+    "steps": 26444,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 4.6
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin0,-1,0",
+    "lin1,2,1",
+    "lin1,-2,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 556901308,
+   "secs": 3.34,
+   "select": null,
+   "recall": 0.0,
+   "wall": 3.4
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 16102120,
+   "steps": 3983433053,
+   "secs": 17.99,
+   "select": null,
+   "recall": 1.0,
+   "wall": 18.0
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 7.11,
+   "expansions": 30000000,
+   "steps": 3173776468,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7446324,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.6666666666666666,
+   "wall": 24.8
+  },
+  {
+   "task": "d5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "max2",
+    "lin1,1,-1",
+    "sub3",
+    "min2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 4.89,
+   "expansions": 30000000,
+   "steps": 397395121,
+   "stages": [
+    {
+     "probe_expansions": 1490984,
+     "probe_steps": 5536214
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 6.7
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "mul",
+    "tri",
+    "max2",
+    "absdiff"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 9753606,
+   "steps": 190289998,
+   "secs": 1.12,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5,
+   "recall": 1.0,
+   "wall": 1.1
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "trip",
+    "lin0,-1,2",
+    "lin1,-1,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 5634441,
+   "steps": 85471082,
+   "secs": 0.49,
+   "select": {
+    "expansions": 210214,
+    "steps": 1140504,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 0.5
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "lookx",
+    "lin2,1,2",
+    "mul"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 2084749357,
+   "secs": 3.71,
+   "select": {
+    "expansions": 531,
+    "steps": 23521,
+    "cut": null
+   },
+   "recall": 0.25,
+   "wall": 3.7
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "trip",
+    "lin0,-1,2",
+    "lin1,-1,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 5424227,
+   "steps": 84330578,
+   "secs": 0.47,
+   "select": null,
+   "recall": 0.0,
+   "wall": 0.5
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 13597183,
+   "steps": 2735662367,
+   "secs": 11.09,
+   "select": null,
+   "recall": 1.0,
+   "wall": 11.1
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 5.94,
+   "expansions": 29999998,
+   "steps": 3393596769,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 5424227,
+     "terms": "exhausted"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 9470665,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7447446,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7447446,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.5,
+   "wall": 21.3
+  },
+  {
+   "task": "d5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "trip",
+    "lin0,-1,2",
+    "lin1,-1,1",
+    "square"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "secs": 0.47,
+   "expansions": 6027933,
+   "steps": 87912742,
+   "stages": [
+    {
+     "probe_expansions": 393492,
+     "probe_steps": 2441660
+    }
+   ],
+   "recall": 0.0,
+   "wall": 1.0
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "hop",
+    "absdiff",
+    "max2",
+    "mul"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 347610199,
+   "secs": 5.06,
+   "select": null,
+   "recall": 1.0,
+   "wall": 5.1
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin1,-1,1",
+    "min2",
+    "square",
+    "lin1,2,-1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 466823429,
+   "secs": 3.77,
+   "select": {
+    "expansions": 219643,
+    "steps": 1088625,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 3.8
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "hop",
+    "lin3,1,2",
+    "lin3,1,1",
+    "hop1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 2488056486,
+   "secs": 6.22,
+   "select": {
+    "expansions": 531,
+    "steps": 23084,
+    "cut": null
+   },
+   "recall": 0.25,
+   "wall": 6.2
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin1,-1,0",
+    "lin1,1,2",
+    "lin1,-1,1",
+    "looksub"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 21667608,
+   "steps": 170092590,
+   "secs": 1.68,
+   "select": null,
+   "recall": 0.0,
+   "wall": 1.7
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 11049052,
+   "steps": 2398525153,
+   "secs": 12.08,
+   "select": null,
+   "recall": 1.0,
+   "wall": 12.1
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 17.55,
+   "expansions": 29999999,
+   "steps": 2568389627,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7445089,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7445089,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7445089,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7445089,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 31.7
+  },
+  {
+   "task": "d5c",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "lin1,-1,1",
+    "min2",
+    "square",
+    "lin1,2,-1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 3.58,
+   "expansions": 30000000,
+   "steps": 467010530,
+   "stages": [
+    {
+     "probe_expansions": 458034,
+     "probe_steps": 1690506
+    }
+   ],
+   "recall": 0.0,
+   "wall": 4.5
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "tri",
+    "mul"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 603906,
+   "steps": 65280805,
+   "secs": 0.36,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5,
+   "recall": 1.0,
+   "wall": 0.4
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "hop",
+    "sub3",
+    "lin1,-2,2",
+    "absdiff"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 892548337,
+   "secs": 16.53,
+   "select": {
+    "expansions": 224582,
+    "steps": 1186665,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 16.6
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,1,0",
+    "lin1,2,0",
+    "add3",
+    "lin1,2,-1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 471347196,
+   "secs": 8.94,
+   "select": {
+    "expansions": 531,
+    "steps": 21781,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 9.5
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "hop",
+    "lin3,1,2",
+    "sub3",
+    "lin1,-2,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 1911962454,
+   "secs": 36.48,
+   "select": null,
+   "recall": 0.0,
+   "wall": 36.6
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 20462229,
+   "steps": 2910949626,
+   "secs": 46.01,
+   "select": null,
+   "recall": 1.0,
+   "wall": 46.7
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 16.17,
+   "expansions": 29999998,
+   "steps": 2382034336,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.6666666666666666,
+   "wall": 58.3
+  },
+  {
+   "task": "d5d",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "hop",
+    "sub3",
+    "lin1,-2,2",
+    "absdiff"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 17.98,
+   "expansions": 30000000,
+   "steps": 896235579,
+   "stages": [
+    {
+     "probe_expansions": 1745576,
+     "probe_steps": 5738434
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 24.2
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "tri",
+    "max2"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 2075,
+   "steps": 128088,
+   "secs": 0.0,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.9
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin0,1,2",
+    "lin2,-1,2",
+    "lin3,-2,0",
+    "mul"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 821082173,
+   "secs": 9.24,
+   "select": {
+    "expansions": 196744,
+    "steps": 1023715,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 9.4
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin1,2,0",
+    "lin2,1,0",
+    "add3",
+    "lin2,1,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 1276583725,
+   "secs": 14.95,
+   "select": {
+    "expansions": 531,
+    "steps": 22881,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 15.8
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin0,1,-1",
+    "lin2,2,1",
+    "looksub",
+    "dbl"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 8118480,
+   "steps": 80594913,
+   "secs": 1.22,
+   "select": null,
+   "recall": 0.0,
+   "wall": 2.1
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 344069,
+   "steps": 46037157,
+   "secs": 0.42,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 1.4
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 15.18,
+   "expansions": 30000000,
+   "steps": 3004962895,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7450814,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7450814,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7450814,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7450814,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.5,
+   "wall": 46.5
+  },
+  {
+   "task": "e3a",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "lin0,1,2",
+    "lin2,-1,2",
+    "lin3,-2,0",
+    "mul"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 8.1,
+   "expansions": 30000000,
+   "steps": 832250315,
+   "stages": [
+    {
+     "probe_expansions": 3383592,
+     "probe_steps": 14796246
+    }
+   ],
+   "recall": 0.0,
+   "wall": 17.4
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "mul",
+    "rem"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 1982,
+   "steps": 142492,
+   "secs": 0.0,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.8
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,0",
+    "dbl",
+    "tri",
+    "lin0,-2,1"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 5948544,
+   "steps": 42143426,
+   "secs": 0.92,
+   "select": {
+    "expansions": 229072,
+    "steps": 1273175,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 1.6
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,0",
+    "max2",
+    "min2",
+    "lin3,-2,0"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 455516003,
+   "secs": 9.21,
+   "select": {
+    "expansions": 531,
+    "steps": 22699,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 9.8
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,0",
+    "dbl",
+    "tri",
+    "lin0,-2,1"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 5719472,
+   "steps": 40870251,
+   "secs": 0.58,
+   "select": null,
+   "recall": 0.0,
+   "wall": 0.6
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 272580,
+   "steps": 42852643,
+   "secs": 0.54,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 0.6
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 14.41,
+   "expansions": 30000000,
+   "steps": 2981431428,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 5719472,
+     "terms": "exhausted"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 9165992,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7442732,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7442732,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.5,
+   "wall": 45.5
+  },
+  {
+   "task": "e3b",
+   "depth": 3,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "lin2,-1,0",
+    "dbl",
+    "tri",
+    "lin0,-2,1"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "secs": 0.87,
+   "expansions": 6810406,
+   "steps": 46000324,
+   "stages": [
+    {
+     "probe_expansions": 861862,
+     "probe_steps": 3856898
+    }
+   ],
+   "recall": 0.0,
+   "wall": 4.0
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "max2",
+    "mul",
+    "tri"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 235436,
+   "steps": 12108071,
+   "secs": 0.16,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 1.0
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "tri",
+    "lin1,-1,0",
+    "lin0,1,-1",
+    "lin0,1,2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 1447811,
+   "steps": 14895934,
+   "secs": 0.22,
+   "select": {
+    "expansions": 196744,
+    "steps": 984550,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 1.2
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,2",
+    "tri",
+    "lin1,1,2",
+    "sub3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 735782620,
+   "secs": 14.74,
+   "select": {
+    "expansions": 531,
+    "steps": 22034,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 15.5
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin1,1,2",
+    "sub3",
+    "lin0,1,-1",
+    "lin1,-2,-1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 483734096,
+   "secs": 11.03,
+   "select": null,
+   "recall": 0.0,
+   "wall": 12.0
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 22295632,
+   "steps": 3476143800,
+   "secs": 46.58,
+   "select": null,
+   "recall": 1.0,
+   "wall": 48.1
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 14.72,
+   "expansions": 30000000,
+   "steps": 3084047574,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 1251067,
+     "terms": "exhausted"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 13650561,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7450814,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7450814,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 52.7
+  },
+  {
+   "task": "e4a",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "tri",
+    "lin1,-1,0",
+    "lin0,1,-1",
+    "sel3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 13.05,
+   "expansions": 30000000,
+   "steps": 794014648,
+   "stages": [
+    {
+     "probe_expansions": 2610966,
+     "probe_steps": 10082023
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 19.6
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "mul",
+    "hop",
+    "absdiff",
+    "max2"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 895685,
+   "steps": 61467537,
+   "secs": 1.03,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 2.2
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin1,1,-1",
+    "lookdbl",
+    "lin2,-2,2",
+    "looksub"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 351536281,
+   "secs": 6.23,
+   "select": {
+    "expansions": 224582,
+    "steps": 1137096,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 7.1
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "mul",
+    "max2",
+    "lin2,-1,0",
+    "lin1,1,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 429165468,
+   "secs": 5.16,
+   "select": {
+    "expansions": 531,
+    "steps": 22901,
+    "cut": null
+   },
+   "recall": 0.5,
+   "wall": 5.9
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin2,-1,0",
+    "lin1,2,1",
+    "lin2,-1,2",
+    "lin2,-2,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 1202901589,
+   "secs": 12.69,
+   "select": null,
+   "recall": 0.0,
+   "wall": 13.8
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 10400339,
+   "steps": 1962850847,
+   "secs": 22.27,
+   "select": null,
+   "recall": 1.0,
+   "wall": 22.5
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 15.31,
+   "expansions": 29999998,
+   "steps": 2395222170,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.5,
+   "wall": 49.6
+  },
+  {
+   "task": "e4b",
+   "depth": 4,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "mul",
+    "hop",
+    "lookdbl",
+    "looksub"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 4.28,
+   "expansions": 30000000,
+   "steps": 307518819,
+   "stages": [
+    {
+     "probe_expansions": 1598288,
+     "probe_steps": 5565655
+    }
+   ],
+   "recall": 0.5,
+   "wall": 8.3
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "tri",
+    "mul",
+    "rem"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 2421418,
+   "steps": 108483711,
+   "secs": 2.11,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 5,
+   "recall": 1.0,
+   "wall": 3.7
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "hop1",
+    "sel3",
+    "max1",
+    "lin0,-2,1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 18905785,
+   "steps": 2269024715,
+   "secs": 31.56,
+   "select": {
+    "expansions": 210214,
+    "steps": 1118370,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 32.6
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "absdiff",
+    "add3",
+    "lin1,2,1",
+    "look1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 584250383,
+   "secs": 11.66,
+   "select": {
+    "expansions": 531,
+    "steps": 22476,
+    "cut": null
+   },
+   "recall": 0.25,
+   "wall": 12.7
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "max1",
+    "lin0,-2,1",
+    "lin1,1,-1",
+    "absdiff"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": null,
+   "expansions": 13114577,
+   "steps": 127438944,
+   "secs": 2.48,
+   "select": null,
+   "recall": 0.25,
+   "wall": 3.4
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 19629070,
+   "steps": 3352843720,
+   "secs": 29.6,
+   "select": null,
+   "recall": 1.0,
+   "wall": 30.6
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 13.01,
+   "expansions": 29999998,
+   "steps": 3348117255,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7447446,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7447446,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7447446,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7447446,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.25,
+   "wall": 33.3
+  },
+  {
+   "task": "e5a",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "sel3",
+    "hopplus",
+    "hop1",
+    "max1"
+   ],
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "secs": 14.11,
+   "expansions": 14356975,
+   "steps": 1107168795,
+   "stages": [
+    {
+     "probe_expansions": 2706204,
+     "probe_steps": 13332290
+    }
+   ],
+   "recall": 0.0,
+   "wall": 19.8
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "relevant",
+   "library": 59,
+   "offered": [
+    "rem",
+    "max2",
+    "mul"
+   ],
+   "found": true,
+   "terms": "found",
+   "graph": null,
+   "expansions": 361888,
+   "steps": 16350219,
+   "secs": 0.18,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 4,
+   "recall": 1.0,
+   "wall": 0.7
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair4",
+   "library": 59,
+   "offered": [
+    "lin2,-2,2",
+    "min2",
+    "lin1,2,-1",
+    "rem"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 610550771,
+   "secs": 7.24,
+   "select": {
+    "expansions": 224582,
+    "steps": 1298958,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 8.3
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "direct4",
+   "library": 59,
+   "offered": [
+    "min2",
+    "lin2,-1,0",
+    "lin3,-2,0",
+    "max2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 468410470,
+   "secs": 12.46,
+   "select": {
+    "expansions": 531,
+    "steps": 22707,
+    "cut": null
+   },
+   "recall": 0.3333333333333333,
+   "wall": 13.3
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "random4",
+   "library": 59,
+   "offered": [
+    "lin2,-2,2",
+    "min2",
+    "lin1,2,-1",
+    "rem"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "expansions": 30000000,
+   "steps": 609511977,
+   "secs": 14.43,
+   "select": null,
+   "recall": 0.3333333333333333,
+   "wall": 15.6
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "full",
+   "library": 59,
+   "offered": 59,
+   "found": false,
+   "terms": "out_of_budget: terms kept",
+   "graph": null,
+   "expansions": 13728095,
+   "steps": 2773306983,
+   "secs": 45.06,
+   "select": null,
+   "recall": 1.0,
+   "wall": 45.9
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "widen",
+   "library": 59,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 33.65,
+   "expansions": 29999998,
+   "steps": 3360545767,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7443854,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 85.6
+  },
+  {
+   "task": "e5b",
+   "depth": 5,
+   "seed": 322,
+   "arm": "pair3",
+   "library": 59,
+   "offered": [
+    "lin2,-2,2",
+    "min2",
+    "lin1,2,-1",
+    "rem"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": null,
+   "secs": 15.1,
+   "expansions": 30000000,
+   "steps": 613578771,
+   "stages": [
+    {
+     "probe_expansions": 713590,
+     "probe_steps": 3830757
+    }
+   ],
+   "recall": 0.3333333333333333,
+   "wall": 22.3
+  }
+ ]
+}

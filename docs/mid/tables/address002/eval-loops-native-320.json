@@ -1,0 +1,1120 @@
+{
+ "native": "/Users/christopherhay/chris-source/esoteric/q-lm-mid/data/mid/bin/qlm-synth-stages-caedca2",
+ "budget": {
+  "expansions": 30000000,
+  "steps": 10000000000,
+  "terms": 3000000,
+  "probe_expansions": 20000000,
+  "dom_cap": 256,
+  "depth": 3,
+  "k": 4
+ },
+ "libraries": [
+  {
+   "seed": 320,
+   "kept": 58,
+   "missing": [
+    "sumpre"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "relevant",
+   "library": 58,
+   "offered": [
+    "mul"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 3442948279,
+   "secs": 140.88,
+   "select": null,
+   "recall": 1.0,
+   "wall": 142.2
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair4",
+   "library": 58,
+   "offered": [
+    "lin1,-2,2",
+    "lin0,1,1",
+    "lin0,-1,1",
+    "max2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 26990314,
+   "steps": 10000000000,
+   "secs": 184.28,
+   "select": {
+    "expansions": 9018,
+    "steps": 51161,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 185.4
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "direct4",
+   "library": 58,
+   "offered": [
+    "sub3",
+    "min2",
+    "max2",
+    "lin2,1,2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 21683305,
+   "steps": 10000000000,
+   "secs": 105.43,
+   "select": {
+    "expansions": 58,
+    "steps": 2158,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 106.4
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "random4",
+   "library": 58,
+   "offered": [
+    "look11",
+    "muladb",
+    "rem",
+    "lin2,1,2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 6667843,
+   "steps": 10000000000,
+   "secs": 11.18,
+   "select": null,
+   "recall": 0.0,
+   "wall": 11.2
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "full",
+   "library": 58,
+   "offered": 58,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 26801457,
+   "steps": 10000000000,
+   "secs": 50.33,
+   "select": null,
+   "recall": 1.0,
+   "wall": 50.3
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "widen",
+   "library": 58,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 14.54,
+   "expansions": 29999998,
+   "steps": 8094089920,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7497745,
+     "terms": "exhausted"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7497745,
+     "terms": "exhausted"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7497745,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7497745,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 0.0,
+   "wall": 62.3
+  },
+  {
+   "task": "hfact",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair3",
+   "library": 58,
+   "offered": [
+    "lin1,-2,2",
+    "lin0,1,1",
+    "lin0,-1,1",
+    "max2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "secs": 54.42,
+   "expansions": 27007122,
+   "steps": 10000000000,
+   "stages": [
+    {
+     "probe_expansions": 16836,
+     "probe_steps": 93535
+    }
+   ],
+   "recall": 0.0,
+   "wall": 54.5
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "relevant",
+   "library": 58,
+   "offered": [
+    "mul"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 4047871371,
+   "secs": 52.16,
+   "select": null,
+   "recall": 1.0,
+   "wall": 52.2
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair4",
+   "library": 58,
+   "offered": [
+    "lin2,2,-1",
+    "lin1,-1,1",
+    "monus",
+    "mul"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 2228729582,
+   "secs": 60.16,
+   "select": {
+    "expansions": 53698,
+    "steps": 260738,
+    "cut": null
+   },
+   "recall": 1.0,
+   "wall": 60.2
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "direct4",
+   "library": 58,
+   "offered": [
+    "lin3,1,0",
+    "mul",
+    "square",
+    "sub3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 2257965236,
+   "secs": 134.31,
+   "select": {
+    "expansions": 218,
+    "steps": 8159,
+    "cut": null
+   },
+   "recall": 1.0,
+   "wall": 134.4
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "random4",
+   "library": 58,
+   "offered": [
+    "sub3",
+    "look1a",
+    "lin2,2,-1",
+    "inc"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 2084532065,
+   "secs": 116.64,
+   "select": null,
+   "recall": 0.0,
+   "wall": 117.9
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "full",
+   "library": 58,
+   "offered": 58,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 27189248,
+   "steps": 10000000000,
+   "secs": 117.66,
+   "select": null,
+   "recall": 1.0,
+   "wall": 118.8
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "widen",
+   "library": 58,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 21.56,
+   "expansions": 28271320,
+   "steps": 9999999998,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7486575,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7486575,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7464247,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 5780225,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 117.1
+  },
+  {
+   "task": "hpow",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair3",
+   "library": 58,
+   "offered": [
+    "lin1,-1,1",
+    "monus",
+    "mul",
+    "dec"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "secs": 94.48,
+   "expansions": 30000000,
+   "steps": 2327484839,
+   "stages": [
+    {
+     "probe_expansions": 160804,
+     "probe_steps": 791975
+    }
+   ],
+   "recall": 1.0,
+   "wall": 96.0
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "relevant",
+   "library": 58,
+   "offered": [
+    "rem"
+   ],
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "expansions": 13304040,
+   "steps": 961956618,
+   "secs": 45.47,
+   "select": null,
+   "exact": 56,
+   "held": 60,
+   "success": false,
+   "nodes": 3,
+   "recall": 1.0,
+   "wall": 46.7
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair4",
+   "library": 58,
+   "offered": [
+    "monus",
+    "trip",
+    "lin2,2,-1",
+    "lin1,-2,-1"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 3544421768,
+   "secs": 79.95,
+   "select": {
+    "expansions": 51738,
+    "steps": 285349,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 81.0
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "direct4",
+   "library": 58,
+   "offered": [
+    "lin1,-1,1",
+    "min2",
+    "sub3",
+    "max2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 1975417509,
+   "secs": 223.5,
+   "select": {
+    "expansions": 218,
+    "steps": 12231,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 224.6
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "random4",
+   "library": 58,
+   "offered": [
+    "monus",
+    "max1",
+    "muladb",
+    "looksub"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 27099948,
+   "steps": 10000000000,
+   "secs": 187.73,
+   "select": null,
+   "recall": 0.0,
+   "wall": 188.9
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "full",
+   "library": 58,
+   "offered": 58,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 27202682,
+   "steps": 10000000000,
+   "secs": 196.74,
+   "select": null,
+   "recall": 1.0,
+   "wall": 197.8
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "widen",
+   "library": 58,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 51.6,
+   "expansions": 29999998,
+   "steps": 4945467644,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7487065,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7487065,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7487065,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7487065,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 177.6
+  },
+  {
+   "task": "hgcd",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair3",
+   "library": 58,
+   "offered": [
+    "monus",
+    "lin2,2,-1",
+    "lin1,-2,-1",
+    "add3"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 176.59,
+   "expansions": 30000000,
+   "steps": 2670468870,
+   "stages": [
+    {
+     "probe_expansions": 521388,
+     "probe_steps": 2093257
+    }
+   ],
+   "recall": 0.0,
+   "wall": 179.7
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "relevant",
+   "library": 58,
+   "offered": [
+    "tri",
+    "mul"
+   ],
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "expansions": 7464131,
+   "steps": 699615785,
+   "secs": 14.96,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "recall": 1.0,
+   "wall": 15.0
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair4",
+   "library": 58,
+   "offered": [
+    "lin2,-2,2",
+    "muladb",
+    "look11",
+    "max2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 20860023,
+   "steps": 10000000000,
+   "secs": 74.22,
+   "select": {
+    "expansions": 201974,
+    "steps": 1047982,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 75.5
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "direct4",
+   "library": 58,
+   "offered": [
+    "tri",
+    "lin1,1,0",
+    "look1",
+    "dbl"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 3438954434,
+   "secs": 130.73,
+   "select": {
+    "expansions": 498,
+    "steps": 20267,
+    "cut": null
+   },
+   "recall": 0.5,
+   "wall": 131.6
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "random4",
+   "library": 58,
+   "offered": [
+    "lin3,2,-1",
+    "min2",
+    "tri",
+    "lin2,1,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 16747907,
+   "steps": 10000000000,
+   "secs": 41.1,
+   "select": null,
+   "recall": 0.5,
+   "wall": 41.6
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "full",
+   "library": 58,
+   "offered": 58,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 9629617742,
+   "secs": 109.34,
+   "select": null,
+   "recall": 1.0,
+   "wall": 110.2
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "widen",
+   "library": 58,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 27.37,
+   "expansions": 29999998,
+   "steps": 8184444497,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7449506,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7449506,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7449506,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 7449506,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 91.7
+  },
+  {
+   "task": "hcond",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair3",
+   "library": 58,
+   "offered": [
+    "max2",
+    "sub3",
+    "min2",
+    "tri"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 79.04,
+   "expansions": 30000000,
+   "steps": 1828864607,
+   "stages": [
+    {
+     "probe_expansions": 1618350,
+     "probe_steps": 6796100
+    }
+   ],
+   "recall": 0.5,
+   "wall": 82.4
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "relevant",
+   "library": 58,
+   "offered": [
+    "tri"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 2892334583,
+   "secs": 58.78,
+   "select": null,
+   "recall": 1.0,
+   "wall": 59.3
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair4",
+   "library": 58,
+   "offered": [
+    "max2",
+    "mul",
+    "lin1,2,1",
+    "tri"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 7712202,
+   "steps": 10000000000,
+   "secs": 29.67,
+   "select": {
+    "expansions": 7258,
+    "steps": 37680,
+    "cut": null
+   },
+   "recall": 1.0,
+   "wall": 29.7
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "direct4",
+   "library": 58,
+   "offered": [
+    "mul",
+    "square",
+    "dbl",
+    "max2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 6819350831,
+   "secs": 157.23,
+   "select": {
+    "expansions": 58,
+    "steps": 2524,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 158.1
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "random4",
+   "library": 58,
+   "offered": [
+    "max1",
+    "dbl",
+    "rem",
+    "max2"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "expansions": 13815050,
+   "steps": 10000000000,
+   "secs": 90.03,
+   "select": null,
+   "recall": 0.0,
+   "wall": 91.0
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "full",
+   "library": 58,
+   "offered": 58,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 27616673,
+   "steps": 10000000000,
+   "secs": 139.9,
+   "select": null,
+   "recall": 1.0,
+   "wall": 140.4
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "widen",
+   "library": 58,
+   "offered": 32,
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "secs": 20.28,
+   "expansions": 29469242,
+   "steps": 10000000000,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 3781153,
+     "terms": "exhausted"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 11014422,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": false,
+     "expansions": 7682045,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 32,
+     "found": false,
+     "expansions": 6984364,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 126.3
+  },
+  {
+   "task": "hsumtri",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair3",
+   "library": 58,
+   "offered": [
+    "max2",
+    "mul",
+    "lin1,2,1",
+    "tri"
+   ],
+   "found": false,
+   "terms": "exhausted",
+   "graph": "out_of_budget",
+   "secs": 27.13,
+   "expansions": 7737651,
+   "steps": 10000000000,
+   "stages": [
+    {
+     "probe_expansions": 25468,
+     "probe_steps": 126077
+    }
+   ],
+   "recall": 1.0,
+   "wall": 27.2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "relevant",
+   "library": 58,
+   "offered": [
+    "hop"
+   ],
+   "found": true,
+   "terms": "exhausted",
+   "graph": "found",
+   "expansions": 5069062,
+   "steps": 26805240,
+   "secs": 1.15,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "recall": 1.0,
+   "wall": 2.2
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair4",
+   "library": 58,
+   "offered": [
+    "hop1",
+    "lin1,1,0",
+    "lin1,-2,2",
+    "lin2,-2,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 27922522,
+   "steps": 10000000000,
+   "secs": 124.84,
+   "select": {
+    "expansions": 182746,
+    "steps": 979538,
+    "cut": null
+   },
+   "recall": 0.0,
+   "wall": 125.9
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "direct4",
+   "library": 58,
+   "offered": [
+    "lin1,1,0",
+    "tri",
+    "hop",
+    "absdiff"
+   ],
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "expansions": 10209466,
+   "steps": 115680818,
+   "secs": 1.11,
+   "select": {
+    "expansions": 498,
+    "steps": 19714,
+    "cut": null
+   },
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "recall": 1.0,
+   "wall": 1.1
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "random4",
+   "library": 58,
+   "offered": [
+    "lookx",
+    "hop1",
+    "lin1,1,0",
+    "lin1,-2,2"
+   ],
+   "found": false,
+   "terms": "out_of_budget: expansions",
+   "graph": "out_of_budget",
+   "expansions": 30000000,
+   "steps": 3108154944,
+   "secs": 132.5,
+   "select": null,
+   "recall": 0.0,
+   "wall": 132.5
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "full",
+   "library": 58,
+   "offered": 58,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "expansions": 12325723,
+   "steps": 1474684047,
+   "secs": 17.88,
+   "select": null,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "recall": 1.0,
+   "wall": 17.9
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "widen",
+   "library": 58,
+   "offered": 16,
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "secs": 2.83,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "expansions": 18363639,
+   "steps": 4672197552,
+   "stages": [
+    {
+     "k": 4,
+     "found": false,
+     "expansions": 7454313,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 8,
+     "found": false,
+     "expansions": 7454313,
+     "terms": "out_of_budget: expansions"
+    },
+    {
+     "k": 16,
+     "found": true,
+     "expansions": 3272267,
+     "terms": "out_of_budget: expansions"
+    }
+   ],
+   "recall": 1.0,
+   "wall": 56.0
+  },
+  {
+   "task": "hhopif",
+   "depth": 0,
+   "seed": 320,
+   "arm": "pair3",
+   "library": 58,
+   "offered": [
+    "lin1,1,0",
+    "tri",
+    "add3",
+    "hop"
+   ],
+   "found": true,
+   "terms": "out_of_budget: expansions",
+   "graph": "found",
+   "secs": 2.7,
+   "exact": 60,
+   "held": 60,
+   "success": true,
+   "nodes": 2,
+   "expansions": 11264187,
+   "steps": 214667331,
+   "stages": [
+    {
+     "probe_expansions": 1134648,
+     "probe_steps": 7474818
+    }
+   ],
+   "recall": 1.0,
+   "wall": 3.5
+  }
+ ]
+}
