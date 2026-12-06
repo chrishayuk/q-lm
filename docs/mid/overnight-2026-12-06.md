@@ -16,6 +16,9 @@ Five tracks ran in parallel; each has its own document, linked in the headings.
 | 7 | **GROUND round 2 meets both marks on fresh set F, and that is mostly a fourth training author.** | two-operation 0.583 answers / 0.508 expressions (marks 0.44 / 0.25); words alone 0.533 / 0.483 | frozen learner, five seeds; **G4 still sealed** |
 | 8 | **Newer frozen checkpoints add nothing to grounding over words.** | leave-one-author-out, two-operation: words 0.240; emb, ctx0, FR, g3C, H2xL joined to words 0.237 to 0.249; alone, all below words | three authors |
 
+**Confirmation (SEM-006, [sem-006.md](sem-006.md)):** a third set, S3, by a different model as author, scored once with the induced-inventory beam system frozen beforehand: 0.988; without D 0.109 on the stories that need it.
+All marks pass, but S3 is easy (every full reader and words alone also score 0.988), so it confirms merging and pack removal and says nothing about beam against greedy or about pre-training.
+
 ## What failed or did not hold (kept on the record)
 
 - **Pre-training's contribution to semantic acquisition is small and not robust.** On S the embeddings add 0.05 to 0.08 over words and over the shuffled control at every training size. On S2 the gain exists only at
