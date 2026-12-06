@@ -1,0 +1,54 @@
+{
+ "arm": "base-w3",
+ "policy": {
+  "model": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+  "T": 0.6,
+  "top_p": 0.8,
+  "top_k": 0,
+  "min_p": 0.0,
+  "rep": 0.0,
+  "story": {
+   "in_sentence": 6.0,
+   "cache_content": 0.0
+  },
+  "cache_cap": 3,
+  "open_prior": 0.0,
+  "in_content": 0.0,
+  "induction": 0.0,
+  "copy_block": null,
+  "lm": "H2xL+R",
+  "prev_read": "runs/explore/bnd001-PREV@H2xLR.npy",
+  "prev_addr": [
+   "PQC",
+   "runs/explore/bnd002-PQC@H2xLR.npy"
+  ],
+  "prev_window": 3
+ },
+ "story_params": {
+  "cache_content": 0.0,
+  "cache_stop": 0.4309592699233392,
+  "trigger": 1.4797648917324027,
+  "signed": 2.011526321466189,
+  "in_sentence": 3.173227221491067
+ },
+ "checkpoint": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open",
+ "checkpoint_id": "fa8beefa8328f94c5e7be5d72dc82a6ebdcd256037a433b20ecc9dfd512653fa",
+ "engine_module": "/private/tmp/claude-501/s/563689119057/scratchpad/ext-plan2/qlm.so",
+ "engine_revision": null,
+ "research_revision": "b0b3720832b4c1ee80d71ec8c27ad2a093d1fc50",
+ "prompts": "dev",
+ "dev0": 49,
+ "n_prompts": 30,
+ "seeds": 2,
+ "seed0": 401,
+ "length_rule": {
+  "min_words": 120,
+  "max_words": 220,
+  "max_sentences": 24,
+  "sentence_cap": 40
+ },
+ "generated_tokens": 10323,
+ "wall_s": 33.06,
+ "tokens_per_s": 312.2,
+ "peak_rss_gb": 7.407
+}

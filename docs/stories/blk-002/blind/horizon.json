@@ -1,0 +1,120 @@
+{
+ "int32": {
+  "E": {
+   "horizon_mean": 2.35,
+   "first_sentence_breaks": 0.1,
+   "well_formed_first5": 0.8266666666666667,
+   "types": {
+    "character": 20,
+    "nonsense": 35,
+    "drift": 2,
+    "loop": 3
+   }
+  },
+  "F": {
+   "horizon_mean": 2.4,
+   "first_sentence_breaks": 0.1,
+   "well_formed_first5": 0.8666666666666667,
+   "types": {
+    "drift": 9,
+    "nonsense": 30,
+    "character": 17,
+    "loop": 3,
+    "contradiction": 1
+   }
+  }
+ },
+ "int32-w3": {
+  "E": {
+   "horizon_mean": 2.066666666666667,
+   "first_sentence_breaks": 0.1,
+   "well_formed_first5": 0.8566666666666667,
+   "types": {
+    "loop": 24,
+    "contradiction": 2,
+    "nonsense": 23,
+    "character": 11
+   }
+  },
+  "F": {
+   "horizon_mean": 2.25,
+   "first_sentence_breaks": 0.1,
+   "well_formed_first5": 0.88,
+   "types": {
+    "loop": 23,
+    "contradiction": 3,
+    "nonsense": 21,
+    "character": 12,
+    "drift": 1
+   }
+  }
+ },
+ "base-w3": {
+  "E": {
+   "horizon_mean": 1.75,
+   "first_sentence_breaks": 0.03333333333333333,
+   "well_formed_first5": 0.7766666666666666,
+   "types": {
+    "loop": 31,
+    "nonsense": 21,
+    "character": 6,
+    "contradiction": 2
+   }
+  },
+  "F": {
+   "horizon_mean": 1.85,
+   "first_sentence_breaks": 0.016666666666666666,
+   "well_formed_first5": 0.8,
+   "types": {
+    "loop": 34,
+    "nonsense": 18,
+    "character": 6,
+    "contradiction": 1,
+    "drift": 1
+   }
+  }
+ },
+ "paired": {
+  "horizon: int32-w3 - int32": {
+   "diff": -0.21666666666666667,
+   "se_by_prompt": 0.20190662080502514,
+   "better": 19,
+   "worse": 23
+  },
+  "well-formed: int32-w3 - int32": {
+   "diff": 0.10833333333333334,
+   "se_by_prompt": 0.13544484675841292,
+   "better": 24,
+   "worse": 19
+  },
+  "horizon: base-w3 - int32": {
+   "diff": -0.575,
+   "se_by_prompt": 0.27152982944026993,
+   "better": 20,
+   "worse": 30
+  },
+  "well-formed: base-w3 - int32": {
+   "diff": -0.2916666666666667,
+   "se_by_prompt": 0.1604068701292882,
+   "better": 17,
+   "worse": 30
+  },
+  "horizon: int32-w3 - base-w3": {
+   "diff": 0.35833333333333334,
+   "se_by_prompt": 0.22318338592912618,
+   "better": 28,
+   "worse": 18
+  },
+  "well-formed: int32-w3 - base-w3": {
+   "diff": 0.4,
+   "se_by_prompt": 0.17312210825835067,
+   "better": 27,
+   "worse": 16
+  }
+ },
+ "agreement": {
+  "exact": 0.8388888888888889,
+  "within_1": 0.9333333333333333,
+  "corr": 0.8699699954298192
+ }
+}

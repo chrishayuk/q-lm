@@ -265,6 +265,7 @@ def generate(model, prompt_text, seed, pidx, pol):
     for sent in sents:
         remember(model.ids(sent) + [model.END])
     if getattr(model, "set_prev", None):  # BND-001: the last complete prompt sentence, if any
+        model.hist = []  # COHERENCE-002: the earlier sentences of this story (for a read window over several)
         model.set_prev(model.ids(sents[-1]) if sents else [])
     counts, gen, line, caps, words = {}, [], list(cur), 0, 0
     partial = bool(cur)
@@ -429,8 +430,11 @@ def main():
                 b /= b.sum()
                 return z + (b @ VP[model.prev_toks]) @ WR[gen003.D:2 * gen003.D]
 
+            WIN = int(pol.get("prev_window", 1))  # COHERENCE-002: read over the last WIN sentences (1 = BND's previous sentence)
+
             def set_prev(ids):
-                toks = [w for w in ids if w < len(model.vocab)]
+                model.hist = (getattr(model, "hist", []) + [[w for w in ids if w < len(model.vocab)]])[-WIN:]
+                toks = [w for h in model.hist for w in h]
                 model.prev_toks = np.asarray(toks, dtype=np.int64) if toks else None
                 model.prev_bias = (VP[toks].mean(0) @ WR[gen003.D:2 * gen003.D]) if toks else 0.0
 

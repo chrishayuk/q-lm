@@ -5,6 +5,25 @@ confirm5 were not read, and no checkpoint was written or changed. (COHERENCE-001
 section was provisionally also called COHERENCE-002. This document is the sentence-internal study the 2026-12-06 review
 named QLM-COHERENCE-002.)
 
+## Summary
+
+1. **Diagnosis.** The model rates its own nonsense as *more* probable than real sentences (2.89 vs 4.11 bits per
+   token), and separates nonsense from good sentences by only 0.40 bits where J1 separates them by 1.05. The cause is
+   representation and readout, not sampling. Separately, the corpus's segmentation breaks dialogue: 10.4% of training
+   sentences have unbalanced quotes, and dialogue turns are dropped.
+2. **A second contextual block of explicit second-order interactions (INT, 16k parameters)** takes dev from 4.1289 to
+   **4.0489**, the largest step since H2x. In blind reading over four seeds and four readers it raises well-formed
+   sentences from 3.72 to **4.20 of 5** (+0.48, se 0.14) and the horizon from 2.22 to **2.74 sentences** (+0.52,
+   se 0.21).
+3. **Negative results.**
+   - A second attention (ATT) fails (−0.006, then worse).
+   - Stacking a second INT stage gains nothing.
+   - Rank 128 is barely better than rank 32.
+   - Half the story cache does not restore names.
+   - An unfitted 3-sentence read window trades character breaks for loops (horizon −0.22).
+4. **Cost of INT.** Character first breaks rise from 39 to 64: stock names intrude. The next target is cross-sentence,
+   not sentence form.
+
 ## Starting point
 
 The best configuration from BND-004 is H2xL+R + PQC, T 0.6 / top-p 0.8, story cache_content 0. Its blind horizon is
@@ -141,3 +160,125 @@ Automatic measures (`v6/storygen_score.py`):
 corpus's stock (ben, tom, lily) intrude. Restoring half the story cache's content boost barely helps (0.177 → 0.155)
 and brings the loops back. So this is not a missing cache. The likely cause: INT sharpens the *generic* continuation
 ("lily and ___"), and the generic answer is a stock name. Entity persistence still rests on a one-sentence read.
+
+### Replication: two more seeds, two more readers (`docs/stories/blk-001b/`)
+
+Same prompts, seeds 403-404, the same two arms, and two further blind readers (C in order, D reversed; agreement 84%
+exact, 93% within one).
+
+| | base | + INT |
+|---|---|---|
+| horizon, C / D | 2.28 / 2.55 | **2.92 / 3.03** |
+| well-formed of first 5, C / D | 0.767 / 0.767 | **0.840 / 0.840** |
+
+**Pooled over four seeds and four readers (120 paired prompt-seed units; `docs/stories/blk-001b/blind/horizon-pooled.json`):**
+
+| | base | + INT | paired difference |
+|---|---|---|---|
+| horizon (sentences) | 2.22 | **2.74** | **+0.52 (se 0.21; 58 better, 37 worse)** |
+| well-formed of first 5 | 3.72 | **4.20** | **+0.48 (se 0.14; 64 better, 31 worse)** |
+
+Character first breaks over all four readers rise from 39 to 64, the cost noted above.
+
+## 4. Longer history: a read over the last three sentences (negative; `docs/stories/blk-002/`)
+
+The PQC read sees only the previous sentence, so the prompt's names are out of reach after one sentence. Zero-fit test:
+the same PREV values and PQC addressing, applied to the tokens of the last three sentences (`storygen.py`
+`prev_window`; window 1 reproduces the INT stories exactly, checked). Seeds 401-402, three arms read blind by two new
+readers (E in order, F reversed; agreement 84% exact, 93% within one):
+
+| | INT | INT + window 3 | base + window 3 |
+|---|---|---|---|
+| horizon, E / F | 2.35 / 2.40 | 2.07 / 2.25 | 1.75 / 1.85 |
+| well-formed of first 5, E / F | 0.827 / 0.867 | 0.857 / 0.880 | 0.777 / 0.800 |
+| first breaks: character (E + F) | 37 | 23 | 12 |
+| first breaks: **loop** (E + F) | 6 | **47** | **65** |
+
+Paired: window 3 vs INT, horizon −0.22 (se 0.20). **The window cuts character breaks and buys them back as early
+restatements.** "timmy loved to play with his toys" returns as sentence 2 or 3, which the exact-copy measure does not
+count. The automatic measures looked excellent for the window: name intrusion 0.177 → 0.083, pronoun agreement 0.999,
+exact copies 0.144 → 0.079, J1 2.975 → 2.795. Only the readers found the loops. This repeats COHERENCE-001's
+lesson: reuse of story content and loops are one mechanism, and an unfitted read of more history strengthens both. A
+history read must be *fitted* (its addressing learns what to continue rather than restate) before it can be judged.
+
+## Representative unedited generations (seeds 401-402; readers A, B)
+
+INT's two best stories, its median and its worst, each beside the base story for the same prompt and seed (first eight
+generated sentences):
+
+#### prompt 10, seed 402: INT first break [('nonsense', 8), ('nonsense', 8)]; base [('nonsense', 5), ('nonsense', 5)]
+
+PROMPT: once upon a time , there was a little girl named lily .
+
+- **int32:** she loved to play outside and explore . one day , she found something in the garden . she was so excited ! she grabbed the rake and ran to her garden . she was so excited to see what it was . she was so happy to have a surprise . she was so proud of her work . she was so happy and thanked her for the kind man .
+
+- **base:** she loved to play outside . one day , she saw a big tree in the garden . she was so excited to see the sky . she took the deep breath and then she heard a loud noise . she was a beautiful thing she saw it and her brother . she was so excited to see it and the sun . she saw a big garden with her . she was very happy and the girl .
+
+
+#### prompt 3, seed 401: INT first break [('nonsense', 8), ('loop', 6)]; base [('nonsense', 2), ('nonsense', 2)]
+
+PROMPT: once upon a time , there was a little girl named lily .
+
+- **int32:** she loved to play with her toys all day long . one day , she saw a big dog . she wanted to play with the ball . she wanted to play with it . she started to play with her toys . she ran to her room and saw a big dog . the dog was very sad and scared . the dog smiled and said , " why are you ? " the dog thought for a moment .
+
+- **base:** she loved to play with her toys . one day , lily ' s mom asked her to ben . lily said , " mom , i ' m sorry for ben . lily said , " i ' m sorry for ben . they said sorry . they said sorry . they said sorry . they said sorry .
+
+
+#### prompt 18, seed 402: INT first break [('character', 3), ('drift', 3)]; base [('nonsense', 3), ('loop', 9)]
+
+PROMPT: once upon a time , there was a jolly rabbit named benny .
+
+- **int32:** benny loved to hop in the forest near his house . one day , he found a big red key in the grass . he was so happy to meet the new friend . he ran back to his friend . he was so happy ! he thanked the frog and ran away from his friend , he said goodbye . he said , " i will help you . i will help you . " the man smiled and said , " thank you to me !
+
+- **base:** he loved to hop in the forest . one day , he saw a big rabbit hopping around in the forest . he was so excited to see the rabbit hopped up and down . he hopped closer and saw the rabbit hopping around . he was so excited to hop around the lake . he was so happy and he hopped around the garden . he saw a big pond with his family . he was so happy .
+
+
+#### prompt 8, seed 401: INT first break [('character', 1), ('drift', 1)]; base [('loop', 2), ('loop', 2)]
+
+PROMPT: once upon a time , there was a big , strong robot made of steel .
+
+- **int32:** he was so happy and thanked the kind man . he thanked the man and continued his journey . he was happy to help his friend . he ran to the dog and came back from his friend . he was happy and grateful . he thanked his mom and dad smiled . he was happy and thanked the man . he thanked his dad for helping him .
+
+- **base:** he wanted to play with the ball . he wanted to play with the ball . he wanted to play with his ball . he started to play with his ball , but max didn ' t have any fun . he said , " i ' m sorry , lily . i ' m sorry , lily . i ' m sorry , lily . lily was sad .
+
+
+## Costs
+
+- **Fit:** INT (m = 32) took 2,114 s for 85 L-BFGS iterations on 396,605 positions, numpy. The machine was contended
+  (load 2-110, with other agents' jobs).
+- **Parameters:** 16,384, against 545k for each GEN-003 value table.
+- **Generation:** 242 tokens/s with INT against 249 without (−3%), run together on the same machine; peak memory 7.5 GB
+  for both. INT is three small matrix products per position.
+
+## Not done, and limits
+
+- **No cooperative fit.** INT was fitted with the readout and PQC frozen, and the story memory was not refitted with it.
+  A readout refit (+R) at INT's state, and alternating INT, PQC and readout, are the obvious next fits (about 1 h each at
+  this scale).
+- **Second attention undiagnosed.** The second attention (ATT) failed and the cause is not known. It is not evidence
+  that contextual attention cannot help.
+- **No retraining on fixed segmentation.** The segmentation defect is measured, not fixed. A fixed corpus needs every
+  stage refitted.
+- **Evaluation limits.** Readers are AI agents (six in total, each in a private directory), not humans. Prompts are
+  development prompts; many dev prompts are TinyStories' stock "little girl named lily" opening, which is the data, not a
+  choice. No story is coherent throughout; the best INT stories hold 7 sentences.
+- **Numpy only.** INT runs in the numpy research model and is not in the engine.
+
+## Recommended engine additions (Rust, after the PR #41/#42 consolidation)
+
+1. **A second-stage interaction block in `qlm-block`:** o = ((s P) ⊙ (s R)) O on the standardised full state, added to
+   the readout's input. It is a fixed, small, bilinear stage and needs parity tests against `v6/block2.py`
+   (forward and gradient). The ReadPlan's compiled states are exactly its input, so credit for P, R and O is one
+   product over the plan's states.
+2. **The story-level previous-sentence read (PREV + PQC)** as a general story attention head over earlier sentences:
+   window, value table and contextual addressing, with the window as data, not a rule.
+3. **Segmentation in `ts_prep` / `qlm-cli`'s text path:** split after closing quotes, keep dialogue turns whole, and
+   report dropped pieces.
+
+## Next highest-value experiment
+
+**Fit a cooperative story read over a longer history with the INT block in place.** Refit PREV and PQC on a window of
+the last 2-3 sentences, with INT downstream (the chain rule through INT's bilinear form is closed-form), then refit
+INT and the readout. Today's evidence is that INT fixes sentence form (+0.48 well-formed sentences of 5) and the
+remaining first breaks are characters (stock names) and, given more history, restatement loops. Both are
+cross-sentence decisions that only a *fitted* longer read can learn. Retrain on fixed segmentation next.
