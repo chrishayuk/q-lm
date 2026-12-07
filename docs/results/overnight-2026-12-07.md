@@ -72,6 +72,31 @@ protagonist and most prefixes look alike. Next-word prediction on TinyStories do
 3. For binding: address by the **entity** the prefix is about (the name is decodable at 100% from the query state), not
    by the whole prefix. A probe-first experiment, outside the pre-training critical path until 1 and 2 land.
 
+**Representative stories** (same prompt, seed 701; all arms in `docs/stories/overnight-1207/`):
+
+    prompt     tom and lily were twins who liked to play outside .
+    G3H2xL     they are twins . they are twins . they are twins . they are twins .
+    dv3        they had many toys and books . they were very happy . they had a lot of fun . they were happy and thanked lily .
+    dv3-ro100k they liked to play hide and seek . they had fun and play hide in the park . they played hide and seek .
+               they played together and had fun .
+
+**Reproduce** (q-lm root, released qlm 0.2.2 unless noted; bound each job, e.g. `perl -e 'alarm 3600; exec @ARGV' ...`):
+
+    python3 v6/bnd005.py refit dv3-ro100k --from runs/explore/bnd005-dv3.npz     # the readout refit (budget-stopped)
+    python3 v6/bnd005.py eval runs/explore/bnd005-dv3-ro100k.npz                 # dev bits by class
+    python3 v6/engine_candidate.py                                               # writes the dv3 specs; ro100k: write_spec(...) as in finding 12
+    python3 v6/ctxgain_ts.py --spec docs/tables/explore/candidates/dv3-ro100k-engine.json --out docs/tables/explore/ctxts-dv3-ro100k-engine.json
+    python3 v6/comp001.py --spec docs/tables/explore/candidates/dv3-ro100k-engine.json
+    python3 v6/gen_candidates.py --rows 64:128 --out docs/stories/overnight-1207 --model dv3ro100k=spec:docs/tables/explore/candidates/dv3-ro100k-engine.json
+    python3 v6/blind.py prep docs/stories/overnight-1207/jsonl OUT g3H2xL dv3 dv3ro100k --seed 11; python3 v6/blind.py score OUT C=... D=... --base dv3
+    # binding experiments (need the contextual-keys engine build, qlm branch engine/story-read-context-keys):
+    python3 v6/bnd006.py fit S2 --from runs/explore/bnd005-dv3.npz --groups Qc,C --slice 60000:70000 --synth 2000 --snapshots
+    python3 v6/bnd006.py fit S5 ... --rc 64 --synth 3000 --synth-v2 --snapshots ; python3 v6/synth_check.py SPEC 100 (SYNTH_V2=1 for v2)
+
+Prompt-pool use logged: training-corpus `pretrain/releases/devprompts-v1-use.tsv` rows 64 to 127. Nothing pushed, no
+PR opened, nothing merged. Checkpoints and earlier results untouched (all new state files are new names under
+`runs/explore/`).
+
 ## Pre-registered prediction (written 02:20, before any bAbI run of a binding candidate)
 
 A read that BINDS (selects the remembered word whose sentence is about the entity asked for) should raise bAbI-where
