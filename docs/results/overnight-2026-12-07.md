@@ -4,7 +4,10 @@ Five-hour benchmark-driven pre-training run (about 01:10 to 06:10 GMT), set by t
 (qlm-bench worktree, a separate session) is the independent evaluator and reports aggregates only. Status: EXPLORATORY.
 Development data only: TinyStories dev and synthetic probes written here. No public benchmark item was read by this side.
 
-## Morning summary (joint with BENCH-001; numbers checked by BENCH-001)
+## Morning summary (joint with BENCH-001)
+
+Rows marked BENCH-001 were checked by BENCH-001 against its records; the other rows are this track's own
+measurements (in-domain, blind reading, COMP-001), not verified by BENCH-001.
 
 **Before:** G3H2xL (the night's starting checkpoint). **After:** dv3-ro100k-engine = the BND-005 distance-aware story
 read + INT block (from 06 Dec) with its readout refitted on ~100k sentences tonight. Runs on released qlm 0.2.2 by
@@ -18,10 +21,10 @@ composition (`v6/engine_candidate.py`, spec `docs/tables/explore/candidates/dv3-
 | Blind coherent horizon (sentences; 2 readers × 2 passes) | 0.83 to 0.88 | 1.60 to 1.67 | **1.81** | `v6/blind.py`, 55 fresh prompts |
 | Stories keeping the same characters | 59 to 62% | 70 to 74% | **81%** | blind readers |
 | Story progress (of 8) | 1.30 | 2.08 | **2.39** | blind readers |
-| LAMBADA accuracy (full) | 0.4% | 1.1% | **1.3%** (+0.8 ± 0.1 pp) | BENCH-001, paired |
-| ARC-Easy | 22% | — | +0.3 ± 0.4 pp (no change) | BENCH-001 |
-| bAbI-where 1 / 2 / 3, paired pp (ro100k vs G3H2xL; dv3 vs G3H2xLR) | — | −2.9 / −1.6 / −1.7 | +0.2 / +1.9 / +0.8 (± 1.3 / 1.1 / 0.8); vs dv3 +5.4 / +5.1 / +2.6 | BENCH-001; below the recency control (34.7 vs 52.7) |
-| LAMBADA earlier-sentence gain (nats) | 1.90 | — | 2.04 ± 0.15 (GPT-2 6.35) | BENCH-001 |
+| LAMBADA accuracy (full) | 0.45% | 1.07% | **1.26%** (+0.8 ± 0.1 pp vs G3H2xL) | BENCH-001, paired |
+| ARC-Easy (full split) | 25.8% | 25.6% | 26.1% (+0.3 ± 0.4 pp; no change) | BENCH-001 |
+| bAbI-where forced choice, tasks 1 / 2 / 3 (%) | 34.5 / 27.4 / 19.3 | 29.3 / 24.2 / 17.5 | 34.7 / 29.3 / 20.1 | BENCH-001; recency control 52.7 / 39.9 / 14.0, chance 16.7 |
+| LAMBADA earlier-sentence gain (nats) | 1.90 | 1.95 ± 0.16 | 2.04 ± 0.15, within noise of 1.90 (GPT-2 6.35) | BENCH-001 |
 | In-domain earlier-sentence gain (nats/token) | 0.377 | 0.548 | **0.572** | `v6/ctxgain_ts.py` |
 | Binding / composition (COMP-001, held out) | 0.50 | 0.50 | 0.50 | `v6/comp001.py` |
 | Throughput score / generate (tok/s) | 892 / 886 | 963 / 993 | 1023 / 1004 | BENCH-001, back to back |
@@ -29,15 +32,32 @@ composition (`v6/engine_candidate.py`, spec `docs/tables/explore/candidates/dv3-
 
 **What helped:** scale of the readout fit (30k → 100k sentences) on top of the story read. It improves every
 in-domain measure and the blind reading, adds +0.8 pp LAMBADA, and recovers dv3's bAbI retrieval regression
-(+5.4 pp task 1 vs dv3). PrOntoQA, CLUTRR and ARC-E do not move; GSM8K and SVAMP stay at the floor (tracked only).
+(+5.4 / +5.1 / +2.6 pp on tasks 1 / 2 / 3 vs dv3; vs G3H2xL +0.2 ± 1.3 / +1.9 ± 1.1 / +0.8 ± 0.8, none significant).
+
+bAbI caveats (BENCH-001):
+- The forced-choice format is a BENCH diagnostic built after QLM scored 0% on standard generative bAbI, to remove the
+  answer-format confound. Standard bAbI is still 0% for every QLM checkpoint.
+- Every story model is below the recency control on tasks 1 and 2. On task 3 all are above recency (14.0) and below
+  frequency (24.9).
+- With three tasks and several comparisons, treat single ±1 se differences cautiously.
+- No candidate trained on the bAbI-like binding stories was scored, so tonight's bAbI numbers carry no design exposure.
+  The 02:25 window-change exposure note still applies to future window changes.
+
+PrOntoQA, CLUTRR and ARC-E do not move; GSM8K and SVAMP stay at the floor (tracked only).
 
 **What failed (all recorded below, with negative results kept):**
+- dv3's read on its own regressed retrieval (bAbI task 1 −2.9 pp vs its parent). Readout scale recovered it; the read
+  did not fix it.
 - Learned contextual keys trained on TinyStories (BND-006).
 - Fitted mention links (BND-007; they bind when set by hand but cost TinyStories bits).
 - A binding corpus mixture: it memorises 11 training names (S2: in-distribution 0.73 / 0.68), learns nothing with 100
   diverse names at rank 16 or 64, and never transfers to held-out entities (BND-008).
 - Fixed prefix-similarity addressing: it binds held out (location 0.61, one hop 0.74), but costs +0.13 to +2 bits on
   TinyStories.
+
+**Measurement controls worked.** Two evaluation errors were caught and corrected during the night: a reported 5×
+throughput regression (a load artefact, withdrawn after a back-to-back test) and a dv3 comparison against the wrong
+parent.
 
 **Architectural finding.** Story memory is lexical reuse, not binding. The information needed to bind is present:
 frozen-state probes decode the owner at 100% and the asked-about name at 100%. What fails is addressing. Every
