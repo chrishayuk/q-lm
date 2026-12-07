@@ -145,7 +145,7 @@ def two_step(rng, A, B, o, dev):
 def arith(rng, dev):
     a, b = n(rng, 1, 99), n(rng, 1, 99)
     op = rng.choice(["plus", "minus", "times"])
-    if op == "minus" and b > a:
+    if op == "minus" and b > a and rng.random() < 0.5:  # bare arithmetic may be negative; word problems are not
         a, b = b, a
     v = {"plus": a + b, "minus": a - b, "times": a * b}[op]
     w = rng.choice(["what is {a} {op} {b} ?", "what do you get from {a} {op} {b} ?"] if not dev else ["compute {a} {op} {b} ?"])

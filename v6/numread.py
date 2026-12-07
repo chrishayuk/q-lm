@@ -35,9 +35,9 @@ def is_num(w):
 
 
 def fmt(v):
-    if v < 0 or v > 1e9 or abs(v - round(v)) > 1e-6:
+    if abs(v) > 1e9 or abs(v - round(v)) > 1e-6:
         return None  # integers only (non-integer results are not expressed)
-    return str(int(round(v)))
+    return ("-" if v < -0.5 else "") + str(abs(int(round(v))))  # a negative value is two words: "-" and its magnitude
 
 
 class NumReadBackend:
@@ -62,8 +62,21 @@ class NumReadBackend:
         self.inv = {i: w for w, i in self.inner.base_index.items()}
         self.lam_a, self.lam_b = float(self.spec.get("lam_a", 0.1)), float(self.spec.get("lam_b", 4.0))
         self.min_lam = float(self.spec.get("min_lam", 0.05))
+        pn = float(self.spec.get("post_n", 0))  # answer lines seen ending right after the answer (corpus counts)
+        self.post_mu = (pn + self.lam_a) / (pn + self.lam_a + self.lam_b) if pn else 0.0
         self.beam, self.depth = int(self.spec.get("beam", 20)), int(self.spec.get("depth", 2))
         self.fixed_lam = self.spec.get("fixed_lam")  # oracle diagnostics only
+        self.bool = None
+        if self.spec.get("bool_stats"):  # ARCH-044: the Boolean read (v6/boolread.py)
+            cwd = os.getcwd(); os.chdir(ROOT)
+            try:
+                self.bool = pickle.load(open(self.spec["bool_stats"], "rb"))
+            finally:
+                os.chdir(cwd)
+            nc, hc = collections.Counter(), collections.Counter()
+            for k, v in self.bool["n"].items():
+                nc[k[:2]] += v; hc[k[:2]] += self.bool["hit"].get(k, 0)
+            self.bool["nc"], self.bool["hc"] = nc, hc
         self.checkpoint_id = f"numread({os.path.basename(self.spec['model'])})+{self.inner.checkpoint_id}"
         self.path = spec_path
 
@@ -78,6 +91,13 @@ class NumReadBackend:
 
     def session(self, max_tokens):
         return _NS(self, self.inner.session(max_tokens))
+
+    def lam_bool(self, key):
+        b = self.bool
+        nc, hc = b["nc"].get(key[:2], 0), b["hc"].get(key[:2], 0)
+        lc = (hc + self.lam_a) / (nc + self.lam_a + self.lam_b)
+        n, h = b["n"].get(key, 0), b["hit"].get(key, 0)
+        return (h + 2.0 * lc) / (n + 2.0)
 
     def lam(self, key):
         if self.fixed_lam is not None:
@@ -113,6 +133,9 @@ class _NS:
         self.words = []  # words read (spelled words assembled), "\n" for END
         self.spell = None  # characters of the word being spelled
         self.num = None  # inside a spelled word: [weight of the numeric component, {spelling: prob}]
+        self.support = (set(), set())  # (token ids, value strings) the reads offered at the current word start
+        self.answered = False  # the last word was a read's answer: the answer line is likely to end
+        self.cont = None  # after a sign word the read offered: (posterior weight, {magnitude: prob})
         self._cache = None
 
     def key(self):
@@ -136,20 +159,52 @@ class _NS:
         self._cache = (len(self.words), out)
         return out
 
+    def _read(self):
+        """(weight, {value string: prob}) of the operation read at this word start."""
+        if self.cont is not None:
+            return self.cont
+        lam = self.be.lam(self.key())
+        return (lam, self.pnum()) if lam >= self.be.min_lam else (lam, {})
+
     def next_log_probs(self):
         be = self.be
         lp = np.asarray(self.inner.next_log_probs(), dtype=np.float64)
         if self.spell is None:
-            lam = be.lam(self.key())
-            if lam < be.min_lam:
-                return lp
-            pn = self.pnum()
-            if not pn:
+            self.support = (set(), set())
+        if self.spell is None and self.answered and be.post_mu > 0:  # the answer line ends after a read's answer
+            q = np.zeros(len(lp)); q[be.END] = 1.0
+            with np.errstate(divide="ignore"):
+                lp = np.log((1 - be.post_mu) * np.exp(lp) + be.post_mu * q)
+        if self.spell is None and be.bool is not None:
+            k = self.key()
+            lb = be.lam_bool((k[0], k[1], k[2][:1] if k[2] else None))
+            if lb >= be.min_lam:
+                import boolread as BR
+                st = BR.status(self.inner.inner, BR.question_ids(self.words, be.inner.base_index))
+                tab = be.bool["tab"].get(st) if st is not None else None  # no entity with state: no operands
+            if lb >= be.min_lam and tab:
+                import boolread as BR  # noqa: F811
+                ans = sorted({a for c in be.bool["tab"].values() for a in c})
+                cnt = np.array([tab.get(a, 0) + 0.5 for a in ans]); cnt /= cnt.sum()
+                q = np.zeros(len(lp))
+                for a, p in zip(ans, cnt):
+                    if a in be.inner.base_index:
+                        q[be.inner.base_index[a]] += p
+                        self.support[0].add(be.inner.base_index[a])
+                with np.errstate(divide="ignore"):
+                    lp = np.log((1 - lb) * np.exp(lp) + lb * q)
+        if self.spell is None:
+            lam, pn = self._read()
+            if lam < be.min_lam or not pn:
                 return lp
             q = np.zeros(len(lp))
             for s, p in pn.items():
-                i = be.inner.base_index.get(s)
+                i = be.inner.base_index.get("-" if s.startswith("-") else s)
                 q[i if i is not None else be.SPELL] += p
+                if i is not None:
+                    self.support[0].add(i)
+                else:
+                    self.support[1].add(s)
             with np.errstate(divide="ignore"):
                 return np.log((1 - lam) * np.exp(lp) + lam * q)
         if self.num is None:
@@ -173,10 +228,10 @@ class _NS:
     def push_unscored(self, tok):
         be, t = self.be, int(tok)
         if self.spell is None and t == be.SPELL:
-            lam = be.lam(self.key())
-            if lam >= be.min_lam:
-                pn = self.pnum()
-                spelled = {s: p for s, p in pn.items() if be.inner.base_index.get(s) is None}
+            lam, pn = self._read()
+            self.cont = None
+            if lam >= be.min_lam and pn:
+                spelled = {s: p for s, p in pn.items() if not s.startswith("-") and be.inner.base_index.get(s) is None}
                 m = sum(spelled.values())
                 if m > 0:
                     p_ov = float(np.exp(np.asarray(self.inner.next_log_probs())[be.SPELL]))
@@ -200,10 +255,23 @@ class _NS:
                 mix = (1 - w) * p_ov + w * pn
                 self.num = [w * pn / mix, Q] if mix > 0 and pn > 0 else None
             if t == be.EOW:
+                self.answered = "".join(self.spell) in self.support[1]
                 self.words.append("".join(self.spell)); self.spell = None; self.num = None
             else:
                 self.spell.append(numop_char(t, be))
         else:
+            minus = be.inner.base_index.get("-")
+            cont = None
+            if t == minus and t in self.support[0]:  # the read's sign word: its magnitude follows
+                lam, pn = self._read()
+                neg = {v[1:]: p for v, p in pn.items() if v.startswith("-")}
+                m = sum(neg.values())
+                p_ov = float(np.exp(np.asarray(self.inner.next_log_probs())[t]))
+                mix = (1 - lam) * p_ov + lam * m
+                if m > 0 and mix > 0:
+                    cont = (lam * m / mix, {v: p / m for v, p in neg.items()})
+            self.cont = cont
+            self.answered = t in self.support[0] and t != minus
             self.words.append("\n" if t == be.END else self.be.inv.get(t, "<unk>"))
         self.inner.push_unscored(t)
 

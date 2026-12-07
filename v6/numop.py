@@ -132,9 +132,10 @@ def _ctx_feats(tag, words):
     return out
 
 
-def vfeats(v, level, n_unused):
-    """Word-free plausibility of a (partial) result: integer, sign, and how many stated quantities stay unused."""
-    return [_h("int", level, abs(v - round(v)) < 1e-9), _h("neg", level, v < 0), _h("unused", level, min(n_unused, 4))]
+def vfeats(v, level, n_unused, story=True):
+    """Word-free plausibility of a (partial) result: integer, sign (with or without a story context), and how many
+    stated quantities stay unused."""
+    return [_h("int", level, abs(v - round(v)) < 1e-9), _h("neg", level, v < 0, story), _h("unused", level, min(n_unused, 4))]
 
 
 def apply(op, a, b):
@@ -196,7 +197,7 @@ class Doc:
         out = []
         for r in R:
             f = [_h("d0"), _h("d0inq", r["s"] == self.qi), _h("d0ent", self.subj[r["s"]] == self.qent), _h("d0unit", r["unit"] == self.qu and self.qu != ""),
-                 _h("d0word", r["word"])] + _ctx_feats("d0q", self.qwords) + vfeats(r["v"], 0, len(R) - 1)
+                 _h("d0word", r["word"])] + _ctx_feats("d0q", self.qwords) + vfeats(r["v"], 0, len(R) - 1, len(self.sents) > 1)
             out.append((r["v"], f, []))
         d1 = []
         for i, k in itertools.permutations(range(len(R)), 2):
@@ -208,7 +209,7 @@ class Doc:
                 f = ([_h("d1"), _h("ord", op, i < k), _h("same", op, a["s"] == b["s"]),
                       _h("sament", op, self.subj[a["s"]] == self.subj[b["s"]])] + self.op_feats(op, "a", a["s"])
                      + self.op_feats(op, "b", b["s"]) + self.rec_feats(op, "a", a) + self.rec_feats(op, "b", b)
-                     + vfeats(v, 1, len(R) - 2))
+                     + vfeats(v, 1, len(R) - 2, len(self.sents) > 1))
                 dk = [(BLOCK[op, "a"], a["s"]), (BLOCK[op, "b"], b["s"]), (BLOCK[op, "q"], "q")]
                 d1.append((v, f, dk, {i, k}, max(a["s"], b["s"])))
         out += [(v, f, dk) for v, f, dk, _, _ in d1]
@@ -238,7 +239,7 @@ class Doc:
                         role = "b" if first else "a"
                         f = (f1 + [_h("d%d" % level), _h("ord2", op, first, k > max(used))] + self.op_feats(op, role, c["s"])
                              + self.rec_feats(op, role, c) + [_h("chain", op, s1 <= c["s"])]
-                             + vfeats(v, level, len(R) - len(used) - 1))
+                             + vfeats(v, level, len(R) - len(used) - 1, len(self.sents) > 1))
                         out.append((v, f, dk1 + [(BLOCK[op, role], c["s"])], used | {k}, max(s1, c["s"])))
         return out
 
