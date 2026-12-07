@@ -1,0 +1,14 @@
+{
+ "refT1": {
+  "stories": 63,
+  "tokens": 4311,
+  "distinct2": 0.4979118329466357,
+  "repeated_sentence_share": 0.009070294784580546
+ },
+ "s5kT1": {
+  "stories": 63,
+  "tokens": 4301,
+  "distinct2": 0.5162790697674419,
+  "repeated_sentence_share": 0.0045351473922902175
+ }
+}

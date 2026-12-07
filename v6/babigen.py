@@ -9,7 +9,7 @@ import lamdev as LD
 args = [a for a in sys.argv[1:] if "=" in a and not a.startswith("--")]
 n = int(dict(a.split("=") for a in sys.argv[1:] if a.startswith("--n=")).get("--n", 100))
 src = os.path.expanduser("~/chris-source/qlm-bench-artifacts/babi-where-valid.jsonl")
-rows = [json.loads(l) for l in open(src)]
+rows = [json.loads(l) for l in open(src)] if __name__ == "__main__" else []
 by = {t: [r for r in rows if r["task"] == t][:n] for t in (1, 2, 3)}
 UNTIL = ["\n", "Passage:"]
 
@@ -35,6 +35,8 @@ def generate(be, ctx_text, max_gen=16):
     return text
 
 
+if __name__ != "__main__":
+    args = []
 for arm in args:
     name, spec = arm.split("=", 1); be = LD.load(spec); res = {}; ex = []
     for t, rs in by.items():

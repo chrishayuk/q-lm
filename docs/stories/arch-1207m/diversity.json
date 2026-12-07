@@ -1,0 +1,14 @@
+{
+ "sfg": {
+  "stories": 63,
+  "tokens": 4240,
+  "distinct2": 0.2913422977117245,
+  "repeated_sentence_share": 0.07936507936507942
+ },
+ "sfrg": {
+  "stories": 63,
+  "tokens": 4291,
+  "distinct2": 0.3445221445221445,
+  "repeated_sentence_share": 0.08390022675736963
+ }
+}

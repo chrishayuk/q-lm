@@ -1,0 +1,20 @@
+{
+ "base": {
+  "stories": 38,
+  "tokens": 2628,
+  "distinct2": 0.37152645603349826,
+  "repeated_sentence_share": 0.06015037593984962
+ },
+ "ref": {
+  "stories": 38,
+  "tokens": 2545,
+  "distinct2": 0.3805031446540881,
+  "repeated_sentence_share": 0.03383458646616544
+ },
+ "mix4": {
+  "stories": 38,
+  "tokens": 3098,
+  "distinct2": 0.27058443655150144,
+  "repeated_sentence_share": 0.0684410646387833
+ }
+}

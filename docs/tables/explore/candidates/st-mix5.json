@@ -1,0 +1,17 @@
+{
+ "ctx_state": true,
+ "base_spec": "docs/tables/explore/candidates/kn5qa-ent.json",
+ "gamma": 0.0,
+ "rho": 0.5,
+ "k": 64,
+ "det_thr": 0.3,
+ "carry": true,
+ "ent_by_class": 0.5,
+ "recency": 0.5,
+ "topic": true,
+ "stats": "runs/explore/arch035-stats.pkl",
+ "lam_a": 0.1,
+ "lam_b": 4.0,
+ "post_k": 50.0,
+ "consume": true
+}

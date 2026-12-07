@@ -125,7 +125,8 @@ class StateBackend:
         self.gamma, self.rho = float(self.spec["gamma"]), float(self.spec["rho"])
         self.carry = bool(self.spec.get("carry", False))
         self.recency = float(self.spec.get("recency", 0.0))  # 0: no decay (ARCH-032); else weight recency ** age
-        self.topic = bool(self.spec.get("topic", False))  # in-context entities: a sentence's leading content word
+        self.topic = bool(self.spec.get("topic", False))
+        self.consume = bool(self.spec.get("consume", False))  # in-context entities: a sentence's leading content word
         self.stats = None
         if "stats" in self.spec:
             import pickle
@@ -134,8 +135,9 @@ class StateBackend:
             self.lam_a, self.lam_b = float(self.spec.get("lam_a", 0.5)), float(self.spec.get("lam_b", 2.0))
             self.n_cls = int(self.spec["k"])
             self.post_k = float(self.spec.get("post_k", 0.0))
+            self.beta = float(self.spec.get("beta", 0.0))
         self.checkpoint_id = (f"state(ebc={self.spec.get('ent_by_class')},k={self.spec['k']},det={self.spec['det_thr']},gamma={self.gamma:g},"
-                              f"rho={self.rho:g},carry={int(self.carry)},rec={self.recency:g},topic={int(self.topic)},stats={self.spec.get('stats')},post_k={self.spec.get('post_k')})+{self.inner.checkpoint_id}")
+                              f"rho={self.rho:g},carry={int(self.carry)},rec={self.recency:g},topic={int(self.topic)},consume={int(self.consume)},stats={self.spec.get('stats')},post_k={self.spec.get('post_k')},beta={self.spec.get('beta', 0)})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -151,6 +153,7 @@ class _StS:
         self.prev_q = None  # first token of the previous sentence, when it was a question
         self.hist = []
         self.read_key = None  # the context key at which the last pushed token was a state value (ARCH-035)
+        self.used = set()  # ARCH-036: values read and emitted in the current sentence (consumed until it ends)
         self._pend = None
 
     def _subject(self, toks):
@@ -186,6 +189,7 @@ class _StS:
     def _commit(self):
         be, toks = self.be, self.cur
         self.cur = []
+        self.used = set()
         self.prev_focus = self._focus(toks) if be.carry else []
         self.prev_q = None
         if toks and be.qmark is not None and be.qmark in toks:  # the question word: first token after a "label :"
@@ -228,6 +232,9 @@ class _StS:
                             wt[v2] = max(wt.get(v2, 0.0), be.rho * a * (rec ** (t2 - tw2) if rec else 1.0))
         for e in q:
             wt.pop(e, None)
+        if be.consume:
+            for v in self.used:
+                wt.pop(v, None)
         return wt or None
 
     def key(self):
@@ -245,6 +252,8 @@ class _StS:
         keep = ids < len(lp); ids, w = ids[keep], w[keep]
         pc = np.array([(cc.get(int(be.cls[i]), 0) + 1.0 / be.n_cls) / (tot + 1.0) for i in ids])
         ps = w * pc
+        if be.beta and len(ps):  # ARCH-037: values weighted by the model's own fit to the context
+            z = be.beta * lp[ids]; ps = ps * np.exp(z - z.max())
         if not len(ps) or ps.sum() <= 0:
             return lp
         ps = ps / ps.sum()
@@ -293,6 +302,8 @@ class _StS:
                 k, wt = self._pend if self._pend is not None else (self.key(), self._weights())
                 self.read_key = k if wt and t in wt else None
                 self._pend = None
+                if self.read_key is not None:
+                    self.used.add(t)
         self.hist.append(t)
         if t == self.be.END:
             self._commit()

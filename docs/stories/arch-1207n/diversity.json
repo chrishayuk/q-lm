@@ -1,0 +1,14 @@
+{
+ "rqa": {
+  "stories": 63,
+  "tokens": 4152,
+  "distinct2": 0.31197301854974707,
+  "repeated_sentence_share": 0.10204081632653061
+ },
+ "ref2": {
+  "stories": 63,
+  "tokens": 4155,
+  "distinct2": 0.29537794896485314,
+  "repeated_sentence_share": 0.08163265306122447
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "ref": {
+  "stories": 63,
+  "tokens": 4155,
+  "distinct2": 0.29537794896485314,
+  "repeated_sentence_share": 0.08163265306122447
+ },
+ "m4g": {
+  "stories": 63,
+  "tokens": 4345,
+  "distinct2": 0.30271639042357273,
+  "repeated_sentence_share": 0.08843537414965985
+ },
+ "m5g": {
+  "stories": 63,
+  "tokens": 4274,
+  "distinct2": 0.282939386847648,
+  "repeated_sentence_share": 0.09297052154195007
+ },
+ "m5": {
+  "stories": 63,
+  "tokens": 4426,
+  "distinct2": 0.2775141242937853,
+  "repeated_sentence_share": 0.09977324263038545
+ }
+}

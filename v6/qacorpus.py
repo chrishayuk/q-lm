@@ -89,8 +89,9 @@ FULL = False  # --full: whole story prefixes (for the state-read statistics, whi
 def main(out_path, n_docs, seed=0):
     rng = random.Random(seed)
     nm = names() - HELD
-    lines = open(os.path.join(ROOT, "data/ts/train.txt")).read().splitlines()
-    sid = [int(x) for x in open(os.path.join(ROOT, "data/ts/train.txt.story"))]
+    src = os.environ.get("QA_SRC", os.path.join(ROOT, "data/ts/train.txt"))  # confirmation: held-out stories
+    lines = open(src).read().splitlines()
+    sid = [int(x) for x in open(src + ".story")]
     st = collections.OrderedDict()
     for s, line in zip(sid, lines):
         st.setdefault(s, []).append(line.split())
