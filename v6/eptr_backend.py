@@ -1,0 +1,120 @@
+"""EXPLORATORY (2026-12-07, QLM-ARCH-003 candidate): an engine candidate plus an ENTITY-ADDRESSED COPY channel, as a
+BENCH-001 research backend (loader `v6/eptr_backend.py:EptrBackend`, checkpoint = an eptr spec JSON):
+
+    {"base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine.json", "gamma": 2.0, "hops": 2,
+     "salience_state": "runs/explore/bnd005-dv3-ro100k.npz"}
+
+log p'(w) = log p_engine(w) + gamma s(w) - log Z (log-linear). s(w) is the largest weight of an earlier sentence that
+contains w (weights scaled so the best sentence has 1). A sentence's weight is a softmax over sentences of the identity
+overlap of rarity-weighted words with the current sentence's prefix. With `hops` successive reads, what read k finds is
+added to read k+1's query. The only free parameters are gamma and hops, chosen on TinyStories dev bits. Salience is the
+rarity given by the engine readout's bias, and word identity is equality. The engine model, including its own story
+cache, is unchanged.
+"""
+import json
+import os
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+class EptrBackend:
+    lossy_text = True
+
+    def __init__(self, spec_path):
+        import sys
+        sys.path.insert(0, HERE)
+        from engine_candidate import CandidateBackend
+        cwd = os.getcwd()
+        os.chdir(ROOT)
+        try:
+            self.spec = json.load(open(spec_path if os.path.isabs(spec_path) else os.path.join(cwd, spec_path)))
+            self.inner = CandidateBackend(self.spec["base_spec"])
+            W = np.load(self.spec["salience_state"])["W"]
+        finally:
+            os.chdir(cwd)
+        self.gamma, self.hops = float(self.spec["gamma"]), int(self.spec["hops"])
+        self.rho = float(self.spec.get("rho", 0.5))
+        b = W[-1][: self.inner.END]
+        self.sal = np.r_[b.max() - b, 0.0]
+        for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
+            setattr(self, k, getattr(self.inner, k))
+        self.dot = self.inner.model.index["."]
+        self.checkpoint_id = f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g})+{self.inner.checkpoint_id}"
+        self.path = spec_path
+
+    def session(self, max_tokens):
+        return _Session(self, self.inner.session(max_tokens))
+
+
+class _Session:
+    def __init__(self, be, inner):
+        self.be, self.inner, self.sents, self.cur = be, inner, [], []
+
+    def _copy(self):
+        """s(w): the largest weight of an earlier sentence containing w. Read k (k = 0..hops-1) has weight rho**k; read
+        k+1 looks only for words new in what read k found, in sentences not yet read; weights are softmax
+        probabilities over sentences (sum 1 per read)."""
+        be = self.be
+        if not self.sents:
+            return None
+        sents = [set(s) for s in self.sents]
+        q = {w: be.sal[w] for w in self.cur if w != be.unk and w < be.END}
+        seen, read = set(q), np.zeros(len(sents), dtype=bool)
+        tot = np.zeros(len(sents))
+        for hop in range(be.hops):
+            m = np.array([sum(q.get(w, 0.0) for w in s) if not read[i] else -np.inf for i, s in enumerate(sents)])
+            ok = np.isfinite(m) & (m > 0)
+            if not ok.any():
+                break
+            wt = np.zeros(len(sents))
+            wt[ok] = np.exp(m[ok] - m[ok].max())
+            wt /= wt.sum()
+            tot += (be.rho ** hop) * wt
+            nq = {}
+            for i, s in enumerate(sents):
+                if wt[i] > 0:
+                    for w in s - seen:
+                        nq[w] = nq.get(w, 0.0) + wt[i] * be.sal[w]
+            read |= wt > 0.5
+            seen |= set(nq)
+            q = nq
+        if not tot.any():
+            return None
+        sc = np.zeros(be.n_vocab)
+        for i, s in enumerate(self.sents):
+            if tot[i] > 0:
+                a = np.array(s)
+                sc[a] = np.maximum(sc[a], tot[i])
+        return sc
+
+    def next_log_probs(self):
+        lp = np.asarray(self.inner.next_log_probs())
+        sc = self._copy()
+        if sc is None:
+            return lp
+        z = lp + self.be.gamma * sc[: len(lp)]
+        m = z.max()
+        return z - (m + np.log(np.exp(z - m).sum()))
+
+    def _advance(self, tok):
+        tok = int(tok)
+        if tok == self.be.END:
+            s = [w for w in self.cur if w != self.be.dot and w != self.be.unk]
+            if s:
+                self.sents.append(s)
+            self.cur = []
+        else:
+            self.cur.append(tok)
+
+    def push(self, tok):
+        lp = float(self.next_log_probs()[int(tok)])
+        self.inner.push_unscored(int(tok))
+        self._advance(tok)
+        return lp
+
+    def push_unscored(self, tok):
+        self.inner.push_unscored(int(tok))
+        self._advance(tok)

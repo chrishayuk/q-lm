@@ -52,34 +52,39 @@ def out_lp(x, r):
     return z - np.log(np.exp(z).sum())
 
 
-conds = ["base"] + [f"ent x{g:g}" for g in GAINS] + [f"ent2 x{g:g}" for g in GAINS]
-bits = {c: [] for c in conds}
-ctxpos = {c: [] for c in conds}  # tokens with at least one earlier sentence
-for story in picked:
-    ctx = []
-    for _, line in story:
-        ws = line.split()
-        if any(w not in index for w in ws):
-            ctx.append(line) if False else None
-            continue
-        ids = A1.ids(line)
-        targets = ids + [G3.V]
-        for t in range(len(targets)):
-            x, r, e1, e2 = parts(ctx, ids[:t])
-            y = targets[t]
-            res = {"base": out_lp(x, r)[y]}
-            for g in GAINS:
-                res[f"ent x{g:g}"] = out_lp(x, r + g * e1)[y]
-                res[f"ent2 x{g:g}"] = out_lp(x, r + g * e2)[y]
-            for c in conds:
-                b = -res[c] / np.log(2)
-                bits[c].append(b)
-                if ctx:
-                    ctxpos[c].append(b)
-        ctx.append(line)
-base, bctx = np.array(bits["base"]), np.array(ctxpos["base"])
-print(f"stories {len(picked)}, tokens {len(base)} ({len(bctx)} with earlier sentences); base {base.mean():.4f} bits/token")
-for c in conds[1:]:
-    d, dc = np.array(bits[c]) - base, np.array(ctxpos[c]) - bctx
-    print(f"{c:9s} all {d.mean():+.4f} ± {d.std(ddof=1) / np.sqrt(len(d)):.4f}   with context {dc.mean():+.4f} ± "
-          f"{dc.std(ddof=1) / np.sqrt(len(dc)):.4f} bits/token")
+def main():
+    conds = ["base"] + [f"ent x{g:g}" for g in GAINS] + [f"ent2 x{g:g}" for g in GAINS]
+    bits = {c: [] for c in conds}
+    ctxpos = {c: [] for c in conds}  # tokens with at least one earlier sentence
+    for story in picked:
+        ctx = []
+        for _, line in story:
+            ws = line.split()
+            if any(w not in index for w in ws):
+                ctx.append(line) if False else None
+                continue
+            ids = A1.ids(line)
+            targets = ids + [G3.V]
+            for t in range(len(targets)):
+                x, r, e1, e2 = parts(ctx, ids[:t])
+                y = targets[t]
+                res = {"base": out_lp(x, r)[y]}
+                for g in GAINS:
+                    res[f"ent x{g:g}"] = out_lp(x, r + g * e1)[y]
+                    res[f"ent2 x{g:g}"] = out_lp(x, r + g * e2)[y]
+                for c in conds:
+                    b = -res[c] / np.log(2)
+                    bits[c].append(b)
+                    if ctx:
+                        ctxpos[c].append(b)
+            ctx.append(line)
+    base, bctx = np.array(bits["base"]), np.array(ctxpos["base"])
+    print(f"stories {len(picked)}, tokens {len(base)} ({len(bctx)} with earlier sentences); base {base.mean():.4f} bits/token")
+    for c in conds[1:]:
+        d, dc = np.array(bits[c]) - base, np.array(ctxpos[c]) - bctx
+        print(f"{c:9s} all {d.mean():+.4f} ± {d.std(ddof=1) / np.sqrt(len(d)):.4f}   with context {dc.mean():+.4f} ± "
+              f"{dc.std(ddof=1) / np.sqrt(len(dc)):.4f} bits/token")
+
+
+if __name__ == "__main__":
+    main()
