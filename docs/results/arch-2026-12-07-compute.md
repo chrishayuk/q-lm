@@ -108,19 +108,33 @@ So **two-step selection is the GSM8K bottleneck.**
 
 **Transfer varies with the corpus sample** (about ±3 points on SVAMP-train). nr3-em's selector was a favourable draw.
 
-## 4. Frozen candidates and before/after (scored once, test splits)
+## 4. Frozen candidates and before/after (each scored once, test splits)
 
-| benchmark | ov-st-mix4em | **nr3-em** (operation read) | **nr6-em** (+ Boolean read, signed values) |
-|---|---|---|---|
-| GSM8K (1,319, flexible extract) | 0 | **1.36%** (18 items) | see §4a |
-| SVAMP (300) | 0 | **18.7%** | see §4a |
-| Exact arithmetic (mean of 10) | 0 | **70.4%** | see §4a |
-| standard bAbI (500) | 18.0 | 18.0 | **34.0** |
-| LAMBADA full | 4.5 | 4.5 (identical) | see §4a |
-| bAbI-where 1/2/3 full | 79.7 / 69.9 / 39.7 | identical | see §4a |
-| ARC-Easy full | 26.8 | 26.7 (−0.1 ± 0.1) | see §4a |
-| TinyStories smoke ppl | 19.6 | 19.6 | see §4a |
-| throughput (tokens/s) | 729 | 681 | see §4a |
+| benchmark | ov-st-mix4em | nr3-em (operation read) | nr6-em (+ Boolean read, signed values) | **nr7-em** (nr6 + frame fix) |
+|---|---|---|---|---|
+| GSM8K (1,319, flexible extract) | 0 | **1.36%** (18) | 1.14% (15) | 1.29% (17) |
+| SVAMP (300) | 0 | **18.7%** | 16.0% | 17.3% |
+| Exact arithmetic (mean of 10) | 0 | 70.4% | 70.4% | **90.2%** |
+| standard bAbI (500) | 18.0 | 18.0 | **34.0** | inherited from nr6 (the frame fix touches only numeric reads) |
+| LAMBADA full | 4.5 | 4.5 | 4.5 | as nr6 (identical language model positions) |
+| bAbI-where 1/2/3 full | 79.7 / 69.9 / 39.7 | identical | identical | as nr6 |
+| ARC-Easy full | 26.8 | 26.7 | 26.7 | as nr6 |
+| TinyStories smoke ppl | 19.6 | 19.6 | 19.7 | as nr6 |
+| CLUTRR / PrOntoQA smoke | 5.6 / 54 | same | same | as nr6 |
+| throughput (tokens/s) | 729 | 681 | 684 | as nr6 |
+
+**Isolation.** nr7-em's fix (the question frame ends at "?", as in training) was found while diagnosing nr6-em's
+subtraction TEST result. nr7-em is therefore not blind to it. This is disclosed in qlm-bench ISOLATION.md. The fix
+was checked on dev only.
+
+**The candidates are not tied on GSM8K and SVAMP.** The differences between them are within sampling error:
+- GSM8K 15–18 items of 1,319, se about 0.3 points;
+- SVAMP se about 2.2 points.
+
+**Recommended:** nr7-em.
+- Arithmetic 90.2: every addition, subtraction and multiplication subtask 100%. 1dc (parenthesised three
+  operations, symbols instead of words) is 2%.
+- bAbI 34.0, GSM8K 1.3, SVAMP 17.3, with language modelling, retrieval and binding preserved.
 
 Arithmetic for nr3-em by subtask:
 - addition 2–5 digits: 100%;
@@ -128,7 +142,7 @@ Arithmetic for nr3-em by subtask:
 - subtraction: about 50%, because negative results were not expressible in nr3-em (fixed in nr6-em);
 - 1dc (parenthesised three operations): 1.5%.
 
-**GSM8K decomposition (nr3-em, per item):**
+**GSM8K decomposition (nr3-em, per item; nr7-em: number generated 90.1%, first number grounded 64.1%, correct 1.29%):**
 
 | measure | rate |
 |---|---|
