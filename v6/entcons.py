@@ -25,6 +25,26 @@ def name_mask(be):
     return m
 
 
+def speaker_mask(be, thr=0.01, min_count=50):
+    """ARCH-027: character nouns from corpus statistics: words (not names, not pronouns) directly followed by "said"
+    in at least thr of their occurrences ("the girl said", "mom said"). No list of words."""
+    M = be.model if hasattr(be, "model") else be.inner.model
+    c = collections.Counter(); n = collections.Counter()
+    for l in open(os.path.join(os.path.dirname(HERE), "data/ts/train.txt")):
+        w = l.lower().split()
+        c.update(w)
+        n.update(w[i] for i in range(len(w) - 1) if w[i + 1] == "said")
+    m = np.zeros(be.END + 1, bool)
+    pron = {"he", "she", "they", "it", "i", "we", "you", "him", "her", "his", "them"}
+    for w, k in c.items():
+        i = M.index.get(w)
+        if i is not None and w.isalpha() and w not in pron and k >= min_count and n[w] / k >= thr:
+            m[i] = True
+    from onlinecopy import frequent_ids
+    m[frequent_ids(be, 150)] = False  # function words ("and said") are not characters
+    return m
+
+
 class EntBackend:
     lossy_text = True
 
@@ -40,6 +60,9 @@ class EntBackend:
             setattr(self, k, getattr(self.inner, k))
         self.model = self.inner.model if hasattr(self.inner, "model") else self.inner.inner.model
         self.names = name_mask(self); self.gn, self.go = float(self.spec["g_new"]), float(self.spec["g_old"])
+        self.gc = float(self.spec.get("g_char", 0.0))  # ARCH-027: a character noun not yet in the document
+        if self.gc:
+            self.chars = speaker_mask(self) & ~self.names
         self.checkpoint_id = f"entcons(new={self.gn:.3g},old={self.go:.3g})+{self.inner.checkpoint_id}"
         self.path = spec_path
 
@@ -57,6 +80,8 @@ class _ES:
             return lp
         nm = self.be.names[: len(lp)]; sn = self.seen[: len(lp)]
         out = lp + self.be.gn * (nm & ~sn) + self.be.go * (nm & sn)
+        if self.be.gc:
+            out = out + self.be.gc * (self.be.chars[: len(lp)] & ~sn)
         m = out.max(); return out - (m + np.log(np.exp(out - m).sum()))
 
     def push(self, tok):
