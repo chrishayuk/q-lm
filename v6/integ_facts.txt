@@ -1,0 +1,321 @@
+# INTEG-001 authored general facts (units, money, counts of parts); written from general knowledge, not from benchmark items
+there are 60 minutes in a hour .
+a hour has 60 minutes .
+one hour is the same as 60 minutes .
+every hour is made of 60 minutes .
+there are 60 seconds in a minute .
+a minute has 60 seconds .
+one minute is the same as 60 seconds .
+every minute is made of 60 seconds .
+there are 24 hours in a day .
+a day has 24 hours .
+one day is the same as 24 hours .
+every day is made of 24 hours .
+there are 7 days in a week .
+a week has 7 days .
+one week is the same as 7 days .
+every week is made of 7 days .
+there are 12 months in a year .
+a year has 12 months .
+one year is the same as 12 months .
+every year is made of 12 months .
+there are 52 weeks in a year .
+a year has 52 weeks .
+one year is the same as 52 weeks .
+every year is made of 52 weeks .
+there are 365 days in a year .
+a year has 365 days .
+one year is the same as 365 days .
+every year is made of 365 days .
+there are 10 years in a decade .
+a decade has 10 years .
+one decade is the same as 10 years .
+every decade is made of 10 years .
+there are 100 years in a century .
+a century has 100 years .
+one century is the same as 100 years .
+every century is made of 100 years .
+there are 14 days in a fortnight .
+a fortnight has 14 days .
+one fortnight is the same as 14 days .
+every fortnight is made of 14 days .
+there are 30 days in a month .
+a month has 30 days .
+one month is the same as 30 days .
+every month is made of 30 days .
+there are 12 inches in a foot .
+a foot has 12 inches .
+one foot is the same as 12 inches .
+every foot is made of 12 inches .
+there are 3 feet in a yard .
+a yard has 3 feet .
+one yard is the same as 3 feet .
+every yard is made of 3 feet .
+there are 100 centimeters in a meter .
+a meter has 100 centimeters .
+one meter is the same as 100 centimeters .
+every meter is made of 100 centimeters .
+there are 1000 meters in a kilometer .
+a kilometer has 1000 meters .
+one kilometer is the same as 1000 meters .
+every kilometer is made of 1000 meters .
+there are 10 millimeters in a centimeter .
+a centimeter has 10 millimeters .
+one centimeter is the same as 10 millimeters .
+every centimeter is made of 10 millimeters .
+there are 5280 feet in a mile .
+a mile has 5280 feet .
+one mile is the same as 5280 feet .
+every mile is made of 5280 feet .
+there are 1000 grams in a kilogram .
+a kilogram has 1000 grams .
+one kilogram is the same as 1000 grams .
+every kilogram is made of 1000 grams .
+there are 16 ounces in a pound .
+a pound has 16 ounces .
+one pound is the same as 16 ounces .
+every pound is made of 16 ounces .
+there are 2000 pounds in a ton .
+a ton has 2000 pounds .
+one ton is the same as 2000 pounds .
+every ton is made of 2000 pounds .
+there are 1000 milliliters in a liter .
+a liter has 1000 milliliters .
+one liter is the same as 1000 milliliters .
+every liter is made of 1000 milliliters .
+there are 4 quarts in a gallon .
+a gallon has 4 quarts .
+one gallon is the same as 4 quarts .
+every gallon is made of 4 quarts .
+there are 2 pints in a quart .
+a quart has 2 pints .
+one quart is the same as 2 pints .
+every quart is made of 2 pints .
+there are 8 pints in a gallon .
+a gallon has 8 pints .
+one gallon is the same as 8 pints .
+every gallon is made of 8 pints .
+there are 16 cups in a gallon .
+a gallon has 16 cups .
+one gallon is the same as 16 cups .
+every gallon is made of 16 cups .
+there are 2 cups in a pint .
+a pint has 2 cups .
+one pint is the same as 2 cups .
+every pint is made of 2 cups .
+there are 100 cents in a dollar .
+a dollar has 100 cents .
+one dollar is the same as 100 cents .
+every dollar is made of 100 cents .
+there are 25 cents in a quarter .
+a quarter has 25 cents .
+one quarter is the same as 25 cents .
+every quarter is made of 25 cents .
+there are 10 cents in a dime .
+a dime has 10 cents .
+one dime is the same as 10 cents .
+every dime is made of 10 cents .
+there are 5 cents in a nickel .
+a nickel has 5 cents .
+one nickel is the same as 5 cents .
+every nickel is made of 5 cents .
+there are 4 quarters in a dollar .
+a dollar has 4 quarters .
+one dollar is the same as 4 quarters .
+every dollar is made of 4 quarters .
+there are 12 eggs in a dozen .
+a dozen has 12 eggs .
+one dozen is the same as 12 eggs .
+every dozen is made of 12 eggs .
+there are 12 items in a dozen .
+a dozen has 12 items .
+one dozen is the same as 12 items .
+every dozen is made of 12 items .
+there are 20 things in a score .
+a score has 20 things .
+one score is the same as 20 things .
+every score is made of 20 things .
+there are 2 things in a pair .
+a pair has 2 things .
+one pair is the same as 2 things .
+every pair is made of 2 things .
+there are 2 socks in a pair .
+a pair has 2 socks .
+one pair is the same as 2 socks .
+every pair is made of 2 socks .
+there are 2 shoes in a pair .
+a pair has 2 shoes .
+one pair is the same as 2 shoes .
+every pair is made of 2 shoes .
+there are 4 legs in a dog .
+a dog has 4 legs .
+one dog is the same as 4 legs .
+every dog is made of 4 legs .
+there are 4 legs in a cat .
+a cat has 4 legs .
+one cat is the same as 4 legs .
+every cat is made of 4 legs .
+there are 4 legs in a horse .
+a horse has 4 legs .
+one horse is the same as 4 legs .
+every horse is made of 4 legs .
+there are 4 legs in a cow .
+a cow has 4 legs .
+one cow is the same as 4 legs .
+every cow is made of 4 legs .
+there are 2 legs in a chicken .
+a chicken has 2 legs .
+one chicken is the same as 2 legs .
+every chicken is made of 2 legs .
+there are 2 legs in a duck .
+a duck has 2 legs .
+one duck is the same as 2 legs .
+every duck is made of 2 legs .
+there are 2 legs in a bird .
+a bird has 2 legs .
+one bird is the same as 2 legs .
+every bird is made of 2 legs .
+there are 6 legs in a insect .
+a insect has 6 legs .
+one insect is the same as 6 legs .
+every insect is made of 6 legs .
+there are 8 legs in a spider .
+a spider has 8 legs .
+one spider is the same as 8 legs .
+every spider is made of 8 legs .
+there are 4 legs in a table .
+a table has 4 legs .
+one table is the same as 4 legs .
+every table is made of 4 legs .
+there are 4 legs in a chair .
+a chair has 4 legs .
+one chair is the same as 4 legs .
+every chair is made of 4 legs .
+there are 2 legs in a person .
+a person has 2 legs .
+one person is the same as 2 legs .
+every person is made of 2 legs .
+there are 2 wheels in a bicycle .
+a bicycle has 2 wheels .
+one bicycle is the same as 2 wheels .
+every bicycle is made of 2 wheels .
+there are 3 wheels in a tricycle .
+a tricycle has 3 wheels .
+one tricycle is the same as 3 wheels .
+every tricycle is made of 3 wheels .
+there are 4 wheels in a car .
+a car has 4 wheels .
+one car is the same as 4 wheels .
+every car is made of 4 wheels .
+there are 18 wheels in a truck .
+a truck has 18 wheels .
+one truck is the same as 18 wheels .
+every truck is made of 18 wheels .
+there are 1 wheel in a unicycle .
+a unicycle has 1 wheel .
+one unicycle is the same as 1 wheel .
+every unicycle is made of 1 wheel .
+there are 5 fingers in a hand .
+a hand has 5 fingers .
+one hand is the same as 5 fingers .
+every hand is made of 5 fingers .
+there are 5 toes in a foot .
+a foot has 5 toes .
+one foot is the same as 5 toes .
+every foot is made of 5 toes .
+there are 2 hands in a person .
+a person has 2 hands .
+one person is the same as 2 hands .
+every person is made of 2 hands .
+there are 2 eyes in a person .
+a person has 2 eyes .
+one person is the same as 2 eyes .
+every person is made of 2 eyes .
+there are 10 fingers in a person .
+a person has 10 fingers .
+one person is the same as 10 fingers .
+every person is made of 10 fingers .
+there are 3 sides in a triangle .
+a triangle has 3 sides .
+one triangle is the same as 3 sides .
+every triangle is made of 3 sides .
+there are 4 sides in a square .
+a square has 4 sides .
+one square is the same as 4 sides .
+every square is made of 4 sides .
+there are 4 sides in a rectangle .
+a rectangle has 4 sides .
+one rectangle is the same as 4 sides .
+every rectangle is made of 4 sides .
+there are 6 sides in a hexagon .
+a hexagon has 6 sides .
+one hexagon is the same as 6 sides .
+every hexagon is made of 6 sides .
+there are 8 sides in a octagon .
+a octagon has 8 sides .
+one octagon is the same as 8 sides .
+every octagon is made of 8 sides .
+there are 5 sides in a pentagon .
+a pentagon has 5 sides .
+one pentagon is the same as 5 sides .
+every pentagon is made of 5 sides .
+there are 6 faces in a cube .
+a cube has 6 faces .
+one cube is the same as 6 faces .
+every cube is made of 6 faces .
+there are 52 cards in a deck .
+a deck has 52 cards .
+one deck is the same as 52 cards .
+every deck is made of 52 cards .
+there are 11 players in a team .
+a team has 11 players .
+one team is the same as 11 players .
+every team is made of 11 players .
+there are 26 letters in a alphabet .
+a alphabet has 26 letters .
+one alphabet is the same as 26 letters .
+every alphabet is made of 26 letters .
+there are 9 innings in a game .
+a game has 9 innings .
+one game is the same as 9 innings .
+every game is made of 9 innings .
+there are 100 percent in a whole .
+a whole has 100 percent .
+one whole is the same as 100 percent .
+every whole is made of 100 percent .
+there are 4 quarters in a whole .
+a whole has 4 quarters .
+one whole is the same as 4 quarters .
+every whole is made of 4 quarters .
+there are 2 halves in a whole .
+a whole has 2 halves .
+one whole is the same as 2 halves .
+every whole is made of 2 halves .
+there are 1000 things in a thousand .
+a thousand has 1000 things .
+one thousand is the same as 1000 things .
+every thousand is made of 1000 things .
+there are 3 months in a quarter .
+a quarter has 3 months .
+one quarter is the same as 3 months .
+every quarter is made of 3 months .
+there are 4 seasons in a year .
+a year has 4 seasons .
+one year is the same as 4 seasons .
+every year is made of 4 seasons .
+there are 4 weeks in a month .
+a month has 4 weeks .
+one month is the same as 4 weeks .
+every month is made of 4 weeks .
+there are 5 days in a workweek .
+a workweek has 5 days .
+one workweek is the same as 5 days .
+every workweek is made of 5 days .
+there are 2 days in a weekend .
+a weekend has 2 days .
+one weekend is the same as 2 days .
+every weekend is made of 2 days .
+there are 8 hours in a workday .
+a workday has 8 hours .
+one workday is the same as 8 hours .
+every workday is made of 8 hours .
