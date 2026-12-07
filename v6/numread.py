@@ -121,10 +121,17 @@ def qtype(words):
 
 
 def frame(words):
+    """The current question frame: from the last "question :" / "q :" label to the latest "?" (as the selector was
+    trained: the problem text ending with its question). Fix 16:40: the frame used to run on past the "?" (the answer
+    label), which the selector read as one more sentence."""
     for i in range(len(words) - 2, -1, -1):
         if words[i] in ("question", "q") and words[i + 1] == ":":
-            return words[i + 2:]
-    return words[-200:]
+            fr = words[i + 2:]
+            break
+    else:
+        fr = words[-200:]
+    last_q = max((j for j, w in enumerate(fr) if w == "?"), default=None)
+    return fr[: last_q + 1] if last_q is not None else fr
 
 
 class _NS:
