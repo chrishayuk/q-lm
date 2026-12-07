@@ -1,0 +1,11 @@
+{
+ "base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine.json",
+ "gamma": 0.0,
+ "hops": 1,
+ "rho": 0.5,
+ "kv": true,
+ "recency": 0.5,
+ "topk": 0,
+ "zerosum": true,
+ "salience_state": "runs/explore/bnd005-dv3-ro100k.npz"
+}
