@@ -71,3 +71,17 @@ term in the generation setting. Both additions are small and stateless across do
   the result is renormalised. n is 4.
 - **Engine home:** `qlm-wgraph` decoder options, or the generation sampler in `qlm-block`. It never runs in scoring.
 - **Parity test:** against `norepeat.py`.
+
+## Parity fixtures (12:52)
+- **Files:** `docs/tables/explore/port-fixtures-2026-12-07.json`, from `v6/port_fixtures.py`. Two runs give
+  byte-identical output.
+- **Contents:** for the first 4 held-out TinyStories dev stories, at positions 5, 20, 40, 60 and 80, each arm's top-20
+  next-token ids and log-probabilities, plus the realised token's log-probability.
+- **Arms:**
+  - `engine`: dv3-ro100k-engine;
+  - `kn5`: + memory;
+  - `read`: engine + gated two-read copy;
+  - `stack`: the scoring candidate;
+  - `rep`: the generation candidate with no-repeat.
+- **Use:** each Rust stage, with the same engine below it, must reproduce its arm to 1e-4. Each record carries its spec
+  hash and checkpoint id.
