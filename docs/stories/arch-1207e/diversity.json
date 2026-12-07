@@ -1,0 +1,20 @@
+{
+ "gen": {
+  "stories": 48,
+  "tokens": 3111,
+  "distinct2": 0.3446945337620579,
+  "repeated_sentence_share": 0.0803571428571429
+ },
+ "v2": {
+  "stories": 48,
+  "tokens": 3009,
+  "distinct2": 0.3028590425531915,
+  "repeated_sentence_share": 0.13690476190476186
+ },
+ "stack5": {
+  "stories": 48,
+  "tokens": 3110,
+  "distinct2": 0.29655837889996783,
+  "repeated_sentence_share": 0.08333333333333337
+ }
+}
