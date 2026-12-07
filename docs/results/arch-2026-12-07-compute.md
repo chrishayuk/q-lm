@@ -252,3 +252,62 @@ reached as 3 + 4); 2 have gold steps that are not plain binary operations. **Gen
 **SVAMP, same classification** (gold equations): 52 correct; 49 are the gold computation, 3 another route, none
 copies. SVAMP's 17.3% is genuine computation (16.3% as gold). By gold depth: one operation 48/217 (22.1%), two
 operations 4/83 (4.8%). The two-step limit is the same as on GSM8K; GSM8K's one-step items are too few to carry it.
+
+## 11. Sequential-state window (20:46–22:46): ARCH-050 sequential transitions, ARCH-051 collection state
+
+All development on dev splits (GSM8K/SVAMP TRAIN, the numeric corpus dev set, bAbI VALIDATION). Oracle fits on disjoint
+parts of the TRAIN splits are diagnostics only: no candidate uses them.
+
+**Is sequential reading enough?** Reachability of the gold answer from the stated quantities:
+
+| | free expression search (depth ≤3) | left-to-right accumulator chain (≤4 steps) |
+|---|---|---|
+| SVAMP-train (700) | 97.6% | 95.7% |
+| GSM8K-train (600) | 59.7% | 51.3% |
+
+Reading in order costs little coverage. GSM8K's remaining ~40% needs quantities that are not stated (unit conversions such
+as 60 minutes, repeated application, inverse relations), not deeper search.
+
+**Where one-step selection fails** (SVAMP-train, 545 one-operation items, the frozen nr7 selector): correct 22%; right
+operands with the wrong operation 36% (gold − chosen as + 64 times, gold ÷ as × 38); wrong operands 14%; both 15%; a
+spurious two-step answer 11%. The operation, not the composition, is the main SVAMP error.
+
+**ARCH-050: sequential state transitions** (`v6/seqstate.py`). The problem is read in order; every quantity is an event
+with a latent transition (open a register, or + − × ÷ on an existing register, both operand orders); the question reads a
+register or combines two. Log-linear over local features (the event sentence's words and classes, the words next to the
+number, register entity/unit match, and register-history word overlap with the event or question: "binding" features),
+fitted by marginal likelihood of the answer (exact enumeration / beam); the chosen sequence is the trace, e.g.
+`R0=36(noah,buttons); R0=36-8=28; R1=3(kate,pencils); answer R0=28`.
+
+| trained on the authored corpus (legitimate) | numeric corpus dev | SVAMP-train | GSM8K-train |
+|---|---|---|---|
+| nr7 selector (expression ranking) | 57.3% | 18.0% | 3.2% |
+| sequential transitions | **73.0%** | 13.7% | 1.7% |
+| product of the two (best weight per set) | 75.2% | 18.0% (any weight > 0 lowers it) | 3.2% |
+
+Better in-distribution, worse in transfer. **Oracle (diagnostic): fitted on in-domain natural problems**, answer only:
+
+| | SVAMP: fit 500 train, score 200 held-out train | GSM8K: fit 3,000 train, score 500 disjoint train |
+|---|---|---|
+| nr7 selector mechanism | **55.0%** | 4.2% |
+| sequential transitions | 40.0% → 43.0% with binding features | 3.4% |
+| + intermediate supervision (paths must pass through the worked solution's values) | · | 3.0% |
+| + constrained gold search during training | · | 3.0% (training-set fit 13%) |
+
+Two different bottlenecks:
+1. **SVAMP: the training language.** Both mechanisms reach 40–55% when the operation cues come from natural problems; the
+   authored corpus's language does not transfer (18%). The selector class is adequate; the data is not.
+2. **GSM8K: the mechanism's knowledge and structure.** Even in-domain, with step supervision and no search error, the
+   models do not fit their own training problems (13%). Traces show why: unstated constants (minutes per hour), one
+   quantity applied repeatedly ("20 more each week" for four weeks), inverse relations ("twice as many girls as boys;
+   250 students" needs total ÷ 3) and wrong subjects ("if", "how"). Ranking or sequencing operations over stated
+   quantities cannot express these.
+
+**ARCH-051: collection state** (`v6/collread.py`, candidate **cr1-em**). Per-entity item sets (the supplied mechanism);
+each sentence is an event whose type (add / remove / give / none) is latent, with P(type | verb) learned by EM from an
+authored corpus with count answers only (names, items, places not bAbI's). EM recovers: took / picked up / got / grabbed
+→ add 0.97–0.99; dropped / put down / discarded / left → remove 0.91–0.93; gave / handed / passed → give 0.94–0.96;
+verbs never seen with an item are excluded (a first version let "went back" make "back" an item). A counted gate (key:
+last two words + the question's first three words, backing off to its first two) and a counted post-answer end.
+bAbI VALIDATION, 50 per task: task 7 (counting) 0 → **36/50**; tasks 1, 2, 6, 8 identical to nr7-em. Numeric dev:
+GSM8K/SVAMP-train and own arithmetic identical; own corpus dev 64 → 62.
