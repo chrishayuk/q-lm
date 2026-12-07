@@ -44,26 +44,61 @@ class EptrBackend:
         self.carry = bool(self.spec.get("carry", False))  # query-state carry-over across a sentence boundary
         self.names_not_values = bool(self.spec.get("names_not_values", False))  # names address; they are not retrieved
         self.sharp = bool(self.spec.get("sharp", False))  # gate the read by the sharpness of its sentence weights
+        self.resolve = bool(self.spec.get("resolve", False))  # ARCH-026: pronouns address their referent's sentences
         b = W[-1][: self.inner.END]
         self.sal = np.r_[b.max() - b, 0.0]
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
             setattr(self, k, getattr(self.inner, k))
-        if self.names_not_values:
+        if self.names_not_values or self.resolve:
             from entcons import name_mask
             self.namemask = name_mask(self)
+        if self.resolve:
+            self.gender, self.pron = name_classes(self)
         self.dot = self.inner.model.index["."]
         self.checkpoint_id = (f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g},kv={int(self.kv)},"
                               f"recency={self.recency:g},topk={self.topk},zerosum={int(self.zerosum)},carry={int(self.carry)},"
-                              f"nnv={int(self.names_not_values)},sharp={int(self.sharp)})+{self.inner.checkpoint_id}")
+                              f"nnv={int(self.names_not_values)},sharp={int(self.sharp)},resolve={int(self.resolve)})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
         return _Session(self, self.inner.session(max_tokens))
 
 
+def name_classes(be, thr=0.8):
+    """ARCH-026: each name's pronoun class from the training text. Class A = he/his/him, B = she/her; a name's class
+    is the class of the first pronoun after it, counted over the corpus (kept if at least thr of its pronouns agree)."""
+    path = os.path.join(ROOT, "runs/explore/arch026-gender.npz")
+    M = be.inner.model
+    A = {M.index[w] for w in ("he", "his", "him") if w in M.index}
+    B = {M.index[w] for w in ("she", "her") if w in M.index}
+    pron = {t: 1 for t in A} | {t: 2 for t in B}
+    if os.path.exists(path):
+        return np.load(path)["g"], pron
+    names = set(np.flatnonzero(be.namemask).tolist())
+    cnt = np.zeros((be.n_vocab, 3))
+    for line in open(os.path.join(ROOT, "data/ts/train.txt")):
+        last = None
+        for w in line.lower().split():
+            i = M.index.get(w)
+            if i is None:
+                continue
+            if i in names:
+                last = i
+            elif i in pron and last is not None:
+                cnt[last, pron[i]] += 1; last = None
+    tot = cnt[:, 1] + cnt[:, 2]
+    g = np.zeros(be.n_vocab, np.int8)
+    ok = tot >= 10
+    g[ok & (cnt[:, 1] >= thr * tot)] = 1
+    g[ok & (cnt[:, 2] >= thr * tot)] = 2
+    np.savez(path, g=g)
+    return g, pron
+
+
 class _Session:
     def __init__(self, be, inner):
         self.be, self.inner, self.sents, self.cur = be, inner, [], []
+        self.keys, self.res, self.last = [], set(), {}
 
     def _copy(self):
         """s(w): the largest weight of an earlier sentence containing w. Read k (k = 0..hops-1) has weight rho**k; read
@@ -72,8 +107,10 @@ class _Session:
         be = self.be
         if not self.sents:
             return None
-        sents = [set(s) for s in self.sents]
+        sents = [set(k) for k in self.keys] if be.resolve else [set(s) for s in self.sents]
         q = {w: be.sal[w] for w in self.cur if w != be.unk and w < be.END}
+        for w in self.res:  # a pronoun in the current sentence queries its referent
+            q[w] = max(q.get(w, 0.0), be.sal[w])
         seen, read = set(q), np.zeros(len(sents), dtype=bool)
         kvset = list(self.cur)
         if be.carry and len(sents) > 1 and not any(sum(q.get(w, 0.0) for w in t) > 0 for t in sents[:-1]):
@@ -149,13 +186,21 @@ class _Session:
 
     def _advance(self, tok):
         tok = int(tok)
-        if tok == self.be.END:
-            s = [w for w in self.cur if w != self.be.dot and w != self.be.unk]
+        be = self.be
+        if tok == be.END:
+            s = [w for w in self.cur if w != be.dot and w != be.unk]
             if s:
                 self.sents.append(s)
-            self.cur = []
+                self.keys.append(set(s) | self.res)
+            self.cur, self.res = [], set()
         else:
             self.cur.append(tok)
+            if be.resolve:
+                if tok < len(be.gender) and be.gender[tok]:
+                    self.last[int(be.gender[tok])] = tok
+                c = be.pron.get(tok)
+                if c and c in self.last:
+                    self.res.add(self.last[c])
 
     def push(self, tok):
         lp = float(self.next_log_probs()[int(tok)])
