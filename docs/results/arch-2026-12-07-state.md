@@ -193,3 +193,35 @@ It composes every mechanism and drops the QA lines from the memory.
 
 **Verdict:** ov-st-mix4 remains the candidate (simpler, faster, better on standard bAbI). ov-st-s5k is the
 binding-strongest variant. The confirmation reading reproduces the generation negative on fresh prompts.
+
+## 8. ARCH-038: the read weight fitted by maximum likelihood (EM) (15:00–15:07)
+**Diagnosis behind it.** The count estimate λ = hits / n credits every re-mention, including those the model already
+predicts. In narrative contexts, therefore, the read overstates how often it helps, and under T 0.6 sampling it
+over-commits.
+
+**Mechanism (v6/state_em.py).** For each context key, λ maximises Σ log((1 − λ) p_model + λ p_state):
+- fitted by EM, shrunk towards the count estimate with 10 pseudo-positions;
+- run on a pre-training subset disjoint from the counted lines (train lines 200,000+, 390k positions) and on the last
+  3,000 QA documents.
+
+**Result.** EM keeps the read where the model cannot know (λ "answer :" 0.50 → 0.46) and cuts it where the model
+already predicts the word ("to the" 0.24 → 0.04, "and the" 0.34 → 0.10).
+
+| dev | count read (mix4) | **EM read** |
+|---|---|---|
+| TinyStories bits | 3.4242 | **−0.0098 ± 0.0010** (best of the day; −0.019 against h2g2) |
+| bAbI generative 1/2/3 | 82 / 56 / 10 | 82 / 56 / 6 |
+| devprobe LOC / CARRY / ATTR / UPD | 92.5 / 95 / 92.5 / 92.5 | 63 / 67 / 92 / 82 (narrative-position binding loses) |
+| generation (dev rows 64–127), engine generation setting, against ref | −0.71 ± 0.28 | **−0.13 ± 0.32** |
+| generation, as scored, against ref | | −0.87 ± 0.24 |
+| **generation confirmation (fresh rows 192–255), engine generation setting** | | **+0.04 ± 0.31** horizon; well-formed −0.03 ± 0.02; progress −0.25 ± 0.20; same character +0.10 |
+
+- **What it shows.** Fitting the read's weight by likelihood against the model's own predictions makes it
+  generation-safe. It matches the previous best generation configuration without a no-repeat term, while keeping
+  question answering.
+- **The caveat.** Parity holds in the engine's established generation coefficients (in_sentence 6, cache 0), as the
+  reference's does. Used for scoring, those coefficients cost +0.16 bits.
+  - This split predates the window (it belongs to the engine, not to the state); removing it is engine work.
+  - With the scoring coefficients, generation is still −0.87.
+- **The price.** EM shrinks reads at narrative "the" positions, so the binding probes posed in narrative form lose
+  (LOC 92 → 63). Question-form binding does not.
