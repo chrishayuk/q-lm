@@ -97,6 +97,7 @@ class NgramMixBackend:
             setattr(self, k, getattr(self.inner, k))
         self.model = self.inner.model if hasattr(self.inner, "model") else self.inner.inner.model
         self.g = (float(self.spec["a"]), float(self.spec["b"]), float(self.spec["c"]))
+        self.g2 = tuple(float(self.spec.get(k, 0.0)) for k in "def")
         self.checkpoint_id = f"kn4mix(a={self.g[0]:.3g},b={self.g[1]:.3g},c={self.g[2]:.3g})+{self.inner.checkpoint_id}"
         self.path = spec_path
 
@@ -112,7 +113,18 @@ class _MixSession:
         lq = np.asarray(self.inner.next_log_probs())
         pn = self.be.ng.dist(self.ctx)[: len(lq)]
         n3, n2 = self.be.ng.ctx_counts(self.ctx); a, b, c = self.be.g
-        lam = 1 / (1 + np.exp(-(a + b * np.log1p(n3) + c * np.log1p(n2))))
+        z = a + b * np.log1p(n3) + c * np.log1p(n2)
+        d, e, f = self.be.g2
+        if d or e or f:
+            t = int(self.ctx[-1]); lo, hi = np.searchsorted(self.be.ng.k[2], [t << B, (t + 1) << B])
+            pq = np.exp(lq); z += d * np.log1p(hi - lo) + e * lq.max() + f * float(-(pq * lq).sum())
+        lam = 1 / (1 + np.exp(-z))
+        if self.be.spec.get("loglin"):  # geometric mixture: QLM's contextual ratios survive
+            w = float(self.be.spec["w"])
+            if n2 == 0:  # the count memory has never seen this 2-token context: no exact evidence
+                w *= float(self.be.spec.get("w_unseen", 1.0))
+            out = (1 - w) * lq + w * np.log(np.maximum(pn, 1e-30)); m = out.max()
+            return out - (m + np.log(np.exp(out - m).sum()))
         return np.logaddexp(np.log1p(-lam) + lq, np.log(lam) + np.log(np.maximum(pn, 1e-30)))
 
     def push(self, tok):

@@ -12,6 +12,9 @@ rows = [rows[i] for i in np.random.default_rng(9).permutation(len(rows))[:N]]
 
 def load(spec):
     s = json.load(open(spec))
+    if "g3" in s:
+        from norestate import NRBackend
+        return NRBackend(spec)
     if "g_new" in s:
         from entcons import EntBackend
         return EntBackend(spec)
