@@ -1,0 +1,15 @@
+{
+ "name": "S3-it5",
+ "note": "",
+ "base": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+ "state": "runs/explore/bnd006-S3-it5.npz",
+ "values": "runs/explore/bnd001-PREV@H2xLR.npy",
+ "norm": "runs/explore/blk001-norm.npz",
+ "story": {},
+ "sha256": {
+  "state": "7350642183a08173a5ca541b185b917c1127d5060a0d784600d6b6ecdb0c2c5e",
+  "values": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "norm": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb"
+ },
+ "base_checkpoint_id": "60cba131d359ebd5da3264bd71f869d4f0410b360058936afd9b93d9904cc2e1"
+}

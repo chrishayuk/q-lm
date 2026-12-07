@@ -1,0 +1,165 @@
+S001	1	character	4	n	1	they for lone sam
+S002	1	character	4	y	1	he/she mix
+S003	2	nonsense	1	n	1	they runs to anna
+S004	2	loop	5	y	1	repeat
+S005	4	loop	5	y	3	repeat
+S006	6	nonsense	4	y	5	share toys and eat them
+S007	2	loop	5	y	1	restates prompt
+S008	3	character	3	n	2	ben are sorry
+S009	4	loop	5	y	4	repeat
+S010	1	loop	5	y	0	restates prompt
+S011	4	nonsense	3	y	3	thanked her for the rest
+S012	3	loop	5	y	2	repeat
+S013	7	loop	5	y	5	repeat
+S014	3	contradiction	5	y	1	not happy then happy
+S015	1	character	3	n	0	he with other side
+S016	3	nonsense	4	n	2	garbled quote, ben
+S017	2	loop	5	y	1	repeat
+S018	3	loop	5	y	2	repeat
+S019	2	nonsense	1	y	1	other side of house
+S020	1	nonsense	3	y	2	saw a bird and asked
+S021	2	nonsense	3	y	1	sorry to lily
+S022	2	drift	5	y	2	the end too early
+S023	1	nonsense	2	y	0	ben says fragment
+S024	2	nonsense	4	y	1	sam says fragment
+S025	2	nonsense	1	y	1	garbled quote
+S026	5	nonsense	4	y	4	love their teeth
+S027	4	loop	5	y	4	repeat
+S028	6	loop	5	y	5	repeat
+S029	1	loop	5	y	0	restates prompt
+S030	5	nonsense	4	y	4	thanked the kind and not be careful
+S031	3	nonsense	4	y	2	ben says fragment
+S032	3	nonsense	3	y	4	soup and cookies in bowl
+S033	4	contradiction	5	y	2	happy after not happy
+S034	5	drift	5	y	3	sorry out of nowhere
+S035	1	nonsense	2	n	1	he says anna says
+S036	2	character	5	n	3	new friend
+S037	2	loop	4	y	2	repeat
+S038	4	loop	5	y	3	restates earlier
+S039	2	loop	5	y	1	repeat
+S040	2	nonsense	4	y	1	not their mom
+S041	1	character	5	n	2	they for lily alone
+S042	1	character	4	n	1	he for lily
+S043	3	contradiction	5	y	1	not happy then happy
+S044	2	drift	5	n	2	you are welcome unprompted
+S045	1	nonsense	4	y	0	sorry and sam
+S046	4	contradiction	5	y	1	flips happy
+S047	2	nonsense	3	y	1	garbled moral
+S048	1	nonsense	4	n	1	red triangle and the floor
+S049	1	loop	5	y	1	restates prompt
+S050	5	nonsense	4	y	4	and their new friend
+S051	2	loop	5	y	1	restates prompt
+S052	1	drift	5	n	1	moral at start
+S053	2	contradiction	5	y	0	flips happy
+S054	2	character	4	n	2	little girl and he
+S055	1	character	3	n	1	little girl
+S056	1	nonsense	4	n	1	lose her unclear
+S057	1	drift	5	y	0	not hungry anymore
+S058	1	character	5	n	2	fairy appears
+S059	2	character	4	n	1	he appears
+S060	2	loop	5	y	1	repeat
+S061	3	loop	5	y	2	repeat
+S062	1	nonsense	3	n	0	garbled quote
+S063	1	nonsense	2	n	1	sam is brothers
+S064	1	nonsense	4	y	1	sam says fragment
+S065	1	loop	5	y	1	restates prompt
+S066	1	drift	5	y	0	what is your name
+S067	3	loop	5	y	2	repeat
+S068	2	nonsense	2	n	1	sam says fragment
+S069	1	nonsense	5	n	2	put on her finger
+S070	1	character	5	n	2	they for lily alone
+S071	3	loop	5	y	2	repeat
+S072	1	nonsense	2	y	1	loud and their cars
+S073	4	nonsense	4	y	3	they are not toys
+S074	1	character	4	n	3	they for tom alone
+S075	1	loop	5	y	0	restates prompt
+S076	3	nonsense	4	y	1	the mule not look at
+S077	2	loop	5	y	0	repeat
+S078	3	nonsense	4	y	2	mean or break
+S079	4	contradiction	5	y	3	flips happy
+S080	3	loop	5	y	2	repeat
+S081	1	loop	4	y	1	restates prompt
+S082	1	character	4	n	2	they for lily alone
+S083	3	loop	5	y	4	repeat
+S084	4	loop	5	y	3	repeat
+S085	1	character	5	n	1	she and he mix
+S086	1	character	5	n	1	the dog appears
+S087	1	nonsense	2	y	0	ben says fragment
+S088	3	nonsense	4	y	2	together the other children playing
+S089	1	nonsense	4	n	2	he says fragment
+S090	6	contradiction	5	y	3	happy after not
+S091	3	loop	5	y	2	repeat
+S092	1	nonsense	4	y	1	sam says fragment
+S093	5	nonsense	4	y	3	you are my car
+S094	4	loop	5	y	3	restates
+S095	2	loop	5	y	1	restates
+S096	4	nonsense	4	y	3	maybe we can you are
+S097	2	character	5	n	3	the boy appears
+S098	1	nonsense	4	y	0	ben says fragment
+S099	5	nonsense	4	y	4	happy and their toys
+S100	3	loop	5	y	2	repeat
+S101	2	contradiction	5	y	1	flips
+S102	4	contradiction	5	y	2	flips
+S103	2	contradiction	4	y	0	flips
+S104	3	loop	5	y	2	repeat
+S105	1	nonsense	3	y	2	pen that paper
+S106	1	nonsense	4	y	3	shiny box and purple
+S107	2	nonsense	4	y	2	thanked the kind and friendly
+S108	1	character	5	n	3	jealous of lily
+S109	5	nonsense	4	y	4	put on toys and throws them
+S110	2	contradiction	5	y	2	flips
+S111	2	nonsense	4	y	1	sam says trucks
+S112	1	loop	5	y	0	restates prompt
+S113	1	character	4	n	2	dog appears
+S114	3	loop	5	y	3	repeat
+S115	1	nonsense	4	y	3	smooth blue ones
+S116	2	character	5	n	2	the man appears
+S117	3	nonsense	4	n	2	grateful to the next day
+S118	2	character	4	n	1	they unclear
+S119	1	loop	4	y	2	restates prompt
+S120	2	character	5	n	1	ben appears
+S121	1	nonsense	4	n	2	going to bed and a big smile
+S122	1	nonsense	3	y	3	happy and see the fish
+S123	3	character	5	n	2	little girl
+S124	1	character	5	n	1	they for lily alone
+S125	1	drift	5	n	2	great idea unprompted
+S126	4	nonsense	4	n	2	sorry you are my dress
+S127	4	contradiction	5	y	2	flips
+S128	1	nonsense	3	y	1	diary and the pan
+S129	1	nonsense	4	y	1	mia says fragment
+S130	1	nonsense	4	y	3	dark and clay figure
+S131	3	nonsense	4	y	2	garbled moral
+S132	1	nonsense	4	y	1	say sorry and dad
+S133	3	drift	5	n	2	the end too early
+S134	3	loop	5	y	2	restates prompt
+S135	1	character	3	n	1	he for lila
+S136	1	drift	5	n	2	cannot find home
+S137	2	nonsense	4	y	2	asked the baby mommy
+S138	3	character	5	n	1	ben appears
+S139	1	loop	5	n	2	restates prompt
+S140	2	character	4	n	3	lily appears
+S141	4	nonsense	4	y	3	had fun and the ball
+S142	1	nonsense	4	y	3	sometimes we love you lily
+S143	1	nonsense	3	y	1	sam says fragment
+S144	1	character	5	n	2	they for lila alone
+S145	2	character	5	n	3	bird appears
+S146	2	loop	3	y	2	repeat
+S147	1	nonsense	4	y	1	garbled quote
+S148	2	character	4	n	1	mule appears
+S149	2	character	4	n	2	boy appears
+S150	1	character	4	n	3	she for sam
+S151	2	loop	5	y	3	repeat
+S152	2	character	5	n	1	ben appears
+S153	4	contradiction	5	y	2	flips
+S154	5	nonsense	4	y	4	felt happy and his friends
+S155	4	nonsense	4	n	3	lily said that mom
+S156	1	character	4	n	1	dog appears
+S157	1	nonsense	4	y	3	glad that their cars
+S158	2	loop	5	y	1	restates prompt
+S159	1	character	5	n	1	mia appears
+S160	5	loop	5	y	4	repeat
+S161	1	nonsense	2	y	0	lila said fragment
+S162	1	loop	5	y	0	restates prompt
+S163	1	nonsense	3	n	2	garbled long sentence
+S164	1	nonsense	3	y	1	sara says fragment
+S165	2	nonsense	4	y	2	garbled quote

@@ -1,0 +1,165 @@
+S001	3	contradiction	5	y	3	asks for crayons he already has
+S002	2	character	3	y	3	pronoun she with twins
+S003	2	nonsense	4	y	2	sam says , trucks
+S004	1	nonsense	4	y	1	they say sorry and dad
+S005	1	nonsense	4	y	1	sorry and sam
+S006	3	loop	5	y	2	repeats sentence 2
+S007	1	nonsense	4	y	3	glad that their cars and trucks
+S008	5	loop	5	y	4	repeats happy
+S009	3	loop	5	y	3	repeats toys and books
+S010	3	nonsense	4	y	1	mule is not look at
+S011	2	character	1	n	1	they runs to anna
+S012	1	contradiction	5	y	3	jealous though best friends
+S013	4	loop	5	y	3	repeats happy
+S014	6	nonsense	5	y	5	can never be good and kind
+S015	2	nonsense	2	y	2	had fun and cars
+S016	1	nonsense	4	n	1	red triangle and the floor
+S017	1	nonsense	4	y	1	shiny box and purple
+S018	2	loop	5	y	3	repeats not fun
+S019	2	nonsense	1	y	1	fun and other side of house
+S020	1	nonsense	4	y	3	proud of their new .
+S021	1	nonsense	3	n	2	dark and clay figure
+S022	2	loop	5	y	2	repeats sentence 1
+S023	3	nonsense	4	y	2	ben says . incomplete
+S024	5	nonsense	2	y	3	felt happy and his friends
+S025	3	contradiction	5	y	2	sudden not nice
+S026	1	character	4	n	1	dog appears unintroduced
+S027	1	nonsense	1	n	1	truck and trucks
+S028	2	loop	5	y	1	restates big box
+S029	4	loop	5	y	4	repeats happy
+S030	4	loop	5	y	3	repeats have fun
+S031	5	loop	5	y	4	repeats have fun
+S032	5	nonsense	4	y	4	happy and their toys
+S033	1	nonsense	2	y	2	loud and their cars
+S034	1	character	3	n	1	they appears for lily alone
+S035	2	contradiction	4	y	2	ben was a dog
+S036	1	loop	5	y	0	restates prompt
+S037	1	nonsense	4	n	1	cry and put on her finger
+S038	1	nonsense	2	y	1	lila said . incomplete
+S039	4	nonsense	3	y	3	i are not nice
+S040	1	nonsense	4	n	1	store and dad
+S041	3	contradiction	3	y	2	suddenly not fun
+S042	1	character	5	n	3	they unintroduced for lily alone
+S043	2	loop	5	y	2	repeats have fun
+S044	4	loop	5	y	3	repeats fun with toys
+S045	1	nonsense	4	y	3	no wheels and a pen
+S046	3	loop	5	y	2	repeats have fun
+S047	2	loop	5	y	3	repeats toys and books
+S048	1	loop	5	y	0	restates prompt
+S049	1	nonsense	3	y	1	sara says . incomplete
+S050	2	loop	5	y	2	repeats play
+S051	2	loop	4	n	2	restates prompt
+S052	2	nonsense	3	y	1	sorry to lily
+S053	4	character	4	n	3	name changes to lily
+S054	1	character	5	n	1	wrong pronoun he
+S055	1	nonsense	3	n	1	sam is brothers
+S056	3	character	4	n	2	sara appears unintroduced
+S057	2	loop	5	y	1	restates prompt
+S058	4	loop	5	y	3	repeats have fun
+S059	5	nonsense	4	y	4	put on toys and throws them
+S060	5	nonsense	4	y	3	happy and their new friend
+S061	3	nonsense	4	y	2	ben is not .
+S062	3	nonsense	3	n	2	ben are sorry unintroduced
+S063	1	loop	3	n	2	restates prompt
+S064	3	nonsense	3	y	4	ate cookies in the bowl
+S065	1	nonsense	3	y	1	pen that paper and draw
+S066	3	character	5	n	2	ben appears unintroduced
+S067	4	loop	5	y	3	repeats toys
+S068	1	drift	2	y	0	lessons with no events
+S069	1	nonsense	3	y	2	sorry for lily
+S070	1	nonsense	3	y	2	but one day . incomplete
+S071	2	character	5	n	1	ben appears unintroduced
+S072	2	character	5	n	3	the boy unintroduced
+S073	1	nonsense	3	y	3	clay with clay shapes shaping
+S074	3	loop	5	y	2	repeats towers
+S075	3	loop	4	y	2	repeats played with ball
+S076	1	loop	5	y	0	restates prompt
+S077	1	nonsense	3	y	1	sam says . incomplete
+S078	2	character	3	n	1	the boy unintroduced
+S079	2	nonsense	2	y	1	sara says . incomplete
+S080	3	character	5	n	5	fairy unintroduced
+S081	3	loop	5	y	2	repeats toys and books
+S082	1	nonsense	3	n	0	sorry is angry
+S083	3	loop	5	y	2	repeats great time
+S084	2	nonsense	3	n	2	asked the baby , mommy
+S085	4	nonsense	4	y	2	can you are our friend
+S086	1	drift	5	n	1	cannot find her own home
+S087	2	loop	3	n	1	restates sentence 1
+S088	2	contradiction	5	y	1	not sad anymore though never sad
+S089	3	loop	5	y	2	repeats toys and books
+S090	2	drift	5	n	2	you are welcome from nowhere
+S091	2	nonsense	4	n	3	could not wait to go on
+S092	3	nonsense	4	n	2	happy and together the other children
+S093	3	loop	5	y	2	repeats sam sees a car
+S094	3	character	5	n	2	sue appears unintroduced
+S095	1	nonsense	3	y	3	went to her dress and said yes
+S096	1	loop	5	y	1	restates prompt
+S097	3	contradiction	5	y	1	happy after not happy
+S098	1	nonsense	4	y	1	mia says . incomplete
+S099	2	character	5	n	2	new friend unintroduced
+S100	2	drift	5	y	3	the end at sentence 2
+S101	2	nonsense	4	n	2	thanked the kind and friendly .
+S102	1	loop	5	y	2	restates prompt
+S103	2	nonsense	4	n	1	thank you for a moment
+S104	1	nonsense	4	y	3	sam says . incomplete
+S105	1	nonsense	3	n	1	he says anna says
+S106	3	contradiction	4	n	2	tom is not good
+S107	4	loop	5	y	2	repeats they are happy
+S108	1	drift	5	n	1	moral of story at start
+S109	1	nonsense	4	y	3	smooth blue ones to play
+S110	2	loop	4	y	2	repeats sentence 1
+S111	3	character	5	n	2	little girl in boy story
+S112	5	loop	5	y	4	restates best friends
+S113	2	contradiction	4	y	1	tim is a dog
+S114	2	nonsense	2	n	2	sam says . incomplete
+S115	2	character	4	n	1	wrong pronoun he
+S116	3	loop	5	y	2	repeats sam likes blocks
+S117	1	nonsense	2	y	0	she had to her .
+S118	1	character	3	n	2	wrong pronoun he
+S119	4	loop	5	y	3	repeats have fun
+S120	4	loop	5	y	3	repeats happy
+S121	1	drift	4	n	1	youre welcome from nowhere
+S122	4	nonsense	4	y	3	want to play with me
+S123	2	loop	5	y	1	restates prompt
+S124	1	character	5	n	1	they unintroduced for sam
+S125	2	loop	5	y	1	repeats sorry
+S126	5	loop	5	y	4	repeats sam sees a hole
+S127	2	contradiction	4	y	1	not happy then happy
+S128	1	nonsense	2	y	0	ben says . incomplete
+S129	2	loop	5	y	1	repeats not fighting
+S130	3	nonsense	4	y	4	happy and their dad had a great time
+S131	2	nonsense	1	y	1	mia says ben asks
+S132	5	nonsense	4	y	3	thanked the kind and not be careful
+S133	5	nonsense	4	y	3	happy and the friends
+S134	4	loop	5	y	3	repeats not want to play
+S135	4	nonsense	4	n	2	sorry you are my dress
+S136	8	none	5	y	6	coherent
+S137	1	nonsense	4	n	1	going to bed and a big smile
+S138	3	loop	5	y	3	repeats happy
+S139	1	loop	5	y	0	restates prompt
+S140	1	contradiction	5	y	1	friends not nice
+S141	1	character	5	n	2	they unintroduced for lila
+S142	4	nonsense	3	y	3	thanked her for the rest
+S143	2	contradiction	3	y	1	not toys and books
+S144	2	contradiction	5	y	1	not happy after happy
+S145	1	character	3	n	2	dog unintroduced
+S146	2	nonsense	4	y	3	mia asks . garbled
+S147	3	loop	5	y	2	restates playing with toys
+S148	1	contradiction	5	y	1	best friends not good
+S149	4	nonsense	4	y	3	fun and exciting
+S150	1	nonsense	4	y	1	garbled opening quote
+S151	2	nonsense	4	n	1	proud of her .
+S152	5	nonsense	4	y	3	you are my car
+S153	3	loop	4	y	3	repeats hide and seek
+S154	1	character	5	n	1	mia appears unintroduced
+S155	3	loop	5	y	2	repeats toys
+S156	1	nonsense	4	y	2	put a hug
+S157	4	loop	5	y	3	repeats they are happy
+S158	3	contradiction	5	y	2	not good after happy
+S159	1	nonsense	3	y	1	took her diary and put on the pan
+S160	1	nonsense	2	n	2	she says yes , anna
+S161	7	nonsense	5	y	6	be kind and others
+S162	3	loop	4	y	3	repeats make a mess
+S163	4	loop	5	y	3	repeats have fun
+S164	4	loop	4	y	3	repeats played together
+S165	1	nonsense	2	n	2	dolls but her ball

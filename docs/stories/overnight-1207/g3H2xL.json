@@ -1,0 +1,724 @@
+{
+ "model": "g3H2xL=ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xL",
+ "story_params": "{\"in_sentence\": 6.0, \"cache_content\": 0.0}",
+ "T": 0.6,
+ "top_p": 0.8,
+ "seed": 701,
+ "stories": [
+  {
+   "row": 64,
+   "story": [
+    "mia and leo are best friends .",
+    "he likes to share them with his friends .",
+    "the end .",
+    "he wanted to make a happy place .",
+    "he felt sorry for him .",
+    "he wanted to play with his friends .",
+    "the cat was happy and thanked him .",
+    "the bird was very happy ."
+   ]
+  },
+  {
+   "row": 65,
+   "story": [
+    "lily and tom like to play with cars .",
+    "they are not fighting .",
+    "they are not fighting .",
+    "they are not fighting .",
+    "they are not fighting .",
+    "they are not fighting .",
+    "they are not happy .",
+    "they are not fighting ."
+   ]
+  },
+  {
+   "row": 66,
+   "story": [
+    "lily and tom were brother and sister .",
+    "she had a brother who liked to play with his toys .",
+    "they are so good .",
+    "they had to go home .",
+    "they were happy to be kind .",
+    "they were so happy .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 67,
+   "story": [
+    "anna and ben love to decorate their room with things from nature .",
+    "they are happy .",
+    "they are not happy .",
+    "they are happy .",
+    "they are happy .",
+    "they are happy .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 68,
+   "story": [
+    "tom and lily were twins who liked to play outside .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins ."
+   ]
+  },
+  {
+   "row": 70,
+   "story": [
+    "lily liked to play with her purple ball .",
+    "they had fun and play with their toys .",
+    "they are happy and the little girl .",
+    "the dog was sad and cried .",
+    "the boy was sad and angry .",
+    "he was so happy that she ran to the park .",
+    "he felt so happy and have a new friend .",
+    "they had a big dog ."
+   ]
+  },
+  {
+   "row": 71,
+   "story": [
+    "anna and ben were going to the park with their mom .",
+    "they are not happy .",
+    "they are not fun .",
+    "they are happy .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 72,
+   "story": [
+    "tom and lily were playing with their toy planes .",
+    "they were going to bed and a big smile .",
+    "they were happy and thanked the voice .",
+    "the little girl was so happy .",
+    "the end .",
+    "she said , \" i don ' t want to see what you did .",
+    "she was so happy and excited to have a friend .",
+    "she was so happy and proud of herself ."
+   ]
+  },
+  {
+   "row": 73,
+   "story": [
+    "mark was a boy who liked to draw .",
+    "the little boy was so happy that he could go to his mom .",
+    "he was so happy to have fun .",
+    "the little girl was so happy to see her friend , she said .",
+    "she was so happy to be safe .",
+    "she was so happy that he could have been able to help the bird .",
+    "the little girl was so happy that she could help her mom .",
+    "she was so happy to have her new friend ."
+   ]
+  },
+  {
+   "row": 75,
+   "story": [
+    "lily and ben are friends who like to play with their dogs .",
+    "they are not nice .",
+    "the dog is not mean .",
+    "they are not good anymore .",
+    "they are happy .",
+    "the end .",
+    "he was so happy and proud of herself .",
+    "he was so happy and proud of himself ."
+   ]
+  },
+  {
+   "row": 76,
+   "story": [
+    "tom and sam are best friends .",
+    "they are not good .",
+    "they are happy .",
+    "they are not good anymore .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are happy .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 77,
+   "story": [
+    "lily wanted to make a card for daddy .",
+    "she said , \" let ' s go to the store .",
+    "she asked the baby \" , mommy .",
+    "she was very happy and said , \" i don ' t worry .",
+    "she felt happy and hugged her .",
+    "she said , \" i love you .",
+    "she said , \" i ' m glad you are safe .",
+    "the dog was still happy , and said ."
+   ]
+  },
+  {
+   "row": 78,
+   "story": [
+    "lily and ben are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins ."
+   ]
+  },
+  {
+   "row": 79,
+   "story": [
+    "lila and ben were twins who liked to explore the woods near their home .",
+    "the moral of this story is that it ' s important to share .",
+    "she had a big doll .",
+    "she is a friendly dog .",
+    "she was so happy and thanked the fairy .",
+    "she was so happy and content .",
+    "the end of the day , and she was so happy that he had made a new friend .",
+    "she was so happy and proud of herself ."
+   ]
+  },
+  {
+   "row": 80,
+   "story": [
+    "lila and ben were playing in the garden .",
+    "the dog said , \" thank you !",
+    "\" i ' m sorry , ben .",
+    "they are not happy .",
+    "they are happy .",
+    "they were so happy and thanked the nice lady for .",
+    "they are happy .",
+    "the little boy was so happy that he couldn ' t find his way ."
+   ]
+  },
+  {
+   "row": 81,
+   "story": [
+    "lila was a girl who liked to play with her toys .",
+    "they were so happy and proud of their work .",
+    "they had a great time .",
+    "the next day , lily and her mommy went to a big bed .",
+    "she was so happy and proud of herself .",
+    "she was so happy and thanked her mommy .",
+    "she said , \" let ' s go to the park .",
+    "they said , \" ok !"
+   ]
+  },
+  {
+   "row": 82,
+   "story": [
+    "tom and anna wanted to watch a movie .",
+    "she was happy and proud of her work .",
+    "she was so happy to have a special surprise .",
+    "she was so happy and proud of herself .",
+    "she was so happy and thanked her for the rest .",
+    "they put on their shoes and the ice cream together .",
+    "they were so happy and thanked the other children .",
+    "she was so happy that he had been a while and the little girl ."
+   ]
+  },
+  {
+   "row": 83,
+   "story": [
+    "sam and mia were at the beach with their mom and dad .",
+    "they were so happy and proud of their work .",
+    "they were so happy and the boy was proud of himself .",
+    "they were so happy and their mom .",
+    "they were so happy that the robot was very proud of himself .",
+    "he had never seen before .",
+    "he was so happy and grateful .",
+    "he was so happy and grateful ."
+   ]
+  },
+  {
+   "row": 85,
+   "story": [
+    "lila and tom were twins .",
+    "\" lila said .",
+    "\" lila said .",
+    "they both pulled and hard .",
+    "they are twins .",
+    "they are twins .",
+    "they were both very happy .",
+    "they were very happy ."
+   ]
+  },
+  {
+   "row": 86,
+   "story": [
+    "lila and her mother went to the park .",
+    "she was so happy that he had a wonderful time together .",
+    "she was so happy that he had been able to get home .",
+    "he had a great time .",
+    "he was so happy that she could have a special place .",
+    "he was so happy and thanked the bird .",
+    "she said , \" i ' m sorry .",
+    "she was so happy that he could never get a new bowl of ice cream ."
+   ]
+  },
+  {
+   "row": 87,
+   "story": [
+    "ben and mia were playing in the park .",
+    "they are not fun .",
+    "they are not fun .",
+    "they are not happy .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 88,
+   "story": [
+    "lily and ben like to play pretend .",
+    "\" ben says .",
+    "\" ben says .",
+    "they are not nice .",
+    "\" ben says .",
+    "they are not good .",
+    "they are happy .",
+    "they are not good ."
+   ]
+  },
+  {
+   "row": 89,
+   "story": [
+    "tom and sam are brothers .",
+    "they are not good .",
+    "\" i ' m sorry , ben .",
+    "they are happy .",
+    "they are happy .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 90,
+   "story": [
+    "tom and lily were friends .",
+    "\" we are friends , but they did not know what the things .",
+    "they learned that sometimes we should not have fun .",
+    "they are happy .",
+    "they are happy .",
+    "they are not good .",
+    "they are not happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 92,
+   "story": [
+    "tim and sam are friends .",
+    "sam and mia are friends .",
+    "they are not hungry anymore .",
+    "they are not happy .",
+    "they are happy .",
+    "they are happy .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 93,
+   "story": [
+    "sam and mia are twins .",
+    "they are not fun .",
+    "they are not sad anymore .",
+    "they are not happy .",
+    "they are happy .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 94,
+   "story": [
+    "tom and mia were playing with their blocks .",
+    "mia says .",
+    "they are very happy .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are not happy .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 95,
+   "story": [
+    "lily and ben were playing in their room .",
+    "they were not happy .",
+    "they were both very happy and proud of their new friend .",
+    "they were happy and hugged each other .",
+    "they learned that their mom and dad were very happy .",
+    "they were happy .",
+    "they learned that sharing is good .",
+    "they are not good anymore ."
+   ]
+  },
+  {
+   "row": 96,
+   "story": [
+    "lily wanted to wear her new dress to the party .",
+    "they were happy and hugged each other .",
+    "the man smiled and said , \" you are welcome .",
+    "the girl was so happy to have a party .",
+    "she was happy and proud .",
+    "they were happy and proud of their work .",
+    "they had a great time and the two friends .",
+    "they said , \" hello !"
+   ]
+  },
+  {
+   "row": 97,
+   "story": [
+    "lily and her mom went to the theater to see a show .",
+    "the theater was a lot of fun .",
+    "he was very happy .",
+    "the dog was very happy and he went to his friend .",
+    "the end of the day , timmy was a great time playing in his room .",
+    "he was so happy and proud of himself .",
+    "the little girl was so happy and proud of himself .",
+    "she was so happy and proud of her ."
+   ]
+  },
+  {
+   "row": 99,
+   "story": [
+    "sara and tom are twins .",
+    "they say sorry and dad .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are not nice .",
+    "they are not happy .",
+    "they are happy .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 100,
+   "story": [
+    "tom and sam are friends .",
+    "sam says .",
+    "they are not sad .",
+    "\" sam says .",
+    "they are sorry .",
+    "\" maybe we are sorry .",
+    "they are not happy .",
+    "\" ben says ."
+   ]
+  },
+  {
+   "row": 101,
+   "story": [
+    "mia and leo were best friends .",
+    "he was so happy that she ran to the park and play with it .",
+    "they both laughed and had fun .",
+    "they were so happy and excited .",
+    "they are happy and their friends .",
+    "they are not happy .",
+    "they are not fun .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 102,
+   "story": [
+    "lily and ben liked to play in the yard .",
+    "they both played together and had fun .",
+    "they had fun together and the other side of their house .",
+    "the end of their journey and they were playing together .",
+    "they were having fun together and had never seen .",
+    "they had fun and the other side of their room .",
+    "they were playing together and having fun .",
+    "they had fun together and playing ."
+   ]
+  },
+  {
+   "row": 103,
+   "story": [
+    "lily was a big girl who liked to teach her little brother max how to do things .",
+    "the girl was so happy that she couldn ' t find her own home .",
+    "the man was happy and proud of her .",
+    "she wanted to play with her toys and books .",
+    "the little girl was so happy that she had made her feel better .",
+    "they had a big box and saw the hole .",
+    "she was so happy and excited .",
+    "she was so happy and proud of herself ."
+   ]
+  },
+  {
+   "row": 104,
+   "story": [
+    "sara and ben are twins .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are not nice .",
+    "they are sorry .",
+    "they are not happy .",
+    "they are not happy .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 105,
+   "story": [
+    "lily liked to draw with her pen .",
+    "she is happy .",
+    "she was very proud of her .",
+    "the end .",
+    "he had a great time .",
+    "the bird was so happy to be safe .",
+    "she was so happy to be able .",
+    "she was so happy that he had been able to find the perfect way home ."
+   ]
+  },
+  {
+   "row": 106,
+   "story": [
+    "anna and ben are playing in the kitchen .",
+    "he says , \" anna says .",
+    "he was so excited and she ran away .",
+    "he wanted to help him .",
+    "he was very happy and have a spoon .",
+    "he was so excited to see the lion .",
+    "he is not good .",
+    "he is not scared anymore ."
+   ]
+  },
+  {
+   "row": 107,
+   "story": [
+    "sara and ben were friends who liked to play in the park .",
+    "sara says .",
+    "she says , \" ben is not are sorry .",
+    "they are not nice .",
+    "they are not nice .",
+    "they are not good .",
+    "\" we are sorry , ben .",
+    "they are not happy ."
+   ]
+  },
+  {
+   "row": 109,
+   "story": [
+    "tom and lily were playing in the park .",
+    "she was very happy and proud of her work .",
+    "they had a great time playing together .",
+    "they had a great time .",
+    "she had a great time playing in the park .",
+    "they were happy .",
+    "they were both very happy and proud of herself .",
+    "they learned that being good ."
+   ]
+  },
+  {
+   "row": 110,
+   "story": [
+    "anna likes to play with her blue ball .",
+    "the dog is nice and shiny .",
+    "she was so excited to see what it is a nice dog .",
+    "he was so happy that she had found a special place .",
+    "she was so happy that he could help the bird .",
+    "she was so happy and thanked her for a moment .",
+    "he was so happy and have a good day .",
+    "she was so happy to have a new friend ."
+   ]
+  },
+  {
+   "row": 111,
+   "story": [
+    "tim and lily are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins .",
+    "they are twins ."
+   ]
+  },
+  {
+   "row": 112,
+   "story": [
+    "tim and sam like to play in the park .",
+    "sam says , \" sorry is angry .",
+    "\" maybe we can you have your friend , sam ? \" tom says .",
+    "they are not good .",
+    "\" maybe we can have some cookies .",
+    "\" thank you for the ride !",
+    "\" maybe you can have a good friend .",
+    "the moral of this story is that it can ' t make your own shoes ."
+   ]
+  },
+  {
+   "row": 113,
+   "story": [
+    "lily and ben were friends who liked to play outside .",
+    "\" wow , look at this !",
+    "\" let ' s go to the park ! \" ben says .",
+    "they are very happy .",
+    "\" maybe we can you are our friend .",
+    "they are not happy .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 114,
+   "story": [
+    "anna and ben were twins who liked to play outside .",
+    "they have many cars and trucks .",
+    "they are not nice .",
+    "\" the mule is not look at .",
+    "they are not nice .",
+    "they are not happy .",
+    "they are not good anymore .",
+    "they are not nice ."
+   ]
+  },
+  {
+   "row": 115,
+   "story": [
+    "lily and sam are friends .",
+    "they are sorry and sam .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are sorry .",
+    "they are not sorry .",
+    "they are sorry ."
+   ]
+  },
+  {
+   "row": 116,
+   "story": [
+    "lily and ben were playing with clay .",
+    "it was a very dark and clay figure .",
+    "he was very happy and relieved .",
+    "he had a wonderful time playing in the garden .",
+    "he was so excited that she could help the cat .",
+    "he was very happy .",
+    "he was so happy and thanked the girl for him .",
+    "he was so happy and thanked the girl ."
+   ]
+  },
+  {
+   "row": 117,
+   "story": [
+    "tim and sam were twins who liked to play outside .",
+    "they see a big dog .",
+    "they are very happy .",
+    "they are not good .",
+    "they are happy .",
+    "they are happy .",
+    "they are not happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 118,
+   "story": [
+    "lily liked to cook with her mom .",
+    "lily ' s mom took her diary and put on the pan .",
+    "\" i love you too .",
+    "they are happy .",
+    "she says , \" i are you .",
+    "they are not good .",
+    "the cat said , \" i love you too .",
+    "\" i love you , lily ."
+   ]
+  },
+  {
+   "row": 119,
+   "story": [
+    "tim and sam are brothers .",
+    "sam says .",
+    "they are very smart .",
+    "they are sorry .",
+    "they are happy .",
+    "they are not good anymore .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 122,
+   "story": [
+    "lily and tom were very happy to move to a new house .",
+    "the end of their day , they saw a big bird and asked .",
+    "they were happy and thanked the bird .",
+    "they were happy and played together .",
+    "they both laughed and played together .",
+    "they were happy and the friends .",
+    "they were happy and played together .",
+    "they were happy and played together ."
+   ]
+  },
+  {
+   "row": 123,
+   "story": [
+    "tom and mia like to play with cards .",
+    "they played together all day long .",
+    "they learned that it ' s important to always be kind .",
+    "they are happy .",
+    "they are happy .",
+    "they are not good .",
+    "they are happy .",
+    "they are happy ."
+   ]
+  },
+  {
+   "row": 124,
+   "story": [
+    "sam was a soldier .",
+    "they were so happy .",
+    "they were happy .",
+    "they were so happy and excited .",
+    "they have a big car and sam .",
+    "they both played together and had fun .",
+    "they were happy and their friends .",
+    "they both learned that being good and share ."
+   ]
+  },
+  {
+   "row": 125,
+   "story": [
+    "lily and ben were best friends .",
+    "they both played together and had fun .",
+    "they were happy and played together for hours .",
+    "they were happy and together , the other children playing .",
+    "they were both very happy and proud of their work .",
+    "the dog was happy and proud of their work .",
+    "they had many toys and books .",
+    "the little girl was so happy and proud of himself ."
+   ]
+  },
+  {
+   "row": 126,
+   "story": [
+    "tom liked to sort his toys .",
+    "he did not know how to do .",
+    "he was very happy .",
+    "he was very happy and thanked his mom .",
+    "he said , \" thank you for mom .",
+    "he felt happy and his friends .",
+    "they were happy and proud of their work .",
+    "they were happy and proud of their work ."
+   ]
+  }
+ ]
+}

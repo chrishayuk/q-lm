@@ -1,0 +1,243 @@
+{
+ "note": "EXPLORATORY (2026-12-07, QLM-COMP-001): does the story read RETRIEVE earlier sentences, or COMPOSE them?",
+ "state": "runs/explore/bnd005-dv3.npz",
+ "n": 64,
+ "seed": 20261207,
+ "summary": {
+  "copy/0": {
+   "items": 128,
+   "acc_own": 0.9765625,
+   "margin_own": 8.768630455782885,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.4609375,
+   "margin_other": 0.16036949319452798,
+   "context_gain": 7.5041212443182665,
+   "earlier_gain_vs_none": 4.912335823047641
+  },
+  "copy/all": {
+   "items": 128,
+   "acc_own": 0.9765625,
+   "margin_own": 8.768630455782885,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.4609375,
+   "margin_other": 0.16036949319452798,
+   "context_gain": 7.5041212443182665,
+   "earlier_gain_vs_none": 4.912335823047641
+  },
+  "bind/0": {
+   "items": 128,
+   "acc_own": 0.6875,
+   "margin_own": 1.5642924756016683,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5,
+   "margin_other": -0.12610170922427472,
+   "context_gain": 4.7285548723548505,
+   "earlier_gain_vs_none": 4.046169964562447
+  },
+  "bind/1": {
+   "items": 128,
+   "acc_own": 0.328125,
+   "margin_own": -1.4998948087244355,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5078125,
+   "margin_other": 0.17402925981815823,
+   "context_gain": 3.0939731127898957,
+   "earlier_gain_vs_none": 2.5415805362698753
+  },
+  "bind/all": {
+   "items": 256,
+   "acc_own": 0.5078125,
+   "margin_own": 0.03219883343861646,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.50390625,
+   "margin_other": 0.023963775296941825,
+   "context_gain": 3.9112639925723727,
+   "earlier_gain_vs_none": 3.2938752504161606
+  },
+  "bind_loc/0": {
+   "items": 128,
+   "acc_own": 0.5234375,
+   "margin_own": 0.8073529801103938,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5078125,
+   "margin_other": 0.05918710782716459,
+   "context_gain": 4.665408147830055,
+   "earlier_gain_vs_none": 3.437833000311226
+  },
+  "bind_loc/1": {
+   "items": 128,
+   "acc_own": 0.4765625,
+   "margin_own": -0.8310345063768207,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.4921875,
+   "margin_other": -0.10407863119207472,
+   "context_gain": 3.9479681716140425,
+   "earlier_gain_vs_none": 2.6229974635186406
+  },
+  "bind_loc/all": {
+   "items": 256,
+   "acc_own": 0.5,
+   "margin_own": -0.011840763133213389,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5,
+   "margin_other": -0.022445761682455052,
+   "context_gain": 4.306688159722049,
+   "earlier_gain_vs_none": 3.030415231914933
+  },
+  "hop1/0": {
+   "items": 128,
+   "acc_own": 0.5,
+   "margin_own": 0.006343145829991275,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5,
+   "margin_other": 0.0003063862637117942,
+   "context_gain": 2.3057447990375826,
+   "earlier_gain_vs_none": 1.4428457927470613
+  },
+  "hop1/1": {
+   "items": 128,
+   "acc_own": 0.5,
+   "margin_own": 0.03190427405958379,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5,
+   "margin_other": 0.006876986321481406,
+   "context_gain": 2.3015064314260587,
+   "earlier_gain_vs_none": 1.4627794895915125
+  },
+  "hop1/all": {
+   "items": 256,
+   "acc_own": 0.5,
+   "margin_own": 0.019123709944787595,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5,
+   "margin_other": 0.003591686292596548,
+   "context_gain": 2.303625615231821,
+   "earlier_gain_vs_none": 1.4528126411692868
+  },
+  "hop2/0": {
+   "items": 128,
+   "acc_own": 0.5,
+   "margin_own": -0.03331259912278908,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.4921875,
+   "margin_other": -0.004063698485889066,
+   "context_gain": 2.30147344453974,
+   "earlier_gain_vs_none": 0.7844055566934625
+  },
+  "hop2/1": {
+   "items": 128,
+   "acc_own": 0.5,
+   "margin_own": 0.013088802246738793,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.484375,
+   "margin_other": 0.005247125385803863,
+   "context_gain": 2.3257888547323726,
+   "earlier_gain_vs_none": 0.8341780114085399
+  },
+  "hop2/all": {
+   "items": 256,
+   "acc_own": 0.5,
+   "margin_own": -0.010111898438025114,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.48828125,
+   "margin_other": 0.0005917134499574296,
+   "context_gain": 2.3136311496360564,
+   "earlier_gain_vs_none": 0.8092917840510012
+  },
+  "chain/0": {
+   "items": 128,
+   "acc_own": 0.4765625,
+   "margin_own": -0.4729628595692116,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.46875,
+   "margin_other": -0.048646612106053894,
+   "context_gain": 3.5887452307083816,
+   "earlier_gain_vs_none": 2.9245369405161084
+  },
+  "chain/1": {
+   "items": 128,
+   "acc_own": 0.515625,
+   "margin_own": 0.45198306805976285,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.5234375,
+   "margin_other": 0.011555116245196888,
+   "context_gain": 3.9908528974705355,
+   "earlier_gain_vs_none": 3.3781511862611464
+  },
+  "chain/all": {
+   "items": 256,
+   "acc_own": 0.49609375,
+   "margin_own": -0.010489895754724393,
+   "acc_none": 0.5,
+   "margin_none": 0.0,
+   "acc_other": 0.49609375,
+   "margin_other": -0.018545747930428496,
+   "context_gain": 3.789799064089458,
+   "earlier_gain_vs_none": 3.1513440633886276
+  },
+  "kin/0": {
+   "items": 128,
+   "acc_own": 0.5,
+   "margin_own": 0.22273745413466495,
+   "acc_none": 0.5,
+   "margin_none": -0.005112778528358203,
+   "acc_other": 0.484375,
+   "margin_other": 0.2096248221214821,
+   "context_gain": -0.006988873375421992,
+   "earlier_gain_vs_none": -0.5805979433795985
+  },
+  "kin/all": {
+   "items": 128,
+   "acc_own": 0.5,
+   "margin_own": 0.22273745413466495,
+   "acc_none": 0.5,
+   "margin_none": -0.005112778528358203,
+   "acc_other": 0.484375,
+   "margin_other": 0.2096248221214821,
+   "context_gain": -0.006988873375421992,
+   "earlier_gain_vs_none": -0.5805979433795985
+  },
+  "kin_copy/0": {
+   "items": 128,
+   "acc_own": 0.0,
+   "margin_own": -2.856278222452281,
+   "acc_none": 0.0,
+   "margin_none": -2.150410129755371,
+   "acc_other": 0.0078125,
+   "margin_other": -2.8590630999296023,
+   "context_gain": -0.006988873375421992,
+   "earlier_gain_vs_none": -0.5805979433795985
+  },
+  "kin_copy/all": {
+   "items": 128,
+   "acc_own": 0.0,
+   "margin_own": -2.856278222452281,
+   "acc_none": 0.0,
+   "margin_none": -2.150410129755371,
+   "acc_other": 0.0078125,
+   "margin_other": -2.8590630999296023,
+   "context_gain": -0.006988873375421992,
+   "earlier_gain_vs_none": -0.5805979433795985
+  }
+ },
+ "slot_probe_acc": {},
+ "engine": null,
+ "spec": "docs/tables/explore/candidates/S5-it15.json",
+ "bind": false
+}

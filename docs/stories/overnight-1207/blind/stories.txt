@@ -1,0 +1,1649 @@
+=== S001
+PROMPT: sam was a soldier .
+  1. they were so happy .
+  2. they were happy .
+  3. they were so happy and excited .
+  4. they have a big car and sam .
+  5. they both played together and had fun .
+  6. they were happy and their friends .
+  7. they both learned that being good and share .
+
+=== S002
+PROMPT: mia and leo were best friends .
+  1. he was so happy that she ran to the park and play with it .
+  2. they both laughed and had fun .
+  3. they were so happy and excited .
+  4. they are happy and their friends .
+  5. they are not happy .
+  6. they are not fun .
+  7. they are happy .
+
+=== S003
+PROMPT: anna likes to play with her blue ball .
+  1. she says they are not fun .
+  2. they runs to anna .
+  3. " ben says .
+  4. " ben says .
+  5. they runs to ben .
+  6. ben runs to mia .
+  7. ben likes to .
+
+=== S004
+PROMPT: ben and mia were playing in the park .
+  1. they are not fun .
+  2. they are not fun .
+  3. they are not happy .
+  4. they are sorry .
+  5. they are sorry .
+  6. they are sorry .
+  7. they are not happy .
+
+=== S005
+PROMPT: tom and mia like to play with cards .
+  1. they played together all day long .
+  2. they learned that it ' s important to always be kind .
+  3. they are happy .
+  4. they are happy .
+  5. they are not good .
+  6. they are happy .
+  7. they are happy .
+
+=== S006
+PROMPT: mia and leo are best friends .
+  1. he likes to eat .
+  2. he was very happy and proud of his work .
+  3. he was so happy and have fun .
+  4. he had a big box .
+  5. he is happy .
+  6. they have to share their toys and eat them .
+  7. they are happy .
+
+=== S007
+PROMPT: lila was a girl who liked to play with her toys .
+  1. she had a doll and toys .
+  2. she liked to play with her toys .
+  3. she had a doll .
+  4. she liked to play with her toys .
+  5. she liked to play with her toys .
+  6. she had a doll .
+  7. she liked to play with her toys .
+
+=== S008
+PROMPT: lily and sam are friends .
+  1. sam is angry .
+  2. sam is not mean .
+  3. sam says , " ben are sorry .
+  4. they runs to ben .
+  5. they are sorry .
+  6. they are not sorry .
+  7. they are not sorry .
+
+=== S009
+PROMPT: lily and ben are friends who like to play with their dogs .
+  1. they like to play with their friends .
+  2. they run to the swings and slide .
+  3. they have fun .
+  4. they have fun .
+  5. they go home and have fun .
+  6. they go home and have fun .
+  7. they go home and have fun .
+
+=== S010
+PROMPT: tim and lily are twins .
+  1. they are twins .
+  2. they are twins .
+  3. they are twins .
+  4. they are twins .
+  5. they are twins .
+  6. they are twins .
+  7. they are twins .
+
+=== S011
+PROMPT: tom and anna wanted to watch a movie .
+  1. she was happy and proud of her work .
+  2. she was so happy to have a special surprise .
+  3. she was so happy and proud of herself .
+  4. she was so happy and thanked her for the rest .
+  5. they put on their shoes and the ice cream together .
+  6. they were so happy and thanked the other children .
+  7. she was so happy that he had been a while and the little girl .
+
+=== S012
+PROMPT: lily and her mom went to the theater to see a show .
+  1. they clapped their hands and cheered .
+  2. they are happy .
+  3. they are happy .
+  4. they were happy and proud of their work .
+  5. they were happy and proud of their work .
+  6. they were happy and proud of their work .
+  7. they were happy and proud of their work .
+
+=== S013
+PROMPT: lila and ben were playing in the garden .
+  1. they liked to look at the flowers , and ben saw a big doll .
+  2. they wanted to play with them .
+  3. they liked to play with their toys and run .
+  4. they played with their toys and books .
+  5. they are happy .
+  6. they have fun and play with their toys .
+  7. they have fun .
+
+=== S014
+PROMPT: anna and ben were going to the park with their mom .
+  1. they are not happy .
+  2. they are not fun .
+  3. they are happy .
+  4. they are not happy .
+  5. they are not happy .
+  6. they are not happy .
+  7. they are not happy .
+
+=== S015
+PROMPT: lily and ben were friends who liked to play outside .
+  1. he was very happy and the other side .
+  2. the river was so strong and it ' s .
+  3. she felt happy and thanked her .
+  4. she smiled and thanked her for the moment .
+  5. the end .
+  6. the moral of this story is that it ' s important to be careful and strong .
+  7. the bear was so happy and he couldn ' t wait to play .
+
+=== S016
+PROMPT: tim and sam are brothers .
+  1. " wow , sam says .
+  2. they are happy .
+  3. " maybe we are you fighting is not ? " ben says .
+  4. they are not fighting anymore .
+  5. they are not fun .
+  6. they are not fun .
+  7. they are not happy .
+
+=== S017
+PROMPT: sam and mia are twins .
+  1. they are happy .
+  2. they are happy .
+  3. they are not happy .
+  4. they are not happy .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S018
+PROMPT: lily and ben are friends who like to play with their dogs .
+  1. " hello , doggy !
+  2. they are happy .
+  3. they are happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are not happy .
+  7. they are not nice .
+
+=== S019
+PROMPT: lily and ben liked to play in the yard .
+  1. they both played together and had fun .
+  2. they had fun together and the other side of their house .
+  3. the end of their journey and they were playing together .
+  4. they were having fun together and had never seen .
+  5. they had fun and the other side of their room .
+  6. they were playing together and having fun .
+  7. they had fun together and playing .
+
+=== S020
+PROMPT: lily and tom were very happy to move to a new house .
+  1. the end of their day , they saw a big bird and asked .
+  2. they were happy and thanked the bird .
+  3. they were happy and played together .
+  4. they both laughed and played together .
+  5. they were happy and the friends .
+  6. they were happy and played together .
+  7. they were happy and played together .
+
+=== S021
+PROMPT: lily was a big girl who liked to teach her little brother max how to do things .
+  1. she had a big box of crayons and paper .
+  2. she said , " i ' m sorry to lily .
+  3. " i ' m sorry , lily .
+  4. i ' m sorry , lily .
+  5. i did not mean to lily .
+  6. i did not mean to lily .
+  7. i did not mean to lily .
+
+=== S022
+PROMPT: mia and leo are best friends .
+  1. he likes to share them with his friends .
+  2. the end .
+  3. he wanted to make a happy place .
+  4. he felt sorry for him .
+  5. he wanted to play with his friends .
+  6. the cat was happy and thanked him .
+  7. the bird was very happy .
+
+=== S023
+PROMPT: lily and ben like to play pretend .
+  1. ben says .
+  2. " maybe we are you fighting is not ben .
+  3. ben says .
+  4. they are not fighting .
+  5. they are not nice .
+  6. they are not fighting .
+  7. they are not nice .
+
+=== S024
+PROMPT: tom and sam are friends .
+  1. " let ' s go play .
+  2. sam says .
+  3. they are happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are not happy .
+  7. they are not happy .
+
+=== S025
+PROMPT: ben and mia were playing in the park .
+  1. they wanted to play with it .
+  2. mia says , " ben asks .
+  3. ben runs to mia says .
+  4. they runs to mia .
+  5. they runs to mia .
+  6. ben runs to mia .
+  7. they are sorry .
+
+=== S026
+PROMPT: lila and ben were twins who liked to explore the woods near their home .
+  1. they had many toys and books .
+  2. they had a lot of fun and she wanted to have many books .
+  3. they wanted to make a new tower .
+  4. they said , " we have to be careful .
+  5. we have to be careful . " they love their teeth and put them back together , ben ' s mom said no .
+  6. they have fun and play nicely .
+  7. they have fun and the weather .
+
+=== S027
+PROMPT: anna and ben are playing in the kitchen .
+  1. they like to play together .
+  2. they have fun .
+  3. they are happy .
+  4. they are happy .
+  5. they are ready to go home .
+  6. they are happy .
+  7. they are happy .
+
+=== S028
+PROMPT: lily and tom were brother and sister .
+  1. she had a brother who liked to play with his toys .
+  2. they are so good .
+  3. they had to go home .
+  4. they were happy to be kind .
+  5. they were so happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S029
+PROMPT: tom and lily were twins who liked to play outside .
+  1. they are twins .
+  2. they are twins .
+  3. they are twins .
+  4. they are twins .
+  5. they are twins .
+  6. they are twins .
+  7. they are twins .
+
+=== S030
+PROMPT: tom and lily were twins who liked to play outside .
+  1. they had many toys and books .
+  2. they were very happy .
+  3. they had a lot of fun .
+  4. they were happy and thanked lily .
+  5. they thanked the kind and not be careful .
+  6. they learned their lesson .
+  7. they learned their lesson .
+
+=== S031
+PROMPT: lily and ben like to play pretend .
+  1. ben likes to play with their toy car .
+  2. they pull and tug .
+  3. ben says .
+  4. they pull and tug .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S032
+PROMPT: lily liked to cook with her mom .
+  1. she had a big oven full of soup for dinner .
+  2. she was so proud of her mom .
+  3. she put her soup and ate yummy cookies in the bowl .
+  4. she was so happy that her mom had been careful .
+  5. she was so happy that her mom had helped the soup for being ready to eat .
+  6. she ate the soup and enjoyed her lunch .
+  7. she was so happy that her mom had to be kind and gentle .
+
+=== S033
+PROMPT: lily and ben liked to play in the yard .
+  1. they had a big boom .
+  2. they see the clouds and rocks .
+  3. they are not happy .
+  4. they are happy .
+  5. they are not nice .
+  6. they are not nice .
+  7. they are not happy .
+
+=== S034
+PROMPT: mark was a boy who liked to draw .
+  1. he had a big box of crayons .
+  2. he wanted to write a story .
+  3. he asked his mom , " can i have a big box of crayons .
+  4. " yes , mom .
+  5. " i ' m sorry , mom .
+  6. i ' m sorry , mom .
+  7. i did not mean to you . " mom smiled , and said , " okay ?
+
+=== S035
+PROMPT: anna and ben are playing in the kitchen .
+  1. he says , " anna says .
+  2. he was so excited and she ran away .
+  3. he wanted to help him .
+  4. he was very happy and have a spoon .
+  5. he was so excited to see the lion .
+  6. he is not good .
+  7. he is not scared anymore .
+
+=== S036
+PROMPT: lily and ben were playing in their room .
+  1. they were not happy .
+  2. they were both very happy and proud of their new friend .
+  3. they were happy and hugged each other .
+  4. they learned that their mom and dad were very happy .
+  5. they were happy .
+  6. they learned that sharing is good .
+  7. they are not good anymore .
+
+=== S037
+PROMPT: sam and mia were at the beach with their mom and dad .
+  1. they did not want to play with their toys .
+  2. they did not want to play with their toys .
+  3. they did not want to play with their toys .
+  4. they did not mean to break their toys .
+  5. they did not mean or hurt their doll .
+  6. they did not fight .
+  7. they did not mean or hurt .
+
+=== S038
+PROMPT: sara and ben were friends who liked to play in the park .
+  1. they liked to play with their toys .
+  2. they liked to play with their toys and run .
+  3. they played and had fun .
+  4. they had fun and play with their toys .
+  5. they had fun .
+  6. they learned their lesson and promised to be more than before .
+  7. they learned their lesson .
+
+=== S039
+PROMPT: sara and ben are twins .
+  1. they are sorry .
+  2. they are sorry .
+  3. they are not nice .
+  4. they are sorry .
+  5. they are not happy .
+  6. they are not happy .
+  7. they are not happy .
+
+=== S040
+PROMPT: ben and mia were playing in the park .
+  1. mia and ben are twins .
+  2. they are not their mom .
+  3. they are not sorry .
+  4. they are not good .
+  5. they are happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S041
+PROMPT: lily wanted to wear her new dress to the party .
+  1. they were happy and hugged each other .
+  2. the man smiled and said , " you are welcome .
+  3. the girl was so happy to have a party .
+  4. she was happy and proud .
+  5. they were happy and proud of their work .
+  6. they had a great time and the two friends .
+  7. they said , " hello !
+
+=== S042
+PROMPT: lily wanted to wear her new dress to the party .
+  1. he is happy and grateful .
+  2. they were very happy and proud .
+  3. they were happy and grateful .
+  4. they learned that sharing is caring and we love you .
+  5. they are happy .
+  6. they are happy .
+  7. they learned that sharing is caring .
+
+=== S043
+PROMPT: tom and mia were playing with their blocks .
+  1. they are not happy .
+  2. they are not nice .
+  3. they are happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S044
+PROMPT: tom liked to sort his toys .
+  1. he was not sure .
+  2. he said , " you are welcome .
+  3. you are a good friend . " tom nodded and said , " i ' m sorry too !
+  4. you are not nice . " tom and sam hugged each other .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S045
+PROMPT: lily and sam are friends .
+  1. they are sorry and sam .
+  2. they are sorry .
+  3. they are sorry .
+  4. they are sorry .
+  5. they are sorry .
+  6. they are not sorry .
+  7. they are sorry .
+
+=== S046
+PROMPT: sam and mia are twins .
+  1. they are not fun .
+  2. they are not sad anymore .
+  3. they are not happy .
+  4. they are happy .
+  5. they are not happy .
+  6. they are not happy .
+  7. they are happy .
+
+=== S047
+PROMPT: lily liked to cook with her mom .
+  1. lily was very happy .
+  2. the moral of this story is that we can ' t cook dinner . " lily put salt on her finger and said , but it was too heavy for cooking celery in trouble !
+  3. it was so nice and you can have some chocolate .
+  4. the little girl was so happy to have fun .
+  5. the end .
+  6. he was very excited to see it .
+  7. they were happy and proud of their work .
+
+=== S048
+PROMPT: tom and anna wanted to watch a movie .
+  1. tom took a red triangle and the floor .
+  2. tom and anna were playing with their toys .
+  3. tom and mia are friends .
+  4. tom is happy .
+  5. tom and mia are friends .
+  6. tom and mia are friends .
+  7. tom and mia are friends .
+
+=== S049
+PROMPT: lily liked to play with her purple ball .
+  1. lily liked to play with her ball .
+  2. lily liked to play with her ball and purple car .
+  3. lily liked to play with her toys .
+  4. lily liked to play with her toys .
+  5. lily liked to play with her toys .
+  6. lily liked to play with her toys .
+  7. lily liked to play with her toys .
+
+=== S050
+PROMPT: lily and tom were very happy to move to a new house .
+  1. they thanked the house and hugged each other .
+  2. they were happy and proud of their house .
+  3. they had a fun day together .
+  4. they were happy again .
+  5. they were happy and their new friend .
+  6. they both had a wonderful time together .
+  7. they were happy and thanked the kind uncle for helping others .
+
+=== S051
+PROMPT: mia and leo are best friends .
+  1. they are playing in their yard .
+  2. they are friends .
+  3. they are happy .
+  4. they are friends .
+  5. they are friends .
+  6. they are friends .
+  7. they are friends .
+
+=== S052
+PROMPT: lila and ben were twins who liked to explore the woods near their home .
+  1. the moral of this story is that it ' s important to share .
+  2. she had a big doll .
+  3. she is a friendly dog .
+  4. she was so happy and thanked the fairy .
+  5. she was so happy and content .
+  6. the end of the day , and she was so happy that he had made a new friend .
+  7. she was so happy and proud of herself .
+
+=== S053
+PROMPT: anna and ben love to decorate their room with things from nature .
+  1. they are happy .
+  2. they are not happy .
+  3. they are happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S054
+PROMPT: lily and tom were very happy to move to a new house .
+  1. he had a new friend .
+  2. the little girl was so happy and he jumped up .
+  3. he was so happy and thanked the witch for her help .
+  4. the little girl was so happy that she had a wonderful time .
+  5. she was very happy and thanked the witch for her help .
+  6. the little girl was so happy and thanked her for helping her mom .
+  7. she was so happy and the boy thanked her for helping me .
+
+=== S055
+PROMPT: tim and sam like to play in the park .
+  1. the little girl was so excited .
+  2. the little girl was so happy that she had been using a rake .
+  3. the little girl was so happy that she had been able to help her , but it didn ' t have fun .
+  4. she had a lot of fun .
+  5. they was so happy .
+  6. he was so happy that she had been able to find the way home .
+  7. the end of the day , and they were happy to see a big dog .
+
+=== S056
+PROMPT: lily wanted to make a card for daddy .
+  1. she did not want to lose her .
+  2. they played together and had lots of fun .
+  3. they played together all day long time .
+  4. he had never seen before .
+  5. he wanted to get it back and she was so happy .
+  6. she said , " i ' m sorry .
+  7. they both ate it together .
+
+=== S057
+PROMPT: lily and sam are friends .
+  1. they are not hungry anymore .
+  2. they are happy .
+  3. they are happy .
+  4. they are not happy .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S058
+PROMPT: lila and ben were playing in the garden .
+  1. they were happy and thanked the fairy .
+  2. they were happy and grateful .
+  3. they said goodbye and thanked the fairy .
+  4. the man was so happy that they had a wonderful time .
+  5. they are happy .
+  6. the dog is not happy .
+  7. they were so happy and thanked the fairy for her help .
+
+=== S059
+PROMPT: lily and her mom went to the theater to see a show .
+  1. the theater was a lot of fun .
+  2. he was very happy .
+  3. the dog was very happy and he went to his friend .
+  4. the end of the day , timmy was a great time playing in his room .
+  5. he was so happy and proud of himself .
+  6. the little girl was so happy and proud of himself .
+  7. she was so happy and proud of her .
+
+=== S060
+PROMPT: lily and tom like to play with cars .
+  1. they are not fighting .
+  2. they are not fighting .
+  3. they are not fighting .
+  4. they are not fighting .
+  5. they are not fighting .
+  6. they are not happy .
+  7. they are not fighting .
+
+=== S061
+PROMPT: tim and lily are twins .
+  1. they like to play with their toys and books .
+  2. they have fun and play nicely .
+  3. they have fun .
+  4. they have fun .
+  5. they have fun .
+  6. they have fun .
+  7. they have fun .
+
+=== S062
+PROMPT: tim and sam like to play in the park .
+  1. sam says , " sorry is angry .
+  2. " maybe we can you have your friend , sam ? " tom says .
+  3. they are not good .
+  4. " maybe we can have some cookies .
+  5. " thank you for the ride !
+  6. " maybe you can have a good friend .
+  7. the moral of this story is that it can ' t make your own shoes .
+
+=== S063
+PROMPT: tim and sam are brothers .
+  1. sam is brothers .
+  2. sam is brothers .
+  3. sam sees a car .
+  4. sam says , " tom is a car .
+  5. sam runs to sara .
+  6. sam sees a car .
+  7. sam sees ben says .
+
+=== S064
+PROMPT: tim and sam are brothers .
+  1. sam says .
+  2. they are very smart .
+  3. they are sorry .
+  4. they are happy .
+  5. they are not good anymore .
+  6. they are happy .
+  7. they are happy .
+
+=== S065
+PROMPT: anna and ben are playing in the kitchen .
+  1. anna and ben are friends .
+  2. anna and ben are twins .
+  3. they are not good .
+  4. they are not happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S066
+PROMPT: tom and lily were playing in the park .
+  1. " what is your name ?
+  2. they are happy .
+  3. they are happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S067
+PROMPT: tom and lily were playing in the park .
+  1. she was very happy and proud of her work .
+  2. they had a great time playing together .
+  3. they had a great time .
+  4. she had a great time playing in the park .
+  5. they were happy .
+  6. they were both very happy and proud of herself .
+  7. they learned that being good .
+
+=== S068
+PROMPT: tom and sam are best friends .
+  1. sam is sad .
+  2. sam says .
+  3. sam smiles .
+  4. sam sees mia and says , " ben says .
+  5. they go to their mom and dad smiles .
+  6. they are happy .
+  7. they are friends .
+
+=== S069
+PROMPT: lily wanted to make a card for daddy .
+  1. she started to cry and put on her finger .
+  2. lily and ben were playing in the living room .
+  3. lily and ben were playing in the room .
+  4. lily ' s mom hugged her and said , " we love you .
+  5. lily was so happy to have a good idea .
+  6. she said , " thank you to mom .
+  7. she smiled and said , " thank you to me .
+
+=== S070
+PROMPT: lily liked to play with her purple ball .
+  1. they played with the ball and started to catch it .
+  2. she did not want to share with her .
+  3. they were happy and have fun .
+  4. they were happy and proud of their work .
+  5. they played together and had lots of fun .
+  6. they played together and had fun .
+  7. they played together and had fun .
+
+=== S071
+PROMPT: sam and mia are twins .
+  1. they like to play with their toys .
+  2. they have many toys and books .
+  3. they have many toys and books .
+  4. they have many toys and books .
+  5. they have many books and toys .
+  6. they are not toys .
+  7. they are not toys .
+
+=== S072
+PROMPT: tom and mia were playing with their blocks .
+  1. they were very loud and their cars .
+  2. they were not loud and angry .
+  3. they did not mean to break their cars .
+  4. they did not mean or hurt .
+  5. they did not mean or hurt their .
+  6. they did not mean or hurt .
+  7. they did not mean or hurt .
+
+=== S073
+PROMPT: lily and ben are twins .
+  1. they like to play with their toys .
+  2. they have many toys and books .
+  3. they are not fun .
+  4. they are not toys .
+  5. they are not toys .
+  6. they are not helpful .
+  7. they are not fun .
+
+=== S074
+PROMPT: tom liked to sort his toys .
+  1. he was very happy and they played with their toys .
+  2. they played with the toys .
+  3. they see many toys and books .
+  4. they were happy and proud of their work .
+  5. they were happy and their new friend .
+  6. they were happy and have a good friend .
+  7. they learned their lesson and always were good friends .
+
+=== S075
+PROMPT: tim and lily are twins .
+  1. they are twins .
+  2. they are twins .
+  3. they are twins .
+  4. they are not helpful .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S076
+PROMPT: anna and ben were twins who liked to play outside .
+  1. they have many cars and trucks .
+  2. they are not nice .
+  3. " the mule is not look at .
+  4. they are not nice .
+  5. they are not happy .
+  6. they are not good anymore .
+  7. they are not nice .
+
+=== S077
+PROMPT: sara and tom are twins .
+  1. they are not happy .
+  2. they are not happy .
+  3. they are not happy .
+  4. they are happy .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S078
+PROMPT: lily and tom were brother and sister .
+  1. they were sorry for lily .
+  2. they did not mean to break their things .
+  3. they did not mean or break their cars .
+  4. they did not mean to break their cars .
+  5. they did not want to fight .
+  6. they did not want to fight .
+  7. they did not want to fight .
+
+=== S079
+PROMPT: tim and sam were twins who liked to play outside .
+  1. they have many cars and trucks .
+  2. " i don ' t want to fight .
+  3. they are happy .
+  4. they are not happy .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S080
+PROMPT: tom and anna wanted to watch a movie .
+  1. she says , " yes and i want to have a good day .
+  2. she was so happy and proud of her .
+  3. she was so happy and proud of her .
+  4. she was so proud of herself .
+  5. the man smiled and said , " i ' m sorry .
+  6. they did not know that to the end .
+  7. she was so happy that he had been able to help .
+
+=== S081
+PROMPT: sara and ben are twins .
+  1. sara and ben are twins .
+  2. they are not their mom .
+  3. they are not nice .
+  4. they are not nice .
+  5. they are not nice .
+  6. they are not happy .
+  7. they are not fun .
+
+=== S082
+PROMPT: lily liked to play with her purple ball .
+  1. they had fun and play with their toys .
+  2. they are happy and the little girl .
+  3. the dog was sad and cried .
+  4. the boy was sad and angry .
+  5. he was so happy that she ran to the park .
+  6. he felt so happy and have a new friend .
+  7. they had a big dog .
+
+=== S083
+PROMPT: anna and ben were going to the park with their mom .
+  1. they saw a big hill and enjoyed their lunch .
+  2. they were happy .
+  3. they were happy .
+  4. they were both very happy .
+  5. they had a big , yummy cake .
+  6. they were happy and thanked the team for their yummy cake .
+  7. they thanked each other and hugged them .
+
+=== S084
+PROMPT: tom and lily were playing with their toy planes .
+  1. they had a big toy cars and planes .
+  2. they were both very happy .
+  3. they are happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. they both learned that it ' s important to be careful and not care of them .
+
+=== S085
+PROMPT: lila and her mother went to the park .
+  1. she was so happy that he had a wonderful time together .
+  2. she was so happy that he had been able to get home .
+  3. he had a great time .
+  4. he was so happy that she could have a special place .
+  5. he was so happy and thanked the bird .
+  6. she said , " i ' m sorry .
+  7. she was so happy that he could never get a new bowl of ice cream .
+
+=== S086
+PROMPT: anna likes to play with her blue ball .
+  1. the dog is not fair .
+  2. the dog is not nice .
+  3. they are not happy .
+  4. the little girl was so happy to have fun .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S087
+PROMPT: lily and ben like to play pretend .
+  1. " ben says .
+  2. " ben says .
+  3. they are not nice .
+  4. " ben says .
+  5. they are not good .
+  6. they are happy .
+  7. they are not good .
+
+=== S088
+PROMPT: lily and ben were best friends .
+  1. they both played together and had fun .
+  2. they were happy and played together for hours .
+  3. they were happy and together , the other children playing .
+  4. they were both very happy and proud of their work .
+  5. the dog was happy and proud of their work .
+  6. they had many toys and books .
+  7. the little girl was so happy and proud of himself .
+
+=== S089
+PROMPT: tom and sam are best friends .
+  1. he says .
+  2. he was so excited to hear it .
+  3. he was so happy that they found a new friend .
+  4. the little girl was so happy and thanked her for a moment .
+  5. they did not want to be so happy .
+  6. they played together and had fun .
+  7. they were happy and thanked each other .
+
+=== S090
+PROMPT: sara and tom are twins .
+  1. they like to play with their toys .
+  2. they have many toys and books .
+  3. they are not nice .
+  4. they are not fun .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S091
+PROMPT: tim and sam like to play in the park .
+  1. sam likes to play with his toys .
+  2. sam likes blocks .
+  3. sam likes blocks .
+  4. sam likes blocks .
+  5. sam likes blocks .
+  6. sam likes blocks .
+  7. sam says , " ben has a tower .
+
+=== S092
+PROMPT: tom and sam are brothers .
+  1. sam says .
+  2. they are not fun .
+  3. they are not clean .
+  4. they are not sorry .
+  5. they are not happy .
+  6. they are not happy .
+  7. they are happy .
+
+=== S093
+PROMPT: tom and sam are brothers .
+  1. sam says , " are you fighting over the car .
+  2. you are not good . " sam says , " i love my car too .
+  3. you are not good . " sam says , " i want to play with your car too ?
+  4. you are not smart .
+  5. you are my car . " sam says , " i love your car too .
+  6. you are my car . " sam says , " i am sorry too .
+  7. you are not smart too .
+
+=== S094
+PROMPT: sara and ben are twins .
+  1. they like to play with their toys and books .
+  2. they have fun .
+  3. they are happy .
+  4. they have fun and play with their toys .
+  5. they have fun .
+  6. they have fun .
+  7. they have many toys and books .
+
+=== S095
+PROMPT: tim and sam were twins who liked to play outside .
+  1. they had many toys and books .
+  2. they liked to play with their toys and books .
+  3. they had many toys and books .
+  4. they liked their toys and books .
+  5. they had many toys and books .
+  6. they were not happy .
+  7. they were all happy and their toys .
+
+=== S096
+PROMPT: lily and ben were friends who liked to play outside .
+  1. " wow , look at this !
+  2. " let ' s go to the park ! " ben says .
+  3. they are very happy .
+  4. " maybe we can you are our friend .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S097
+PROMPT: tom and lily were playing with their toy planes .
+  1. they were very happy .
+  2. they thanked the boy and enjoyed it together .
+  3. they were happy and played together .
+  4. they had made their new friend .
+  5. they were happy and thanked the boy for their help .
+  6. they shared their friendship .
+  7. they were happy and their new friend .
+
+=== S098
+PROMPT: lily and ben are twins .
+  1. ben says .
+  2. they are twins .
+  3. they are not like the other cars .
+  4. they are not fun .
+  5. they are happy .
+  6. they are not good .
+  7. they are not happy .
+
+=== S099
+PROMPT: tom and lily were friends .
+  1. they were very happy to see their new stories .
+  2. they had many toys and books .
+  3. they were playing together .
+  4. they were happy and thanked their mom .
+  5. they were happy and their toys .
+  6. they thanked their mom and said goodbye .
+  7. they both shared their toys and books .
+
+=== S100
+PROMPT: lila and tom were twins .
+  1. they see their toys and books .
+  2. they say sorry .
+  3. they say sorry to each other .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S101
+PROMPT: tom and sam are best friends .
+  1. they are not good .
+  2. they are happy .
+  3. they are not good anymore .
+  4. they are not happy .
+  5. they are not happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S102
+PROMPT: tom and mia like to play with cards .
+  1. the card is broken .
+  2. they are happy .
+  3. they are not good .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. " thank you , ben .
+
+=== S103
+PROMPT: anna and ben love to decorate their room with things from nature .
+  1. they are not happy .
+  2. they are happy .
+  3. they are happy .
+  4. they are done their mom .
+  5. they are happy .
+  6. they are happy .
+  7. they are friends .
+
+=== S104
+PROMPT: lily was a big girl who liked to teach her little brother max how to do things .
+  1. the little girl was so proud of herself .
+  2. she was so proud of her work .
+  3. she was so proud of herself .
+  4. they said , " you should be careful to get back .
+  5. the end .
+  6. the bird was so happy that she could be dangerous .
+  7. the little girl was so happy that she had a wonderful time .
+
+=== S105
+PROMPT: lily liked to draw with her pen .
+  1. she had a pen that paper and draw pictures .
+  2. she had a picture of her own pen .
+  3. she was so happy to be free from her camera .
+  4. she was proud of her .
+  5. she had never seen anything like it before .
+  6. she had never seen a new before .
+  7. she was glad that her mom had been seen before .
+
+=== S106
+PROMPT: lily and her mom went to the theater to see a show .
+  1. she saw a big , shiny box and purple .
+  2. she asked her to be careful and listen .
+  3. her mom smiled and said , " i love you too .
+  4. you ' re not like lily .
+  5. i ' m sorry , lily .
+  6. she said , " i ' m sorry .
+  7. i ' m sorry , lily .
+
+=== S107
+PROMPT: mia and leo were best friends .
+  1. they were happy and safe .
+  2. they thanked the kind and friendly .
+  3. they thanked the kind man and said , " hello !
+  4. " that is not nice .
+  5. you can not share your cracker . " they both learned that it is important to be careful and respectful than before ever !
+  6. they learned that it is not fair .
+  7. they learned that it is not be good .
+
+=== S108
+PROMPT: lily and ben were best friends .
+  1. they were all jealous of lily .
+  2. they were both jealous of their friends .
+  3. they were both very happy and played together .
+  4. they were happy .
+  5. they were both very happy .
+  6. they had fun .
+  7. they were happy .
+
+=== S109
+PROMPT: anna and ben were twins who liked to play outside .
+  1. they liked to play with toys and run .
+  2. one day , they saw a big hill with many toys .
+  3. they wanted to play with the toys .
+  4. but the box was broken .
+  5. they put on their toys and throws them .
+  6. they are not nice .
+  7. they are not angry anymore .
+
+=== S110
+PROMPT: anna and ben love to decorate their room with things from nature .
+  1. they are happy .
+  2. they are not happy .
+  3. they did not know what is that ? " ben says .
+  4. " maybe we can ' t get your doll .
+  5. " maybe we can use the fork .
+  6. they are not good .
+  7. they are happy .
+
+=== S111
+PROMPT: tim and sam are friends .
+  1. sam like to play with their trucks .
+  2. sam says , trucks .
+  3. sam smiles .
+  4. sam says , " we are sorry .
+  5. we are sorry .
+  6. we are sorry .
+  7. we are sorry .
+
+=== S112
+PROMPT: tom and lily were twins who liked to play outside .
+  1. they are twins .
+  2. they are twins .
+  3. they are twins .
+  4. they are twins .
+  5. they are twins .
+  6. they are twins .
+  7. they are not happy .
+
+=== S113
+PROMPT: anna likes to play with her blue ball .
+  1. the dog is nice and shiny .
+  2. she was so excited to see what it is a nice dog .
+  3. he was so happy that she had found a special place .
+  4. she was so happy that he could help the bird .
+  5. she was so happy and thanked her for a moment .
+  6. he was so happy and have a good day .
+  7. she was so happy to have a new friend .
+
+=== S114
+PROMPT: anna and ben were twins who liked to play outside .
+  1. they say sorry to each other .
+  2. they were sorry for their mom .
+  3. they are sorry .
+  4. they are not nice .
+  5. they are not good .
+  6. they are not happy .
+  7. they are not sorry .
+
+=== S115
+PROMPT: lily and ben were friends who liked to play outside .
+  1. they had a big box and smooth blue ones to play .
+  2. they were so happy to have a new friend .
+  3. they were all so happy to have fun .
+  4. they were both so happy and thanked lily for a moment .
+  5. they both had a good time together and enjoyed their new game .
+  6. they were happy and thanked their mom for being so proud .
+  7. they thanked the race and enjoyed their new party for everyone .
+
+=== S116
+PROMPT: lila and ben were twins who liked to explore the woods near their home .
+  1. they were happy and excited .
+  2. the man said goodbye and waved goodbye .
+  3. they were very happy .
+  4. they are happy .
+  5. the little girl was so happy and thanked her for a moment .
+  6. she said , " yes !
+  7. she said , " thank you .
+
+=== S117
+PROMPT: mia and leo were best friends .
+  1. they were so happy and have fun .
+  2. they played together and had fun .
+  3. they were happy and grateful to the next day .
+  4. the little girl had so much fun .
+  5. the little girl was so happy and she had found a new friend .
+  6. they are happy .
+  7. the end of the day , and they were playing together .
+
+=== S118
+PROMPT: mark was a boy who liked to draw .
+  1. he was so happy and thanked the painter for his help .
+  2. he was so happy that they had been able to help .
+  3. he was so happy that she had been able to help her friends .
+  4. he was happy and thanked the fairy .
+  5. he was so happy that the beautiful picture of her friends .
+  6. the little girl was so happy to see that they knew he had a great time .
+  7. he had a big red boat .
+
+=== S119
+PROMPT: lila and tom were twins .
+  1. they were twins .
+  2. they were so happy and grateful .
+  3. they thanked the man and promised to be careful .
+  4. they learned that being careful not to make the boat .
+  5. they learned that sometimes we can always be careful and not listen to the man .
+  6. they learned that being careful not to always listen .
+  7. they learned their lesson and promised to always be careful not to break things .
+
+=== S120
+PROMPT: tim and sam are friends .
+  1. they are not sad .
+  2. sam and ben are friends .
+  3. sam and ben are not hurt .
+  4. they are not sad .
+  5. they are not good .
+  6. " thank you , ben .
+  7. they are happy .
+
+=== S121
+PROMPT: tom and lily were playing with their toy planes .
+  1. they were going to bed and a big smile .
+  2. they were happy and thanked the voice .
+  3. the little girl was so happy .
+  4. the end .
+  5. she said , " i don ' t want to see what you did .
+  6. she was so happy and excited to have a friend .
+  7. she was so happy and proud of herself .
+
+=== S122
+PROMPT: sam and mia were at the beach with their mom and dad .
+  1. they were so happy and see the big fish .
+  2. they had a fun time .
+  3. they were so happy and the girl thanked her mom for helping each other .
+  4. the next day , they were both so happy .
+  5. the boy was so happy that they had been able to help him .
+  6. they were happy and thanked the fish .
+  7. they were happy and the new friends .
+
+=== S123
+PROMPT: mark was a boy who liked to draw .
+  1. the little boy was so happy that he could go to his mom .
+  2. he was so happy to have fun .
+  3. the little girl was so happy to see her friend , she said .
+  4. she was so happy to be safe .
+  5. she was so happy that he could have been able to help the bird .
+  6. the little girl was so happy that she could help her mom .
+  7. she was so happy to have her new friend .
+
+=== S124
+PROMPT: lily liked to draw with her pen .
+  1. they were both very happy .
+  2. they had a great time .
+  3. they were so happy and proud of their work .
+  4. they had a lot of fun .
+  5. they were so happy and proud of their work .
+  6. they were happy .
+  7. they were happy and proud of their work .
+
+=== S125
+PROMPT: lila was a girl who liked to play with her toys .
+  1. she said , " that sounds like a great idea !
+  2. they had a lot of fun .
+  3. they were happy and proud of their work .
+  4. they did not like the other things .
+  5. they said , " thank you for the bird .
+  6. they are happy .
+  7. they learned that being mean is good .
+
+=== S126
+PROMPT: lily wanted to wear her new dress to the party .
+  1. she ran to her room and saw a dress .
+  2. she felt happy and proud .
+  3. she said , " thank you to mom .
+  4. she said , " i ' m sorry you are my dress .
+  5. i ' m sorry , ben .
+  6. i did not mean to you . " lily said , ben and sam nodded at first .
+  7. you did not want to share your doll .
+
+=== S127
+PROMPT: tim and sam were twins who liked to play outside .
+  1. they see a big dog .
+  2. they are very happy .
+  3. they are not good .
+  4. they are happy .
+  5. they are happy .
+  6. they are not happy .
+  7. they are happy .
+
+=== S128
+PROMPT: lily liked to cook with her mom .
+  1. lily ' s mom took her diary and put on the pan .
+  2. " i love you too .
+  3. they are happy .
+  4. she says , " i are you .
+  5. they are not good .
+  6. the cat said , " i love you too .
+  7. " i love you , lily .
+
+=== S129
+PROMPT: tom and mia were playing with their blocks .
+  1. mia says .
+  2. they are very happy .
+  3. they are sorry .
+  4. they are sorry .
+  5. they are not happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S130
+PROMPT: lily and ben were playing with clay .
+  1. it was a very dark and clay figure .
+  2. he was very happy and relieved .
+  3. he had a wonderful time playing in the garden .
+  4. he was so excited that she could help the cat .
+  5. he was very happy .
+  6. he was so happy and thanked the girl for him .
+  7. he was so happy and thanked the girl .
+
+=== S131
+PROMPT: tom and lily were friends .
+  1. they were very happy and played together .
+  2. they learned that sharing is caring .
+  3. they learned that sharing is important to be careful and share with others .
+  4. they were happy and have fun .
+  5. they were happy and together , mom .
+  6. they learned that sharing is caring and be careful .
+  7. they are not happy .
+
+=== S132
+PROMPT: sara and tom are twins .
+  1. they say sorry and dad .
+  2. they are not happy .
+  3. they are not happy .
+  4. they are not nice .
+  5. they are not happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S133
+PROMPT: lily liked to draw with her pen .
+  1. she is happy .
+  2. she was very proud of her .
+  3. the end .
+  4. he had a great time .
+  5. the bird was so happy to be safe .
+  6. she was so happy to be able .
+  7. she was so happy that he had been able to find the perfect way home .
+
+=== S134
+PROMPT: lily and ben were playing with clay .
+  1. they were very careful and playing with their toys .
+  2. they also wanted to make a mess .
+  3. lily and ben were playing with their toys .
+  4. they were very happy .
+  5. they said , " we can ' t have a friend .
+  6. we can have some toys and books .
+  7. we can use your blocks . " ben nodded and said , they have some fun toys with their books in the living room .
+
+=== S135
+PROMPT: lila and her mother went to the park .
+  1. he was so happy and thanked her .
+  2. she was so proud of her work and the dog .
+  3. he was so happy and proud of her .
+  4. she was so proud of her work .
+  5. she was so happy that the special day .
+  6. he was so happy that she had never seen anything .
+  7. the end of their work and he was so happy .
+
+=== S136
+PROMPT: lily was a big girl who liked to teach her little brother max how to do things .
+  1. the girl was so happy that she couldn ' t find her own home .
+  2. the man was happy and proud of her .
+  3. she wanted to play with her toys and books .
+  4. the little girl was so happy that she had made her feel better .
+  5. they had a big box and saw the hole .
+  6. she was so happy and excited .
+  7. she was so happy and proud of herself .
+
+=== S137
+PROMPT: lily wanted to make a card for daddy .
+  1. she said , " let ' s go to the store .
+  2. she asked the baby " , mommy .
+  3. she was very happy and said , " i don ' t worry .
+  4. she felt happy and hugged her .
+  5. she said , " i love you .
+  6. she said , " i ' m glad you are safe .
+  7. the dog was still happy , and said .
+
+=== S138
+PROMPT: lily and tom like to play with cars .
+  1. they are not happy .
+  2. they are not good .
+  3. " let ' s go ! " ben says .
+  4. they are not happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S139
+PROMPT: tom and mia like to play with cards .
+  1. tom likes to play with cards .
+  2. tom likes to play with his friends .
+  3. tom says , " sara has a doll .
+  4. tom runs to mia .
+  5. tom says , " sara says .
+  6. tom runs to sara .
+  7. tom says , " sara has a fork .
+
+=== S140
+PROMPT: sam was a soldier .
+  1. sam said , " you ' re welcome !
+  2. you ' re welcome , sam ! " lily said .
+  3. you ' re welcome , sam .
+  4. you are a good friend . " sam and lily smiled , they hugged each other ' s important to be kind !
+  5. they learned their lesson and promised to be good .
+  6. they learned their lesson .
+  7. they learned that being kind and important .
+
+=== S141
+PROMPT: lily and ben liked to play in the yard .
+  1. they liked to play with the ball .
+  2. they had a fun day .
+  3. they played with the ball .
+  4. they had fun and the ball .
+  5. they learned their lesson .
+  6. they learned their lesson .
+  7. they learned their lesson .
+
+=== S142
+PROMPT: lily and tom were brother and sister .
+  1. they both learned that sometimes we love you , lily .
+  2. they did not want to share them .
+  3. they learned that sharing is caring and love .
+  4. they learned that being good .
+  5. they were both very happy .
+  6. they were happy and proud of their work .
+  7. they were happy and have fun .
+
+=== S143
+PROMPT: tom and sam are friends .
+  1. sam says .
+  2. they are not sad .
+  3. " sam says .
+  4. they are sorry .
+  5. " maybe we are sorry .
+  6. they are not happy .
+  7. " ben says .
+
+=== S144
+PROMPT: lila was a girl who liked to play with her toys .
+  1. they were so happy and proud of their work .
+  2. they had a great time .
+  3. the next day , lily and her mommy went to a big bed .
+  4. she was so happy and proud of herself .
+  5. she was so happy and thanked her mommy .
+  6. she said , " let ' s go to the park .
+  7. they said , " ok !
+
+=== S145
+PROMPT: lily and ben were best friends .
+  1. they were happy and hugged each other .
+  2. they were happy and thanked the bird .
+  3. they were happy and thanked their mom for being so kind .
+  4. the boy was so happy and they ran to their mom .
+  5. he was so happy and proud of his mom .
+  6. they were happy and their mom .
+  7. they were happy and thanked the witch for her help .
+
+=== S146
+PROMPT: tom and sam are friends .
+  1. sam like to play with cars and trucks .
+  2. sam likes to play with cars and trucks .
+  3. sam says .
+  4. sam runs to mia .
+  5. sam sees mia says .
+  6. they runs to ben .
+  7. they are cars and trucks .
+
+=== S147
+PROMPT: tom and lily were friends .
+  1. " we are friends , but they did not know what the things .
+  2. they learned that sometimes we should not have fun .
+  3. they are happy .
+  4. they are happy .
+  5. they are not good .
+  6. they are not happy .
+  7. they are happy .
+
+=== S148
+PROMPT: anna and ben were going to the park with their mom .
+  1. " maybe we can see you .
+  2. the mule is not nice .
+  3. they are not happy .
+  4. they say sorry to each other .
+  5. they are not happy .
+  6. they are happy .
+  7. they are not happy .
+
+=== S149
+PROMPT: sam and mia were at the beach with their mom and dad .
+  1. they were so happy and proud of their work .
+  2. they were so happy and the boy was proud of himself .
+  3. they were so happy and their mom .
+  4. they were so happy that the robot was very proud of himself .
+  5. he had never seen before .
+  6. he was so happy and grateful .
+  7. he was so happy and grateful .
+
+=== S150
+PROMPT: sam was a soldier .
+  1. she felt a bit sad .
+  2. he wanted to help him .
+  3. he was so excited to see the toy again .
+  4. he was so happy and thanked the old man .
+  5. the man was so happy and thanked him .
+  6. they were happy .
+  7. they played together and had lots of fun .
+
+=== S151
+PROMPT: lily and tom like to play with cars .
+  1. they have fun .
+  2. they have fun .
+  3. they are happy .
+  4. they have cars and trucks .
+  5. they have cars and trucks .
+  6. they have cars and trucks .
+  7. they are cars and trucks .
+
+=== S152
+PROMPT: tom and sam are brothers .
+  1. they are not good .
+  2. " i ' m sorry , ben .
+  3. they are happy .
+  4. they are happy .
+  5. they are not happy .
+  6. they are not happy .
+  7. they are not happy .
+
+=== S153
+PROMPT: lily and ben are friends who like to play with their dogs .
+  1. they are not nice .
+  2. the dog is not mean .
+  3. they are not good anymore .
+  4. they are happy .
+  5. the end .
+  6. he was so happy and proud of herself .
+  7. he was so happy and proud of himself .
+
+=== S154
+PROMPT: tom liked to sort his toys .
+  1. he did not know how to do .
+  2. he was very happy .
+  3. he was very happy and thanked his mom .
+  4. he said , " thank you for mom .
+  5. he felt happy and his friends .
+  6. they were happy and proud of their work .
+  7. they were happy and proud of their work .
+
+=== S155
+PROMPT: lila and her mother went to the park .
+  1. she saw a big dog .
+  2. she asked her mom if she could play with them .
+  3. her mom said yes .
+  4. lily said that mom .
+  5. she said they were sorry for lily .
+  6. lily said she was sorry and told her mom .
+  7. lily said she was sorry and told her mom about being mean .
+
+=== S156
+PROMPT: lila and ben were playing in the garden .
+  1. the dog said , " thank you !
+  2. " i ' m sorry , ben .
+  3. they are not happy .
+  4. they are happy .
+  5. they were so happy and thanked the nice lady for .
+  6. they are happy .
+  7. the little boy was so happy that he couldn ' t find his way .
+
+=== S157
+PROMPT: tom and lily were playing in the park .
+  1. they were very glad that their cars and trucks .
+  2. they were so happy and proud of their cars .
+  3. they had never seen a new game .
+  4. they were happy and thanked the other animals .
+  5. they were happy and grateful .
+  6. they were safe and happy .
+  7. they thanked the other animals and laughed .
+
+=== S158
+PROMPT: sara and ben were friends who liked to play in the park .
+  1. they are not happy .
+  2. sara and ben are twins .
+  3. they are not good .
+  4. they are not happy .
+  5. they are not happy .
+  6. they are happy .
+  7. they are not nice .
+
+=== S159
+PROMPT: tim and sam are friends .
+  1. sam and mia are friends .
+  2. they are not hungry anymore .
+  3. they are not happy .
+  4. they are happy .
+  5. they are happy .
+  6. they are happy .
+  7. they are happy .
+
+=== S160
+PROMPT: lily and ben were playing in their room .
+  1. they liked to play in the room and have fun .
+  2. they have a big box and toys .
+  3. they have many toys and books .
+  4. they have fun and play nicely .
+  5. they have fun .
+  6. they have fun .
+  7. they have fun .
+
+=== S161
+PROMPT: lila and tom were twins .
+  1. " lila said .
+  2. " lila said .
+  3. they both pulled and hard .
+  4. they are twins .
+  5. they are twins .
+  6. they were both very happy .
+  7. they were very happy .
+
+=== S162
+PROMPT: lily and ben are twins .
+  1. they are twins .
+  2. they are twins .
+  3. they are twins .
+  4. they are twins .
+  5. they are twins .
+  6. they are twins .
+  7. they are twins .
+
+=== S163
+PROMPT: lily and ben were playing with clay .
+  1. she hurriedly grabbed her mom and dad picked up the clay figure to make it handled shaping vases with a pig .
+  2. he was so excited that she had a big smile .
+  3. it was a special way that she could help her mom .
+  4. he was so excited that she could do .
+  5. he was so happy that she could help him .
+  6. he was so happy that she had a lot of fun .
+  7. he was so happy and thanked the figure .
+
+=== S164
+PROMPT: sara and ben were friends who liked to play in the park .
+  1. sara says .
+  2. she says , " ben is not are sorry .
+  3. they are not nice .
+  4. they are not nice .
+  5. they are not good .
+  6. " we are sorry , ben .
+  7. they are not happy .
+
+=== S165
+PROMPT: lily and ben were playing in their room .
+  1. they did not know what to do .
+  2. " i don ' t know you can not keep them safe .
+  3. " the dog is not nice .
+  4. they did not like the dog .
+  5. they did not like the comet .
+  6. " thank you , ben .
+  7. " maybe we can you help me .

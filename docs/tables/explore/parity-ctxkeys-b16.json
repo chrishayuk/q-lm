@@ -1,0 +1,7 @@
+{
+ "state": "runs/explore/bnd006-b16.npz",
+ "positions": 434,
+ "positions_with_context": 356,
+ "logits_max_abs": 2.6645352591003757e-14,
+ "engine": "engine_candidate"
+}

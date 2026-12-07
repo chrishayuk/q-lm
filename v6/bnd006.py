@@ -32,6 +32,8 @@ ap.add_argument("--from", dest="src", default=None)
 ap.add_argument("--pqc", default="runs/explore/bnd002-PQC@H2xLR.npy")
 ap.add_argument("--win", type=int, default=3)
 ap.add_argument("--rc", type=int, default=16, help="rank of the contextual key")
+ap.add_argument("--snapshots", action="store_true", help="save every 5th iterate as NAME-itK.npz and do not stop early (mixtures: dev bits alone do not select)")
+ap.add_argument("--synth-v2", action="store_true", help="entity-diverse generated stories (synth_bind.use_v2)")
 ap.add_argument("--synth", type=int, default=0, help="QLM-BND-008: add N generated binding stories (v6/synth_bind.py) to the training sentences")
 ap.add_argument("--no-ctx", action="store_true", help="contextual keys off (Qc = C = 0)")
 ap.add_argument("--link", action="store_true", help="QLM-BND-007: mention links G1, G2 (v6/hist_bind.py HistLink)")
@@ -177,6 +179,8 @@ def main():
         sid_tr = stories("data/ts/train.txt.story", b_)[a_:]
         if A.synth:
             import synth_bind as SB
+            if A.synth_v2:
+                SB.use_v2()
             index = {w: i for i, w in enumerate(vocab)}
             has_end = tr[0][-1] == V
             base = max(sid_tr) + 1
@@ -237,10 +241,12 @@ def main():
             b_ = float(hd.tok_bits(unpack(st, groups, x)).mean())
             hist_.append(f"{it[0]}: {b_:.4f}")
             print(f"  {A.name} {hist_[-1]} ({time.time() - t0:.0f}s)", flush=True)
+            if A.snapshots:
+                np.savez(f"runs/explore/bnd006-{A.name}-it{it[0]}.npz", **unpack(st, groups, x))
             if b_ < best[0] - 1e-5:
                 best[:] = [b_, x.copy(), it[0]]
                 np.savez(f"runs/explore/bnd006-{A.name}.npz", **unpack(st, groups, x))
-            elif it[0] - best[2] >= 20:
+            elif it[0] - best[2] >= 20 and not A.snapshots:
                 raise Stop("early stopping (dev 0-999)")
 
     stop = "iteration cap"

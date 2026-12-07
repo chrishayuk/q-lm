@@ -4,6 +4,54 @@ Five-hour benchmark-driven pre-training run (about 01:10 to 06:10 GMT), set by t
 (qlm-bench worktree, a separate session) is the independent evaluator and reports aggregates only. Status: EXPLORATORY.
 Development data only: TinyStories dev and synthetic probes written here. No public benchmark item was read by this side.
 
+## Morning summary (joint with BENCH-001; numbers checked by BENCH-001)
+
+**Before:** G3H2xL (the night's starting checkpoint). **After:** dv3-ro100k-engine = the BND-005 distance-aware story
+read + INT block (from 06 Dec) with its readout refitted on ~100k sentences tonight. Runs on released qlm 0.2.2 by
+composition (`v6/engine_candidate.py`, spec `docs/tables/explore/candidates/dv3-ro100k-engine.json`).
+
+| measure | G3H2xL | dv3 | **dv3-ro100k** | how measured |
+|---|---|---|---|---|
+| TinyStories ppl, BENCH smoke-r2 (same vocabulary; FR 62.6) | 35.5 | 33.5 | **29.7** | BENCH-001 |
+| TinyStories story ppl, in domain (dev, story memory on) | 17.56 | 16.09 | **14.07** | `v6/ctxgain_ts.py` |
+| TinyStories dev bits (research protocol) | — | 3.950 | **3.725** | `v6/bnd005.py eval` |
+| Blind coherent horizon (sentences; 2 readers × 2 passes) | 0.83 to 0.88 | 1.60 to 1.67 | **1.81** | `v6/blind.py`, 55 fresh prompts |
+| Stories keeping the same characters | 59 to 62% | 70 to 74% | **81%** | blind readers |
+| Story progress (of 8) | 1.30 | 2.08 | **2.39** | blind readers |
+| LAMBADA accuracy (full) | 0.4% | 1.1% | **1.3%** (+0.8 ± 0.1 pp) | BENCH-001, paired |
+| ARC-Easy | 22% | — | +0.3 ± 0.4 pp (no change) | BENCH-001 |
+| bAbI-where 1 / 2 / 3, paired pp (ro100k vs G3H2xL; dv3 vs G3H2xLR) | — | −2.9 / −1.6 / −1.7 | +0.2 / +1.9 / +0.8 (± 1.3 / 1.1 / 0.8); vs dv3 +5.4 / +5.1 / +2.6 | BENCH-001; below the recency control (34.7 vs 52.7) |
+| LAMBADA earlier-sentence gain (nats) | 1.90 | — | 2.04 ± 0.15 (GPT-2 6.35) | BENCH-001 |
+| In-domain earlier-sentence gain (nats/token) | 0.377 | 0.548 | **0.572** | `v6/ctxgain_ts.py` |
+| Binding / composition (COMP-001, held out) | 0.50 | 0.50 | 0.50 | `v6/comp001.py` |
+| Throughput score / generate (tok/s) | 892 / 886 | 963 / 993 | 1023 / 1004 | BENCH-001, back to back |
+| Training cost of tonight's step | — | — | 1 h 45 min, 13 cores, readout only | |
+
+**What helped:** scale of the readout fit (30k → 100k sentences) on top of the story read. It improves every
+in-domain measure and the blind reading, adds +0.8 pp LAMBADA, and recovers dv3's bAbI retrieval regression
+(+5.4 pp task 1 vs dv3). PrOntoQA, CLUTRR and ARC-E do not move; GSM8K and SVAMP stay at the floor (tracked only).
+
+**What failed (all recorded below, with negative results kept):**
+- Learned contextual keys trained on TinyStories (BND-006).
+- Fitted mention links (BND-007; they bind when set by hand but cost TinyStories bits).
+- A binding corpus mixture: it memorises 11 training names (S2: in-distribution 0.73 / 0.68), learns nothing with 100
+  diverse names at rank 16 or 64, and never transfers to held-out entities (BND-008).
+- Fixed prefix-similarity addressing: it binds held out (location 0.61, one hop 0.74), but costs +0.13 to +2 bits on
+  TinyStories.
+
+**Architectural finding.** Story memory is lexical reuse, not binding. The information needed to bind is present:
+frozen-state probes decode the owner at 100% and the asked-about name at 100%. What fails is addressing. Every
+addressing signal that binds the probe is too coarse for natural stories, where almost every sentence mentions the
+protagonist and most prefixes look alike. Next-word prediction on TinyStories does not select a finer signal.
+
+**Next step towards completing TinyStories (recommended).**
+1. Keep scaling the readout and INT fit (100k converged, then the full corpus): the cheapest measured gain on every axis.
+2. Attack the dominant remaining failure in blind reading: restatement loops (46 of 165 breaks) and sentence-level
+   nonsense (46). A distance-aware "already said" penalty is in the read's family (M_d exists; it is not yet fitted
+   against loops).
+3. For binding: address by the **entity** the prefix is about (the name is decodable at 100% from the query state), not
+   by the whole prefix. A probe-first experiment, outside the pre-training critical path until 1 and 2 land.
+
 ## Pre-registered prediction (written 02:20, before any bAbI run of a binding candidate)
 
 A read that BINDS (selects the remembered word whose sentence is about the entity asked for) should raise bAbI-where
@@ -65,3 +113,95 @@ bAbI is scored once per frozen candidate by BENCH-001; it is not used for select
 sentence is within the last 3 sentences in 86.6% of items; task 2: median 14 sentences, both needed sentences within
 the last 3 in about 20%). Any later change of the read's window is therefore design-exposed for bAbI task 2. A window
 change must be justified on TinyStories alone, and bAbI task 2 results for it are marked exposed.
+
+8. **BND-008: a corpus that demands binding (03:30, in progress).** Learned contextual keys (BND-006's mechanism) fitted
+   on TinyStories sentences 60,000 to 69,999 plus generated binding stories (`v6/synth_bind.py`; names, objects, places
+   and verbs disjoint from the probe; no bAbI location word), every 5th iterate kept (dev bits alone cannot select under
+   a mixture). Engine port of contextual keys: qlm branch `engine/story-read-context-keys` (2fd590d), parity with numpy
+   2.7e-14 over 434 positions; snapshots are probed through the engine (`v6/comp001.py --spec`, `v6/synth_check.py`).
+   - S2 (2,000 stories, 11 names): in distribution binding is learned (iteration 15: location 0.69, +1.9 nats; chain
+     0.67, +1.7; dv3 0.51 / 0.50), held out it is not (0.50 on every probe task). TinyStories dev +0.006 to +0.014 bits.
+   - S3 (500 stories): no TinyStories cost (3.9457 to 3.9508), no binding at iterations 5 and 10.
+   - Reading: with 11 training names the bilinear keys learn those names, not "the same entity". S4 uses 100 names mined
+     from TinyStories ("named X"), 22 places, 29 objects and varied verbs (`docs/tables/explore/synth-bind-entities-v2.json`).
+
+9. **In-domain context use (QLM-CTX-TS-001, `v6/ctxgain_ts.py`).** 300 TinyStories dev stories (first sentence at index
+   >= 3000), last sentence scored after its own earlier sentences, after another story's (fixed derangement) and after
+   none; whole-story perplexity with story memory on (END included; not comparable with BENCH-001's smoke ppl, which
+   uses the validation split, `<unk>` handling and its own boundaries).
+
+   | model | story ppl | earlier gain (nats/token) | gain vs none |
+   |---|---|---|---|
+   | FR | 25.63 | 0.000 | 0.000 |
+   | FR-story | 19.98 | 0.398 ± 0.017 | 0.307 |
+   | G3H2xL | 17.56 | 0.377 ± 0.016 | 0.294 |
+   | G3H2xLR | 17.38 | 0.380 ± 0.016 | 0.295 |
+   | dv3-engine-nocache | 17.52 | 0.317 ± 0.016 | 0.211 |
+   | **dv3-engine** | **16.09** | **0.548 ± 0.025** | 0.315 |
+
+   In domain, the BND-005 read on top of the cache is a real step over its parent: ppl −7.4%, earlier-sentence context
+   use +44%. On public benchmarks it shows only as +0.7 pp LAMBADA and −3 pp bAbI retrieval (anti-recency).
+
+10. **Generation (fresh prompts rows 64-127, 55 distinct, T 0.6, top-p 0.8, seed 701).** With the engine's scoring
+   story coefficients the cache produces degenerate loops ("leo leo leo ...") for every model: generation needs the
+   BND-005 setting (in_sentence 6.0, cache_content 0). With it: distinct bigrams G3H2xL 0.25, G3H2xLR 0.24, dv3 0.28;
+   repeated sentences 46%, 48%, 33%. No model writes coherent stories; dv3 loops less (restatement: "they are friends").
+   - S4 (3,000 entity-diverse stories, rank 16) and S5 (the same, rank 64, 20,480 parameters): no binding even IN
+     distribution by iteration 15 to 20 (fresh v2 stories: location 0.54 to 0.55, chain 0.51; dv3 the same), TS cost
+     +0.004 to +0.009 bits. So the rank was not the bottleneck: S2's in-distribution binding was memorisation of 11
+     names, and a general "same entity" match was not found by local credit through the frozen readout in this budget.
+     **No binding candidate tonight.** Stopped at 04:00 to give the scale run the machine.
+   - **Prefix-similarity addressing (fixed, not learned; 04:05).** Contextual keys set by hand to a scaled identity:
+     the query's within-sentence read of the current prefix (first-pass dims 0-63) against the read of the prefix that
+     predicted each remembered word (state dims 64-127, standardised), one scalar γ. Held-out probe:
+     γ 1: bind 0.52 / loc 0.51; γ 3: 0.56 / 0.54, hop1 0.61; γ 10: 0.58 / 0.60, hop1 0.68, chain 0.54; γ 30: loc 0.61,
+     hop1 0.74, chain 0.56. **The first held-out binding of the night, from structure alone**, but TinyStories dev
+     bits 4.082 at γ 1 (+0.13) and 5.95 at γ 10: in natural stories most prefixes resemble each other ("he went to the"),
+     so the score overrides lexical addressing. Same lesson as BND-007 (links): a binding signal that ignores *which*
+     entity the prefix is about is too coarse. Not a candidate. The useful version would match the prefix's entity
+     (the name decoded at 100% from the query state, finding 2), not the whole prefix: next step, not tonight.
+
+11. **Blind reading (the primary objective's measure; 04:20).** 165 stories (55 fresh prompts × G3H2xL, G3H2xLR, dv3),
+   mixed with neutral ids, two independent readers (forward and reverse order; exact agreement 78%, within one 91%).
+   Files: `docs/stories/overnight-1207/blind/`.
+
+   | arm | coherent horizon (sentences) | first-sentence breaks | well-formed of first 5 | same character | progress (of 8) | main break types |
+   |---|---|---|---|---|---|---|
+   | G3H2xL | 0.88 | 56% | 84% | 62% | 1.33 | nonsense 47, character 29, loop 15 |
+   | G3H2xLR | 0.86 | 49% | 87% | 57% | 1.37 | nonsense 38, character 32, loop 22 |
+   | **dv3** | **1.67** | **26%** | 83% | **74%** | **2.09** | nonsense 52, loop 40, character 7 |
+
+   Paired by prompt against G3H2xL: dv3 horizon **+0.79 ± 0.27** (better on 36, worse on 13 of 55), progress +0.76 ± 0.20;
+   G3H2xLR −0.02 ± 0.20 (no difference). **dv3 roughly doubles the coherent horizon and cuts character breaks by 4×**
+   (29 → 7), trading them for loops (15 → 40), as BND-005 found. No arm writes a complete coherent story: the
+   ceiling is still sentence-level well-formedness (~84%) and restatement.
+
+12. **dv3-ro100k: scale the readout (the scorecard candidate; 04:30).** dv3 with only its readout W refitted on ~100k
+   TinyStories train sentences (from 30k; `v6/bnd005.py refit dv3-ro100k --from runs/explore/bnd005-dv3.npz`, 148
+   L-BFGS iterations, budget-stopped, not converged; about 1 h 45 min on 13 cores). Spec
+   `docs/tables/explore/candidates/dv3-ro100k-engine.json` (sha256 ddca9149…2dde), runs on released qlm 0.2.2.
+   - TS dev bits (dev.txt, disjoint from train) 3.9496 → **3.7253 (−0.224)**; every class improves (copy 6.34 → 5.80,
+     cross-sentence 5.9 to 6.0, new words 5.87).
+   - In-domain (finding 9's protocol): story ppl 16.09 → **14.07** (−12.6%; G3H2xL 17.56); earlier-sentence gain
+     0.548 → 0.572 ± 0.028; gain vs none 0.315 → 0.373.
+   - COMP-001: copy 1.00 (+11.6 nats); binding, hops, kinship 0.50 (unchanged; the readout cannot change addressing).
+   - Blind reading 2 (two new readers, G3H2xL / dv3 / dv3-ro100k on the same 55 prompts, exact agreement 85%):
+
+     | arm | horizon | first-sentence breaks | same character | progress | breaks |
+     |---|---|---|---|---|---|
+     | G3H2xL | 0.83 | 54% | 59% | 1.30 | nonsense 43, character 28, loop 18 |
+     | dv3 | 1.60 | 23% | 70% | 2.08 | nonsense 43, loop 40, character 12 |
+     | **dv3-ro100k** | **1.81** | **21%** | **81%** | **2.39** | nonsense 46, loop 46, character 7; one story judged coherent throughout |
+
+     Paired against dv3: horizon +0.21 ± 0.24 (not significant), progress **+0.31 ± 0.17** (31 better, 16 worse),
+     same character +0.11 ± 0.07. The dv3-vs-G3H2xL step **replicates** with new readers (−0.77 ± 0.22). Reading the
+     stories: ro100k writes more varied, more on-topic sentences ("they liked to play hide and seek . they played hide
+     and seek . they played together and had fun ."), with the residual failure being restatement and tense/agreement
+     slips. Distinct bigrams 0.28 → 0.30; repeated sentences 33% → 27%.
+   - Public benchmarks: scored once by BENCH-001 (pending at 04:30).
+
+### Engine branch status
+`engine/story-read-context-keys` (qlm, 2fd590d, local): `cargo fmt --check`, `cargo clippy --all-targets -D warnings`
+and the workspace tests (release, excluding qlm-python) pass. Not pushed: the mechanism it carries (learned contextual
+keys) did not produce a candidate tonight, so it is a parked, qualified port rather than a PR to merge. Build-stamp
+note: a wheel built before the commit reports ENGINE_REVISION 3fecaa7-dirty; rebuild from the commit before any use.
