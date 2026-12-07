@@ -1,0 +1,7 @@
+b4cf2e427e5bf5dc1bd3ed7124f523fc32cc46f3237eef83a859bc9220b35a59  docs/tables/explore/candidates/ov-st-mix4em.json
+024f607a9a1078daf056659892e77a28c28e5a6b9a6dcf9fa256d15f87bd9446  docs/tables/explore/candidates/st-mix4em.json
+cb4de8c8e5f1613822df8784212a32d8e57c3ee5148ce16c759ede788e0488fe  docs/tables/explore/candidates/st-mix4em-gen.json
+f476265c1d6086b21ba2f73b3eda55965f7f54566b4be1fc1eae950b50b434f7  runs/explore/arch038-stats-em.pkl
+e9bcac772f81a93661f8d7d1b9ad53b5c2440d6b6de51232e7b20cae84378019  v6/state.py
+25fc20afa705cf6ae443f27a747acb35d394990b7cdd4e685b2868b734f2876c  v6/state_em.py
+ed0959c638b264f64ae007911bceea4df9b80d4828e96431341e4715625681fd  v6/openvocab.py

@@ -1,0 +1,829 @@
+{
+ "arm": "emg",
+ "spec": "docs/tables/explore/candidates/st-mix4em-gen.json",
+ "checkpoint_id": "state(ebc=0.5,k=64,det=0.3,gamma=0,rho=0.5,carry=1,rec=0.5,topic=1,consume=0,stats=runs/explore/arch038-stats-em.pkl,post_k=50.0,beta=0,em=1)+entcons(new=-1.77,old=0.119)+kn4mix(a=0,b=0,c=0)+candidate:dv3-ro100k-engine-gen@60cba131d359",
+ "T": 0.6,
+ "top_p": 0.8,
+ "seed": 701,
+ "stories": [
+  {
+   "row": 64,
+   "story": [
+    "once upon a time , there was a little bird who lived in a nest in a tree .",
+    "every morning , the bird flew away .",
+    "the bird was very happy and grateful .",
+    "the bird was so happy and grateful .",
+    "the bird was so happy and thanked him for being such a good friend .",
+    "from that day on , the bird was so happy to be able to help others .",
+    "the bird was so happy that he forgot to thanked the bird and they became good friends .",
+    "from that day on , the bird flew away ."
+   ]
+  },
+  {
+   "row": 65,
+   "story": [
+    "danny was a young boy who always wanted to be a fireman when he grew up .",
+    "he was so excited and asked his mum if he could help .",
+    "he asked his mum if he could borrow a if it was .",
+    "he was so happy and thanked his mum .",
+    "he thanked the fireman for his help .",
+    "he thanked the fireman for his help .",
+    "he was so happy that he could help his friend .",
+    "he thanked his friend for the help ."
+   ]
+  },
+  {
+   "row": 66,
+   "story": [
+    "once upon a time there was a graceful cat who lived in a little house in the woods .",
+    "the cat was scared , but he knew that his woods .",
+    "the cat was scared , but he knew that his mom had a great time .",
+    "the cat was sad .",
+    "the cat was sad and he knew that his mom would be more careful .",
+    "from that day on , the cat was happy to have his mom .",
+    "the cat was happy to have a friend .",
+    "the cat was very happy and thanked his mom for helping him ."
+   ]
+  },
+  {
+   "row": 67,
+   "story": [
+    "once there was a little girl named jane .",
+    "jane loved to play outside in the garden .",
+    "she saw a big bird in the garden .",
+    "she was so excited to see the flowers .",
+    "she ran to her mom and dad .",
+    "she ran to the garden and said , \" look at my flowers .",
+    "she was so excited and ran to the garden .",
+    "she was so excited and ran to the garden ."
+   ]
+  },
+  {
+   "row": 68,
+   "story": [
+    "once upon a time , there was a little girl named sarah .",
+    "sarah was very excited to see what she had done .",
+    "she wanted to find a way out of the store , and they were so excited !",
+    "she looked at the store , and said goodbye .",
+    "she had a big smile and said , \" yes !",
+    "the little girl was so happy !",
+    "she smiled and said , \" thank you so much !",
+    "you are so good ! \""
+   ]
+  },
+  {
+   "row": 69,
+   "story": [
+    "once upon a time , there lived a loving brother and sister .",
+    "the little girl was so happy and excited to have a new friend .",
+    "she was so happy and thanked the brother .",
+    "she was so happy that he had been able to help .",
+    "the little girl was so proud of herself .",
+    "she had a wonderful time and the brother was so happy that he could help .",
+    "the little girl was so happy to have a new friend .",
+    "from that day on , the little girl was happy and proud of herself ."
+   ]
+  },
+  {
+   "row": 70,
+   "story": [
+    "once upon a time , there was a little girl named lucy .",
+    "she loved to play outside and explore the world around her .",
+    "one day , lucy was playing in the garden .",
+    "she was so excited !",
+    "she grabbed the garden and put it in a special place .",
+    "she was so excited that he couldn ' t wait to explore the world .",
+    "the explore .",
+    "it was a big , furry animal ."
+   ]
+  },
+  {
+   "row": 71,
+   "story": [
+    "once there was a squirrel who wanted to stand .",
+    "he wanted to show his friends .",
+    "he asked his friends to help him .",
+    "he said , \" yes !",
+    "i ' m so glad you found a big piece of cheese .",
+    "the moral of this story is that it ' s important to be kind and not make any glad .",
+    "the kind person smiled and said , \" you are so pretty .",
+    "\" thank you , mom ."
+   ]
+  },
+  {
+   "row": 72,
+   "story": [
+    "once upon a time there was a little girl named emma .",
+    "emma loved to play outside in the garden .",
+    "one day , emma wanted to play outside .",
+    "she saw a beautiful butterfly and wanted to catch it .",
+    "she asked her mom , \" can i catch it ? \"",
+    "\" yes , it ' s so pretty ! \"",
+    "\" let ' s go ! \"",
+    "\" yes , i can !"
+   ]
+  },
+  {
+   "row": 73,
+   "story": [
+    "once there was a little boy called jack .",
+    "he was very excited to try and get it .",
+    "he was so happy and excited to try the new things .",
+    "he had a great time and was very happy .",
+    "he was very happy and thanked the kind man .",
+    "he was glad that his mom had a great time .",
+    "he was very proud of himself .",
+    "he had never been so brave and strong ."
+   ]
+  },
+  {
+   "row": 74,
+   "story": [
+    "jack was a young boy and he used to live in the city .",
+    "he was very happy and thanked his mom .",
+    "he had a great day .",
+    "he was happy to have a new friend .",
+    "he thanked the great used his thanked the city .",
+    "he was happy and proud .",
+    "he thanked the great used his new city .",
+    "he was happy to have such a good friend ."
+   ]
+  },
+  {
+   "row": 75,
+   "story": [
+    "once upon a time there was a bright little girl named mia .",
+    "she loved to play outside and explore .",
+    "one day , mia ' s mom said .",
+    "she saw a big tree with many leaves .",
+    "she thought it was a little girl .",
+    "she was so happy that her mom had to be careful .",
+    "she was so happy that he had been able to help .",
+    "she was glad to be able to explore and learn new things ."
+   ]
+  },
+  {
+   "row": 76,
+   "story": [
+    "little daisy and her dad were walking through the woods one day .",
+    "she was a very special .",
+    "the little girl was so excited .",
+    "she picked up the woods and found a big box .",
+    "she was so happy that he had a great idea .",
+    "she was so happy and he started to get a bit .",
+    "he was so happy to see the fairy .",
+    "the fairy had a big smile on his face ."
+   ]
+  },
+  {
+   "row": 77,
+   "story": [
+    "once upon a time , there was an ancient forest .",
+    "the end .",
+    "one day , the little girl was so happy and he couldn ' t wait to play with it .",
+    "the little girl was so happy that he could help .",
+    "the little girl was so happy to have such a good friend .",
+    "the little girl was so happy and thanked her mommy for helping her .",
+    "from that day on , the little girl learned her lesson and promised to be more careful .",
+    "from that day on , the little girl learned her lesson and never forgot to be careful ."
+   ]
+  },
+  {
+   "row": 78,
+   "story": [
+    "once upon a time , there was a young girl named maia .",
+    "one day , a little girl named lily .",
+    "she was very happy and proud .",
+    "one day , she saw a big tree .",
+    "she wanted to see what was wrong .",
+    "she wanted to play with her toys and eat them .",
+    "she said , \" you ' re welcome .",
+    "i ' m sorry , lily ."
+   ]
+  },
+  {
+   "row": 79,
+   "story": [
+    "once upon a time , there lived a special alligator .",
+    "it was very special .",
+    "one day , a little girl named lily .",
+    "she was so excited that it had to be kind .",
+    "she went to the park with her mom .",
+    "she was so excited to go on a walk .",
+    "she was so happy to have found a new friend .",
+    "she was so happy to have a new friend ."
+   ]
+  },
+  {
+   "row": 80,
+   "story": [
+    "once , there was a little boy in a distant place .",
+    "he was so happy that his mommy had a special place where the boy could play with .",
+    "he was so happy that his mommy had made the place where they could play with it .",
+    "the boy was so happy that he could help .",
+    "he was so happy and thanked the place .",
+    "he was happy and thanked the place .",
+    "he was glad that his mom had to help .",
+    "he was so happy to have a new friend ."
+   ]
+  },
+  {
+   "row": 81,
+   "story": [
+    "once there was a patient named pam .",
+    "she was three years old and loved to explore .",
+    "one day , she saw a big puddle .",
+    "she wanted to get closer , but it was too late .",
+    "she ran to her mom and dad , but it was too late .",
+    "the man was so happy to have a friend .",
+    "he was so happy that she could help the little girl .",
+    "she was so happy to be free ."
+   ]
+  },
+  {
+   "row": 82,
+   "story": [
+    "one day , bob and sarah were playing in the park .",
+    "bob looked at the park , and he saw a big tree .",
+    "he looked at the sarah and said , \" i ' m sorry .",
+    "i ' m sorry , mommy .",
+    "i did not mean to hurt you .",
+    "i did not mean to hurt you .",
+    "i did not mean to hurt you .",
+    "i did not mean to hurt you ."
+   ]
+  },
+  {
+   "row": 83,
+   "story": [
+    "once upon a time there was an adorable turkey named peter .",
+    "he was very curious and decided to go on an adventure .",
+    "he was very happy and said , \" yes !",
+    "he was so excited !",
+    "he hopped around the meadow , but it was so much fun !",
+    "the end .",
+    "he was so happy and thanked the girl for helping him .",
+    "from that day on , the little girl was so happy ."
+   ]
+  },
+  {
+   "row": 84,
+   "story": [
+    "davey was walking in the forest when he saw something weird .",
+    "he was so excited to see what it was .",
+    "he looked around and saw a big , yellow ball .",
+    "he saw a big , juicy apple !",
+    "he was so excited !",
+    "he grabbed the ball and ran away .",
+    "he was so happy and thanked the ball .",
+    "he thanked the ball and ran away ."
+   ]
+  },
+  {
+   "row": 85,
+   "story": [
+    "john was a jolly infant .",
+    "he was very excited and wanted to get a closer look .",
+    "he ran to the big tree and started to climb .",
+    "he tried to get it , but the infant ' s owner was very happy and said , \" hi there !",
+    "the boy was so happy and he started to get tired .",
+    "he was so happy to see the animals .",
+    "he thanked the infant and then said goodbye to his friends .",
+    "he was so happy to be safe and sound ."
+   ]
+  },
+  {
+   "row": 86,
+   "story": [
+    "once upon a time , there was a nation full of loyal people .",
+    "the people were happy and excited .",
+    "she wanted to play with it .",
+    "but then , a big storm came .",
+    "the little girl was so happy and said , \" i ' m sorry .",
+    "i ' m glad you like the cat .",
+    "the cat was so happy and grateful .",
+    "the cat was happy and thanked her ."
+   ]
+  },
+  {
+   "row": 87,
+   "story": [
+    "once upon a time , there was a small baby called chris .",
+    "the baby was very excited .",
+    "he wanted to go for a walk .",
+    "he wanted to play with the small called out .",
+    "he asked the boy if he could have a big , strong bear .",
+    "the bear was so excited to try it .",
+    "he was so excited !",
+    "he was so excited !"
+   ]
+  },
+  {
+   "row": 88,
+   "story": [
+    "once upon a time there was a fat plane .",
+    "it was a big , shiny box .",
+    "it was a shiny and had lots of fun .",
+    "one day , a little girl named lily went to the park .",
+    "she saw a big , shiny box .",
+    "it was a big , scary tree .",
+    "she was so excited to go on the slide .",
+    "she went to the park ."
+   ]
+  },
+  {
+   "row": 89,
+   "story": [
+    "once , there was a girl named lily .",
+    "she loved to play with her friends .",
+    "one day , she found a shiny rock on the ground .",
+    "she was so excited .",
+    "she ran to the rock and started to move .",
+    "the little girl was so happy to have a new friend .",
+    "she was so happy that he could help .",
+    "the little girl was so happy to have such a wonderful adventure ."
+   ]
+  },
+  {
+   "row": 90,
+   "story": [
+    "once upon a time , there was a little boy named tom .",
+    "tom loved to play with his toys .",
+    "one day , tom ' s mom came to the room .",
+    "they saw a big dog .",
+    "the dog said , \" you are very pretty .",
+    "\" wow , look at this !",
+    "the dog is big and brown .",
+    "the dog is big and scary ."
+   ]
+  },
+  {
+   "row": 91,
+   "story": [
+    "jake was a naughty little boy .",
+    "he was so excited to play with his toys .",
+    "he was very happy .",
+    "he had a great time .",
+    "he was very happy .",
+    "he had a great time .",
+    "he was very happy and thanked the great toys .",
+    "he was so happy to have a new friend ."
+   ]
+  },
+  {
+   "row": 92,
+   "story": [
+    "once there was a boy named charlie who was very curious and liked to explore .",
+    "one day , he decided to explore the curious boy .",
+    "he was so excited to explore the world around him .",
+    "he was so excited to explore the world .",
+    "he was so excited to see the world .",
+    "he was so excited to explore the world .",
+    "he was so excited !",
+    "he hopped over to the world and saw a beautiful butterfly ."
+   ]
+  },
+  {
+   "row": 93,
+   "story": [
+    "one day , bob and his parents went to the park .",
+    "he saw a big dog .",
+    "he was very sad .",
+    "he wanted to play with the dog .",
+    "he thought it was a big dog .",
+    "he thought it was a good idea .",
+    "he was so happy to have a new friend .",
+    "he had a new friend and the dog ."
+   ]
+  },
+  {
+   "row": 94,
+   "story": [
+    "once upon a time there was a little girl named daisy who could hardly contain her excitement .",
+    "she was very happy .",
+    "she wanted to play with her friends .",
+    "she asked her mom if they could have some excitement and said , \" yes !",
+    "they played together and had lots of fun .",
+    "when they got home , she saw a big yellow ball .",
+    "they had so much fun that she could make her feel better .",
+    "from that day on , the little girl learned her lesson ."
+   ]
+  },
+  {
+   "row": 95,
+   "story": [
+    "toby was a happy three year old .",
+    "he was so proud of herself for helping her mom .",
+    "she smiled and said , \" that ' s a great idea .",
+    "she said , \" i ' m sorry for being kind .",
+    "i will not give you the sorry .",
+    "i should not have a friend .",
+    "i am sorry .",
+    "i will help you . \""
+   ]
+  },
+  {
+   "row": 96,
+   "story": [
+    "once upon a time , there was a bossy little girl named sarah .",
+    "sarah loved to play with her toys .",
+    "she had a big , round ball .",
+    "she wanted to play with her toys .",
+    "her mom was so happy that she had found something special .",
+    "she was so happy to have it .",
+    "she went back to her mom .",
+    "she was so happy and said , \" it ' s okay ."
+   ]
+  },
+  {
+   "row": 97,
+   "story": [
+    "once upon a time there was a little girl .",
+    "she was so happy to have a new friend .",
+    "the little girl was very happy and thanked her .",
+    "she thanked the little girl and her friend .",
+    "she thanked the little girl for helping her mom and dad .",
+    "she was happy to have a new friend .",
+    "she was proud of her .",
+    "she was proud of her work ."
+   ]
+  },
+  {
+   "row": 99,
+   "story": [
+    "once upon a time there was a little girl who was gifted .",
+    "she loved to bounce around and show her friends .",
+    "one day , she saw a big white bird .",
+    "she asked her mom if they could go to the park .",
+    "she said , \" yes !",
+    "i can help you . \"",
+    "they ran back to the park .",
+    "they both laughed and played together ."
+   ]
+  },
+  {
+   "row": 100,
+   "story": [
+    "once upon a time there was a huge bear .",
+    "he was so excited to try the bear ' s eyes .",
+    "he was very proud of his work .",
+    "he had a big smile on his face .",
+    "he was so proud of himself for being a good friend .",
+    "he had a great idea .",
+    "he knew that his friend was a little boy .",
+    "he had never seen anything like it before ."
+   ]
+  },
+  {
+   "row": 101,
+   "story": [
+    "once upon a time , there was a little girl named mary .",
+    "mary was very curious and loved to explore .",
+    "one day , mary saw a big cave .",
+    "she was very curious and wanted to explore .",
+    "so , she decided to go and explore the cave .",
+    "she was so excited to explore the cave .",
+    "she was so happy and thanked the fairy .",
+    "she was so happy to have a new friend ."
+   ]
+  },
+  {
+   "row": 102,
+   "story": [
+    "once upon a time , there was a girl called bella .",
+    "she was three years old and loved to play with her toys .",
+    "one day , she went to the park with her mom .",
+    "she saw a big , green ball .",
+    "she was so excited that she couldn ' t wait to play with her toys .",
+    "she was very excited to have a new friend .",
+    "she was so excited and wanted to play with the ball .",
+    "she asked her mom if she could play with the ball ."
+   ]
+  },
+  {
+   "row": 103,
+   "story": [
+    "once upon a time there was a little girl named maggie .",
+    "maggie was very intelligent .",
+    "one day , maggie went to the park with her mom .",
+    "she saw a big , red ball .",
+    "she was very excited .",
+    "she asked her mom , \" what is it ?",
+    "\" i can ' t fly .",
+    "i will help you . \""
+   ]
+  },
+  {
+   "row": 104,
+   "story": [
+    "once upon a time , there were two children .",
+    "one day , a little girl named lily .",
+    "she loved to play with her toys .",
+    "one day , lily ' s mom saw her and said , \" what are you doing ?",
+    "you are my friend . \"",
+    "lily said , \" i ' m sorry , mom .",
+    "i ' m sorry , lily .",
+    "i love you , \" lily said ."
+   ]
+  },
+  {
+   "row": 105,
+   "story": [
+    "little joe had a large look and a big dream .",
+    "he was so happy to have a new friend .",
+    "he thanked the large dream .",
+    "the end .",
+    "he was so happy that the child had done .",
+    "he knew that the child was so proud of himself for being brave .",
+    "he had learned that being brave and kind .",
+    "the child and smiled at each other ."
+   ]
+  },
+  {
+   "row": 106,
+   "story": [
+    "once upon a time , there was a nice little girl named emma .",
+    "she loved to play with her friends .",
+    "one day , emma was playing in the park when she saw a big yellow ball .",
+    "she was so excited to see the ball .",
+    "she ran to the park and saw a big tree .",
+    "she ran to the tree and started to climb .",
+    "she climbed up the tree and tried to reach it , but he was too late .",
+    "the tree was so happy and grateful to his friends ."
+   ]
+  },
+  {
+   "row": 107,
+   "story": [
+    "once upon a time there was a little boy named charlie .",
+    "charlie loved to jog in the sunshine .",
+    "one day , a little boy named tim .",
+    "tim loved to play outside in the sunshine .",
+    "one day , tim found a big box in the corner .",
+    "it was a big box with the corner .",
+    "the box was full of toys .",
+    "they were so excited ."
+   ]
+  },
+  {
+   "row": 108,
+   "story": [
+    "once upon a time there was a dark eraser .",
+    "it was a big , black bear .",
+    "the bear was so happy that he had a new friend .",
+    "he had a wonderful day and the bear was so happy .",
+    "he had a wonderful time and enjoyed the delicious treat .",
+    "he was so proud of himself .",
+    "he had a wonderful time .",
+    "he was so happy ."
+   ]
+  },
+  {
+   "row": 109,
+   "story": [
+    "one day , sarah was ready to play with her puzzle .",
+    "she was so excited that she had to be careful .",
+    "she was so proud of her .",
+    "she was so proud of her .",
+    "she said , \" i love you too .",
+    "i love you .",
+    "you are my best friend . \"",
+    "they played together and had lots of fun ."
+   ]
+  },
+  {
+   "row": 110,
+   "story": [
+    "once upon a time there was a small girl called lucy .",
+    "she was three years old and loved to explore .",
+    "she was very happy and thanked her mom for the special lucy .",
+    "she was very excited to see her new friend .",
+    "she was so excited to see what the explore and said , \" you are very kind .",
+    "she had a new friend .",
+    "she said that it was time to go home .",
+    "she was so happy to see the kind ."
+   ]
+  },
+  {
+   "row": 111,
+   "story": [
+    "once there was a little bunny who was upset because her mother was away .",
+    "she was so happy and thanked her mother for the upset , but she didn ' t want to be friends .",
+    "but then , she saw a big red apple on the ground .",
+    "she was so happy that he started to feel the wind and her face .",
+    "she was so happy to have found a new friend .",
+    "she ran to the kitchen and opened the box .",
+    "she was so happy that she had found a new friend .",
+    "she was happy that she had been able to help ."
+   ]
+  },
+  {
+   "row": 112,
+   "story": [
+    "once upon a time , there was a naughty but tiny little monkey called mike .",
+    "he was very excited to see the birds , but it didn ' t like her .",
+    "he was very sad .",
+    "the end .",
+    "he had never seen before .",
+    "he was so happy .",
+    "he had a big smile on his face .",
+    "he had a wonderful time ."
+   ]
+  },
+  {
+   "row": 113,
+   "story": [
+    "once upon a time , there was a rich little girl .",
+    "she was very happy .",
+    "she was very happy and thanked her mom .",
+    "she was so happy that he could help .",
+    "the moral of the story is that sharing can make everyone happy .",
+    "from that day on , the teacher always made sure to be kind and respectful .",
+    "she learned that sharing is caring and kind .",
+    "the moral of the story is that sharing can make everyone happy ."
+   ]
+  },
+  {
+   "row": 114,
+   "story": [
+    "once upon a time there was a little girl called gwen .",
+    "she was very curious and loved to explore .",
+    "one day , she decided to go for a walk in the woods .",
+    "she was so excited to see the sun .",
+    "she decided to take a closer look .",
+    "she walked closer and noticed a little girl .",
+    "she was scared and started to cry .",
+    "she ran to the kitchen and found a big , green field ."
+   ]
+  },
+  {
+   "row": 115,
+   "story": [
+    "the sun was shining bright and bright .",
+    "the sun was shining and the birds were singing .",
+    "the sun was shining and she felt happy .",
+    "she had a great time .",
+    "the end .",
+    "she was so happy that he had done a great job .",
+    "the end .",
+    "he was happy to have a new friend ."
+   ]
+  },
+  {
+   "row": 116,
+   "story": [
+    "once upon a time , there was a family who lived in a big house .",
+    "they were happy to see the birds , and it was very big .",
+    "the family was very happy and thanked them for a long time .",
+    "they had a big , round and brown .",
+    "they had a great time .",
+    "they were happy .",
+    "they thanked the great birds and waved goodbye .",
+    "they had a lot of fun ."
+   ]
+  },
+  {
+   "row": 117,
+   "story": [
+    "one day , jack decided to visit the park .",
+    "he saw a big tree with lots of things .",
+    "he was so excited to eat it .",
+    "he was so happy that he ran around the garden .",
+    "he was so happy and thanked the tree .",
+    "he thanked the thanked him for a moment and then said , \" i ' m sorry .",
+    "i was mean to you .",
+    "i will be good . \""
+   ]
+  },
+  {
+   "row": 118,
+   "story": [
+    "once upon a time there was a little girl called molly .",
+    "she was very excited and wanted to explore .",
+    "she went to the park with her mom .",
+    "she was very excited .",
+    "she wanted to make a big house with her mom .",
+    "she put her hand on the table and said , \" yes !",
+    "the house was filled with lots of fun and laughed .",
+    "the filled with many colors and shapes ."
+   ]
+  },
+  {
+   "row": 119,
+   "story": [
+    "once upon a time , there was a family that lived in a tall building .",
+    "the family was so happy to see that their mom and dad .",
+    "the family was so happy that she could help her mom and dad .",
+    "they played together and had lots of fun .",
+    "the family was so happy to have a friend .",
+    "the moral of this story is that everyone has a special moment and then she said goodbye to her mom .",
+    "she is happy and proud of their work .",
+    "they had a lot of fun ."
+   ]
+  },
+  {
+   "row": 120,
+   "story": [
+    "once there was a boy named john .",
+    "he was three years old .",
+    "he was very excited .",
+    "he ran to his mom and dad .",
+    "he ran to the house and told his mom about what happened .",
+    "the man smiled and said , \" that ' s okay .",
+    "he was so happy to have a new friend .",
+    "he was so happy to have his friend ."
+   ]
+  },
+  {
+   "row": 121,
+   "story": [
+    "once upon a time , there was an ancient cable .",
+    "it was a special cable .",
+    "it was a special cable .",
+    "it was a very special .",
+    "it was a big , shiny cable .",
+    "it was a little bit , and then she saw the cable .",
+    "she said , \" i ' m sorry .",
+    "i ' m sorry , mom ."
+   ]
+  },
+  {
+   "row": 122,
+   "story": [
+    "mommy was at the park with her little girl .",
+    "she was so excited to see her mommy and daddy .",
+    "daddy said , \" yes mommy !",
+    "mommy said , \" we can ' t see it .",
+    "mommy said , \" let ' s go .",
+    "mommy said , \" don ' t worry , i can help you find your way to go .",
+    "i ' ll help you find your way to the park .",
+    "they put the your shoes and started to make sure it was very useful ."
+   ]
+  },
+  {
+   "row": 123,
+   "story": [
+    "tommy was a bad boy .",
+    "he was very happy and ran to the bad boy .",
+    "he felt sorry for him .",
+    "he learned that it ' s important to listen and be kind .",
+    "they learned that sharing is caring .",
+    "they learned that sharing is important and respectful .",
+    "they learned that sharing is caring and share their toys .",
+    "they learned that sharing is caring and share them with others ."
+   ]
+  },
+  {
+   "row": 124,
+   "story": [
+    "once upon a time there lived a little girl called rachel .",
+    "she was three years old and loved to explore .",
+    "one day , she went to the park and found a big box .",
+    "she was so excited to see the new box .",
+    "she put it in her pocket and started to look at the box .",
+    "she was so happy to see her box .",
+    "she opened the box and found a beautiful necklace .",
+    "she was so happy and grateful for her ."
+   ]
+  },
+  {
+   "row": 125,
+   "story": [
+    "jill was walking in the park when she saw a barrel .",
+    "she wondered what it was .",
+    "she saw a big dog .",
+    "she asked her mom if she could buy it .",
+    "her mom said yes , but she was too scared .",
+    "she was so sad .",
+    "she said , \" thank you for my mom .",
+    "you are my friend . \""
+   ]
+  },
+  {
+   "row": 126,
+   "story": [
+    "once upon a time , there was a little girl .",
+    "she was three years old and very curious .",
+    "one day , she decided to explore the world .",
+    "the little girl was so excited !",
+    "she ran to her mom and dad .",
+    "she was so excited to go on the beach .",
+    "she was so excited to see her dad .",
+    "she put her hands and started to look around ."
+   ]
+  },
+  {
+   "row": 127,
+   "story": [
+    "once , there was a small boy who was feeling very lonely .",
+    "he was so excited that she could never forget to come back .",
+    "when he was done , the boy gave him a big hug and said that it was time to go home .",
+    "he was so happy that the boy and his friends were playing together .",
+    "he was happy and excited .",
+    "he was so happy that he could help his friends .",
+    "he learned that it was important to be kind and helpful .",
+    "he was so happy that he had done something wrong ."
+   ]
+  }
+ ]
+}

@@ -136,8 +136,9 @@ class StateBackend:
             self.n_cls = int(self.spec["k"])
             self.post_k = float(self.spec.get("post_k", 0.0))
             self.beta = float(self.spec.get("beta", 0.0))
+            self.use_em = bool(self.spec.get("lam_em", False))
         self.checkpoint_id = (f"state(ebc={self.spec.get('ent_by_class')},k={self.spec['k']},det={self.spec['det_thr']},gamma={self.gamma:g},"
-                              f"rho={self.rho:g},carry={int(self.carry)},rec={self.recency:g},topic={int(self.topic)},consume={int(self.consume)},stats={self.spec.get('stats')},post_k={self.spec.get('post_k')},beta={self.spec.get('beta', 0)})+{self.inner.checkpoint_id}")
+                              f"rho={self.rho:g},carry={int(self.carry)},rec={self.recency:g},topic={int(self.topic)},consume={int(self.consume)},stats={self.spec.get('stats')},post_k={self.spec.get('post_k')},beta={self.spec.get('beta', 0)},em={int(bool(self.spec.get('lam_em')))})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -246,6 +247,8 @@ class _StS:
         k = self.key()
         n, hit = st["n"].get(k, 0), st["hit"].get(k, 0)
         lam = (hit + be.lam_a) / (n + be.lam_a + be.lam_b)
+        if be.use_em and k in st.get("lam_em", {}):  # ARCH-038: maximum-likelihood mixture weight
+            lam = st["lam_em"][k]
         cc = st["cls"].get((k, self.prev_q)) or st["cls"].get((k, None)) or {}
         tot = sum(cc.values())
         ids = np.fromiter(wt.keys(), int); w = np.fromiter(wt.values(), float)

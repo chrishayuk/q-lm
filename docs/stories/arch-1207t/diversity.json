@@ -1,0 +1,14 @@
+{
+ "em": {
+  "stories": 63,
+  "tokens": 4277,
+  "distinct2": 0.2778297474275023,
+  "repeated_sentence_share": 0.1315192743764172
+ },
+ "emg": {
+  "stories": 63,
+  "tokens": 4296,
+  "distinct2": 0.2761350407450524,
+  "repeated_sentence_share": 0.11337868480725621
+ }
+}
