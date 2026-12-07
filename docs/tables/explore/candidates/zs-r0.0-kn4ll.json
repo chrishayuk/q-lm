@@ -1,0 +1,9 @@
+{
+ "base_spec": "docs/tables/explore/candidates/ekv-zs-r0.0.json",
+ "ngram": "runs/explore/arch014-kn4.npz",
+ "a": 0,
+ "b": 0,
+ "c": 0,
+ "loglin": true,
+ "w": 0.3
+}

@@ -90,7 +90,12 @@ class NgramMixBackend:
         root = os.path.dirname(HERE); cwd = os.getcwd(); os.chdir(root)
         try:
             self.spec = json.load(open(spec_path if os.path.isabs(spec_path) else os.path.join(cwd, spec_path)))
-            self.inner = LD.load(self.spec["base_spec"]); self.ng = NGram(self.spec["ngram"])
+            self.inner = LD.load(self.spec["base_spec"])
+            if self.spec.get("order", 4) == 5:
+                from ngram5 import NGram5
+                self.ng = NGram5(self.spec["ngram"]); self.ng4 = NGram("runs/explore/arch014-kn4.npz")
+            else:
+                self.ng = self.ng4 = NGram(self.spec["ngram"])
         finally:
             os.chdir(cwd)
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "encode", "decode", "words"):
@@ -112,11 +117,11 @@ class _MixSession:
     def next_log_probs(self):
         lq = np.asarray(self.inner.next_log_probs())
         pn = self.be.ng.dist(self.ctx)[: len(lq)]
-        n3, n2 = self.be.ng.ctx_counts(self.ctx); a, b, c = self.be.g
+        n3, n2 = self.be.ng4.ctx_counts(self.ctx); a, b, c = self.be.g
         z = a + b * np.log1p(n3) + c * np.log1p(n2)
         d, e, f = self.be.g2
         if d or e or f:
-            t = int(self.ctx[-1]); lo, hi = np.searchsorted(self.be.ng.k[2], [t << B, (t + 1) << B])
+            t = int(self.ctx[-1]); lo, hi = np.searchsorted(self.be.ng4.k[2], [t << B, (t + 1) << B])
             pq = np.exp(lq); z += d * np.log1p(hi - lo) + e * lq.max() + f * float(-(pq * lq).sum())
         lam = 1 / (1 + np.exp(-z))
         if self.be.spec.get("loglin"):  # geometric mixture: QLM's contextual ratios survive
@@ -132,5 +137,5 @@ class _MixSession:
 
     def push_unscored(self, tok):
         self.inner.push_unscored(int(tok)); self.ctx.append(int(tok))
-        if len(self.ctx) > 3:
-            self.ctx = self.ctx[-3:]
+        if len(self.ctx) > 4:
+            self.ctx = self.ctx[-4:]

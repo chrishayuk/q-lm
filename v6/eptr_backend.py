@@ -40,7 +40,8 @@ class EptrBackend:
         self.kv = bool(self.spec.get("kv", False))  # copy only words NOT already in the current prefix (key != value)
         self.recency = float(self.spec.get("recency", 0.0))  # sentence logit -= recency * sentences back
         self.topk = int(self.spec.get("topk", 0))  # > 0: boost only within the model's own top-k next words
-        self.zerosum = bool(self.spec.get("zerosum", False))  # re-weight within the remembered words, mass kept
+        self.zerosum = bool(self.spec.get("zerosum", False))
+        self.carry = bool(self.spec.get("carry", False))  # query-state carry-over across a sentence boundary  # re-weight within the remembered words, mass kept
         b = W[-1][: self.inner.END]
         self.sal = np.r_[b.max() - b, 0.0]
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
@@ -68,6 +69,12 @@ class _Session:
         sents = [set(s) for s in self.sents]
         q = {w: be.sal[w] for w in self.cur if w != be.unk and w < be.END}
         seen, read = set(q), np.zeros(len(sents), dtype=bool)
+        kvset = list(self.cur)
+        if be.carry and len(sents) > 1 and not any(sum(q.get(w, 0.0) for w in t) > 0 for t in sents[:-1]):
+            # query-state carry-over: the current sentence matches nothing, so the previous sentence's words are the
+            # query (that sentence is the query, not a source; its words are keys, not values)
+            q = {w: be.sal[w] for w in self.sents[-1] if w != be.unk and w < be.END}
+            seen |= set(q); read[-1] = True; kvset += list(self.sents[-1])
         tot = np.zeros(len(sents))
         for hop in range(be.hops):
             m = np.array([sum(q.get(w, 0.0) for w in s) if not read[i] else -np.inf for i, s in enumerate(sents)])
@@ -95,8 +102,8 @@ class _Session:
             if tot[i] > 0:
                 a = np.array(s)
                 sc[a] = np.maximum(sc[a], tot[i])
-        if be.kv and self.cur:
-            sc[np.array(self.cur)] = 0.0
+        if be.kv and kvset:
+            sc[np.array(kvset)] = 0.0
         return sc
 
     def next_log_probs(self):
