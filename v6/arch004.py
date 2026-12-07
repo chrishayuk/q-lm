@@ -15,15 +15,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from eptr_backend import EptrBackend  # noqa: E402
 
-BASE = "docs/tables/explore/candidates/dv3-ro100k-engine.json"
-CONFIGS = [(1, g) for g in (1, 2, 3)] + [(2, g) for g in (1, 2, 3)]
+REF = "docs/tables/explore/candidates/dv3-ro100k-engine.json"  # the budget's reference: the engine candidate with its cache
+BASE = os.environ.get("ARCH_BASE", REF)
+GS = [float(g) for g in os.environ.get("ARCH_GS", "1,2,3").split(",")]
+CONFIGS = [(1, g) for g in GS] + [(2, g) for g in GS]
 spec_dir = "docs/tables/explore/candidates"
 
 
-def make(hops, gamma):
-    name = f"eboost-h{hops}-g{gamma:g}"
+def make(hops, gamma, base=None):
+    base = base or BASE
+    name = f"eboost-h{hops}-g{gamma:g}" + ("-nocache" if "nocache" in base else "")
     path = os.path.join(spec_dir, name + ".json")
-    json.dump({"base_spec": BASE, "gamma": float(gamma), "hops": hops, "rho": 0.5,
+    json.dump({"base_spec": base, "gamma": float(gamma), "hops": hops, "rho": 0.5,
                "salience_state": "runs/explore/bnd005-dv3-ro100k.npz"}, open(path, "w"), indent=1)
     return path
 
@@ -35,7 +38,7 @@ for i, (l, s) in enumerate(zip(lines, sid)):
     stories.setdefault(s, []).append((i, l))
 picked = [" ".join(l for _, l in v) for v in stories.values() if v[0][0] >= 3000][:40]
 
-be0 = EptrBackend(make(1, 0.0))  # gamma 0: the engine candidate alone (same code path)
+be0 = EptrBackend(make(1, 0.0, REF))  # gamma 0: the engine candidate alone, with its cache (same code path)
 streams = [be0.encode(t) for t in picked]
 
 
@@ -81,4 +84,4 @@ ok = [r for r in rows if r["feasible"]]
 choice = max(ok, key=lambda r: r["probe_mean"]) if ok else None
 print("CHOSEN:", choice)
 json.dump({"engine_alone": {"ts_bits": float(b0.mean()), "probe": p0}, "rows": rows, "choice": choice},
-          open("docs/tables/explore/arch-004.json", "w"), indent=1)
+          open(os.environ.get("ARCH_OUT", "docs/tables/explore/arch-004.json"), "w"), indent=1)

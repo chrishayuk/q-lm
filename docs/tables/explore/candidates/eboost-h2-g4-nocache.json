@@ -1,0 +1,7 @@
+{
+ "base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine-nocache.json",
+ "gamma": 4.0,
+ "hops": 2,
+ "rho": 0.5,
+ "salience_state": "runs/explore/bnd005-dv3-ro100k.npz"
+}
