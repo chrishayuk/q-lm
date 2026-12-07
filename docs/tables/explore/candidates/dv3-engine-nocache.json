@@ -1,0 +1,17 @@
+{
+ "name": "dv3-engine-nocache",
+ "note": "as dv3-engine with the story cache's content term off (generation setting of BND-005)",
+ "base": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+ "state": "runs/explore/bnd005-dv3.npz",
+ "values": "runs/explore/bnd001-PREV@H2xLR.npy",
+ "norm": "runs/explore/blk001-norm.npz",
+ "story": {
+  "cache_content": 0.0
+ },
+ "sha256": {
+  "state": "36f7bc8b12835af4b5907822c93a08ef809ec7408dd0917d44bbac72c3d5a7e3",
+  "values": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "norm": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb"
+ },
+ "base_checkpoint_id": "60cba131d359ebd5da3264bd71f869d4f0410b360058936afd9b93d9904cc2e1"
+}
