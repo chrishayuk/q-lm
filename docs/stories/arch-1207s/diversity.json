@@ -1,0 +1,20 @@
+{
+ "ref": {
+  "stories": 62,
+  "tokens": 4232,
+  "distinct2": 0.30820137083431814,
+  "repeated_sentence_share": 0.05760368663594473
+ },
+ "s5k": {
+  "stories": 62,
+  "tokens": 4467,
+  "distinct2": 0.2689207344379758,
+  "repeated_sentence_share": 0.13720930232558137
+ },
+ "s5kg": {
+  "stories": 62,
+  "tokens": 4198,
+  "distinct2": 0.349297116988325,
+  "repeated_sentence_share": 0.048387096774193505
+ }
+}

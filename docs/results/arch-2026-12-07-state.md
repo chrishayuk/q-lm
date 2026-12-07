@@ -176,3 +176,20 @@ There are no neural layers and no gradient fitting.
    than spelled as `<unk>`.
 5. **Engine port.** State + learned read (counts, slot table, recency) is small and deterministic; parity fixtures
    should follow the same pattern as `port_fixtures.py`.
+
+## 7. Second frozen candidate: ov-st-s5k (state over the full stack5-h2g2, original memory; frozen at 14:44)
+It composes every mechanism and drops the QA lines from the memory.
+
+| | ov-st-mix4 | ov-st-s5k |
+|---|---|---|
+| TinyStories smoke | 19.6 | 19.8 |
+| LAMBADA full | 4.5 | 4.5 (+3.2 ± 0.3) |
+| bAbI-where 1/2/3 full | 79.7 / 69.9 / 39.8 | identical |
+| standard bAbI (500) | **19.4** | 17.8 |
+| fresh QA confirmation | **21.6** | 19.6 |
+| BIND-C COPY / LOC / UPD / CARRY / ATTR / ORDER | 97 / 84 / 86 / 89 / 89 / 74 | **98 / 87 / 89 / 91 / 91 / 78** |
+| throughput (tokens/s) | **786** | 610 |
+| generation horizon against ref (fresh rows 128–191, two readers) | | −0.97 ± 0.31 as scored; −0.88 ± 0.30 in the generation setting |
+
+**Verdict:** ov-st-mix4 remains the candidate (simpler, faster, better on standard bAbI). ov-st-s5k is the
+binding-strongest variant. The confirmation reading reproduces the generation negative on fresh prompts.
