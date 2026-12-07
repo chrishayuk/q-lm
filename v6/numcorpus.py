@@ -152,13 +152,16 @@ def arith(rng, dev):
     return [], w.format(a=a, op=op, b=b), v
 
 
+TWO_STEP = float(__import__('os').environ.get('TWO_STEP', 0.28))
+
+
 def make(rng, dev):
     names, objs = (NAMES_DEV, OBJS_DEV) if dev else (NAMES_TR, OBJS_TR)
     A, B = rng.sample(names, 2); o = rng.choice(objs)
     r = rng.random()
     if r < 0.12:
         s, q, a = arith(rng, dev)
-    elif r < 0.4:
+    elif r < 0.12 + TWO_STEP:
         s, q, a = two_step(rng, A, B, o, dev)
     else:
         f = rng.choice(FAM1)

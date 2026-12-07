@@ -195,3 +195,23 @@ ov-st-mix4em in the same (scoring) coefficients.
   coefficients.
 - **Supplied pieces, to be learned later:** the numeral lexicon, the cosine threshold of the comparison, and
   exact-arithmetic execution (the engine's qlm-alu is the natural home).
+
+## 8. Last dev experiments (16:50–16:56; dev only, not in any frozen candidate)
+
+| experiment | GSM8K-train (by depth 0/1/2) | SVAMP-train (depth 1 / 2) |
+|---|---|---|
+| corpus with 28% two-step (seed C) | 2/10/1 of 55/109/205 | 122/544, 2/105 |
+| corpus with 60% two-step | 3/3/5 | 106/544, 11/105 |
+| + depth × question-word features (ARCH-047), 28% | 0/11/4 | 85/544, 2/105 (negative) |
+| + depth × question-word features, 60% | 2/5/3 | 109/544, 7/105 |
+
+- **The depth prior is corpus-driven.** More two-step data trades one-step for two-step accuracy. Reading the
+  required depth from question words does not help.
+- **In-context adaptation (ARCH-048).** Two local marginal-likelihood passes on k demonstrations (question, final
+  answer) in the prompt, starting from the pre-trained θ:
+  - SVAMP-train: 20.0 → **23.3%** (k = 5, n = 300);
+  - GSM8K-train: 2.5 → 1.0 / 2.0% (k = 5 / 8; negative). Most demonstrations are beyond depth 2, and those reachable
+    by accident mislead.
+  - **Next:** GSM8K's demonstrations show their intermediate computations ("16 * 3 = 48"). Reading them as supervision
+    of the derivation itself, not just the final answer, is the natural next mechanism. It is in-context information,
+    not benchmark training.
