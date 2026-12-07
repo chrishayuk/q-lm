@@ -31,7 +31,6 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NB = 1 << 20  # hashed feature space
-DEPTH_FEATS = os.environ.get("DEPTH_FEATS") == "1"  # ARCH-047 (experimental; off in the frozen candidates)
 OPS = ("+", "-", "*", "/")
 NUMERAL = {w: float(i) for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
@@ -164,7 +163,6 @@ class Doc:
         self.qwords = q
         self._opf = {}
         self._sv = {}
-        self._df = {}
         # the operation is signalled by the event, not by the counted things: units are not operation cues
         uc = {}
         for r in self.recs:
@@ -180,14 +178,6 @@ class Doc:
                 f += _ctx_feats(f"q{op}", [w for w in self.qwords if w not in self.units]) + [_h("op", op)]
             self._opf[k] = f
         return self._opf[k]
-
-    def depth_feats(self, level):
-        """How many steps the question asks for, read from its words (ARCH-047); empty unless DEPTH_FEATS is set."""
-        if not DEPTH_FEATS:
-            return []
-        if level not in self._df:
-            self._df[level] = _ctx_feats(f"qd{level}", [w for w in self.qwords if w not in self.units])
-        return self._df[level]
 
     def svec(self, si):
         if si not in self._sv:
@@ -220,7 +210,6 @@ class Doc:
                       _h("sament", op, self.subj[a["s"]] == self.subj[b["s"]])] + self.op_feats(op, "a", a["s"])
                      + self.op_feats(op, "b", b["s"]) + self.rec_feats(op, "a", a) + self.rec_feats(op, "b", b)
                      + vfeats(v, 1, len(R) - 2, len(self.sents) > 1))
-                f = f + self.depth_feats(1)
                 dk = [(BLOCK[op, "a"], a["s"]), (BLOCK[op, "b"], b["s"]), (BLOCK[op, "q"], "q")]
                 d1.append((v, f, dk, {i, k}, max(a["s"], b["s"])))
         out += [(v, f, dk) for v, f, dk, _, _ in d1]
@@ -250,7 +239,7 @@ class Doc:
                         role = "b" if first else "a"
                         f = (f1 + [_h("d%d" % level), _h("ord2", op, first, k > max(used))] + self.op_feats(op, role, c["s"])
                              + self.rec_feats(op, role, c) + [_h("chain", op, s1 <= c["s"])]
-                             + vfeats(v, level, len(R) - len(used) - 1, len(self.sents) > 1)) + self.depth_feats(level)
+                             + vfeats(v, level, len(R) - len(used) - 1, len(self.sents) > 1))
                         out.append((v, f, dk1 + [(BLOCK[op, role], c["s"])], used | {k}, max(s1, c["s"])))
         return out
 
