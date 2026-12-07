@@ -1,0 +1,98 @@
+"""PRE-01 (2026-12-07, exploratory diagnostic, no architectural change): does QLM know what happens next?
+
+Partial story (sentences 0..t-1) + four grammatical candidate next sentences:
+  TRUE   the story's own sentence t
+  LATER  the same story's sentence t+k (k >= 2): right story, wrong time (progression)
+  PAST   the same story's sentence j < t-1: an earlier event restated (the generation loop)
+  OTHER  sentence t' of another story starting with the same word as TRUE (fits locally, wrong story)
+Scores: raw  = sum log p(candidate | context)
+        pmi  = raw - sum log p(candidate | no story)   (removes the candidate's own prior)
+Data: TinyStories v2 development split (validation 0-999), stories with >= 7 sentences. Development only.
+    python3 v6/pre01.py N ARM=SPEC [ARM=SPEC ...]       env PRE01_SEED (default 1), PRE01_OUT (jsonl of scores)"""
+import json, os, sys, time
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lamdev as LD
+
+DEV = os.path.expanduser("~/chris-source/training-corpus/pretrain/data/tinystories-v2/dev.txt")
+KINDS = ("TRUE", "LATER", "PAST", "OTHER")
+
+
+def stories():
+    lines = [l.strip() for l in open(DEV)]
+    ids = [int(l) for l in open(DEV + ".story")]
+    by = {}
+    for s, i in zip(lines, ids):
+        by.setdefault(i, []).append(s)
+    return [v for _, v in sorted(by.items())]
+
+
+def items(n, seed):
+    rng = np.random.default_rng(seed)
+    st = [s for s in stories() if len(s) >= 7]
+    first = {}
+    for si, s in enumerate(st):
+        for ti, x in enumerate(s):
+            first.setdefault(x.split()[0], []).append((si, ti))
+    out = []
+    for si in rng.permutation(len(st)):
+        s = st[si]
+        t = int(rng.integers(2, len(s) - 2))
+        later = s[int(rng.integers(t + 2, len(s)))]
+        past = s[int(rng.integers(0, t - 1))]
+        pool = [(a, b) for a, b in first.get(s[t].split()[0], []) if a != si]
+        if not pool or len({s[t], later, past}) < 3:
+            continue
+        a, b = pool[int(rng.integers(len(pool)))]
+        other = st[a][b]
+        if other in (s[t], later, past):
+            continue
+        out.append({"story": int(si), "t": t, "ctx": s[:t], "cand": [s[t], later, past, other]})
+        if len(out) == n:
+            break
+    return out
+
+
+def score(be, ctx, cand):
+    s = be.session(4096)
+    for x in be.encode(ctx):
+        s.push_unscored(x)
+    tot = 0.0
+    for x in be.encode(cand):
+        tot += float(np.asarray(s.next_log_probs())[x]); s.push_unscored(x)
+    return tot
+
+
+def run(be, its):
+    res = []
+    for it in its:
+        ctx = " ".join(it["ctx"])
+        raw = [score(be, ctx, c) for c in it["cand"]]
+        prior = [score(be, "", c) for c in it["cand"]]
+        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, prior)], "ntok": [len(be.encode(c)) for c in it["cand"]]})
+    return res
+
+
+def report(name, res):
+    for key in ("raw", "pmi"):
+        m = np.array([r[key] for r in res])
+        acc = (m.argmax(1) == 0).mean()
+        pair = {k: (m[:, 0] > m[:, i]).mean() for i, k in enumerate(KINDS) if i}
+        chosen = {k: (m.argmax(1) == i).mean() for i, k in enumerate(KINDS)}
+        se = np.sqrt(acc * (1 - acc) / len(m))
+        print(f"{name:12s} {key:4s} n {len(m)} 4-way {acc:.3f}±{se:.3f} | TRUE beats " +
+              " ".join(f"{k} {v:.2f}" for k, v in pair.items()) + " | chosen " +
+              " ".join(f"{k} {v:.2f}" for k, v in chosen.items()), flush=True)
+
+
+if __name__ == "__main__":
+    n = int(sys.argv[1]); its = items(n, int(os.environ.get("PRE01_SEED", "1")))
+    out = os.environ.get("PRE01_OUT")
+    for arm in sys.argv[2:]:
+        name, spec = arm.split("=", 1); t0 = time.time()
+        res = run(LD.load(spec), its)
+        report(name, res); print(f"  ({time.time() - t0:.0f}s)", flush=True)
+        if out:
+            with open(out, "a") as f:
+                for it, r in zip(its, res):
+                    f.write(json.dumps({"arm": name, "story": it["story"], "t": it["t"], **r}) + "\n")
