@@ -1,0 +1,7 @@
+{
+ "base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine.json",
+ "prior": 20,
+ "rmin": 0.5,
+ "rmax": 4.0,
+ "nfreq": 150
+}
