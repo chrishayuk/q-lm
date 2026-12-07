@@ -1,0 +1,842 @@
+{
+ "arm": "final",
+ "spec": "docs/tables/explore/candidates/h2g2-rep4-gen.json",
+ "checkpoint_id": "norepeat(n=4,g=-2)+entcons(new=-1.77,old=0.119)+kn4mix(a=0,b=0,c=0)+eboost(gamma=2,hops=2,rho=0.5,kv=1,recency=0,topk=0,zerosum=1,carry=0,nnv=0,sharp=1)+candidate:dv3-ro100k-engine-gen@60cba131d359",
+ "T": 0.6,
+ "top_p": 0.8,
+ "seed": 703,
+ "stories": [
+  {
+   "row": 224,
+   "story": [
+    "once upon a time , in a big green forest , there was a small brown rabbit .",
+    "the rabbit was very happy .",
+    "he wanted to eat it .",
+    "he was so excited to go inside the warm , \" ben said .",
+    "he grabbed the bucket and threw it to his friends .",
+    "he said , \" that ' s a good idea .",
+    "he ran to the fountain and watched it go .",
+    "he felt very happy ."
+   ]
+  },
+  {
+   "row": 225,
+   "story": [
+    "once upon a time , there was a boy named tim .",
+    "tim loved to play outside .",
+    "one day , tim ' s mom told him to play .",
+    "tim ' s mom said , \" i want to play with you .",
+    "i want to play with me ? \" tim said .",
+    "\" i want to play with your toys .",
+    "we can play with your toys . \"",
+    "tim ' s mom took him to the park ."
+   ]
+  },
+  {
+   "row": 226,
+   "story": [
+    "one day , a big brown couch was broken .",
+    "she thought it was a very special and he wanted to know what the little girl .",
+    "she asked her mom if they could buy it .",
+    "the little girl was so happy that she could have a new friend .",
+    "she had a lot of fun .",
+    "she was very proud of her .",
+    "she said goodbye to the little girl and her friend .",
+    "her friend said yes and gave the little girl a big hug ."
+   ]
+  },
+  {
+   "row": 227,
+   "story": [
+    "once upon a time , in a small house , there lived a little cat named lucy .",
+    "lucy was so excited to explore the woods .",
+    "when she got to the top of a hill , it was very special .",
+    "she was very excited to see what it had .",
+    "she smiled and said , \" i ' m sorry for the man .",
+    "\" i ' m glad you have to be careful .",
+    "i will be careful . \"",
+    "\" i can ' t help you , my friend ."
+   ]
+  },
+  {
+   "row": 228,
+   "story": [
+    "one day , a little boy named tim found a rubber ball in his toy box .",
+    "\" tim , i want to play with it .",
+    "tim and his mom played with the ball .",
+    "tim was very happy .",
+    "tim played with the ball and had a big , round .",
+    "tim had a big red ball .",
+    "tim , \" i ' m sorry .",
+    "tim said , \" thank you ."
+   ]
+  },
+  {
+   "row": 229,
+   "story": [
+    "once upon a time , in a small house , there was a little girl named mia .",
+    "she loved to play outside with her friends .",
+    "one day , mia ' s mom came in .",
+    "she was so excited .",
+    "she went to the park .",
+    "she saw a big , shiny thing .",
+    "she said , \" it ' s a little girl .",
+    "she looked at the park , and saw a big tree ."
+   ]
+  },
+  {
+   "row": 230,
+   "story": [
+    "once upon a time , there was a little girl named lucy .",
+    "lucy was so excited to explore the world .",
+    "she was very proud of her .",
+    "she asked her mom , \" can i have some more .",
+    "her mom smiled and said , \" yes !",
+    "i can help you . \"",
+    "she put the bag of candy .",
+    "she smiled and thanked her mom for the party ."
+   ]
+  },
+  {
+   "row": 232,
+   "story": [
+    "once upon a time , a little boy named tim found a hidden box in his yard .",
+    "he was so happy and excited .",
+    "he had a lot of fun .",
+    "he said , \" i ' m sorry , mommy .",
+    "i ' m glad you are . \"",
+    "\" you are welcome , ben .",
+    "you are my friend . \"",
+    "he is happy ."
+   ]
+  },
+  {
+   "row": 233,
+   "story": [
+    "once upon a time , there was a big factory .",
+    "the factory was so pleased that he had been working on his own .",
+    "he would go back to the park .",
+    "one day , he was walking through the park when he saw a big bird .",
+    "he was so happy that his friend had a lot of fun .",
+    "he said , \" thank you !",
+    "you are very kind and helpful . \"",
+    "the end ."
+   ]
+  },
+  {
+   "row": 234,
+   "story": [
+    "once upon a time , there was a lady who could fly .",
+    "he was very happy and excited .",
+    "he went to the store and bought a new toy .",
+    "he found a toy car and it was so big .",
+    "he wanted to play with it .",
+    "he ran and played with it .",
+    "but it was too late .",
+    "he felt sad and angry ."
+   ]
+  },
+  {
+   "row": 235,
+   "story": [
+    "once upon a time , there was a fireman named jack .",
+    "jack was so happy that he had a fireman who loved to play with his toys .",
+    "he had a great day and lots of fun .",
+    "jack had a great time .",
+    "jack and his mom were happy .",
+    "jack felt so happy and he laughed .",
+    "jack thanked the shopkeeper and ran off to show his friends .",
+    "jack smiled and said , \" that ' s a great idea ."
+   ]
+  },
+  {
+   "row": 239,
+   "story": [
+    "once upon a time , there was a huge bus .",
+    "he was very excited to see it .",
+    "he had a big smile on his face .",
+    "he said , \" i ' m sorry .",
+    "i ' m here . \"",
+    "i ' ll do you want to play with me ? \"",
+    "\" i ' m sorry , anna .",
+    "i can ' t play with it ."
+   ]
+  },
+  {
+   "row": 241,
+   "story": [
+    "once upon a time , there was a man who had a small taxi .",
+    "he wanted to ride the bike .",
+    "he was so happy to have a new friend .",
+    "he took a deep breath and walked back to the park .",
+    "the sun was shining and it looked so cool .",
+    "he saw the sun , and she was very happy .",
+    "the rain was coming out of it .",
+    "he ran to the park and saw a big bird ."
+   ]
+  },
+  {
+   "row": 242,
+   "story": [
+    "once upon a time , there was a man who loved to drive his car .",
+    "he was so happy and thanked his dad for the car .",
+    "from that day on , the driver always made sure to be kind and helpful .",
+    "one day , he decided to go on an adventure .",
+    "he wanted to explore the world .",
+    "he asked his mom for help .",
+    "the end .",
+    "he said , \" i ' m going to go on a journey ."
+   ]
+  },
+  {
+   "row": 251,
+   "story": [
+    "once upon a time , there was a little mouse named timmy .",
+    "timmy loved to play outside with his friends .",
+    "one day , timmy ' s mom asked him to help .",
+    "timmy said , \" i ' m so proud of you for being brave and kind .",
+    "timmy felt happy and proud of himself for being brave .",
+    "he thanked the wise old man .",
+    "he knew that his friends would be so good .",
+    "he learned that sometimes things can be good ."
+   ]
+  },
+  {
+   "row": 252,
+   "story": [
+    "once upon a time , there was a rabbit named bun .",
+    "bun was very hungry and wanted to play with the rabbit .",
+    "he wanted to go and play with his friends .",
+    "he hopped over to the lake and started to get dark .",
+    "he went to the beach and saw a big tree .",
+    "he was so excited to see the water and started swimming .",
+    "he saw the big tree and sat down on a bench .",
+    "he ran to the tree and tried to reach it , but she was too scared ."
+   ]
+  },
+  {
+   "row": 254,
+   "story": [
+    "once upon a time , there was a bossy cat named max .",
+    "max was very happy and said , \" i ' m sorry for being naughty .",
+    "he said , \" i am sorry .",
+    "i will help you . \"",
+    "they played together for a long time .",
+    "they were happy .",
+    "they said , \" thank you for being so helpful .",
+    "they both enjoyed the story ."
+   ]
+  },
+  {
+   "row": 256,
+   "story": [
+    "once upon a time , there was a tall giraffe named jerry .",
+    "jerry was a very stubborn and wanted to play with the other animals .",
+    "he had a lot of fun .",
+    "the end .",
+    "the animals were happy and proud of their work .",
+    "they had a great time .",
+    "the little girl was so happy .",
+    "she had never seen anything like it before ."
+   ]
+  },
+  {
+   "row": 257,
+   "story": [
+    "once upon a time , there was a dog named max .",
+    "max loved to play with his friends .",
+    "max was a big dog .",
+    "max barked and wagged his tail .",
+    "max said , \" hi max !",
+    "max was so happy and played with his friends .",
+    "they played together and had lots of fun .",
+    "they had fun and played together ."
+   ]
+  },
+  {
+   "row": 258,
+   "story": [
+    "once upon a time , there was a little fish named nemo .",
+    "nemo loved to swim in the sea .",
+    "one day , nemo saw a big fish swimming in the sea .",
+    "he was so excited , but it was too late .",
+    "the fish swam away , and they never got to play in the sand .",
+    "the shark was gone .",
+    "the fish was so happy to be back in his new home .",
+    "the fish had so much fun ."
+   ]
+  },
+  {
+   "row": 259,
+   "story": [
+    "once upon a time , there was a good painter .",
+    "he was so happy that she could help .",
+    "one day , the painter was a bit worried .",
+    "she was so happy !",
+    "she said , \" thank you for helping me .",
+    "i love you , \" she said .",
+    "i ' m glad you are right .",
+    "i am glad you are my friend . \""
+   ]
+  },
+  {
+   "row": 260,
+   "story": [
+    "once upon a time , there was a gentle goat named billy .",
+    "billy was so happy that he could make the world around him .",
+    "one day , he went to the park and found a big box .",
+    "the little girl was so excited .",
+    "she was so happy and thanked the box .",
+    "she waved her hand and was so happy .",
+    "the girl was so happy !",
+    "she thanked the lady and said , \" thank you so much !"
+   ]
+  },
+  {
+   "row": 261,
+   "story": [
+    "once upon a time , there was a kind and polite boy named timmy .",
+    "timmy loved to play outside with his friends .",
+    "one day , timmy ' s friend came over to play with him .",
+    "timmy was so excited to go inside and see what he could find .",
+    "timmy ' s mom saw him and asked , \" what is that ?",
+    "the next day , timmy and his friend said yes .",
+    "timmy felt happy and proud of his friend , the little boy said goodbye to him .",
+    "he had learned that it ' s important to be kind and help others ."
+   ]
+  },
+  {
+   "row": 263,
+   "story": [
+    "once upon a time , there was a baby named billy .",
+    "billy was a very stubborn and loved to play with her toys .",
+    "one day , he went to the park with his mom .",
+    "he was very happy .",
+    "he knew it was his mom .",
+    "the mom said , \" yes , please .",
+    "i ' m sorry , mom .",
+    "i love you . \""
+   ]
+  },
+  {
+   "row": 265,
+   "story": [
+    "once upon a time , there was a clown who loved to make people laugh .",
+    "he was a very special girl .",
+    "she was very proud of herself for being so kind .",
+    "she had a big , shiny object .",
+    "she was so happy and thanked the kind girl .",
+    "the girl was so happy .",
+    "she thanked her mom and said , \" thank you so much !",
+    "she was proud of her for being so helpful ."
+   ]
+  },
+  {
+   "row": 269,
+   "story": [
+    "once upon a time , there was a boy named max .",
+    "max loved to play with his toys .",
+    "one day , max ' s mom took him to the park .",
+    "max was a big , red ball .",
+    "max didn ' t want to play with it .",
+    "max ' s friend , a dog named max .",
+    "max and lily were playing with their ball .",
+    "they were both very happy ."
+   ]
+  },
+  {
+   "row": 271,
+   "story": [
+    "once upon a time , there was a big truck .",
+    "the truck driver and it was a very special .",
+    "the driver was so happy and grateful .",
+    "he thanked the driver for a moment and then said , \" thank you !",
+    "you are the best ! \"",
+    "the little girl was so happy that he forgot to be careful and always made sure to take a closer look .",
+    "the little girl and her family were so proud of their work .",
+    "they had a lot of fun and the girl was so proud ."
+   ]
+  },
+  {
+   "row": 273,
+   "story": [
+    "once upon a time , there was a princess who wore a pretty veil on her head .",
+    "she was so happy that her mom had to go on the bus .",
+    "she felt so happy and free .",
+    "she thanked her mom and dad .",
+    "she had a wonderful time , and her mom said that was very nice .",
+    "she said that it was time to go home .",
+    "she said goodbye to her mom and dad hugged them back .",
+    "she learned that it was important to always be careful and not make things ."
+   ]
+  },
+  {
+   "row": 274,
+   "story": [
+    "once upon a time , there was a turtle named timmy who liked to walk very slow .",
+    "he had a lot of fun and the birds .",
+    "he was so excited to explore the world .",
+    "one day , timmy ' s mom was so proud of himself .",
+    "he knew that it was important to always be careful .",
+    "he even took the iron to his mom .",
+    "he said , \" let ' s go to the store .",
+    "he wanted to play with it ."
+   ]
+  },
+  {
+   "row": 276,
+   "story": [
+    "once upon a time , there was a blue bird .",
+    "he was very excited .",
+    "he wanted to show his friend .",
+    "he asked his mom if they could buy it .",
+    "the next day , they went to a big house with his mom .",
+    "the end .",
+    "she was very happy and thanked the kind man .",
+    "the man was very happy ."
+   ]
+  },
+  {
+   "row": 277,
+   "story": [
+    "once upon a time , there was a baby .",
+    "the baby kangaroo had a lot of fun .",
+    "he was glad that the baby kangaroo had been happy .",
+    "he said , \" i want to play with it .",
+    "\" let ' s go ! \"",
+    "they were happy and thanked the little girl for helping him .",
+    "from that day on , the little girl and her friends were happy .",
+    "from that day on , they always remembered the kind old lady and her new friend ."
+   ]
+  },
+  {
+   "row": 281,
+   "story": [
+    "once upon a time , there was a farmer who had a lot of hay .",
+    "he was very happy .",
+    "he had a big smile on his face .",
+    "he said , \" you are a good friend .",
+    "i love you , mom .",
+    "i will be more careful . \"",
+    "she smiled and said , \" good job .",
+    "i am glad you are okay ."
+   ]
+  },
+  {
+   "row": 285,
+   "story": [
+    "once upon a time , in a hot summer , there was a little boy named tim .",
+    "tim loved to play with his friends .",
+    "one day , tim and his friends were playing in the park .",
+    "they saw a big tree and wanted to play with it .",
+    "tim asked his friends , \" can i play with your ball ?",
+    "i can ' t play with it , \" said tim .",
+    "\" i ' m sorry , mom .",
+    "i will play with my ball . \""
+   ]
+  },
+  {
+   "row": 287,
+   "story": [
+    "once upon a time , there was a compassionate man named tom .",
+    "tom loved to play with his friends .",
+    "one day , tom and his friends were playing with a ball .",
+    "tom was so excited and ran to the ball .",
+    "he ran to the ball and started to play with it .",
+    "he tried to catch the ball , but it was too fast .",
+    "he was not scared .",
+    "he did not know what was wrong ."
+   ]
+  },
+  {
+   "row": 288,
+   "story": [
+    "once upon a time , there was a silly cat named tom .",
+    "tom loved to play with his toys .",
+    "one day , tom saw a big box with his toy car .",
+    "he wanted to play with it .",
+    "but tom was not scared .",
+    "he tried to grab the toy car .",
+    "the car was broken and he felt sorry .",
+    "he did not mean to hurt the toy ."
+   ]
+  },
+  {
+   "row": 289,
+   "story": [
+    "one day , a little boy named tim went to the park with his mom .",
+    "he saw a big dog with the ball .",
+    "the dog wagged his tail and licked its nose .",
+    "tim and his mom were walking in the park .",
+    "he was so happy and thanked the dog for his help .",
+    "the dog was happy and thanked his mom for helping him .",
+    "he gave his mom a big hug .",
+    "the end ."
+   ]
+  },
+  {
+   "row": 290,
+   "story": [
+    "once upon a time , there was a little girl named mia .",
+    "she was very independent .",
+    "one day , mia ' s mom said .",
+    "mia was so excited !",
+    "she was so proud of herself !",
+    "she had never seen a boat before !",
+    "she knew that her daughter was so proud !",
+    "she loved the bright blue sea ."
+   ]
+  },
+  {
+   "row": 291,
+   "story": [
+    "once upon a time , there was a big red ball .",
+    "he was very hungry and wanted to play with it .",
+    "one day , a little girl named lily went to the park .",
+    "she was so excited to see it .",
+    "she asked her mom to help him .",
+    "\" yes , we can help you .",
+    "let ' s help .",
+    "they learned to be careful and not make a mess ."
+   ]
+  },
+  {
+   "row": 292,
+   "story": [
+    "once upon a time , there was a little girl named sue .",
+    "sue loved to play with her toys .",
+    "one day , sue ' s mom asked her to help with a big smile on her face .",
+    "she asked her mom if they could go to the store .",
+    "her mom said , \" yes , i will be careful with it .",
+    "they played together all day and had a great time .",
+    "they were happy and proud of their work .",
+    "they had fun ."
+   ]
+  },
+  {
+   "row": 293,
+   "story": [
+    "once upon a time , there was a cheerful girl named lily .",
+    "she loved to wear her favorite dress , but it was very important .",
+    "one day , she went to the park with her mom .",
+    "lily was so excited that she started to jump and splash .",
+    "she was very happy and thanked her .",
+    "she felt very proud of herself .",
+    "she had a great time .",
+    "she smiled and thanked her mom for the special surprise ."
+   ]
+  },
+  {
+   "row": 294,
+   "story": [
+    "once upon a time , in a beautiful garden , there was a little girl named lily .",
+    "she loved to play with her toys in the garden .",
+    "one day , she saw a big yellow flower that made her favorite toy .",
+    "she wanted to see what was inside , so he went on the grass .",
+    "she saw a big , scary monster .",
+    "she was so excited to see what it had .",
+    "she asked her mom , \" what is this ?",
+    "\u00e2 \u20ac \u0153 yes , i can help you . \""
+   ]
+  },
+  {
+   "row": 295,
+   "story": [
+    "once upon a time , in a small village , there lived a humble girl named mia .",
+    "she loved to play outside in the park .",
+    "one day , mia and her mom were walking in the park when she saw a big tree with lots of flowers .",
+    "she wanted to see the sun .",
+    "she looked at the tree and saw a big pile of leaves .",
+    "she picked it up and showed them the tree .",
+    "the tree was so happy and thanked her mom .",
+    "she was so happy !"
+   ]
+  },
+  {
+   "row": 296,
+   "story": [
+    "one day , a little girl named lucy went outside to play .",
+    "she saw a big dog .",
+    "she wanted to play with her toys .",
+    "she ran to the dog and said , \" yes !",
+    "the dog was happy .",
+    "he was so happy to have such a good friend .",
+    "he thanked the dog and gave him a hug .",
+    "the dog ' s owner ."
+   ]
+  },
+  {
+   "row": 298,
+   "story": [
+    "one day , a little boy named tim found a tooth on the floor .",
+    "he wanted to know what was inside .",
+    "he asked his mom if they could go inside .",
+    "they were so happy and proud of his work .",
+    "the end .",
+    "the moral of this story is that we should always be kind and help others .",
+    "we should always be careful and respectful .",
+    "they learned that sharing is caring and kindness ."
+   ]
+  },
+  {
+   "row": 299,
+   "story": [
+    "one day , a little boy named tim went to the zoo with his mom .",
+    "he saw the little boy and his mom went to a big house .",
+    "the boy was sad .",
+    "he wanted to get the truck .",
+    "he thought the truck driver was so happy .",
+    "he thanked the driver for his help .",
+    "the truck driver was a little boy .",
+    "he was so happy that the truck had been able to help ."
+   ]
+  },
+  {
+   "row": 300,
+   "story": [
+    "once upon a time , there was a big , serious train .",
+    "it was a little girl named lily .",
+    "she loved to play with her toys and read books .",
+    "one day , she saw a big dog .",
+    "she was so excited to see her new friend .",
+    "she put on her shoes and ran to the store .",
+    "she asked her mom , \" can i have a new friend .",
+    "the end ."
+   ]
+  },
+  {
+   "row": 301,
+   "story": [
+    "once upon a time , in a small house , there was a girl named true .",
+    "the girl was very excited to see what she had found .",
+    "she had to go inside .",
+    "she was so excited to see her .",
+    "she kept her eye , and the man was so excited .",
+    "she ran to her mom and said , \" thank you for helping me .",
+    "she smiled and said , \" you are welcome .",
+    "you are my best friend . \""
+   ]
+  },
+  {
+   "row": 302,
+   "story": [
+    "once upon a time , there was a mechanic named tom .",
+    "tom loved to play with his toys .",
+    "one day , tom saw a big truck .",
+    "tom was scared .",
+    "tom wanted to play with the truck .",
+    "tom ' s mom told him to be careful and not make the truck .",
+    "he said , \" tom and mia nodded .",
+    "tom and mia are happy ."
+   ]
+  },
+  {
+   "row": 303,
+   "story": [
+    "one day , a boy named tim saw a big box .",
+    "he wanted to play with it .",
+    "but tim didn ' t know what to do .",
+    "he asked his mom if they could go to the box and look at it .",
+    "the box was so happy that it could be dangerous .",
+    "he said , \" i will be careful .",
+    "you can use it to the box .",
+    "but the box is too heavy ."
+   ]
+  },
+  {
+   "row": 304,
+   "story": [
+    "one day , a little girl named lucy found a big book .",
+    "she was very excited .",
+    "she wanted to show her mum .",
+    "she asked her mom if she could go .",
+    "her mom said yes and gave her a big hug .",
+    "\" thank you for helping me .",
+    "you are a good friend .",
+    "you love your new friend ."
+   ]
+  },
+  {
+   "row": 305,
+   "story": [
+    "once upon a time , there was an honest cat named tom .",
+    "tom liked to play with his toy cars .",
+    "one day , tom ' s friend .",
+    "tom ' s mom and dad were very happy .",
+    "they did not know that tom is a bad ending .",
+    "tom and jen are sad .",
+    "they learned that sometimes it is good .",
+    "they say sorry to each other ."
+   ]
+  },
+  {
+   "row": 307,
+   "story": [
+    "once upon a time , there was a little crab who loved to crawl .",
+    "he wanted to help him .",
+    "he was so excited to go and get the water .",
+    "he took the bucket and put it on his head .",
+    "he said , \" i am the best of you .",
+    "i ' m sorry , anna .",
+    "i want to play with you .",
+    "you are a good friend . \""
+   ]
+  },
+  {
+   "row": 308,
+   "story": [
+    "once upon a time , there was a brilliant little store by the road .",
+    "the little girl was so excited to see it .",
+    "she went to the store and bought a new toy .",
+    "it was so big and the little girl .",
+    "she was so happy that the toy car and went to the store .",
+    "she had a wonderful day .",
+    "the girl was so happy and proud of herself .",
+    "she thanked the fairy and said , \" thank you so much !"
+   ]
+  },
+  {
+   "row": 309,
+   "story": [
+    "one day , a boy named tim found a toy pistol in his room .",
+    "tim was sad and wanted to play with it .",
+    "tim said , \" yes !",
+    "tim ' s mom said , \" i love you too .",
+    "you are very good . \" tim and his mom hugged him tightly , but they didn ' t want to share the fun !",
+    "they played together and had fun .",
+    "they learned that sharing is caring , and the good friends .",
+    "they played and laughed ."
+   ]
+  },
+  {
+   "row": 310,
+   "story": [
+    "one day , a little dog named max went for a walk .",
+    "max was so happy that he ran to the dog and started to play with it .",
+    "he ran to his owner and asked him why it was so much fun .",
+    "he said , \" i ' m sorry .",
+    "i ' m glad you like it .",
+    "i love you , \" ben said .",
+    "\" i ' m sorry , ben .",
+    "you are a good friend . \""
+   ]
+  },
+  {
+   "row": 311,
+   "story": [
+    "once upon a time , in a big green forest , there was a graceful bird named betty .",
+    "the bird was very sad and went to find a way home .",
+    "he looked around and saw a big tree .",
+    "the bird was sad and started to cry .",
+    "she was so happy to have a new friend .",
+    "the little bird was very happy .",
+    "the bird flew away and never played with it again .",
+    "the bird had a wonderful time ."
+   ]
+  },
+  {
+   "row": 312,
+   "story": [
+    "once upon a time , there was a painter named tom .",
+    "tom loved to paint pictures with his crayons .",
+    "one day , tom ' s mom called out to her .",
+    "tom and sue were very sad .",
+    "tom wanted to play with the red ball .",
+    "tom said , \" let ' s play a game .",
+    "they both played together happily .",
+    "they played together and had fun ."
+   ]
+  },
+  {
+   "row": 313,
+   "story": [
+    "once upon a time , there was a normal tree .",
+    "the tree was very happy because he had a big smile on his face .",
+    "he said , \" thank you for helping me find my passport .",
+    "the little girl was very happy .",
+    "she had a big box with her mom .",
+    "she was so happy that he had done a good job .",
+    "the end .",
+    "he was so happy ."
+   ]
+  },
+  {
+   "row": 314,
+   "story": [
+    "once upon a time , in a lively little town , there lived a boy named tim .",
+    "tim loved to play with his toys .",
+    "one day , tim ' s mom asked him to play with the ball .",
+    "\" i ' m sorry , tim .",
+    "tim said , \" i ' m sorry .",
+    "i won ' t hurt you . \"",
+    "i ' m sorry , ben .",
+    "i did not mean to hurt you ."
+   ]
+  },
+  {
+   "row": 315,
+   "story": [
+    "once upon a time , there was a modest princess named lily .",
+    "she loved to play with her toys and eat yummy food .",
+    "one day , she went to the kitchen and found a big box .",
+    "she was so excited to play with the toys .",
+    "she had a big box of toys and books .",
+    "she said , \" no !",
+    "you are my sister .",
+    "you are very smart and kind ."
+   ]
+  },
+  {
+   "row": 316,
+   "story": [
+    "once upon a time , there was a big dog named max and a small cat named kitty .",
+    "kitty loved to play with his friends .",
+    "one day , max went to the park with his friends and played together .",
+    "they had a lot of fun and laughed .",
+    "they all played together and had fun .",
+    "the end .",
+    "the moral of the story is that it ' s important to be kind and share .",
+    "they learned that being kind and sharing is important ."
+   ]
+  },
+  {
+   "row": 317,
+   "story": [
+    "once upon a time , there was a humble bug named zip .",
+    "one day , a little bug named tim .",
+    "tim loved to play with his friends .",
+    "one day , tim ' s friend came to visit him .",
+    "tim and his friends were playing in the park .",
+    "tim was a very creative girl .",
+    "tim ' s mom said , \" let me help you .",
+    "i love you , \" tim said ."
+   ]
+  },
+  {
+   "row": 318,
+   "story": [
+    "once upon a time , there was a big tree with high branches .",
+    "it was a big , strong tree .",
+    "the tree was very strong and could fly .",
+    "the tree looked so big and strong .",
+    "he thought it was too high for the tree .",
+    "he was the tree and decided to climb up .",
+    "he saw a big tree and the branches .",
+    "the tree was so happy and thanked him for a while ."
+   ]
+  },
+  {
+   "row": 319,
+   "story": [
+    "once upon a time , there was a mighty dog named max .",
+    "max was very happy and thanked him for the dog .",
+    "max had a great time playing together .",
+    "max was so happy that he had helped him .",
+    "he had a great day playing together .",
+    "he was so proud of him and gave max a big hug .",
+    "he said , \" i am sorry .",
+    "i love you , \" said the bird ."
+   ]
+  }
+ ]
+}

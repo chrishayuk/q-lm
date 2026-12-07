@@ -46,3 +46,27 @@ candidate `kn5ll-ent`. These are parity references for a port to the qlm engine.
 - `dist` against `v6/ngram5.py:NGram5.dist` on 1,000 random contexts (max abs diff < 1e-12; sums to 1).
 - Mixture and entity terms against `v6/entcons.py:EntBackend` over 500 TinyStories dev positions.
 - Hash keys against `v6/ngramh.py:ctxkey`.
+
+## Addendum (12:25): the other two mechanisms of the recommended candidate
+The candidate is engine → gated two-read entity copy → exact-context memory → entity consistency, plus a no-repeat
+term in the generation setting. Both additions are small and stateless across documents.
+
+### Gated two-read entity copy (research: `v6/eptr_backend.py`, spec `ekv-zs-sharp-h2g2`)
+- **What it is:** a re-weighting of the story copy channel; mass stays in the channel (zero-sum). Nothing is learned
+  beyond the existing salience (readout bias).
+- **Read 1:**
+  - The query is the current sentence's salient words.
+  - Its addresses are earlier sentences; the weights are a softmax of γ × summed salience overlap.
+  - **Gate:** the weights are multiplied by 1 − H(weights)/log(k), where k is the number of matched sentences.
+- **Read 2:** queried by the content of read 1, at discount ρ.
+- **Output:** within the copy channel's remembered words, the words of the addressed sentences get their share,
+  renormalised to the channel's mass. Key and value are split: words already in the current prefix are not boosted.
+- **Engine home:** `qlm-block` story stage, beside the copy cache (it reads the same per-sentence word sets).
+- **Cost:** O(sentences × prefix words) per token; 8% scoring throughput in Python.
+- **Parity test:** against `eptr_backend.py` on fixed documents.
+
+### No-repeat term (research: `v6/norepeat.py`; generation setting only)
+- **What it is:** a hash map from (n−1)-gram to its next tokens within the document. Next tokens get −2 in log space;
+  the result is renormalised. n is 4.
+- **Engine home:** `qlm-wgraph` decoder options, or the generation sampler in `qlm-block`. It never runs in scoring.
+- **Parity test:** against `norepeat.py`.
