@@ -60,6 +60,10 @@ class SceneBackend:
         self.cls, self.pron = entity_classes(self, self.model, ents)
         self.byclass = {c: np.array([t for t, k in self.pron.items() if k == c]) for c in (1, 2)}
         self.g = float(self.spec["g_scene"])
+        self.g_def = float(self.spec.get("g_def", 0.0))  # ARCH-029: "the" + a character noun not yet introduced
+        self.ents = ents
+        self.the = self.model.index.get("the")
+        self.seen_ent = None
         self.checkpoint_id = f"scene(g={self.g:g})+{self.inner.checkpoint_id}"
         self.path = spec_path
 
@@ -70,14 +74,21 @@ class SceneBackend:
 class _SS:
     def __init__(self, be, inner):
         self.be, self.inner, self.present = be, inner, set()
+        self.intro = np.zeros(len(be.ents), bool); self.prev = None
 
     def next_log_probs(self):
         lp = np.asarray(self.inner.next_log_probs())
-        if not self.present:
-            return lp
         out = lp
+        if self.be.g_def and self.prev == self.be.the:
+            n = min(len(lp), len(self.be.ents))
+            pen = self.be.ents[:n] & ~self.intro[:n]
+            out = lp.copy(); out[:n][pen] += self.be.g_def
+        if not self.present:
+            if out is lp:
+                return lp
+            m = out.max(); return out - (m + np.log(np.exp(out - m).sum()))
         for c in (1, 2):
-            if c not in self.present:
+            if c not in self.present and self.be.g:
                 out = out.copy() if out is lp else out
                 out[self.be.byclass[c]] += self.be.g
         if out is lp:
@@ -89,5 +100,8 @@ class _SS:
 
     def push_unscored(self, tok):
         t = int(tok); self.inner.push_unscored(t)
+        if t < len(self.intro) and self.be.ents[t]:
+            self.intro[t] = True
+        self.prev = t
         if t < len(self.be.cls) and self.be.cls[t]:
             self.present.add(int(self.be.cls[t]))
