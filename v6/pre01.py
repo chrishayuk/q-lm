@@ -63,24 +63,42 @@ def score(be, ctx, cand):
     return tot
 
 
+def context(it, mode):
+    """Context interventions (PRE-01E/F): orig, shuf (sentences permuted), rev (reversed), last (most recent only)."""
+    c = list(it["ctx"])
+    if mode == "shuf":
+        r = np.random.default_rng(it["story"] * 7 + it["t"]); p = r.permutation(len(c))
+        while len(c) > 1 and (p == np.arange(len(c))).all():
+            p = r.permutation(len(c))
+        c = [c[i] for i in p]
+    elif mode == "rev":
+        c = c[::-1]
+    elif mode == "last":
+        c = c[-1:]
+    return " ".join(c)
+
+
+MODE = os.environ.get("PRE01_CTX", "orig")
+
+
 def run(be, its):
     res = []
     for it in its:
-        ctx = " ".join(it["ctx"])
+        ctx = context(it, MODE)
         raw = [score(be, ctx, c) for c in it["cand"]]
         prior = [score(be, "", c) for c in it["cand"]]
-        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, prior)], "ntok": [len(be.encode(c)) for c in it["cand"]]})
+        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, prior)], "nw": [len(c.split()) for c in it["cand"]]})
     return res
 
 
 def report(name, res):
-    for key in ("raw", "pmi"):
-        m = np.array([r[key] for r in res])
+    for key in ("raw", "pmi", "pmi/w"):
+        m = np.array([[a / n for a, n in zip(r["pmi"], r["nw"])] if key == "pmi/w" else r[key] for r in res])
         acc = (m.argmax(1) == 0).mean()
         pair = {k: (m[:, 0] > m[:, i]).mean() for i, k in enumerate(KINDS) if i}
         chosen = {k: (m.argmax(1) == i).mean() for i, k in enumerate(KINDS)}
         se = np.sqrt(acc * (1 - acc) / len(m))
-        print(f"{name:12s} {key:4s} n {len(m)} 4-way {acc:.3f}±{se:.3f} | TRUE beats " +
+        print(f"{name:12s} {MODE:4s} {key:5s} n {len(m)} 4-way {acc:.3f}±{se:.3f} | TRUE beats " +
               " ".join(f"{k} {v:.2f}" for k, v in pair.items()) + " | chosen " +
               " ".join(f"{k} {v:.2f}" for k, v in chosen.items()), flush=True)
 
@@ -95,4 +113,4 @@ if __name__ == "__main__":
         if out:
             with open(out, "a") as f:
                 for it, r in zip(its, res):
-                    f.write(json.dumps({"arm": name, "story": it["story"], "t": it["t"], **r}) + "\n")
+                    f.write(json.dumps({"arm": name, "ctx": MODE, "story": it["story"], "t": it["t"], **r}) + "\n")

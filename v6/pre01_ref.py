@@ -19,6 +19,11 @@ for name in sys.argv[2:]:
         return float(sum(out[len(a) - 1 + i, t] for i, t in enumerate(b)))
     res = []
     for it in its:
-        ctx = " ".join(it["ctx"]); raw = [lp(ctx, c) for c in it["cand"]]; pr = [lp("", c) for c in it["cand"]]
-        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, pr)]})
+        ctx = P.context(it, P.MODE); raw = [lp(ctx, c) for c in it["cand"]]; pr = [lp("", c) for c in it["cand"]]
+        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, pr)], "nw": [len(c.split()) for c in it["cand"]]})
     P.report(name.split("/")[-1], res)
+    if os.environ.get("PRE01_OUT"):
+        import json
+        with open(os.environ["PRE01_OUT"], "a") as f:
+            for it, x in zip(its, res):
+                f.write(json.dumps({"arm": name.split("/")[-1], "ctx": P.MODE, "story": it["story"], "t": it["t"], **x}) + "\n")
