@@ -245,7 +245,7 @@ class _OS:
                 self.mem.setdefault(w, []).append((self.pos, self.query))
                 self.inner.push_unscored(be.unk); self.pos += 1; self.last = None
                 self.cur = None
-            elif be.C0 <= t < be.n_vocab and len(self.cur) < be.max_len:
+            elif be.C0 <= t < be.n_vocab:  # max_len bounds generation only; a given longer word is pushed (crash fix 14:22)
                 prefix = "".join(self.cur)
                 ng = be.ngram_cond(prefix)
                 if not prefix:
