@@ -167,8 +167,7 @@ ov-st-mix4em in the same (scoring) coefficients.
 - **Training:** the selector takes about 1 minute (8,000 documents, 6 epochs, pure Python). The operation gate counts
   take 50 s and the Boolean counts 37 s, both over the whole pre-training text.
 - **Data:** the corpora are 8,000 numeric documents and 716 yes/no documents.
-- **Memory:** the selector is a hashed weight vector of 2^20 float32 (4 MB; sparse in practice). Gate tables are
-  about 3 MB, the Boolean table under 1 MB. That is about 8 MB on top of ov-st-mix4em's ~133 MB.
+- **Memory (corrected at the consolidation checkpoint; the earlier "about 8 MB" was wrong):** the selector is small (a 14 KB npz), but the gate tables hold 1.04 M (operation read) and 0.72 M (Boolean read) count keys: 34.6 MB and 20.6 MB as pickles, **351 MB and 202 MB as Python dicts**. Measured peak RSS per benchmark process: nr7-em 1.64–1.75 GB against ov-st-mix4em 1.02–1.09 GB, i.e. about **+0.65 GB**. The native engine port (PR #61) holds the same tables in 37.5 MB with identical λ on every key.
 - **Inference:** the read is computed only where the gate opens (question answer positions). Throughput is 681
   against 729 tokens/s on the smoke suite.
 
