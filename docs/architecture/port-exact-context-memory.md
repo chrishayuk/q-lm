@@ -58,7 +58,8 @@ term in the generation setting. Both additions are small and stateless across do
   - The query is the current sentence's salient words.
   - Its addresses are earlier sentences; the weights are a softmax of γ × summed salience overlap.
   - **Gate:** the weights are multiplied by 1 − H(weights)/log(k), where k is the number of matched sentences.
-- **Read 2:** queried by the content of read 1, at discount ρ.
+- **Read 2:** what read 1 found is added to its query; its weights are discounted by ρ = 0.5. The gate applies to
+  read 1 only.
 - **Output:** within the copy channel's remembered words, the words of the addressed sentences get their share,
   renormalised to the channel's mass. Key and value are split: words already in the current prefix are not boosted.
 - **Engine home:** `qlm-block` story stage, beside the copy cache (it reads the same per-sentence word sets).
