@@ -1,0 +1,10 @@
+{
+ "base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine.json",
+ "ngram": "runs/explore/arch020-kn6.npz",
+ "order": 6,
+ "a": 0,
+ "b": 0,
+ "c": 0,
+ "loglin": true,
+ "w": 0.3
+}

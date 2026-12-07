@@ -1,0 +1,17 @@
+{
+ "name": "dv3-ro100k-engine-cc39",
+ "note": "BND-005 dv3 read + INT with the readout refitted on 100k TinyStories train sentences (bnd005.py refit, from dv3); story memory ON at fitted coefficients; runs on released qlm 0.2.2",
+ "base": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+ "state": "runs/explore/bnd005-dv3-ro100k.npz",
+ "values": "runs/explore/bnd001-PREV@H2xLR.npy",
+ "norm": "runs/explore/blk001-norm.npz",
+ "story": {
+  "cache_content": 3.8876309265807785
+ },
+ "sha256": {
+  "state": "96b77dff8f2dba9d83f2e2781d423135b9dd98a4eb4268d0818a604d7349a142",
+  "values": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "norm": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb"
+ },
+ "base_checkpoint_id": "60cba131d359ebd5da3264bd71f869d4f0410b360058936afd9b93d9904cc2e1"
+}

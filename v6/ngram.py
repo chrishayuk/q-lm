@@ -91,7 +91,10 @@ class NgramMixBackend:
         try:
             self.spec = json.load(open(spec_path if os.path.isabs(spec_path) else os.path.join(cwd, spec_path)))
             self.inner = LD.load(self.spec["base_spec"])
-            if self.spec.get("order", 4) == 5:
+            if self.spec.get("order", 4) >= 6:
+                from ngramh import NGramH
+                self.ng = NGramH(self.spec["ngram"]); self.ng4 = NGram("runs/explore/arch014-kn4.npz")
+            elif self.spec.get("order", 4) == 5:
                 from ngram5 import NGram5
                 self.ng = NGram5(self.spec["ngram"]); self.ng4 = NGram("runs/explore/arch014-kn4.npz")
             else:
@@ -128,7 +131,8 @@ class _MixSession:
             w = float(self.be.spec["w"])
             if n2 == 0:  # the count memory has never seen this 2-token context: no exact evidence
                 w *= float(self.be.spec.get("w_unseen", 1.0))
-            out = (1 - w) * lq + w * np.log(np.maximum(pn, 1e-30)); m = out.max()
+            kq = 1.0 if self.be.spec.get("poe") else float(self.be.spec.get("kq_override", 1 - w))  # product of experts keeps QLM (and its cache) at full strength
+            out = kq * lq + w * np.log(np.maximum(pn, 1e-30)); m = out.max()
             return out - (m + np.log(np.exp(out - m).sum()))
         return np.logaddexp(np.log1p(-lam) + lq, np.log(lam) + np.log(np.maximum(pn, 1e-30)))
 
@@ -137,5 +141,5 @@ class _MixSession:
 
     def push_unscored(self, tok):
         self.inner.push_unscored(int(tok)); self.ctx.append(int(tok))
-        if len(self.ctx) > 4:
-            self.ctx = self.ctx[-4:]
+        if len(self.ctx) > 6:
+            self.ctx = self.ctx[-6:]
