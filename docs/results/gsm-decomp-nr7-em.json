@@ -1,0 +1,37 @@
+{
+ "counts": {
+  "n": 1319,
+  "reach2_distinct": 709,
+  "reach2_mentions": 748,
+  "gold_is_quantity": 100,
+  "number_generated": 1188,
+  "first_copy": 156,
+  "first_d1": 727,
+  "first_d2": 197,
+  "first_ungrounded": 108,
+  "correct": 17,
+  "correct_copy": 2,
+  "correct_as_gold": 3,
+  "correct_other_route": 10,
+  "correct_not_from_read": 0,
+  "correct_gold_steps_unparsed": 2,
+  "correct_first_number": 17
+ },
+ "rates": {
+  "reach2_distinct": 0.5375,
+  "reach2_mentions": 0.5671,
+  "gold_is_quantity": 0.0758,
+  "number_generated": 0.9007,
+  "first_copy": 0.1183,
+  "first_d1": 0.5512,
+  "first_d2": 0.1494,
+  "first_ungrounded": 0.0819,
+  "correct": 0.0129,
+  "correct_copy": 0.0015,
+  "correct_as_gold": 0.0023,
+  "correct_other_route": 0.0076,
+  "correct_not_from_read": 0.0,
+  "correct_gold_steps_unparsed": 0.0015,
+  "correct_first_number": 0.0129
+ }
+}

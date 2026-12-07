@@ -215,3 +215,37 @@ ov-st-mix4em in the same (scoring) coefficients.
   - **Next:** GSM8K's demonstrations show their intermediate computations ("16 * 3 = 48"). Reading them as supervision
     of the derivation itself, not just the final answer, is the natural next mechanism. It is in-context information,
     not benchmark training.
+
+## 10. Consolidation checkpoint (evening): confirmations and the corrected GSM8K decomposition
+
+**Fresh arithmetic confirmation** (qlm-bench `data/fresh/arithmetic-s20261207.jsonl`: 2,000 new items from the public
+distribution, public items excluded, scored once per candidate, logged in ISOLATION.md):
+
+| candidate | public test | fresh |
+|---|---|---|
+| nr6-em (frozen revision 75b5411) | 70.4% | 70.9% (subtraction 48.5–52%) |
+| nr7-em | 90.2% | **90.5%** (all nine single-operation subtasks 100%, 1dc 5.0%) |
+
+The frame fix's effect replicates on data it was not informed by. nr7-em's standard bAbI (500), measured directly
+rather than inherited: 34.0%.
+
+**GSM8K decomposition, corrected** (`tools/gsm_decompose.py`, nr7-em test outputs; `docs/results/gsm-decomp-nr7-em.json`).
+Corrections: lm-eval writes one sample record per answer filter, so the earlier counts saw every item twice (rates were
+unaffected); quantities are now the read's own records (digits and numeral words) with a repeated value counted once;
+grounding is split by depth; correct answers are classified by the most probable derivation of the frozen selector that
+gives the gold value, against the gold solution's annotated steps.
+
+| measure (1,319 items) | rate |
+|---|---|
+| gold reachable within depth 2, distinct quantities | 53.8% (709) |
+| same, every mention a separate operand (the earlier way) | 56.7% (748) |
+| (earlier figure, digits only) | (41.0%) |
+| gold is a stated quantity | 7.6% |
+| a number generated | 90.1% |
+| first number: a copied quantity / depth 1 / depth 2 / not derivable | 11.8% / 55.1% / 14.9% / 8.2% |
+| correct (flexible extract) | 1.29% (17) |
+
+The 17 correct answers: 2 copy a stated quantity; 3 are the gold computation; 1 is the gold computation re-associated
+(3·5·3); about 9 are a different derivation that happens to give the gold value (for example the gold 3·7·4/12 = 7
+reached as 3 + 4); 2 have gold steps that are not plain binary operations. **Genuinely correct computations: about 4 of
+1,319 (≈0.3%).** The 1.29% overstates computational ability; reports should quote both.
