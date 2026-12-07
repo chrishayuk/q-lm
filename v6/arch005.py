@@ -18,12 +18,13 @@ DEVFILL = ["it was fun .", "the dog ran .", "mom smiled .", "the cat slept .", "
 
 
 TOPK = int(os.environ.get("ARCH_TOPK", "0"))
+ZS = os.environ.get("ARCH_ZEROSUM") == "1"
 
 
 def make(hops, gamma):
-    name = f"ekv-h{hops}-g{gamma:g}" + (f"-top{TOPK}" if TOPK else "")
+    name = f"ekv-h{hops}-g{gamma:g}" + (f"-top{TOPK}" if TOPK else "") + ("-zs" if ZS else "")
     path = os.path.join(DIR, name + ".json")
-    json.dump({"base_spec": REF, "gamma": gamma, "hops": hops, "rho": 0.5, "kv": True, "recency": 0.5, "topk": TOPK,
+    json.dump({"base_spec": REF, "gamma": gamma, "hops": hops, "rho": 0.5, "kv": True, "recency": 0.5, "topk": TOPK, "zerosum": ZS,
                "salience_state": "runs/explore/bnd005-dv3-ro100k.npz"}, open(path, "w"), indent=1)
     return path
 

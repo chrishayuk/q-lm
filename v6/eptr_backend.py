@@ -40,13 +40,14 @@ class EptrBackend:
         self.kv = bool(self.spec.get("kv", False))  # copy only words NOT already in the current prefix (key != value)
         self.recency = float(self.spec.get("recency", 0.0))  # sentence logit -= recency * sentences back
         self.topk = int(self.spec.get("topk", 0))  # > 0: boost only within the model's own top-k next words
+        self.zerosum = bool(self.spec.get("zerosum", False))  # re-weight within the remembered words, mass kept
         b = W[-1][: self.inner.END]
         self.sal = np.r_[b.max() - b, 0.0]
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
             setattr(self, k, getattr(self.inner, k))
         self.dot = self.inner.model.index["."]
         self.checkpoint_id = (f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g},kv={int(self.kv)},"
-                              f"recency={self.recency:g},topk={self.topk})+{self.inner.checkpoint_id}")
+                              f"recency={self.recency:g},topk={self.topk},zerosum={int(self.zerosum)})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -109,6 +110,17 @@ class _Session:
             g = np.zeros_like(sc)
             g[keep] = sc[keep]
             sc = g
+        if self.be.zerosum:
+            R = np.unique(np.concatenate([np.array(x) for x in self.sents]))
+            R = R[R < len(lp)]
+            out = lp.copy()
+            lpR = lp[R]
+            mR = lpR.max()
+            massR = mR + np.log(np.exp(lpR - mR).sum())
+            zR = lpR + self.be.gamma * sc[R]
+            mz = zR.max()
+            out[R] = zR - (mz + np.log(np.exp(zR - mz).sum())) + massR
+            return out
         z = lp + self.be.gamma * sc
         m = z.max()
         return z - (m + np.log(np.exp(z - m).sum()))
