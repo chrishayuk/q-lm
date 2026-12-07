@@ -1,0 +1,14 @@
+{
+ "base": {
+  "stories": 58,
+  "tokens": 3985,
+  "distinct2": 0.3293172690763052,
+  "repeated_sentence_share": 0.09359605911330049
+ },
+ "zs": {
+  "stories": 58,
+  "tokens": 4219,
+  "distinct2": 0.3326220957799905,
+  "repeated_sentence_share": 0.0788177339901478
+ }
+}
