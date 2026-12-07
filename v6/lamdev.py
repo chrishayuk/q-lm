@@ -12,6 +12,9 @@ rows = [rows[i] for i in np.random.default_rng(9).permutation(len(rows))[:N]]
 
 def load(spec):
     s = json.load(open(spec))
+    if "numread" in s:  # the operation read (v6/numread.py)
+        from numread import NumReadBackend
+        return NumReadBackend(spec)
     if "spell" in s:  # open vocabulary (v6/openvocab.py)
         from openvocab import OVBackend
         return OVBackend(spec)

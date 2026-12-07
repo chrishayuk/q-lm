@@ -1,0 +1,1 @@
+{"numread": true, "base_spec": "docs/tables/explore/candidates/ov-st-mix4em.json", "model": "runs/explore/arch043-numop-arch039-num3.npz", "stats": "runs/explore/arch040-gate.pkl", "lam_a": 0.1, "lam_b": 4, "min_lam": 0.05, "beam": 20, "depth": 2}
