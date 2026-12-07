@@ -40,15 +40,21 @@ class EptrBackend:
         self.kv = bool(self.spec.get("kv", False))  # copy only words NOT already in the current prefix (key != value)
         self.recency = float(self.spec.get("recency", 0.0))  # sentence logit -= recency * sentences back
         self.topk = int(self.spec.get("topk", 0))  # > 0: boost only within the model's own top-k next words
-        self.zerosum = bool(self.spec.get("zerosum", False))
-        self.carry = bool(self.spec.get("carry", False))  # query-state carry-over across a sentence boundary  # re-weight within the remembered words, mass kept
+        self.zerosum = bool(self.spec.get("zerosum", False))  # re-weight within the remembered words, mass kept
+        self.carry = bool(self.spec.get("carry", False))  # query-state carry-over across a sentence boundary
+        self.names_not_values = bool(self.spec.get("names_not_values", False))  # names address; they are not retrieved
+        self.sharp = bool(self.spec.get("sharp", False))  # gate the read by the sharpness of its sentence weights
         b = W[-1][: self.inner.END]
         self.sal = np.r_[b.max() - b, 0.0]
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
             setattr(self, k, getattr(self.inner, k))
+        if self.names_not_values:
+            from entcons import name_mask
+            self.namemask = name_mask(self)
         self.dot = self.inner.model.index["."]
         self.checkpoint_id = (f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g},kv={int(self.kv)},"
-                              f"recency={self.recency:g},topk={self.topk},zerosum={int(self.zerosum)})+{self.inner.checkpoint_id}")
+                              f"recency={self.recency:g},topk={self.topk},zerosum={int(self.zerosum)},carry={int(self.carry)},"
+                              f"nnv={int(self.names_not_values)},sharp={int(self.sharp)})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -86,6 +92,13 @@ class _Session:
             wt = np.zeros(len(sents))
             wt[ok] = np.exp(m[ok] - m[ok].max())
             wt /= wt.sum()
+            if be.sharp and hop == 0:
+                k = int(ok.sum())
+                if k > 1:  # conditional read: informative only when the query picks out few sentences
+                    pw = wt[wt > 0]; H = -(pw * np.log(pw)).sum()
+                    gate = max(0.0, 1.0 - H / np.log(k))
+                    self.gate = gate
+                    wt = wt * gate
             tot += (be.rho ** hop) * wt
             nq = {}
             for i, s in enumerate(sents):
@@ -104,6 +117,8 @@ class _Session:
                 sc[a] = np.maximum(sc[a], tot[i])
         if be.kv and kvset:
             sc[np.array(kvset)] = 0.0
+        if be.names_not_values:
+            sc[: len(be.namemask)][be.namemask] = 0.0
         return sc
 
     def next_log_probs(self):

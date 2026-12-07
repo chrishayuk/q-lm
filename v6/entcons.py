@@ -104,3 +104,52 @@ if __name__ == "__main__" and sys.argv[1] == "fit":
     g = minimize(nll, np.zeros(2), args=(D["fit"],), method="Nelder-Mead").x
     H = D["held"]; print("g_new %.3f g_old %.3f held-out delta %+.4f bits/token" % (g[0], g[1], (nll(g, H) - nll(np.zeros(2), H)) / np.log(2)))
     json.dump({"g_new": g[0], "g_old": g[1]}, open("docs/tables/explore/arch-015.json", "w"))
+
+
+class PronBackend:
+    """ARCH-021 term over any backend: x in the opposite pronoun class of a single-class document gets + g.
+    Classes A, B from runs/explore/arch019-fw.npz (anchors he/she, margin 1.5). Spec: {"base_spec", "g_pron"}."""
+    lossy_text = True
+
+    def __init__(self, spec_path):
+        import lamdev as LD
+        root = os.path.dirname(HERE); cwd = os.getcwd(); os.chdir(root)
+        try:
+            self.spec = json.load(open(spec_path if os.path.isabs(spec_path) else os.path.join(cwd, spec_path)))
+            self.inner = LD.load(self.spec["base_spec"])
+            z = np.load("runs/explore/arch019-fw.npz")
+        finally:
+            os.chdir(cwd)
+        for k in ("END", "unk", "n_vocab", "empty_context_prefix", "encode", "decode", "words"):
+            setattr(self, k, getattr(self.inner, k))
+        self.model = self.inner.model
+        S, ids = z["S"], z["ids"]; pos = {int(t): k for k, t in enumerate(ids)}
+        he, she = pos[self.model.index["he"]], pos[self.model.index["she"]]
+        self.A = np.array([int(ids[k]) for k in range(len(ids)) if ids[k] >= 0 and S[he, k] - S[she, k] > 1.5])
+        self.B = np.array([int(ids[k]) for k in range(len(ids)) if ids[k] >= 0 and S[she, k] - S[he, k] > 1.5])
+        self.g = float(self.spec["g_pron"])
+        self.checkpoint_id = f"pron(g={self.g:.3g})+{self.inner.checkpoint_id}"
+        self.path = spec_path
+
+    def session(self, max_tokens):
+        return _PS(self, self.inner.session(max_tokens))
+
+
+class _PS:
+    def __init__(self, be, inner):
+        self.be, self.inner, self.na, self.nb = be, inner, 0, 0
+        self.sA, self.sB = set(be.A.tolist()), set(be.B.tolist())
+
+    def next_log_probs(self):
+        lp = np.asarray(self.inner.next_log_probs())
+        opp = self.be.B if (self.na and not self.nb) else self.be.A if (self.nb and not self.na) else None
+        if opp is None:
+            return lp
+        out = lp.copy(); out[opp] += self.be.g
+        m = out.max(); return out - (m + np.log(np.exp(out - m).sum()))
+
+    def push(self, tok):
+        lp = float(self.next_log_probs()[int(tok)]); self.push_unscored(tok); return lp
+
+    def push_unscored(self, tok):
+        self.inner.push_unscored(int(tok)); t = int(tok); self.na += t in self.sA; self.nb += t in self.sB
