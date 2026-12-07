@@ -1,0 +1,7 @@
+{
+ "base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine-is6cc15.json",
+ "ngram": "runs/explore/arch014-kn4.npz",
+ "a": 0.22439993074083342,
+ "b": 0.005955876006399621,
+ "c": -0.12827204149227234
+}

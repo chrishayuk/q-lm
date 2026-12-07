@@ -12,6 +12,9 @@ rows = [rows[i] for i in np.random.default_rng(9).permutation(len(rows))[:N]]
 
 def load(spec):
     s = json.load(open(spec))
+    if "ngram" in s:
+        from ngram import NgramMixBackend
+        return NgramMixBackend(spec)
     if "a0" in s:
         from cal_backend import CalBackend
         return CalBackend(spec)

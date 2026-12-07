@@ -1,0 +1,7 @@
+{
+ "base_spec": "docs/tables/explore/candidates/dv3-ro100k-engine.json",
+ "a0": -0.485,
+ "a1": -0.395,
+ "b": 5.945,
+ "kappa": 5.0
+}
