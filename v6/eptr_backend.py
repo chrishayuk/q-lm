@@ -45,6 +45,8 @@ class EptrBackend:
         self.names_not_values = bool(self.spec.get("names_not_values", False))  # names address; they are not retrieved
         self.sharp = bool(self.spec.get("sharp", False))  # gate the read by the sharpness of its sentence weights
         self.resolve = bool(self.spec.get("resolve", False))  # ARCH-026: pronouns address their referent's sentences
+        self.gamma_hi = float(self.spec["gamma_hi"]) if "gamma_hi" in self.spec else None  # ARCH-030
+        self.k1_gate = float(self.spec.get("k1_gate", 1.0))
         b = W[-1][: self.inner.END]
         self.sal = np.r_[b.max() - b, 0.0]
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
@@ -57,7 +59,8 @@ class EptrBackend:
         self.dot = self.inner.model.index["."]
         self.checkpoint_id = (f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g},kv={int(self.kv)},"
                               f"recency={self.recency:g},topk={self.topk},zerosum={int(self.zerosum)},carry={int(self.carry)},"
-                              f"nnv={int(self.names_not_values)},sharp={int(self.sharp)},resolve={int(self.resolve)})+{self.inner.checkpoint_id}")
+                              f"nnv={int(self.names_not_values)},sharp={int(self.sharp)},resolve={int(self.resolve)},"
+                              f"gamma_hi={self.gamma_hi})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -105,6 +108,7 @@ class _Session:
         k+1 looks only for words new in what read k found, in sentences not yet read; weights are softmax
         probabilities over sentences (sum 1 per read)."""
         be = self.be
+        self.gate = 0.0
         if not self.sents:
             return None
         sents = [set(k) for k in self.keys] if be.resolve else [set(s) for s in self.sents]
@@ -131,6 +135,7 @@ class _Session:
             wt /= wt.sum()
             if be.sharp and hop == 0:
                 k = int(ok.sum())
+                self.gate = be.k1_gate if k == 1 else 0.0  # one matched sentence: as sharp as a read can be
                 if k > 1:  # conditional read: informative only when the query picks out few sentences
                     pw = wt[wt > 0]; H = -(pw * np.log(pw)).sum()
                     gate = max(0.0, 1.0 - H / np.log(k))
@@ -158,6 +163,12 @@ class _Session:
             sc[: len(be.namemask)][be.namemask] = 0.0
         return sc
 
+    def _gamma(self):
+        """ARCH-030: read strength follows the read's own sharpness: gamma + (gamma_hi - gamma) * gate."""
+        if self.be.gamma_hi is None:
+            return self.be.gamma
+        return self.be.gamma + (self.be.gamma_hi - self.be.gamma) * self.gate
+
     def next_log_probs(self):
         lp = np.asarray(self.inner.next_log_probs())
         sc = self._copy()
@@ -176,11 +187,11 @@ class _Session:
             lpR = lp[R]
             mR = lpR.max()
             massR = mR + np.log(np.exp(lpR - mR).sum())
-            zR = lpR + self.be.gamma * sc[R]
+            zR = lpR + self._gamma() * sc[R]
             mz = zR.max()
             out[R] = zR - (mz + np.log(np.exp(zR - mz).sum())) + massR
             return out
-        z = lp + self.be.gamma * sc
+        z = lp + self._gamma() * sc
         m = z.max()
         return z - (m + np.log(np.exp(z - m).sum()))
 
