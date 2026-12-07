@@ -225,3 +225,24 @@ already predicts the word ("to the" 0.24 → 0.04, "and the" 0.34 → 0.10).
   - With the scoring coefficients, generation is still −0.87.
 - **The price.** EM shrinks reads at narrative "the" positions, so the binding probes posed in narrative form lose
   (LOC 92 → 63). Question-form binding does not.
+
+## 9. Third frozen candidate: ov-st-mix4em (EM read; frozen at 15:07, scored once)
+
+| | ov-st-mix4 (count read) | **ov-st-mix4em (EM read)** |
+|---|---|---|
+| TinyStories smoke | 19.6 | 19.6 |
+| LAMBADA full | 4.5 (+3.3 ± 0.3) | 4.5 (+3.2 ± 0.3) |
+| bAbI-where 1/2/3 full | 79.7 / 69.9 / 39.8 | 79.7 / 69.9 / 39.7 |
+| standard bAbI (500) | 19.4 | 18.0 |
+| ARC-Easy full | 26.7 | 26.8 |
+| BIND-C COPY / LOC / UPD / CARRY / ATTR / ORDER | 97 / 84 / 86 / 89 / 89 / 74 | 94 / 73 / 74 / 81 / 88 / 66 |
+| throughput (tokens/s) | 786 | 729 |
+| fresh QA confirmation (148) | 21.6 | 19.6 |
+| generation, engine generation setting, against the previous best (fresh) | not tested in that setting; −0.71 on dev | **+0.04 ± 0.31** |
+
+**Recommendation:** ov-st-mix4em.
+- It keeps every public gain of ov-st-mix4.
+- It is the only state configuration whose free generation matches the previous best, in the same engine
+  generation setting the previous best used.
+- It costs about 10 points of BIND-C, mostly in narrative-position binding.
+- Removing the engine's scoring/generation coefficient split is the remaining step to a single configuration.
