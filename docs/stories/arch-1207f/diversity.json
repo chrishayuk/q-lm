@@ -1,0 +1,14 @@
+{
+ "v2": {
+  "stories": 64,
+  "tokens": 4266,
+  "distinct2": 0.2731535756154748,
+  "repeated_sentence_share": 0.0892857142857143
+ },
+ "h2g2": {
+  "stories": 64,
+  "tokens": 4138,
+  "distinct2": 0.27362823301909595,
+  "repeated_sentence_share": 0.1138392857142857
+ }
+}
