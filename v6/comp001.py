@@ -15,6 +15,9 @@ Tasks (target word scored at one position of the final sentence; foil = the alte
   hop2      same context                                           the cake was at the   park | school   (two hops)
   kin       "sue is the mom of tom . ann is the mom of sue ."      ann is the ___        grandma | aunt (neither word in
             (twin: "... ann is the sister of sue .")                of tom                the context: composition only)
+  chain     "lily took the ball . tom went to the school . lily went to the park ."
+                                                           the ball was at the   park | school   (two hops, separate
+            sentences; order 1 swaps the two movement sentences)
   kin_copy  same contexts, foil = the word in the context:         grandma | mom  (a copier prefers mom)
 Order variants: in bind/bind_loc/hop the queried entity is mentioned first or second (recency is reported).
 
@@ -103,6 +106,11 @@ def items(rng, n):
                 ctx = [" and ".join(put) + " .", " and ".join(went) + " ."]
                 out.append(("hop1", order, ctx, f"the {c1} was at the", x, y, order))
                 out.append(("hop2", order, ctx, f"the {f1} was at the", x, y, order))
+        for order in (0, 1):  # chain: two hops across separate sentences (object -> carrier -> place)
+            for x, y in ((p1, p2), (p2, p1)):
+                mv = [f"{b} went to the {y} .", f"{a} went to the {x} ."]
+                ctx = [f"{a} took the {o1} ."] + (mv if order == 0 else mv[::-1])
+                out.append(("chain", order, ctx, f"the {o1} was at the", x, y, None))
         for rel, ans, other in (("mom", "grandma", "aunt"), ("sister", "aunt", "grandma")):
             m, c, g = rng.choice(NAMES, 3, replace=False)
             ctx = [f"{m} is the mom of {c} .", f"{g} is the {rel} of {m} ."]
@@ -121,6 +129,8 @@ elif A.spec:
     ENG.engine = _eng  # the composed engine model (the wrapper keeps vocabulary and END)
 else:
     GM = (HB.GenModelBind if A.bind else HH.GenModel)(G3, "H2xL+R", A.state, "runs/explore/bnd001-PREV@H2xLR.npy", len(vocab))
+    if A.bind:
+        GM.content = HB.content_mask(vocab)
 if ENG is not None:
     assert ENG.END == len(vocab) and all(ENG.index.get(w) == i for i, w in enumerate(vocab[:50]))
 
@@ -150,7 +160,7 @@ def score(ctx, prefix):
     t = len(seq) - 1
     x = X[t].copy()
     if A.bind:
-        r = GM.read(F["X0"][t, G3.D:])
+        r = GM.read(F["X0"][t, G3.D:], seq[:t])
     else:
         h = GM.hist[::-1]
         toks = np.concatenate([x_[0] for x_ in h]) if h else np.zeros(0, dtype=np.int64)

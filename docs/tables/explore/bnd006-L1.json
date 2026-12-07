@@ -1,0 +1,66 @@
+{
+ "note": "EXPLORATORY (2026-12-07 overnight, QLM-BND-006): the BINDING story read (v6/hist_bind.py: contextual keys Qc, C added to",
+ "name": "L1",
+ "dev_bits": 3.949556157174422,
+ "by_class": {
+  "function": 2.1536308465485794,
+  "copy": 6.316344974856175,
+  "cross1": 6.716221581735886,
+  "cross2": 6.734638992850338,
+  "new": 6.244312853046955
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.04929924642580463,
+  "new": 0.3260793013592507
+ },
+ "beta": [
+  0.5118550052946594,
+  -0.26012300455987314,
+  -0.2517320007347837
+ ],
+ "M_norm": [
+  12.15099180297437,
+  12.244205979443976,
+  11.5180622671976
+ ],
+ "T_norm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "win": 3,
+ "G1": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "G2": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "C_norm": 0.0,
+ "stage": "fit",
+ "groups": [
+  "G1",
+  "G2"
+ ],
+ "from": "runs/explore/bnd005-dv3.npz",
+ "start_dev_bits": 3.949556157174422,
+ "best_iter": 0,
+ "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+ "trajectory": [
+  "0: 3.9496",
+  "5: 3.9496"
+ ],
+ "gradcheck": 2.0942212331109038e-07,
+ "lambda": 1e-06,
+ "params": 6,
+ "seconds": 137.9206190109253,
+ "train_sentences": 10000,
+ "train_slice": "60000:70000",
+ "int": true
+}

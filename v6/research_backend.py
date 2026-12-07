@@ -45,6 +45,8 @@ class ResearchBackend:
         self.index = {w: i for i, w in enumerate(self.vocab)}
         self.gm = (HB.GenModelBind if bind else HH.GenModel)(G3, lm, os.path.join(root, state), os.path.join(root, vp), len(self.vocab),
                               norm=os.path.join(root, "runs/explore/blk001-norm.npz"))
+        if bind:
+            self.gm.content = HB.content_mask(self.vocab)
         if not read:
             self.gm.win = 0
         self.END = G3.V

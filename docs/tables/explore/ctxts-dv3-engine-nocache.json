@@ -1,0 +1,16 @@
+{
+ "note": "EXPLORATORY (2026-12-07 overnight, QLM-CTX-TS-001): in-domain context use on TinyStories development stories.",
+ "model": "docs/tables/explore/candidates/dv3-engine-nocache.json",
+ "stories": 300,
+ "last_sentence_nats_per_token": {
+  "own": 3.146097848369738,
+  "other": 3.4633507125487313,
+  "none": 3.3573764659110186
+ },
+ "earlier_gain_nats_per_token": 0.31725286417899334,
+ "earlier_gain_se": 0.016154170402839566,
+ "gain_vs_none": 0.21127861754128088,
+ "story_bits_per_token": 4.130817130635699,
+ "story_ppl": 17.518618812696467,
+ "tokens": 47883
+}

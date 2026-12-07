@@ -7,6 +7,7 @@ A candidate is a JSON spec (docs/tables/explore/candidates/NAME.json):
   state       research state file with Q, K, U, beta, M (story read), INT, W (readout), win  (v6/bnd005.py)
   values      the story read's value table VP (.npy, (V+2) x D)
   norm        the INT block's standardisation (.npz: mu, sd)
+  engine      optional note of the engine build the spec needs (contextual keys: qlm branch engine/story-read-context-keys)
   story       optional story-memory coefficients to replace (with_story_params), e.g. {"cache_content": 0.0}
   sha256      of every file above (checked on load)
 The composition is exact: tools/story_read_distance_parity.py checks the engine's story session against the numpy model
@@ -58,7 +59,11 @@ def build(spec_path, check=True):
     VP = c(np.load(p("values")).reshape(V + 2, -1))
     nrm = np.load(p("norm"))
     win = int(st["win"])
-    read = qlm.StoryRead(VP, c(st["Q"]), c(st["K"]), win, value_maps=c(st["M"]), query_bias=c(st["U"]), bias=c(st["beta"]))
+    kw = {}
+    if "C" in st and np.any(st["C"]):  # contextual keys (QLM-BND-006/008): needs an engine with them (qlm PR, branch
+        kw = dict(context_q=c(st["Qc"]), context_k=c(st["C"]), context_mu=c(nrm["mu"]), context_sd=c(nrm["sd"]))
+    assert not np.any(st.get("G1", 0)) and not np.any(st.get("G2", 0)), "mention links are not in the engine"
+    read = qlm.StoryRead(VP, c(st["Q"]), c(st["K"]), win, value_maps=c(st["M"]), query_bias=c(st["U"]), bias=c(st["beta"]), **kw)
     x = st["INT"]
     m = len(x) // (2 * DS + DO)
     P, R, O = x[:DS * m].reshape(DS, m), x[DS * m:2 * DS * m].reshape(DS, m), x[2 * DS * m:].reshape(m, DO)

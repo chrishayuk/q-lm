@@ -32,6 +32,9 @@ ap.add_argument("--from", dest="src", default=None)
 ap.add_argument("--pqc", default="runs/explore/bnd002-PQC@H2xLR.npy")
 ap.add_argument("--win", type=int, default=3)
 ap.add_argument("--rc", type=int, default=16, help="rank of the contextual key")
+ap.add_argument("--synth", type=int, default=0, help="QLM-BND-008: add N generated binding stories (v6/synth_bind.py) to the training sentences")
+ap.add_argument("--no-ctx", action="store_true", help="contextual keys off (Qc = C = 0)")
+ap.add_argument("--link", action="store_true", help="QLM-BND-007: mention links G1, G2 (v6/hist_bind.py HistLink)")
 ap.add_argument("--init", type=float, default=0.02, help="scale of the random start of Qc, C")
 ap.add_argument("--minutes", type=float, default=60.0)
 ap.add_argument("--lam", type=float, default=1e-6)
@@ -66,6 +69,10 @@ def load_state(path, win):
             rng = np.random.default_rng(6)
             st["Qc"] = A.init * rng.standard_normal((128, A.rc))
             st["C"] = A.init * rng.standard_normal((H.DS, A.rc))
+        if A.no_ctx:
+            st["Qc"], st["C"] = np.zeros_like(st["Qc"]), np.zeros_like(st["C"])
+        if A.link and "G1" not in st:
+            st["G1"], st["G2"] = np.zeros(win), np.zeros(win)
         return st
     st = H.zeros(D, 128, win)
     xa = np.load(A.pqc)
@@ -96,7 +103,8 @@ def classes(seqs, prev):
 class Frame:
     def __init__(self, F, seqs, sid, win):
         self.Xb, self.y = G3.X_of(F, TH), F["y"]
-        self.h = HB.HistBind(seqs, sid, F["X0"][:, D:], (self.Xb - MU) / SD, VP, G3.EMB, len(vocab), win)
+        self.h = (HB.HistLink(seqs, sid, F["X0"][:, D:], (self.Xb - MU) / SD, VP, G3.EMB, len(vocab), win, content) if A.link
+                  else HB.HistBind(seqs, sid, F["X0"][:, D:], (self.Xb - MU) / SD, VP, G3.EMB, len(vocab), win))
 
     def state(self, st, keep=False):
         """The readout's input: the first block's state with the history read, then the INT block's output added."""
@@ -146,9 +154,11 @@ def report(name, st, hd, cls, extra):
            "by_class": {c: float(b[cls == c].mean()) for c in ("function", "copy", "cross1", "cross2", "new")},
            "class_share": {c: float((cls == c).mean()) for c in ("function", "copy", "cross1", "cross2", "new")},
            "beta": st["beta"].tolist(), "M_norm": [float(np.linalg.norm(m)) for m in st["M"]],
-           "T_norm": [float(np.linalg.norm(t)) for t in st["T"]], "win": int(st["win"]), **extra}
+           "T_norm": [float(np.linalg.norm(t)) for t in st["T"]], "win": int(st["win"]),
+           "G1": st["G1"].tolist() if "G1" in st else None, "G2": st["G2"].tolist() if "G2" in st else None,
+           "C_norm": float(np.linalg.norm(st["C"])) if "C" in st else None, **extra}
     json.dump(rec, open(f"docs/tables/explore/bnd006-{name}.json", "w"), indent=1)
-    print(name, json.dumps({k: rec[k] for k in ("dev_bits", "by_class", "beta", "M_norm", "T_norm")}), flush=True)
+    print(name, json.dumps({k: rec[k] for k in ("dev_bits", "by_class", "beta", "G1", "G2", "C_norm")}), flush=True)
 
 
 def main():
@@ -163,8 +173,18 @@ def main():
         return
     a_, b_ = map(int, A.slice.split(":"))
     if (a_, b_) != (0, 30000):
-        tr = G3.G["e"].train[a_:b_]
+        tr = list(G3.G["e"].train[a_:b_])
         sid_tr = stories("data/ts/train.txt.story", b_)[a_:]
+        if A.synth:
+            import synth_bind as SB
+            index = {w: i for i, w in enumerate(vocab)}
+            has_end = tr[0][-1] == V
+            base = max(sid_tr) + 1
+            for k, st_ in enumerate(SB.stories(A.synth, index=index)):
+                for sent in st_:
+                    tr.append(sent + ([V] if has_end else []))
+                    sid_tr.append(base + k)
+            print(f"synth: {A.synth} generated binding stories added (END appended: {has_end}); {len(tr)} sentences", flush=True)
         h = Frame(G3.frame(G3.pairs_safe(tr), tr, G3.pF), tr, sid_tr, win)
     else:
         h = Frame(G3.F_ro(), tr, sid_tr, win)
@@ -181,7 +201,7 @@ def main():
         report(A.name, st, hd, cls, {"stage": "refit", "from": A.src, "start_dev_bits": start, "complete": rec["complete"],
                                      "iterations": rec["iterations"], "seconds": time.time() - t0, "stop": rec.get("stop")})
         return
-    groups = [g for g in ("Q", "K", "U", "beta", "M", "T", "Qc", "C", "INT") if g in A.groups.split(",")]
+    groups = [g for g in ("Q", "K", "U", "beta", "M", "T", "Qc", "C", "G1", "G2", "INT") if g in A.groups.split(",")]
     x0 = pack(st, groups)
     if "T" in groups and not np.any(st["T"]) and groups == ["T"]:
         pass  # a zero start is a fair start for a linear map through a frozen readout
@@ -225,7 +245,7 @@ def main():
 
     stop = "iteration cap"
     try:
-        r_ = minimize(lambda x: fg(x, h), x0, jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": 300, "maxcor": 20})
+        r_ = minimize(lambda x: fg(x, h), x0, jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": 300, "maxcor": 20, "gtol": 1e-14, "ftol": 1e-15})
         stop = str(r_.message)
     except Stop as s_:
         stop = str(s_)

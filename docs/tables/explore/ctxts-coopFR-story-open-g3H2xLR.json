@@ -1,0 +1,16 @@
+{
+ "note": "EXPLORATORY (2026-12-07 overnight, QLM-CTX-TS-001): in-domain context use on TinyStories development stories.",
+ "model": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+ "stories": 300,
+ "last_sentence_nats_per_token": {
+  "own": 3.0657407786191553,
+  "other": 3.445978027852483,
+  "none": 3.3603219239360294
+ },
+ "earlier_gain_nats_per_token": 0.3802372492333276,
+ "earlier_gain_se": 0.016297719602527485,
+ "gain_vs_none": 0.29458114531687385,
+ "story_bits_per_token": 4.119052321157318,
+ "story_ppl": 17.376339864635714,
+ "tokens": 47883
+}

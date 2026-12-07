@@ -1,0 +1,21 @@
+{
+ "state": "runs/explore/bnd005-dv3.npz",
+ "window": 3,
+ "readout_is_checkpoint_readout": true,
+ "reads_max_abs": 1.5543122344752192e-15,
+ "interaction_out_rel": 4.3460165222025015e-16,
+ "interaction_grad_rel": 1.0395158875950382e-14,
+ "state_credit_rel": 5.581362365710592e-16,
+ "grad_Q_rel": 2.47955876499044e-15,
+ "grad_K_rel": 2.672496257133447e-15,
+ "grad_U_rel": 9.553025712184937e-15,
+ "grad_beta_rel": 9.078477112822372e-16,
+ "grad_M_rel": 9.17262930713967e-15,
+ "dev_bits_numpy": 3.9495561571744218,
+ "generation_positions": 490,
+ "generation_stories": 6,
+ "positions_with_a_full_window": 263,
+ "logits_max_abs": 2.842170943040401e-14,
+ "engine_module": "/private/tmp/claude-501/s/079273563771/scratchpad/qlm-022/qlm/__init__.py",
+ "engine_revision": "3fecaa7791c1d0de71fe0f61fe15eabd375cacd2"
+}
