@@ -1,0 +1,1 @@
+{"collread": true, "base_spec": "docs/tables/explore/candidates/nr7-em.json", "model": "runs/explore/arch051-coll.pkl", "stats": "runs/explore/arch051-gate.pkl", "lam_a": 0.1, "lam_b": 20, "min_lam": 0.1}
