@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from eptr_backend import EptrBackend  # noqa: E402
+import lamdev as LD  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--arm", action="append", required=True)
@@ -39,8 +39,8 @@ def sample(lp, rng):
 res = {}
 for arm in A.arm:
     name, spec = arm.split("=", 1)
-    be = EptrBackend(spec)
-    M = be.inner.model
+    be = LD.load(spec)
+    M = (be.inner.model if hasattr(be, "inner") else be.model)
     rng = np.random.default_rng(A.seed)
     out = []
     for r in rows:
