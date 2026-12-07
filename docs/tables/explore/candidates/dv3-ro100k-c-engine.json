@@ -1,0 +1,15 @@
+{
+ "name": "dv3-ro100k-c-engine",
+ "note": "dv3-ro100k with the readout refit continued 95 more L-BFGS iterations on the same 100k train sentences (budget-stopped); released qlm 0.2.2",
+ "base": "ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+ "state": "runs/explore/bnd005-dv3-ro100k-c.npz",
+ "values": "runs/explore/bnd001-PREV@H2xLR.npy",
+ "norm": "runs/explore/blk001-norm.npz",
+ "story": {},
+ "sha256": {
+  "state": "2c335d99d74a95fc6d77a0ab57ee3766a532c3b861bcfc0efafcbf7af8d4a360",
+  "values": "ac0b0b989030f90966ea39eae24b981f13c9aae50b7eda5a3d1616482405e39b",
+  "norm": "dfaa4872a32055ffff26fd667581f67b2cadfad21ca704a045c13d808e666fcb"
+ },
+ "base_checkpoint_id": "60cba131d359ebd5da3264bd71f869d4f0410b360058936afd9b93d9904cc2e1"
+}

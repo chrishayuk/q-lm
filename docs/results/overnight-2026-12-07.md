@@ -250,3 +250,10 @@ change must be justified on TinyStories alone, and bAbI task 2 results for it ar
 and the workspace tests (release, excluding qlm-python) pass. Not pushed: the mechanism it carries (learned contextual
 keys) did not produce a candidate tonight, so it is a parked, qualified port rather than a PR to merge. Build-stamp
 note: a wheel built before the commit reports ENGINE_REVISION 3fecaa7-dirty; rebuild from the commit before any use.
+
+13. **Readout refit, continued (05:30).** `v6/bnd005.py refit dv3-ro100k-c --from runs/explore/bnd005-dv3-ro100k.npz
+   --slice 0:100000 --minutes 52`: 95 more iterations, still budget-stopped. Dev bits 3.7253 → 3.7170 (−0.008): the fit
+   is near its plateau at 100k sentences, so further gains need more data (the full corpus), not more iterations.
+   Spec `docs/tables/explore/candidates/dv3-ro100k-c-engine.json` (sha256 2d742ad6…d7bc). Scored once by BENCH-001
+   (below). By prior agreement it does **not** replace dv3-ro100k as the scorecard's "after", whatever its test scores:
+   a −0.008-bit change is selected on dev alone.
