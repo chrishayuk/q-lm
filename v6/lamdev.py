@@ -15,7 +15,7 @@ def load(spec):
     if "spell" in s:  # open vocabulary (v6/openvocab.py)
         from openvocab import OVBackend
         return OVBackend(spec)
-    if "state" in s:  # contextual state (v6/state.py)
+    if "ctx_state" in s:  # contextual state (v6/state.py)
         from state import StateBackend
         return StateBackend(spec)
     if "g_scene" in s:

@@ -1,0 +1,8 @@
+{
+ "ctx_state": true,
+ "base_spec": "docs/tables/explore/candidates/kn5ll-ent.json",
+ "gamma": 1.0,
+ "rho": 0.5,
+ "k": 64,
+ "det_thr": 0.3
+}
