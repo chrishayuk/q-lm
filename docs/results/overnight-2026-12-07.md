@@ -257,3 +257,10 @@ note: a wheel built before the commit reports ENGINE_REVISION 3fecaa7-dirty; reb
    Spec `docs/tables/explore/candidates/dv3-ro100k-c-engine.json` (sha256 2d742ad6…d7bc). Scored once by BENCH-001
    (below). By prior agreement it does **not** replace dv3-ro100k as the scorecard's "after", whatever its test scores:
    a −0.008-bit change is selected on dev alone.
+   BENCH-001, scored once, paired vs dv3-ro100k on the full splits: LAMBADA 0.0 ± 0.0; ARC-E −0.3 ± 0.2; bAbI-where
+   1 / 2 / 3 −1.2 ± 0.9 / −2.5 ± 0.9 / −1.1 ± 0.9; smoke ppl 29.6 vs 29.7; LAMBADA earlier gain 2.04 for both. **No
+   public gain.** Task 2's drop (about 2.8 se, one of 5 comparisons) is suggestive, not established. If real, continued
+   readout fitting at fixed data trades passage use for TinyStories bits, which is a reason to scale data rather than
+   iterations (recommendation 1). dv3-ro100k stays the "after", as agreed before this result.
+
+Run closed 05:45 (both tracks; no compute running). Nothing pushed, no PR opened, nothing merged.
