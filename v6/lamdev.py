@@ -12,6 +12,12 @@ rows = [rows[i] for i in np.random.default_rng(9).permutation(len(rows))[:N]]
 
 def load(spec):
     s = json.load(open(spec))
+    if "spell" in s:  # open vocabulary (v6/openvocab.py)
+        from openvocab import OVBackend
+        return OVBackend(spec)
+    if "state" in s:  # contextual state (v6/state.py)
+        from state import StateBackend
+        return StateBackend(spec)
     if "g_scene" in s:
         from scene import SceneBackend
         return SceneBackend(spec)
