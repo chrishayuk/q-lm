@@ -311,3 +311,8 @@ verbs never seen with an item are excluded (a first version let "went back" make
 last two words + the question's first three words, backing off to its first two) and a counted post-answer end.
 bAbI VALIDATION, 50 per task: task 7 (counting) 0 → **36/50**; tasks 1, 2, 6, 8 identical to nr7-em. Numeric dev:
 GSM8K/SVAMP-train and own arithmetic identical; own corpus dev 64 → 62.
+
+**cr1-em benchmark (scored once, frozen 21:57):** bAbI 25/task test 37.4% (nr7-em 34.0; only task 7 changed, 0 → 17/25);
+GSM8K 1.29% flexible (=); SVAMP 17.0% (17.3, one item); arithmetic pinned 90.2 / fresh 90.5 (=); free generation
+token-identical to nr7-em on 25 of 26 probes (the one difference is a counting question, now answered "none").
+The task choice was informed by nr7-em's per-task test aggregates (disclosed in ISOLATION.md).
