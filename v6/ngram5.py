@@ -1,6 +1,7 @@
 """ARCH-018: the exact-context memory at order 5 (interpolated Kneser-Ney, D 0.75), same training text and token ids as
 v6/ngram.py. Rows are (context packed into an int64: up to 4 tokens x 14 bits, next token), sorted.
-    python3 v6/ngram5.py build SPEC OUT.npz"""
+    python3 v6/ngram5.py build SPEC OUT.npz [EXTRA.txt]
+EXTRA.txt (ARCH-033): an additional pre-training text appended to the training text (one sentence per line, as train.txt)."""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -21,11 +22,13 @@ def uniq(ctx, w):
     return ctx[idx], w[idx], cnt
 
 
-def build(spec, out):
+def build(spec, out, extra=None):
     import lamdev as LD
     be = LD.load(spec); toks = []
-    for l in open(os.path.join(os.path.dirname(HERE), "data/ts/train.txt")):
-        toks.extend(be.encode(l.strip().lower())); toks.append(be.END)
+    srcs = [os.path.join(os.path.dirname(HERE), "data/ts/train.txt")] + ([extra] if extra else [])
+    for src in srcs:
+        for l in open(src):
+            toks.extend(be.encode(l.strip().lower())); toks.append(be.END)
     t = np.array(toks, np.int64); V = be.END + 1; arr = {"V": np.array(V)}
     rows = {}
     for k in range(1, N + 1):
@@ -73,4 +76,4 @@ class NGram5:
 
 
 if __name__ == "__main__" and sys.argv[1] == "build":
-    build(sys.argv[2], sys.argv[3])
+    build(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)

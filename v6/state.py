@@ -16,6 +16,16 @@ distribution is re-weighted log-linearly: lp + gamma * weight, renormalised.
 Entities are corpus statistics: name-like words (entcons.name_mask) and noun-like words (preceded by a determiner or
 possessive in at least `det_thr` of their occurrences), outside the 150 most frequent words.
 Spec: {"ctx_state": true, "base_spec", "gamma", "rho", "k", "det_thr"}.
+
+ARCH-034, the learned read ("stats": PATH). Instead of a fixed boost, a mixture with a context-dependent weight:
+    p = (1 - lam(ctx)) p_model + lam(ctx) p_state,
+    p_state(v) proportional to weight(v) * P(class(v) | ctx, qword) over the focus's slot values,
+    lam(ctx) = (hits(ctx) + a) / (n(ctx) + a + b),
+ctx = the last two tokens, qword = the first token of the previous sentence when it was a question. n(ctx) counts the
+positions of the pre-training text (stories + the QA component) where the state had values to offer after ctx, hits(ctx)
+those where the next token was one of them, and the class table counts the class of the hit. The model thus learns from
+data WHEN to answer from the state and WHICH slot is asked for; nothing about questions is written into it.
+    python3 v6/state.py stats SPEC OUT.pkl N_STORY_LINES QA_FULL.txt
 """
 import collections
 import json
@@ -91,18 +101,41 @@ class StateBackend:
             self.model = m.model
             self.cls = classes(int(self.spec["k"]))
             self.ent = entity_mask(self, float(self.spec["det_thr"]))
+            if self.spec.get("ent_by_class"):  # entityhood generalises through the class (rare names join common ones)
+                fq = np.zeros(self.n_vocab, bool); fq[frequent_ids(self, 150)] = True
+                n = min(len(self.cls), len(self.ent))
+                for c in range(int(self.spec["k"])):
+                    m = np.flatnonzero(self.cls[:n] == c)
+                    if len(m) and self.ent[m].mean() >= float(self.spec["ent_by_class"]):
+                        self.ent[m[~fq[m]]] = True
             self.content = np.ones(self.n_vocab, bool)
             self.content[frequent_ids(self, 150)] = False
             self.content[[self.unk, self.END]] = False
+            alpha = np.zeros(self.n_vocab, bool)
+            for w_, i_ in self.model.index.items():
+                if i_ < self.n_vocab and w_.isalpha():
+                    alpha[i_] = True
+            self.content &= alpha  # punctuation is never a slot value
         finally:
             os.chdir(cwd)
         ix = self.model.index
         self.pron = {ix[w] for w in PRONOUNS if w in ix}
         self.qmark = ix.get("?")
+        self.colon = ix.get(":")
         self.gamma, self.rho = float(self.spec["gamma"]), float(self.spec["rho"])
         self.carry = bool(self.spec.get("carry", False))
-        self.checkpoint_id = (f"state(k={self.spec['k']},det={self.spec['det_thr']},gamma={self.gamma:g},"
-                              f"rho={self.rho:g},carry={int(self.carry)})+{self.inner.checkpoint_id}")
+        self.recency = float(self.spec.get("recency", 0.0))  # 0: no decay (ARCH-032); else weight recency ** age
+        self.topic = bool(self.spec.get("topic", False))  # in-context entities: a sentence's leading content word
+        self.stats = None
+        if "stats" in self.spec:
+            import pickle
+            sp = self.spec["stats"]
+            self.stats = pickle.load(open(sp if os.path.isabs(sp) else os.path.join(ROOT, sp), "rb"))
+            self.lam_a, self.lam_b = float(self.spec.get("lam_a", 0.5)), float(self.spec.get("lam_b", 2.0))
+            self.n_cls = int(self.spec["k"])
+            self.post_k = float(self.spec.get("post_k", 0.0))
+        self.checkpoint_id = (f"state(ebc={self.spec.get('ent_by_class')},k={self.spec['k']},det={self.spec['det_thr']},gamma={self.gamma:g},"
+                              f"rho={self.rho:g},carry={int(self.carry)},rec={self.recency:g},topic={int(self.topic)},stats={self.spec.get('stats')},post_k={self.spec.get('post_k')})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -115,9 +148,24 @@ class _StS:
         self.state = collections.defaultdict(dict)  # entity -> {class: (word, time)}
         self.cur, self.t, self.last_ent = [], 0, None
         self.prev_focus = []
+        self.prev_q = None  # first token of the previous sentence, when it was a question
+        self.hist = []
+        self.read_key = None  # the context key at which the last pushed token was a state value (ARCH-035)
+        self._pend = None
 
     def _subject(self, toks):
-        for w in toks:
+        be = self.be
+        if be.topic:
+            p = max((i + 1 for i, w in enumerate(toks) if w == be.colon), default=0)  # after a "label :"
+            if p < len(toks):
+                w = toks[p]
+                if w in be.pron and self.last_ent is not None:
+                    return self.last_ent
+                if w < len(be.content) and be.content[w]:
+                    return w
+        for j, w in enumerate(toks):
+            if j + 1 < len(toks) and toks[j + 1] == self.be.colon:
+                continue  # "label :"
             if self.be.ent[w] if w < len(self.be.ent) else False:
                 return w
             if w in self.be.pron and self.last_ent is not None:
@@ -126,8 +174,10 @@ class _StS:
 
     def _focus(self, toks):
         be, q = self.be, []
-        for w in toks:
-            if w < len(be.ent) and be.ent[w]:
+        for j, w in enumerate(toks):
+            if j + 1 < len(toks) and toks[j + 1] == be.colon:
+                continue  # "label :"
+            if (w < len(be.ent) and be.ent[w]) or (be.topic and w in self.state):
                 q.append(w)
             elif w in be.pron and self.last_ent is not None:
                 q.append(self.last_ent)
@@ -137,6 +187,10 @@ class _StS:
         be, toks = self.be, self.cur
         self.cur = []
         self.prev_focus = self._focus(toks) if be.carry else []
+        self.prev_q = None
+        if toks and be.qmark is not None and be.qmark in toks:  # the question word: first token after a "label :"
+            cut = max((i + 1 for i, w in enumerate(toks) if w == be.colon), default=0)
+            self.prev_q = toks[cut] if cut < len(toks) else toks[0]
         if not toks or (be.qmark is not None and be.qmark in toks):
             return
         s = self._subject(toks)
@@ -159,20 +213,65 @@ class _StS:
         q = self._focus(self.cur) or self.prev_focus
         if not q:
             return None
-        wt = {}
+        wt, rec = {}, be.recency
         for e in set(q):
-            for v, _ in self.state.get(e, {}).values():
-                wt[v] = max(wt.get(v, 0.0), 1.0)
-                if be.rho and be.ent[v]:
-                    for v2, _ in self.state.get(v, {}).values():
+            sl = self.state.get(e, {})
+            tmax = max((tw for _, tw in sl.values()), default=0)
+            for v, tw in sl.values():
+                a = rec ** (tmax - tw) if rec else 1.0  # newer facts about e dominate (an update)
+                wt[v] = max(wt.get(v, 0.0), a)
+                if be.rho and v < len(be.ent) and (be.ent[v] or v in self.state):
+                    s2 = self.state.get(v, {})
+                    t2 = max((tw for _, tw in s2.values()), default=0)
+                    for v2, tw2 in s2.values():
                         if v2 != e:
-                            wt[v2] = max(wt.get(v2, 0.0), be.rho)
+                            wt[v2] = max(wt.get(v2, 0.0), be.rho * a * (rec ** (t2 - tw2) if rec else 1.0))
         for e in q:
             wt.pop(e, None)
         return wt or None
 
+    def key(self):
+        h = self.hist
+        return (h[-2] if len(h) > 1 else -1, h[-1] if h else -1)
+
+    def _mix(self, lp, wt):
+        be, st = self.be, self.be.stats
+        k = self.key()
+        n, hit = st["n"].get(k, 0), st["hit"].get(k, 0)
+        lam = (hit + be.lam_a) / (n + be.lam_a + be.lam_b)
+        cc = st["cls"].get((k, self.prev_q)) or st["cls"].get((k, None)) or {}
+        tot = sum(cc.values())
+        ids = np.fromiter(wt.keys(), int); w = np.fromiter(wt.values(), float)
+        keep = ids < len(lp); ids, w = ids[keep], w[keep]
+        pc = np.array([(cc.get(int(be.cls[i]), 0) + 1.0 / be.n_cls) / (tot + 1.0) for i in ids])
+        ps = w * pc
+        if not len(ps) or ps.sum() <= 0:
+            return lp
+        ps = ps / ps.sum()
+        p = (1 - lam) * np.exp(lp)
+        np.add.at(p, ids, lam * ps)
+        return np.log(np.maximum(p, 1e-300))
+
+    def _post(self, lp):
+        be = self.be
+        pc = be.stats.get("post", {}).get(self.read_key)
+        if not pc or not be.post_k:
+            return lp
+        n = sum(pc.values()); pmax = max(pc.values()) / n
+        mu = n / (n + be.post_k) * pmax ** 2  # evidence x concentration: only a decided continuation acts
+        p = (1 - mu) * np.exp(lp)
+        ids = np.fromiter(pc.keys(), int); c = np.fromiter(pc.values(), float)
+        keep = ids < len(p)
+        np.add.at(p, ids[keep], mu * c[keep] / c[keep].sum())
+        return np.log(np.maximum(p, 1e-300))
+
     def next_log_probs(self):
         lp = np.asarray(self.inner.next_log_probs())
+        if self.be.stats is not None:
+            wt = self._weights()
+            self._pend = (self.key(), wt)
+            out = self._mix(lp, wt) if wt else lp
+            return self._post(out) if self.read_key is not None else out
         wt = self._weights() if self.be.gamma else None
         if not wt:
             return lp
@@ -187,8 +286,58 @@ class _StS:
         lp = float(self.next_log_probs()[int(tok)]); self.push_unscored(tok); return lp
 
     def push_unscored(self, tok):
-        t = int(tok); self.inner.push_unscored(t)
+        t = int(tok)
+        if self.inner is not None:
+            self.inner.push_unscored(t)
+            if self.be.stats is not None:
+                k, wt = self._pend if self._pend is not None else (self.key(), self._weights())
+                self.read_key = k if wt and t in wt else None
+                self._pend = None
+        self.hist.append(t)
         if t == self.be.END:
             self._commit()
         else:
             self.cur.append(t)
+
+
+def build_stats(spec, out, n_lines, qa_full):
+    """One pass of the state machinery (no model) over the first n_lines story sentences of data/ts/train.txt and the
+    QA component's full documents; counts as in the module docstring."""
+    import pickle
+    be = StateBackend(spec)
+    n, hit, cls = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
+    post = collections.defaultdict(collections.Counter)  # ARCH-035: what follows a token read from the state, by context
+    lines = open(os.path.join(ROOT, "data/ts/train.txt")).read().splitlines()[:n_lines]
+    sid = [int(x) for x in open(os.path.join(ROOT, "data/ts/train.txt.story"))][:n_lines]
+    docs = collections.OrderedDict()
+    for s_, line in zip(sid, lines):
+        docs.setdefault(s_, []).append(line)
+    docs = list(docs.values())
+    cur = []
+    for line in open(qa_full):  # QA documents: a new document starts after an answer line
+        cur.append(line.strip())
+        if line.startswith(("answer :", "a :")) or (len(cur) > 1 and cur[-2].endswith("?") and not line.startswith(("answer", "a :"))):
+            docs.append(cur); cur = []
+    for d in docs:
+        s = _StS(be, None)
+        last_hit = None
+        for line in d:
+            for t in be.encode(line.lower()) + [be.END]:
+                if last_hit is not None:
+                    post[last_hit][t] += 1
+                last_hit = None
+                wt = s._weights()
+                if wt:
+                    k = s.key(); n[k] += 1
+                    if t in wt:
+                        hit[k] += 1; last_hit = k
+                        c = int(be.cls[t]); cls[(k, s.prev_q)][c] += 1; cls[(k, None)][c] += 1
+                s.push_unscored(t)
+    pickle.dump({"n": dict(n), "hit": dict(hit), "cls": {k: dict(v) for k, v in cls.items()},
+                 "post": {k: dict(v) for k, v in post.items()}}, open(out, "wb"))
+    print("contexts", len(n), "positions", sum(n.values()), "hits", sum(hit.values()))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "stats":
+    sys.path.insert(0, HERE)
+    build_stats(sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5])
