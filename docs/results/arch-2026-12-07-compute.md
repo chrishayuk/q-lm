@@ -249,3 +249,7 @@ The 17 correct answers: 2 copy a stated quantity; 3 are the gold computation; 1 
 (3·5·3); about 9 are a different derivation that happens to give the gold value (for example the gold 3·7·4/12 = 7
 reached as 3 + 4); 2 have gold steps that are not plain binary operations. **Genuinely correct computations: about 4 of
 1,319 (≈0.3%).** The 1.29% overstates computational ability; reports should quote both.
+
+**SVAMP, same classification** (gold equations): 52 correct; 49 are the gold computation, 3 another route, none
+copies. SVAMP's 17.3% is genuine computation (16.3% as gold). By gold depth: one operation 48/217 (22.1%), two
+operations 4/83 (4.8%). The two-step limit is the same as on GSM8K; GSM8K's one-step items are too few to carry it.
