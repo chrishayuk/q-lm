@@ -37,12 +37,15 @@ class EptrBackend:
             os.chdir(cwd)
         self.gamma, self.hops = float(self.spec["gamma"]), int(self.spec["hops"])
         self.rho = float(self.spec.get("rho", 0.5))
+        self.kv = bool(self.spec.get("kv", False))  # copy only words NOT already in the current prefix (key != value)
+        self.recency = float(self.spec.get("recency", 0.0))  # sentence logit -= recency * sentences back
         b = W[-1][: self.inner.END]
         self.sal = np.r_[b.max() - b, 0.0]
         for k in ("END", "unk", "n_vocab", "empty_context_prefix", "words", "encode", "decode"):
             setattr(self, k, getattr(self.inner, k))
         self.dot = self.inner.model.index["."]
-        self.checkpoint_id = f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g})+{self.inner.checkpoint_id}"
+        self.checkpoint_id = (f"eboost(gamma={self.gamma:g},hops={self.hops},rho={self.rho:g},kv={int(self.kv)},"
+                              f"recency={self.recency:g})+{self.inner.checkpoint_id}")
         self.path = spec_path
 
     def session(self, max_tokens):
@@ -67,6 +70,8 @@ class _Session:
         for hop in range(be.hops):
             m = np.array([sum(q.get(w, 0.0) for w in s) if not read[i] else -np.inf for i, s in enumerate(sents)])
             ok = np.isfinite(m) & (m > 0)
+            if be.recency:
+                m = m - be.recency * (len(sents) - 1 - np.arange(len(sents)))
             if not ok.any():
                 break
             wt = np.zeros(len(sents))
@@ -88,6 +93,8 @@ class _Session:
             if tot[i] > 0:
                 a = np.array(s)
                 sc[a] = np.maximum(sc[a], tot[i])
+        if be.kv and self.cur:
+            sc[np.array(self.cur)] = 0.0
         return sc
 
     def next_log_probs(self):
