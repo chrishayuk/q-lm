@@ -108,6 +108,12 @@ class NgramMixBackend:
         self.g2 = tuple(float(self.spec.get(k, 0.0)) for k in "def")
         self.checkpoint_id = f"kn4mix(a={self.g[0]:.3g},b={self.g[1]:.3g},c={self.g[2]:.3g})+{self.inner.checkpoint_id}"
         self.path = spec_path
+        if self.spec.get("keep_copy"):
+            from onlinecopy import frequent_ids
+            self.content = np.ones(self.n_vocab, bool)
+            self.content[frequent_ids(self, int(self.spec["keep_copy"]))] = False
+            self.content[[self.unk, self.END]] = False
+            self.checkpoint_id = f"keepcopy({int(self.spec['keep_copy'])})+" + self.checkpoint_id
 
     def session(self, max_tokens):
         return _MixSession(self, self.inner.session(max_tokens))
@@ -116,6 +122,19 @@ class NgramMixBackend:
 class _MixSession:
     def __init__(self, be, inner):
         self.be, self.inner, self.ctx = be, inner, [be.END]
+        self.seen = np.zeros(be.n_vocab, bool) if be.spec.get("keep_copy") else None
+
+    def _keep_copy(self, lq, out):
+        """ARCH-024: the memory reshapes the distribution, but the class of content words already seen in this
+        document keeps QLM's own mass (the count memory has no document context and drains the copy class)."""
+        if self.seen is None or not self.seen.any():
+            return out
+        mq = float(np.exp(lq[self.seen]).sum()); mo = float(np.exp(out[self.seen]).sum())
+        mq, mo = min(max(mq, 1e-12), 1 - 1e-9), min(max(mo, 1e-12), 1 - 1e-9)
+        beta = float(self.be.spec.get("keep_copy_beta", 1.0))  # 1: QLM's class mass; 0: the mixture's
+        mq = min(mq ** beta * mo ** (1 - beta), 1 - 1e-9)
+        out = out.copy(); out[self.seen] += np.log(mq / mo); out[~self.seen] += np.log((1 - mq) / (1 - mo))
+        return out
 
     def next_log_probs(self):
         lq = np.asarray(self.inner.next_log_probs())
@@ -133,7 +152,7 @@ class _MixSession:
                 w *= float(self.be.spec.get("w_unseen", 1.0))
             kq = 1.0 if self.be.spec.get("poe") else float(self.be.spec.get("kq_override", 1 - w))  # product of experts keeps QLM (and its cache) at full strength
             out = kq * lq + w * np.log(np.maximum(pn, 1e-30)); m = out.max()
-            return out - (m + np.log(np.exp(out - m).sum()))
+            return self._keep_copy(lq, out - (m + np.log(np.exp(out - m).sum())))
         return np.logaddexp(np.log1p(-lam) + lq, np.log(lam) + np.log(np.maximum(pn, 1e-30)))
 
     def push(self, tok):
@@ -141,5 +160,7 @@ class _MixSession:
 
     def push_unscored(self, tok):
         self.inner.push_unscored(int(tok)); self.ctx.append(int(tok))
+        if self.seen is not None and self.be.content[int(tok)]:
+            self.seen[int(tok)] = True
         if len(self.ctx) > 6:
             self.ctx = self.ctx[-6:]

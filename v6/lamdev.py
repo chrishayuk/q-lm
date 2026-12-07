@@ -12,6 +12,9 @@ rows = [rows[i] for i in np.random.default_rng(9).permutation(len(rows))[:N]]
 
 def load(spec):
     s = json.load(open(spec))
+    if "rep_n" in s:
+        from norepeat import RepBackend
+        return RepBackend(spec)
     if "nfreq" in s:
         from onlinecopy import OCBackend
         return OCBackend(spec)
