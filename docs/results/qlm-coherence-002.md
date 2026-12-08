@@ -118,6 +118,13 @@ Findings:
    This is 4.0489 against the series' 4.41 (FR). The second attention overfits or misfits after five iterations, alone
    and combined with INT (combined it drags INT down). The first block's information is largely there; the additive
    readout could not combine it.
+> **Correction (2026-12-08, ARCH-I in `docs/results/archd-2026-12-08.md`).** Finding 2 below is most likely a fitting
+> artefact. A stacked INT stage starts at O = 0, where P and R receive no gradient, so a penalty pulls them to zero
+> before O grows: the fit sits at the zero saddle and reports "best iteration 0". That is this table's signature, and
+> ARCH-I reproduced it at λ = 1. Refitted at λ = 1e-6 on the current base (bnd005-dv3-ro100k: story read and INT), a
+> second INT stage on the block's output gives **−0.045 dev bits** (3.7253 → 3.6804); with ARCH-D's second read
+> (D4) it gives −0.055. The credit is class B, through the frozen readout only.
+
 2. **One stage is enough at this state.** Stacking a second INT stage gains nothing: its products add no new
    information. Rank 128 is only 0.003 better than rank 32 and overfits. More depth needs new information
    (a new read, or a wider state), not more products of the same quantities.
