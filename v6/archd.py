@@ -321,7 +321,9 @@ class GenModel2(H.GenModel):
     def __init__(self, path):
         arm, base, (self.mu2, self.sd2), th, fz = load(path)
         super().__init__(G3, "H2xL+R", base, "runs/explore/bnd001-PREV@H2xLR.npy", NV)
-        self.arm, self.th2, self.h2 = arm, {**fz, **th}, []
+        # The ARCH-D arm goes in its own attribute: hist.GenModel._state() reads self.arm ("H2xL+R") to choose the first
+        # block's within-sentence tables. Overwriting it (before 2026-12-08) dropped them from a sentence's second word on.
+        self.arch_arm, self.th2, self.h2 = arm, {**fz, **th}, []
 
     def reset(self):
         super().reset(); self.h2 = []
