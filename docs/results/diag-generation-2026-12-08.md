@@ -188,3 +188,25 @@ or a build without the story read). Script: `v6/copy_ablate.py`.
 
 This is the user's "previously expressed information" distinction. A repetition guard at decoding remains a
 diagnostic baseline only.
+
+## BIND-GEN: does cr1-em's binding reach generation?
+
+**Setup.** 40 fresh stories, 3-sentence prompts, 3 generated sentences, 2 samples, top-k 20 / T 0.7, each model through
+its own story session (`v6/bind_gen.py`). Story-paired CIs, cr1-em − dv3c.
+
+| | names kept from the prompt | continuations adding a new name | pronoun = prompt's gender | repeated trigrams | runs ≥ 3 | judge |
+|---|---|---|---|---|---|---|
+| dv3c | 0.814 | 0.212 | 0.962 | 0.088 | 0.087 | 3.010 |
+| cr1-em | 0.731 | 0.350 | 1.000 | 0.027 | 0.000 | 2.945 |
+| cr1-em − dv3c | **−0.066** [−0.127, −0.009] | **+0.138** [+0.050, +0.225] | +0.042 [0.000, +0.125] (12 stories) | **−0.061** [−0.117, −0.018] | | −0.065 [−0.219, +0.091] |
+
+**Result.**
+- cr1-em's measured binding (EXP-IDENTITY) does **not** make its free generation more entity-consistent. It keeps fewer
+  prompt characters and introduces new names more often.
+- Its collection read is gated (λ learned on question-like contexts), so in free narration it rarely acts. Binding that
+  is only consulted on demand does not shape what the model chooses to say.
+- cr1-em loops much less. Its base lineage (nr7-em / ov-st-mix4em) has a different memory: a candidate explanation
+  given COPY-ABLATE, not tested.
+
+**Implication.** Bringing binding into generation is not a matter of switching models. The bound facts must influence
+the readout at every step, or be addressed by the cycle during generation, rather than through a question-gated read.

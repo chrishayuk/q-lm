@@ -1,0 +1,8 @@
+          kept     new    pron    rep3   runs3     end   judge
+dv3c     0.814   0.212   0.962   0.088   0.087   0.971   3.010
+cr1em    0.731   0.350   1.000   0.027   0.000   1.000   2.945
+cr1em-dv3c kept  -0.066 [-0.127, -0.009] n 38 stories
+cr1em-dv3c new   +0.138 [+0.050, +0.225] n 40 stories
+cr1em-dv3c pron  +0.042 [+0.000, +0.125] n 12 stories
+cr1em-dv3c rep3  -0.061 [-0.117, -0.018] n 40 stories
+cr1em-dv3c judge -0.065 [-0.219, +0.091] n 40 stories
