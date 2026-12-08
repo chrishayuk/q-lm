@@ -36,7 +36,7 @@ class Library:
         # it some programs halt with a wrong value (quotient on negatives, measured), so the bridge refuses there
         if all(isinstance(a, int) and 0 <= a <= MAXARG for a in args):
             try:
-                r, steps, _ = self.call_operation(self.caps[name], list(args), WORK)
+                r, steps, _ = self.call_operation(self.caps[name], list(args), WORK, result_bits=4096, work_bits=8192, store_bits=1 << 16)
                 out = (r[0], "acquired", steps)
             except ValueError:
                 pass

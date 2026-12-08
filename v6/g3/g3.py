@@ -31,7 +31,7 @@ from midcorpus.registry import load as reg_load
 
 LIB = os.path.join(ARCH, "runs/integ/lib-c001.json")
 CKPT = os.path.join(ARCH, "safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR")
-BOUNDS = dict(top_caps=3, max_operands=8, max_bindings=512)
+BOUNDS = dict(top_caps=3, max_operands=8, max_bindings=512, result_bits=4096, work_bits=8192)
 
 
 def toks(text):

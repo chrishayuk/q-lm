@@ -61,7 +61,7 @@ def check(path, n=200):
                 continue
             tot += 1
             try:
-                out, steps, allow = qlm.call_operation(json.dumps(c["operation"]), args, 1 << 22)
+                out, steps, allow = qlm.call_operation(json.dumps(c["operation"]), args, 1 << 22, result_bits=4096, work_bits=8192, store_bits=1 << 16)
                 if out[0] == (int(ref) if isinstance(ref, bool) else ref):
                     ok += 1
                 else:
