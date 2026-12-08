@@ -14,6 +14,9 @@ Arms (no narrative rule; every parameter is closed form or fixed in advance):
             remaining part should move the mean to m_hat, so the target for the next word is
             r = (L m_hat - k m_k) / (L - k) with L the expected sentence length (training mean); logits += beta * cos(r, C_w).
   rerank-ctl / cond-ctl  the same with m_hat replaced by the mean next state (no context): the control for "any steering".
+  cond-cur   cond with the CURRENT (last completed) sentence's state as the target: contextual retention, no prediction.
+  cond-doc   cond with the DOCUMENT state (mean of all sentence states so far) as the target.
+  incr-cur / incr-doc   the same targets with the incremental update.
 Measures: archgen's restatement / near-restatement / caps, and the GPT-2 judge (in-story vs alone, nats/token) via
 v6/archgen_judge.py on the jsonl. Plus the transition consistency: cos(m_hat, m(generated)) per sentence.
     python3 v6/graphpre05c.py N ARM ... [--beta B] [--alpha A]   -> runs/graphpre/gen-ARM.jsonl"""
@@ -90,7 +93,7 @@ def main():
 
     ps = AG.prompts(A.n)
     for arm in A.arms:
-        mode = arm.replace("-ctl", ""); ctl = arm.endswith("-ctl"); t0 = time.time()
+        mode = arm.split("-")[0]; tgt = arm.split("-")[1] if "-" in arm else "pred"; t0 = time.time()
         tot = np.zeros(3); k = 0; cons = []
         with open(f"{OUT}/gen-{arm}{A.tag}.jsonl", "w") as f:
             for pi, (si, ctx) in enumerate(ps):
@@ -99,7 +102,9 @@ def main():
                     ids = GM.ids(s); ms.append(m_of(ids).mean(0)); gm.push(ids); state_gm.push(ids)
                 gen, caps = [], 0
                 for _ in range(6):
-                    mh = mean_next if ctl else G5.feats(ms[-2], ms[-1]) @ W
+                    mh = {"ctl": mean_next, "cur": ms[-1], "doc": np.mean(ms, 0)}.get(tgt)
+                    if mh is None:
+                        mh = G5.feats(ms[-2], ms[-1]) @ W
                     if mode == "rerank":
                         best = None
                         for r in range(A.R):
