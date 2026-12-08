@@ -38,7 +38,7 @@ from qlm import capabilities as C
 
 ap = argparse.ArgumentParser(); ap.add_argument("--runs", type=int, default=40); ap.add_argument("--maxarg", type=int, default=12)
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--minlen", type=int, default=6)
-ap.add_argument("--lib", default=os.path.expanduser("~/chris-source/qlm-d8-main/crates/qlm-synth/tests/fixtures/curriculum001-library.json"))
+ap.add_argument("--lib", default=os.path.expanduser("~/chris-source/qlm/crates/qlm-synth/tests/fixtures/curriculum001-library.json"))
 A = ap.parse_args()
 B = dict(result_bits=4096, work_bits=8192, store_bits=1 << 16, trace_bits=1 << 26)
 WORK = 1 << 16
