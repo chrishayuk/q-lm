@@ -1,0 +1,154 @@
+# Why generation fails: diagnostics (2026-12-08 night, 90-minute window)
+
+**Scope.** Six short diagnostics. They ask whether QLM's failures come from what it knows, what it retrieves, or what
+it expresses.
+- **Models:**
+  - dv3c, the compliance reference, run through the engine candidate session;
+  - cr1-em, through lamdev;
+  - the matched story transformer TF-ATT-1, 1 layer, no MLP, trained on the same sentences and vocabulary: evaluation
+    only.
+- **Data:** fresh dev stories, lines 11000–12999, unused before. Constructed items are built from vocabulary words.
+- **No training** except EXP-CONTEXT's convex readout fits. **No engine changes.**
+- **Oracle information is evaluation-only.**
+- **Judge:** GPT-2 small, evaluation only (`v6/diag_judge.py`): mean NLL in nats/token of a sentence given its context.
+  Real sentences score 2.66.
+- **Scripts:** `v6/diag_items.py`, `v6/diag_score.py`, `v6/diag_gen.py`, `v6/diag_judge.py`, `v6/diag_gen_report.py`.
+  Outputs are in `runs/diag/`.
+
+## EXP-IDENTITY: who has what
+
+**Hypothesis.** Generation loses entities because the model cannot bind an object to the right person in context.
+
+**Items.** "A put the X in the box . B put the Y in the bag . [fillers] Q took the __".
+- Every item has a twin that queries the other entity. 40 pairs per variant.
+- A model that ignores the query scores 0.5 accuracy, 0 pair accuracy and 0 sensitivity.
+
+**Discriminating measure:** query sensitivity, the mean margin (nats) that follows the queried entity.
+
+| variant | dv3c sens / pair acc | cr1-em sens / pair acc | transformer sens / pair acc |
+|---|---|---|---|
+| base (adjacent) | +0.08 / 0.07 | **+0.44 / 0.23** | 0.00 / 0.00 |
+| 1 filler sentence | +0.03 / 0.03 | **+0.57 / 0.20** | 0.00 / 0.00 |
+| 3 filler sentences | −0.03 / 0.00 | **+1.10 / 0.40** | 0.00 / 0.00 |
+| 3 entities | −0.06 / 0.03 | **+0.49 / 0.33** | 0.00 / 0.00 |
+| 4 entities | −0.02 / 0.07 | **+0.53 / 0.25** | 0.00 / 0.00 |
+| paraphrased relation ("had" → "played with") | +0.01 / 0.03 | **+1.14 / 0.30** | 0.00 / 0.00 |
+| both facts in one sentence | +0.06 / 0.07 | −0.10 / 0.05 | 0.00 / 0.00 |
+
+**Result.**
+- dv3c and the matched 1-layer transformer have **no entity–object binding**: they choose the object by position or
+  salience, whoever is asked.
+- cr1-em, whose collection read is a supplied set primitive with learned verb types, binds across sentences. Its
+  binding survives distance, distractors and paraphrase. It fails within one sentence, which only the block's own
+  attention can read.
+
+**Implication.** The language model we generate from, dv3c, does not know who has what. The binding we have lives in a
+separate read (cr1-em's) that generation does not use. **Retrieval of bound facts is missing from the generation
+path.**
+
+## EXP-SYNTAX: structural competence
+
+Minimal pairs, 40 each, scored as whole sentences without context. Accuracy and mean margin (nats):
+
+| family | dv3c | cr1-em | transformer |
+|---|---|---|---|
+| completion: P(".") after a complete vs an incomplete clause | **1.00** (+9.0) | 1.00 (+8.1) | 1.00 (+10.3) |
+| negation (did not V / V-ed) | 1.00 (+8.6) | 1.00 (+8.2) | 1.00 (+3.9) |
+| argument order (A V the N / the N V A) | 1.00 (+8.4) | 1.00 (+9.2) | 0.97 (+2.5) |
+| reflexive gender | 1.00 (+2.6) | 1.00 (+1.9) | 1.00 (+1.6) |
+| agreement, plural subject | 0.65 (+2.6) | 0.85 (+2.3) | 1.00 (+5.1) |
+| agreement, singular subject (the N runs / run) | **0.50 (−0.7)** | 0.40 (−0.5) | 0.00 (−5.0) |
+
+**Result.** Local structure and clause completion are present in all three models. Singular agreement is not, and the
+transformer's 0.00 shows a frequency preference of the training data in this frame rather than a QLM-specific gap.
+
+**Implication.** Sentence-level syntax is not the main failure.
+
+## EXP-DRIFT: when coherence breaks
+
+Bits/token (END included) of the TRUE sentence k, given:
+- TRUE: the true earlier sentences;
+- FREE: true sentences 1–2, then dv3c's own generated sentences;
+- ANCHOR: as FREE, but sentence k−1 is true.
+
+59 stories; story-paired CIs.
+
+| k | TRUE | FREE − TRUE | ANCHOR − TRUE |
+|---|---|---|---|
+| 3 | 3.33 | 0 (no generated context yet) | |
+| 4 | 3.43 | **+0.34** [+0.22, +0.46] | 0.00 |
+| 5 | 3.47 | **+0.80** [+0.58, +1.05] | +0.19 [+0.10, +0.30] |
+| 6 | 3.66 | **+1.11** [+0.83, +1.47] | +0.37 [+0.23, +0.54] |
+| 7 | 3.70 | **+1.49** [+1.07, +1.97] | +0.57 [+0.37, +0.78] |
+
+**Result.**
+- The cost of the model's own context grows roughly linearly, about +0.35 bits/token per generated sentence.
+- One true sentence recovers most of it.
+- The residual grows with the number of earlier generated sentences. The generated sentences stay in the story memory
+  and keep contaminating later predictions; the model does not recover by itself.
+
+**Caveat.** A perfect model's free story would also diverge from the true one. The matched transformer's gap is the
+control still needed.
+
+## EXP-SAMPLE: the model against its sampler
+
+40 stories; 3 samples × 3 sentences per rule; dv3c.
+
+| rule | repeated trigrams | a sentence repeated | distinct-2 | judge |
+|---|---|---|---|---|
+| greedy | 0.303 | 0.33 | 0.64 | 2.19 |
+| T 0.3 | 0.231 | 0.15 | 0.51 | 2.31 |
+| T 0.5 | 0.159 | 0.08 | 0.62 | 2.63 |
+| top-k 5, T 0.7 | 0.136 | 0.03 | 0.65 | 2.71 |
+| top-p 0.9, T 0.7 | 0.139 | 0.05 | 0.68 | 2.78 |
+| top-k 20, T 0.7 | 0.106 | 0.03 | 0.73 | 2.97 |
+| T 0.7 | 0.084 | 0.03 | 0.75 | 3.16 |
+| T 1.0 (the default used in most earlier generations) | 0.025 | 0.01 | 0.89 | **4.51** |
+
+Real sentences score 2.66 on the judge.
+
+**Result.**
+- T = 1 is far from the model's best: judge 4.5, against 2.8–3.2 at T 0.7 with modest repetition.
+- Below T 0.7 the model falls into **self-reinforcing copy loops**. For example, greedy continues "lily was so excited
+  to take pictures of pictures of pictures pictures pictures …", and top-k 20 at T 0.7 gives "she drew pictures
+  pictures pictures …". Once a content word repeats, the story memory or copy term makes it more likely again, and
+  nothing suppresses it.
+- Lower judge NLL at low T partly rewards that blandness.
+
+**Implication.** Part of the generation gap is decoding, and part is a specific mechanism: copy reinforcement with no
+inhibition of what was just said. Earlier generation comparisons at T = 1 understated the model.
+
+## EXP-ORACLE: what would fix generation
+
+dv3c generates sentence k (k = 3..5) given the true sentences 1..k−1. An evaluation-only bonus of +3 nats is added to
+the logits of oracle words from the true sentence k:
+- **B:** entity words, i.e. names and pronouns.
+- **C:** context words: content words that also occur earlier, i.e. what a read could retrieve.
+- **D:** novel content words.
+- **E:** all of them.
+
+180 sentences per arm; story-paired differences against A.
+
+| arm | T | content recall | entity match | judge | judge − A |
+|---|---|---|---|---|---|
+| A none | 1.0 | 0.098 | 0.34 | 4.63 | |
+| E all | 1.0 | 0.301 | 0.72 | 4.20 | −0.43 [−0.64, −0.21] |
+| A none | 0.7 | 0.119 | 0.36 | 3.27 | |
+| B entities | 0.7 | 0.124 | **0.74** | 3.50 | +0.23 [+0.09, +0.37] |
+| C context | 0.7 | 0.175 | 0.37 | 3.41 | +0.14 [+0.03, +0.24] |
+| D novel content | 0.7 | **0.295** | 0.39 | 3.32 | +0.05 [−0.06, +0.15] |
+| E all | 0.7 | **0.334** | 0.75 | 3.40 | +0.12 [−0.03, +0.29] |
+
+**Result.**
+- Supplied information is **expressed**: the right entity jumps from 0.36 to 0.74, and content recall from 0.12 to
+  0.33.
+- At a sensible temperature it does **not make sentences more fluent**: the judge score stays at 3.3–3.5 against 2.66
+  for real sentences. The entity oracle even hurts fluency slightly.
+- At T = 1 the oracle's apparent fluency gain is mostly the bonus sharpening a too-flat distribution.
+- Example: true "he was scared and felt helpless ."; E gives "he felt scared and scared ."; B gives "he was sad and he
+  lost his way he felt sad .".
+
+**Implication.**
+- Knowing what to say (entity, context, plan) improves relevance, not construction.
+- Even with the content supplied, the sentence realisation is weak: repetition, broken clauses. That realiser is the
+  block and its readout. **Expression is a bottleneck independent of retrieval and planning.**

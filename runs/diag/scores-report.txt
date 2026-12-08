@@ -1,0 +1,42 @@
+== cr1em
+  agree      n  40 acc 0.40 margin -0.52
+  agree-pl   n  40 acc 0.85 margin +2.27
+  base       n  80 acc 0.61 margin +0.44 pair 0.23 sens +0.44 (first 0.75, last 0.47)
+  complete   n  40 acc 1.00 margin +8.10
+  dist1      n  80 acc 0.59 margin +0.57 pair 0.20 sens +0.57 (first 0.42, last 0.75)
+  dist3      n  80 acc 0.69 margin +1.10 pair 0.40 sens +1.10 (first 0.60, last 0.78)
+  ents3      n  80 acc 0.65 margin +0.49 pair 0.33 sens +0.49 (first 0.68, last 0.62)
+  ents4      n  80 acc 0.59 margin +0.53 pair 0.25 sens +0.53 (first 0.50, last 0.68)
+  neg        n  40 acc 1.00 margin +8.15
+  order      n  40 acc 1.00 margin +9.16
+  para       n  80 acc 0.65 margin +1.14 pair 0.30 sens +1.14 (first 0.75, last 0.55)
+  reflexive  n  40 acc 1.00 margin +1.88
+  samesent   n  80 acc 0.44 margin -0.10 pair 0.05 sens -0.10 (first 0.50, last 0.38)
+== dv3c
+  agree      n  40 acc 0.50 margin -0.72
+  agree-pl   n  40 acc 0.65 margin +2.56
+  base       n  80 acc 0.53 margin +0.08 pair 0.07 sens +0.08 (first 0.82, last 0.23)
+  complete   n  40 acc 1.00 margin +8.99
+  dist1      n  80 acc 0.49 margin +0.03 pair 0.03 sens +0.03 (first 0.20, last 0.78)
+  dist3      n  80 acc 0.47 margin -0.03 pair 0.00 sens -0.03 (first 0.40, last 0.55)
+  ents3      n  80 acc 0.46 margin -0.06 pair 0.03 sens -0.06 (first 0.57, last 0.35)
+  ents4      n  80 acc 0.51 margin -0.02 pair 0.07 sens -0.02 (first 0.50, last 0.53)
+  neg        n  40 acc 1.00 margin +8.55
+  order      n  40 acc 1.00 margin +8.42
+  para       n  80 acc 0.50 margin +0.01 pair 0.03 sens +0.01 (first 0.82, last 0.17)
+  reflexive  n  40 acc 1.00 margin +2.56
+  samesent   n  80 acc 0.54 margin +0.06 pair 0.07 sens +0.06 (first 0.60, last 0.47)
+== tfst
+  agree      n  40 acc 0.00 margin -5.02
+  agree-pl   n  40 acc 1.00 margin +5.14
+  base       n  80 acc 0.50 margin +0.00 pair 0.00 sens +0.00 (first 0.50, last 0.50)
+  complete   n  40 acc 1.00 margin +10.29
+  dist1      n  80 acc 0.50 margin +0.00 pair 0.00 sens +0.00 (first 0.38, last 0.62)
+  dist3      n  80 acc 0.50 margin -0.00 pair 0.00 sens -0.00 (first 0.50, last 0.50)
+  ents3      n  80 acc 0.50 margin -0.00 pair 0.00 sens -0.00 (first 0.47, last 0.53)
+  ents4      n  80 acc 0.50 margin -0.00 pair 0.00 sens -0.00 (first 0.33, last 0.68)
+  neg        n  40 acc 1.00 margin +3.93
+  order      n  40 acc 0.97 margin +2.50
+  para       n  80 acc 0.50 margin -0.00 pair 0.00 sens -0.00 (first 0.55, last 0.45)
+  reflexive  n  40 acc 1.00 margin +1.59
+  samesent   n  80 acc 0.50 margin -0.00 pair 0.00 sens -0.00 (first 0.50, last 0.50)
