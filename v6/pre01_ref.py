@@ -20,7 +20,8 @@ for name in sys.argv[2:]:
     res = []
     for it in its:
         ctx = P.context(it, P.MODE); raw = [lp(ctx, c) for c in it["cand"]]; pr = [lp("", c) for c in it["cand"]]
-        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, pr)], "nw": [len(c.split()) for c in it["cand"]]})
+        npr = np.mean([[lp(" ".join(nc), c) for c in it["cand"]] for nc in P.neutral(it)], 0)
+        res.append(P.row(raw, pr, list(npr), it))
     P.report(name.split("/")[-1], res)
     if os.environ.get("PRE01_OUT"):
         import json

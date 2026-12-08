@@ -5,8 +5,10 @@ Partial story (sentences 0..t-1) + four grammatical candidate next sentences:
   LATER  the same story's sentence t+k (k >= 2): right story, wrong time (progression)
   PAST   the same story's sentence j < t-1: an earlier event restated (the generation loop)
   OTHER  sentence t' of another story starting with the same word as TRUE (fits locally, wrong story)
-Scores: raw  = sum log p(candidate | context)
-        pmi  = raw - sum log p(candidate | no story)   (removes the candidate's own prior)
+Scores: raw  = sum log p(candidate | context)                        (raw/w: per word)
+        pmi  = raw - sum log p(candidate | no story)   (removes the candidate's own prior; the "no story" prior is a
+               story opening, which depends on the model's opening treatment)
+        npmi = raw - mean log p(candidate | 2 unrelated mid-story contexts)   (the neutral prior, 2026-12-08)
 Data: TinyStories v2 development split (validation 0-999), stories with >= 7 sentences. Development only.
     python3 v6/pre01.py N ARM=SPEC [ARM=SPEC ...]       env PRE01_SEED (default 1), PRE01_OUT (jsonl of scores)"""
 import json, os, sys, time
@@ -56,28 +58,40 @@ def items(n, seed):
     return out
 
 
+def prefix(be, ctx):
+    """The token prefix for a context. Protocol v3 (2026-12-08): a LIST of sentences is encoded sentence by sentence,
+    each followed by END (a joined string is ambiguous at dialogue: after "... ." an opening quote reads as a closing
+    one, so v2 put the sentence end after the quote in 41/400 items), and each line without internal ENDs (see line). A string keeps v2 (one END after a final
+    terminal), for single-line contexts such as ARCH-S's; v1 (PRE01_PROTO=v1) encoded the string with no END."""
+    if not ctx:
+        return []
+    if isinstance(ctx, (list, tuple)):
+        return [x for snt in ctx for x in line(be, snt) + [be.END]]
+    pre = be.encode(ctx)
+    if os.environ.get("PRE01_PROTO") != "v1" and pre and pre[-1] != be.END and ctx.split()[-1] in (".", "!", "?", '"'):
+        pre = pre + [be.END]
+    return pre
+
+
+def line(be, text):
+    """One corpus line's tokens. A line is one training sequence: the backend's sentence splitter would put an END
+    inside dialogue lines such as '" can i play ? " she asked .' (after the quote), which training never saw."""
+    return [x for x in be.encode(text) if x != be.END]
+
+
 def score(be, ctx, cand):
-    """Protocol v2 (default, 2026-12-08 01:20): context and candidate encoded as ONE text, so the backend inserts the
-    sentence end between them (v1, PRE01_PROTO=v1, encoded them separately: the candidate continued the context's last
-    sentence and the story read never saw it as the previous sentence)."""
+    """sum log p(cand | ctx), END not scored; ctx a string or a list of sentences (see prefix)."""
     s = be.session(4096)
-    c = be.encode(cand)
-    if os.environ.get("PRE01_PROTO") == "v1" or not ctx:
-        pre = be.encode(ctx) if ctx else []
-    else:  # an explicit sentence end after the context (the backend inserts one only when text follows a terminal)
-        pre = be.encode(ctx)
-        if pre and pre[-1] != be.END and ctx.split()[-1] in (".", "!", "?", '"'):
-            pre = pre + [be.END]
-    for x in pre:
+    for x in prefix(be, ctx):
         s.push_unscored(x)
     tot = 0.0
-    for x in c:
+    for x in line(be, cand):
         tot += float(np.asarray(s.next_log_probs())[x]); s.push_unscored(x)
     return tot
 
 
-def context(it, mode):
-    """Context interventions (PRE-01E/F): orig, shuf (sentences permuted), rev (reversed), last (most recent only)."""
+def sentences(it, mode):
+    """Context interventions (PRE-01E/F) as a list of sentences: orig, shuf (permuted), rev (reversed), last."""
     c = list(it["ctx"])
     if mode == "shuf":
         r = np.random.default_rng(it["story"] * 7 + it["t"]); p = r.permutation(len(c))
@@ -88,7 +102,33 @@ def context(it, mode):
         c = c[::-1]
     elif mode == "last":
         c = c[-1:]
-    return " ".join(c)
+    return c
+
+
+def context(it, mode):
+    """The same context as one string (for comparators that read raw text)."""
+    return " ".join(sentences(it, mode))
+
+
+def neutral(it, k=2):
+    """The neutral MID-STORY prior's contexts: k unrelated mid-story contexts (the 3 sentences before a cut >= 3 of
+    another development story), fixed per item. prior = mean over them of log p(cand | context), so the candidate's
+    own probability in a story-middle position cancels without the story-opening bias of the empty context."""
+    st = _stories(); r = np.random.default_rng(10007 + it["story"] * 13 + it["t"]); out = []
+    while len(out) < k:
+        j = int(r.integers(len(st)))
+        if j != it["story"] and len(st[j]) >= 5:
+            c = int(r.integers(3, len(st[j]) - 1)); out.append(st[j][c - 3:c])
+    return out
+
+
+_ST = []
+
+
+def _stories():
+    if not _ST:
+        _ST.append([s for s in stories() if len(s) >= 7])
+    return _ST[0]
 
 
 MODE = os.environ.get("PRE01_CTX", "orig")
@@ -97,21 +137,31 @@ MODE = os.environ.get("PRE01_CTX", "orig")
 def run(be, its):
     res = []
     for it in its:
-        ctx = context(it, MODE)
+        ctx = sentences(it, MODE)
         raw = [score(be, ctx, c) for c in it["cand"]]
         prior = [score(be, "", c) for c in it["cand"]]
-        res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, prior)], "nw": [len(c.split()) for c in it["cand"]]})
+        nctx = neutral(it)
+        nprior = [float(np.mean([score(be, n, c) for n in nctx])) for c in it["cand"]]
+        res.append(row(raw, prior, nprior, it))
     return res
 
 
-def report(name, res):
-    for key in ("raw", "pmi", "pmi/w"):
-        m = np.array([[a / n for a, n in zip(r["pmi"], r["nw"])] if key == "pmi/w" else r[key] for r in res])
+def row(raw, prior, nprior, it):
+    return {"raw": raw, "pmi": [r - p for r, p in zip(raw, prior)], "npmi": [r - p for r, p in zip(raw, nprior)],
+            "nw": [len(c.split()) for c in it["cand"]]}
+
+
+def report(name, res, keys=("raw", "raw/w", "pmi", "npmi", "npmi/w")):
+    for key in keys:
+        base = key.split("/")[0]
+        if base not in res[0]:
+            continue
+        m = np.array([[a / n for a, n in zip(r[base], r["nw"])] if key.endswith("/w") else r[base] for r in res])
         acc = (m.argmax(1) == 0).mean()
         pair = {k: (m[:, 0] > m[:, i]).mean() for i, k in enumerate(KINDS) if i}
         chosen = {k: (m.argmax(1) == i).mean() for i, k in enumerate(KINDS)}
         se = np.sqrt(acc * (1 - acc) / len(m))
-        print(f"{name:12s} {MODE:4s} {key:5s} n {len(m)} 4-way {acc:.3f}±{se:.3f} | TRUE beats " +
+        print(f"{name:12s} {MODE:4s} {key:6s} n {len(m)} 4-way {acc:.3f}±{se:.3f} | TRUE beats " +
               " ".join(f"{k} {v:.2f}" for k, v in pair.items()) + " | chosen " +
               " ".join(f"{k} {v:.2f}" for k, v in chosen.items()), flush=True)
 

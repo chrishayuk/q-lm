@@ -135,7 +135,7 @@ def ridge(rep, st, lam=1.0):
 def positions(be, ctx, cand):
     """Per-position (full log-prob vector, target id) of cand after ctx."""
     s = be.session(4096)
-    for x in be.encode(ctx):
+    for x in P.prefix(be, ctx):  # protocol v3: ctx a list of sentences (v1 encoded a joined string with no END)
         s.push_unscored(x)
     out = []
     for x in be.encode(cand):
@@ -178,7 +178,7 @@ if __name__ == "__main__":
             "D2P": lambda c, true, oth: d2(rep, T, c) + PM[min(len(c), len(PM) - 1)]}
     ll = {a: np.zeros(len(BETAS)) for a in arms}; nw = 0
     for c, true, oth in fit:
-        pos = positions(be, " ".join(c), true); nw += len(pos)
+        pos = positions(be, list(c), true); nw += len(pos)
         for a, f in arms.items():
             g = f(c, true, oth)
             ll[a] += [tilted(pos, g, b) for b in BETAS]
@@ -189,7 +189,7 @@ if __name__ == "__main__":
     # PRE-01 items: TRUE vs distractors with the tilt (oracles built from TRUE; Crand from another story; D from context)
     rng = np.random.default_rng(5); res = {a: [] for a in ["A"] + list(arms)}
     for it in its:
-        ctx = " ".join(it["ctx"]); o = st[int(rng.integers(0, 5000))]; oth = o[int(rng.integers(len(o)))]
+        ctx = list(it["ctx"]); o = st[int(rng.integers(0, 5000))]; oth = o[int(rng.integers(len(o)))]
         pos = [positions(be, ctx, c) for c in it["cand"]]; prior = [P.score(be, "", c) for c in it["cand"]]
         nwd = [len(c.split()) for c in it["cand"]]
         res["A"].append({"raw": [tilted(p, None, 0) for p in pos], "prior": prior, "nw": nwd})

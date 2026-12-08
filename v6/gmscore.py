@@ -26,8 +26,9 @@ class Scorer:
         self.gm = HH.GenModel(G3, "H2xL+R", state, VP, len(core.vocab))
 
     def set_ctx(self, ctx):
+        """ctx: a list of sentences (protocol v3), or one string split at sentence ends (ARCH-S's single lines)."""
         self.gm.reset()
-        for s in (SPLIT.split(ctx) if ctx else []):
+        for s in (ctx if isinstance(ctx, (list, tuple)) else SPLIT.split(ctx) if ctx else []):
             if s.strip():
                 self.gm.push(ids(s))
         self.snap = list(self.gm.hist)
@@ -47,16 +48,20 @@ class Scorer:
 
 
 if __name__ == "__main__":
-    n = int(os.environ.get("GM_N", "400")); its = P.items(n, 1)
+    n = int(os.environ.get("GM_N", "400")); its = P.items(n, int(os.environ.get("PRE01_SEED", "1")))
     for arm in sys.argv[1:]:
         name, state = arm.split("=", 1); sc = Scorer(state)
-        S.evaluate(lambda c, x: sc.score(c, x), name)
+        if not os.environ.get("GM_NOARCHS"):
+            S.evaluate(lambda c, x: sc.score(c, x), name)
         for mode in [m for m in os.environ.get("GM_CTX", "orig,last").split(",") if m]:
             P.MODE = mode; res = []
             for it in its:
-                sc.set_ctx(P.context(it, mode)); raw = [sc.cand(c) for c in it["cand"]]
+                sc.set_ctx(P.sentences(it, mode)); raw = [sc.cand(c) for c in it["cand"]]
                 sc.set_ctx(""); prior = [sc.cand(c) for c in it["cand"]]
-                res.append({"raw": raw, "pmi": [r - p for r, p in zip(raw, prior)], "nw": [len(c.split()) for c in it["cand"]]})
+                npr = []
+                for nc in P.neutral(it):
+                    sc.set_ctx(nc); npr.append([sc.cand(c) for c in it["cand"]])
+                res.append(P.row(raw, prior, list(np.mean(npr, 0)), it))
             P.report(name, res)
             if os.environ.get("GM_OUT"):
                 with open(os.environ["GM_OUT"], "a") as f:
