@@ -1,0 +1,407 @@
+{
+ "test": "/Users/christopherhay/chris-source/esoteric/q-lm-arch/data/g3/fresh-dev-v1.jsonl",
+ "test_sha256": "86c9c8195bd928a693da2abac38afc10fcb8aafea09adcb3cb6becb724a49855",
+ "train_rows": 1022,
+ "capabilities": 33,
+ "static_tau": 1,
+ "bounds": {
+  "top_caps": 3,
+  "max_operands": 8,
+  "max_bindings": 512
+ },
+ "engine": "ce256363869d463a60faba19b234a9dc38ac6082-dirty",
+ "accuracy": {
+  "LEX": {
+   "composition": [
+    0.1889,
+    0.1111,
+    0.2778,
+    90
+   ],
+   "counterfactual": [
+    0.3444,
+    0.2444,
+    0.4444,
+    90
+   ],
+   "paraphrase": [
+    0.3217,
+    0.2448,
+    0.3986,
+    143
+   ],
+   "unfamiliar": [
+    0.1515,
+    0.0303,
+    0.2727,
+    33
+   ],
+   "all": [
+    0.2781,
+    0.2331,
+    0.3258,
+    356
+   ]
+  },
+  "STATIC": {
+   "composition": [
+    0.1111,
+    0.0556,
+    0.1778,
+    90
+   ],
+   "counterfactual": [
+    0.3333,
+    0.2333,
+    0.4333,
+    90
+   ],
+   "paraphrase": [
+    0.2867,
+    0.2098,
+    0.3636,
+    143
+   ],
+   "unfamiliar": [
+    0.2121,
+    0.0909,
+    0.3636,
+    33
+   ],
+   "all": [
+    0.2472,
+    0.2051,
+    0.2949,
+    356
+   ]
+  },
+  "GRAPH": {
+   "composition": [
+    0.1556,
+    0.0889,
+    0.2333,
+    90
+   ],
+   "counterfactual": [
+    0.3444,
+    0.2444,
+    0.4444,
+    90
+   ],
+   "paraphrase": [
+    0.3427,
+    0.2657,
+    0.4196,
+    143
+   ],
+   "unfamiliar": [
+    0.2727,
+    0.1212,
+    0.4242,
+    33
+   ],
+   "all": [
+    0.2893,
+    0.2444,
+    0.3343,
+    356
+   ]
+  },
+  "CHAIN": {
+   "composition": [
+    0.1556,
+    0.0889,
+    0.2333,
+    90
+   ],
+   "counterfactual": [
+    0.3556,
+    0.2556,
+    0.4556,
+    90
+   ],
+   "paraphrase": [
+    0.3357,
+    0.2587,
+    0.4126,
+    143
+   ],
+   "unfamiliar": [
+    0.2424,
+    0.1212,
+    0.3939,
+    33
+   ],
+   "all": [
+    0.2865,
+    0.2416,
+    0.3315,
+    356
+   ]
+  },
+  "NOWRITE": {
+   "composition": [
+    0.1556,
+    0.0886,
+    0.2333,
+    90
+   ],
+   "counterfactual": [
+    0.3444,
+    0.2556,
+    0.4444,
+    90
+   ],
+   "paraphrase": [
+    0.3427,
+    0.2657,
+    0.4266,
+    143
+   ],
+   "unfamiliar": [
+    0.2727,
+    0.1212,
+    0.4242,
+    33
+   ],
+   "all": [
+    0.2893,
+    0.2444,
+    0.3371,
+    356
+   ]
+  },
+  "SHUF": {
+   "composition": [
+    0.0778,
+    0.0333,
+    0.1333,
+    90
+   ],
+   "counterfactual": [
+    0.1111,
+    0.0556,
+    0.1778,
+    90
+   ],
+   "paraphrase": [
+    0.1119,
+    0.0629,
+    0.1678,
+    143
+   ],
+   "unfamiliar": [
+    0.1212,
+    0.0303,
+    0.2424,
+    33
+   ],
+   "all": [
+    0.1039,
+    0.073,
+    0.1376,
+    356
+   ]
+  }
+ },
+ "chain_exact": {
+  "LEX": {
+   "composition": 0.0,
+   "counterfactual": 0.3222,
+   "paraphrase": 0.3217,
+   "unfamiliar": 0.1515,
+   "all": 0.2247
+  },
+  "STATIC": {
+   "composition": 0.0,
+   "counterfactual": 0.2778,
+   "paraphrase": 0.2238,
+   "unfamiliar": 0.0909,
+   "all": 0.1685
+  },
+  "GRAPH": {
+   "composition": 0.0,
+   "counterfactual": 0.3333,
+   "paraphrase": 0.3357,
+   "unfamiliar": 0.2424,
+   "all": 0.2416
+  },
+  "CHAIN": {
+   "composition": 0.0,
+   "counterfactual": 0.3333,
+   "paraphrase": 0.2517,
+   "unfamiliar": 0.1818,
+   "all": 0.2022
+  },
+  "NOWRITE": {
+   "composition": 0.0,
+   "counterfactual": 0.3333,
+   "paraphrase": 0.3357,
+   "unfamiliar": 0.2424,
+   "all": 0.2416
+  },
+  "SHUF": {
+   "composition": 0.0,
+   "counterfactual": 0.0667,
+   "paraphrase": 0.0559,
+   "unfamiliar": 0.0606,
+   "all": 0.0449
+  }
+ },
+ "examples": [
+  {
+   "text": "Add 3 and 25 , then double the result .",
+   "gold": [
+    "arithmetic.add",
+    "arithmetic.double"
+   ],
+   "chain": [
+    "arithmetic.triangular",
+    "arithmetic.mod_add"
+   ],
+   "value": 4,
+   "answer": 56
+  },
+  {
+   "text": "Take 0 from 4 . Is what is left zero ?",
+   "gold": [
+    "arithmetic.subtract",
+    "arithmetic.is_zero"
+   ],
+   "chain": [
+    "arithmetic.monus"
+   ],
+   "value": 4,
+   "answer": 0
+  },
+  {
+   "text": "Multiply 0 by 7 and then add one .",
+   "gold": [
+    "arithmetic.multiply",
+    "arithmetic.successor"
+   ],
+   "chain": [
+    "arithmetic.abs_diff"
+   ],
+   "value": 7,
+   "answer": 1
+  },
+  {
+   "text": "Add 3 to 6 and square the answer .",
+   "gold": [
+    "arithmetic.add",
+    "arithmetic.square"
+   ],
+   "chain": [
+    "arithmetic.triangular",
+    "arithmetic.triangular",
+    "arithmetic.triangular"
+   ],
+   "value": 231,
+   "answer": 81
+  },
+  {
+   "text": "Find the larger of 23 and 24 , then double it .",
+   "gold": [
+    "arithmetic.max2",
+    "arithmetic.double"
+   ],
+   "chain": [
+    "logic.equal"
+   ],
+   "value": 0,
+   "answer": 48
+  },
+  {
+   "text": "Take the smaller of 29 and 26 and count back one .",
+   "gold": [
+    "arithmetic.min2",
+    "arithmetic.predecessor"
+   ],
+   "chain": [
+    "arithmetic.min2"
+   ],
+   "value": 26,
+   "answer": 25
+  },
+  {
+   "text": "Work out the gap between 10 and 1 . Is that gap less than 4 ?",
+   "gold": [
+    "arithmetic.abs_diff",
+    "arithmetic.less_than"
+   ],
+   "chain": [
+    "logic.between"
+   ],
+   "value": 0,
+   "answer": 0
+  },
+  {
+   "text": "Divide 50 by 8 , keeping only the whole part , then add 3 .",
+   "gold": [
+    "arithmetic.quotient",
+    "arithmetic.add"
+   ],
+   "chain": [
+    "arithmetic.mod_add"
+   ],
+   "value": 11,
+   "answer": 9
+  },
+  {
+   "text": "Find the remainder of 55 divided by 9 . Is it zero ?",
+   "gold": [
+    "arithmetic.remainder",
+    "arithmetic.is_zero"
+   ],
+   "chain": [
+    "logic.equal"
+   ],
+   "value": 0,
+   "answer": 0
+  },
+  {
+   "text": "Multiply 5 by 10 , then find what is left after dividing by 3 .",
+   "gold": [
+    "arithmetic.multiply",
+    "arithmetic.remainder"
+   ],
+   "chain": [
+    "arithmetic.mod_add"
+   ],
+   "value": 0,
+   "answer": 2
+  },
+  {
+   "text": "Add 11 and 8 . Is the total equal to 22 ?",
+   "gold": [
+    "arithmetic.add",
+    "logic.equal"
+   ],
+   "chain": [
+    "logic.between"
+   ],
+   "value": 1,
+   "answer": 0
+  },
+  {
+   "text": "Add one to 8 , then multiply by 7 .",
+   "gold": [
+    "arithmetic.successor",
+    "arithmetic.multiply"
+   ],
+   "chain": [
+    "arithmetic.triangular",
+    "arithmetic.triangular",
+    "arithmetic.triangular"
+   ],
+   "value": 222111,
+   "answer": 63
+  }
+ ],
+ "gate": {
+  "GRAPH": false,
+  "CHAIN": false
+ },
+ "gate_pass": false
+}
