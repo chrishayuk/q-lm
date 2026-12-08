@@ -1,4 +1,5 @@
-"""Fixture for the engine's parity test of labelled execution (qlm-program `modes`) against mid/exec_modes.py.
+"""Fixture for the engine's parity test of labelled execution (qlm-program `modes`) against its Python reference,
+mid/exec_modes_reference.py (mid/exec_modes.py itself now wraps the engine).
 
     QLM_SYNTH=<engine binary> python3 mid/export_rust_modes.py > modes_parity.json
 
@@ -8,7 +9,7 @@ the self-test): the fixture tests the accounting, not the theorem.
 """
 import json, sys, threading
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-import address001 as A, exec_modes as X
+import address001 as A, exec_modes_reference as X
 
 ALU = {"add": "ADD", "sub": "SUB", "mul": "MUL", "rem": "MOD"}
 lib = {c["name"]: c for c in A.build(100, ["mul", "max2", "absdiff", "rem"], dict(libraries=[]), threading.Lock())}
@@ -27,7 +28,7 @@ configs = [dict(order=["supplied", "acquired"]), dict(order=["supplied", "acquir
            dict(order=["unverified-native", "acquired"], native=1)]
 out = dict(source="q-lm mid/export_rust_modes.py over mid/exec_modes.py", capabilities=store, configs=[])
 for cf in configs:
-    ex = X.Executor(lib, order=tuple(cf["order"]), native=native if cf.get("native") else None, proofs=fake if cf.get("proofs") else None, steps=cf.get("steps"))
+    ex = X.ReferenceExecutor(lib, order=tuple(cf["order"]), native=native if cf.get("native") else None, proofs=fake if cf.get("proofs") else None, steps=cf.get("steps"))
     rows = []
     for n, a in calls:
         v = ex.call(n, *a)
