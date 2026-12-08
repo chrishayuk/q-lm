@@ -22,7 +22,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("n", type=int); ap.add_argument("arms", nargs="+")
 ap.add_argument("--beta", type=float, default=4.0); ap.add_argument("--alpha", type=float, default=20.0)
-ap.add_argument("--R", type=int, default=8)
+ap.add_argument("--R", type=int, default=8); ap.add_argument("--tag", default="")
 A = ap.parse_args()
 _argv = sys.argv; sys.argv = ["archgen"]
 import graphpre05 as G5  # noqa: E402  (changes directory to the repository root)
@@ -91,7 +91,7 @@ def main():
     for arm in A.arms:
         mode = arm.replace("-ctl", ""); ctl = arm.endswith("-ctl"); t0 = time.time()
         tot = np.zeros(3); k = 0; cons = []
-        with open(f"runs/graphpre/gen-{arm}.jsonl", "w") as f:
+        with open(f"runs/graphpre/gen-{arm}{A.tag}.jsonl", "w") as f:
             for pi, (si, ctx) in enumerate(ps):
                 rng = np.random.default_rng([1, pi]); gm.reset(); state_gm.reset(); ms = []
                 for s in ctx:
@@ -115,8 +115,8 @@ def main():
                     ms.append(m); gm.push(seq); state_gm.push(seq)
                     gen.append(" ".join(core.vocab[i] for i in seq))
                 e, nr = AG.measures(ctx, gen); tot += (e, nr, caps); k += len(gen)
-                f.write(json.dumps({"arm": arm, "story": si, "prompt": ctx, "gen": gen, "exact": e, "near": nr, "caps": caps}) + "\n")
-        print(f"{arm:10s} sentences {k}: exact {tot[0] / k:.3f} near {tot[1] / k:.3f} caps {tot[2] / k:.3f} "
+                f.write(json.dumps({"arm": arm + A.tag, "story": si, "prompt": ctx, "gen": gen, "exact": e, "near": nr, "caps": caps}) + "\n")
+        print(f"{arm + A.tag:12s} sentences {k}: exact {tot[0] / k:.3f} near {tot[1] / k:.3f} caps {tot[2] / k:.3f} "
               f"| transition consistency cos {np.mean(cons):.3f} ({time.time() - t0:.0f}s)", flush=True)
 
 
