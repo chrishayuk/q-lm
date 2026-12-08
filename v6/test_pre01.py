@@ -59,29 +59,32 @@ def test_candidate_and_prior(be):
     assert all(s not in it["ctx"] for x in nc for s in x)
 
 
-def test_parity(be, n=3, tol=0.02):
-    """Native engine vs numpy reference. Exact with no context; with context a small residual remains (measured
-    2026-12-08: up to ~0.08 nats per sentence, < 0.01 per token; not yet diagnosed), so the bound is per token.
-    A candidate that is the story's OPENING line (a PAST candidate) is excluded: the engine base has a story-opening
-    treatment the numpy reference lacks (0.55 nats/token lower mid-story; a model difference, not the protocol)."""
-    os.environ["GM_NOEND"] = "1"
+def test_parity(be, n=3, tol=1e-9):
+    """Native engine vs numpy reference (hist.GenModel), per candidate token. Exact everywhere except the first token
+    of a sentence k >= 1, where the engine checkpoint's sentence-opening operator (config.story_opening, weight 1.0)
+    acts and the nostory spec cannot yet zero it (diagnosed by qlm-f0, 2026-12-08; engine requirement 2). So the first
+    candidate token is excluded until with_story_params exposes opening=; every other token must agree exactly."""
     import gmscore as GM
     sc = GM.Scorer(os.path.join(ROOT, "runs/explore/bnd005-dv3-ro100k.npz"))
-    worst, empty = 0.0, 0.0
+    worst = 0.0
     for it in P.items(n, 1):
         for c in it["cand"]:
             for ctx in (it["ctx"], []):
-                a = P.score(be, ctx, c)
-                sc.set_ctx(ctx); b = sc.cand(c)
-                d = abs(a - b) / len(P.line(be, c))
-                if ctx and c == P._stories()[it["story"]][0]:
-                    continue
-                if ctx:
-                    worst = max(worst, d)
-                else:
-                    empty = max(empty, d)
-    print(f"  parity: engine vs numpy, worst |diff| per token {worst:.4f} (context), {empty:.1e} (no context)")
-    assert empty < 1e-3 and worst < tol, (worst, empty)
+                s = be.session(4096)
+                for x in P.prefix(be, ctx):
+                    s.push_unscored(x)
+                ids, eng = P.line(be, c), []
+                for x in ids:
+                    eng.append(float(np.asarray(s.next_log_probs())[x])); s.push_unscored(x)
+                sc.set_ctx(ctx)
+                Z = sc.gm.logits(GM.ids(c), all_positions=True)
+                Z = Z - Z.max(1, keepdims=True); lp = Z - np.log(np.exp(Z).sum(1, keepdims=True))
+                ref = [float(lp[t, x]) for t, x in enumerate(GM.ids(c))]
+                assert len(ref) == len(eng), (c, len(ref), len(eng))
+                first = 1 if ctx else 0  # the opening operator acts at the first token of sentence k >= 1
+                worst = max([worst] + [abs(a - b) for a, b in zip(eng[first:], ref[first:])])
+    print(f"  parity: engine vs numpy, worst |diff| per token {worst:.1e} (first token of a sentence k>=1 excluded)")
+    assert worst < tol, worst
 
 
 if __name__ == "__main__":
