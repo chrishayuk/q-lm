@@ -1,0 +1,48 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-BND-005): the distance-aware story read (v6/hist.py), fitted WITH the INT block",
+ "name": "dv3c-ro100k",
+ "dev_bits": 3.721302815193717,
+ "by_class": {
+  "function": 2.130244649196693,
+  "copy": 5.796852428192344,
+  "cross1": 5.586194513936029,
+  "cross2": 5.918032974401439,
+  "new": 5.876955073544038
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.04929924642580463,
+  "new": 0.3260793013592507
+ },
+ "beta": [
+  0.48619384582082387,
+  -0.2844905237386043,
+  -0.20170332208222044
+ ],
+ "M_norm": [
+  18.819614367041368,
+  19.668199413356483,
+  18.60106446727529
+ ],
+ "T_norm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "win": 3,
+ "stage": "refit",
+ "from": "runs/explore/bnd005-dv3c-int.npz",
+ "start_dev_bits": 4.002433303799256,
+ "complete": false,
+ "iterations": 177,
+ "iterations_before_resume": 0,
+ "iterations_total": 177,
+ "seconds_fit": 7235.631208896637,
+ "seconds_prep": 1.8833510875701904,
+ "stop": "BUDGET STOP (deadline): last iterate kept",
+ "train_slice": "0:100000",
+ "train_positions": 1371711,
+ "design_cache": "a9c9c72371e061c2"
+}

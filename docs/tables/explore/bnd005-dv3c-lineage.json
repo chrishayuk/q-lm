@@ -8,7 +8,8 @@
  "commands (q-lm-arch root; QEXP_LOG=- HF_DATASETS_OFFLINE=1; each bounded with perl alarm)": [
   "python3 v6/bnd005.py fit dv3c --groups Q,K,U,beta,M --pqc runs/explore/bnd002-PQC@H2xLR-w3.npy --slice 30000:60000 --no-int",
   "python3 runs/explore/bnd005-dv3c-int.make.py",
-  "python3 v6/bnd005.py refit dv3c-ro100k --from runs/explore/bnd005-dv3c-int.npz --slice 0:100000 --minutes 75"
+  "python3 v6/bnd005.py refit dv3c-ro100k --from runs/explore/bnd005-dv3c-int.npz --slice 0:100000 --prep-only   # design matrix cached (refit-cache-a9c9c72371e061c2), 446 s",
+  "OMP_NUM_THREADS=12 python3 v6/bnd005.py refit dv3c-ro100k --from runs/explore/bnd005-dv3c-int.npz --slice 0:100000 --minutes 120 --checkpoint-minutes 10"
  ],
  "matched reference": {
   "dv3": "same fit settings with INT downstream (class C)",
@@ -22,21 +23,22 @@
  "notes": [
   "bnd005-dv3c.json carries the script's static note 'fitted WITH the INT block'; its 'int': false field is the record.",
   "Superseded attempts (logs kept): dv3c-ro30k-aborted (30k sentences, stopped), dv3c-ro100k-nro-crashed (GEN003_NRO=100000 is the gen003 value-fit allocation, not bnd005's; shape error, no result).",
-  "The refit ran on a shared, saturated machine; compare iterations, not seconds.",
+  "The refit ran on a shared machine; compare iterations, not seconds.",
+  "Result (2026-12-08 14:11): dv3c-ro100k dev 3.7213 after 177 L-BFGS iterations (budget stop, not converged) vs dv3-ro100k 3.7253 after 148 and dv3-ro100k-c 3.7170 after 243 (148 + 95). Non-inferior within the 0.02 margin.",
+  "Learning-method classification: dv3c read = class B (one frozen stage: the readout); blk001-INT = class B; readout refit = class A. No class-C (cross-component) credit anywhere in the lineage. It is NOT strictly backpropagation-free: class B uses the chain rule through one frozen stage (transitional, principles.md \u00a73).",
+  "Optimisation checkpoint preserved: runs/explore/bnd005-dv3c-ro100k.ckpt.npz (+ .json); resumable with --resume.",
   "Attempt 3 (2026-12-08 09:28, --slice 0:100000 --minutes 75, alarm 5400 s): the 100k frame took ~50 min to build under load; killed by the alarm (exit 142) before the first budget check, so no state was saved. Rerun on a quiet machine with --minutes 110 and an alarm above it (dv3-ro100k: 148 iterations in 6,235 s on 13 cores)."
  ],
  "code": {
   "repo": "q-lm-arch",
-  "revision": "11b8c6bba2b2a4f0a23fb88e7ec3a3dd664723c3",
-  "modified": [
-   "?? runs/explore/bnd005-dv3c-int.make.py"
-  ],
+  "revision": "ae07aebca59d05b1bc93583db99e7a6c4e08098c",
+  "modified": [],
   "sha256": {
-   "v6/bnd005.py": "a525a75e47dcbf72da13ea9aba209bff04a69416c9c6df406b875ce26a7af0ed",
+   "v6/bnd005.py": "ba14eb86e3174e5f5eb2f767596148c2a1231059b815dd2b99f67b82316020bb",
    "v6/gen003.py": "302b7e3504e14668c6e652ad3ebe77cbcdab2adffbcec6d70078261dd6d3ae25",
    "v6/hist.py": "a38e107813b405cb85c78a08d2b13bae59db60d5432bc2f11fde47d296113aed",
    "v6/block2.py": "33c686fce5885059958ca390f95297efa1e3383785ada42a2399731c27dd28c7",
-   "v6/pread.py": "3e5c973cabcd4038d907817320bf45c9185741a7515ac262c1c4adb98c9e27a7",
+   "v6/pread.py": "033d4062b9e1d872a548b84b0d765d76283493615b37ad9ec88f26ba520bc31f",
    "runs/explore/bnd005-dv3c-int.make.py": "f91e371a4f06e8c0cec520e89d79b94942b1ffa80fc7bf6e5a5823b24e8c98d4"
   }
  },
@@ -58,6 +60,8 @@
  "states sha256": {
   "runs/explore/bnd005-dv3c.npz": "ef976a999a2fba779485f3b85af805ce254a0245635a0206ae35f510dab073df",
   "runs/explore/bnd005-dv3c-int.npz": "185a1bc3607ee388bc1e04931d9e17bba3f118d774cfb0a1de50ebdeb420c50a",
+  "runs/explore/bnd005-dv3c-ro100k.npz": "6bfbbc1963c225a058664562638c6ccfb43d0f713b3e0a7052391034fad47131",
+  "runs/explore/bnd005-dv3c-ro100k.ckpt.npz": "08462761e63acceab2e18b468fa779943b5041c579acce68091f5591bbef696e",
   "runs/explore/bnd005-dv3.npz": "36f7bc8b12835af4b5907822c93a08ef809ec7408dd0917d44bbac72c3d5a7e3",
   "runs/explore/bnd005-dv3-ro100k.npz": "96b77dff8f2dba9d83f2e2781d423135b9dd98a4eb4268d0818a604d7349a142"
  },
@@ -78,6 +82,9 @@
    "train_sentences": 30000,
    "best_iter": 40,
    "iterations": null,
+   "iterations_total": null,
+   "train_positions": null,
+   "design_cache": null,
    "complete": null,
    "stop": "deadline",
    "seconds": 3128.5696132183075,
@@ -101,6 +108,9 @@
    "train_sentences": 30000,
    "best_iter": 90,
    "iterations": null,
+   "iterations_total": null,
+   "train_positions": null,
+   "design_cache": null,
    "complete": null,
    "stop": "early stopping (dev 0-999)",
    "seconds": 2345.935777902603,
@@ -118,6 +128,9 @@
    "train_sentences": null,
    "best_iter": null,
    "iterations": null,
+   "iterations_total": null,
+   "train_positions": null,
+   "design_cache": null,
    "complete": null,
    "stop": null,
    "seconds": null,
@@ -135,6 +148,9 @@
    "train_sentences": null,
    "best_iter": null,
    "iterations": 148,
+   "iterations_total": null,
+   "train_positions": null,
+   "design_cache": null,
    "complete": false,
    "stop": "BUDGET STOP (deadline): last iterate kept",
    "seconds": 6234.740648269653,
@@ -142,6 +158,45 @@
    "win": 3,
    "int": null
   },
-  "dv3c-ro100k": null
+  "dv3-ro100k-c": {
+   "dev_bits": 3.717015273743903,
+   "start_dev_bits": 3.7253231222958196,
+   "stage": "refit",
+   "from": "runs/explore/bnd005-dv3-ro100k.npz",
+   "groups": null,
+   "train_slice": null,
+   "train_sentences": null,
+   "best_iter": null,
+   "iterations": 95,
+   "iterations_total": null,
+   "train_positions": null,
+   "design_cache": null,
+   "complete": false,
+   "stop": "BUDGET STOP (deadline): last iterate kept",
+   "seconds": 2896.6294441223145,
+   "lambda": null,
+   "win": 3,
+   "int": null
+  },
+  "dv3c-ro100k": {
+   "dev_bits": 3.721302815193717,
+   "start_dev_bits": 4.002433303799256,
+   "stage": "refit",
+   "from": "runs/explore/bnd005-dv3c-int.npz",
+   "groups": null,
+   "train_slice": "0:100000",
+   "train_sentences": null,
+   "best_iter": null,
+   "iterations": 177,
+   "iterations_total": 177,
+   "train_positions": 1371711,
+   "design_cache": "a9c9c72371e061c2",
+   "complete": false,
+   "stop": "BUDGET STOP (deadline): last iterate kept",
+   "seconds": null,
+   "lambda": null,
+   "win": 3,
+   "int": null
+  }
  }
 }
