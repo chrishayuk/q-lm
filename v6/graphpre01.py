@@ -61,7 +61,7 @@ class ItemGraph:
 
 
 if __name__ == "__main__":
-    os.makedirs("runs/graphpre", exist_ok=True)
+    os.makedirs(os.environ.get("GP_OUT", "runs/graphpre"), exist_ok=True)
     n = int(sys.argv[1]); seeds = [int(s) for s in sys.argv[2:]] or [1]
     t0 = time.time(); W, A, B = operators()
     print(f"operators fitted ({time.time() - t0:.0f}s)", flush=True)
@@ -97,4 +97,4 @@ if __name__ == "__main__":
                **{f"TRUE>{nm}": float((v[:, 0] > v[:, i]).mean()) for i, nm in enumerate(P.KINDS) if i}}
         print(f"set {seed} graph STATE " + " ".join(f"{a} {b:.3f}" for a, b in out.items()) +
               f" | parity max abs: state {par['state']:.1e} pred {par['pred']:.1e} cos {par['cos']:.1e}", flush=True)
-        json.dump({"n": len(its), "seed": seed, "scores": out, "parity": par}, open(f"runs/graphpre/pre01g-s{seed}.json", "w"), indent=1)
+        json.dump({"n": len(its), "seed": seed, "scores": out, "parity": par}, open(f"{os.environ.get('GP_OUT', 'runs/graphpre')}/pre01g-s{seed}.json", "w"), indent=1)

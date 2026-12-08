@@ -3,7 +3,7 @@ is the model's npmi (or raw) for the candidate and cos the transition operator's
 item). alpha is chosen on item set 1 (grid, 4-way accuracy) and reported on item set 2 (disjoint stories), against
 alpha = 0. LM files: gmscore jsonl (numpy base) and pre01 engine jsonl (cr1-em), joined by (story, t).
     python3 v6/graphpre05_combine.py OP LMNAME=ARM:S1.jsonl:S2.jsonl ...   (OP: STATE, SAMESTORY, POSITION, ...)"""
-import json, sys
+import json, os, sys
 import numpy as np
 
 KINDS = ("TRUE", "LATER", "PAST", "OTHER")
@@ -31,7 +31,7 @@ def join(tr, lm, op, key):
 
 if __name__ == "__main__":
     op = sys.argv[1]
-    T = {s: load(f"runs/graphpre/pre05-s{s}.jsonl") for s in (1, 2)}
+    T = {s: load(f"{os.environ.get('GP_OUT', 'runs/graphpre')}/pre05-s{s}.jsonl") for s in (1, 2)}
     for spec in sys.argv[2:]:
         name, rest = spec.split("=", 1); arm, f1, f2 = rest.split(":")
         L = {1: load(f1, arm), 2: load(f2, arm)}

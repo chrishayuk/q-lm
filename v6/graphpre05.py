@@ -96,7 +96,7 @@ if __name__ == "__main__" and sys.argv[1] == "--make-base":
     make_base(sys.argv[2], sys.argv[3]); sys.exit(0)
 
 if __name__ == "__main__":
-    os.makedirs("runs/graphpre", exist_ok=True)
+    os.makedirs(os.environ.get("GP_OUT", "runs/graphpre"), exist_ok=True)
     n = int(sys.argv[1]); seeds = [int(s) for s in sys.argv[2:]] or [1]
     t0 = time.time(); Mp, Mc, Mn, Mo, pos = train_triples()
     X = np.stack([feats(a, b) for a, b in zip(Mp, Mc)])
@@ -137,7 +137,7 @@ if __name__ == "__main__":
             out[k] = {"4way": float((v.argmax(1) == 0).mean()), **{f"TRUE>{nm}": float((v[:, 0] > v[:, i]).mean())
                                                                  for i, nm in enumerate(P.KINDS) if i}}
             print(f"set {seed} {k:6s} " + " ".join(f"{a} {b:.3f}" for a, b in out[k].items()), flush=True)
-        json.dump({"n": len(its), "seed": seed, **out}, open(f"runs/graphpre/pre05-s{seed}.json", "w"), indent=1)
-        with open(f"runs/graphpre/pre05-s{seed}.jsonl", "w") as fo:  # per item, for combination with LM scores
+        json.dump({"n": len(its), "seed": seed, **out}, open(f"{os.environ.get('GP_OUT', 'runs/graphpre')}/pre05-s{seed}.json", "w"), indent=1)
+        with open(f"{os.environ.get('GP_OUT', 'runs/graphpre')}/pre05-s{seed}.jsonl", "w") as fo:  # per item, for combination with LM scores
             for j, it in enumerate(its):
                 fo.write(json.dumps({"story": it["story"], "t": it["t"], **{k: v[j] for k, v in sc.items()}}) + "\n")
