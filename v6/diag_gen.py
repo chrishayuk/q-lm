@@ -88,13 +88,18 @@ def decide(lp, rule, u):
     return int(min(np.searchsorted(np.cumsum(p), u), len(p) - 1))
 
 
-def generate(s, rule, rng, bonus=None):
-    out = []
+def generate(s, rule, rng, bonus=None, plan=None):
+    """plan: an ORDERED list of oracle word ids; the bonus goes to the next unexpressed one only (REALISE-ORACLE)."""
+    out = []; ptr = 0
     for _ in range(CAP):
         lp = np.asarray(s.next_log_probs(), dtype=float)
         if bonus is not None:
             lp = lp + bonus; lp = lp - np.logaddexp.reduce(lp)
+        if plan is not None and ptr < len(plan):
+            lp = lp.copy(); lp[plan[ptr]] += BETA; lp = lp - np.logaddexp.reduce(lp)
         t = decide(lp, rule, rng.random())
+        if plan is not None and ptr < len(plan) and t == plan[ptr]:
+            ptr += 1
         s.push(t)
         if t == END:
             return " ".join(B.model.word(i) for i in out), True
@@ -149,6 +154,31 @@ def main():
                     f.write(json.dumps({"story": si, "k": k + 1, "arm": arm, "ctx": ctx, "true": true, "gen": g, "end": e,
                                         "n_oracle": len(words), "recall": len(tc & gc) / max(len(tc), 1),
                                         "ent_match": (len(ent & set(g.split())) / len(ent)) if ent else None}) + "\n")
+    if MODE == "realise":  # REALISE-ORACLE: the same oracle words (entities + content of the true sentence) as an
+        # unordered bag (every one +BETA throughout) vs an ordered plan (+BETA on the next unexpressed one only)
+        T = float(os.environ.get("ORACLE_T", "0.7"))
+        for si, st in enumerate(S):
+            for k in range(2, min(5, len(st))):
+                ctx, true = st[:k], st[k]; tw = true.split()
+                seq = [w for w in tw if w in NAMES or w in PRON or w in set(content(true))]
+                order = list(dict.fromkeys(seq))
+                for arm in ("A", "BAG", "ORDER"):
+                    rng = np.random.default_rng([si, k, 5]); bonus = None; plan = None
+                    if arm == "BAG":
+                        bonus = np.zeros(len(B.session(1).next_log_probs()))
+                        for w in order:
+                            bonus[IX[w]] = BETA
+                    if arm == "ORDER":
+                        plan = [IX[w] for w in order]
+                    g, e = generate(session_with(ctx), {"kind": "T", "T": T}, rng, bonus, plan)
+                    tc = set(content(true)); gc = set(content(g))
+                    gs = [w for w in g.split() if w in set(order)]
+                    lcs = 0  # longest common subsequence of oracle words: order agreement
+                    import difflib
+                    lcs = sum(b.size for b in difflib.SequenceMatcher(None, [w for w in order], [w for w in dict.fromkeys(gs)]).get_matching_blocks())
+                    f.write(json.dumps({"story": si, "k": k + 1, "arm": arm, "ctx": ctx, "true": true, "gen": g, "end": e,
+                                        "n_oracle": len(order), "recall": len(tc & gc) / max(len(tc), 1),
+                                        "order_match": lcs / max(len(order), 1), "ent_match": None}) + "\n")
     f.close()
 
 

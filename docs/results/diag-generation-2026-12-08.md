@@ -210,3 +210,45 @@ its own story session (`v6/bind_gen.py`). Story-paired CIs, cr1-em − dv3c.
 
 **Implication.** Bringing binding into generation is not a matter of switching models. The bound facts must influence
 the readout at every step, or be addressed by the cycle during generation, rather than through a question-gated read.
+
+## EXP-DRIFT control: the matched transformer
+
+Same fresh stories and protocol (`v6/tf_drift.py`, evaluation only). Bits are over words only, since the transformer
+does not score END, so only each model's own gap is compared.
+
+| k | dv3c FREE − TRUE | transformer FREE − TRUE | dv3c ANCHOR − TRUE | transformer ANCHOR − TRUE |
+|---|---|---|---|---|
+| 4 | +0.34 | +0.18 [+0.11, +0.26] | 0 | 0 |
+| 5 | +0.80 | +0.22 [+0.15, +0.29] | +0.19 | +0.03 |
+| 6 | +1.11 | +0.33 [+0.26, +0.40] | +0.37 | +0.13 |
+| 7 | **+1.49** | **+0.29** [+0.22, +0.37] | +0.57 | +0.10 |
+
+**Result.**
+- The transformer's gap **plateaus near +0.3 bits/token**: roughly the cost of a plausible but different story.
+- **dv3c's grows linearly**, to five times that by sentence 7.
+- So most of QLM's drift is **self-contamination** by its own generated sentences, not mere divergence. This is
+  consistent with COPY-ABLATE: the content cache counts what the model said as if it were observed.
+
+## REALISE-ORACLE: ordered plan against a bag of the same words
+
+**Setup.** dv3c, T 0.7, 60 fresh stories × sentences 3–5. Oracle words = the true sentence's entities and content
+words, given as either:
+- **BAG:** +3 nats on every one of them throughout;
+- **ORDER:** +3 nats on the next unexpressed one only, advancing when it is produced.
+
+| arm | content recall | order agreement | judge | judge − A |
+|---|---|---|---|---|
+| A none | 0.132 | 0.165 | 3.325 | |
+| BAG | 0.327 | 0.361 | 3.469 | +0.144 [−0.027, +0.306] |
+| ORDER | 0.280 | 0.333 | **3.193** | −0.131 [−0.283, +0.020] |
+
+**ORDER − BAG** (same words): judge **−0.275** [−0.433, −0.118] over 60 stories.
+
+**Result.**
+- With the same information, an ordered plan gives more fluent sentences than an unordered bag. The bag makes them
+  slightly worse than no oracle.
+- Structure, i.e. which word comes next, helps construction where content alone does not.
+- Still 3.19 against 2.66 for real sentences: a word-order plan is not a full semantic plan.
+
+**Implication.** The realiser benefits from sequential structure. A plan representation that carries ORDER (what comes
+next), not a bag of predicted content, is the right target for any predictive state.
