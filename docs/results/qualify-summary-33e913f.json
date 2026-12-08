@@ -1,0 +1,778 @@
+{
+ "revision": "33e913fb02631f1d62a15a8f6f2a7d62cf544f19",
+ "dirty": false,
+ "branch": "engine/qualify",
+ "started": "2026-12-08T02:14:21",
+ "finished": "2026-12-08T02:35:29",
+ "base_ref": "origin/main",
+ "counts": {
+  "pass": 52,
+  "fail": 0,
+  "skip": 0
+ },
+ "qualified": true,
+ "checks": [
+  {
+   "name": "cargo fmt --check",
+   "group": "rust",
+   "command": "cargo fmt --all --check",
+   "status": "pass",
+   "seconds": 0.54,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/cargo_fmt_--check.log"
+  },
+  {
+   "name": "cargo clippy",
+   "group": "rust",
+   "command": "cargo clippy --workspace --release --all-targets -- -D warnings",
+   "status": "pass",
+   "seconds": 3.61,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/cargo_clippy.log"
+  },
+  {
+   "name": "cargo test --workspace",
+   "group": "rust",
+   "command": "cargo test --workspace --release",
+   "status": "pass",
+   "seconds": 45.95,
+   "numbers": {
+    "passed": 576,
+    "failed": 0,
+    "ignored": 4,
+    "binaries": 114
+   },
+   "reason": null,
+   "log": "qualify/logs/cargo_test_--workspace.log"
+  },
+  {
+   "name": "python env (research reference modules)",
+   "group": "python",
+   "command": "import numpy, scipy, sklearn, pytest",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "modules": 4
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "python extension build",
+   "group": "python",
+   "command": "make build",
+   "status": "pass",
+   "seconds": 11.79,
+   "numbers": {
+    "engine_revision": "33e913fb0263",
+    "head": "33e913fb0263"
+   },
+   "reason": null,
+   "log": "qualify/logs/python_extension_build.log"
+  },
+  {
+   "name": "copy of the frozen nr7-em reference (outside the sandboxed research tree)",
+   "group": "parity",
+   "command": "cp -R /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em /Users/christopherhay/chris-source/qlm-qual/qualify/ckpt/nr7-em-reference",
+   "status": "pass",
+   "seconds": 0.39,
+   "numbers": {
+    "files": 93,
+    "identical": true
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "test-py: test_package_layout.py + test_graph_state.py + test_invoke.py",
+   "group": "python",
+   "command": ".venv/bin/python -m pytest -q python/tests/test_package_layout.py python/tests/test_graph_state.py python/tests/test_invoke.py",
+   "status": "pass",
+   "seconds": 0.37,
+   "numbers": {
+    "ok_lines": 0,
+    "fail_lines": 0,
+    "pytest_passed": 122,
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/test-py_test_package_layout.py_test_graph_state.py_test_invoke.py.log"
+  },
+  {
+   "name": "test-py: test_composed_load.py",
+   "group": "python",
+   "command": "QLM_HOME=/Users/christopherhay/.cache/qlm .venv/bin/python python/tests/test_composed_load.py",
+   "status": "pass",
+   "seconds": 0.37,
+   "numbers": {
+    "ok_lines": 7,
+    "fail_lines": 0,
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/test-py_test_composed_load.py.log"
+  },
+  {
+   "name": "test-py: test_api.py",
+   "group": "python",
+   "command": "QLM_BC=bc QLM_FR=fr QLM_HOME=/Users/christopherhay/.cache/qlm .venv/bin/python python/tests/test_api.py",
+   "status": "pass",
+   "seconds": 0.48,
+   "numbers": {
+    "ok_lines": 54,
+    "fail_lines": 0,
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/test-py_test_api.py.log"
+  },
+  {
+   "name": "test-py-unit: test_package_layout.py + test_graph_state.py",
+   "group": "python",
+   "command": ".venv/bin/python -m pytest -q python/tests/test_package_layout.py python/tests/test_graph_state.py",
+   "status": "pass",
+   "seconds": 0.32,
+   "numbers": {
+    "ok_lines": 0,
+    "fail_lines": 0,
+    "pytest_passed": 118,
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/test-py-unit_test_package_layout.py_test_graph_state.py.log"
+  },
+  {
+   "name": "test-py-unit: test_api.py",
+   "group": "python",
+   "command": ".venv/bin/python python/tests/test_api.py",
+   "status": "pass",
+   "seconds": 0.49,
+   "numbers": {
+    "ok_lines": 54,
+    "fail_lines": 0,
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/test-py-unit_test_api.py.log"
+  },
+  {
+   "name": "parity: test_parity.py",
+   "group": "parity",
+   "command": ".venv/bin/python python/tests/test_parity.py",
+   "status": "pass",
+   "seconds": 21.66,
+   "numbers": {
+    "ok_lines": 20,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity_test_parity.py.log"
+  },
+  {
+   "name": "parity: test_hmm_parity.py",
+   "group": "parity",
+   "command": ".venv/bin/python python/tests/test_hmm_parity.py",
+   "status": "pass",
+   "seconds": 3.04,
+   "numbers": {
+    "ok_lines": 5,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity_test_hmm_parity.py.log"
+  },
+  {
+   "name": "parity: test_block_parity.py",
+   "group": "parity",
+   "command": ".venv/bin/python python/tests/test_block_parity.py",
+   "status": "pass",
+   "seconds": 131.37,
+   "numbers": {
+    "ok_lines": 0,
+    "fail_lines": 0,
+    "verdict": "PASS"
+   },
+   "reason": null,
+   "log": "qualify/logs/parity_test_block_parity.py.log"
+  },
+  {
+   "name": "parity: test_native_state.py",
+   "group": "parity",
+   "command": ".venv/bin/python python/tests/test_native_state.py",
+   "status": "pass",
+   "seconds": 1.55,
+   "numbers": {
+    "ok_lines": 22,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity_test_native_state.py.log"
+  },
+  {
+   "name": "parity: test_story.py",
+   "group": "parity",
+   "command": ".venv/bin/python python/tests/test_story.py",
+   "status": "pass",
+   "seconds": 2.19,
+   "numbers": {
+    "ok_lines": 31,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity_test_story.py.log"
+  },
+  {
+   "name": "parity-block: test_block_parity.py",
+   "group": "parity",
+   "command": ".venv/bin/python python/tests/test_block_parity.py",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "ok_lines": 0,
+    "fail_lines": 0,
+    "verdict": "PASS"
+   },
+   "reason": "same command as parity: test_block_parity.py (run once; result reused)",
+   "log": "qualify/logs/parity_test_block_parity.py.log"
+  },
+  {
+   "name": "parity-arch: test_exact_memory.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_exact_memory.py",
+   "status": "pass",
+   "seconds": 45.9,
+   "numbers": {
+    "ok_lines": 7,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_exact_memory.py.log"
+  },
+  {
+   "name": "parity-arch: test_slot_state.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_slot_state.py",
+   "status": "pass",
+   "seconds": 81.71,
+   "numbers": {
+    "ok_lines": 6,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_slot_state.py.log"
+  },
+  {
+   "name": "parity-arch: test_span_copy.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_span_copy.py",
+   "status": "pass",
+   "seconds": 77.88,
+   "numbers": {
+    "ok_lines": 8,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_span_copy.py.log"
+  },
+  {
+   "name": "parity-arch: test_spell.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_spell.py",
+   "status": "pass",
+   "seconds": 49.29,
+   "numbers": {
+    "ok_lines": 5,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_spell.py.log"
+  },
+  {
+   "name": "parity-arch: test_compose.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_compose.py",
+   "status": "pass",
+   "seconds": 151.23,
+   "numbers": {
+    "ok_lines": 4,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_compose.py.log"
+  },
+  {
+   "name": "parity-arch: test_compute.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_compute.py",
+   "status": "pass",
+   "seconds": 45.93,
+   "numbers": {
+    "ok_lines": 13,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_compute.py.log"
+  },
+  {
+   "name": "parity-arch: test_compose_nr7.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_compose_nr7.py",
+   "status": "pass",
+   "seconds": 47.16,
+   "numbers": {
+    "ok_lines": 14,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-arch_test_compose_nr7.py.log"
+  },
+  {
+   "name": "parity-checkpoint: native nr7-em vs frozen reference",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_compose_checkpoint.py /Users/christopherhay/chris-source/qlm-qual/qualify/ckpt/nr7-em-reference",
+   "status": "pass",
+   "seconds": 61.69,
+   "numbers": {
+    "ok_lines": 15,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-checkpoint_native_nr7-em_vs_frozen_reference.log"
+  },
+  {
+   "name": "sections (write ov-st-mix4em for parity-sections)",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/bin/qlm_write_sections.py /Users/christopherhay/chris-source/qlm-qual/qualify/ckpt/ov-st-mix4em",
+   "status": "pass",
+   "seconds": 4.26,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/sections_write_ov-st-mix4em_for_parity-sections_.log"
+  },
+  {
+   "name": "parity-sections: test_sections.py",
+   "group": "parity",
+   "command": "QLM_ARCH=/Users/christopherhay/chris-source/esoteric/q-lm-arch QEXP_LOG=- .venv/bin/python python/tests/test_sections.py /Users/christopherhay/chris-source/qlm-qual/qualify/ckpt/ov-st-mix4em",
+   "status": "pass",
+   "seconds": 23.35,
+   "numbers": {
+    "ok_lines": 9,
+    "fail_lines": 0,
+    "verdict": "PASS",
+    "failures": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/parity-sections_test_sections.py.log"
+  },
+  {
+   "name": "python: test_interaction.py",
+   "group": "python",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python python/tests/test_interaction.py",
+   "status": "pass",
+   "seconds": 0.36,
+   "numbers": {
+    "ok_lines": 16,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/python_test_interaction.py.log"
+  },
+  {
+   "name": "python: test_story_read.py",
+   "group": "python",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python python/tests/test_story_read.py",
+   "status": "pass",
+   "seconds": 0.59,
+   "numbers": {
+    "ok_lines": 40,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/python_test_story_read.py.log"
+  },
+  {
+   "name": "python: test_text_layer.py",
+   "group": "python",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python python/tests/test_text_layer.py /Users/christopherhay/chris-source/qlm-qual/qualify/ckpt/nr7-em-reference /Users/christopherhay/.cache/qlm/bc /Users/christopherhay/.cache/qlm/fr",
+   "status": "pass",
+   "seconds": 27.73,
+   "numbers": {
+    "ok_lines": 0,
+    "fail_lines": 0
+   },
+   "reason": null,
+   "log": "qualify/logs/python_test_text_layer.py.log"
+  },
+  {
+   "name": "checkpoint: hashes:base",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "files": 33,
+    "mismatched": 0,
+    "checkpoint_id": "60cba131d359ebd5"
+   },
+   "reason": null,
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "checkpoint: hashes:composed",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "files": 92,
+    "mismatched": 0,
+    "checkpoint_id": "040e2a43cfde3570"
+   },
+   "reason": null,
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "checkpoint: tamper",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "file": "arrays/a_map.npy"
+   },
+   "reason": "refused: ValueError: a_map (/var/folders/s0/jr8xqb3j4knghlz30kw3pfyc0000gn/T/qualify-tamper-cf0vd__i/ck/arrays/a_map.npy) does not match its sha256",
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "checkpoint: roundtrip:composed",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "files": 93,
+    "differing": 0,
+    "checkpoint_id": "040e2a43cfde3570"
+   },
+   "reason": null,
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "checkpoint: published:bc",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "files": 8,
+    "mismatched": 0,
+    "checkpoint_id": "43e608f26fb8dba1"
+   },
+   "reason": null,
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "checkpoint: published:fr",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "files": 18,
+    "mismatched": 0,
+    "checkpoint_id": "5082d7da21961f26"
+   },
+   "reason": null,
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "checkpoint: composed-refused",
+   "group": "checkpoint",
+   "command": "/Users/christopherhay/chris-source/qlm-qual/.venv/bin/python scripts/qualify/checkpoints.py --base /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em",
+   "status": "pass",
+   "seconds": 0.71,
+   "numbers": {
+    "base_only_supported": true
+   },
+   "reason": "refused without base_only (/Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em: composed checkpoint refused); base_only=True opens 040e2a43cfde",
+   "log": "qualify/logs/checkpoint.log"
+  },
+  {
+   "name": "perf: build base",
+   "group": "perf",
+   "command": "cargo build --release -p qlm-python",
+   "status": "pass",
+   "seconds": 11.34,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/perf_build_base.log"
+  },
+  {
+   "name": "perf: build head",
+   "group": "perf",
+   "command": "cargo build --release -p qlm-python",
+   "status": "pass",
+   "seconds": 6.83,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/perf_build_head.log"
+  },
+  {
+   "name": "perf: story_greedy tokens/s",
+   "group": "perf",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "base": 965.34,
+    "head": 967.72,
+    "head_over_base": 1.002,
+    "worse_factor": 0.998,
+    "flag_over_5pct": false
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: composed_greedy tokens/s",
+   "group": "perf",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "base": 1046.31,
+    "head": 1043.21,
+    "head_over_base": 0.997,
+    "worse_factor": 1.003,
+    "flag_over_5pct": false
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: score tokens/s",
+   "group": "perf",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "base": 41337.82,
+    "head": 40584.16,
+    "head_over_base": 0.982,
+    "worse_factor": 1.019,
+    "flag_over_5pct": false
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: load s",
+   "group": "perf",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "base": 0.26,
+    "head": 0.26,
+    "head_over_base": 1.0,
+    "worse_factor": 1.0,
+    "flag_over_5pct": false
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: composed load s",
+   "group": "perf",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "base": 0.77,
+    "head": 0.77,
+    "head_over_base": 0.996,
+    "worse_factor": 0.996,
+    "flag_over_5pct": false
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: peak RSS MiB",
+   "group": "perf",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "base": 866.7,
+    "head": 877.77,
+    "head_over_base": 1.013,
+    "worse_factor": 1.013,
+    "flag_over_5pct": false
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: machine load during timing",
+   "group": "perf",
+   "command": "os.getloadavg()",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "loadavg_at_start": [
+     5.22,
+     3.05,
+     3.12
+    ],
+    "loadavg_1m_per_run_median": 5.22,
+    "loadavg_1m_per_run_max": 5.77,
+    "rounds_per_build": 3
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "determinism: story_greedy",
+   "group": "determinism",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "processes": 3,
+    "in_process_identical": true,
+    "cross_process_identical": true,
+    "identical_to_base": true,
+    "digest": "502414be577a1231"
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "determinism: composed_greedy",
+   "group": "determinism",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "processes": 3,
+    "in_process_identical": true,
+    "cross_process_identical": true,
+    "identical_to_base": true,
+    "digest": "0811efd52b066a10",
+    "sample": "dog and asked, \" what is it? \" / \" i' m sorry, lily. / i' m sorr"
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "determinism: score",
+   "group": "determinism",
+   "command": "/usr/bin/time -l /Users/christopherhay/chris-source/qlm-qual/.venv/bin/python /Users/christopherhay/chris-source/qlm-qual/scripts/qualify/perf.py --ckpt /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR --composed /Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em --research /Users/christopherhay/chris-source/qlm-qual/python/research --tokens 200",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "processes": 3,
+    "in_process_identical": true,
+    "cross_process_identical": true,
+    "identical_to_base": true,
+    "digest": "870aebc60895461f"
+   },
+   "reason": null,
+   "log": null
+  },
+  {
+   "name": "perf: cargo bench (base)",
+   "group": "perf",
+   "command": "cargo bench -p qlm-wgraph -p qlm-block --bench graph --bench block -- --warm-up-time 1 --measurement-time 3 --noplot",
+   "status": "pass",
+   "seconds": 172.23,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/perf_cargo_bench_base_.log"
+  },
+  {
+   "name": "perf: cargo bench (head)",
+   "group": "perf",
+   "command": "cargo bench -p qlm-wgraph -p qlm-block --bench graph --bench block -- --warm-up-time 1 --measurement-time 3 --noplot",
+   "status": "pass",
+   "seconds": 171.16,
+   "numbers": {},
+   "reason": null,
+   "log": "qualify/logs/perf_cargo_bench_head_.log"
+  },
+  {
+   "name": "perf: criterion head/base",
+   "group": "perf",
+   "command": "cargo bench -p qlm-wgraph -p qlm-block (both trees)",
+   "status": "pass",
+   "seconds": 0.0,
+   "numbers": {
+    "benchmarks": 31,
+    "geomean_ratio": 0.999,
+    "max_ratio": 1.11,
+    "slower_than_5pct": {
+     "count_lift/(p1,p1b) after 1 pass, parallel": 1.106,
+     "count_lift/(p1,p1b) after 1 pass, sequential": 1.11,
+     "count_lift/(w,w) sequential": 1.085
+    },
+    "ratios": {
+     "F1 full re-run for the same change": 0.989,
+     "F1 intervene one slot": 1.006,
+     "F1 run (20 words)": 1.004,
+     "F1 slot alternatives (one slot)": 1.004,
+     "F3 full re-run for the same change": 1.009,
+     "F3 intervene one slot": 1.03,
+     "F3 run (20 words)": 1.003,
+     "F3 slot alternatives (one slot)": 0.991,
+     "count_lift/(p1,p1b) after 1 pass, parallel": 1.106,
+     "count_lift/(p1,p1b) after 1 pass, sequential": 1.11,
+     "count_lift/(w,w) parallel": 1.045,
+     "count_lift/(w,w) sequential": 1.085,
+     "graph/add only (no passes)": 1.032,
+     "graph/story_probs parallel/1 pass (w,w,succ), final": 0.968,
+     "graph/story_probs parallel/1 pass, identity": 0.974,
+     "graph/story_probs parallel/2 passes with revision": 0.957,
+     "graph/story_probs parallel/2 passes, frozen": 1.032,
+     "graph/story_probs sequential/1 pass (w,w,succ), final": 1.014,
+     "graph/story_probs sequential/1 pass, identity": 1.012,
+     "graph/story_probs sequential/2 passes with revision": 1.007,
+     "graph/story_probs sequential/2 passes, frozen": 1.003,
+     "linear readout (2,560 x 96 states, 8,526 classes)/nll + gradient": 0.989,
+     "linear readout (2,560 x 96 states, 8,526 classes)/nll only": 1.023,
+     "session step against stored context/1024 stored nodes": 1.038,
+     "session step against stored context/1024 stored nodes: addressing only": 0.984,
+     "session step against stored context/10240 stored nodes": 0.922,
+     "session step against stored context/10240 stored nodes: addressing only": 1.007,
+     "session step against stored context/102400 stored nodes": 0.844,
+     "session step against stored context/102400 stored nodes: addressing only": 0.839,
+     "session step against stored context/128 stored nodes": 1.016,
+     "session step against stored context/128 stored nodes: addressing only": 0.972
+    }
+   },
+   "reason": "FLAG: 3 benchmark(s) more than 5% slower than origin/main",
+   "log": null
+  }
+ ],
+ "paths": {
+  "research": "/Users/christopherhay/chris-source/esoteric/q-lm",
+  "arch": "/Users/christopherhay/chris-source/esoteric/q-lm-arch",
+  "bench": "/Users/christopherhay/chris-source/qlm-bench",
+  "ref_ckpt": "/Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/q-lm-ckpt/ctx100k-ro30000-H1@3+K4@3-coopFR-story-open-g3H2xLR",
+  "nr7_ckpt": "/Users/christopherhay/chris-source/esoteric/q-lm-arch/safekeep/2026-12-08/native-nr7/nr7-em"
+ }
+}
