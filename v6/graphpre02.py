@@ -11,6 +11,7 @@ Features of the frozen first block's standardised output s (192; ARCH-D's s1), a
   pcaprod   products u_i u_j (i <= j) of the top 8 principal-component scores of s        (36)
   ccaprod   products of the top 8 canonical directions between s and e(y) (the target word's embedding; closed form) (36)
   pcalin    the top 36 principal-component scores themselves (control: 36 more linear features; s is already read linearly)
+  pcaboth   pcalin + pcaprod (72): the conjunction's increment over the linear refit in the same subspace
   pcashuf   pcaprod with u_j taken from a random other position (control: same marginals, no conjunction within a state)
 Fit: Wz (36 x V) by L-BFGS on mean NLL + lam/2 |Wz|^2, training sentences 150000-169999 (as ARCH-D), early stopping on
 dev 0-999 every 5 iterations; held-out `sel` read once per arm at the end.
@@ -64,7 +65,7 @@ class Feat:
         S = tr.S1
         if arm in ("pcaprod", "pcashuf"):
             self.D = pca(S, k)
-        elif arm == "pcalin":
+        elif arm in ("pcalin", "pcaboth"):
             self.D = pca(S, k * (k + 1) // 2)
         elif arm == "ccaprod":
             self.D, self.sv = cca(S, G3.EMB[tr.y], k)
@@ -75,6 +76,8 @@ class Feat:
         U = fr.S1 @ self.D
         if self.arm == "pcalin":
             return U
+        if self.arm == "pcaboth":
+            return np.hstack([U, pairs(U[:, :self.k])])
         if self.arm == "pcashuf":  # u_j from a random other position: no conjunction within one state
             V = U[np.random.default_rng(seed).permutation(len(U))]
             return np.stack([U[:, i] * V[:, j] for i in range(self.k) for j in range(i, self.k)], 1)
