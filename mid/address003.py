@@ -10,10 +10,10 @@ same kind of request as `address002.native` (term stage a third of the budget, g
              independent executor (`curriculum001/run.py: exact`);
   budgets    one total per run, set in the protocol.
 
-    QLM_SYNTH=<pinned 0f6f8ab> NATIVE=<stages caedca2> python3 mid/address003.py OUT.json SET arm,.. [first:last]
+    python3 mid/address003.py OUT.json SET arm,.. [first:last]
     SET: B or X.  `reference` as an arm scores the task's defining composition built from the library (the ceiling).
 """
-import itertools, json, os, pickle, random, subprocess, sys, time
+import itertools, json, os, pickle, random, sys, time
 os.environ["A002_NOMAIN"] = "1"
 ARGV = list(sys.argv)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,8 +22,6 @@ import address002 as A2                                               # noqa: E4
 sys.dont_write_bytecode = True
 CORPUS = os.path.expanduser(os.environ.get("A003_CORPUS", "~/chris-source/training-corpus"))
 sys.path.insert(0, CORPUS + "/experiments/curriculum001")
-os.environ["QLM_SYNTH_KEEP"] = os.environ.get("QLM_SYNTH", "")
-os.environ["QLM_SYNTH"] = os.environ["NATIVE"]                        # the corpus harness reads QLM_SYNTH for its engine: the stages binary
 import run as R                                                       # noqa: E402  (corpus harness, read only)
 from midcorpus.build import read_jsonl                                # noqa: E402
 from midcorpus.registry import load                                   # noqa: E402
@@ -31,7 +29,7 @@ from midcorpus.rng import Rng                                         # noqa: E4
 load()                                                                # the registry must be filled before the composites are imported
 from midcorpus.composites import evaluate                             # noqa: E402
 from midcorpus.composites2 import BINARY, UNARY                       # noqa: E402
-M, NATIVE = A2.M, os.environ["NATIVE"]
+M = A2.M
 
 # ---- budgets (protocol): one total per run, everything charged
 E, ST, TERMS, SECS = 12_000_000, 10 ** 10, 3_000_000, 600
@@ -230,10 +228,9 @@ def native(task, caps, select=None, exp=E, steps=ST):
                budget=dict(max_expansions=exp, max_steps=steps, terms_expansions=exp // 3, terms_steps=steps // 3), graph=True)
     if select:
         req["select"] = dict(rule=select, keep=K, probes=8, max_steps=A2.A.PROBE_STEPS)
-    p = subprocess.run(["nice", "-n", "10", NATIVE, "-"], input=json.dumps(req), capture_output=True, text=True, timeout=SECS + 120)
-    if p.returncode:
-        return dict(error=p.stderr.strip()[:300], found=False, expansions=0, steps=0, secs=0)
-    r = json.loads(p.stdout)
+    r, err = M.E.run(req)
+    if err:
+        return dict(error=err[:300], found=False, expansions=0, steps=0, secs=0)
     row = dict(offered=[caps[j]["name"] for j in r["offered"]], found=r["found"], terms=r["terms"]["status"], graph=(r["graph"] or {}).get("status"),
                expansions=r["expansions"], steps=r["steps"], secs=round(r["secs"], 2),
                select=r["selection"] and {k: r["selection"][k] for k in ("expansions", "steps", "cut")})
@@ -314,7 +311,7 @@ def main():
     else:
         tasks, log = set_x()
     lo, hi = (int(x) for x in ARGV[4].split(":")) if len(ARGV) > 4 else (0, len(tasks))
-    res = dict(set=which, native=os.path.basename(NATIVE), budget=dict(expansions=E, steps=ST, terms=TERMS, probe_expansions=A2.PROBE_E, dom_cap=A2.DOM_CAP, depth=A2.DEPTH, k=K, secs=SECS, py_secs=A2.PY_SECS),
+    res = dict(set=which, **M.E.provenance(), budget=dict(expansions=E, steps=ST, terms=TERMS, probe_expansions=A2.PROBE_E, dom_cap=A2.DOM_CAP, depth=A2.DEPTH, k=K, secs=SECS, py_secs=A2.PY_SECS),
                seed=SEED, library=[dict(name=c["name"], id=c["id"]) for c in lib], generation=log, slice=[lo, hi], rows=[])
     done = set()
     if os.path.exists(out):
@@ -328,10 +325,7 @@ def main():
                 continue
             if arm == "widen" and "pair" not in shared:
                 one(task, lib, "pair4", memo, shared)
-            try:
-                r = one(task, lib, arm, memo, shared)
-            except subprocess.TimeoutExpired:
-                r = dict(task=task["name"], apps=task["apps"], shape=task["shape"], arm=arm, error="native wall clock", found=False)
+            r = one(task, lib, arm, memo, shared)
             res["rows"].append(r)
             print({k: v for k, v in r.items() if k not in ("dyn", "ranked", "stages", "need")}, (r.get("dyn") or {}).get("status"), flush=True)
             json.dump(res, open(out + ".tmp", "w"), indent=1)

@@ -2,15 +2,15 @@
 Seen task formulas (compose001_deep.D), fresh libraries and draws. Budget per run, selection included: 30M expansions, 10^10 steps,
 3M terms, 120 s. Arms: relevant (oracle), pair4, direct4, random4, full (no selection); on the loop/condition tasks terms take at most
 a third and the graph search the rest (per query at most what is left). k = 4 as in ADDRESS-001.
-    QLM_SYNTH=<pinned> NATIVE=<stages binary> python3 mid/compose002.py OUT.json seed,..."""
-import json, os, random, subprocess, sys, threading, time
+    python3 mid/compose002.py OUT.json seed,..."""
+import json, os, random, sys, threading, time
 ARGV, sys.argv = sys.argv, [sys.argv[0], "/dev/null", "0", "none", "none"]
 HERE = __file__.rsplit("/", 1)[0]
 sys.path.insert(0, HERE)
 D = dict(__file__=HERE + "/compose001_deep.py", __name__="d")
 exec(compile(open(HERE + "/compose001_deep.py").read().rsplit("\nmain()", 1)[0], "deep", "exec"), D)
 A, M, TASKS = D["A"], D["M"], D["D"]
-NATIVE, E, ST, SECS = os.environ["NATIVE"], 30_000_000, 10 ** 10, 120
+E, ST, SECS = 30_000_000, 10 ** 10, 120
 
 
 def one(task, seed, lib, arm):
@@ -32,10 +32,9 @@ def one(task, seed, lib, arm):
                budget=dict(max_expansions=E, max_steps=ST, terms_expansions=E // 3 if loops else E, terms_steps=ST // 3 if loops else ST), graph=loops)
     if arm in ("pair4", "direct4"):
         req["select"] = dict(rule=arm[:-1], keep=4, probes=8, max_steps=A.PROBE_STEPS)
-    p = subprocess.run(["nice", "-n", "10", NATIVE, "-"], input=json.dumps(req), capture_output=True, text=True, timeout=SECS + 120)
-    if p.returncode:
-        return dict(task=task, seed=seed, arm=arm, error=p.stderr.strip())
-    r = json.loads(p.stdout)
+    r, err = M.E.run(req)
+    if err:
+        return dict(task=task, seed=seed, arm=arm, error=err)
     offered = [caps[j]["name"] for j in r["offered"]]
     row = dict(task=task, depth=TASKS[task][0], seed=seed, arm=arm, library=len(caps), offered=offered if len(offered) < 8 else len(offered), recall=sum(n in offered for n in need) / len(need),
                found=r["found"], terms=r["terms"]["status"], graph=(r["graph"] or {}).get("status"), by="terms" if r["terms"]["status"] == "found" else "graph" if r["found"] else None,
@@ -51,7 +50,7 @@ def one(task, seed, lib, arm):
 
 def main():
     out, seeds = ARGV[1], [int(x) for x in ARGV[2].split(",")]
-    res = dict(native=NATIVE, libraries=[], rows=[])
+    res = dict(**M.E.provenance(), libraries=[], rows=[])
     for seed in seeds:
         names = list(A.DISTRACT)
         random.Random(f"a001:lib:{seed}").shuffle(names)

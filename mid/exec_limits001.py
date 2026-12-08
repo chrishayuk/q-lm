@@ -4,7 +4,7 @@ the authored grounding sets is computed under each execution policy (exec_modes.
 Candidates are GROUND-001 round 1's (ground003.prepare): every op(x, y) over ordered pairs of a story's quantities, and every
 op2(op1(x, y), z) / op2(z, op1(x, y)); its domain rule is kept (rem by 0 and mul with x*y > 20000 are not evaluated) and counted.
 Sets: dev-authored, A, B, E. Never F or G4.
-    QLM_SYNTH=<engine binary> python3 mid/exec_limits001.py OUT.json [curves|sets]
+    python3 mid/exec_limits001.py OUT.json [curves|sets]
 """
 import itertools, json, sys, threading, time
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -118,7 +118,7 @@ def sets(lib):
 def main():
     out, what = sys.argv[1], sys.argv[2:] or ["curves", "sets"]
     lib = {c["name"]: c for c in A.build(100, ["mul", "max2", "absdiff", "rem", "tri", "hop"], dict(libraries=[]), threading.Lock())}
-    res = dict(engine=M.BIN, capabilities={n: dict(id=c["id"], nodes=c["op"]["nodes"], frame=c["op"]["frame"], steps=c["op"]["interface"]["steps"]) for n, c in lib.items()}, proofs={k: v[2] for k, v in X.PROOFS.items()})
+    res = dict(**M.E.provenance(), capabilities={n: dict(id=c["id"], nodes=c["op"]["nodes"], frame=c["op"]["frame"], steps=c["op"]["interface"]["steps"]) for n, c in lib.items()}, proofs={k: v[2] for k, v in X.PROOFS.items()})
     if "curves" in what:
         res["curves"] = curves(lib)
     if "sets" in what:

@@ -1,7 +1,8 @@
 """Rust term search against the recorded Python runs (COMPOSE-001 development): same libraries (pinned engine), same
 examples, same limits. Compares outcome, expansions, steps, program behaviour on held-out inputs and the operations used.
-    QLM_SYNTH=<pinned> NATIVE=<new binary> python3 mid/native_parity.py OUT.json"""
-import json, os, random, subprocess, sys, threading, time
+The engine runs in-process (mid/engine.py); peak memory is not measured there (`rss` None).
+    python3 mid/native_parity.py OUT.json"""
+import json, os, random, sys, threading, time
 sys.argv, ARGV = [sys.argv[0], "/dev/null", "0", "none", "none"], sys.argv
 HERE = __file__.rsplit("/", 1)[0]
 sys.path.insert(0, HERE)
@@ -9,7 +10,7 @@ src = open(HERE + "/compose001_deep.py").read().rsplit("\nmain()", 1)[0]
 D = dict(__file__=HERE + "/compose001_deep.py", __name__="d")
 exec(compile(src, "deep", "exec"), D)
 A, M = D["A"], D["M"]
-NATIVE, T = os.environ["NATIVE"], HERE + "/../docs/mid/tables/compose001/"
+T = HERE + "/../docs/mid/tables/compose001/"
 
 
 def native(task, seed, caps, arm, cap, choices, steps, keep, secs, slots=1 << 16):
@@ -22,10 +23,8 @@ def native(task, seed, caps, arm, cap, choices, steps, keep, secs, slots=1 << 16
                plan=dict(M.PLAN, max_expansions_per_query=choices, max_steps_per_query=steps, call_slots=slots, max_rounds=100), time_limit_secs=secs,
                capabilities=store, library=[dict(capability=c["id"]) for c in caps],
                terms=dict(max_applications=cap, keep="every" if arm == "tree" else "distinct", max_terms=keep, max_bytes=1 << 34))
-    p = subprocess.run(["/usr/bin/time", "-l", "nice", "-n", "10", NATIVE, "-"], input=json.dumps(req), capture_output=True, text=True, timeout=secs + 60)
-    assert p.returncode == 0, p.stderr
-    r = json.loads(p.stdout)
-    r["rss"] = next(int(x.split()[0]) for x in p.stderr.splitlines() if "maximum resident" in x)
+    r = M.E.acquire(req)
+    r["rss"] = None
     if r["found"]:
         g = M.judge(task, r["program"], f"held:{seed}")
         ids = {c["id"]: c["name"] for c in caps}
@@ -48,7 +47,7 @@ CASES = [("dev-relevant.json", 4, None, 3_000_000, 900), ("dev-library64.json", 
 
 def main():
     out, only = ARGV[1], ARGV[2:]
-    res, libs = dict(native=NATIVE, rows=[]), {}
+    res, libs = dict(**M.E.provenance(), rows=[]), {}
     for file, cap, _, keep, secs in CASES:
         if only and file not in only:
             continue

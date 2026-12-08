@@ -3,7 +3,7 @@
     python3 mid/address005_curve.py OUT.json SET arm EXPANSIONS first:last [name,name,..]
 
 The driver starts one child per task (this file in `cell` mode) and reads its resource usage from wait4: CPU seconds (user + system) of the
-child and of the engine processes it waited for, and the largest resident set of any one of them. The cell imports address005 (and with it the
+child, which runs the engine in-process (mid/engine.py), and its largest resident set. The cell imports address005 (and with it the
 frozen address002 and address003, unedited) and sets the allowance before running the arm exactly as address005.main does:
   expansions E; logical steps 10^10 x E / 12M; stored terms 3M x E / 12M; the stage shares the same fractions of E (join E/3, under E/3,
   wide E/2, frozen-late E/2, no new frozen round after 2E/3); the wall-clock guards (600 s native, 900 s prototype) scaled by E / 12M.
@@ -27,17 +27,17 @@ def cell():
     H.E_JOIN, H.E_UNDER, H.E_WIDE, H.E_FROZEN_LATE = e // 3, e // 3, e // 2, e // 2
     A3.SECS, A2.PY_SECS = int(600 * k), int(900 * k)
     A3.native.__defaults__ = (None, H.E, H.ST)
-    kept, run = [0, 0], A3.subprocess.run
+    kept, run = [0, 0], A3.M.E.run
 
-    def spy(*a, **kw):                                     # the engine's own count of terms kept (address003.native keeps only the status)
-        p = run(*a, **kw)
+    def spy(req):                                          # the engine's own count of terms kept (address003.native keeps only the status)
+        r, err = run(req)
         try:
-            q = json.loads(p.stdout)["terms"]["queries"]
+            q = r["terms"]["queries"]
             kept[0], kept[1] = max([kept[0]] + [x["kept"] for x in q]), max([kept[1]] + [x["bytes"] for x in q])
         except Exception:
             pass
-        return p
-    A3.subprocess.run = spy
+        return r, err
+    A3.M.E.run = spy
     H.ARGV = list(sys.argv)
     H.main()
     json.dump(dict(native_terms_kept=kept[0], native_term_bytes=kept[1]), open(out + ".kept", "w"))

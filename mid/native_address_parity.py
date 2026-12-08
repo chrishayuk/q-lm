@@ -1,13 +1,14 @@
 """Rust capability selection against ADDRESS-001's recorded selections (rules `direct` and `pair`): same libraries, order of
 ties, probe examples and step limit. Compares what is offered (in order), the scores and the steps.
-    QLM_SYNTH=<pinned> NATIVE=<new binary> python3 mid/native_address_parity.py OUT.json"""
-import json, os, random, subprocess, sys, threading
+The engine runs in-process (mid/engine.py).
+    python3 mid/native_address_parity.py OUT.json"""
+import json, random, sys, threading
 HERE = __file__.rsplit("/", 1)[0]
 sys.path.insert(0, HERE)
 import address001 as A
-M, NATIVE = A.M, os.environ["NATIVE"]
+M = A.M
 rows = [r for r in json.load(open(HERE + "/../docs/mid/tables/address001/evaluation.json"))["rows"] if r["arm"] in ("direct", "pair")]
-out = dict(native=NATIVE, rows=[])
+out = dict(**M.E.provenance(), rows=[])
 src = open(HERE + "/address001.py").read()
 for seed in sorted({r["seed"] for r in rows}):
     names = list(A.DISTRACT)
@@ -27,9 +28,7 @@ for seed in sorted({r["seed"] for r in rows}):
                    capabilities=store, library=[dict(capability=c["id"]) for c in caps], graph=False,
                    budget=dict(max_expansions=30_000_000, max_steps=A.PLAN_STEPS, terms_expansions=1, terms_steps=1),
                    select=dict(rule=r["arm"], keep=A.K, probes=A.PROBES, max_steps=A.PROBE_STEPS))
-        p = subprocess.run(["nice", "-n", "10", NATIVE, "-"], input=json.dumps(req), capture_output=True, text=True)
-        assert p.returncode == 0, p.stderr
-        q = json.loads(p.stdout)
+        q = M.E.acquire(req)
         s = q["selection"]
         offered = [caps[j]["name"] for j in q["offered"]]
         scores = {caps[j]["name"]: x / s["probes"] for j, x in enumerate(s["scores"]) if x}

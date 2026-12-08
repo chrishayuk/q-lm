@@ -23,9 +23,9 @@ Arms: relevant, pair4, direct4, random4, full (as compose002.py, native); widen 
 pair3 (three-call chains among the 12 best by pair score, then the best 4); dyn (derivation, else its 4 most surprising
 capabilities to the unchanged native term search with what is left of the budget).
 
-    QLM_SYNTH=<pinned> NATIVE=<stages binary> python3 mid/address002.py OUT.json seed,.. arm,.. [task,..]
+    python3 mid/address002.py OUT.json seed,.. arm,.. [task,..]
 """
-import itertools, json, math, os, pickle, random, subprocess, sys, threading, time
+import itertools, json, math, os, pickle, random, sys, threading, time
 import numpy as np
 ARGV, sys.argv = sys.argv, [sys.argv[0], "/dev/null", "0", "none", "none"]
 HERE = __file__.rsplit("/", 1)[0]
@@ -33,7 +33,6 @@ sys.path.insert(0, HERE)
 D = dict(__file__=HERE + "/compose001_deep.py", __name__="d")
 exec(compile(open(HERE + "/compose001_deep.py").read().rsplit("\nmain()", 1)[0], "deep", "exec"), D)
 A, M, TASKS, G = D["A"], D["M"], D["D"], D["G"]
-NATIVE = os.environ.get("NATIVE", "")
 E, ST, TERMS, SECS = 30_000_000, 10 ** 10, 3_000_000, 900
 DOM_CAP, DEPTH, PROBE_E, K = 256, 3, 20_000_000, 4
 CACHE = os.environ.get("A002_CACHE", "/private/tmp/claude-501/s/052278350454/scratchpad/addr002")
@@ -376,10 +375,9 @@ def native(task, seed, caps, select=None, exp=E, steps=ST, loops=False):
                budget=dict(max_expansions=exp, max_steps=steps, terms_expansions=exp // 3 if loops else exp, terms_steps=steps // 3 if loops else steps), graph=loops)
     if select:
         req["select"] = dict(rule=select, keep=K, probes=8, max_steps=A.PROBE_STEPS)
-    p = subprocess.run(["nice", "-n", "10", NATIVE, "-"], input=json.dumps(req), capture_output=True, text=True, timeout=SECS + 120)
-    if p.returncode:
-        return dict(error=p.stderr.strip(), found=False, expansions=0, steps=0, secs=0)
-    r = json.loads(p.stdout)
+    r, err = M.E.run(req)
+    if err:
+        return dict(error=err, found=False, expansions=0, steps=0, secs=0)
     row = dict(offered=[caps[j]["name"] for j in r["offered"]], found=r["found"], terms=r["terms"]["status"], graph=(r["graph"] or {}).get("status"),
                expansions=r["expansions"], steps=r["steps"], secs=round(r["secs"], 2),
                select=r["selection"] and {k: r["selection"][k] for k in ("expansions", "steps", "cut")})
@@ -518,7 +516,7 @@ def library(seed):
 def main():
     out, seeds, arms = ARGV[1], [int(x) for x in ARGV[2].split(",")], ARGV[3].split(",")
     tasks = ARGV[4].split(",") if len(ARGV) > 4 else list(TASKS)
-    res = dict(native=NATIVE, budget=dict(expansions=E, steps=ST, terms=TERMS, probe_expansions=PROBE_E, dom_cap=DOM_CAP, depth=DEPTH, k=K), libraries=[], rows=[])
+    res = dict(**M.E.provenance(), budget=dict(expansions=E, steps=ST, terms=TERMS, probe_expansions=PROBE_E, dom_cap=DOM_CAP, depth=DEPTH, k=K), libraries=[], rows=[])
     for seed in seeds:
         lib = library(seed)
         res["libraries"].append(dict(seed=seed, kept=len(lib), missing=sorted(set(A.RELEVANT) - {c["name"] for c in lib})))
@@ -529,10 +527,7 @@ def main():
             for arm in arms:
                 if arm in ("widen", "pair3") and "pair" not in shared:
                     one(task, seed, lib, "pair4", memo, shared)
-                try:
-                    r = one(task, seed, lib, arm, memo, shared)
-                except subprocess.TimeoutExpired:
-                    r = dict(task=task, depth=TASKS[task][0], seed=seed, arm=arm, error="native wall clock", found=False)
+                r = one(task, seed, lib, arm, memo, shared)
                 res["rows"].append(r)
                 print({k: v for k, v in r.items() if k not in ("dyn",)}, (r.get("dyn") or {}).get("status"), (r.get("dyn") or {}).get("cost"), flush=True)
                 json.dump(res, open(out, "w"), indent=1)
