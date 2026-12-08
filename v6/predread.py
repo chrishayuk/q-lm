@@ -10,6 +10,15 @@ Per frame row (row t of a sentence predicts token t, END included), the features
   scalars        |g - p| (what remains), cos(g, p), k = words expressed so far; and an indicator that g exists
   arms "pred", "cur", "doc" use [g, p, scalars]; "partial" uses [p, k] only (no sentence-level target at all);
   "docpred" uses both the document and the predicted target (the prediction's increment over the document state).
+  "shuf"     the predicted target of a random sentence of ANOTHER story (same distribution, wrong context): the control
+             for "any extra state-shaped input"
+  "-x" suffix (pred-x, cur-x, doc-x, shuf-x): adds explicit conjunctions of the CURRENT TOKEN STATE x_t (the frozen first
+             block's standardised output at the row) with the target: (x_t D) * (g D) and (x_t D) * ((g - p) D), 32
+             element-wise products of named quantities (permitted). Without them the target can only shift logits
+             additively, the same for every current word; with them its effect can depend on where the sentence is.
+             cur-x / doc-x / shuf-x are the capacity-matched controls (same feature count).
+2026-12-08 evening: the first fits stopped at L-BFGS's default projected-gradient tolerance after 5-10 iterations
+(probably underfitted); fits now use pgtol 1e-10 and ftol 1e-12, with the same early stopping on dev.
 g and p enter through the top-16 principal directions of the state (so each arm has 35 features, 19 for "partial");
 the residual g - p is a linear combination of them, and its NORM (a nonlinear summary) is an explicit scalar.
 Fit: new readout rows Wz with the base readout W fixed as an offset (logits += z Wz), penalised mean NLL, L-BFGS with
@@ -24,6 +33,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("arms", nargs="+")
 ap.add_argument("--minutes", type=float, default=15.0); ap.add_argument("--lam", type=float, default=1e-2)
 ap.add_argument("--k", type=int, default=16)
+ap.add_argument("--iters", type=int, default=0, help="fixed L-BFGS iteration count for every arm (no deadline, no early stopping)")
+ap.add_argument("--train", default="150000:170000", help="training sentence slice")
 A = ap.parse_args()
 _argv = sys.argv; sys.argv = ["archd"]
 import graphpre05 as G5  # noqa: E402  (imports archd, gen003: changes directory to the repository root)
@@ -45,10 +56,10 @@ def train_lists(a_, b_):
 
 def frames():
     class _A:
-        slice, base = "150000:170000", G5.BASE
+        slice, base = A.train, G5.BASE
     AD.A = _A
     st1 = AD.load_base(G5.BASE); win = int(st1["win"]); _, _, norm2, _, _ = AD.load(G5.STATE)
-    tr, sid = train_lists(150000, 170000)
+    tr, sid = train_lists(*[int(v) for v in A.train.split(":")])
     ftr = AD.Frame(G3.frame(G3.pairs_safe(tr), tr, G3.pF), tr, sid, st1, win, norm2=norm2)
     out = {"train": (ftr, tr, sid)}
     for split in ("fit", "sel"):
@@ -64,7 +75,7 @@ def raw_features(fr, seqs, sid, W):
     lens = [len(s) for s in seqs]; off = np.r_[0, np.cumsum(lens)]; S = fr.S1; n = len(S)
     assert off[-1] == n, (off[-1], n)
     m = np.stack([S[off[i] + 1:off[i + 1]].mean(0) if lens[i] > 1 else np.zeros(S.shape[1]) for i in range(len(seqs))])
-    G = {k: np.zeros((n, S.shape[1])) for k in ("pred", "cur", "doc")}; has = {k: np.zeros(n) for k in G}
+    G = {k: np.zeros((n, S.shape[1])) for k in ("pred", "cur", "doc", "shuf")}; has = {k: np.zeros(n) for k in G}
     P = np.zeros((n, S.shape[1])); K = np.zeros(n); start = 0
     for i in range(len(seqs)):
         a, b = off[i], off[i + 1]
@@ -80,7 +91,16 @@ def raw_features(fr, seqs, sid, W):
             G["doc"][a:b] = m[start:i].mean(0); has["doc"][a:b] = 1
         if i - start >= 2:
             G["pred"][a:b] = G5.feats(m[i - 2], m[i - 1]) @ W; has["pred"][a:b] = 1
-    return G, has, P, K
+    # shuf: each predicted sentence gets the prediction of a random sentence of another story
+    rows = [(off[i], off[i + 1], sid[i]) for i in range(len(seqs)) if has["pred"][off[i]]]
+    rng = np.random.default_rng(11)
+    for a, b, s_ in rows:
+        for _ in range(20):
+            a2, _, s2 = rows[int(rng.integers(len(rows)))]
+            if s2 != s_:
+                break
+        G["shuf"][a:b] = G["pred"][a2]; has["shuf"][a:b] = 1
+    return G, has, P, K, S
 
 
 class Feat:
@@ -88,7 +108,10 @@ class Feat:
         self.arm, self.Dk = arm, Dk
 
     def raw(self, R):
-        G, has, P, K = R
+        G, has, P, K, S = R
+        if self.arm.endswith("-x"):
+            base = Feat(self.arm[:-2], self.Dk).raw(R); g = G[self.arm[:-2]]; xp = S @ self.Dk
+            return np.column_stack([base, xp * (g @ self.Dk), xp * ((g - P) @ self.Dk)])
         Pp = P @ self.Dk
         if self.arm == "partial":
             return np.column_stack([Pp, K])
@@ -116,54 +139,79 @@ def nll_rows(fr, Z, Wb, Wz, rows=None):
     y = fr.y
     if rows is not None:
         X, y = np.ascontiguousarray(X[rows]), y[rows]
-    return float(qlm.linear_nll(X, y, Wa)) / np.log(2)
+    return float(qlm.learn.linear_nll(X, y, Wa)) / np.log(2)
+
+
+def row_bits(fr, Z, Wb, Wz, chunk=2000):
+    """Per-row bits (for story-paired statistics), computed in chunks."""
+    Wa = np.vstack([Wb[:-1], Wz, Wb[-1:]]); out = np.empty(len(fr.y))
+    for a in range(0, len(fr.y), chunk):
+        X = np.hstack([fr.X2[a:a + chunk], Z[a:a + chunk], np.ones((len(fr.y[a:a + chunk]), 1))]); L = X @ Wa
+        mx = L.max(1, keepdims=True); lse = mx[:, 0] + np.log(np.exp(L - mx).sum(1))
+        out[a:a + chunk] = (lse - L[np.arange(len(L)), fr.y[a:a + chunk]]) / np.log(2)
+    return out
 
 
 def run(arm, data, R, Dk, Wb):
-    t0 = time.time(); deadline = t0 + 60 * A.minutes
+    t0 = time.time(); deadline = t0 + 60 * A.minutes if not A.iters else float("inf")
     (ftr, _, _), (fdv, _, _), (fsl, _, _) = data["train"], data["fit"], data["sel"]
     f = Feat(arm, Dk).fit_stats(R["train"]); Ztr, Zdv, Zsl = f(R["train"]), f(R["fit"]), f(R["sel"])
     m, V = Ztr.shape[1], Wb.shape[1]; D0 = ftr.X2.shape[1]
     Xa = np.ascontiguousarray(np.hstack([ftr.X2, Ztr]))
 
+    last = {}
+
     def fg(x):
         Wa = np.ascontiguousarray(np.vstack([Wb[:-1], x.reshape(m, V), Wb[-1:]]))
-        fv, g = qlm.linear_nll_grad(Xa, ftr.y, Wa)
-        return fv + 0.5 * A.lam * float(x @ x), np.asarray(g)[D0:D0 + m].ravel() + A.lam * x
+        fv, g = qlm.learn.linear_nll_grad(Xa, ftr.y, Wa)
+        out = (fv + 0.5 * A.lam * float(x @ x), np.asarray(g)[D0:D0 + m].ravel() + A.lam * x)
+        last.update(f=out[0], gmax=float(np.abs(out[1]).max()))
+        return out
+    objs = []
     x0 = np.zeros(m * V); best, it, traj = [nll_rows(fdv, Zdv, Wb, x0.reshape(m, V)), x0.copy(), 0], [0], []
 
     class Stop(Exception):
         pass
 
     def cb(x):
-        it[0] += 1
+        it[0] += 1; objs.append((it[0], last.get("f"), last.get("gmax")))
         if time.time() > deadline:
             raise Stop("deadline")
         if it[0] % 5 == 0:
             b = nll_rows(fdv, Zdv, Wb, x.reshape(m, V)); traj.append((it[0], b))
             if b < best[0] - 1e-5:
                 best[:] = [b, x.copy(), it[0]]
-            elif it[0] - best[2] >= 20:
+            elif it[0] - best[2] >= 20 and not A.iters:
                 raise Stop("early stopping")
     stop = "cap"
     try:
-        r = minimize(fg, x0, jac=True, method="L-BFGS-B", callback=cb, options={"maxiter": 300, "maxcor": 20})
+        r = minimize(fg, x0, jac=True, method="L-BFGS-B", callback=cb,
+                     options={"maxiter": A.iters or 300, "maxcor": 20, "gtol": 1e-10, "ftol": 1e-12})
         stop = str(r.message)
         b = nll_rows(fdv, Zdv, Wb, r.x.reshape(m, V))
-        if b < best[0] - 1e-5:
+        if A.iters:  # fixed budget: report the final iterate, not a dev-selected one
+            best[:] = [b, r.x.copy(), it[0]]
+        elif b < best[0] - 1e-5:
             best[:] = [b, r.x.copy(), it[0]]
     except Stop as s_:
         stop = str(s_)
     Wz = best[1].reshape(m, V); Z0 = np.zeros_like(Wz)
-    END = G3.V; rec = {"arm": arm, "features": m, "lam": A.lam, "stop": stop, "best_iter": best[2], "trajectory": traj,
-                       "seconds": time.time() - t0, "base": G5.BASE}
+    fs = [o[1] for o in objs]
+    conv = {"iterations": it[0], "final_objective": fs[-1] if fs else None, "final_grad_max": objs[-1][2] if objs else None,
+            "rel_decrease_last5": (fs[-6] - fs[-1]) / abs(fs[-1]) if len(fs) > 5 else None,
+            "rel_decrease_total": (fs[0] - fs[-1]) / abs(fs[-1]) if len(fs) > 1 else None, "objective_by_iter": objs}
+    END = G3.V; rec = {"arm": arm, "features": m, "parameters": m * V, "lam": A.lam, "stop": stop, "best_iter": best[2],
+                       "trajectory": traj, "convergence": conv, "train": A.train, "fixed_iters": A.iters,
+                       "seconds": time.time() - t0, "base": G5.BASE, "state": G5.STATE}
     for name, fr, Z in (("dev", fdv, Zdv), ("sel", fsl, Zsl)):
         e = np.flatnonzero(fr.y == END); ne = np.flatnonzero(fr.y != END)
         for part, rows in (("all", None), ("END", e), ("word", ne)):
             b0, b1 = nll_rows(fr, Z, Wb, Z0, rows), nll_rows(fr, Z, Wb, Wz, rows)
             rec[f"{name}_{part}"] = [b0, b1, b1 - b0]
     json.dump(rec, open(f"{OUT}/predread-{arm}.json", "w"), indent=1)
-    np.savez(f"{OUT}/predread-{arm}.npz", Wz=Wz, Dk=Dk, mu=f.mu, sd=f.sd)
+    np.savez(f"{OUT}/predread-{arm}.npz", Wz=Wz, Dk=Dk, mu=f.mu, sd=f.sd,
+             sel_bits0=(rb0 := row_bits(fsl, Zsl, Wb, Z0)), sel_bits1=(rb1 := row_bits(fsl, Zsl, Wb, Wz)))
+    assert abs(rb0.mean() - rec["sel_all"][0]) < 1e-9 and abs(rb1.mean() - rec["sel_all"][1]) < 1e-9, "row bits = engine nll"
     print(f"{arm:8s} " + " | ".join(f"{k} {rec[k][2]:+.4f}" for k in ("dev_all", "dev_END", "dev_word", "sel_all", "sel_END", "sel_word")) +
           f" | {stop} @{best[2]} ({time.time() - t0:.0f}s)", flush=True)
 
