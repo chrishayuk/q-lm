@@ -1,0 +1,58 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-BND-005): the distance-aware story read (v6/hist.py), fitted WITH the INT block",
+ "name": "archk-kcvc",
+ "dev_bits": 3.710890292351179,
+ "by_class": {
+  "function": 2.120800087953999,
+  "copy": 5.757242992424358,
+  "cross1": 5.640149192975983,
+  "cross2": 5.91183964505371,
+  "new": 5.8559240232856755
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.04929924642580463,
+  "new": 0.3260793013592507
+ },
+ "beta": [
+  0.5118550052946594,
+  -0.26012300455987314,
+  -0.2517320007347837
+ ],
+ "M_norm": [
+  12.15099180297437,
+  12.244205979443976,
+  11.5180622671976
+ ],
+ "T_norm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "win": 3,
+ "stage": "fit",
+ "groups": [
+  "KC",
+  "VC"
+ ],
+ "from": "runs/explore/bnd005-dv3-ro100k.npz",
+ "start_dev_bits": 3.7253231222958196,
+ "best_iter": 10,
+ "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+ "trajectory": [
+  "0: 3.7253",
+  "5: 3.7110",
+  "10: 3.7109",
+  "15: 3.7110",
+  "20: 3.7110"
+ ],
+ "gradcheck": 3.3921547841205866e-07,
+ "lambda": 1.0,
+ "params": 13824,
+ "seconds": 782.5034520626068,
+ "train_sentences": 20000,
+ "train_slice": "150000:170000",
+ "int": true
+}

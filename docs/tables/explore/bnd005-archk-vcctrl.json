@@ -1,0 +1,55 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-BND-005): the distance-aware story read (v6/hist.py), fitted WITH the INT block",
+ "name": "archk-vcctrl",
+ "dev_bits": 3.7194181446985493,
+ "by_class": {
+  "function": 2.123068243618292,
+  "copy": 5.79040133754318,
+  "cross1": 5.697654808836114,
+  "cross2": 5.958154446184156,
+  "new": 5.862389918173863
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.04929924642580463,
+  "new": 0.3260793013592507
+ },
+ "beta": [
+  0.5118550052946594,
+  -0.26012300455987314,
+  -0.2517320007347837
+ ],
+ "M_norm": [
+  12.15099180297437,
+  12.244205979443976,
+  11.5180622671976
+ ],
+ "T_norm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "win": 3,
+ "stage": "fit",
+ "groups": [
+  "VC"
+ ],
+ "from": "runs/explore/bnd005-dv3-ro100k.npz",
+ "start_dev_bits": 3.7253231222958196,
+ "best_iter": 5,
+ "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+ "trajectory": [
+  "0: 3.7253",
+  "5: 3.7194",
+  "10: 3.7197"
+ ],
+ "gradcheck": 3.640476705464944e-07,
+ "lambda": 1.0,
+ "params": 12288,
+ "seconds": 573.7877571582794,
+ "train_sentences": 20000,
+ "train_slice": "150000:170000",
+ "int": true
+}

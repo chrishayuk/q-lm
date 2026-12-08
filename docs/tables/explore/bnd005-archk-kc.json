@@ -1,0 +1,54 @@
+{
+ "note": "EXPLORATORY (2026-12-06, QLM-BND-005): the distance-aware story read (v6/hist.py), fitted WITH the INT block",
+ "name": "archk-kc",
+ "dev_bits": 3.7233097721678075,
+ "by_class": {
+  "function": 2.1262609001171007,
+  "copy": 5.79158718571088,
+  "cross1": 5.695050689857707,
+  "cross2": 5.952818530291996,
+  "new": 5.8698635495731555
+ },
+ "class_share": {
+  "function": 0.5722233960138038,
+  "copy": 0.007183604479188675,
+  "cross1": 0.04521445172195225,
+  "cross2": 0.04929924642580463,
+  "new": 0.3260793013592507
+ },
+ "beta": [
+  0.5118550052946594,
+  -0.26012300455987314,
+  -0.2517320007347837
+ ],
+ "M_norm": [
+  12.15099180297437,
+  12.244205979443976,
+  11.5180622671976
+ ],
+ "T_norm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "win": 3,
+ "stage": "fit",
+ "groups": [
+  "KC"
+ ],
+ "from": "runs/explore/bnd005-dv3-ro100k.npz",
+ "start_dev_bits": 3.7253231222958196,
+ "best_iter": 5,
+ "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+ "trajectory": [
+  "0: 3.7253",
+  "5: 3.7233"
+ ],
+ "gradcheck": 3.206640933014668e-07,
+ "lambda": 1.0,
+ "params": 1536,
+ "seconds": 451.9070327281952,
+ "train_sentences": 20000,
+ "train_slice": "150000:170000",
+ "int": true
+}
