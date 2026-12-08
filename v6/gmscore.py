@@ -23,7 +23,11 @@ def ids(s):
 
 class Scorer:
     def __init__(self, state):
-        self.gm = HH.GenModel(G3, "H2xL+R", state, VP, len(core.vocab))
+        if "archd-" in state:  # ARCH-D: the second block on the frozen first (v6/archd.py)
+            import archd
+            self.gm = archd.GenModel2(state)
+        else:
+            self.gm = HH.GenModel(G3, "H2xL+R", state, VP, len(core.vocab))
 
     def set_ctx(self, ctx):
         """ctx: a list of sentences (protocol v3), or one string split at sentence ends (ARCH-S's single lines)."""

@@ -307,6 +307,61 @@ def evaluate(names):
             f.write(json.dumps({"name": name, "arm": arm, **out}) + "\n")
 
 
+class GenModel2(H.GenModel):
+    """Generation / diagnostics with the second block: the frozen first block (hist.GenModel's computation), then the
+    second read over the window's first-block OUTPUT states (stored at push: the rows that have read each word), then
+    the second INT stage, then the readout. D3ctrl is evaluated with the real states (its control is training-time)."""
+
+    def __init__(self, path):
+        arm, base, (self.mu2, self.sd2), th, fz = load(path)
+        super().__init__(G3, "H2xL+R", base, "runs/explore/bnd001-PREV@H2xLR.npy", NV)
+        self.arm, self.th2, self.h2 = arm, {**fz, **th}, []
+
+    def reset(self):
+        super().reset(); self.h2 = []
+
+    def _block1(self, seq):
+        F, X = self._state(seq)
+        h = self.hist[::-1]
+        toks = np.concatenate([x[0] for x in h]) if h else np.zeros(0, dtype=np.int64)
+        dist = np.concatenate([np.full(len(x[0]), d) for d, x in enumerate(h)]) if h else np.zeros(0, dtype=np.int64)
+        sums = [x[1] for x in h] if self.use_t else []
+        out = X.copy()
+        for t in range(len(seq)):
+            out[t, D:2 * D] += H.read_one(self.st, F["X0"][t, D:], toks, dist, sums, self.VP, G3.EMB)
+        s_ = (out - self.mu) / self.sd
+        out[:, :self.DO] += ((s_ @ self.th["P"]) * (s_ @ self.th["R"])) @ self.th["O"]
+        return F, out
+
+    def push(self, ids):
+        if not len(ids):
+            return
+        ids = np.asarray(list(ids), dtype=np.int64)
+        _, X2 = self._block1(list(ids) + [G3.V])
+        keep = np.flatnonzero(ids < self.nvocab)
+        self.h2 = (self.h2 + [(ids[keep], (X2[keep + 1] - self.mu2) / self.sd2)])[-self.win:]
+        super().push(ids)
+
+    def logits(self, prefix, all_positions=False):
+        seq = list(prefix) + ([] if all_positions else [G3.V])
+        F, X2 = self._block1(seq)
+        th, h = self.th2, self.h2[::-1]
+        if any(k in th for k in READ) and h:
+            toks = np.concatenate([x[0] for x in h]); Ssrc = np.concatenate([x[1] for x in h])
+            dist = np.concatenate([np.full(len(x[0]), d) for d, x in enumerate(h)])
+            S1 = (X2 - self.mu2) / self.sd2
+            qA = F["X0"][:, D:] @ th["Q2"] if "Q2" in th else S1 @ th["Qc"]
+            sc = qA @ (G3.EMB[toks] @ th["K2"]).T + th["beta2"][dist]
+            if "Kc" in th:
+                sc = sc + qA @ (Ssrc @ th["Kc"]).T
+            b = np.exp(sc - sc.max(1, keepdims=True)); b /= b.sum(1, keepdims=True)
+            X2[:, D:2 * D] += (b @ self.VP[toks]) @ th["M2"] if "M2" in th else (b @ Ssrc) @ th["V2"]
+        if "INT2" in th:
+            X2[:, :DO] += K2.forward("INT", th["INT2"], (X2 - self.mu2) / self.sd2, None)
+        Z = X2 @ self.st["W"][:-1] + self.st["W"][-1]
+        return Z if all_positions else Z[len(prefix)]
+
+
 if __name__ == "__main__":
     os.makedirs("runs/archd", exist_ok=True)
     if A.stage == "fit":

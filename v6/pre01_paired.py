@@ -1,11 +1,11 @@
 """PRE-01E/F paired analysis: per item, TRUE>X indicator under each context condition minus the original order.
     python3 v6/pre01_paired.py FILE.jsonl ..."""
-import json, sys
+import json, os, sys
 import numpy as np
 rows = [json.loads(l) for f in sys.argv[1:] for l in open(f)]
 by = {}
 for r in rows:
-    by.setdefault(r["arm"], {}).setdefault(r["ctx"], {})[(r["story"], r["t"])] = np.array(r["pmi"])
+    by.setdefault(r["arm"], {}).setdefault(r["ctx"], {})[(r["story"], r["t"])] = np.array(r[os.environ.get("KEY", "pmi")])
 for arm, d in by.items():
     if "orig" not in d:
         continue
