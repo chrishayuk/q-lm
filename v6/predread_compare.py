@@ -14,7 +14,7 @@ import json, os, sys
 import numpy as np
 OUT = sys.argv[1] if len(sys.argv) > 1 else "runs/graphpre-pr3"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-ARMS = ["pred-x", "cur-x", "doc-x", "shuf-x", "pred", "cur", "doc", "shuf"]
+ARMS = [a for a in os.environ.get("ARMS", "pred-x cur-x doc-x shuf-x pred cur doc shuf").split()]
 
 rec, bits = {}, {}
 for a in ARMS:
@@ -26,12 +26,18 @@ n = len(next(iter(bits.values()))[0])
 base = next(iter(bits.values()))[0]
 assert all(np.allclose(b[0], base) for b in bits.values()), "arms disagree on the base bits"
 
-# story of each select row, and END rows (the base model's own targets are not stored: END rows come from the frame)
-sys.argv = ["predread", "pred"]; sys.path.insert(0, os.path.join(ROOT, "v6"))
-import gen003 as G3  # noqa: E402
-sel = G3.SRC["sel"]; assert sum(len(s) for s in sel) == n, (sum(len(s) for s in sel), n)
-sid = np.array([int(x) for x in open("data/ts/dev.txt.story")][1000:1000 + len(sel)])
-story = np.repeat(sid, [len(s) for s in sel]); y = np.concatenate([np.asarray(s) for s in sel]); is_end = y == G3.V
+# story of each held-out row, and END rows: stored with the arms (v3 runs before that: from the select split)
+z0 = np.load(f"{OUT}/predread-{next(iter(rec))}.npz")
+if "sel_story" in z0.files:
+    story, y = z0["sel_story"], z0["sel_y"]; END_ID = int(y.max())  # END is the largest id in the readout's vocabulary
+    assert len(story) == n
+    is_end = y == END_ID
+else:
+    sys.argv = ["predread", "pred"]; sys.path.insert(0, os.path.join(ROOT, "v6"))
+    import gen003 as G3  # noqa: E402
+    sel = G3.SRC["sel"]; assert sum(len(s) for s in sel) == n, (sum(len(s) for s in sel), n)
+    sid = np.array([int(x) for x in open("data/ts/dev.txt.story")][1000:1000 + len(sel)])
+    story = np.repeat(sid, [len(s) for s in sel]); y = np.concatenate([np.asarray(s) for s in sel]); is_end = y == G3.V
 u, inv = np.unique(story, return_inverse=True)
 R = np.random.default_rng(0).integers(0, len(u), size=(10000, len(u)))
 
@@ -56,7 +62,7 @@ for a, r in rec.items():
     print(f"{a:7s} {r['features']:4d} {r.get('parameters', 0):7d} {c.get('iterations', 0):4d} {c.get('final_grad_max') or 0:9.2e} "
           f"{c.get('rel_decrease_last5') or 0:9.2e} | {r['sel_all'][2]:+8.4f} {r['sel_END'][2]:+8.4f} {r['sel_word'][2]:+8.4f} | {r['dev_all'][2]:+8.4f}")
 
-pairs = [("pred-x", "cur-x"), ("pred-x", "doc-x"), ("pred-x", "shuf-x"), ("pred", "cur"), ("pred", "doc"), ("pred", "shuf"),
+pairs = [tuple(p.split("~")) for p in os.environ.get("PAIRS", "").split()] or [("pred-x", "cur-x"), ("pred-x", "doc-x"), ("pred-x", "shuf-x"), ("pred", "cur"), ("pred", "doc"), ("pred", "shuf"),
          ("pred-x", "pred"), ("cur-x", "cur"), ("doc-x", "doc"), ("shuf-x", "shuf")]
 print("\nstory-paired differences on select (bits/token; negative = first arm better)")
 for a, b in pairs:

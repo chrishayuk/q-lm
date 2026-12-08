@@ -252,3 +252,17 @@ words, given as either:
 
 **Implication.** The realiser benefits from sequential structure. A plan representation that carries ORDER (what comes
 next), not a bag of predicted content, is the right target for any predictive state.
+
+## Related results by qlm-f0 (kept in their own records, linked here)
+
+- **ORACLE-GEN:** rank vs generate, best-of-8 with independent judges. Record:
+  `~/chris-source/qlm-archive/experiments/oracle-gen-2026-12-08/RESULT.md`.
+  - QLM's own likelihood recovers about 3/4 of the best-of-8 gain.
+  - Its top pick is degenerate 47% of the time.
+  - dv3c beats the matched transformer on judged plausibility at the same decoding rule.
+- **DRIFT-LOCALISE:** record `~/chris-source/qlm-archive/experiments/drift-localise-2026-12-08/RESULT.md`.
+  - Generated context is worse than none.
+  - Turning the story read off removes 70% of the drift at +0.12 true-context loss; the content cache −0.84 bits of
+    drift.
+  - It complements COPY-ABLATE: the read is not the repetition-loop driver, but it carries generated errors into the
+    state.

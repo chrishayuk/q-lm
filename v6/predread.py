@@ -35,6 +35,7 @@ ap.add_argument("--minutes", type=float, default=15.0); ap.add_argument("--lam",
 ap.add_argument("--k", type=int, default=16)
 ap.add_argument("--iters", type=int, default=0, help="fixed L-BFGS iteration count for every arm (no deadline, no early stopping)")
 ap.add_argument("--train", default="150000:170000", help="training sentence slice")
+ap.add_argument("--heldout", default="sel", help="sel (dev 1000+) or fresh:A:B (dev lines A..B-1, unused before)")
 A = ap.parse_args()
 _argv = sys.argv; sys.argv = ["archd"]
 import graphpre05 as G5  # noqa: E402  (imports archd, gen003: changes directory to the repository root)
@@ -44,9 +45,9 @@ qlm = AD.qlm
 OUT = os.environ.get("GP_OUT", "runs/graphpre")
 
 
-def train_lists(a_, b_):
-    END = len(core.vocab); lines = open("data/ts/train.txt").read().split("\n")[a_:b_]
-    sids = [int(x) for x in open("data/ts/train.txt.story")][a_:b_]; tr, sid = [], []
+def train_lists(a_, b_, src="data/ts/train.txt"):
+    END = len(core.vocab); lines = open(src).read().split("\n")[a_:b_]
+    sids = [int(x) for x in open(src + ".story")][a_:b_]; tr, sid = [], []
     for l, s_ in zip(lines, sids):
         ws = l.split()
         if ws and all(w in core.wid for w in ws):
@@ -67,6 +68,10 @@ def frames():
         sids = [int(x) for x in open("data/ts/dev.txt.story")]
         sids = sids[:len(seqs)] if split == "fit" else sids[1000:1000 + len(seqs)]
         out[split] = (AD.dev_frame(st1, win, norm2, False, split), seqs, sids)
+    if A.heldout.startswith("fresh:"):  # fresh dev sentences, framed as the training slice is (same causal frame)
+        a_, b_ = (int(v) for v in A.heldout.split(":")[1:])
+        fs, fsid = train_lists(a_, b_, "data/ts/dev.txt")
+        out["sel"] = (AD.Frame(G3.frame(G3.pairs_safe(fs), fs, G3.pF), fs, fsid, st1, win, norm2=norm2), fs, fsid)
     return st1, out
 
 
@@ -75,7 +80,7 @@ def raw_features(fr, seqs, sid, W):
     lens = [len(s) for s in seqs]; off = np.r_[0, np.cumsum(lens)]; S = fr.S1; n = len(S)
     assert off[-1] == n, (off[-1], n)
     m = np.stack([S[off[i] + 1:off[i + 1]].mean(0) if lens[i] > 1 else np.zeros(S.shape[1]) for i in range(len(seqs))])
-    G = {k: np.zeros((n, S.shape[1])) for k in ("pred", "cur", "doc", "shuf")}; has = {k: np.zeros(n) for k in G}
+    G = {k: np.zeros((n, S.shape[1])) for k in ("pred", "cur", "doc", "shuf", "docr", "docaddr", "docmax")}; has = {k: np.zeros(n) for k in G}
     P = np.zeros((n, S.shape[1])); K = np.zeros(n); start = 0
     for i in range(len(seqs)):
         a, b = off[i], off[i + 1]
@@ -91,6 +96,13 @@ def raw_features(fr, seqs, sid, W):
             G["doc"][a:b] = m[start:i].mean(0); has["doc"][a:b] = 1
         if i - start >= 2:
             G["pred"][a:b] = G5.feats(m[i - 2], m[i - 1]) @ W; has["pred"][a:b] = 1
+        if i - start >= 1:  # EXP-CONTEXT: fixed (unfitted) readings of the earlier sentences
+            E = m[start:i]; dist = np.arange(len(E))[::-1]  # 0 = the last sentence
+            w = 0.5 ** dist; G["docr"][a:b] = (w[:, None] * E).sum(0) / w.sum(); has["docr"][a:b] = 1
+            q = m[i - 1]; cs = E @ q / (np.linalg.norm(E, axis=1) * np.linalg.norm(q) + 1e-9)
+            w = np.exp(5 * (cs - cs.max())); G["docaddr"][a:b] = (w[:, None] * E).sum(0) / w.sum(); has["docaddr"][a:b] = 1
+            j = int(np.argmax(cs[:-1])) if len(E) > 1 else 0  # the most relevant EARLIER sentence (not the last itself)
+            G["docmax"][a:b] = E[j]; has["docmax"][a:b] = 1
     # shuf: each predicted sentence gets the prediction of a random sentence of another story
     rows = [(off[i], off[i + 1], sid[i]) for i in range(len(seqs)) if has["pred"][off[i]]]
     rng = np.random.default_rng(11)
@@ -202,7 +214,7 @@ def run(arm, data, R, Dk, Wb):
             "rel_decrease_total": (fs[0] - fs[-1]) / abs(fs[-1]) if len(fs) > 1 else None, "objective_by_iter": objs}
     END = G3.V; rec = {"arm": arm, "features": m, "parameters": m * V, "lam": A.lam, "stop": stop, "best_iter": best[2],
                        "trajectory": traj, "convergence": conv, "train": A.train, "fixed_iters": A.iters,
-                       "seconds": time.time() - t0, "base": G5.BASE, "state": G5.STATE}
+                       "seconds": time.time() - t0, "base": G5.BASE, "state": G5.STATE, "heldout": A.heldout}
     for name, fr, Z in (("dev", fdv, Zdv), ("sel", fsl, Zsl)):
         e = np.flatnonzero(fr.y == END); ne = np.flatnonzero(fr.y != END)
         for part, rows in (("all", None), ("END", e), ("word", ne)):
@@ -210,7 +222,8 @@ def run(arm, data, R, Dk, Wb):
             rec[f"{name}_{part}"] = [b0, b1, b1 - b0]
     json.dump(rec, open(f"{OUT}/predread-{arm}.json", "w"), indent=1)
     np.savez(f"{OUT}/predread-{arm}.npz", Wz=Wz, Dk=Dk, mu=f.mu, sd=f.sd,
-             sel_bits0=(rb0 := row_bits(fsl, Zsl, Wb, Z0)), sel_bits1=(rb1 := row_bits(fsl, Zsl, Wb, Wz)))
+             sel_bits0=(rb0 := row_bits(fsl, Zsl, Wb, Z0)), sel_bits1=(rb1 := row_bits(fsl, Zsl, Wb, Wz)),
+             sel_y=fsl.y, sel_story=np.repeat(np.asarray(data["sel"][2]), [len(s) for s in data["sel"][1]]))
     assert abs(rb0.mean() - rec["sel_all"][0]) < 1e-9 and abs(rb1.mean() - rec["sel_all"][1]) < 1e-9, "row bits = engine nll"
     print(f"{arm:8s} " + " | ".join(f"{k} {rec[k][2]:+.4f}" for k in ("dev_all", "dev_END", "dev_word", "sel_all", "sel_END", "sel_word")) +
           f" | {stop} @{best[2]} ({time.time() - t0:.0f}s)", flush=True)
