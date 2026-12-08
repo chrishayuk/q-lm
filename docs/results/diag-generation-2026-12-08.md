@@ -266,3 +266,52 @@ next), not a bag of predicted content, is the right target for any predictive st
     drift.
   - It complements COPY-ABLATE: the read is not the repetition-loop driver, but it carries generated errors into the
     state.
+
+## EXP-CONTEXT: which reading of the earlier sentences helps (fresh dev 11000–12999)
+
+**Setup.**
+- PRED-READ's convex readout fit on dv3c: training 150000–159999, early stopping on dev 0–999, all fits converged
+  (`runs/expctx/`).
+- Document readings are fixed, with no fitted weights:
+  - **docr:** recency-weighted, 0.5 per sentence of distance;
+  - **docaddr:** context-addressed, softmax(5·cos) against the last sentence;
+  - **docmax:** the single most relevant earlier sentence.
+- Held out: 155 fresh stories, 28,622 rows. The base model is at 4.114 bits/token on them, against 3.699 on select.
+- The framing was verified identical on select (3.6992 both ways), so this slice is genuinely harder.
+
+| arm | features | fresh all | fresh END | dev 0–999 |
+|---|---|---|---|---|
+| doccur (doc + current, both targets) | 55 | **−0.0043** | +0.0033 | −0.0180 |
+| doc-x | 68 | −0.0041 | +0.0057 | −0.0207 |
+| doc | 36 | −0.0040 | +0.0041 | −0.0152 |
+| docr-x | 68 | −0.0022 | +0.0042 | −0.0177 |
+| docaddr-x | 68 | −0.0009 | +0.0026 | −0.0160 |
+| docmax-x | 68 | −0.0006 | +0.0044 | −0.0151 |
+| shuf-x | 68 | +0.0030 | +0.0014 | −0.0096 |
+
+Story-paired on the fresh split (155 stories):
+
+| comparison | difference |
+|---|---|
+| docr-x − doc-x | +0.0019 [+0.0004, +0.0033] |
+| docaddr-x − doc-x | +0.0032 [+0.0013, +0.0051] |
+| docmax-x − doc-x | +0.0035 [+0.0017, +0.0054] |
+| doc-x − shuf-x | −0.0071 [−0.0096, −0.0046] |
+| doccur − doc | −0.0003 [−0.0010, +0.0005] |
+
+**Result.**
+1. **The gains shrink about eightfold on fresh data:** doc-x is −0.0345 on select and −0.0041 here. Earlier readout
+   gains do not generalise at their select-split size.
+2. **The uniform mean is the best reading.** Every selective reading (recency, context-addressed, single most
+   relevant) is significantly worse than the plain mean. Selective reading of these sentence states does not help.
+3. **The conjunctions' advantage vanishes on fresh data:** doc-x −0.0041 against doc −0.0040.
+4. **Local plus global (doccur) adds nothing over the document state alone.**
+5. **Every readout makes END slightly worse** on fresh data, by +0.001 to +0.006.
+6. Against the shuffled control, document information is real but small: −0.0071.
+
+**Implication.**
+- The averaged sentence state carries a small amount of genuine story information. Re-weighting it does not unlock
+  more.
+- The select split, used for several architectural decisions today, overstated readout gains. Tomorrow's doc+X
+  experiment must use fresh data.
+- A replication on dev 3000–4999 is still to do, to separate "11000–12999 is atypical" from "select overstated".
