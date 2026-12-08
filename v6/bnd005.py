@@ -39,6 +39,7 @@ ap.add_argument("--prep-only", action="store_true", help="refit: build and cache
 ap.add_argument("--checkpoint-minutes", type=float, default=0.0, help="refit: save the iterate every N minutes "
                 "(runs/explore/bnd005-NAME.ckpt.npz; 0 = never)")
 ap.add_argument("--resume", action="store_true", help="refit: start from NAME's checkpoint (L-BFGS memory restarts)")
+ap.add_argument("--max-iter", type=int, default=0, help="refit: stop at this TOTAL iteration count (resumed runs included); 0 = the fitter's default. For matched-iteration comparisons")
 A = ap.parse_args()
 import gen003 as G3  # noqa: E402  (changes directory to the repository root)
 import block2 as K2  # noqa: E402
@@ -212,7 +213,10 @@ def refit(st, hd, cls, a_, b_, win):
         print(f"resuming from {ck}: {prior_iters} iterations done", flush=True)
     json.dump({"iterations_before": prior_iters, "design_cache": tag, "from": A.src}, open(ckm, "w"))
     t1 = time.time()
-    W, _, _, rec = G3.pread.fit_grouped_native(qlm, X, y, V1, G3.G["LR"], 1e-5, W0c=W0c, partial=True, deadline=deadline,
+    kw = {"maxiter": A.max_iter - prior_iters} if A.max_iter else {}
+    if A.max_iter and A.max_iter <= prior_iters:
+        raise SystemExit(f"--max-iter {A.max_iter} is not above the {prior_iters} iterations already done")
+    W, _, _, rec = G3.pread.fit_grouped_native(qlm, X, y, V1, G3.G["LR"], 1e-5, W0c=W0c, partial=True, deadline=deadline, **kw,
                                                checkpoint=(ck, 60 * A.checkpoint_minutes) if A.checkpoint_minutes > 0 else None)
     if W is None:
         print(f"stopped before a first iterate ({rec.get('stop')}); nothing saved", flush=True)
