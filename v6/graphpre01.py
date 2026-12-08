@@ -2,8 +2,8 @@
 features), with parity against the research arithmetic (v6/graphpre05.py).
 
 The graph per PRE-01 item:
-  - one node per word (kind "entity", mode "observed", op "token-state"), its dense "ctx" = [s1 row, 1] (193): the
-    frozen block's standardised output for the row that has read the word, plus a constant (carries the bias);
+  - one TOKEN node per word (Graph.add(tok) returns its id; engine requirement 7), its dense "ctx" = [s1 row, 1] (193):
+    the frozen block's standardised output for the row that has read the word, plus a constant (carries the bias);
   - one node per sentence (kind "event", op "sentence"): "state" = read_dense(uniform weights over its word nodes, "ctx"),
     written back with set_dense_transformed(identity);
   - the transition, as messages written by each of the last two sentence nodes and summed on the prediction node:
@@ -13,15 +13,21 @@ The graph per PRE-01 item:
       feats [m_t, m_t - m_{t-1}, 1] W  =  [m_t, 1] A + [m_{t-1}, 1] B,  A = [W1 + W2; b],  B = [-W2; 0]
   - each candidate's state is computed the same way on its own sentence node; the score is cos(pred, state(c)).
 Learning is closed form (ridge, outside the graph, as before). The operator is data applied by the engine.
-Token nodes are "entity" nodes here: typed nodes cannot be of kind "token" (tokens enter through `add`), and this
-experiment does not run the token passes. Recorded as a limitation.
+The graph's token passes are not run here (the typed graph is used as storage, addressing and transformation only).
     python3 v6/graphpre01.py N [SEED ...]   -> runs/graphpre/pre01g-sS.json (+ parity)
 Prototype status: experiment harness (labelled research spike)."""
 import json, os, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import graphpre05 as G5  # noqa: E402  (imports archd, gen003: changes directory to the repository root)
+# The engine package (qlm, from main; set PYTHONPATH to its isolated install) and the research layer's single-module
+# build (target/pyrepr/qlm.so, imported by gen003 as `qlm`) share a name: bind the graph API first, then release the
+# name so gen003 imports its own build unchanged.
 from qlm.graph import Graph, normalise  # noqa: E402,F401
+import qlm as _engine_pkg  # noqa: E402
+ENGINE = os.path.dirname(_engine_pkg.__file__)
+for _k in [k for k in sys.modules if k == "qlm" or k.startswith("qlm.")]:
+    del sys.modules[_k]
+import graphpre05 as G5  # noqa: E402  (imports archd, gen003: changes directory to the repository root)
 
 P, GM, AD = G5.P, G5.GM, G5.AD
 D = 192
@@ -43,11 +49,11 @@ class ItemGraph:
             self.g.declare_dense(t, w)
         self.I = np.eye(D + 1)
 
-    def sentence(self, rows):
-        """Word nodes with their contextual rows; a sentence node whose state is the uniform read of them."""
+    def sentence(self, ids, rows):
+        """Token nodes with their contextual rows; a sentence node whose state is the uniform read of them."""
         g = self.g; ws = []
-        for r in rows:
-            n = g.add_node("entity", mode="observed", op="token-state"); g.set_dense(n, "ctx", np.r_[r, 1.0]); ws.append(n)
+        for t, r in zip(ids, rows):
+            n = g.add(int(t)); g.set_dense(n, "ctx", np.r_[r, 1.0]); ws.append(n)
         s = g.add_node("event", mode="observed", op="sentence")
         g.set_dense_transformed(s, "state", self.I, g.read_dense([(n, 1.0 / len(ws)) for n in ws], "ctx"))
         return s
@@ -77,12 +83,12 @@ if __name__ == "__main__":
         its = P.items(n, seed); os.environ.pop("PRE01_FRESH", None)
         sc, par = [], {"state": 0.0, "pred": 0.0, "cos": 0.0}
         for it in its:
-            gm.reset(); ctx_rows = []
-            for s in it["ctx"]:
-                ctx_rows.append(rows_of(GM.ids(s))); gm.push(GM.ids(s))
-            cand_rows = [rows_of(GM.ids(c)) for c in it["cand"]]
+            gm.reset(); ctx_rows = []; ctx_ids = [GM.ids(s) for s in it["ctx"]]; cand_ids = [GM.ids(c) for c in it["cand"]]
+            for ids in ctx_ids:
+                ctx_rows.append(rows_of(ids)); gm.push(ids)
+            cand_rows = [rows_of(ids) for ids in cand_ids]
             ig = ItemGraph(sum(len(r) + 1 for r in ctx_rows + cand_rows) + 2)
-            sn = [ig.sentence(r) for r in ctx_rows]; cn = [ig.sentence(r) for r in cand_rows]
+            sn = [ig.sentence(i, r) for i, r in zip(ctx_ids, ctx_rows)]; cn = [ig.sentence(i, r) for i, r in zip(cand_ids, cand_rows)]
             p = ig.predict(sn[-1], sn[-2], A, B)
             pred = np.array(ig.g.dense(p, "pred"))
             cs = [np.array(ig.g.dense(c, "state"))[:D] for c in cn]
