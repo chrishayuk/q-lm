@@ -1,0 +1,44 @@
+{
+ "split": "select dev 1000-2999",
+ "sentences": 2000,
+ "states": {
+  "runs/explore/bnd005-dv3-ro100k.npz": {
+   "bits": 3.6829213783038885,
+   "rows": 25865
+  },
+  "runs/explore/bnd005-dv3-ro100k-c.npz": {
+   "bits": 3.6779171481006903,
+   "rows": 25865
+  },
+  "runs/explore/bnd005-dv3c-ro100k.npz": {
+   "bits": 3.6992277631418418,
+   "rows": 25865
+  }
+ },
+ "paired": {
+  "runs/explore/bnd005-dv3-ro100k.npz - runs/explore/bnd005-dv3-ro100k-c.npz": {
+   "mean": 0.005004230203197839,
+   "ci95": [
+    0.003043430977396392,
+    0.006914882133639951
+   ],
+   "stories": 123
+  },
+  "runs/explore/bnd005-dv3-ro100k.npz - runs/explore/bnd005-dv3c-ro100k.npz": {
+   "mean": -0.01630638483795333,
+   "ci95": [
+    -0.021397901789985012,
+    -0.011187329976554304
+   ],
+   "stories": 123
+  },
+  "runs/explore/bnd005-dv3-ro100k-c.npz - runs/explore/bnd005-dv3c-ro100k.npz": {
+   "mean": -0.021310615041151167,
+   "ci95": [
+    -0.026347146905032242,
+    -0.016064861761135467
+   ],
+   "stories": 123
+  }
+ }
+}
