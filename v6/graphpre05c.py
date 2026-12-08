@@ -17,6 +17,11 @@ Arms (no narrative rule; every parameter is closed form or fixed in advance):
   cond-cur   cond with the CURRENT (last completed) sentence's state as the target: contextual retention, no prediction.
   cond-doc   cond with the DOCUMENT state (mean of all sentence states so far) as the target.
   incr-cur / incr-doc   the same targets with the incremental update.
+  condg      PRED-GATE: cond with a confidence-dependent strength beta_t = beta * clip(exp(med - log e_hat), 0.25, 2), where
+             e_hat is the operator's expected squared error for this context, a closed-form ridge from the operator's
+             features to log ||m_next - m_hat||^2 on the training triples (med is its training median). A context the
+             operator predicts badly is steered less.
+  condg-shuf the same strengths, each drawn from a random training context: same distribution, uninformative (control).
 Measures: archgen's restatement / near-restatement / caps, and the GPT-2 judge (in-story vs alone, nats/token) via
 v6/archgen_judge.py on the jsonl. Plus the transition consistency: cos(m_hat, m(generated)) per sentence.
     python3 v6/graphpre05c.py N ARM ... [--beta B] [--alpha A]   -> runs/graphpre/gen-ARM.jsonl"""
@@ -64,6 +69,10 @@ def main():
     tr = np.load(f"{OUT}/states-train.npz")
     W = G5.ridge(np.stack([G5.feats(a, b) for a, b in zip(tr["Mp"], tr["Mc"])]), tr["Mn"]); mean_next = tr["Mn"].mean(0)
     C, L = centroids()
+    Ftr = np.stack([G5.feats(a, b) for a, b in zip(tr["Mp"], tr["Mc"])])
+    le = np.log(((tr["Mn"] - Ftr @ W) ** 2).sum(1) + 1e-9); Werr = G5.ridge(Ftr, le); le_tr = Ftr @ Werr; med = float(np.median(le_tr))
+    gate = lambda f: float(np.clip(np.exp(med - f @ Werr), 0.25, 2.0))
+    beta_now = [A.beta]
     sc = GM.Scorer(BASE); gm = sc.gm
     state_gm = G5.AD.GenModel2(G5.STATE)  # the frozen block that defines the state (same first block as the base)
 
@@ -80,12 +89,12 @@ def main():
         seq, lp, rows_sum = [], 0.0, None
         while True:
             z = gm.logits(seq).copy()
-            if mode in ("cond", "incr"):
+            if mode in ("cond", "incr", "condg"):
                 t = target
                 if mode == "incr" and seq:
                     k = len(seq); mk = m_of(seq).mean(0); t = (L * target - k * mk) / max(L - k, 1.0)
                 tn = t / (np.linalg.norm(t) + 1e-9)
-                z[:len(C) - 1] += A.beta * (C[:len(C) - 1] @ tn)
+                z[:len(C) - 1] += beta_now[0] * (C[:len(C) - 1] @ tn)
             x, p = draw(z, rng)
             if x == G3.V or len(seq) >= cap:
                 return seq, lp / max(len(seq), 1), len(seq) >= cap and x != G3.V
@@ -94,7 +103,7 @@ def main():
     ps = AG.prompts(A.n)
     for arm in A.arms:
         mode = arm.split("-")[0]; tgt = arm.split("-")[1] if "-" in arm else "pred"; t0 = time.time()
-        tot = np.zeros(3); k = 0; cons = []
+        tot = np.zeros(3); k = 0; cons = []; gates = []
         with open(f"{OUT}/gen-{arm}{A.tag}.jsonl", "w") as f:
             for pi, (si, ctx) in enumerate(ps):
                 rng = np.random.default_rng([1, pi]); gm.reset(); state_gm.reset(); ms = []
@@ -105,6 +114,11 @@ def main():
                     mh = {"ctl": mean_next, "cur": ms[-1], "doc": np.mean(ms, 0)}.get(tgt)
                     if mh is None:
                         mh = G5.feats(ms[-2], ms[-1]) @ W
+                    beta_now[0] = A.beta
+                    if mode == "condg":
+                        beta_now[0] = A.beta * (gate(G5.feats(ms[-2], ms[-1])) if tgt != "shuf"
+                                                else float(np.clip(np.exp(med - le_tr[int(np.random.default_rng([7, pi, len(gen)]).integers(len(le_tr)))]), 0.25, 2.0)))
+                        gates.append(beta_now[0] / A.beta)
                     if mode == "rerank":
                         best = None
                         for r in range(A.R):
@@ -123,7 +137,8 @@ def main():
                 e, nr = AG.measures(ctx, gen); tot += (e, nr, caps); k += len(gen)
                 f.write(json.dumps({"arm": arm + A.tag, "story": si, "prompt": ctx, "gen": gen, "exact": e, "near": nr, "caps": caps}) + "\n")
         print(f"{arm + A.tag:12s} sentences {k}: exact {tot[0] / k:.3f} near {tot[1] / k:.3f} caps {tot[2] / k:.3f} "
-              f"| transition consistency cos {np.mean(cons):.3f} ({time.time() - t0:.0f}s)", flush=True)
+              f"| transition consistency cos {np.mean(cons):.3f}" + (f" | gate mean {np.mean(gates):.2f} sd {np.std(gates):.2f}" if gates else "") +
+              f" ({time.time() - t0:.0f}s)", flush=True)
 
 
 if __name__ == "__main__":

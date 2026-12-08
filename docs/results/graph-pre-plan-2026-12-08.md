@@ -27,3 +27,36 @@ Lessons from WG-001 to WG-003 (q-lm-converge docs, on a 4.6-bit base):
 - conjunctions gained about 0.01, all of it on tokens that were not retrieved.
 
 ARCH-D agrees: value, not addressing.
+
+## COMPOSE plan (2026-12-08 evening, user-approved direction; waits for R11a–c)
+
+**Goal (the user's milestone).** QLM discovers a new capability by composing acquired ones, acquires it through the
+EXISTING acquisition machinery, and then uses it to discover another. That is cumulative learning.
+
+There are three levels:
+1. execute an acquired capability (established);
+2. select one (TRACE-INVOKE, preliminary);
+3. construct a new computation by composition (this plan).
+
+**Rules.**
+- Everything runs through the engine's cycle driver (R11c, `qlm_block::cycle`) and acquisition (`qlm_synth`). There is
+  no research-side driver or synthesis.
+- The functional-equivalence oracle is EVALUATION-ONLY. Inference goal tests are value-free.
+- Alternative derivations and provenance are kept; dedup is by canonical template id, never by value.
+- Every run is bounded by depth, beam, expansions, work and memory, and reports its actual cost (expansions, work, seconds).
+- Inputs are domain-correct (Booleans for logic, the declared domain otherwise).
+- Fresh argument sets (new seeds) for transfer.
+- Statistics are paired per program, never per step.
+
+| step | question | measure |
+|---|---|---|
+| COMPOSE-REACH | which withheld capabilities become expressible at depths 1–5 (oracle, all bindings, constants 0–2) | programs explained by some template, by depth, and the cost to find it; separates expressibility from selection |
+| COMPOSE-SELECT | does learned addressing (class A, counted) find an explaining template? | top-1 / top-k template agreement on reachable programs; controls: uniform, inputs-only |
+| COMPOSE-BIND | are operands and intermediate results bound correctly? | binding accuracy given the right capabilities (template slot agreement) |
+| COMPOSE-HALT | is completion recognised without the oracle? | value-free goal test vs oracle stopping: precision and recall of "stop here" |
+| COMPOSE-TRANSFER | does a discovered template hold on fresh inputs? | explanation rate on a fresh argument seed, per program |
+| COMPOSE-ACQUIRE | can a validated template become a library capability through the existing synthesis path? | acquired, verified, content-addressed, provenance "composed from" (needs the R12 route if qlm-f0 confirms) |
+| COMPOSE-REUSE | do newly acquired capabilities make further compositions reachable or cheaper? | reach and expansions with and without the acquired capability, on held-out programs |
+
+Programs that need iteration rather than composition (quotient, remainder, and so on, from this library) are reported
+as such, not counted as composition failures.
