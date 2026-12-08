@@ -9,7 +9,8 @@ Per withheld program P (each library capability whose own execution halts on sca
   library    every other such capability (P is never available); with --lofo, every capability outside P's family
   constants  0, 1, 2 (caller-declared constant nodes)
   address    uniform (all zero); BindTable empty (uniform): no learned selection here
-  runs       --runs argument sets drawn from 0..--maxarg (domain-correct: the arguments P's own runs use)
+  runs       domain-correct argument sets, by the library's declared input types: bool in {0, 1}, int in 0..--maxarg
+             (--runs sets); an all-Boolean program is checked on its WHOLE domain (no fresh inputs remain)
   depth      max_steps d = 1..--depth, each a separate bounded cycle (beam, expansions, work and rejected nodes bounded)
   EXPLAINS   a chain TEMPLATE (operations and operand references: input k, constant c, step s output o) accepted on
              EVERY sampled run: functional equivalence on the sample, not a per-run coincidence
@@ -28,7 +29,7 @@ from qlm import graph as G
 ap = argparse.ArgumentParser()
 ap.add_argument("--depth", type=int, default=3); ap.add_argument("--runs", type=int, default=6)
 ap.add_argument("--fresh", type=int, default=4); ap.add_argument("--maxarg", type=int, default=12)
-ap.add_argument("--beam", type=int, default=64); ap.add_argument("--expansions", type=int, default=200_000)
+ap.add_argument("--beam", type=int, default=1 << 20); ap.add_argument("--expansions", type=int, default=2_000_000)
 ap.add_argument("--lofo", action="store_true"); ap.add_argument("--only", default=None, help="comma-separated programs")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--lib", default=os.path.expanduser("~/chris-source/qlm/crates/qlm-synth/tests/fixtures/curriculum001-library.json"))
@@ -44,15 +45,23 @@ def answer(op, args):
 
 
 def cycle(caps, args, want, depth):
-    g = G.Graph.typed(max_nodes=REGION["max_nodes"] * 4, max_edges=REGION["max_edges"] * 4, max_dense_values=0)
+    # room for the frontier: every Continue derivation commits its Result node
+    g = G.Graph.typed(max_nodes=1 << 22, max_edges=1 << 23, max_dense_values=0)
     ins = []
     for v in args:
         n = g.add_node("quantity", mode="observed", op="record"); g.set_attr(n, "value", int(v)); ins.append(n)
     cs = [C.add_constant(g, c) for c in CONSTS]
-    oracle = lambda info: "accept" if info["step_values"] and info["step_values"][0] == want else "continue"  # noqa: E731
+    # accept only chains of exactly this depth: the driver stops after the first depth with any accept, and with small
+    # values a shallower coincidental match would end the search before depth d is explored
+    # at the final depth a mismatch is rejected (its nodes are not stored: max_rejected_nodes 0), so the graph holds only
+    # the frontier and the accepted chains
+    def oracle(info):
+        if info["depth"] < depth:
+            return "continue"
+        return "accept" if info["step_values"] and info["step_values"][0] == want else "reject"
     t0 = time.time()
     out = C.run_cycle(g, ins, cs, goal_test=oracle, max_steps=depth, beam=A.beam, max_branches=1,
-                      max_rejected_nodes=10_000, max_expansions=[A.expansions, 0, 0], max_work=[1 << 40, 0, 0],
+                      max_rejected_nodes=0, max_expansions=[A.expansions, 0, 0], max_work=[1 << 40, 0, 0],
                       kind_log_prior=[0.0, 0.0, 0.0], region=REGION,
                       invoke=dict(caps=caps, address=lambda p: [0.0] * len(caps), bind=C.BindTable(0.5), top_caps=len(caps),
                                   max_operands=len(args) + len(CONSTS) + 8, max_bindings=4096, bindings="with_repetition",
@@ -67,23 +76,31 @@ if __name__ == "__main__":
     lib = json.load(open(A.lib))["capabilities"]; rng = np.random.default_rng(A.seed)
     progs, runs, fresh = [], {}, {}
     for name, cap in sorted(lib.items()):
-        k = len(cap["operation"]["interface"]["inputs"]); rs, fs = [], []
+        types = cap.get("types") or ["int"] * len(cap["operation"]["interface"]["inputs"]); rs, fs = [], []
+
+        def draw(lo, hi):  # domain-correct: the library's declared input types (bool -> {0, 1}, int -> lo..hi)
+            return [int(rng.integers(0, 2)) if t == "bool" else int(rng.integers(lo, hi + 1)) for t in types]
         try:
-            for _ in range(A.runs * 4):
-                a = [int(x) for x in rng.integers(0, A.maxarg + 1, k)]; y = answer(cap["operation"], a)
-                if y is not None and a not in [r[0] for r in rs]:
-                    rs.append((a, y))
-                if len(rs) == A.runs:
-                    break
-            for _ in range(A.fresh * 4):
-                a = [int(x) for x in rng.integers(A.maxarg + 1, 2 * A.maxarg + 1, k)]; y = answer(cap["operation"], a)
-                if y is not None:
-                    fs.append((a, y))
-                if len(fs) == A.fresh:
-                    break
+            if all(t == "bool" for t in types):  # the whole domain: every run, nothing left to be fresh
+                import itertools
+                rs = [(list(a), answer(cap["operation"], list(a))) for a in itertools.product((0, 1), repeat=len(types))]
+                rs = [r for r in rs if r[1] is not None]
+            else:
+                for _ in range(A.runs * 8):
+                    a = draw(0, A.maxarg); y = answer(cap["operation"], a)
+                    if y is not None and a not in [r[0] for r in rs]:
+                        rs.append((a, y))
+                    if len(rs) == A.runs:
+                        break
+                for _ in range(A.fresh * 8):
+                    a = draw(A.maxarg + 1, 2 * A.maxarg); y = answer(cap["operation"], a)
+                    if y is not None and a not in [f[0] for f in fs]:
+                        fs.append((a, y))
+                    if len(fs) == A.fresh:
+                        break
         except Exception as e:  # noqa: BLE001  (memory-reading programs need memory inputs: out of scope here)
             print(f"skip {name}: {type(e).__name__}", flush=True); continue
-        if len(rs) == A.runs:
+        if len(rs) >= min(A.runs, 2 ** len(types)):
             progs.append(name); runs[name] = rs; fresh[name] = fs
     inv = {n: C.Invocable(json.dumps(lib[n]["operation"]), name=n, domain="non_negative_integers", work=1 << 16, store_bits=1 << 16)
            for n in progs}
@@ -104,17 +121,16 @@ if __name__ == "__main__":
                 tmpl.update(acc)
                 if not common:
                     break
-            gen = []
-            for t in sorted(common or []):
-                ok = all(t in cycle(caps, a, y, d)[0] for a, y in fresh[P])
-                gen.append(ok)
-                if ok:
-                    break  # one generalising template is enough for reach
-            rec["by_depth"][d] = {"explaining": len(common or []), "generalising": bool(any(gen)),
-                                  "example": [ids.get(s["op"], s["op"][:8]) + str(s["operands"]) for s in tmpl[sorted(common)[0]]] if common else None,
+            gen = set(common or [])
+            for a, y in fresh[P]:  # one cycle per fresh argument set; keep the templates accepted on every one
+                if not gen:
+                    break
+                acc, c = cycle(caps, a, y, d); gen &= set(acc)
+            rec["by_depth"][d] = {"explaining": len(common or []), "generalising": len(gen),
+                                  "example": [ids.get(s["op"], s["op"][:8]) + str(s["operands"]) for s in tmpl[sorted(gen or common)[0]]] if common else None,
                                   "cost": {k: float(np.sum([c[k] for c in cost])) for k in ("expansions", "work", "rejected", "seconds")},
                                   "status": [c["status"] for c in cost]}
-            if common and any(gen):
+            if gen:
                 rec["min_depth"] = d; break
         res[P] = rec
         best = rec.get("min_depth")
