@@ -1,4 +1,10 @@
-# PRE-01: does QLM know what happens next? (2026-12-07, ~23:20, exploratory, development data only)
+# PRE-01: does QLM know what happens next?
+
+> **CORRECTION (2026-12-08 01:40):** the QLM rows below used scoring protocol v1, in which the candidate continued the
+> context's last sentence (no sentence end between them). See `arch-rep-2026-12-08.md` (top) for the corrected (v2)
+> numbers: cr1-em progression 0.585 pmi, identity 0.94, last-only identity 0.84, order used (−0.058 when shuffled).
+> The GPT-2 rows and the PRE-02 tilt arms' relative comparisons are unaffected in kind but PRE-02's baseline was v1.
+ (2026-12-07, ~23:20, exploratory, development data only)
 
 No architectural change. 400 items from the TinyStories v2 development split (validation 0-999), stories of >= 7
 sentences, seed 1. Context = sentences 0..t-1; four candidate next sentences, all real story sentences:

@@ -57,11 +57,21 @@ def items(n, seed):
 
 
 def score(be, ctx, cand):
+    """Protocol v2 (default, 2026-12-08 01:20): context and candidate encoded as ONE text, so the backend inserts the
+    sentence end between them (v1, PRE01_PROTO=v1, encoded them separately: the candidate continued the context's last
+    sentence and the story read never saw it as the previous sentence)."""
     s = be.session(4096)
-    for x in be.encode(ctx):
+    c = be.encode(cand)
+    if os.environ.get("PRE01_PROTO") == "v1" or not ctx:
+        pre = be.encode(ctx) if ctx else []
+    else:  # an explicit sentence end after the context (the backend inserts one only when text follows a terminal)
+        pre = be.encode(ctx)
+        if pre and pre[-1] != be.END and ctx.split()[-1] in (".", "!", "?", '"'):
+            pre = pre + [be.END]
+    for x in pre:
         s.push_unscored(x)
     tot = 0.0
-    for x in be.encode(cand):
+    for x in c:
         tot += float(np.asarray(s.next_log_probs())[x]); s.push_unscored(x)
     return tot
 
