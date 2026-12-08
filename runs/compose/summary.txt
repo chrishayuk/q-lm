@@ -1,0 +1,16 @@
+== LOPO
+  arithmetic  int          reached 13/19
+  logic       bool-domain  reached 7/7
+  logic       int          reached 4/4
+  program     int          reached 2/3
+  depth-2 searches: 16; expansions per program median 2949623, seconds median 107.7, max 377
+  not reached: ['arithmetic.abs_diff', 'arithmetic.compare', 'arithmetic.multiply', 'arithmetic.quotient', 'arithmetic.subtract', 'arithmetic.triangular', 'program.josephus']
+  depth-2 reached examples: [('arithmetic.add', ["arithmetic.square[{'input': 0}]", "arithmetic.mod_add[{'input': 1}, {'input': 0}, {'step': 0, 'output': 0}]"]), ('arithmetic.less_than', ["logic.between[{'input': 1}, {'constant': 0}, {'input': 0}]", "logic.if_then_else[{'step': 0, 'output': 0}, {'constant': 0}, {'constant': 1}]"]), ('arithmetic.max2', ["logic.between[{'input': 0}, {'constant': 0}, {'input': 1}]", "logic.if_then_else[{'step': 0, 'output': 0}, {'input': 1}, {'input': 0}]"]), ('arithmetic.mod_add', ["arithmetic.abs_diff[{'input': 2}, {'input': 1}]", "arithmetic.abs_diff[{'step': 0, 'output': 0}, {'input': 0}]"])]
+== LOFO
+  arithmetic  int          reached 6/19
+  logic       bool-domain  reached 6/7
+  logic       int          reached 3/4
+  program     int          reached 2/3
+  depth-2 searches: 23; expansions per program median 1019103, seconds median 25.3, max 226
+  not reached: ['arithmetic.abs_diff', 'arithmetic.add', 'arithmetic.compare', 'arithmetic.double', 'arithmetic.mod_add', 'arithmetic.monus', 'arithmetic.multiply', 'arithmetic.predecessor', 'arithmetic.quotient', 'arithmetic.remainder', 'arithmetic.square', 'arithmetic.subtract', 'arithmetic.triangular', 'logic.if_then_else', 'logic.majority3', 'program.josephus']
+  depth-2 reached examples: [('arithmetic.less_than', ["logic.between[{'input': 1}, {'constant': 0}, {'input': 0}]", "logic.if_then_else[{'step': 0, 'output': 0}, {'constant': 0}, {'constant': 1}]"]), ('arithmetic.max2', ["logic.between[{'input': 0}, {'constant': 0}, {'input': 1}]", "logic.if_then_else[{'step': 0, 'output': 0}, {'input': 1}, {'input': 0}]"]), ('logic.between', ["arithmetic.max2[{'input': 2}, {'input': 0}]", "arithmetic.divides[{'step': 0, 'output': 0}, {'constant': 2}]"]), ('logic.implies', ["arithmetic.divides[{'input': 0}, {'constant': 2}]", "program.clamp[{'step': 0, 'output': 0}, {'input': 1}, {'constant': 1}]"])]
