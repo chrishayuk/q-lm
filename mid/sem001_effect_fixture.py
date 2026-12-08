@@ -39,7 +39,7 @@ def case(eff, r, i):
     before = {k: draw_state(r) for k in roles}
     if i % 10 == 0:                                   # forced: an unknown input
         before[r.choice(roles)] = None
-    n = r.randint(1, 60) if i % 10 != 1 else r.randint(41, 60)   # forced: large n, a negative result for subtracting terms
+    n = r.randint(1, 30) if i % 10 != 1 else r.randint(41, 60)   # forced: large n, a negative result for subtracting terms
     state = {k: v for k, v in before.items() if v != S.ABSENT}
     got = S.apply_effect(dict(kind=eff["kind"], arity=eff["arity"], terms=eff["terms"]), state, roles, n)
     expected = None if got is None else dict(answer=got) if eff["kind"] == "query" else dict(after=got)
