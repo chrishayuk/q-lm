@@ -60,3 +60,21 @@ There are three levels:
 
 Programs that need iteration rather than composition (quotient, remainder, and so on, from this library) are reported
 as such, not counted as composition failures.
+
+### Updates (relayed from the user via qlm-f0, 2026-12-08 evening)
+
+- **Engine order:** memory tracing (R10), then operand reuse and constants (R11a/b), then ONE cycle driver common to
+  statistical transformations, acquired capabilities and semantic effects (R11c: a `Transform` trait with the kinds
+  invoke, effect and dense; not a separate reasoning subsystem), then capabilities in the checkpoint, then token
+  prediction over graph nodes.
+- **Mixed derivations:**
+  - scores need a common scale across kinds (log-probabilities over the union of a step's proposals, or class-A
+    per-kind priors);
+  - R12 acquires invoke-only templates, and mixed ones are kept as evidence;
+  - effect steps record the state version they read, so replay is defined;
+  - cost is reported per kind.
+- **The INT decision covers:** predictive quality (select set, matched iterations), contextual retrieval, structural
+  discrimination (PRE-01), entity binding (BIND-C), narrative progression (GRAPH-PRE-05), generation, and capability
+  execution.
+- **The user also asked:** as each mechanism lands, investigate what it implies for intelligence, i.e. which
+  capability it adds or removes, with a discriminating test, not only its score.
