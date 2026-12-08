@@ -82,7 +82,7 @@ protagonist and most prefixes look alike. Next-word prediction on TinyStories do
 
 **Reproduce** (q-lm root, released qlm 0.2.2 unless noted; bound each job, e.g. `perl -e 'alarm 3600; exec @ARGV' ...`):
 
-    python3 v6/bnd005.py refit dv3-ro100k --from runs/explore/bnd005-dv3.npz     # the readout refit (budget-stopped)
+    python3 v6/bnd005.py refit dv3-ro100k --from runs/explore/bnd005-dv3.npz --slice 0:100000   # the readout refit (budget-stopped; --slice added 2026-12-08: it was run on 0:100000, as its continuation records)
     python3 v6/bnd005.py eval runs/explore/bnd005-dv3-ro100k.npz                 # dev bits by class
     python3 v6/engine_candidate.py                                               # writes the dv3 specs; ro100k: write_spec(...) as in finding 12
     python3 v6/ctxgain_ts.py --spec docs/tables/explore/candidates/dv3-ro100k-engine.json --out docs/tables/explore/ctxts-dv3-ro100k-engine.json

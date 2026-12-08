@@ -267,8 +267,10 @@ def fit(arm, name):
     class Stop(Exception):
         pass
 
+    last = [x0]
+
     def cb(x):
-        it[0] += 1
+        it[0] += 1; last[0] = x.copy()
         if time.time() > deadline:
             raise Stop("deadline")
         if it[0] % 5 == 0:
@@ -284,6 +286,10 @@ def fit(arm, name):
         stop = str(r.message)
     except Stop as s_:
         stop = str(s_)
+    bl = float(dv.tok_bits(full(unpack(last[0])), W).mean())  # the final iterate (a fit may converge between checks)
+    traj.append((it[0], bl))
+    if bl < best[0] - 1e-5:
+        best[:] = [bl, last[0].copy(), it[0]]
     th = full(unpack(best[1])); save(name, th, arm, tr, {f"f_{k}": v for k, v in frozen.items()})
     rec = {"name": name, "arm": arm, "base": A.base, "base_dev": base_dev, "dev_bits": best[0], "delta": best[0] - base_dev,
            "best_iter": best[2], "stop": stop, "params": len(x0), "gradcheck": worst, "lam": A.lam, "slice": A.slice,
@@ -340,7 +346,7 @@ class GenModel2(H.GenModel):
         _, X2 = self._block1(list(ids) + [G3.V])
         keep = np.flatnonzero(ids < self.nvocab)
         self.h2 = (self.h2 + [(ids[keep], (X2[keep + 1] - self.mu2) / self.sd2)])[-self.win:]
-        super().push(ids)
+        super().push(list(ids))
 
     def logits(self, prefix, all_positions=False):
         seq = list(prefix) + ([] if all_positions else [G3.V])
