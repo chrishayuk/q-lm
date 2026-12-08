@@ -1,0 +1,29 @@
+# GRAPH-PRE: graph-native pre-training plan (2026-12-08)
+
+Direction (the user, 2026-12-08): the transformer-depth investigation closes at ARCH-D. The graph becomes the
+representation the language model operates on. Pre-training and mid-training share the representation and, where
+possible, the machinery. Each experiment answers one architectural question.
+
+Rules: principles §3 as tightened on 2026-12-08, so no new mechanism adds credit through another component. CR1-EM is
+frozen. ARCH-D is a labelled spike. Development data only; confirmation sets stay sealed. Compute is coordinated with
+qlm-f0.
+
+| id | question | design | learning | depends on | state |
+|---|---|---|---|---|---|
+| GRAPH-PRE-01 | Can graph-native contextual node features reproduce the research block? | dense per-node vector (engine req 6) written per token at push; a read returning node vectors; parity with `v6/archd_fixture.py` (D1: logits reproduced exactly) | none (parity) | qlm-f0's port after #70 | fixture ready |
+| GRAPH-PRE-02 | Can the interaction be acquired without downstream credit? | `v6/graphpre02.py`: conjunctions of data-statistical directions of the block output (PCA products; CCA with the target embedding, closed form), consumed by new readout rows fitted convexly with W fixed. Controls: 36 linear PCA features (capacity), shuffled-partner products (no within-state conjunction). Reference: ARCH-I (class B) −0.045 dev, −0.034 held-out | allowed: convex log-linear fit of one component; directions by PCA/CCA | quiet window ends | code ready |
+| GRAPH-PRE-03 | Can structural gains survive added transformations? | ARCH-D's argument-role regression (D1 0.83 → D4 0.45) as the diagnostic: the GRAPH-PRE-02 features added on top of the D1 read, then ARCH-S; compose by adding readout rows (the read's contribution unchanged) rather than refitting a shared stage | allowed (as 02) | 02 | design |
+| GRAPH-PRE-04 | Can learned edges carry transferable relationships? | edges from counted co-reference / argument statistics between token nodes; transfer test as in ARCH-PROBE-2 (active → passive) | counting, EM | 01 | design |
+| GRAPH-PRE-05 | Can graph transitions predict subsequent graph states? | target = the CHANGE of state between sentences (Δ of the sentence summary; which nodes enter, persist or leave), not the next sentence's representation (PRE-02 learned topic). Closed-form transition operator (ridge/CCA). Evaluation: next-vs-later discrimination on PRE-01 (where PRE-02's predictor scored cos 0.590 vs 0.595) | closed form | none (research layer) | design |
+| GRAPH-PRE-06 | Does a learned operation transfer from language to computation? | an operation acquired by mid-training's machinery (`qlm.capabilities`), applied to language-side node features | exact acquisition | 01, #71 | later |
+
+Carried over:
+- the comparator run on item set 2 (stopped for qlm-f0's qualification window);
+- the dv3c refit in a dedicated quiet window, with cached frames and resumable checkpoints (qlm-f0 coordinates).
+
+Lessons from WG-001 to WG-003 (q-lm-converge docs, on a 4.6-bit base):
+- what a node writes decides everything (word-valued writes carried nothing; successor-valued writes −0.01);
+- learned decoders over the accumulated graph were flat;
+- conjunctions gained about 0.01, all of it on tokens that were not retrieved.
+
+ARCH-D agrees: value, not addressing.
