@@ -27,7 +27,11 @@ import gmscore as GM  # noqa: E402
 import core  # noqa: E402
 
 G3 = AD.G3
-STATE = "runs/explore/archd-d1.npz"  # only its standardisation (mu2, sd2) and the frozen base are used
+# The state's producer: an archd state file; only its standardisation (mu2, sd2) and its base are used. Default: the
+# dv3 lineage (archd-d1); GP_STATE=runs/explore/archd-base-dv3c.npz is the clean (no class-C credit) dv3c lineage,
+# made by `python3 v6/graphpre05.py --make-base BASE NAME`.
+STATE = os.environ.get("GP_STATE", "runs/explore/archd-d1.npz")
+BASE = str(np.load(STATE)["base"])
 
 
 def sent_means(fr, lens):
@@ -38,7 +42,7 @@ def sent_means(fr, lens):
 
 def train_triples():
     class _A:
-        slice, base = "150000:170000", "runs/explore/bnd005-dv3-ro100k.npz"
+        slice, base = "150000:170000", BASE
     AD.A = _A
     st1 = AD.load_base(_A.base); win = int(st1["win"])
     a_, b_ = map(int, _A.slice.split(":")); END = len(core.vocab)
@@ -76,6 +80,20 @@ def feats(mp, mc):
 def cos(a, b):
     return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12))
 
+
+def make_base(base, name):
+    """A base-only archd state (no second block): the base path and the standardisation of its first-block output on
+    the training slice (as archd.fit computes it)."""
+    class _A:
+        slice, base_ = "150000:170000", base
+    _A.base = base; AD.A = _A
+    st1 = AD.load_base(base); win = int(st1["win"]); tr = AD.train_frame(st1, win, False)
+    np.savez(f"runs/explore/archd-{name}.npz", arm=np.array("base"), base=np.array(base), mu2=tr.mu2, sd2=tr.sd2)
+    print(f"runs/explore/archd-{name}.npz: base {base}, {tr.n} training rows")
+
+
+if __name__ == "__main__" and sys.argv[1] == "--make-base":
+    make_base(sys.argv[2], sys.argv[3]); sys.exit(0)
 
 if __name__ == "__main__":
     os.makedirs("runs/graphpre", exist_ok=True)

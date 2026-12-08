@@ -29,12 +29,13 @@ import graphpre05 as G5  # noqa: E402  (changes directory to the repository root
 import archgen as AG  # noqa: E402
 sys.argv = _argv
 GM, core, G3 = G5.GM, G5.core, G5.G3
-BASE = "runs/explore/bnd005-dv3-ro100k.npz"
+BASE = G5.BASE
+OUT = os.environ.get("GP_OUT", "runs/graphpre")
 
 
 def centroids():
     """C_w: mean NEXT-sentence state of training sentences containing w (as the next sentence). Counted."""
-    tr = np.load("runs/graphpre/states-train.npz"); Mn = tr["Mn"]
+    tr = np.load(f"{OUT}/states-train.npz"); Mn = tr["Mn"]
     # the triples' next sentences: rebuild their token lists in the same order as G5.train_triples
     lines = open("data/ts/train.txt").read().split("\n")[150000:170000]
     sids = [int(x) for x in open("data/ts/train.txt.story")][150000:170000]
@@ -57,7 +58,7 @@ def centroids():
 
 def main():
     os.makedirs("runs/graphpre", exist_ok=True)
-    tr = np.load("runs/graphpre/states-train.npz")
+    tr = np.load(f"{OUT}/states-train.npz")
     W = G5.ridge(np.stack([G5.feats(a, b) for a, b in zip(tr["Mp"], tr["Mc"])]), tr["Mn"]); mean_next = tr["Mn"].mean(0)
     C, L = centroids()
     sc = GM.Scorer(BASE); gm = sc.gm
@@ -91,7 +92,7 @@ def main():
     for arm in A.arms:
         mode = arm.replace("-ctl", ""); ctl = arm.endswith("-ctl"); t0 = time.time()
         tot = np.zeros(3); k = 0; cons = []
-        with open(f"runs/graphpre/gen-{arm}{A.tag}.jsonl", "w") as f:
+        with open(f"{OUT}/gen-{arm}{A.tag}.jsonl", "w") as f:
             for pi, (si, ctx) in enumerate(ps):
                 rng = np.random.default_rng([1, pi]); gm.reset(); state_gm.reset(); ms = []
                 for s in ctx:

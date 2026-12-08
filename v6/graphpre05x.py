@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import graphpre05 as G5  # noqa: E402  (changes directory to the repository root)
 
 P, GM, AD, core = G5.P, G5.GM, G5.AD, G5.core
-OUT = "runs/graphpre"
+OUT = os.environ.get("GP_OUT", "runs/graphpre")
 
 
 def cache(n, seeds):
@@ -44,7 +44,7 @@ def cache(n, seeds):
         print(f"cached set {seed}: {len(its)} items", flush=True)
     # held-out sequences: per story, the states of its sentences in order (block context as in training)
     class _A:
-        slice, base = "170000:175000", "runs/explore/bnd005-dv3-ro100k.npz"
+        slice, base = "170000:175000", G5.BASE
     AD.A = _A
     st1 = AD.load_base(_A.base); win = int(st1["win"])
     lines = open("data/ts/train.txt").read().split("\n")[170000:175000]
