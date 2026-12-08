@@ -148,11 +148,54 @@ def recur(H):
     json.dump(summ, open(f"{OUT}/pre05d-recur.json", "w"), indent=1)
 
 
+def kmeans(X, K, iters=25, seed=0):
+    rng = np.random.default_rng(seed); cen = X[rng.choice(len(X), K, replace=False)]
+    for _ in range(iters):
+        z = ((X[:, None, :] - cen[None]) ** 2).sum(-1).argmin(1)
+        cen = np.stack([X[z == k].mean(0) if (z == k).any() else cen[k] for k in range(K)])
+    return cen, z
+
+
+def mixcos(Ks):
+    """05G with cosine scoring (the scale-free score GRAPH-PRE-05 uses).
+      em-max   EM components (mixture of regressions, constant weights); score = max_k cos(x W_k, m(c)): each candidate
+               is explained by its best transition (the component is chosen by the outcome, not the context).
+      gate     contexts clustered by k-means on [m_t, m_t - m_{t-1}] (no labels); one ridge operator per cluster;
+               score = cos(x W_z(x), m(c)): the context selects the transition (hard gate, closed form).
+      gate-soft  as gate, weights softmax(-|x - c_k|^2 / T) over clusters, T the mean within-cluster squared distance."""
+    tr = np.load(f"{OUT}/states-train.npz"); X = X_of(tr["Mp"], tr["Mc"]); Y = tr["Mn"]
+    sets = {s: np.load(f"{OUT}/states-s{s}.npz") for s in (1, 2)}
+    Xg = X[:, :-1]; mu, sd = Xg.mean(0), Xg.std(0) + 1e-9; Z = (Xg - mu) / sd
+    res = {}
+    for K in Ks:
+        W, s2, pi = em(X, Y, K) if K > 1 else ([G5.ridge(X, Y)], None, None)
+        cen, z = kmeans(Z, K) if K > 1 else (Z.mean(0)[None], np.zeros(len(Z), int))
+        Wg = [G5.ridge(X[z == k], Y[z == k]) if (z == k).sum() > 50 else G5.ridge(X, Y) for k in range(K)]
+        T = float(((Z - cen[z]) ** 2).sum(1).mean())
+        row = {"sizes": np.bincount(z, minlength=K).tolist()}
+        for s, d in sets.items():
+            em_sc, g_sc, gs_sc = [], [], []
+            for c, q in zip(d["ctx"], d["cand"]):
+                x = X_of(c[0], c[1]); zx = (x[:-1] - mu) / sd
+                em_sc.append([max(G5.cos(x @ Wk, m) for Wk in W) for m in q])
+                k = int(((cen - zx) ** 2).sum(1).argmin()); g_sc.append([G5.cos(x @ Wg[k], m) for m in q])
+                a = -((cen - zx) ** 2).sum(1) / T; a = np.exp(a - a.max()); a /= a.sum()
+                ph = sum(a[j] * (x @ Wg[j]) for j in range(K)); gs_sc.append([G5.cos(ph, m) for m in q])
+            for name, v in (("em-max", em_sc), ("gate", g_sc), ("gate-soft", gs_sc)):
+                row[f"{name} set{s}"] = rates(v)
+        res[K] = row
+        for name in ("em-max", "gate", "gate-soft"):
+            print(f"K={K:2d} {name:9s} | " + " | ".join(f"set {s}: " + " ".join(f"{a} {b:.3f}" for a, b in row[f'{name} set{s}'].items()) for s in (1, 2)), flush=True)
+    json.dump(res, open(f"{OUT}/pre05g-mixcos.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "cache":
         cache(int(sys.argv[2]), [int(s) for s in sys.argv[3:]])
     elif cmd == "mix":
         mix([int(k) for k in sys.argv[2:]])
+    elif cmd == "mixcos":
+        mixcos([int(k) for k in sys.argv[2:]])
     elif cmd == "recur":
         recur(int(sys.argv[2]))
