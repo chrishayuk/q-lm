@@ -138,7 +138,10 @@ def main():
                 if not set(qs) - used or best["node"] is None:
                     break  # every observed quantity consumed, or no written result to re-address
                 lp = grk.log_posterior(w + C.state_features(it.g))
-                nxt = C.invoke_step(it.g, it.goal, caps, lp, bind, it.ops(), require=best["node"], write=write, **BOUNDS)
+                # operands: the observed quantities and the chosen result (other candidates stay on the graph as
+                # alternatives, linked from the goal by their probability, but are not re-read)
+                ops = [(n, f) for n, f in it.ops() if "kind:quantity" in f or n == best["node"]]
+                nxt = C.invoke_step(it.g, it.goal, caps, lp, bind, ops, require=best["node"], write=write, **BOUNDS)
                 if not nxt:
                     break
                 best = nxt[0]; used |= set(best["operands"]); chain.append(names[best["cap"]])
