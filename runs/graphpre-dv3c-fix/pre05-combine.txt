@@ -1,0 +1,12 @@
+cr1    npmi STATE     alpha   500 (set 1, n 300) | set 2 (n 300) LM: 4way 0.303 >LATER 0.580 >PAST 0.407 >OTHER 0.907 | LM+op: 4way 0.407 >LATER 0.653 >PAST 0.677 >OTHER 0.740
+cr1    raw  STATE     alpha  5000 (set 1, n 300) | set 2 (n 300) LM: 4way 0.193 >LATER 0.597 >PAST 0.327 >OTHER 0.547 | LM+op: 4way 0.410 >LATER 0.650 >PAST 0.693 >OTHER 0.720
+tfst   npmi STATE     alpha   100 (set 1, n 300) | set 2 (n 300) LM: 4way 0.337 >LATER 0.540 >PAST 0.527 >OTHER 0.763 | LM+op: 4way 0.433 >LATER 0.660 >PAST 0.683 >OTHER 0.753
+tfst   raw  STATE     alpha  2000 (set 1, n 300) | set 2 (n 300) LM: 4way 0.233 >LATER 0.593 >PAST 0.387 >OTHER 0.540 | LM+op: 4way 0.417 >LATER 0.650 >PAST 0.700 >OTHER 0.713
+cr1    npmi POSITION  alpha   100 (set 1, n 300) | set 2 (n 300) LM: 4way 0.303 >LATER 0.580 >PAST 0.407 >OTHER 0.907 | LM+op: 4way 0.347 >LATER 0.583 >PAST 0.617 >OTHER 0.670
+cr1    raw  POSITION  alpha  2000 (set 1, n 300) | set 2 (n 300) LM: 4way 0.193 >LATER 0.597 >PAST 0.327 >OTHER 0.547 | LM+op: 4way 0.267 >LATER 0.563 >PAST 0.643 >OTHER 0.497
+tfst   npmi POSITION  alpha    10 (set 1, n 300) | set 2 (n 300) LM: 4way 0.337 >LATER 0.540 >PAST 0.527 >OTHER 0.763 | LM+op: 4way 0.360 >LATER 0.563 >PAST 0.570 >OTHER 0.770
+tfst   raw  POSITION  alpha  5000 (set 1, n 300) | set 2 (n 300) LM: 4way 0.233 >LATER 0.593 >PAST 0.387 >OTHER 0.540 | LM+op: 4way 0.253 >LATER 0.547 >PAST 0.660 >OTHER 0.477
+cr1    npmi LAST      alpha   100 (set 1, n 300) | set 2 (n 300) LM: 4way 0.303 >LATER 0.580 >PAST 0.407 >OTHER 0.907 | LM+op: 4way 0.303 >LATER 0.570 >PAST 0.497 >OTHER 0.727
+cr1    raw  LAST      alpha  5000 (set 1, n 300) | set 2 (n 300) LM: 4way 0.193 >LATER 0.597 >PAST 0.327 >OTHER 0.547 | LM+op: 4way 0.293 >LATER 0.543 >PAST 0.540 >OTHER 0.657
+tfst   npmi LAST      alpha     2 (set 1, n 300) | set 2 (n 300) LM: 4way 0.337 >LATER 0.540 >PAST 0.527 >OTHER 0.763 | LM+op: 4way 0.337 >LATER 0.543 >PAST 0.533 >OTHER 0.783
+tfst   raw  LAST      alpha   100 (set 1, n 300) | set 2 (n 300) LM: 4way 0.233 >LATER 0.593 >PAST 0.387 >OTHER 0.540 | LM+op: 4way 0.250 >LATER 0.607 >PAST 0.453 >OTHER 0.583

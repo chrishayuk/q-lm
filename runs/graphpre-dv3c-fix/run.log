@@ -1,0 +1,30 @@
+=== LEARNING-CURVE-001 cell coop100k-gen003 at 2026-12-08T20:17:05Z: d 64, N_rep 100000, N_att 15000, N_ro 30000; arms ['U']; 631707.72 h to the deadline; representations data/ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 2517565 over 396605 positions; 1s; peak RSS 0.58 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-py-main/qlm/__init__.py); parity {'att': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 199474, 'pairs': 1281175, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 7.374201810674636e-15, 'seconds': 5.347901344299316}, 'ro': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 396605, 'pairs': 2517565, 'seconds': 1.891706943511963}, 'fit': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 14199, 'pairs': 95751, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 1.8183504546334802e-15, 'seconds': 0.3704221248626709}, 'sel': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 25865, 'pairs': 160342, 'seconds': 0.0906991958618164}}
+17444 training triples (36s); fit R2 STATE 0.222 DELTA 0.488
+set 1 LAST   4way 0.273 TRUE>LATER 0.510 TRUE>PAST 0.513 TRUE>OTHER 0.627
+set 1 STATE  4way 0.380 TRUE>LATER 0.643 TRUE>PAST 0.617 TRUE>OTHER 0.667
+set 1 DELTA  4way 0.303 TRUE>LATER 0.573 TRUE>PAST 0.640 TRUE>OTHER 0.543
+set 1 DELTA0 4way 0.230 TRUE>LATER 0.373 TRUE>PAST 0.767 TRUE>OTHER 0.560
+set 1 SAMESTORY 4way 0.163 TRUE>LATER 0.497 TRUE>PAST 0.317 TRUE>OTHER 0.630
+set 1 POSITION 4way 0.287 TRUE>LATER 0.570 TRUE>PAST 0.657 TRUE>OTHER 0.483
+set 2 LAST   4way 0.290 TRUE>LATER 0.543 TRUE>PAST 0.533 TRUE>OTHER 0.657
+set 2 STATE  4way 0.413 TRUE>LATER 0.653 TRUE>PAST 0.693 TRUE>OTHER 0.710
+set 2 DELTA  4way 0.290 TRUE>LATER 0.550 TRUE>PAST 0.643 TRUE>OTHER 0.510
+set 2 DELTA0 4way 0.270 TRUE>LATER 0.390 TRUE>PAST 0.803 TRUE>OTHER 0.513
+set 2 SAMESTORY 4way 0.197 TRUE>LATER 0.527 TRUE>PAST 0.347 TRUE>OTHER 0.667
+set 2 POSITION 4way 0.253 TRUE>LATER 0.540 TRUE>PAST 0.660 TRUE>OTHER 0.480
+=== LEARNING-CURVE-001 cell coop100k-gen003 at 2026-12-08T20:20:03Z: d 64, N_rep 100000, N_att 15000, N_ro 30000; arms ['U']; 631707.67 h to the deadline; representations data/ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 2517565 over 396605 positions; 1s; peak RSS 0.57 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-py-main/qlm/__init__.py); parity {'att': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 199474, 'pairs': 1281175, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 7.374201810674636e-15, 'seconds': 5.308556079864502}, 'ro': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 396605, 'pairs': 2517565, 'seconds': 1.8297460079193115}, 'fit': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 14199, 'pairs': 95751, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 1.8183504546334802e-15, 'seconds': 0.35536813735961914}, 'sel': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 25865, 'pairs': 160342, 'seconds': 0.09001016616821289}}
+cached set 1: 300 items
+cached set 2: 300 items
+cached 5000 held-out sentences in 352 stories
+=== LEARNING-CURVE-001 cell coop100k-gen003 at 2026-12-08T20:23:09Z: d 64, N_rep 100000, N_att 15000, N_ro 30000; arms ['U']; 631707.61 h to the deadline; representations data/ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 2517565 over 396605 positions; 1s; peak RSS 0.54 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-py-main/qlm/__init__.py); parity {'att': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 199474, 'pairs': 1281175, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 7.374201810674636e-15, 'seconds': 5.504709959030151}, 'ro': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 396605, 'pairs': 2517565, 'seconds': 1.8491740226745605}, 'fit': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 14199, 'pairs': 95751, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 1.8183504546334802e-15, 'seconds': 0.3701331615447998}, 'sel': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 25865, 'pairs': 160342, 'seconds': 0.0899360179901123}}
+h=1 n  4296 | cos to observed: recursive 0.439 one-step 0.439 mean 0.119 | rank among story: recursive 0.782 one-step 0.782 mean 0.551
+h=2 n  3944 | cos to observed: recursive 0.370 one-step 0.433 mean 0.134 | rank among story: recursive 0.677 one-step 0.773 mean 0.570
+h=3 n  3594 | cos to observed: recursive 0.344 one-step 0.433 mean 0.141 | rank among story: recursive 0.625 one-step 0.768 mean 0.577
+h=4 n  3246 | cos to observed: recursive 0.321 one-step 0.433 mean 0.144 | rank among story: recursive 0.595 one-step 0.767 mean 0.578
+exit 0
