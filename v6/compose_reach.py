@@ -12,7 +12,7 @@ Per withheld program P (each library capability whose own execution halts on sca
   runs       domain-correct argument sets, by the library's declared input types: bool in {0, 1}, int in 0..--maxarg
              (--runs sets); an all-Boolean program is checked on its WHOLE domain (no fresh inputs remain)
   depth      max_steps d = 1..--depth, each a separate bounded cycle (beam, expansions, work and rejected nodes bounded)
-  EXPLAINS   a chain TEMPLATE (operations and operand references: input k, constant c, step s output o) accepted on
+  EXPLAINS   a chain TEMPLATE that reads at least one input (constant templates are excluded) and is (operations and operand references: input k, constant c, step s output o) accepted on
              EVERY sampled run: functional equivalence on the sample, not a per-run coincidence
   FRESH      the explaining templates re-checked on --fresh new argument sets from a wider range (--maxarg .. 2x):
              a template counts as generalising if it is accepted on every fresh run too
@@ -66,7 +66,9 @@ def cycle(caps, args, want, depth):
                       invoke=dict(caps=caps, address=lambda p: [0.0] * len(caps), bind=C.BindTable(0.5), top_caps=len(caps),
                                   max_operands=len(args) + len(CONSTS) + 8, max_bindings=4096, bindings="with_repetition",
                                   result_bits=4096, work_bits=8192))
-    acc = {c["template_id"]: c["template"] for c in out["chains"] if c["verdict"] == "accept"}
+    # a template that reads no input is constant: it can match a sample but explains nothing (counted apart)
+    acc = {c["template_id"]: c["template"] for c in out["chains"] if c["verdict"] == "accept"
+           and any("input" in r for s in c["template"] for r in s["operands"])}
     cost = {"status": out["status"], "expansions": out["expansions_by_kind"]["invoke"], "work": out["work_by_kind"]["invoke"],
             "rejected": len(out["rejected"]), "seconds": time.time() - t0}
     return acc, cost
@@ -79,25 +81,36 @@ if __name__ == "__main__":
         types = cap.get("types") or ["int"] * len(cap["operation"]["interface"]["inputs"]); rs, fs = [], []
 
         def draw(lo, hi):  # domain-correct: the library's declared input types (bool -> {0, 1}, int -> lo..hi)
-            return [int(rng.integers(0, 2)) if t == "bool" else int(rng.integers(lo, hi + 1)) for t in types]
+            a = [int(rng.integers(0, 2)) if t == "bool" else int(rng.integers(lo, hi + 1)) for t in types]
+            ints = [i for i, t in enumerate(types) if t != "bool"]
+            if len(ints) >= 2 and rng.random() < 1 / 3:  # ties: equal arguments are a boundary random draws rarely hit
+                i, j = rng.choice(ints, 2, replace=False); a[int(j)] = a[int(i)]
+            return a
+
+        def sample(lo, hi, n, have):
+            """n distinct argument sets whose outputs are not all the same (so a constant cannot explain them)."""
+            out = []
+            for _ in range(n * 30):
+                a = draw(lo, hi)
+                if a in [r[0] for r in out] or a in have:
+                    continue
+                y = answer(cap["operation"], a)
+                if y is None:
+                    continue
+                if len(out) == n - 1 and len({r[1] for r in out} | {y}) == 1:
+                    continue  # the last slot waits for a different output
+                out.append((a, y))
+                if len(out) == n:
+                    break
+            return out
         try:
             if all(t == "bool" for t in types):  # the whole domain: every run, nothing left to be fresh
                 import itertools
                 rs = [(list(a), answer(cap["operation"], list(a))) for a in itertools.product((0, 1), repeat=len(types))]
                 rs = [r for r in rs if r[1] is not None]
             else:
-                for _ in range(A.runs * 8):
-                    a = draw(0, A.maxarg); y = answer(cap["operation"], a)
-                    if y is not None and a not in [r[0] for r in rs]:
-                        rs.append((a, y))
-                    if len(rs) == A.runs:
-                        break
-                for _ in range(A.fresh * 8):
-                    a = draw(A.maxarg + 1, 2 * A.maxarg); y = answer(cap["operation"], a)
-                    if y is not None and a not in [f[0] for f in fs]:
-                        fs.append((a, y))
-                    if len(fs) == A.fresh:
-                        break
+                rs = sample(0, A.maxarg, A.runs, [])
+                fs = sample(A.maxarg + 1, 2 * A.maxarg, A.fresh, [r[0] for r in rs])
         except Exception as e:  # noqa: BLE001  (memory-reading programs need memory inputs: out of scope here)
             print(f"skip {name}: {type(e).__name__}", flush=True); continue
         if len(rs) >= min(A.runs, 2 ** len(types)):
@@ -128,6 +141,7 @@ if __name__ == "__main__":
                 acc, c = cycle(caps, a, y, d); gen &= set(acc)
             rec["by_depth"][d] = {"explaining": len(common or []), "generalising": len(gen),
                                   "example": [ids.get(s["op"], s["op"][:8]) + str(s["operands"]) for s in tmpl[sorted(gen or common)[0]]] if common else None,
+                                  "outputs": sorted({y for _, y in runs[P]}),
                                   "cost": {k: float(np.sum([c[k] for c in cost])) for k in ("expansions", "work", "rejected", "seconds")},
                                   "status": [c["status"] for c in cost]}
             if gen:

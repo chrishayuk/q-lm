@@ -1,0 +1,1186 @@
+{
+ "args": {
+  "depth": 2,
+  "runs": 6,
+  "fresh": 4,
+  "maxarg": 12,
+  "beam": 1048576,
+  "expansions": 2000000,
+  "lofo": true,
+  "only": null,
+  "seed": 0,
+  "lib": "/Users/christopherhay/chris-source/qlm/crates/qlm-synth/tests/fixtures/curriculum001-library.json"
+ },
+ "programs": {
+  "arithmetic.abs_diff": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1890.0,
+      "work": 5581.0,
+      "rejected": 1740.0,
+      "seconds": 0.018749713897705078
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1283580.0,
+      "work": 3246433.0,
+      "rejected": 1087882.0,
+      "seconds": 24.951714277267456
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.add": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 3155.0,
+      "work": 9857.0,
+      "rejected": 3017.0,
+      "seconds": 0.031279563903808594
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "exhausted"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1277901.0,
+      "work": 3636560.0,
+      "rejected": 1228460.0,
+      "seconds": 19.809537410736084
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "exhausted"
+     ]
+    }
+   }
+  },
+  "arithmetic.compare": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1265.0,
+      "work": 2711.0,
+      "rejected": 1060.0,
+      "seconds": 0.011803627014160156
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1536351.0,
+      "work": 3878311.0,
+      "rejected": 1355609.0,
+      "seconds": 27.170002222061157
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.divides": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 3790.0,
+      "work": 12325.0,
+      "rejected": 2527.0,
+      "seconds": 0.04425835609436035
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 58,
+     "generalising": 56,
+     "example": [
+      "logic.equal[{'input': 1}, {'input': 0}]",
+      "logic.majority3[{'input': 1}, {'constant': 1}, {'step': 0, 'output': 0}]"
+     ],
+     "cost": {
+      "expansions": 1532578.0,
+      "work": 4524058.0,
+      "rejected": 983062.0,
+      "seconds": 38.918203830718994
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 2
+  },
+  "arithmetic.double": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 348.0,
+      "work": 1013.0,
+      "rejected": 348.0,
+      "seconds": 0.0036058425903320312
+     },
+     "status": [
+      "exhausted"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 98723.0,
+      "work": 261052.0,
+      "rejected": 98375.0,
+      "seconds": 1.310992956161499
+     },
+     "status": [
+      "exhausted"
+     ]
+    }
+   }
+  },
+  "arithmetic.is_zero": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 11,
+     "generalising": 11,
+     "example": [
+      "logic.between[{'constant': 0}, {'constant': 1}, {'input': 0}]"
+     ],
+     "cost": {
+      "expansions": 2096.0,
+      "work": 4888.0,
+      "rejected": 1380.0,
+      "seconds": 0.021025896072387695
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "arithmetic.less_than": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 5,
+     "generalising": 5,
+     "example": [
+      "logic.between[{'input': 0}, {'constant': 1}, {'input': 1}]"
+     ],
+     "cost": {
+      "expansions": 3790.0,
+      "work": 12090.0,
+      "rejected": 2553.0,
+      "seconds": 0.04052925109863281
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "arithmetic.max2": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 3790.0,
+      "work": 13063.0,
+      "rejected": 3390.0,
+      "seconds": 0.03946661949157715
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 18,
+     "generalising": 18,
+     "example": [
+      "logic.between[{'input': 0}, {'constant': 0}, {'input': 1}]",
+      "logic.if_then_else[{'step': 0, 'output': 0}, {'input': 1}, {'input': 0}]"
+     ],
+     "cost": {
+      "expansions": 1532638.0,
+      "work": 4753490.0,
+      "rejected": 1391232.0,
+      "seconds": 26.787235736846924
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 2
+  },
+  "arithmetic.min2": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 2,
+     "generalising": 2,
+     "example": [
+      "program.clamp[{'input': 1}, {'constant': 0}, {'input': 0}]"
+     ],
+     "cost": {
+      "expansions": 3790.0,
+      "work": 11936.0,
+      "rejected": 2965.0,
+      "seconds": 0.04193115234375
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "arithmetic.mod_add": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 3114.0,
+      "work": 9803.0,
+      "rejected": 2318.0,
+      "seconds": 0.03218889236450195
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 2860012.0,
+      "work": 8415983.0,
+      "rejected": 2176206.0,
+      "seconds": 79.35521268844604
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.monus": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 630.0,
+      "work": 2138.0,
+      "rejected": 630.0,
+      "seconds": 0.006474971771240234
+     },
+     "status": [
+      "exhausted"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 765153.0,
+      "work": 2145048.0,
+      "rejected": 734296.0,
+      "seconds": 12.279299259185791
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.multiply": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1265.0,
+      "work": 3626.0,
+      "rejected": 992.0,
+      "seconds": 0.013540983200073242
+     },
+     "status": [
+      "reached",
+      "exhausted"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 513693.0,
+      "work": 1351636.0,
+      "rejected": 400252.0,
+      "seconds": 10.645071029663086
+     },
+     "status": [
+      "reached",
+      "exhausted"
+     ]
+    }
+   }
+  },
+  "arithmetic.predecessor": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1044.0,
+      "work": 2787.0,
+      "rejected": 1041.0,
+      "seconds": 0.010699272155761719
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 297373.0,
+      "work": 729161.0,
+      "rejected": 295697.0,
+      "seconds": 4.061412334442139
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.quotient": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1265.0,
+      "work": 3398.0,
+      "rejected": 994.0,
+      "seconds": 0.013000249862670898
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1032507.0,
+      "work": 2526891.0,
+      "rejected": 746652.0,
+      "seconds": 22.78115487098694
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.remainder": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1265.0,
+      "work": 3401.0,
+      "rejected": 995.0,
+      "seconds": 0.014503955841064453
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1019079.0,
+      "work": 2940896.0,
+      "rejected": 850192.0,
+      "seconds": 20.172975301742554
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.square": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 348.0,
+      "work": 1107.0,
+      "rejected": 348.0,
+      "seconds": 0.0037450790405273438
+     },
+     "status": [
+      "exhausted"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 98723.0,
+      "work": 281672.0,
+      "rejected": 98375.0,
+      "seconds": 1.3722150325775146
+     },
+     "status": [
+      "exhausted"
+     ]
+    }
+   }
+  },
+  "arithmetic.subtract": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1270.0,
+      "work": 2617.0,
+      "rejected": 1263.0,
+      "seconds": 0.011429071426391602
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 521296.0,
+      "work": 1037375.0,
+      "rejected": 517929.0,
+      "seconds": 6.9380128383636475
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "arithmetic.successor": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 2,
+     "generalising": 2,
+     "example": [
+      "logic.or[{'input': 0}, {'constant': 1}]"
+     ],
+     "cost": {
+      "expansions": 2088.0,
+      "work": 5982.0,
+      "rejected": 2076.0,
+      "seconds": 0.020404577255249023
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "arithmetic.triangular": {
+   "library": 14,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 348.0,
+      "work": 1154.0,
+      "rejected": 348.0,
+      "seconds": 0.0035393238067626953
+     },
+     "status": [
+      "exhausted"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 98728.0,
+      "work": 291787.0,
+      "rejected": 98380.0,
+      "seconds": 1.3784241676330566
+     },
+     "status": [
+      "exhausted"
+     ]
+    }
+   }
+  },
+  "logic.and": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 6,
+     "generalising": 6,
+     "example": [
+      "arithmetic.min2[{'input': 1}, {'input': 0}]"
+     ],
+     "cost": {
+      "expansions": 1966.0,
+      "work": 3398.0,
+      "rejected": 986.0,
+      "seconds": 0.0211029052734375
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "logic.between": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 3182.0,
+      "work": 14641.0,
+      "rejected": 2382.0,
+      "seconds": 0.04150867462158203
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 24,
+     "generalising": 0,
+     "example": [
+      "arithmetic.mod_add[{'constant': 1}, {'input': 2}, {'input': 1}]",
+      "arithmetic.mod_add[{'step': 0, 'output': 0}, {'input': 0}, {'constant': 2}]"
+     ],
+     "cost": {
+      "expansions": 1542697.0,
+      "work": 6351569.0,
+      "rejected": 1053212.0,
+      "seconds": 46.4909393787384
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "logic.equal": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 121,
+     "generalising": 121,
+     "example": [
+      "arithmetic.subtract[{'constant': 1}, {'constant': 1}]"
+     ],
+     "cost": {
+      "expansions": 3039.0,
+      "work": 9271.0,
+      "rejected": 1877.0,
+      "seconds": 0.03652000427246094
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "logic.if_then_else": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1552.0,
+      "work": 4525.0,
+      "rejected": 1382.0,
+      "seconds": 0.016654014587402344
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1261171.0,
+      "work": 3920944.0,
+      "rejected": 1170488.0,
+      "seconds": 28.05263900756836
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "logic.implies": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1966.0,
+      "work": 3398.0,
+      "rejected": 1221.0,
+      "seconds": 0.021109342575073242
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 110,
+     "generalising": 110,
+     "example": [
+      "arithmetic.divides[{'input': 0}, {'constant': 2}]",
+      "program.clamp[{'step': 0, 'output': 0}, {'input': 1}, {'constant': 1}]"
+     ],
+     "cost": {
+      "expansions": 476980.0,
+      "work": 817012.0,
+      "rejected": 292814.0,
+      "seconds": 10.064247846603394
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 2
+  },
+  "logic.majority3": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 4350.0,
+      "work": 7237.0,
+      "rejected": 2124.0,
+      "seconds": 0.04773283004760742
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1552717.0,
+      "work": 2583823.0,
+      "rejected": 767335.0,
+      "seconds": 40.4459593296051
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "logic.nand": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1966.0,
+      "work": 3398.0,
+      "rejected": 1270.0,
+      "seconds": 0.2254328727722168
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 100,
+     "generalising": 100,
+     "example": [
+      "program.clamp[{'input': 0}, {'constant': 0}, {'input': 1}]",
+      "arithmetic.is_zero[{'step': 0, 'output': 0}]"
+     ],
+     "cost": {
+      "expansions": 476980.0,
+      "work": 817012.0,
+      "rejected": 302951.0,
+      "seconds": 9.872621536254883
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 2
+  },
+  "logic.not": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 11,
+     "generalising": 11,
+     "example": [
+      "arithmetic.mod_add[{'constant': 1}, {'input': 0}, {'constant': 2}]"
+     ],
+     "cost": {
+      "expansions": 602.0,
+      "work": 1061.0,
+      "rejected": 381.0,
+      "seconds": 0.007525205612182617
+     },
+     "status": [
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "logic.not_equal": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 72,
+     "generalising": 72,
+     "example": [
+      "program.clamp[{'constant': 2}, {'constant': 0}, {'constant': 1}]"
+     ],
+     "cost": {
+      "expansions": 3083.0,
+      "work": 10112.0,
+      "rejected": 2218.0,
+      "seconds": 0.03668999671936035
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "logic.or": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 6,
+     "generalising": 6,
+     "example": [
+      "program.clamp[{'input': 1}, {'input': 0}, {'constant': 1}]"
+     ],
+     "cost": {
+      "expansions": 1966.0,
+      "work": 3398.0,
+      "rejected": 1136.0,
+      "seconds": 0.02024221420288086
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "logic.xor": {
+   "library": 22,
+   "by_depth": {
+    "1": {
+     "explaining": 4,
+     "generalising": 4,
+     "example": [
+      "arithmetic.mod_add[{'input': 0}, {'input': 1}, {'constant': 2}]"
+     ],
+     "cost": {
+      "expansions": 1966.0,
+      "work": 3398.0,
+      "rejected": 1110.0,
+      "seconds": 0.02163982391357422
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  },
+  "program.clamp": {
+   "library": 30,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 4458.0,
+      "work": 13025.0,
+      "rejected": 4115.0,
+      "seconds": 0.045675039291381836
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 71,
+     "generalising": 43,
+     "example": [
+      "logic.implies[{'input': 2}, {'input': 0}]",
+      "logic.if_then_else[{'step': 0, 'output': 0}, {'input': 2}, {'input': 1}]"
+     ],
+     "cost": {
+      "expansions": 6129955.0,
+      "work": 18730170.0,
+      "rejected": 5594538.0,
+      "seconds": 147.84468054771423
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 2
+  },
+  "program.josephus": {
+   "library": 30,
+   "by_depth": {
+    "1": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 2841.0,
+      "work": 8310.0,
+      "rejected": 2156.0,
+      "seconds": 0.031990766525268555
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached"
+     ]
+    },
+    "2": {
+     "explaining": 0,
+     "generalising": 0,
+     "example": null,
+     "cost": {
+      "expansions": 1984739.0,
+      "work": 5926521.0,
+      "rejected": 1582879.0,
+      "seconds": 49.82051920890808
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   }
+  },
+  "program.sign": {
+   "library": 30,
+   "by_depth": {
+    "1": {
+     "explaining": 19,
+     "generalising": 19,
+     "example": [
+      "logic.implies[{'constant': 1}, {'input': 0}]"
+     ],
+     "cost": {
+      "expansions": 3254.0,
+      "work": 7241.0,
+      "rejected": 2154.0,
+      "seconds": 0.03437447547912598
+     },
+     "status": [
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached",
+      "reached"
+     ]
+    }
+   },
+   "min_depth": 1
+  }
+ },
+ "reached": [
+  "arithmetic.divides",
+  "arithmetic.is_zero",
+  "arithmetic.less_than",
+  "arithmetic.max2",
+  "arithmetic.min2",
+  "arithmetic.successor",
+  "logic.and",
+  "logic.equal",
+  "logic.implies",
+  "logic.nand",
+  "logic.not",
+  "logic.not_equal",
+  "logic.or",
+  "logic.xor",
+  "program.clamp",
+  "program.sign"
+ ],
+ "by_min_depth": {
+  "1": 11,
+  "2": 5
+ }
+}
