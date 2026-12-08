@@ -1,5 +1,22 @@
 # Q-LM: instructions for agents
 
+## Architecture (2026-12-08): read the engine's docs/architecture first
+
+QLM is now graph-native **by requirement**. The canonical architecture and its principles are in the engine repository
+(`qlm`): `docs/architecture/README.md` and `docs/architecture/principles.md`. Every experiment here follows them:
+- **Use the engine.** Experiments call `import qlm` for every mechanism the engine has, and do not run a Python copy.
+  Names in `qlm.transitional` must not be built on.
+- **Answer the five questions** of principles.md §5 before building a mechanism:
+  1. Its element.
+  2. Shared state: no private stores.
+  3. Common contracts: `Address`, `qlm_program::exec`, weighted selection.
+  4. Allowed learning.
+  5. Generality.
+
+  A mechanism that cannot answer them is a labelled spike. It does not become a candidate.
+- **No new Python wrapper layers over a candidate** (the cr1-em stack is the last one), no new private
+  per-document stores, and no new gate families.
+
 ## Architectural principles (adopted 2026-12-02)
 
 The canonical statement is in the engine's `AGENTS.md` (`qlm`). This copy applies to the experiments here; if
