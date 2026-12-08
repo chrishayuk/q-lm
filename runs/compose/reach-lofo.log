@@ -8,37 +8,3 @@ skip program.read_var: ValueError
 skip sequence.element_at: ValueError
 skip sequence.length: ValueError
 33 programs with halting scalar runs; targets 33; depth 1..2, beam 1048576, LOFO
-arithmetic.abs_diff      lib 14 | not reached | cost d1:1890x/0.0s d2:1283580x/25.0s
-arithmetic.add           lib 14 | not reached | cost d1:3155x/0.0s d2:1277901x/19.8s
-arithmetic.compare       lib 14 | not reached | cost d1:1265x/0.0s d2:1536351x/27.2s
-arithmetic.divides       lib 14 | REACHED depth 2 (58 templates; e.g. ["logic.equal[{'input': 1}, {'input': 0}]", "logic.majority3[{'input': 1}, {'constant': 1}, {'step': 0, 'output': 0}]"]) | cost d1:3790x/0.0s d2:1532578x/38.9s
-arithmetic.double        lib 14 | not reached | cost d1:348x/0.0s d2:98723x/1.3s
-arithmetic.is_zero       lib 14 | REACHED depth 1 (11 templates; e.g. ["logic.between[{'constant': 0}, {'constant': 1}, {'input': 0}]"]) | cost d1:2096x/0.0s
-arithmetic.less_than     lib 14 | REACHED depth 1 (5 templates; e.g. ["logic.between[{'input': 0}, {'constant': 1}, {'input': 1}]"]) | cost d1:3790x/0.0s
-arithmetic.max2          lib 14 | REACHED depth 2 (18 templates; e.g. ["logic.between[{'input': 0}, {'constant': 0}, {'input': 1}]", "logic.if_then_else[{'step': 0, 'output': 0}, {'input': 1}, {'input': 0}]"]) | cost d1:3790x/0.0s d2:1532638x/26.8s
-arithmetic.min2          lib 14 | REACHED depth 1 (2 templates; e.g. ["program.clamp[{'input': 1}, {'constant': 0}, {'input': 0}]"]) | cost d1:3790x/0.0s
-arithmetic.mod_add       lib 14 | not reached | cost d1:3114x/0.0s d2:2860012x/79.4s
-arithmetic.monus         lib 14 | not reached | cost d1:630x/0.0s d2:765153x/12.3s
-arithmetic.multiply      lib 14 | not reached | cost d1:1265x/0.0s d2:513693x/10.6s
-arithmetic.predecessor   lib 14 | not reached | cost d1:1044x/0.0s d2:297373x/4.1s
-arithmetic.quotient      lib 14 | not reached | cost d1:1265x/0.0s d2:1032507x/22.8s
-arithmetic.remainder     lib 14 | not reached | cost d1:1265x/0.0s d2:1019079x/20.2s
-arithmetic.square        lib 14 | not reached | cost d1:348x/0.0s d2:98723x/1.4s
-arithmetic.subtract      lib 14 | not reached | cost d1:1270x/0.0s d2:521296x/6.9s
-arithmetic.successor     lib 14 | REACHED depth 1 (2 templates; e.g. ["logic.or[{'input': 0}, {'constant': 1}]"]) | cost d1:2088x/0.0s
-arithmetic.triangular    lib 14 | not reached | cost d1:348x/0.0s d2:98728x/1.4s
-logic.and                lib 22 | REACHED depth 1 (6 templates; e.g. ["arithmetic.min2[{'input': 1}, {'input': 0}]"]) | cost d1:1966x/0.0s
-logic.between            lib 22 | not reached | cost d1:3182x/0.0s d2:1542697x/46.5s
-logic.equal              lib 22 | REACHED depth 1 (121 templates; e.g. ["arithmetic.subtract[{'constant': 1}, {'constant': 1}]"]) | cost d1:3039x/0.0s
-logic.if_then_else       lib 22 | not reached | cost d1:1552x/0.0s d2:1261171x/28.1s
-logic.implies            lib 22 | REACHED depth 2 (110 templates; e.g. ["arithmetic.divides[{'input': 0}, {'constant': 2}]", "program.clamp[{'step': 0, 'output': 0}, {'input': 1}, {'constant': 1}]"]) | cost d1:1966x/0.0s d2:476980x/10.1s
-logic.majority3          lib 22 | not reached | cost d1:4350x/0.0s d2:1552717x/40.4s
-logic.nand               lib 22 | REACHED depth 2 (100 templates; e.g. ["program.clamp[{'input': 0}, {'constant': 0}, {'input': 1}]", "arithmetic.is_zero[{'step': 0, 'output': 0}]"]) | cost d1:1966x/0.2s d2:476980x/9.9s
-logic.not                lib 22 | REACHED depth 1 (11 templates; e.g. ["arithmetic.mod_add[{'constant': 1}, {'input': 0}, {'constant': 2}]"]) | cost d1:602x/0.0s
-logic.not_equal          lib 22 | REACHED depth 1 (72 templates; e.g. ["program.clamp[{'constant': 2}, {'constant': 0}, {'constant': 1}]"]) | cost d1:3083x/0.0s
-logic.or                 lib 22 | REACHED depth 1 (6 templates; e.g. ["program.clamp[{'input': 1}, {'input': 0}, {'constant': 1}]"]) | cost d1:1966x/0.0s
-logic.xor                lib 22 | REACHED depth 1 (4 templates; e.g. ["arithmetic.mod_add[{'input': 0}, {'input': 1}, {'constant': 2}]"]) | cost d1:1966x/0.0s
-program.clamp            lib 30 | REACHED depth 2 (71 templates; e.g. ["logic.implies[{'input': 2}, {'input': 0}]", "logic.if_then_else[{'step': 0, 'output': 0}, {'input': 2}, {'input': 1}]"]) | cost d1:4458x/0.0s d2:6129955x/147.8s
-program.josephus         lib 30 | not reached | cost d1:2841x/0.0s d2:1984739x/49.8s
-program.sign             lib 30 | REACHED depth 1 (19 templates; e.g. ["logic.implies[{'constant': 1}, {'input': 0}]"]) | cost d1:3254x/0.0s
-reached 16/33 withheld programs; by minimal depth {1: 11, 2: 5}
