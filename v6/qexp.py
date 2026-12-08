@@ -13,10 +13,12 @@ import collections, hashlib, json, math, os, subprocess, sys, time
 import numpy as np
 from scipy.optimize import minimize
 
-# The engine: the canonical qlm main checkout (QLM_ENGINE, default ~/chris-source/qlm); its Python extension is
-# built into target/pyrepr (QLM_REPR overrides). Parity of a new build against the old: tools/engine_parity.py.
+# The engine (engine requirement 8, 2026-12-08): the `qlm` PACKAGE built from engine main, installed in isolation at
+# QLM_PKG (default ~/chris-source/qlm-py-main; one engine at one revision per process). Qualified by gen003's startup
+# parity (identical to the legacy build's). The legacy single-module build (QLM_ENGINE's target/pyrepr, a 3 Dec build) is
+# used only if QLM_REPR is set explicitly. Parity of a new build against the old: tools/engine_parity.py.
 ENGINE_DIR = os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm"))
-sys.path.insert(0, os.path.expanduser(os.environ.get("QLM_REPR", os.path.join(ENGINE_DIR, "target", "pyrepr"))))
+sys.path.insert(0, os.path.expanduser(os.environ.get("QLM_REPR") or os.environ.get("QLM_PKG", "~/chris-source/qlm-py-main")))
 import qlm  # noqa: E402
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))

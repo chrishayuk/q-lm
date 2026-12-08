@@ -19,15 +19,8 @@ Prototype status: experiment harness (labelled research spike)."""
 import json, os, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-# The engine package (qlm, from main; set PYTHONPATH to its isolated install) and the research layer's single-module
-# build (target/pyrepr/qlm.so, imported by gen003 as `qlm`) share a name: bind the graph API first, then release the
-# name so gen003 imports its own build unchanged.
+import graphpre05 as G5  # noqa: E402  (imports archd, gen003 and the engine package from main: requirement 8)
 from qlm.graph import Graph, normalise  # noqa: E402,F401
-import qlm as _engine_pkg  # noqa: E402
-ENGINE = os.path.dirname(_engine_pkg.__file__)
-for _k in [k for k in sys.modules if k == "qlm" or k.startswith("qlm.")]:
-    del sys.modules[_k]
-import graphpre05 as G5  # noqa: E402  (imports archd, gen003: changes directory to the repository root)
 
 P, GM, AD = G5.P, G5.GM, G5.AD
 D = 192
