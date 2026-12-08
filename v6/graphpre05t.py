@@ -27,6 +27,9 @@ Steps whose transition t -> t+1 is a nested call (one literal WRITE, inner steps
 (nest) from ordinary steps (plain).
 Splits: runs (held-out runs per program), progs (held-out programs, 70/30), family (leave-one-family-out over the
 name prefixes arithmetic / logic / program / graph / sequence; pooled operator, program-agnostic encoding).
+Value accuracy (a state can be similar in direction and still wrong): each prediction mapped back to register values
+(standardisation undone; for the pooled encoding, the signed log1p undone), rounded to integers, against the true next
+state: exact (every register right), per-register exact rate, and mean absolute error in register units.
 States come from the records only: initial registers plus each step's writes (asserted equal to final).
     python3 v6/graphpre05t.py [--runs 40] [--maxarg 12] [--seed 0]   -> $GP_OUT/pre05t.json"""
 import argparse, json, os, sys
@@ -97,7 +100,7 @@ def fit(train, rng):
     return {"STATE": ridge(X, Y), "SAMETRACE": ridge(X, Yo), "SHUF": ridge(X, Y[rng.permutation(len(Y))])}, pm
 
 
-def score(test, Ws, pm, other_pool, samepos_pool, rng, acc):
+def score(test, Ws, pm, other_pool, samepos_pool, rng, acc, inv=None, val=None):
     """test: list of (name, states, nest flags). acc[(pred, metric, part)] -> list of candidate-score rows (nan if absent)."""
     L = len(pm) - 1
     for ri, (name, S, nest) in enumerate(test):
@@ -109,6 +112,12 @@ def score(test, Ws, pm, other_pool, samepos_pool, rng, acc):
             p = {"STATE": f @ Ws["STATE"], "LAST": S[t], "POSITION": pm[min(t + 1, L)],
                  "SAMETRACE": f @ Ws["SAMETRACE"], "SHUF": f @ Ws["SHUF"]}
             part = "nest" if nest[t + 1] else "plain"
+            if inv is not None:
+                truth = np.rint(inv(S[t + 1])); nreg = len(truth) if inv.width is None else inv.width(name)
+                for k, v in p.items():
+                    e = np.rint(inv(v))[:nreg] - truth[:nreg]
+                    for pt in ("all", part):
+                        val.setdefault((k, pt), []).append((float(np.all(e == 0)), float(np.mean(e == 0)), float(np.mean(np.abs(e)))))
             for k, v in p.items():
                 c = [cos(v, x) if x is not None else np.nan for x in cands]
                 d = [-float(np.linalg.norm(v - x)) if x is not None else np.nan for x in cands]
@@ -131,19 +140,42 @@ def summarise(acc):
     return out
 
 
+def summarise_values(val):
+    return {f"{k}/{pt}": {"n": len(v), "exact_state": float(np.mean([a for a, _, _ in v])),
+                          "register_exact": float(np.mean([b for _, b, _ in v])), "mae": float(np.mean([c for _, _, c in v]))}
+            for (k, pt), v in val.items()}
+
+
+def show_values(tag, res):
+    for k in sorted(res):
+        r = res[k]
+        print(f"{tag:7s} {k:16s} n {r['n']:5d} exact state {r['exact_state']:.3f} register exact {r['register_exact']:.3f} "
+              f"MAE {r['mae']:.3f}", flush=True)
+
+
 def show(tag, res):
     for k in sorted(res):
         r = res[k]
-        if "/dist/" in k:
+        if "/dist/" in k or k == "values":
             continue
         f = lambda x: "  -  " if x is None else f"{x:.3f}"
         print(f"{tag:7s} {k:22s} n {r['n']:5d} 4way {r['4way']:.3f} >LATER {f(r['>LATER'])} >PAST {f(r['>PAST'])} "
               f">OTHER {f(r['>OTHER'])} >SAMEPOS {f(r['>SAMEPOS'])} (n {r['n_samepos']}, tie {f(r['samepos_tie'])})", flush=True)
 
 
-def standardise(train, test):
+class Inverse:
+    """Standardised (and optionally encoded) state -> register values."""
+    def __init__(self, mu, sd, decode=None, width=None):
+        self.mu, self.sd, self.decode, self.width = mu, sd, decode, width
+
+    def __call__(self, z):
+        x = z * self.sd + self.mu
+        return self.decode(x) if self.decode else x
+
+
+def standardise(train, test, decode=None, width=None):
     allt = np.vstack(train); mu, sd = allt.mean(0), allt.std(0); sd = np.where(sd < 1e-6, 1.0, sd)
-    return [(s - mu) / sd for s in train], [(n, (s - mu) / sd, f) for n, s, f in test]
+    return [(s - mu) / sd for s in train], [(n, (s - mu) / sd, f) for n, s, f in test], Inverse(mu, sd, decode, width)
 
 
 def samepos_from(test):
@@ -160,14 +192,15 @@ if __name__ == "__main__":
     out = {"programs": {k: {"runs": len(v), "mean_len": float(np.mean([len(s) for s, _ in v])),
                             "nest_frac": float(np.mean([f.mean() for _, f in v]))} for k, v in T.items()}}
     # runs: per program, held-out runs
-    acc = {}
+    acc, val = {}, {}
     for name, runs in T.items():
         p = np.random.default_rng(A.seed + 2).permutation(len(runs)); k = int(0.7 * len(runs))
-        tr, te = standardise([runs[i][0] for i in p[:k]], [(name, *runs[i]) for i in p[k:]])
+        tr, te, inv = standardise([runs[i][0] for i in p[:k]], [(name, *runs[i]) for i in p[k:]])
         Ws, pm = fit(tr, rng)
         score(te, Ws, pm, lambda ri, te=te: [S[j] for i, (_, S, _) in enumerate(te) if i != ri for j in range(len(S))],
-              samepos_from(te), rng, acc)
+              samepos_from(te), rng, acc, inv, val)
     out["runs"] = summarise(acc); show("runs", out["runs"])
+    out["runs_values"] = summarise_values(val); show_values("runs", out["runs_values"])
     # pooled: program-agnostic encoding
     R = max(v[0][0].shape[1] for v in T.values())
 
@@ -175,11 +208,12 @@ if __name__ == "__main__":
         Z = np.zeros((len(S), R)); Z[:, :S.shape[1]] = np.sign(S) * np.log1p(np.abs(S)); return Z
 
     def pooled(trn, ten, tag):
-        tr, te = standardise([enc(s) for n in trn for s, _ in T[n]], [(n, enc(s), f) for n in ten for s, f in T[n]])
-        Ws, pm = fit(tr, rng); acc = {}
+        tr, te, inv = standardise([enc(s) for n in trn for s, _ in T[n]], [(n, enc(s), f) for n in ten for s, f in T[n]],
+                                  decode=lambda x: np.sign(x) * np.expm1(np.abs(x)), width=lambda n: T[n][0][0].shape[1])
+        Ws, pm = fit(tr, rng); acc, val = {}, {}
         score(te, Ws, pm, lambda ri: [S[j] for i, (n, S, _) in enumerate(te) if n != te[ri][0] for j in range(len(S))]
-              or [te[ri][1][0]], samepos_from(te), rng, acc)
-        return summarise(acc)
+              or [te[ri][1][0]], samepos_from(te), rng, acc, inv, val)
+        r = summarise(acc); r["values"] = summarise_values(val); show_values(tag, r["values"]); return r
     names = sorted(T); p = np.random.default_rng(A.seed + 3).permutation(len(names)); k = int(0.7 * len(names))
     trn, ten = [names[i] for i in p[:k]], [names[i] for i in p[k:]]
     out["progs"] = pooled(trn, ten, "progs"); out["progs_split"] = {"train": trn, "test": ten}; show("progs", out["progs"])
