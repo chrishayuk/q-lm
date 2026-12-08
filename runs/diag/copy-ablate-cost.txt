@@ -1,0 +1,9 @@
+full      true-text bits/token 3.8531
+-cache    true-text bits/token 3.9465
+-trigger  true-text bits/token 3.8716
+-memory   true-text bits/token 4.0211
+-insent   true-text bits/token 3.8586
+-cache - full: +0.0934 [+0.0616, +0.1236] over 120 stories
+-trigger - full: +0.0185 [+0.0072, +0.0302] over 120 stories
+-memory - full: +0.1680 [+0.1329, +0.2033] over 120 stories
+-insent - full: +0.0055 [+0.0035, +0.0075] over 120 stories

@@ -152,3 +152,39 @@ the logits of oracle words from the true sentence k:
 - Knowing what to say (entity, context, plan) improves relevance, not construction.
 - Even with the content supplied, the sentence realisation is weak: repetition, broken clauses. That realiser is the
   block and its readout. **Expression is a bottleneck independent of retrieval and planning.**
+
+## COPY-ABLATE: where the repetition feedback comes from
+
+**Setup.** dv3c, everything frozen, one story-memory component removed per arm through the engine (`with_story_params`,
+or a build without the story read). Script: `v6/copy_ablate.py`.
+- **Feedback** is measured teacher-forced on the same text: dv3c's own top-k 20 / T 0.7 generations, 437 loop positions.
+- **Generation:** 40 fresh prompts, 3 sentences each, common random numbers.
+- **Cost on real text:** bits/token of 120 fresh stories under the story session, story-paired.
+
+| arm | P(the word again \| it was just repeated) | generated repeated trigrams | runs of ≥ 3 | real-text bits − full |
+|---|---|---|---|---|
+| full | **0.873** | 0.101 | 0.05 | 3.853 bits/token |
+| − content cache (`cache_content` 2.72 → 0) | **0.424** | **0.044** | **0.00** | **+0.093** [+0.062, +0.124] |
+| − trigger (1.48 → 0) | 0.626 | 0.050 | 0.00 | +0.019 [+0.007, +0.030] |
+| − stop cache | 0.884 | 0.075 | 0.03 | |
+| − signed | 0.872 | 0.070 | 0.05 | |
+| − in-sentence (0.53 → 0) | 0.914 | 0.109 | 0.10 | +0.006 [+0.004, +0.008] |
+| − all story memory | 0.320 | 0.025 | 0.00 | +0.168 [+0.133, +0.203] |
+| − story read | 0.839 | 0.085 | 0.12 | |
+
+**Result.**
+- **The content cache is the source of the positive feedback**; the trigger table is a secondary one. The current
+  sentence's own cache and the vector story read are not.
+- The same cache is also the single most valuable memory term on real text: removing it costs 0.093 bits/token. The
+  useful memory and the loop are one mechanism.
+- It counts the model's own generated words exactly like observed ones, with no saturation, so each repeat raises its
+  own probability.
+- With all story memory removed, the block itself still repeats a just-repeated word with probability 0.32: a smaller,
+  block-internal component.
+
+**Implication** (not acted on tonight). The fix belongs in the memory's write rule, not in a decoding guard:
+- the cache should distinguish what was **observed** from what the model has **expressed** itself;
+- it should saturate per word.
+
+This is the user's "previously expressed information" distinction. A repetition guard at decoding remains a
+diagnostic baseline only.

@@ -1,0 +1,9 @@
+full      logP(w at t+1)  -6.599  dlogP t->t+1  -5.235  P(repeat | loop) 0.873 (n 437) | gen rep3 0.101 runs>=3 0.05 dist2 0.836
+-cache    logP(w at t+1)  -7.622  dlogP t->t+1  -5.425  P(repeat | loop) 0.424 (n 437) | gen rep3 0.044 runs>=3 0.00 dist2 0.897
+-stop     logP(w at t+1)  -6.488  dlogP t->t+1  -5.137  P(repeat | loop) 0.884 (n 437) | gen rep3 0.075 runs>=3 0.03 dist2 0.868
+-trigger  logP(w at t+1)  -7.397  dlogP t->t+1  -5.446  P(repeat | loop) 0.626 (n 437) | gen rep3 0.050 runs>=3 0.00 dist2 0.895
+-signed   logP(w at t+1)  -6.617  dlogP t->t+1  -5.235  P(repeat | loop) 0.872 (n 437) | gen rep3 0.070 runs>=3 0.05 dist2 0.856
+-insent   logP(w at t+1)  -6.306  dlogP t->t+1  -4.963  P(repeat | loop) 0.914 (n 437) | gen rep3 0.109 runs>=3 0.10 dist2 0.819
+-memory   logP(w at t+1)  -8.173  dlogP t->t+1  -5.170  P(repeat | loop) 0.320 (n 437) | gen rep3 0.025 runs>=3 0.00 dist2 0.930
+  blk = qlm.Interaction(c(P), c(R), c(O), c(nrm["mu"]), c(nrm["sd"]))
+-read     logP(w at t+1)  -6.639  dlogP t->t+1  -4.775  P(repeat | loop) 0.839 (n 437) | gen rep3 0.085 runs>=3 0.12 dist2 0.853
