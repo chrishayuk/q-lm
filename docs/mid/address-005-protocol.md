@@ -63,7 +63,7 @@ Arm `h1` = 1, 2, 3, 5. Arm **`h3`** = 1 to 5 (the arm proposed as primary). Impl
   corpus Rng label `address003/X/g5005.<template>` (seed 5005). 54 draws, 6 dropped (2 nearly constant, 4 defining composition not exact inside the contracts). No task of G equals a task of X or D on a 125-point grid.
   `set-g.json` sha256 cedb08b7…f356c; `setg-5005/setx.pkl` a97117e6…. Not pruned by hand. Authorship: the mechanism's author; the templates are the confirmation set's.
 - **`dev-expressions.json`** (every task of X and G: name, reference term, inputs and outputs on all its examples), for the corpus side to exclude repeated functions: sha256
-  **1b3d91cd0c37636d475aeb1f7edf40cc78aa29936b1010912ceaa263639e5a55**, at `/private/tmp/claude-501/s/657547361341/scratchpad/addr005/dev-expressions.json` (scratch: copy it somewhere durable).
+  **1b3d91cd0c37636d475aeb1f7edf40cc78aa29936b1010912ceaa263639e5a55**, at `data/mid/artifacts/address005-2026-12-06/dev-expressions.json` (git-ignored artifact store; preserved 2026-12-08).
 
 ## Development results (12M allowance; one run each; exact / WRONG program shown apart)
 
@@ -186,7 +186,7 @@ what it avoids is enumerating the product.
 
 ## Unfinished: exact commands
 
-Environment (all runs): `cd` to the worktree; `. /private/tmp/claude-501/s/657547361341/scratchpad/addr005/env.sh` (sets `QLM_SYNTH`, `NATIVE` to the pinned binaries, `A003_CACHE` to the directory with `lib.pkl` and `setx.pkl`, `A005_OUT`, `PYTHONHASHSEED=0`);
+Environment (all runs): `cd` to the worktree; `. data/mid/artifacts/address005-2026-12-06/env.sh` (sets `QLM_SYNTH`, `NATIVE` to the pinned binaries, `A003_CACHE` to the directory with `lib.pkl` and `setx.pkl`, `A005_OUT`, `PYTHONHASHSEED=0`);
 `O=$A005_OUT`; prefix every job with `perl -e 'alarm 7200; exec @ARGV' nice -n 10`. Runs resume: rows already in the output file are skipped.
 
 | what | command |

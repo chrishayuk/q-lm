@@ -43,7 +43,7 @@ sys.path.insert(0, HERE)
 import address003 as A3                                               # noqa: E402  (frozen adapter; imports the frozen address002)
 A2, R, M = A3.A2, A3.R, A3.M
 E, ST, TERMS = A3.E, A3.ST, A3.TERMS                                  # 12,000,000 / 10^10 / 3,000,000: ADDRESS-004's budget
-OUT = os.environ.get("A005_OUT", "/private/tmp/claude-501/s/657547361341/scratchpad/addr005")
+OUT = os.environ.get("A005_OUT", "data/mid/artifacts/address005-2026-12-06")
 
 # ---- constants of the mechanisms (protocol)
 SDOM_CAP = 256            # sparse row domain of the join: at most this many distinct table values
