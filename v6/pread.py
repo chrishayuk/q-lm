@@ -534,7 +534,8 @@ def to_collapsed(W, y, V1, sqrtm=True):
     return np.ascontiguousarray(np.hstack(cols))
 
 
-def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL, precond=None, partial=False):
+def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False, W0c=None, deadline=None, maxiter=MAXITER, gtol=GTOL, precond=None, partial=False,
+                       checkpoint=None):
     """THE NATIVE READOUT FIT (2026-12-01): every penalised readout (uniform, per-block, soft-tied) through the
     engine's qlm.linear_grouped_tied_nll_grad (qlm main bab53ad); the optimiser (SciPy L-BFGS-B) and the class
     grouping stay in Python.
@@ -596,8 +597,18 @@ def fit_grouped_native(qlm, X, y, V1, lam_rows, lb, prior=None, beta_free=False,
 
     last = [None, 0]
 
+    saved = [time.time()]
+
     def cb(xk):
         last[0], last[1] = xk.copy(), last[1] + 1
+        if checkpoint is not None and time.time() - saved[0] >= checkpoint[1]:
+            # checkpoint=(path, seconds): the current iterate in W0c's coordinates (resume by passing it as W0c; the
+            # L-BFGS curvature memory restarts), written atomically so a kill never leaves a torn file
+            th = np.r_[(xk[:nW].reshape(shape) * rsc).ravel(), xk[nW:]]
+            tmp = checkpoint[0] + ".tmp.npz"
+            np.savez(tmp, theta=th, iterations=last[1], seconds=time.time() - t0)
+            os.replace(tmp, checkpoint[0])
+            saved[0] = time.time()
         if deadline is not None and time.time() > deadline:
             raise Deadline
 

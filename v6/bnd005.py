@@ -34,6 +34,11 @@ ap.add_argument("--lam", type=float, default=1e-6)
 ap.add_argument("--no-int", action="store_true", help="without the INT block (the first block alone)")
 ap.add_argument("--slice", default="0:30000", help="training sentences A:B (the readout and INT were fitted on 0:30000; a read "
                 "fitted through them on the same sentences overfits their residuals at once, so fit it on other sentences)")
+ap.add_argument("--prep-only", action="store_true", help="refit: build and cache the training design matrix, then stop "
+                "(its own budget: preparation never spends the fit's --minutes)")
+ap.add_argument("--checkpoint-minutes", type=float, default=0.0, help="refit: save the iterate every N minutes "
+                "(runs/explore/bnd005-NAME.ckpt.npz; 0 = never)")
+ap.add_argument("--resume", action="store_true", help="refit: start from NAME's checkpoint (L-BFGS memory restarts)")
 A = ap.parse_args()
 import gen003 as G3  # noqa: E402  (changes directory to the repository root)
 import block2 as K2  # noqa: E402
@@ -142,6 +147,90 @@ def report(name, st, hd, cls, extra):
     print(name, json.dumps({k: rec[k] for k in ("dev_bits", "by_class", "beta", "M_norm", "T_norm")}), flush=True)
 
 
+def train_frame(a_, b_, win):
+    """The training Frame for sentences a_:b_ (the read's states are computed from it)."""
+    tr, sid_tr = G3.SRC["ro"], stories("data/ts/train.txt.story", len(G3.SRC["ro"]))
+    if (a_, b_) == (0, 30000):
+        return Frame(G3.F_ro(), tr, sid_tr, win)
+    if b_ <= len(G3.G["e"].train):
+        tr = G3.G["e"].train[a_:b_]
+        sid_tr = stories("data/ts/train.txt.story", b_)[a_:]
+    else:  # beyond the loaded 100k: read data/ts/train.txt (same tokenisation and vocabulary); drop OOV sentences
+        import core
+        END = len(core.vocab)
+        lines = open("data/ts/train.txt").read().split("\n")[a_:b_]
+        sids = stories("data/ts/train.txt.story", b_)[a_:]
+        tr, sid_tr = [], []
+        for l, s_ in zip(lines, sids):
+            ws = l.split()
+            if ws and all(w in core.wid for w in ws):
+                tr.append([core.wid[w] for w in ws] + [END]); sid_tr.append(s_)
+    return Frame(G3.frame(G3.pairs_safe(tr), tr, G3.pF), tr, sid_tr, win)
+
+
+def sha_file(p):
+    import hashlib
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def refit(st, hd, cls, a_, b_, win):
+    """Readout refit at fixed states (convex; class A). The design matrix X (the frozen state's readout input on
+    sentences a_:b_) is cached under a key of everything it depends on, so preparation is paid once; the fit's
+    deadline starts after preparation; the iterate is checkpointed and a run can resume from it."""
+    key = {"slice": f"{a_}:{b_}", "win": win, "from_sha256": sha_file(A.src),
+           "code_sha256": {f: sha_file(os.path.join(HERE, f)) for f in ("bnd005.py", "gen003.py", "hist.py", "block2.py")},
+           "inputs_sha256": {p: sha_file(p) for p in ("data/ts/train.txt", "data/ts/train.txt.story",
+                                                      "runs/explore/blk001-norm.npz", "runs/explore/bnd001-PREV@H2xLR.npy")}}
+    tag = hashlib_short(json.dumps(key, sort_keys=True))
+    cx, cy, cm = (f"runs/explore/refit-cache-{tag}.{e}" for e in ("X.npy", "y.npy", "json"))
+    t0 = time.time()
+    if os.path.exists(cm) and json.load(open(cm)) == key:
+        X, y = np.load(cx), np.load(cy)
+        print(f"design matrix from cache {tag}: {X.shape} ({time.time() - t0:.0f}s)", flush=True)
+    else:
+        h = train_frame(a_, b_, win)
+        X, y = h.state(st), np.asarray(h.y)
+        np.save(cx, X); np.save(cy, y)
+        json.dump(key, open(cm, "w"), indent=1)  # written last: a cache without its key is never used
+        print(f"design matrix built and cached as {tag}: {X.shape} ({time.time() - t0:.0f}s)", flush=True)
+    if A.prep_only:
+        return
+    deadline = time.time() + 60 * A.minutes  # the fit's own budget, from here
+    start = float(hd.tok_bits(st).mean())
+    ck = f"runs/explore/bnd005-{A.name}.ckpt.npz"
+    V1 = G3.V1
+    prior_iters, W0c = 0, G3.pread.to_collapsed(st["W"], y, V1)
+    ckm = ck[:-4] + ".json"  # iterations completed before the run that writes the checkpoint
+    if A.resume:
+        z = np.load(ck)
+        W0c = z["theta"]
+        prior_iters = int(json.load(open(ckm))["iterations_before"]) + int(z["iterations"])
+        print(f"resuming from {ck}: {prior_iters} iterations done", flush=True)
+    json.dump({"iterations_before": prior_iters, "design_cache": tag, "from": A.src}, open(ckm, "w"))
+    t1 = time.time()
+    W, _, _, rec = G3.pread.fit_grouped_native(qlm, X, y, V1, G3.G["LR"], 1e-5, W0c=W0c, partial=True, deadline=deadline,
+                                               checkpoint=(ck, 60 * A.checkpoint_minutes) if A.checkpoint_minutes > 0 else None)
+    if W is None:
+        print(f"stopped before a first iterate ({rec.get('stop')}); nothing saved", flush=True)
+        return
+    st["W"] = W
+    np.savez(f"runs/explore/bnd005-{A.name}.npz", **st)
+    report(A.name, st, hd, cls, {"stage": "refit", "from": A.src, "start_dev_bits": start, "complete": rec["complete"],
+                                 "iterations": rec["iterations"], "iterations_before_resume": prior_iters,
+                                 "iterations_total": prior_iters + rec["iterations"], "seconds_fit": time.time() - t1,
+                                 "seconds_prep": t1 - t0, "stop": rec.get("stop"), "train_slice": f"{a_}:{b_}",
+                                 "train_positions": int(len(y)), "design_cache": tag})
+
+
+def hashlib_short(s):
+    import hashlib
+    return hashlib.sha256(s.encode()).hexdigest()[:16]
+
+
 def main():
     win = A.win
     tr, dv = G3.SRC["ro"], G3.SRC["fit"]
@@ -156,6 +245,9 @@ def main():
         report(A.name, st, hd, cls, {"stage": "eval", "from": A.src})
         return
     a_, b_ = map(int, A.slice.split(":"))
+    if A.stage == "refit":
+        refit(st, hd, cls, a_, b_, win)
+        return
     if (a_, b_) != (0, 30000):
         if b_ <= len(G3.G["e"].train):
             tr = G3.G["e"].train[a_:b_]
