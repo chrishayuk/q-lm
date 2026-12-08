@@ -8,7 +8,8 @@ Per frame row (row t of a sentence predicts token t, END included), the features
                    doc   the mean state of the story's earlier sentences      (control D: document state)
   partial p      the mean state of the sentence's words expressed so far (0 before the first word)
   scalars        |g - p| (what remains), cos(g, p), k = words expressed so far; and an indicator that g exists
-  arms "pred", "cur", "doc" use [g, p, scalars]; "partial" uses [p, k] only (no sentence-level target at all).
+  arms "pred", "cur", "doc" use [g, p, scalars]; "partial" uses [p, k] only (no sentence-level target at all);
+  "docpred" uses both the document and the predicted target (the prediction's increment over the document state).
 g and p enter through the top-16 principal directions of the state (so each arm has 35 features, 19 for "partial");
 the residual g - p is a linear combination of them, and its NORM (a nonlinear summary) is an explicit scalar.
 Fit: new readout rows Wz with the base readout W fixed as an offset (logits += z Wz), penalised mean NLL, L-BFGS with
@@ -91,6 +92,13 @@ class Feat:
         Pp = P @ self.Dk
         if self.arm == "partial":
             return np.column_stack([Pp, K])
+        if self.arm == "docpred":  # both targets: does the prediction add beyond the document state?
+            parts = []
+            for t in ("doc", "pred"):
+                g, h = G[t], has[t]
+                parts += [g @ self.Dk, np.linalg.norm(g - P, axis=1) * h,
+                          (g * P).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(P, axis=1) + 1e-9) * h, h]
+            return np.column_stack(parts + [Pp, K])
         g = G[self.arm]; h = has[self.arm]; gp = g @ self.Dk
         res = np.linalg.norm(g - P, axis=1) * h
         c = (g * P).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(P, axis=1) + 1e-9) * h
