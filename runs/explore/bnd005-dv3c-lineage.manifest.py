@@ -31,7 +31,7 @@ DATA = ["data/ts/train.txt", "data/ts/train.txt.story", "data/ts/dev.txt", "data
         "runs/explore/blk001-norm.npz", "runs/explore/blk001-INT.npy"]
 STATES = ["runs/explore/bnd005-dv3c.npz", "runs/explore/bnd005-dv3c-int.npz", "runs/explore/bnd005-dv3c-ro100k.npz", "runs/explore/bnd005-dv3c-ro100k.ckpt.npz",
           "runs/explore/bnd005-dv3.npz", "runs/explore/bnd005-dv3-ro100k.npz"]
-SO = os.path.expanduser("~/chris-source/qlm/target/pyrepr/qlm.so")
+SO = os.path.expanduser("~/chris-source/qlm-archive/pyrepr-legacy-2026-12-03/qlm.so")
 
 out = {
     "what": "QLM-BND-005 clean lineage: the story read refitted without credit through INT and the readout (class B "
@@ -65,9 +65,15 @@ out = {
         "The refit ran on a shared machine; compare iterations, not seconds.",
         "Result (2026-12-08 14:11): dv3c-ro100k dev 3.7213 after 177 L-BFGS iterations (budget stop, not converged) vs "
         "dv3-ro100k 3.7253 after 148 and dv3-ro100k-c 3.7170 after 243 (148 + 95). Non-inferior within the 0.02 margin.",
-        "Learning-method classification: dv3c read = class B (one frozen stage: the readout); blk001-INT = class B; "
-        "readout refit = class A. No class-C (cross-component) credit anywhere in the lineage. It is NOT strictly "
-        "backpropagation-free: class B uses the chain rule through one frozen stage (transitional, principles.md §3).",
+        "Learning-method classification (corrected 2026-12-08 after the independent review): dv3c read = class B (one "
+        "frozen stage: the readout; verified: with --no-int, INT = 0 so dz = 0 and gX = g, bnd005.py:69,117-119); "
+        "readout refit = class A (convex at a fixed design matrix). blk001-INT = class B BY CREDIT but an EXCLUDED FORM: "
+        "o = ((sP)*(sR))O is a learned bilinear (GLU-variant) feed-forward layer with randomly initialised P, R fitted "
+        "jointly with O (block2.py:46-55; AGENTS.md excludes neural FFNs). The earlier wording (no class C anywhere) is "
+        "correct for credit but overstated cleanliness. INT contributes -0.011 bits on dv3c (4.0136 -> 4.0024); the "
+        "INT-zeroed class-A refit dv3c-noint-ro100k (started 2026-12-08 about 15:55) tests dropping it.",
+        "Selection caveat: early stopping and the reported dev bits use dev 0-999 (the choice set); confirmation on "
+        "select 1000-2999 at matched iterations is pending.",
         "Optimisation checkpoint preserved: runs/explore/bnd005-dv3c-ro100k.ckpt.npz (+ .json); resumable with --resume.",
         "Attempt 3 (2026-12-08 09:28, --slice 0:100000 --minutes 75, alarm 5400 s): the 100k frame took ~50 min to build "
         "under load; killed by the alarm (exit 142) before the first budget check, so no state was saved. Rerun on a "
@@ -76,7 +82,10 @@ out = {
     "code": {"repo": "q-lm-arch", "revision": git("rev-parse", "HEAD"),
              "modified": git("status", "--porcelain", "--", *CODE).splitlines(),
              "sha256": {p: sha(p) for p in CODE if os.path.exists(p)}},
-    "engine": {"extension": "qlm.AttentionStep via the qlm checkout's target/pyrepr/qlm.so (parity-checked at run start)",
+    "engine": {"extension": "legacy single-module build, engine 12c9add (2026-12-03), retired; archived at "
+                            "~/chris-source/qlm-archive/pyrepr-legacy-2026-12-03/qlm.so. Functions used by the lineage: "
+                            "linear_nll_grad_input and the grouped readout fit (pread.fit_grouped_native). Its known "
+                            "checkpoint-section defect does not apply: the lineage loads no g3* checkpoint (FRCK = coopFR).",
                "sha256": sha(SO) if os.path.exists(SO) else None},
     "inputs sha256": {p: sha(p) for p in DATA if os.path.exists(p)},
     "states sha256": {p: sha(p) for p in STATES if os.path.exists(p)},
