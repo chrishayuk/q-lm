@@ -38,7 +38,8 @@ class Scorer:
         Z = self.gm.logits(seq, all_positions=True)
         Z = Z - Z.max(1, keepdims=True)
         lp = Z - np.log(np.exp(Z).sum(1, keepdims=True))
-        return float(sum(lp[t, x] for t, x in enumerate(seq)))
+        k = len(seq) - 1 if os.environ.get("GM_NOEND") else len(seq)  # GM_NOEND: the END token is not scored
+        return float(sum(lp[t, x] for t, x in enumerate(seq[:k])))
 
     def score(self, ctx, text):
         self.set_ctx(ctx)
@@ -50,7 +51,7 @@ if __name__ == "__main__":
     for arm in sys.argv[1:]:
         name, state = arm.split("=", 1); sc = Scorer(state)
         S.evaluate(lambda c, x: sc.score(c, x), name)
-        for mode in os.environ.get("GM_CTX", "orig,last").split(","):
+        for mode in [m for m in os.environ.get("GM_CTX", "orig,last").split(",") if m]:
             P.MODE = mode; res = []
             for it in its:
                 sc.set_ctx(P.context(it, mode)); raw = [sc.cand(c) for c in it["cand"]]

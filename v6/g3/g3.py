@@ -54,7 +54,7 @@ def as_int(v):
 class Item:
     """A problem on a fresh typed working graph."""
     def __init__(self, text):
-        self.g = G.Graph.typed(max_nodes=64, max_edges=64)
+        self.g = G.Graph.typed(max_nodes=8192, max_edges=8192)
         self.nums = numbers(text); self.extra = {}
         for v, i, prev in self.nums:
             n = self.g.add_node("quantity", mode="observed", op="record")
