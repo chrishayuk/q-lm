@@ -7,7 +7,7 @@ import json, sys
 import numpy as np
 
 KINDS = ("TRUE", "LATER", "PAST", "OTHER")
-GRID = [0.0, 1, 2, 5, 10, 20, 50, 100, 200]
+GRID = [0.0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 1e5]
 
 
 def load(path, arm=None, ctx="orig"):
