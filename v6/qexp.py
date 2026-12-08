@@ -183,4 +183,4 @@ def provenance(path_npy, base_id, **kw):
     sha = hashlib.sha256(open(path_npy, "rb").read()).hexdigest()
     rev = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     return {"file": path_npy, "sha256": sha, "base_checkpoint": base_id, "research_revision": rev(R),
-            "engine_revision": rev(ENGINE_DIR), "engine_module": qlm.__file__, "engine_build": qlm_build.build(), **kw}
+            "engine_revision": qlm_build.build().get("engine_revision"), "engine_checkout_head": rev(ENGINE_DIR), "engine_module": qlm.__file__, "engine_build": qlm_build.build(), **kw}
