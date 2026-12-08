@@ -1,23 +1,22 @@
 """MID-COMPUTE-009: program acquisition from input/output examples by the NATIVE engine (qlm-synth:
 exact-execution search with propagation), against MID-COMPUTE-004's Z3 reference learner.
 
-Experiment harness only: the acquisition runs in the engine (`qlm-synth REQUEST.json`); this
+Experiment harness only: the acquisition runs in the engine (`qlm.capabilities.acquire`, in-process: mid/engine.py); this
 script builds the same examples as MID-COMPUTE-004 (same generators, seeds, initial examples,
 pool and step bound T = 4*size + 6), calls the engine, and scores the returned program on the
 same extrapolation tests with the Python reference executor (compute004.execute).
 
-    QLM_SYNTH=~/chris-source/qlm/target/release/qlm-synth \
-        python3 mid/compute009.py OUT.json [task ...]
+    python3 mid/compute009.py OUT.json [task ...]
 Environment: C009_SEEDS (default 0), C009_KMAX (4), C009_BUDGET (expansions per query, 2e9),
 C009_SECS (wall-clock limit per task, 900), C009_ORDER (halt_first | reuse_first).
 """
-import json, os, random, subprocess, sys, time
+import json, os, random, sys, time
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import compute004 as C  # noqa: E402
+import engine as E  # noqa: E402
 
 ORDER = os.environ.get("C009_ORDER", "halt_first")   # the search prior: halt_first or reuse_first
-BIN = os.path.expanduser(os.environ.get("QLM_SYNTH", "~/chris-source/qlm/target/release/qlm-synth"))
 
 
 def ex_json(ex):
@@ -61,20 +60,17 @@ def main():
     kmax = int(os.environ.get("C009_KMAX", "4"))
     budget = int(float(os.environ.get("C009_BUDGET", "2e9")))
     secs = float(os.environ.get("C009_SECS", "900"))
-    res = dict(argv=sys.argv, order=ORDER, engine=BIN, engine_rev=subprocess.run(
-        ["git", "-C", os.path.dirname(os.path.dirname(os.path.dirname(BIN))), "rev-parse", "--short", "HEAD"],
-        capture_output=True, text=True).stdout.strip(), rows=[])
+    res = dict(argv=sys.argv, order=ORDER, **E.provenance(), rows=[])
     for task in tasks:
         gen, D, *_r, ex_sizes = C.TASKS[task]
         for seed in seeds:
             req = request(task, seed, kmax, budget, secs)
             t0 = time.time()
-            p = subprocess.run([BIN, "-"], input=json.dumps(req), capture_output=True, text=True)
+            r, err = E.run(req)
             wall = time.time() - t0
-            if p.returncode != 0:
-                row = dict(task=task, seed=seed, error=p.stderr.strip(), wall=round(wall, 2))
+            if err:
+                row = dict(task=task, seed=seed, error=err, wall=round(wall, 2))
             else:
-                r = json.loads(p.stdout)
                 row = dict(task=task, seed=seed, found=r["found"], secs=round(r["secs"], 2), wall=round(wall, 2),
                            examples_used=r["examples_used"], queries=r["queries"])
                 if r["found"]:

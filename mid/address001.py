@@ -5,7 +5,7 @@ differ only in which ones and in what order. Rules see the task's training examp
 interfaces: never a name, never a held-out input. Steps spent on probing are taken out of every query's step budget.
 
     python3 mid/address001.py OUT.json [task ...]
-Environment: QLM_SYNTH, A001_SEEDS, A001_SIZES, A001_ARMS, A001_JOBS.
+Environment: A001_SEEDS, A001_SIZES, A001_ARMS, A001_JOBS.
 """
 import concurrent.futures, hashlib, itertools, json, os, random, sys, threading, time
 
@@ -326,7 +326,7 @@ def main():
     ints = lambda k, d: [int(x) for x in os.environ.get(k, d).split(",")]
     seeds, sizes = ints("A001_SEEDS", "0,1,2,3,4"), ints("A001_SIZES", "16,64")
     arms = os.environ.get("A001_ARMS", ",".join(ARMS)).split(",")
-    res = dict(argv=sys.argv, engine_sha256=hashlib.sha256(open(M.BIN, "rb").read()).hexdigest(), plan=M.PLAN, k=K, probes=PROBES,
+    res = dict(argv=sys.argv, **M.E.provenance(), plan=M.PLAN, k=K, probes=PROBES,
                probe_steps=PROBE_STEPS, script_sha256=hashlib.sha256(open(__file__, "rb").read()).hexdigest(), libraries=[], rows=[])
     lock, libs = threading.Lock(), {}
     for seed in seeds:

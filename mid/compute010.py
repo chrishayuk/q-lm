@@ -1,18 +1,19 @@
 """MID-COMPUTE-010, five seeds: does an acquired multiplication, promoted to an operation, make power and
 factorial acquirable from ADD and SUB? Protocol: docs/mid/compute-010.md, "Five seeds".
 
-Experiment harness only: every acquisition runs in the engine (`qlm-synth`). Per seed, multiplication and an
+Experiment harness only: every acquisition runs in the engine (`qlm.capabilities`, in-process: mid/engine.py). Per seed, multiplication and an
 irrelevant program (a + b + 1) are acquired from sampled examples; power and factorial are then attempted in three
 arms with the same examples and budgets: `promoted` (the seed's own multiplication offered as an operation),
 `irrelevant` (the seed's a + b + 1 instead) and `none`. Programs are scored on held-out inputs by the Python
 executor below, which is independent of the engine.
 
-    python3 mid/compute010.py OUT.json            (two engine processes at a time)
-Environment: QLM_SYNTH, C010_SEEDS (default 0,1,2,3,4).
+    python3 mid/compute010.py OUT.json            (two acquisitions at a time)
+Environment: C010_SEEDS (default 0,1,2,3,4).
 """
-import concurrent.futures, json, math, os, random, subprocess, sys, threading, time
+import concurrent.futures, json, math, os, random, sys, threading, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import engine as E  # noqa: E402
 
-BIN = os.path.expanduser(os.environ.get("QLM_SYNTH", "~/chris-source/qlm/target/release/qlm-synth"))
 CONST = [0, 1]
 STEPS = {"base": 6, "per_unit": 4, "max": 1 << 18}      # the call allowance (as in the development run)
 PLAN = dict(max_nodes=4, max_expansions_per_query=100_000_000, max_steps_per_query=20_000_000_000, max_rounds=30,
@@ -56,13 +57,10 @@ def acquire(task, seed, library, max_nodes):
     req = dict(frame=dict(data=TASKS[task][2], constants=CONST), ops=["ADD", "SUB"], read=False, output=0, initial=initial,
                pool=pool, plan=dict(PLAN, max_nodes=max_nodes), time_limit_secs=SECS, library=library)
     t0 = time.time()
-    try:
-        p = subprocess.run(["nice", "-n", "10", BIN, "-"], input=json.dumps(req), capture_output=True, text=True, timeout=SECS + 60)
-    except subprocess.TimeoutExpired:
-        return dict(found=False, error="wall-clock timeout", secs=time.time() - t0, queries=[], examples_used=None)
-    if p.returncode:
-        return dict(found=False, error=p.stderr.strip(), secs=time.time() - t0, queries=[], examples_used=None)
-    return json.loads(p.stdout)
+    r, err = E.run(req)
+    if err:
+        return dict(found=False, error=err, secs=time.time() - t0, queries=[], examples_used=None)
+    return r
 
 
 def execute(nodes, inputs, data, budget, library):
@@ -115,8 +113,7 @@ def main():
     out = sys.argv[1]
     seeds = [int(s) for s in os.environ.get("C010_SEEDS", "0,1,2,3,4").split(",")]
     rows, lock = [], threading.Lock()
-    res = dict(argv=sys.argv, engine=BIN, plan=PLAN, steps=STEPS, rows=rows,
-               engine_sha256=subprocess.run(["shasum", "-a", "256", BIN], capture_output=True, text=True).stdout.split()[0])
+    res = dict(argv=sys.argv, **E.provenance(), plan=PLAN, steps=STEPS, rows=rows)
 
     def done(task, seed, arm, r, library):
         nodes = r["program"]["nodes"] if r["found"] else None

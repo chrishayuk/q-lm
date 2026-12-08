@@ -4,7 +4,7 @@
     python3 mid/confirm009.py acquire DIR OUT    acquires every program from fresh examples; never reads the tests
     python3 mid/confirm009.py score DIR OUT      once: checks the hash in SEALED.json, scores the saved programs
 """
-import concurrent.futures, hashlib, json, os, random, subprocess, sys, threading, time
+import concurrent.futures, hashlib, json, os, random, sys, threading, time
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import compute004 as C  # noqa: E402
@@ -47,12 +47,12 @@ def request(task, seed):
 
 def acquire(out):
     rows, lock = [], threading.Lock()
-    meta = dict(engine_sha256=hashlib.sha256(open(P.BIN, "rb").read()).hexdigest(), rows=rows)
+    meta = dict(**P.E.provenance(), rows=rows)
 
     def one(j):
         task, seed = j
-        p = subprocess.run(["nice", "-n", "10", P.BIN, "-"], input=json.dumps(request(task, seed)), capture_output=True, text=True, timeout=1000)
-        r = json.loads(p.stdout) if p.returncode == 0 else dict(found=False, error=p.stderr, queries=[], secs=None)
+        r, err = P.E.run(request(task, seed))
+        r = r if err is None else dict(found=False, error=err, queries=[], secs=None)
         with lock:
             rows.append(dict(task=task, seed=seed, found=r["found"], error=r.get("error"), secs=r["secs"], queries=r["queries"],
                              nodes=r["program"]["nodes"] if r["found"] else None))

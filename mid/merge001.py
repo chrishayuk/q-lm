@@ -1,15 +1,16 @@
 """MID-MERGE-001: can a task be acquired using capabilities that different learners acquired independently?
 
-Experiment harness only: acquisition and merging run in the engine (`qlm-synth`). Protocol:
+Experiment harness only: acquisition and merging run in the engine (`qlm.capabilities`, in-process: mid/engine.py). Protocol:
 docs/mid/merge-001-protocol.md. Every budget is fixed, the same in every arm and independent of the answers.
 Programs are judged by the Python executor below, independent of the engine.
 
     python3 mid/merge001.py OUT.json m3|scale|gen [task ...]
-Environment: QLM_SYNTH (engine binary), M001_SEEDS, M001_SLOTS (calls remembered per query; changes no outcome).
+Environment: M001_SEEDS, M001_SLOTS (calls remembered per query; changes no outcome).
 """
-import concurrent.futures, hashlib, json, os, random, subprocess, sys, tempfile, threading, time
+import concurrent.futures, hashlib, json, os, random, sys, threading, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import engine as E  # noqa: E402
 
-BIN = os.path.expanduser(os.environ.get("QLM_SYNTH", "~/chris-source/qlm/target/release/qlm-synth"))
 SLOTS = int(os.environ.get("M001_SLOTS", str(1 << 18)))
 CONST = [0, 1]
 STEPS = {"base": 6, "per_unit": 4, "max": 1 << 14}
@@ -113,14 +114,6 @@ def draws(task, label, n, big=False, budget=TRAIN_BUDGET):
     return out
 
 
-def engine(args, text=None, secs=SECS):
-    """Runs the engine; `rss` on the result is its peak memory in bytes (macOS `time -l`)."""
-    p = subprocess.run(["/usr/bin/time", "-l", "nice", "-n", "10", BIN, *args], input=text, capture_output=True, text=True, timeout=secs)
-    rss = [int(x.split()[0]) for x in p.stderr.splitlines() if "maximum resident set size" in x]
-    p.rss = rss[0] if rss else None
-    return p
-
-
 def acquire(task, label, store=None, ids=(), nodes=3, plan=None):
     gen, data, read = TASKS[task]
     pool = draws(task, label, 40)
@@ -132,13 +125,10 @@ def acquire(task, label, store=None, ids=(), nodes=3, plan=None):
                pool=pool, plan=dict(PLAN, **(plan or {}), max_nodes=nodes, call_slots=SLOTS), time_limit_secs=SECS,
                capabilities=store or {}, library=[dict(capability=i) for i in ids])
     t0 = time.time()
-    try:
-        p = engine(["-"], json.dumps(req), SECS + 60)
-    except subprocess.TimeoutExpired:
-        return dict(found=False, error="wall clock", secs=time.time() - t0, queries=[], program=None)
-    if p.returncode:
-        return dict(found=False, error=p.stderr.strip(), secs=time.time() - t0, queries=[], program=None)
-    return dict(json.loads(p.stdout), rss=p.rss)
+    r, err = E.run(req)
+    if err:
+        return dict(found=False, error=err, secs=time.time() - t0, queries=[], program=None)
+    return dict(r, rss=None)                                # peak memory is not measured in-process
 
 
 # ------------------------------------------------------------------ independent execution
@@ -202,16 +192,7 @@ def operation(prog, memory, inputs):
 
 def merge(*docs):
     """Documents merged by the engine: (store, ids of the library entries, in order)."""
-    with tempfile.TemporaryDirectory() as d:
-        paths = []
-        for i, doc in enumerate(docs):
-            paths.append(os.path.join(d, f"{i}.json"))
-            json.dump(doc, open(paths[-1], "w"))
-        p = engine(["merge", *paths])
-        if p.returncode:
-            raise RuntimeError(p.stderr)
-        r = json.loads(p.stdout)
-        return r["capabilities"], r["ids"]
+    return E.merge(*docs)
 
 
 def cost(r):
@@ -325,7 +306,7 @@ def generation_jobs(seed, res, tasks):
 def main():
     out, mode, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
     seeds = [int(s) for s in os.environ.get("M001_SEEDS", "0,1,2,3,4").split(",")]
-    res = dict(argv=sys.argv, engine_sha256=hashlib.sha256(open(BIN, "rb").read()).hexdigest(), plan=PLAN, steps=STEPS, slots=SLOTS,
+    res = dict(argv=sys.argv, **E.provenance(), plan=PLAN, steps=STEPS, slots=SLOTS,
                script_sha256=hashlib.sha256(open(__file__, "rb").read()).hexdigest(), libraries=[], rows=[])
     lock, nodes = threading.Lock(), int(os.environ.get("M001_NODES", "4"))
     jobs = []
