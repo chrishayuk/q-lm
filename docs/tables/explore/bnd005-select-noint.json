@@ -1,0 +1,24 @@
+{
+ "split": "select dev 1000-2999",
+ "sentences": 2000,
+ "states": {
+  "runs/explore/bnd005-dv3c-noint-ro100k.npz": {
+   "bits": 3.778765809031856,
+   "rows": 25865
+  },
+  "runs/explore/bnd005-dv3c-ro100k.npz": {
+   "bits": 3.6992277631418418,
+   "rows": 25865
+  }
+ },
+ "paired": {
+  "runs/explore/bnd005-dv3c-noint-ro100k.npz - runs/explore/bnd005-dv3c-ro100k.npz": {
+   "mean": 0.0795380458900149,
+   "ci95": [
+    0.07188629192498676,
+    0.08690071209418536
+   ],
+   "stories": 123
+  }
+ }
+}
