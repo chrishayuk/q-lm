@@ -1,7 +1,7 @@
 """Shared pieces for the small post-parity experiments (REPRESENTATION-001, CONTEXT-001).
 
-- The engine: qlm main's build (QLM_ENGINE, default ~/chris-source/qlm; QLM_REPR overrides target/pyrepr),
-  never the installed extension.
+- The engine: the `qlm` package built from engine main (QLM_PKG, default ~/chris-source/qlm-py-main), or the legacy
+  build only if QLM_REPR is set (v6/qlm_build.py); never the installed extension.
 - Data: train-N (learning), dev 0-999 (`fit`, every choice), select dev 1000-2999 (`sel`, the
   report); confirm5 is not read.
 - The select-split breakdown groups and story bootstrap of QLM-BLOCK-PARITY-001.
@@ -13,11 +13,14 @@ import collections, hashlib, json, math, os, subprocess, sys, time
 import numpy as np
 from scipy.optimize import minimize
 
-# The engine: the canonical qlm main checkout (QLM_ENGINE, default ~/chris-source/qlm); its Python extension is
-# built into target/pyrepr (QLM_REPR overrides). Parity of a new build against the old: tools/engine_parity.py.
+# The engine (engine requirement 8, 2026-12-08): the `qlm` PACKAGE built from engine main, installed in isolation at
+# QLM_PKG (default ~/chris-source/qlm-py-main; one engine at one revision per process). The legacy single-module build
+# (QLM_ENGINE's target/pyrepr, a 3 Dec build) is used only if QLM_REPR is set explicitly (v6/qlm_build.py). Parity of a
+# new build against the old: tools/engine_parity.py.
 ENGINE_DIR = os.path.expanduser(os.environ.get("QLM_ENGINE", "~/chris-source/qlm"))
-sys.path.insert(0, os.path.expanduser(os.environ.get("QLM_REPR", os.path.join(ENGINE_DIR, "target", "pyrepr"))))
-import qlm  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qlm_build  # noqa: E402
+qlm = qlm_build.qlm  # the whole module, as importers (qexp.qlm) expect; the readout fit below uses qlm_build.learn
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(R)
@@ -128,12 +131,12 @@ class Exp:
 
         def nll(w):
             nev[0] += 1
-            f, g = qlm.linear_nll_grad(X, y, np.ascontiguousarray(w.reshape(shape)))
+            f, g = qlm_build.learn.linear_nll_grad(X, y, np.ascontiguousarray(w.reshape(shape)))
             return f, g.ravel()
 
         def dev(w):
             nev[1] += 1
-            return qlm.linear_nll(Xf, yf, np.ascontiguousarray(w.reshape(shape))) / math.log(2)
+            return qlm_build.learn.linear_nll(Xf, yf, np.ascontiguousarray(w.reshape(shape))) / math.log(2)
 
         best, it, hist = [dev(W0.ravel()), W0.ravel().copy(), 0], [0], []
         hist.append(f"0: {best[0]:.4f}")
@@ -180,4 +183,4 @@ def provenance(path_npy, base_id, **kw):
     sha = hashlib.sha256(open(path_npy, "rb").read()).hexdigest()
     rev = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     return {"file": path_npy, "sha256": sha, "base_checkpoint": base_id, "research_revision": rev(R),
-            "engine_revision": rev(ENGINE_DIR), "engine_module": qlm.__file__, **kw}
+            "engine_revision": rev(ENGINE_DIR), "engine_module": qlm.__file__, "engine_build": qlm_build.build(), **kw}

@@ -31,7 +31,9 @@ SCR = "runs/bench-inference"
 os.makedirs(SCR, exist_ok=True)
 res = {"note": __doc__.split("\n")[0], "machine": {"cpu": subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip(),
        "logical_cpus": os.cpu_count(), "platform": platform.platform(), "load_at_start": os.getloadavg()}, "qlm": {}, "transformer": {}}
-res["qlm_build"] = open(os.path.expanduser("~/chris-source/qlm/target/pyrepr/BUILD.txt")).read().strip()
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "v6"))
+import qlm_build  # noqa: E402  the engine build loaded (QLM_PKG, default; QLM_REPR, explicit): recorded, the timings use QLM_BIN
+res["qlm_build"] = qlm_build.build()
 
 
 def run(args, env=None):

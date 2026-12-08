@@ -13,12 +13,12 @@ Templates were written by the author of this harness: NOT independent. Developme
 import itertools, json, os, random, sys, threading, time
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 sys.path.insert(0, os.path.join(__file__.rsplit("/", 1)[0], "..", "v6"))
-sys.path.insert(0, os.path.expanduser("~/chris-source/qlm/target/pyrepr"))
+import qlm_build as QB  # the engine build, before anything imports qlm: QLM_PKG (default) or QLM_REPR (v6/qlm_build.py)
 import numpy as np
 from scipy.optimize import minimize
 import address001 as A
 import merge001 as M
-import ckpt, qlm
+import ckpt
 WORD = dict(zero=0, one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9, ten=10, eleven=11, twelve=12, fifteen=15, sixteen=16, twenty=20)
 SEEN, UNSEEN = ["two", "three", "four", "five", "six", "seven", "eight"], ["nine", "ten", "eleven", "twelve", "fifteen", "sixteen", "twenty"]
 NAMES, NAMES2 = ["tom", "lily", "ben", "anna", "max", "mia"], ["sam", "lucy", "jack", "sara", "tim", "sue"]
@@ -109,7 +109,7 @@ def executor():
 class Base:
     def __init__(self, path, shuffle=None, emb=False):
         _, arr, self.vocab = ckpt.load(path)
-        self.m, self.ix = qlm.BlockModel(path), {w: i for i, w in enumerate(self.vocab)}
+        self.m, self.ix = QB.block.BlockModel(path), {w: i for i, w in enumerate(self.vocab)}
         self.perm = list(range(len(self.vocab)))
         if shuffle is not None:
             random.Random(shuffle).shuffle(self.perm)

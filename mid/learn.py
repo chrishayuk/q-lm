@@ -47,7 +47,6 @@ from mathstories import parse_num  # noqa: E402
 
 BASE_V1 = os.path.join(ROOT, "ckpt", "day-100k-BC-pen")
 BASE_V1_ID = "a6ebad5b481a1346d3e5baf683a9b7336e5d88302908d293012a20098cfbc2c7"
-ENGINE = os.path.expanduser("~/chris-source/qlm-engine-track/target/pyrepr")  # qlm main bab53ad
 
 
 # ------------------------------------------------------------------ base
@@ -72,9 +71,8 @@ class Base:
         cache = self.__dict__.setdefault("_ctx", {})
         if unit not in cache:
             if not hasattr(self, "_bm"):
-                sys.path.insert(0, ENGINE)
-                import qlm
-                self._bm = qlm.BlockModel(self.path)
+                import qlm_build as QB  # the engine build: QLM_PKG (default) or QLM_REPR (v6/qlm_build.py)
+                self._bm = QB.block.BlockModel(self.path)
             ids = [self.idx.get(t, self.idx["3"]) for t in unit.split()] + [len(self.idx)]
             st = np.asarray(self._bm.run(ids)["states"])[:-1]
             cache[unit] = st.mean(0)
