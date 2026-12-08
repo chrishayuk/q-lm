@@ -11,15 +11,16 @@ whose executed value is the answer. The checkpoint is read, never fitted or diff
 EXECUTION MODE of every value: ground003.calc, i.e. the operations' NATIVE arithmetic at every size (supplied, not the acquired programs);
 the acquired programs are only checked against it on a grid up to 60 at start (`G.check`). Reported as `native` in every table.
 
-    G004_ENGINE=<dir with qlm.so> QLM_SYNTH=... python3 mid/ground004.py loao OUT.json DIR,DIR,DIR
-    G004_ENGINE=...               QLM_SYNTH=... python3 mid/ground004.py eval OUT.json TRAINDIR,TRAINDIR EVALDIR
+    [QLM_PKG=<package dir> | QLM_REPR=<build dir>] QLM_SYNTH=... python3 mid/ground004.py loao OUT.json DIR,DIR,DIR
+    [QLM_PKG=...  | QLM_REPR=...]               QLM_SYNTH=... python3 mid/ground004.py eval OUT.json TRAINDIR,TRAINDIR EVALDIR
     env: G004_REPS (comma list, see REPS), G004_KINDS (direct,local,...), G004_LAMB (penalties for the pre-trained block), G004_SEEDS
 """
 import hashlib, json, os, random, sys, time
 HERE = __file__.rsplit("/", 1)[0]
-ENGINE = os.environ.get("G004_ENGINE", os.path.expanduser("~/chris-source/qlm/target/pyrepr"))
-sys.path.insert(0, ENGINE)
-import qlm                                   # this build first: ground001 would otherwise put target/pyrepr ahead
+if os.environ.get("G004_ENGINE"):            # the former name of an explicit build directory
+    os.environ.setdefault("QLM_REPR", os.environ["G004_ENGINE"])
+sys.path.insert(0, os.path.join(HERE, "..", "v6"))
+import qlm_build as QB                       # the engine build, first: QLM_PKG (default) or QLM_REPR (v6/qlm_build.py)
 sys.path.insert(0, HERE)
 import numpy as np
 from scipy.optimize import minimize
@@ -114,7 +115,7 @@ def main():
         data[ev] = G.load(ev)
         folds = [(ev, dirs, ev)]
     prep = {d: G.prepare(s, run, memo) for d, s in data.items()}
-    res = dict(argv=sys.argv, lam=G.LAM, engine=dict(dir=ENGINE, sha256=sha(ENGINE + "/qlm.so"), revision=getattr(qlm, "ENGINE_REVISION", None)), execution="native (ground003.calc); acquired programs checked on a grid to 60",
+    res = dict(argv=sys.argv, lam=G.LAM, engine=QB.build(), execution="native (ground003.calc); acquired programs checked on a grid to 60",
                code={f: sha(f"{HERE}/{f}") for f in ("ground004.py", "ground003.py", "ground002.py", "ground001.py")}, data={d: sha(d + "/items.jsonl") for d in data},
                checkpoints={}, chance={d: chance(data[d], prep[d][0], prep[d][1]) for d in data}, rows=[])
     print("chance", res["chance"], flush=True)

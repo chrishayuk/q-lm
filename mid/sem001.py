@@ -14,11 +14,10 @@ import hashlib, itertools, json, os, random, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "v6"))
-sys.path.insert(0, os.path.expanduser("~/chris-source/qlm/target/pyrepr"))
 import numpy as np
 from scipy.optimize import minimize
 import sem_teacher as T
-import ckpt, qlm
+import ckpt, qlm_build as QB  # the engine build: QLM_PKG (default) or QLM_REPR (v6/qlm_build.py)
 
 BASE, NUMBER, SEM = "ckpt/ctx100k-H1@3+K4@3", "three", "data/mid/sem"
 L1 = "lucy tom mia ben sam anna max lily tim sue jack emma leo amy bob kim dan zoe joe mary".split()
@@ -31,7 +30,7 @@ ABSENT = "absent"
 class Base:
     def __init__(self, path=BASE):
         _, arr, self.vocab = ckpt.load(path)
-        self.m, self.ix, self.ein, self.memo = qlm.BlockModel(path), {w: i for i, w in enumerate(self.vocab)}, arr["ein"], {}
+        self.m, self.ix, self.ein, self.memo = QB.block.BlockModel(path), {w: i for i, w in enumerate(self.vocab)}, arr["ein"], {}
         self.perm = list(range(len(self.vocab)))
         random.Random(1).shuffle(self.perm)
 
