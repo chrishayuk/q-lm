@@ -72,8 +72,12 @@ out = {
         "jointly with O (block2.py:46-55; AGENTS.md excludes neural FFNs). The earlier wording (no class C anywhere) is "
         "correct for credit but overstated cleanliness. INT contributes -0.011 bits on dv3c (4.0136 -> 4.0024); the "
         "INT-zeroed class-A refit dv3c-noint-ro100k (started 2026-12-08 about 15:55) tests dropping it.",
-        "Selection caveat: early stopping and the reported dev bits use dev 0-999 (the choice set); confirmation on "
-        "select 1000-2999 at matched iterations is pending.",
+        "Selection caveat: early stopping and the reported dev bits use dev 0-999 (the choice set).",
+        "SELECT-SET RESULT (2026-12-08, dev 1000-2999, 123 stories, story-paired bootstrap; v6/bnd005_select.py): "
+        "dv3-ro100k@148 3.6829, dv3-ro100k-c@243 3.6779, dv3c-ro100k@177 3.6992; dv3 - dv3c = -0.0163 bits "
+        "(95% CI -0.0214 to -0.0112) with dv3 at FEWER iterations. This reverses the dev-set reading: the clean lineage "
+        "costs about 0.011-0.021 bits on held-out text and is NOT shown non-inferior at the 0.02 margin (the CI crosses it). "
+        "dv3c remains the reference for compliance (no class-C credit); the cost is recorded.",
         "Optimisation checkpoint preserved: runs/explore/bnd005-dv3c-ro100k.ckpt.npz (+ .json); resumable with --resume.",
         "Attempt 3 (2026-12-08 09:28, --slice 0:100000 --minutes 75, alarm 5400 s): the 100k frame took ~50 min to build "
         "under load; killed by the alarm (exit 142) before the first budget check, so no state was saved. Rerun on a "
