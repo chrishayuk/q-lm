@@ -35,7 +35,10 @@ def items(n, seed):
         for ti, x in enumerate(s):
             first.setdefault(x.split()[0], []).append((si, ti))
     out = []
+    used = {it["story"] for it in items(400, 1)} if os.environ.get("PRE01_FRESH") and seed != 1 else set()
     for si in rng.permutation(len(st)):
+        if int(si) in used:
+            continue
         s = st[si]
         t = int(rng.integers(2, len(s) - 2))
         later = s[int(rng.integers(t + 2, len(s)))]

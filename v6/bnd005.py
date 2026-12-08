@@ -147,6 +147,9 @@ def main():
     tr, dv = G3.SRC["ro"], G3.SRC["fit"]
     sid_tr, sid_dv = stories("data/ts/train.txt.story", len(tr)), stories("data/ts/dev.txt.story", len(dv))
     st = load_state(A.src, win)
+    for k, shp in (("KC", (H.DS, 8)), ("VC", (H.DS, D))):  # ARCH-K groups start at zero (= the source state exactly)
+        if k in A.groups.split(",") and k not in st:
+            st[k] = np.zeros(shp)
     hd = Frame(G3.F_fit(), dv, sid_dv, win)
     cls = classes(dv, H.story_prev(sid_dv, win))
     if A.stage == "eval":
@@ -154,8 +157,19 @@ def main():
         return
     a_, b_ = map(int, A.slice.split(":"))
     if (a_, b_) != (0, 30000):
-        tr = G3.G["e"].train[a_:b_]
-        sid_tr = stories("data/ts/train.txt.story", b_)[a_:]
+        if b_ <= len(G3.G["e"].train):
+            tr = G3.G["e"].train[a_:b_]
+            sid_tr = stories("data/ts/train.txt.story", b_)[a_:]
+        else:  # beyond the loaded 100k: read data/ts/train.txt (same tokenisation and vocabulary); drop OOV sentences
+            import core
+            END = len(core.vocab)
+            lines = open("data/ts/train.txt").read().split("\n")[a_:b_]
+            sids = stories("data/ts/train.txt.story", b_)[a_:]
+            tr, sid_tr = [], []
+            for l, s_ in zip(lines, sids):
+                ws = l.split()
+                if ws and all(w in core.wid for w in ws):
+                    tr.append([core.wid[w] for w in ws] + [END]); sid_tr.append(s_)
         h = Frame(G3.frame(G3.pairs_safe(tr), tr, G3.pF), tr, sid_tr, win)
     else:
         h = Frame(G3.F_ro(), tr, sid_tr, win)
@@ -172,7 +186,7 @@ def main():
         report(A.name, st, hd, cls, {"stage": "refit", "from": A.src, "start_dev_bits": start, "complete": rec["complete"],
                                      "iterations": rec["iterations"], "seconds": time.time() - t0, "stop": rec.get("stop")})
         return
-    groups = [g for g in ("Q", "K", "U", "beta", "M", "T", "INT") if g in A.groups.split(",")]
+    groups = [g for g in ("Q", "K", "U", "beta", "M", "T", "KC", "VC", "INT") if g in A.groups.split(",")]
     x0 = pack(st, groups)
     if "T" in groups and not np.any(st["T"]) and groups == ["T"]:
         pass  # a zero start is a fair start for a linear map through a frozen readout
