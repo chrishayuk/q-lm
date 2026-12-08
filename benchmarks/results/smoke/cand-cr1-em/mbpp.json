@@ -1,0 +1,34 @@
+{
+ "benchmark": "MBPP",
+ "environment": {
+  "benchmarks_git": "0822dd6e884a5cd9eb907240a86a4b4db8a6313f-dirty",
+  "lm_eval": "0.4.13",
+  "load_average": [
+   2.42333984375,
+   2.3349609375,
+   1.98291015625
+  ],
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.11",
+  "started": "2026-12-07T21:57:16Z",
+  "suite": "qlm-benchmark-suite-v0.1",
+  "suite_sha256": "92fe086535241c7051b1dadfcf7237e305c34abf26ba049da8c26119cbb83615"
+ },
+ "model": {
+  "checkpoint": "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/cr1-em.json",
+  "checkpoint_sha256": "f7189f5794e87fc9f7c2678371bc7a1edfe70f3f1af048d25ff5fcd4c1f779a6",
+  "describe": null,
+  "kind": "research-code backend (labelled: not an engine checkpoint)",
+  "loader": "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load",
+  "loader_sha256": "bcefcdcb618fb46ad30abd6b24a4eba164ab68c0432507ef839306c7de1e57de"
+ },
+ "model_key": "cand-cr1-em",
+ "reason": "scoring executes model-generated code; needs --allow-code-execution",
+ "selection": {
+  "limit": 50
+ },
+ "split": "smoke",
+ "status": "not-run",
+ "task": "mbpp",
+ "tools": "none (native)"
+}

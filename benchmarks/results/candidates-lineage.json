@@ -1,0 +1,773 @@
+{
+ "candidates": {
+  "cr1-em": {
+   "current_tree_mismatches": [],
+   "current_tree_verifies_2026_12_08": true,
+   "frozen_files": [
+    "docs/tables/explore/candidates/cr1-em.json",
+    "runs/explore/arch051-coll.pkl",
+    "runs/explore/arch051-gate.pkl",
+    "runs/explore/arch051-coll.jsonl",
+    "v6/collread.py",
+    "v6/lamdev.py",
+    "docs/tables/explore/candidates/nr7-em.FROZEN.sha256"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/cr1-em.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "acd9922e4cd480411f321e0b6232346aad75d386",
+    "date": "2026-12-07T21:56:58Z"
+   },
+   "frozen_manifest_sha256": "66ff9e715b19d874cf1c057e2899f27331632345ef8b011b0e25e47dab64a6c3",
+   "records": {
+    "cand-cr1-em": {
+     "benchmarks_git": [
+      "0822dd6e884a5cd9eb907240a86a4b4db8a6313f-dirty"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/cr1-em.json"
+     ],
+     "checkpoint_sha256": [
+      "f7189f5794e87fc9f7c2678371bc7a1edfe70f3f1af048d25ff5fcd4c1f779a6"
+     ],
+     "files": [
+      "results/full/cand-cr1-em/pinned_arc_easy.json",
+      "results/full/cand-cr1-em/pinned_arithmetic.json",
+      "results/full/cand-cr1-em/pinned_gsm8k.json",
+      "results/full/cand-cr1-em/pinned_lambada_openai.json",
+      "results/full/cand-cr1-em/qlm_babi_where_1.json",
+      "results/full/cand-cr1-em/qlm_babi_where_2.json",
+      "results/full/cand-cr1-em/qlm_babi_where_3.json",
+      "results/full/cand-cr1-em/qlm_svamp.json",
+      "results/smoke/cand-cr1-em/mbpp.json",
+      "results/smoke/cand-cr1-em/pinned_arc_easy.json",
+      "results/smoke/cand-cr1-em/pinned_arithmetic.json",
+      "results/smoke/cand-cr1-em/pinned_babi.json",
+      "results/smoke/cand-cr1-em/pinned_gsm8k.json",
+      "results/smoke/cand-cr1-em/pinned_lambada_openai.json",
+      "results/smoke/cand-cr1-em/qlm_clutrr.json",
+      "results/smoke/cand-cr1-em/qlm_prontoqa.json",
+      "results/smoke/cand-cr1-em/qlm_svamp.json",
+      "results/smoke/cand-cr1-em/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "bcefcdcb618fb46ad30abd6b24a4eba164ab68c0432507ef839306c7de1e57de"
+     ],
+     "started": [
+      "2026-12-07T21:57:16Z",
+      "2026-12-07T22:00:43Z"
+     ]
+    },
+    "cand-cr1-em-babi25": {
+     "benchmarks_git": [
+      "0822dd6e884a5cd9eb907240a86a4b4db8a6313f-dirty"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/cr1-em.json"
+     ],
+     "checkpoint_sha256": [
+      "f7189f5794e87fc9f7c2678371bc7a1edfe70f3f1af048d25ff5fcd4c1f779a6"
+     ],
+     "files": [
+      "results/smoke/cand-cr1-em-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "bcefcdcb618fb46ad30abd6b24a4eba164ab68c0432507ef839306c7de1e57de"
+     ],
+     "started": [
+      "2026-12-07T21:57:16Z"
+     ]
+    },
+    "cand-cr1-em-fresh": {
+     "benchmarks_git": [
+      "0822dd6e884a5cd9eb907240a86a4b4db8a6313f-dirty"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/cr1-em.json"
+     ],
+     "checkpoint_sha256": [
+      "f7189f5794e87fc9f7c2678371bc7a1edfe70f3f1af048d25ff5fcd4c1f779a6"
+     ],
+     "files": [
+      "results/full/cand-cr1-em-fresh/fresh_arithmetic_s20261207.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "bcefcdcb618fb46ad30abd6b24a4eba164ab68c0432507ef839306c7de1e57de"
+     ],
+     "started": [
+      "2026-12-07T21:57:16Z"
+     ]
+    }
+   },
+   "spec_sha256": "f7189f5794e87fc9f7c2678371bc7a1edfe70f3f1af048d25ff5fcd4c1f779a6",
+   "tag": "cand-cr1-em",
+   "tag_commit": "acd9922e4cd480411f321e0b6232346aad75d386"
+  },
+  "nr3-em": {
+   "current_tree_mismatches": [
+    "v6/numop.py",
+    "v6/numread.py",
+    "v6/lamdev.py"
+   ],
+   "current_tree_verifies_2026_12_08": false,
+   "frozen_files": [
+    "docs/tables/explore/candidates/nr3-em.json",
+    "runs/explore/arch043-numop-arch039-num3.npz",
+    "runs/explore/arch043-gate.pkl",
+    "v6/numop.py",
+    "v6/numread.py",
+    "v6/lamdev.py",
+    "docs/tables/explore/candidates/ov-st-mix4em.FROZEN.sha256"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/nr3-em.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "ac95227372a7f02941e6ea80956e6dcc7971a29e",
+    "date": "2026-12-07T16:04:36Z"
+   },
+   "frozen_manifest_sha256": "ba7a11f26f2871800733d65b32bc11ca80b088f4629d0417eaab182f82edef6a",
+   "records": {
+    "cand-nr3-em": {
+     "benchmarks_git": [
+      "f54ac9a88049cf6672e01063728302242aa3fc61"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr3-em.json"
+     ],
+     "checkpoint_sha256": [
+      "21aa1a4a144b2995b599ffb89aeb924bd681012dce31de5a99cfe1bf09614330"
+     ],
+     "files": [
+      "results/full/cand-nr3-em/pinned_arc_easy.json",
+      "results/full/cand-nr3-em/pinned_arithmetic.json",
+      "results/full/cand-nr3-em/pinned_gsm8k.json",
+      "results/full/cand-nr3-em/pinned_lambada_openai.json",
+      "results/full/cand-nr3-em/qlm_babi_where_1.json",
+      "results/full/cand-nr3-em/qlm_babi_where_2.json",
+      "results/full/cand-nr3-em/qlm_babi_where_3.json",
+      "results/full/cand-nr3-em/qlm_svamp.json",
+      "results/smoke/cand-nr3-em/mbpp.json",
+      "results/smoke/cand-nr3-em/pinned_arc_easy.json",
+      "results/smoke/cand-nr3-em/pinned_arithmetic.json",
+      "results/smoke/cand-nr3-em/pinned_babi.json",
+      "results/smoke/cand-nr3-em/pinned_gsm8k.json",
+      "results/smoke/cand-nr3-em/pinned_lambada_openai.json",
+      "results/smoke/cand-nr3-em/qlm_clutrr.json",
+      "results/smoke/cand-nr3-em/qlm_prontoqa.json",
+      "results/smoke/cand-nr3-em/qlm_svamp.json",
+      "results/smoke/cand-nr3-em/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T16:04:43Z",
+      "2026-12-07T16:08:54Z"
+     ]
+    },
+    "cand-nr3-em-babi25": {
+     "benchmarks_git": [
+      "f54ac9a88049cf6672e01063728302242aa3fc61"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr3-em.json"
+     ],
+     "checkpoint_sha256": [
+      "21aa1a4a144b2995b599ffb89aeb924bd681012dce31de5a99cfe1bf09614330"
+     ],
+     "files": [
+      "results/smoke/cand-nr3-em-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T16:04:43Z"
+     ]
+    }
+   },
+   "spec_sha256": "21aa1a4a144b2995b599ffb89aeb924bd681012dce31de5a99cfe1bf09614330",
+   "tag": "cand-nr3-em",
+   "tag_commit": "ac95227372a7f02941e6ea80956e6dcc7971a29e"
+  },
+  "nr6-em": {
+   "current_tree_mismatches": [
+    "v6/numread.py",
+    "v6/lamdev.py"
+   ],
+   "current_tree_verifies_2026_12_08": false,
+   "frozen_files": [
+    "docs/tables/explore/candidates/nr6-em.json",
+    "runs/explore/arch045x-arch045-numC.npz",
+    "runs/explore/arch043-gate.pkl",
+    "runs/explore/arch044-bool.pkl",
+    "v6/numop.py",
+    "v6/numread.py",
+    "v6/boolread.py",
+    "v6/lamdev.py",
+    "docs/tables/explore/candidates/ov-st-mix4em.FROZEN.sha256"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/nr6-em.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "75b54119837b0fd2669bcc3c76d991c110c4bcec",
+    "date": "2026-12-07T16:23:07Z"
+   },
+   "frozen_manifest_sha256": "6e36c783a879c1f03decd2450d4a3f1af0e07dc3b3473bb706a53fd2abd4c5d1",
+   "records": {
+    "cand-nr6-em": {
+     "benchmarks_git": [
+      "77216208fd9ff833296b4b211a267fe36474bf50"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr6-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/full/cand-nr6-em/pinned_arc_easy.json",
+      "results/full/cand-nr6-em/pinned_arithmetic.json",
+      "results/full/cand-nr6-em/pinned_gsm8k.json",
+      "results/full/cand-nr6-em/pinned_lambada_openai.json",
+      "results/full/cand-nr6-em/qlm_babi_where_1.json",
+      "results/full/cand-nr6-em/qlm_babi_where_2.json",
+      "results/full/cand-nr6-em/qlm_babi_where_3.json",
+      "results/full/cand-nr6-em/qlm_svamp.json",
+      "results/smoke/cand-nr6-em/mbpp.json",
+      "results/smoke/cand-nr6-em/pinned_arc_easy.json",
+      "results/smoke/cand-nr6-em/pinned_arithmetic.json",
+      "results/smoke/cand-nr6-em/pinned_babi.json",
+      "results/smoke/cand-nr6-em/pinned_gsm8k.json",
+      "results/smoke/cand-nr6-em/pinned_lambada_openai.json",
+      "results/smoke/cand-nr6-em/qlm_clutrr.json",
+      "results/smoke/cand-nr6-em/qlm_prontoqa.json",
+      "results/smoke/cand-nr6-em/qlm_svamp.json",
+      "results/smoke/cand-nr6-em/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T16:23:14Z",
+      "2026-12-07T16:26:48Z"
+     ]
+    },
+    "cand-nr6-em-babi25": {
+     "benchmarks_git": [
+      "77216208fd9ff833296b4b211a267fe36474bf50"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr6-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/smoke/cand-nr6-em-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T16:23:14Z"
+     ]
+    },
+    "cand-nr6-em-fresh": {
+     "benchmarks_git": [
+      "02518f04e4070b05e14967f4cf6696464dbe5d0f-dirty"
+     ],
+     "checkpoint": [
+      "/private/tmp/claude-501/s/586850512694/scratchpad/arch-nr6/docs/tables/explore/candidates/nr6-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/full/cand-nr6-em-fresh/fresh_arithmetic_s20261207.json"
+     ],
+     "loader": [
+      "/private/tmp/claude-501/s/586850512694/scratchpad/arch-nr6/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T18:20:11Z"
+     ]
+    }
+   },
+   "spec_sha256": "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2",
+   "tag": "cand-nr6-em",
+   "tag_commit": "75b54119837b0fd2669bcc3c76d991c110c4bcec"
+  },
+  "nr7-em": {
+   "current_tree_mismatches": [
+    "v6/lamdev.py"
+   ],
+   "current_tree_verifies_2026_12_08": false,
+   "frozen_files": [
+    "docs/tables/explore/candidates/nr7-em.json",
+    "runs/explore/arch045x-arch045-numC.npz",
+    "runs/explore/arch043-gate.pkl",
+    "runs/explore/arch044-bool.pkl",
+    "v6/numop.py",
+    "v6/numread.py",
+    "v6/boolread.py",
+    "v6/lamdev.py",
+    "docs/tables/explore/candidates/ov-st-mix4em.FROZEN.sha256"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/nr7-em.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "d0e19e22d066fb0f0602e3d151ad13715a3d3acd",
+    "date": "2026-12-07T16:38:47Z"
+   },
+   "frozen_manifest_sha256": "121869bba71ab4522bbd10090fa198bb28a7f3d86d9b8ad02064aef89ba9ac61",
+   "records": {
+    "cand-nr7-em": {
+     "benchmarks_git": [
+      "02518f04e4070b05e14967f4cf6696464dbe5d0f-dirty",
+      "3c3969d82a1da10639ece7b9ac5f1bbde1d51803"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr7-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/full/cand-nr7-em/pinned_arc_easy.json",
+      "results/full/cand-nr7-em/pinned_arithmetic.json",
+      "results/full/cand-nr7-em/pinned_gsm8k.json",
+      "results/full/cand-nr7-em/pinned_lambada_openai.json",
+      "results/full/cand-nr7-em/qlm_babi_where_1.json",
+      "results/full/cand-nr7-em/qlm_babi_where_2.json",
+      "results/full/cand-nr7-em/qlm_babi_where_3.json",
+      "results/full/cand-nr7-em/qlm_svamp.json",
+      "results/smoke/cand-nr7-em/mbpp.json",
+      "results/smoke/cand-nr7-em/pinned_arc_easy.json",
+      "results/smoke/cand-nr7-em/pinned_arithmetic.json",
+      "results/smoke/cand-nr7-em/pinned_babi.json",
+      "results/smoke/cand-nr7-em/pinned_gsm8k.json",
+      "results/smoke/cand-nr7-em/pinned_lambada_openai.json",
+      "results/smoke/cand-nr7-em/qlm_clutrr.json",
+      "results/smoke/cand-nr7-em/qlm_prontoqa.json",
+      "results/smoke/cand-nr7-em/qlm_svamp.json",
+      "results/smoke/cand-nr7-em/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T16:38:53Z",
+      "2026-12-07T16:38:54Z",
+      "2026-12-07T18:15:07Z",
+      "2026-12-07T18:18:36Z"
+     ]
+    },
+    "cand-nr7-em-babi25": {
+     "benchmarks_git": [
+      "02518f04e4070b05e14967f4cf6696464dbe5d0f-dirty"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr7-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/smoke/cand-nr7-em-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T18:15:07Z"
+     ]
+    },
+    "cand-nr7-em-fresh": {
+     "benchmarks_git": [
+      "02518f04e4070b05e14967f4cf6696464dbe5d0f-dirty"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr7-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/full/cand-nr7-em-fresh/fresh_arithmetic_s20261207.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "c3e30cbc384a9486d7523390eaee2a3d1f23f5e10de8b9b1ffb0e04fc09869aa"
+     ],
+     "started": [
+      "2026-12-07T18:17:37Z"
+     ]
+    },
+    "cand-nr7-em-native": {
+     "benchmarks_git": [
+      "22e4c86f59625a126994f095a02ec8ce4effcd29"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr7-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/full/cand-nr7-em-native/pinned_arc_easy.json",
+      "results/full/cand-nr7-em-native/pinned_arithmetic.json",
+      "results/full/cand-nr7-em-native/pinned_gsm8k.json",
+      "results/full/cand-nr7-em-native/pinned_lambada_openai.json",
+      "results/full/cand-nr7-em-native/qlm_babi_where_1.json",
+      "results/full/cand-nr7-em-native/qlm_babi_where_2.json",
+      "results/full/cand-nr7-em-native/qlm_babi_where_3.json",
+      "results/full/cand-nr7-em-native/qlm_svamp.json",
+      "results/smoke/cand-nr7-em-native/mbpp.json",
+      "results/smoke/cand-nr7-em-native/pinned_arc_easy.json",
+      "results/smoke/cand-nr7-em-native/pinned_arithmetic.json",
+      "results/smoke/cand-nr7-em-native/pinned_babi.json",
+      "results/smoke/cand-nr7-em-native/pinned_gsm8k.json",
+      "results/smoke/cand-nr7-em-native/pinned_lambada_openai.json",
+      "results/smoke/cand-nr7-em-native/qlm_clutrr.json",
+      "results/smoke/cand-nr7-em-native/qlm_prontoqa.json",
+      "results/smoke/cand-nr7-em-native/qlm_svamp.json",
+      "results/smoke/cand-nr7-em-native/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/qlm-nr7/python/research/arch_backend.py:load"
+     ],
+     "loader_sha256": [
+      "7cc1b4cd18e5ab705f801ee18f8c40ef79d08265a8895b21f3d757361ad2418f"
+     ],
+     "started": [
+      "2026-12-07T19:25:43Z",
+      "2026-12-07T19:27:28Z"
+     ]
+    },
+    "cand-nr7-em-native-babi25": {
+     "benchmarks_git": [
+      "22e4c86f59625a126994f095a02ec8ce4effcd29"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/nr7-em.json"
+     ],
+     "checkpoint_sha256": [
+      "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2"
+     ],
+     "files": [
+      "results/smoke/cand-nr7-em-native-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/qlm-nr7/python/research/arch_backend.py:load"
+     ],
+     "loader_sha256": [
+      "7cc1b4cd18e5ab705f801ee18f8c40ef79d08265a8895b21f3d757361ad2418f"
+     ],
+     "started": [
+      "2026-12-07T19:27:13Z"
+     ]
+    }
+   },
+   "spec_sha256": "0e7d8677eb4f02b7f7f2b242426d6507b089e551854fc89198ea4426661bf4c2",
+   "tag": "cand-nr7-em",
+   "tag_commit": "fec6c71f97305a871c04d9090c56ebc70914b41f"
+  },
+  "ov-st-mix4": {
+   "current_tree_mismatches": [],
+   "current_tree_verifies_2026_12_08": true,
+   "frozen_files": [
+    "docs/tables/explore/candidates/ov-st-mix4.json",
+    "docs/tables/explore/candidates/st-mix4.json",
+    "docs/tables/explore/candidates/kn5qa-ent.json",
+    "docs/tables/explore/candidates/kn5qa-w0.3.json",
+    "runs/explore/arch035-stats.pkl",
+    "runs/explore/arch033-kn5qa.npz",
+    "runs/explore/arch033-qa.txt",
+    "runs/explore/arch033-qa-full.txt",
+    "runs/explore/arch031-charngram-o5-skip1000.npz",
+    "runs/explore/arch031-classes-k64.npy",
+    "runs/explore/arch031-ent-0.3.npy"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/ov-st-mix4.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "25e7961afb4e0d99217ccde45e92c4a1f209c126",
+    "date": "2026-12-07T14:14:45Z"
+   },
+   "frozen_manifest_sha256": "b40eca565fa224dedd2a2ddec1a1629cfb64f75140bd1567abffb8dd9bac6896",
+   "records": {
+    "cand-ov-st-mix4": {
+     "benchmarks_git": [
+      "e7084e0bf0dedd37c5b0bd6105e03d181c04ec32"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/ov-st-mix4.json"
+     ],
+     "checkpoint_sha256": [
+      "1f09a230ce2250ee1681bae53523459a0e8ad809e19f3465fb6b1425a851c8f7"
+     ],
+     "files": [
+      "results/full/cand-ov-st-mix4/pinned_arc_easy.json",
+      "results/full/cand-ov-st-mix4/pinned_lambada_openai.json",
+      "results/full/cand-ov-st-mix4/qlm_babi_where_1.json",
+      "results/full/cand-ov-st-mix4/qlm_babi_where_2.json",
+      "results/full/cand-ov-st-mix4/qlm_babi_where_3.json",
+      "results/smoke/cand-ov-st-mix4/mbpp.json",
+      "results/smoke/cand-ov-st-mix4/pinned_arc_easy.json",
+      "results/smoke/cand-ov-st-mix4/pinned_arithmetic.json",
+      "results/smoke/cand-ov-st-mix4/pinned_babi.json",
+      "results/smoke/cand-ov-st-mix4/pinned_gsm8k.json",
+      "results/smoke/cand-ov-st-mix4/pinned_lambada_openai.json",
+      "results/smoke/cand-ov-st-mix4/qlm_clutrr.json",
+      "results/smoke/cand-ov-st-mix4/qlm_prontoqa.json",
+      "results/smoke/cand-ov-st-mix4/qlm_svamp.json",
+      "results/smoke/cand-ov-st-mix4/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "abcf41e028500066951c7db98111827e527b5b9e6bcaa7304becd0c2df9be3a3"
+     ],
+     "started": [
+      "2026-12-07T14:15:00Z",
+      "2026-12-07T14:18:25Z",
+      "2026-12-07T14:21:57Z"
+     ]
+    },
+    "cand-ov-st-mix4-babi25": {
+     "benchmarks_git": [
+      "e7084e0bf0dedd37c5b0bd6105e03d181c04ec32"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/ov-st-mix4.json"
+     ],
+     "checkpoint_sha256": [
+      "1f09a230ce2250ee1681bae53523459a0e8ad809e19f3465fb6b1425a851c8f7"
+     ],
+     "files": [
+      "results/smoke/cand-ov-st-mix4-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "abcf41e028500066951c7db98111827e527b5b9e6bcaa7304becd0c2df9be3a3"
+     ],
+     "started": [
+      "2026-12-07T14:16:55Z"
+     ]
+    }
+   },
+   "spec_sha256": "1f09a230ce2250ee1681bae53523459a0e8ad809e19f3465fb6b1425a851c8f7",
+   "tag": null,
+   "tag_commit": null
+  },
+  "ov-st-mix4em": {
+   "current_tree_mismatches": [],
+   "current_tree_verifies_2026_12_08": true,
+   "frozen_files": [
+    "docs/tables/explore/candidates/ov-st-mix4em.json",
+    "docs/tables/explore/candidates/st-mix4em.json",
+    "docs/tables/explore/candidates/st-mix4em-gen.json",
+    "runs/explore/arch038-stats-em.pkl",
+    "v6/state.py",
+    "v6/state_em.py",
+    "v6/openvocab.py"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/ov-st-mix4em.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "0d8148397a575550eef183397376e4c92b5b0f69",
+    "date": "2026-12-07T15:06:50Z"
+   },
+   "frozen_manifest_sha256": "d7bd4993ffe4c1fb4d320b1faee3f6c31d461cc7bca27fa70c332f23aaf44784",
+   "records": {
+    "cand-ov-st-mix4em": {
+     "benchmarks_git": [
+      "79afb108ae6b6930623c77e285daaa293771a17d"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/ov-st-mix4em.json"
+     ],
+     "checkpoint_sha256": [
+      "b4cf2e427e5bf5dc1bd3ed7124f523fc32cc46f3237eef83a859bc9220b35a59"
+     ],
+     "files": [
+      "results/full/cand-ov-st-mix4em/pinned_arc_easy.json",
+      "results/full/cand-ov-st-mix4em/pinned_lambada_openai.json",
+      "results/full/cand-ov-st-mix4em/qlm_babi_where_1.json",
+      "results/full/cand-ov-st-mix4em/qlm_babi_where_2.json",
+      "results/full/cand-ov-st-mix4em/qlm_babi_where_3.json",
+      "results/smoke/cand-ov-st-mix4em/mbpp.json",
+      "results/smoke/cand-ov-st-mix4em/pinned_arc_easy.json",
+      "results/smoke/cand-ov-st-mix4em/pinned_arithmetic.json",
+      "results/smoke/cand-ov-st-mix4em/pinned_babi.json",
+      "results/smoke/cand-ov-st-mix4em/pinned_gsm8k.json",
+      "results/smoke/cand-ov-st-mix4em/pinned_lambada_openai.json",
+      "results/smoke/cand-ov-st-mix4em/qlm_clutrr.json",
+      "results/smoke/cand-ov-st-mix4em/qlm_prontoqa.json",
+      "results/smoke/cand-ov-st-mix4em/qlm_svamp.json",
+      "results/smoke/cand-ov-st-mix4em/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "abcf41e028500066951c7db98111827e527b5b9e6bcaa7304becd0c2df9be3a3"
+     ],
+     "started": [
+      "2026-12-07T15:06:55Z",
+      "2026-12-07T15:10:14Z"
+     ]
+    },
+    "cand-ov-st-mix4em-babi25": {
+     "benchmarks_git": [
+      "79afb108ae6b6930623c77e285daaa293771a17d"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/ov-st-mix4em.json"
+     ],
+     "checkpoint_sha256": [
+      "b4cf2e427e5bf5dc1bd3ed7124f523fc32cc46f3237eef83a859bc9220b35a59"
+     ],
+     "files": [
+      "results/smoke/cand-ov-st-mix4em-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "abcf41e028500066951c7db98111827e527b5b9e6bcaa7304becd0c2df9be3a3"
+     ],
+     "started": [
+      "2026-12-07T15:07:03Z"
+     ]
+    }
+   },
+   "spec_sha256": "b4cf2e427e5bf5dc1bd3ed7124f523fc32cc46f3237eef83a859bc9220b35a59",
+   "tag": null,
+   "tag_commit": null
+  },
+  "ov-st-s5k": {
+   "current_tree_mismatches": [
+    "v6/state.py"
+   ],
+   "current_tree_verifies_2026_12_08": false,
+   "frozen_files": [
+    "docs/tables/explore/candidates/ov-st-s5k.json",
+    "docs/tables/explore/candidates/st-s5k.json",
+    "docs/tables/explore/candidates/stack5-h2g2.json",
+    "docs/tables/explore/candidates/zssharp-h2g2-kn5ll.json",
+    "docs/tables/explore/candidates/ekv-zs-sharp-h2g2.json",
+    "runs/explore/arch035-stats.pkl",
+    "runs/explore/arch018-kn5.npz",
+    "runs/explore/arch031-charngram-o5-skip1000.npz",
+    "v6/state.py",
+    "v6/openvocab.py",
+    "v6/eptr_backend.py"
+   ],
+   "frozen_manifest": "q-lm-arch/docs/tables/explore/candidates/ov-st-s5k.FROZEN.sha256",
+   "frozen_manifest_committed": {
+    "commit": "9fa01d9a884af955b316e8f72c1f019d7cca403d",
+    "date": "2026-12-07T14:44:06Z"
+   },
+   "frozen_manifest_sha256": "d3681eec6aefe5b2f339dcddcdc922f3f190b91e7368525e4b32964aff96de35",
+   "records": {
+    "cand-ov-st-s5k": {
+     "benchmarks_git": [
+      "12069ca8a4fda939da517f05522af1824100ad3b"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/ov-st-s5k.json"
+     ],
+     "checkpoint_sha256": [
+      "b1096f61ba26addc4a5b698e190639db5eb9014de38f9d5789441a7c5acf9b00"
+     ],
+     "files": [
+      "results/full/cand-ov-st-s5k/pinned_arc_easy.json",
+      "results/full/cand-ov-st-s5k/pinned_lambada_openai.json",
+      "results/full/cand-ov-st-s5k/qlm_babi_where_1.json",
+      "results/full/cand-ov-st-s5k/qlm_babi_where_2.json",
+      "results/full/cand-ov-st-s5k/qlm_babi_where_3.json",
+      "results/smoke/cand-ov-st-s5k/mbpp.json",
+      "results/smoke/cand-ov-st-s5k/pinned_arc_easy.json",
+      "results/smoke/cand-ov-st-s5k/pinned_arithmetic.json",
+      "results/smoke/cand-ov-st-s5k/pinned_babi.json",
+      "results/smoke/cand-ov-st-s5k/pinned_gsm8k.json",
+      "results/smoke/cand-ov-st-s5k/pinned_lambada_openai.json",
+      "results/smoke/cand-ov-st-s5k/qlm_clutrr.json",
+      "results/smoke/cand-ov-st-s5k/qlm_prontoqa.json",
+      "results/smoke/cand-ov-st-s5k/qlm_svamp.json",
+      "results/smoke/cand-ov-st-s5k/qlm_tinystories.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "abcf41e028500066951c7db98111827e527b5b9e6bcaa7304becd0c2df9be3a3"
+     ],
+     "started": [
+      "2026-12-07T14:44:13Z",
+      "2026-12-07T14:47:39Z"
+     ]
+    },
+    "cand-ov-st-s5k-babi25": {
+     "benchmarks_git": [
+      "12069ca8a4fda939da517f05522af1824100ad3b"
+     ],
+     "checkpoint": [
+      "~/chris-source/esoteric/q-lm-arch/docs/tables/explore/candidates/ov-st-s5k.json"
+     ],
+     "checkpoint_sha256": [
+      "b1096f61ba26addc4a5b698e190639db5eb9014de38f9d5789441a7c5acf9b00"
+     ],
+     "files": [
+      "results/smoke/cand-ov-st-s5k-babi25/pinned_babi.json"
+     ],
+     "loader": [
+      "~/chris-source/esoteric/q-lm-arch/v6/lamdev.py:load"
+     ],
+     "loader_sha256": [
+      "abcf41e028500066951c7db98111827e527b5b9e6bcaa7304becd0c2df9be3a3"
+     ],
+     "started": [
+      "2026-12-07T14:44:21Z"
+     ]
+    }
+   },
+   "spec_sha256": "b1096f61ba26addc4a5b698e190639db5eb9014de38f9d5789441a7c5acf9b00",
+   "tag": null,
+   "tag_commit": null
+  }
+ },
+ "generated": "2026-12-08",
+ "note": "Backfilled research-code identity for cand-* records written before records carried candidate_manifest_sha256 (qlm_bench.run.candidate_identity). Old records are not rewritten."
+}
