@@ -8,6 +8,8 @@ its words (ARCH-D's s1; the block reads the story's last 3 sentences, so m is co
   STATE   m(t+1)        from [m(t), m(t) - m(t-1), 1]                    (PRE-02's target, on these states)
   DELTA   m(t+1) - m(t) from [m(t), m(t) - m(t-1), 1]                    (the change)
   DELTA0  m(t+1) - m(t) from [1]                                          (control: the mean change, no context)
+  SAMESTORY  a random OTHER sentence of the same story from the same features (control: story identity, not transition)
+  POSITION   m(t+1) from the sentence's index in the story only, 8 buckets (control: position in the story)
 Evaluation on PRE-01 items (dev; sets 1 and 2): for each candidate c, its state m(c) is computed in the item's context.
   STATE  score = cos(m_hat, m(c));     DELTA / DELTA0  score = cos(d_hat, m(c) - m(last))
 TRUE beats LATER / PAST / OTHER rates and the 4-way choice, against the same rates for cos(m(last), m(c)) (similarity
@@ -51,7 +53,16 @@ def train_triples():
     fr = AD.Frame(G3.frame(G3.pairs_safe(tr), tr, G3.pF), tr, sid, st1, win, norm2=norm2)
     M = sent_means(fr, [len(s) for s in tr]); sid = np.asarray(sid)
     i = np.flatnonzero((sid[1:-1] == sid[:-2]) & (sid[1:-1] == sid[2:])) + 1
-    return M[i - 1], M[i], M[i + 1]
+    # controls: a random OTHER sentence of the same story (not t, not t+1), and the sentence's index in its story
+    rng = np.random.default_rng(7); start = {}; pos = np.zeros(len(sid), dtype=int)
+    for j, s_ in enumerate(sid):
+        start.setdefault(s_, j); pos[j] = j - start[s_]
+    end = {s_: j for j, s_ in enumerate(sid)}
+    other = []
+    for j in i:
+        c = [k for k in range(start[sid[j]], end[sid[j]] + 1) if k not in (j, j + 1)]
+        other.append(c[int(rng.integers(len(c)))] if c else j + 1)
+    return M[i - 1], M[i], M[i + 1], M[np.asarray(other)], pos[i]
 
 
 def ridge(X, Y, lam=1.0):
@@ -69,9 +80,11 @@ def cos(a, b):
 if __name__ == "__main__":
     os.makedirs("runs/graphpre", exist_ok=True)
     n = int(sys.argv[1]); seeds = [int(s) for s in sys.argv[2:]] or [1]
-    t0 = time.time(); Mp, Mc, Mn = train_triples()
+    t0 = time.time(); Mp, Mc, Mn, Mo, pos = train_triples()
     X = np.stack([feats(a, b) for a, b in zip(Mp, Mc)])
-    ops = {"STATE": ridge(X, Mn), "DELTA": ridge(X, Mn - Mc)}
+    NB = 8
+    Xp = np.eye(NB)[np.minimum(pos, NB - 1)]
+    ops = {"STATE": ridge(X, Mn), "DELTA": ridge(X, Mn - Mc), "SAMESTORY": ridge(X, Mo), "POSITION": ridge(Xp, Mn)}
     d0 = (Mn - Mc).mean(0)
     print(f"{len(X)} training triples ({time.time() - t0:.0f}s); fit R2 STATE "
           f"{1 - ((X @ ops['STATE'] - Mn) ** 2).sum() / ((Mn - Mn.mean(0)) ** 2).sum():.3f} DELTA "
@@ -85,7 +98,7 @@ if __name__ == "__main__":
         if seed != 1:
             os.environ["PRE01_FRESH"] = "1"
         its = P.items(n, seed); os.environ.pop("PRE01_FRESH", None)
-        sc = {k: [] for k in ("LAST", "STATE", "DELTA", "DELTA0")}
+        sc = {k: [] for k in ("LAST", "STATE", "DELTA", "DELTA0", "SAMESTORY", "POSITION")}
         for it in its:
             gm.reset(); ms = []
             for s in it["ctx"]:
@@ -97,6 +110,9 @@ if __name__ == "__main__":
             sc["STATE"].append([cos(mh, m) for m in mc])
             sc["DELTA"].append([cos(dh, m - ms[-1]) for m in mc])
             sc["DELTA0"].append([cos(d0, m - ms[-1]) for m in mc])
+            so, po = f @ ops["SAMESTORY"], np.eye(NB)[min(len(ms) - 1, NB - 1)] @ ops["POSITION"]
+            sc["SAMESTORY"].append([cos(so, m) for m in mc])
+            sc["POSITION"].append([cos(po, m) for m in mc])
         out = {}
         for k, v in sc.items():
             v = np.array(v)
@@ -104,3 +120,6 @@ if __name__ == "__main__":
                                                                  for i, nm in enumerate(P.KINDS) if i}}
             print(f"set {seed} {k:6s} " + " ".join(f"{a} {b:.3f}" for a, b in out[k].items()), flush=True)
         json.dump({"n": len(its), "seed": seed, **out}, open(f"runs/graphpre/pre05-s{seed}.json", "w"), indent=1)
+        with open(f"runs/graphpre/pre05-s{seed}.jsonl", "w") as fo:  # per item, for combination with LM scores
+            for j, it in enumerate(its):
+                fo.write(json.dumps({"story": it["story"], "t": it["t"], **{k: v[j] for k, v in sc.items()}}) + "\n")
