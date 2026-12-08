@@ -92,9 +92,9 @@ class Feat:
         Pp = P @ self.Dk
         if self.arm == "partial":
             return np.column_stack([Pp, K])
-        if self.arm == "docpred":  # both targets: does the prediction add beyond the document state?
-            parts = []
-            for t in ("doc", "pred"):
+        if self.arm in ("docpred", "doccur"):  # two targets: the prediction's (or, as the capacity control, the
+            parts = []                         # current state's) increment beyond the document state
+            for t in ("doc", self.arm[3:]):
                 g, h = G[t], has[t]
                 parts += [g @ self.Dk, np.linalg.norm(g - P, axis=1) * h,
                           (g * P).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(P, axis=1) + 1e-9) * h, h]
