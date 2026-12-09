@@ -266,7 +266,7 @@ next), not a bag of predicted content, is the right target for any predictive st
 ## Related results by qlm-f0 (kept in their own records, linked here)
 
 - **ORACLE-GEN:** rank vs generate, best-of-8 with independent judges. Record:
-  ``records/qlm-f0/oracle-gen-2026-12-08/RESULT.md` (imported with provenance)`.
+  `records/qlm-f0/oracle-gen-2026-12-08/RESULT.md` (imported with provenance).
   - QLM's own likelihood recovers about 3/4 of the best-of-8 gain.
   - Its top pick is degenerate 47% of the time.
   - dv3c beats the matched transformer on judged plausibility at the same decoding rule.
