@@ -325,3 +325,22 @@ Story-paired on the fresh split (155 stories):
 - The select split, used for several architectural decisions today, overstated readout gains. Tomorrow's doc+X
   experiment must use fresh data.
 - A replication on dev 3000–4999 is still to do, to separate "11000–12999 is atypical" from "select overstated".
+
+## EXP-CONTEXT replication on a second fresh slice (dev 3000–4999, 88 stories): the 11000–12999 slice was the outlier
+
+| arm | dev 3000–4999 | dev 11000–12999 | select (earlier) |
+|---|---|---|---|
+| base (bits/token) | 3.875 | 4.114 | 3.699 |
+| doc-x | **−0.0391** | −0.0041 | −0.0345 |
+| doc | −0.0307 | −0.0040 | |
+| shuf-x | −0.0173 | +0.0030 | |
+| doc-x − shuf-x (story-paired) | **−0.0218** [−0.0251, −0.0185], 83/88 stories | −0.0071 | |
+| doc-x − doc (the conjunctions) | **−0.0084** [−0.0103, −0.0066], 76/88 stories | −0.0001 | |
+
+**This corrects the earlier caveat.**
+- On a second fresh slice, doc-x's gain is as large as on select, and both the document information and the
+  conjunctions are clearly real.
+- The 11000–12999 slice is harder (base 4.11 bits) and shows almost no gain. "Select overstated the readout gains"
+  is withdrawn.
+- **What stands:** gains vary strongly by slice, so every readout decision needs two fresh slices.
+- The 11000–12999 comparison of selective readings (the uniform mean best) was not rerun here.
