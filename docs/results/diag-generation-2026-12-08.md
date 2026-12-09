@@ -250,7 +250,17 @@ words, given as either:
 - Structure, i.e. which word comes next, helps construction where content alone does not.
 - Still 3.19 against 2.66 for real sentences: a word-order plan is not a full semantic plan.
 
-**Implication.** The realiser benefits from sequential structure. A plan representation that carries ORDER (what comes
+**Confound (user review, 2026-12-09).**
+- ORDER also stops reinforcing each word once it is expressed, while BAG keeps reinforcing all of them. So sequence
+  information is not yet isolated from completion and repetition suppression.
+- The discriminating follow-up arms:
+  - a bag with persistent reinforcement, as here;
+  - a bag that drops each word once expressed;
+  - the ordered plan;
+  - a randomly ordered plan.
+- Until those run, the result means: an ordered plan with removal-on-expression beats a persistent bag.
+
+**Implication (provisional, given the confound).** The realiser benefits from sequential structure. A plan representation that carries ORDER (what comes
 next), not a bag of predicted content, is the right target for any predictive state.
 
 ## Related results by qlm-f0 (kept in their own records, linked here)
