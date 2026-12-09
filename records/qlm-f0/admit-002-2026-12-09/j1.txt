@@ -1,0 +1,9 @@
+W1209 00:38:01.981000 93299 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+set | sentences | stopped at the cap | unscorable | mean words | proxy bits/token: per-sentence mean, token-weighted, median | distinct sentences, distinct bigrams | by length band (per-sentence mean, count)
+A.sents.txt | 720 | 7 (guessed: 40+ tokens; no sidecar) | 0 | 12.0 | 4.076, 4.226, 3.773 | 0.98, 0.36 | 1-5: 4.11 (44); 6-10: 4.01 (276); 11-20: 3.95 (356); 21+: 5.42 (44)
+B.sents.txt | 720 | 34 (guessed: 40+ tokens; no sidecar) | 0 | 13.3 | 4.404, 4.953, 3.739 | 0.96, 0.30 | 1-5: 3.65 (35); 6-10: 4.06 (275); 11-20: 4.09 (334); 21+: 7.36 (76)
+base.sents.txt | 720 | 41 (guessed: 40+ tokens; no sidecar) | 0 | 13.7 | 4.637, 5.170, 3.941 | 0.96, 0.29 | 1-5: 4.23 (39); 6-10: 4.22 (246); 11-20: 4.39 (342); 21+: 6.83 (93)
+C.sents.txt | 720 | 40 (guessed: 40+ tokens; no sidecar) | 0 | 14.1 | 4.142, 4.721, 3.553 | 0.96, 0.25 | 1-5: 4.16 (16); 6-10: 3.79 (221); 11-20: 3.74 (404); 21+: 7.17 (79)
+cache_off.sents.txt | 720 | 3 (guessed: 40+ tokens; no sidecar) | 0 | 13.4 | 3.463, 3.550, 3.374 | 0.99, 0.35 | 1-5: 3.04 (23); 6-10: 3.35 (218); 11-20: 3.45 (401); 21+: 3.98 (78)
+D.sents.txt | 720 | 6 (guessed: 40+ tokens; no sidecar) | 0 | 12.2 | 3.976, 4.099, 3.699 | 0.98, 0.35 | 1-5: 4.03 (37); 6-10: 3.90 (275); 11-20: 3.88 (361); 21+: 5.08 (47)
+true.sents.txt | 240 | 1 (guessed: 40+ tokens; no sidecar) | 0 | 14.3 | 3.744, 3.770, 3.607 | 1.00, 0.62 | 1-5: 3.42 (8); 6-10: 3.93 (47); 11-20: 3.68 (160); 21+: 3.92 (25)

@@ -1,0 +1,27 @@
+/Users/christopherhay/chris-source/qlm-archive/experiments/admit-002-2026-12-09/admit2.py:46: DeprecationWarning: qlm.Interaction is deprecated; use qlm.learn.Interaction
+  blk = qlm.Interaction(c(P), c(R), c(O), c(nrm["mu"]), c(nrm["sd"]))
+47 stories (usable 120-400 of dev 5000-7000); S=3; arms ['base', 'A', 'D']
+check: log_probs_from(base_logits()) == next_log_probs() bit for bit
+story 2/47
+story 4/47
+story 6/47
+story 8/47
+story 10/47
+story 12/47
+story 14/47
+story 16/47
+story 18/47
+story 20/47
+story 22/47
+story 24/47
+story 26/47
+story 28/47
+story 30/47
+story 32/47
+story 34/47
+story 36/47
+story 38/47
+story 40/47
+story 42/47
+story 44/47
+story 46/47
