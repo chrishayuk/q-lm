@@ -1,0 +1,10 @@
+187 names (words following 'named' at least 3 times in training)
+file | stories | sentences/story | restarts/story | early 'the end' | name persistence | names/story
+full.stories.txt | 180 | 6.2 | 0.60 | 1/180 | 0.625 | 2.89
+no_cache.stories.txt | 180 | 6.3 | 0.72 | 7/180 | 0.620 | 3.63
+no_read_cache.stories.txt | 180 | 6.3 | 0.22 | 14/180 | 0.395 | 3.83
+no_read.stories.txt | 180 | 6.2 | 0.19 | 8/180 | 0.410 | 3.25
+prompt.stories.txt | 180 | 6.0 | 2.01 | 0/180 | 0.653 | 3.01
+recent1.stories.txt | 180 | 6.1 | 0.66 | 0/180 | 0.630 | 2.90
+recent2.stories.txt | 180 | 6.2 | 0.61 | 1/180 | 0.621 | 2.89
+true.stories.txt | 60 | 6.5 | 0.82 | 0/60 | 0.657 | 3.88
