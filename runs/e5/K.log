@@ -1,0 +1,22 @@
+=== LEARNING-CURVE-001 cell coop100k-lib at 2026-12-09T00:29:47Z: d 64, N_rep 100000, N_att 15000, N_ro 30000; arms ['U']; 631703.50 h to the deadline; representations data/ts/embed-100000-svd-64.npz; equal to ckpt/fblock-F1-100k (ein 0.0e+00)
+pairs: att 1281175 over 199474 positions, fit 95751 over 14199 positions, sel 160342 over 25865 positions, ro 2517565 over 396605 positions; 2s; peak RSS 0.61 GB
+[native] attention through qlm.AttentionStep (/Users/christopherhay/chris-source/qlm-py-main/qlm/__init__.py); parity {'att': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 199474, 'pairs': 1281175, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 7.374201810674636e-15, 'seconds': 43.90823817253113}, 'ro': {'states_max_abs_diff': 2.7755575615628914e-16, 'positions': 396605, 'pairs': 2517565, 'seconds': 2.424478054046631}, 'fit': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 14199, 'pairs': 95751, 'loss_rel_diff': 0.0, 'grad_max_rel_diff': 1.8183504546334802e-15, 'seconds': 1.6382930278778076}, 'sel': {'states_max_abs_diff': 1.6653345369377348e-16, 'positions': 25865, 'pairs': 160342, 'seconds': 0.13647794723510742}}
+/Users/christopherhay/chris-source/esoteric/q-lm-arch/v6/e5_fit.py:198: DeprecationWarning: qlm.linear_nll_grad_input is deprecated; use qlm.learn.linear_nll_grad_input
+  f, g = qlm.linear_nll_grad_input(X, d_["y"], np.ascontiguousarray(W), D, X.shape[1])
+  E5-K step it 5 dev 4.4541
+  E5-K step it 10 dev 4.4536
+  E5-K step it 15 dev 4.4523
+  E5-K step it 20 dev 4.4518
+  E5-K step it 25 dev 4.4507
+  E5-K step it 30 dev 4.4510
+  E5-K step it 35 dev 4.4507
+  E5-K step it 40 dev 4.4505
+  E5-K step it 45 dev 4.4504
+  E5-K step it 50 dev 4.4506
+  E5-K step it 55 dev 4.4504
+  E5-K step it 60 dev 4.4505
+  E5-K step it 65 dev 4.4506
+  E5-K step it 70 dev 4.4506
+  E5-K step it 75 dev 4.4506
+frozen readout: {'S': 0.02379297234416487, 'S_ci': [-0.1050592131656646, 0.1542008538287919], 'swap': 0.018518518518518517, 'S_minus_fr': 0.006416046168291341, 'S_minus_fr_ci': [-0.006295779473376777, 0.019335985165239915]}
+{"step": {"best_it": 55, "dev_bits_frozen_readout": 4.450423512204837, "history": [[5, 4.4540703834379185], [10, 4.4535763815635425], [15, 4.452324411565642], [20, 4.451829455662911], [25, 4.45070091773007], [30, 4.45099995711146], [35, 4.450739867600007], [40, 4.450496595173343], [45, 4.450435430277131], [50, 4.450580346218862], [55, 4.450423512204837], [60, 4.450508162244599], [65, 4.450551830101143], [70, 4.450606795071603], [75, 4.450573076563277]]}, "readout": {"complete": true, "iterations": 708, "seconds": 11038.89518904686, "grad_max": 9.025878464861654e-08}, "dev_bits": 4.451478712760426, "S": 0.024062489797181605, "S_ci": [-0.10179210341304648, 0.15296760612590612], "swap": 0.018518518518518517, "S_minus_fr": 0.00668556362130806, "S_minus_fr_ci": [-0.005392152672079789, 0.019591966594914925]}

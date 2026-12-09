@@ -96,5 +96,263 @@
    -0.0024654379372555666,
    -0.002195038173752046
   ]
+ },
+ "E5-K-frozen-readout": {
+  "step": {
+   "best_it": 55,
+   "dev_bits_frozen_readout": 4.450423512204837,
+   "history": [
+    [
+     5,
+     4.4540703834379185
+    ],
+    [
+     10,
+     4.4535763815635425
+    ],
+    [
+     15,
+     4.452324411565642
+    ],
+    [
+     20,
+     4.451829455662911
+    ],
+    [
+     25,
+     4.45070091773007
+    ],
+    [
+     30,
+     4.45099995711146
+    ],
+    [
+     35,
+     4.450739867600007
+    ],
+    [
+     40,
+     4.450496595173343
+    ],
+    [
+     45,
+     4.450435430277131
+    ],
+    [
+     50,
+     4.450580346218862
+    ],
+    [
+     55,
+     4.450423512204837
+    ],
+    [
+     60,
+     4.450508162244599
+    ],
+    [
+     65,
+     4.450551830101143
+    ],
+    [
+     70,
+     4.450606795071603
+    ],
+    [
+     75,
+     4.450573076563277
+    ]
+   ]
+  },
+  "S": 0.02379297234416487,
+  "S_ci": [
+   -0.1050592131656646,
+   0.1542008538287919
+  ],
+  "swap": 0.018518518518518517,
+  "S_minus_fr": 0.006416046168291341,
+  "S_minus_fr_ci": [
+   -0.006295779473376777,
+   0.019335985165239915
+  ]
+ },
+ "E5-K": {
+  "step": {
+   "best_it": 55,
+   "dev_bits_frozen_readout": 4.450423512204837,
+   "history": [
+    [
+     5,
+     4.4540703834379185
+    ],
+    [
+     10,
+     4.4535763815635425
+    ],
+    [
+     15,
+     4.452324411565642
+    ],
+    [
+     20,
+     4.451829455662911
+    ],
+    [
+     25,
+     4.45070091773007
+    ],
+    [
+     30,
+     4.45099995711146
+    ],
+    [
+     35,
+     4.450739867600007
+    ],
+    [
+     40,
+     4.450496595173343
+    ],
+    [
+     45,
+     4.450435430277131
+    ],
+    [
+     50,
+     4.450580346218862
+    ],
+    [
+     55,
+     4.450423512204837
+    ],
+    [
+     60,
+     4.450508162244599
+    ],
+    [
+     65,
+     4.450551830101143
+    ],
+    [
+     70,
+     4.450606795071603
+    ],
+    [
+     75,
+     4.450573076563277
+    ]
+   ]
+  },
+  "readout": {
+   "complete": true,
+   "iterations": 708,
+   "seconds": 11038.89518904686,
+   "grad_max": 9.025878464861654e-08
+  },
+  "dev_bits": 4.451478712760426,
+  "S": 0.024062489797181605,
+  "S_ci": [
+   -0.10179210341304648,
+   0.15296760612590612
+  ],
+  "swap": 0.018518518518518517,
+  "S_minus_fr": 0.00668556362130806,
+  "S_minus_fr_ci": [
+   -0.005392152672079789,
+   0.019591966594914925
+  ]
+ },
+ "E5-KC": {
+  "beta": [
+   -0.23578933556846848,
+   1.051859315343882,
+   -0.03452102844690196,
+   -0.2876261792175163,
+   -0.07566118016132035,
+   -1.6046543870486483,
+   0.2329780596723071,
+   0.10583777155485331
+  ],
+  "fit": {
+   "iterations": 5,
+   "converged": true,
+   "grad_max": 2.7747162837329585e-06
+  },
+  "dev_bits": 4.451295718660564,
+  "S": 0.0221071853403404,
+  "S_ci": [
+   -0.10381321980078777,
+   0.1511043084249167
+  ],
+  "swap": 0.018518518518518517,
+  "S_minus_fr": 0.0047302591644668565,
+  "S_minus_fr_ci": [
+   -0.007321274130224537,
+   0.017628479805428445
+  ]
+ },
+ "attn": {
+  "fr": {
+   "median": 0.026932988394867782,
+   "mean": 0.04124979067382576,
+   "p75": 0.034724231447764084,
+   "share_over_half": 0.0
+  },
+  "E5-K": {
+   "median": 0.03603621298033566,
+   "mean": 0.05664096768868662,
+   "p75": 0.04680601158060243,
+   "share_over_half": 0.0
+  }
+ },
+ "gen": {
+  "fr": {
+   "token_repeats_earlier": 0.0614688322239532,
+   "repeated_trigrams": 0.006285923083416945,
+   "runs3": 0.0,
+   "mean_len": 12.433333333333334,
+   "capped": 0.01,
+   "examples": [
+    "when she got closer and saw something was so happy .",
+    "they had a fun day , lily was very curious and he knew that she would always remember , and the best friends .",
+    "one day , he went to a special and the sun was shining and it was so happy !"
+   ]
+  },
+  "E5-C": {
+   "token_repeats_earlier": 0.05943977387563503,
+   "repeated_trigrams": 0.004650483823048857,
+   "runs3": 0.0,
+   "mean_len": 11.69,
+   "capped": 0.013333333333333334,
+   "examples": [
+    "when she got closer and saw something was so happy .",
+    "they had a fun day , lily was very curious and he knew that she would always remember , and the best friends .",
+    "one day , he went to a special and the sun was shining and it was so happy !"
+   ]
+  },
+  "E5-K": {
+   "token_repeats_earlier": 0.0501758833978104,
+   "repeated_trigrams": 0.0024674456377242753,
+   "runs3": 0.0,
+   "mean_len": 11.796666666666667,
+   "capped": 0.013333333333333334,
+   "examples": [
+    "when she got to the park with her friends .",
+    "they are happy and thanked him .",
+    "one day , he wanted to eat more books ."
+   ]
+  },
+  "E5-KC": {
+   "token_repeats_earlier": 0.056351773327700944,
+   "repeated_trigrams": 0.0035225848225848224,
+   "runs3": 0.0,
+   "mean_len": 11.76,
+   "capped": 0.006666666666666667,
+   "examples": [
+    "when she got to the park with her friends .",
+    "they are happy and they played with her friends and played together .",
+    "one day , he wanted to eat more books ."
+   ]
+  }
  }
 }

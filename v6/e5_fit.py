@@ -126,15 +126,17 @@ def dev_bits(p, W, ctx=None, beta=None, k="fit"):
 def frame_logits(text, p, W, ctx=None, beta=None):
     """Full logits and the read's part (r and the copy term) at the position after `text`."""
     ids = [WID[w] for w in text.split()] + [0]
-    d_ = G["pairs"]([ids])
-    d_["pk"] = prevk([ids])
-    h1 = cur_role([ids])
+    seqs = [ids] if len(ids) >= 3 else [ids, [0, 0, 0]]  # a sequence under 3 tokens has no pairs; pad the batch
+    last = len(ids) - 1
+    d_ = G["pairs"](seqs)
+    d_["pk"] = prevk(seqs)
+    h1 = cur_role(seqs)
     al, X = state_ctx(d_, h1, p, ctx)
-    x = X[-1]
+    x = X[last]
     z = x @ W[:-1] + W[-1]
     read = x[D:2 * D] @ W[D:2 * D]
     if beta is not None:
-        m = d_["pos"] == d_["n"] - 1
+        m = d_["pos"] == last
         o = np.zeros(len(z))
         np.add.at(o, d_["k"][m], al[m])
         z, read = z + beta[CLS[d_["cur"][-1]]] * o, read + beta[CLS[d_["cur"][-1]]] * o
@@ -284,3 +286,75 @@ if E5STAGE == "KC":  # identity read on top of E5-K
     out = {"beta": beta.tolist(), "fit": rec, "dev_bits": dev_bits(pF, W, ctx, beta), **summary(S, top, Sref)}
     print(json.dumps(out), flush=True)
     save_res("E5-KC", out)
+
+if E5STAGE == "gen":  # repetition admission check (protocol v2): sentences from START, T 0.7 top-k 20, same seeds per arm
+    arms = {"fr": (pF, WF, None, None)}
+    if os.path.exists("runs/e5/C-beta.npy"):
+        arms["E5-C"] = (pF, WF, None, np.load("runs/e5/C-beta.npy"))
+    if os.path.exists("runs/e5/K-W.npy"):
+        arms["E5-K"] = (pF, np.load("runs/e5/K-W.npy"), np.load("runs/e5/K-ctx.npy"), None)
+    if os.path.exists("runs/e5/KC-beta.npy"):
+        arms["E5-KC"] = (pF, np.load("runs/e5/K-W.npy"), np.load("runs/e5/K-ctx.npy"), np.load("runs/e5/KC-beta.npy"))
+    VOC = {v: k for k, v in WID.items()}
+    END_ = V  # the readout's END class
+    NS = int(os.environ.get("E5_NGEN", "300"))
+    out = {}
+    for arm, (p, W, ctx, beta) in arms.items():
+        sents = []
+        for i in range(NS):
+            rng = np.random.default_rng([i, 7])
+            ids = []
+            for _ in range(40):
+                z, _ = frame_logits(" ".join(VOC[t] for t in ids), p, W, ctx, beta)  # "" = the position after START
+                z = z / 0.7
+                top = np.argsort(z)[-20:]
+                pr = np.exp(z[top] - z[top].max()); pr /= pr.sum()
+                t = int(top[min(np.searchsorted(np.cumsum(pr), rng.random()), 19)])
+                if t == END_:
+                    break
+                ids.append(t)
+            sents.append(ids)
+        rep = [np.mean([t in s[:i] for i, t in enumerate(s)]) if s else 0 for s in sents]
+        tri = [1 - len({tuple(s[i:i + 3]) for i in range(len(s) - 2)}) / max(len(s) - 2, 1) if len(s) > 2 else 0 for s in sents]
+        runs = [any(s[i] == s[i + 1] == s[i + 2] for i in range(len(s) - 2)) for s in sents]
+        out[arm] = {"token_repeats_earlier": float(np.mean(rep)), "repeated_trigrams": float(np.mean(tri)), "runs3": float(np.mean(runs)),
+                    "mean_len": float(np.mean([len(s) for s in sents])), "capped": float(np.mean([len(s) == 40 for s in sents])),
+                    "examples": [" ".join(VOC[t] for t in s) for s in sents[:3]]}
+        print(arm, {k: v for k, v in out[arm].items() if k != "examples"}, flush=True)
+    save_res("gen", out)
+
+if E5STAGE == "attn":  # did the contextual keys move attention onto X? weight on X at the frame's last position
+    arms = {"fr": None}
+    if os.path.exists("runs/e5/K-ctx.npy"):
+        arms["E5-K"] = np.load("runs/e5/K-ctx.npy")
+    out = {}
+    for arm, ctx in arms.items():
+        w = []
+        for n in NAMES:
+            for fr in FRAMES.values():
+                ids = [WID[t] for t in fr.replace("X", n).split()] + [0]
+                d_ = G["pairs"]([ids]); d_["pk"] = prevk([ids])
+                al, _ = state_ctx(d_, cur_role([ids]), pF, ctx)
+                m = (d_["pos"] == d_["n"] - 1) & (d_["k"] == WID[n])
+                w.append(float(al[m].sum()))
+        w = np.array(w)
+        out[arm] = {"median": float(np.median(w)), "mean": float(w.mean()), "p75": float(np.percentile(w, 75)), "share_over_half": float(np.mean(w > 0.5))}
+        print(arm, out[arm], flush=True)
+    save_res("attn", out)
+
+if E5STAGE == "export":  # fitted arrays for the engine port (qlm-f0), one npz per arm
+    import subprocess
+    sha = subprocess.check_output(["git", "log", "-1", "--format=%H", "--", "v6/e5_fit.py"], text=True).strip()
+    common = dict(cls=CLS, eq1_start=EQ[START], r=R, start=START, reference_sha=sha,
+                  note="cls: class per vocabulary row; bos = eq1[START] raw (not fitted); fr M/bb/qb unchanged (p)")
+    for arm, files in {"C": {"beta": "C-beta.npy"}, "K": {"ctx": "K-ctx.npy", "W": "K-W.npy"},
+                       "KC": {"ctx": "K-ctx.npy", "W": "K-W.npy", "beta": "KC-beta.npy"}}.items():
+        if not all(os.path.exists(f"runs/e5/{f}") for f in files.values()):
+            continue
+        a = {k: np.load(f"runs/e5/{f}") for k, f in files.items()}
+        if "ctx" in a:
+            Qc, C = unpack(a.pop("ctx"))
+            a.update(Qc=Qc, C=C)
+        a.setdefault("W", WF)
+        np.savez(f"runs/e5/E5-{arm}.npz", p=pF, **a, **common)
+        print("wrote", f"runs/e5/E5-{arm}.npz", sorted(a), flush=True)
