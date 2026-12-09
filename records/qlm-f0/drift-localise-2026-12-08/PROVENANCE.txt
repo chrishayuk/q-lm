@@ -1,0 +1,11 @@
+Imported 2026-12-09 by qlm-d8 from ~/chris-source/qlm-archive/experiments/drift-localise-2026-12-08 (author qlm-f0; source not under version control).
+Dev-split generations only; no benchmark items. Engine identity: see RESULT.md.
+sha256 of the files as imported:
+3bd9f5f3e6df8b502aa162da471a9edbc557dbc19bcc2bb979091da074aa3b89  analysis.txt
+2af0ba561c43b649cd9f5fcb2594005ebec806d11916a9c77e1ed3cd3178a33b  analyze.py
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  DONE
+5f8bcdce9fd6562bfb7c5b87fe3f23e77b10942e4d7748b8e10f3ef7063f8d74  drift.jsonl
+3cdf8c4f87ad53a116c1f76b639848da60bbe9900e01bf1867c924b133e217ff  drift.log
+f2a33fc18635130f418cf678083867a8b70902849b9c769c1bd81b12fb68a67c  drift.py
+962fac17519039c4114f8d3d59718092d8da72f108d60de5b1d7c8e3fc8cb215  RESULT.md
+d21defbb4deed25f50cb14eb18fa0cf58501ef679011ae5cd40398b2b005a81a  run.sh

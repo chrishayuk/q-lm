@@ -266,11 +266,11 @@ next), not a bag of predicted content, is the right target for any predictive st
 ## Related results by qlm-f0 (kept in their own records, linked here)
 
 - **ORACLE-GEN:** rank vs generate, best-of-8 with independent judges. Record:
-  `~/chris-source/qlm-archive/experiments/oracle-gen-2026-12-08/RESULT.md`.
+  ``records/qlm-f0/oracle-gen-2026-12-08/RESULT.md` (imported with provenance)`.
   - QLM's own likelihood recovers about 3/4 of the best-of-8 gain.
   - Its top pick is degenerate 47% of the time.
   - dv3c beats the matched transformer on judged plausibility at the same decoding rule.
-- **DRIFT-LOCALISE:** record `~/chris-source/qlm-archive/experiments/drift-localise-2026-12-08/RESULT.md`.
+- **DRIFT-LOCALISE:** record `records/qlm-f0/drift-localise-2026-12-08/RESULT.md` (imported with provenance).
   - Generated context is worse than none.
   - Turning the story read off removes 70% of the drift at +0.12 true-context loss; the content cache −0.84 bits of
     drift.

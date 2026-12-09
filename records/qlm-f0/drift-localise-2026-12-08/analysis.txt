@@ -1,0 +1,50 @@
+73 stories, 3 free samples per story and arm
+
+== A. reference loss of the TRUE sentence k (bits/token), and the cost of each context against TRUE context
+k (gen before)     TRUE                     FREE-TRUE                   PROMPT-TRUE            FROZEN+GENLOC-TRUE
+3 (0)              3.951       +0.000 [-0.000, +0.000]       +0.000 [+0.000, +0.000]                           n/a
+4 (1)              4.227       +0.383 [+0.290, +0.485]       +0.249 [+0.173, +0.329]       +0.383 [+0.290, +0.481]
+5 (2)              4.163       +0.617 [+0.467, +0.782]       +0.317 [+0.200, +0.438]       +0.463 [+0.330, +0.611]
+6 (3)              4.351       +1.044 [+0.829, +1.274]       +0.391 [+0.281, +0.508]       +0.646 [+0.486, +0.820]
+7 (4)              4.071       +1.473 [+1.181, +1.829]       +0.409 [+0.297, +0.526]       +0.872 [+0.642, +1.120]
+
+k                         TRUEDOC+GENLOC-TRUE           GENDOC+TRUELOC-TRUE                   FREE-PROMPT
+4                     +0.383 [+0.290, +0.480]       +0.000 [-0.000, +0.000]       +0.133 [+0.063, +0.207]
+5                     +0.306 [+0.217, +0.404]       +0.141 [+0.074, +0.214]       +0.300 [+0.189, +0.417]
+6                     +0.370 [+0.265, +0.479]       +0.387 [+0.279, +0.503]       +0.653 [+0.483, +0.835]
+7                     +0.579 [+0.419, +0.759]       +0.503 [+0.348, +0.683]       +1.064 [+0.784, +1.362]
+
+== B. components: drift (FREE - TRUE) with one story component off, and its change against the full model
+-- no_cache
+   k=5: TRUE 4.300 (full 4.163); drift +0.340 [+0.241, +0.443]; drift change -0.277 [-0.355, -0.207]
+   k=6: TRUE 4.422 (full 4.351); drift +0.559 [+0.441, +0.690]; drift change -0.485 [-0.627, -0.350]
+   k=7: TRUE 4.245 (full 4.071); drift +0.632 [+0.514, +0.760]; drift change -0.841 [-1.111, -0.603]
+-- no_opening
+   k=5: TRUE 4.165 (full 4.163); drift +0.616 [+0.475, +0.777]; drift change -0.002 [-0.005, +0.001]
+   k=6: TRUE 4.349 (full 4.351); drift +1.041 [+0.818, +1.267]; drift change -0.002 [-0.005, +0.000]
+   k=7: TRUE 4.073 (full 4.071); drift +1.473 [+1.166, +1.806]; drift change -0.001 [-0.003, +0.001]
+-- no_read
+   k=5: TRUE 4.213 (full 4.163); drift +0.203 [+0.152, +0.260]; drift change -0.414 [-0.556, -0.293]
+   k=6: TRUE 4.405 (full 4.351); drift +0.334 [+0.252, +0.431]; drift change -0.709 [-0.889, -0.545]
+   k=7: TRUE 4.187 (full 4.071); drift +0.440 [+0.313, +0.607]; drift change -1.033 [-1.265, -0.816]
+-- no_trigger
+   k=5: TRUE 4.204 (full 4.163); drift +0.435 [+0.317, +0.557]; drift change -0.182 [-0.236, -0.135]
+   k=6: TRUE 4.369 (full 4.351); drift +0.748 [+0.569, +0.945]; drift change -0.296 [-0.384, -0.225]
+   k=7: TRUE 4.090 (full 4.071); drift +1.129 [+0.888, +1.388]; drift change -0.344 [-0.438, -0.261]
+
+== C. the generated sentences, by position (1-4 after the prompt): free vs repetition-guarded decoding
+pos guard             len     rep_within       rep_prev      names_new has_prompt_name    specificity        topical          empty
+1 free             11.489          0.004          0.040          0.183          0.406         10.219          0.369          0.000
+1 guard            11.731          0.000          0.000          0.183          0.466         10.017          0.390          0.000
+2 free             11.370          0.011          0.104          0.178          0.498         10.418          0.344          0.000
+2 guard            11.443          0.000          0.000          0.269          0.507         10.341          0.338          0.000
+3 free             11.438          0.019          0.168          0.187          0.479         10.552          0.328          0.000
+3 guard            12.105          0.000          0.000          0.324          0.402         10.475          0.306          0.000
+4 free             13.059          0.049          0.248          0.219          0.457         10.769          0.287          0.000
+4 guard            12.416          0.000          0.000          0.338          0.452         10.439          0.287          0.000
+
+== D. repetition guard: drift (FREE - TRUE) under guarded generation vs free
+   k=4: guarded drift +0.374 [+0.289, +0.459]; guarded - free -0.009 [-0.066, +0.039]
+   k=5: guarded drift +0.573 [+0.439, +0.720]; guarded - free -0.044 [-0.125, +0.039]
+   k=6: guarded drift +0.874 [+0.704, +1.051]; guarded - free -0.169 [-0.331, -0.024]
+   k=7: guarded drift +1.069 [+0.895, +1.280]; guarded - free -0.404 [-0.655, -0.188]

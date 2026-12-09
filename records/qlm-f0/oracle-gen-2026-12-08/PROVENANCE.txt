@@ -1,0 +1,17 @@
+Imported 2026-12-09 by qlm-d8 from ~/chris-source/qlm-archive/experiments/oracle-gen-2026-12-08 (author qlm-f0; source not under version control).
+Dev-split generations only; no benchmark items. Engine identity: see RESULT.md.
+sha256 of the files as imported:
+4c18dbb9afb9fcddf03da43e294c81c2b15573ef5ef9638fb833da9bcd6cd08e  analysis.txt
+d3f7ec922084d2a26a061ee256ab56e3c00d62aedbe8544437a04932242eae69  analyze.py
+d117fa006ba9208500b2930ce69cbde436c647afa917cb7396a9bc9111a46dd2  DONE
+9f19bc852e18d4da146b059d2edcf18f91836696a82c928b16c7d53f0a31b9f6  gen-qlm.log
+51e7b81f52ae9572ffb3763c8332f0288beb439ecf7547dd359e1bc442a0b0a7  gen-tf.log
+e6c1ea025bbb107d69e6eb777a369354a9eb8c32267a3e4df653bf906e6e6571  gen.py
+9766a3fc047656569aea188c53c891e68c410760cf07078dcf0c53ee7b793077  judge.log
+3850f780c78ad61cbd14096b5f708b75bfd8bd15033f09071dc2f0255b769dd6  judge.py
+3847d8d639d05e991c2de03715ce202b0b49fbf6cad118cdc46bb190b47f9de2  judged.jsonl
+ca131507a812d1284a0410557034027df89b0363ea31dbf1e57e0aeb70303e15  qlm.jsonl
+bd6277408cdf6dfd37a30e6902ef6a2ebc80fea3c5a43855df24521cdcf5b148  RESULT.md
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  run.log
+b58c6e4c8f3adc3db1286ce38ab4a3016fda13fd74596a4f3f4badb7605a234e  run.sh
+fcb656199d908034610b3f203a30518ea367044d215ee1398a06c216e874eae5  tf.jsonl

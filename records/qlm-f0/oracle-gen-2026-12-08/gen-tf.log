@@ -1,0 +1,52 @@
+W1208 23:27:46.262000 945 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/8 [00:00<?, ?it/s]Loading weights: 100%|██████████| 8/8 [00:00<00:00, 12381.71it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /Users/christopherhay/chris-source/esoteric/q-lm/data/ts/llama-L1-nomlp-story-b5-st5891-sel-100000-s1
+Key                                 | Status  | 
+------------------------------------+---------+-
+model.layers.0.mlp.up_proj.weight   | MISSING | 
+model.layers.0.mlp.gate_proj.weight | MISSING | 
+model.layers.0.mlp.down_proj.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+40 fresh stories (dev 13000-13958); arm tf; K=8; rule {'T': 0.7, 'k': 20}
+story 1/40
+story 2/40
+story 3/40
+story 4/40
+story 5/40
+story 6/40
+story 7/40
+story 8/40
+story 9/40
+story 10/40
+story 11/40
+story 12/40
+story 13/40
+story 14/40
+story 15/40
+story 16/40
+story 17/40
+story 18/40
+story 19/40
+story 20/40
+story 21/40
+story 22/40
+story 23/40
+story 24/40
+story 25/40
+story 26/40
+story 27/40
+story 28/40
+story 29/40
+story 30/40
+story 31/40
+story 32/40
+story 33/40
+story 34/40
+story 35/40
+story 36/40
+story 37/40
+story 38/40
+story 39/40
+story 40/40
