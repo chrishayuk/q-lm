@@ -2,8 +2,9 @@
 
 **Date:** 2026-12-12. **Status:** V0 (audit) and V1 (compatibility matrix) complete, for review. V2 to V4 are proposed, not started.
 **Read at:** qlm `e955b97`, larql `origin/main` `c964e417b`, q-lm `a69bbce`. No engine or format was changed.
-**Checked by:** the Rust engine session, three questions answered (12 Dec); its review of §3, §6 and §8 and the LARQL
-session's review are pending.
+**Checked by:** the Rust engine session, three questions answered (12 Dec); its review of §3, §6 and §8 is
+pending. The LARQL session checked the five main VINDEX3 claims against `c964e417b`: all hold, with the wording
+corrections now applied.
 **Target:** FR, `ctx100k-ro30000-H1@3+K4@3-coopFR`, checkpoint id `5082d7da…`.
 
 ## 1. Answer
@@ -105,11 +106,16 @@ Rows beyond FR are read from source and documents, not tested.
   have a mixer (`pub attention: LayerAttention`, six variants). Spec §17.4 describes the right generalisation: "a
   component carries an ordered program of typed operations". It is recorded as landed, and for mixer-only decoders it
   has. The persisted frame is still a layer stack.
-- **G2. f32 surface.** Codecs decode into `&mut [f32]` and `PlanBackend` takes and returns `f32`. **An F64 codec plugin
-  would therefore narrow silently.** It is the easy route and the wrong one.
-- **G3. State declaration.** Initial value from an operand, f64, and a reset scope ("sentence") are missing.
+  Norms and FFN are optional, so a mixer-only layer is legal, but there is no form without an additive residual carrier.
+  The nearest precedents are hyper-connections and attention residuals, which already change the carrier.
+- **G2. f32 surface.** Codecs decode into `&mut [f32]` and `PlanBackend` takes and returns `f32`. Nothing narrows today: F64
+  is refused by name. Design constraint: **any f64 path must bypass or refuse at the f32 surface**, because an F64 codec
+  written to the current contract could only return narrowed values.
+- **G3. State declaration.** A declared initial state can only be zeros (a session can resume from saved non-zero state,
+  which is a different thing). Initial value from an operand, f64, and a reset scope ("sentence") are missing.
 - **G4. Closed vocabularies.** `ObjectKind`, `ComponentRole`, `OperandRole` and `LayerAttention` are closed enums.
-  Plugins add codecs, encoders, lowerings and continuations, but **not operations**. QLM cannot arrive as a plugin.
+  Plugins add codecs, encoders, lowerings and continuations, but **not operations**. QLM cannot arrive as a plugin. See larql
+  `docs/lowering-plane-inventory.md`, `docs/represent-codec-contract.md` and `docs/continuation-plane-inventory.md`.
 - **G5. Dead operands.** FR carries `a_map`, a fitting artefact inference never reads. Operand closure would reject it,
   and should. The encoder must list it as carried but not executed, not drop it silently.
 
@@ -165,7 +171,7 @@ attention keeps the positive top 4 with damped weights, and its memory reads the
 | E1 | Adapter crate outside both engines. Write FR as hashed segments plus the declared program; read it back; interpret it in Rust | gates 1, 2, 4, 5 from the container alone, with the checkpoint removed |
 | E2 | The same program through `qlm-block` kernels | gate 3 |
 | E3 | Second target, without new vocabulary except nearest-key selection | gates 1 to 4 |
-| E4 | Describe one existing VINDEX3 model (GPT-2) in the same vocabulary, on paper | no operation's meaning has to change |
+| E4 (run second) | Describe one existing VINDEX3 model (GPT-2) in the same vocabulary, on paper | no operation's meaning has to change |
 | — | **Review.** Only then: a LARQL branch adding the program form, F64 and the state fields, so `vindex verify` and `larql` open FR | V3 and V4 through LARQL |
 
 E1 to E3 need no change to either engine, and they are *not* V3 or V4: until LARQL opens the container, the claim is
@@ -174,7 +180,12 @@ E1 to E3 need no change to either engine, and they are *not* V3 or V4: until LAR
 **Stop conditions:** E3 needs a model-specific operation; or E4 shows the vocabulary serves only QLM. Either one means
 VINDEX3 should stay decoder-scoped and option A is the honest integration.
 
-**Effort (rough):** E1 to E3, about 1,000 to 1,500 lines. The LARQL branch, 2,500 to 4,000. For scale, admitting Mamba2
+E4 comes before E2 and E3, on the LARQL session's advice: it is the cheapest step that can stop the work.
+
+**Effort (rough):** E1 to E3, about 1,000 to 1,500 lines. The LARQL branch, 2,500 to 4,000 for the program form, F64
+and executor only. **The larger cost is probably elsewhere:** LQL, DIFF, COMPILE, patches, capture and interventions all
+address layers and sites, so each must support a second program form or refuse it explicitly. The LARQL session expects
+this to exceed the executor; it has not been estimated. For scale, admitting Mamba2
 with schema 6 added about 2,500 lines of non-test source, and the conv-QKV hybrid about 1,700 over two commits. Both
 kept the layer-stack frame; this would not.
 
@@ -199,7 +210,8 @@ kept the layer-stack frame; this would not.
 
 **Risks**
 - The vocabulary grows until it is the general graph language the specification rejects.
-- A frozen VINDEX3 3.0 closes before this is decided, making the change a new generation.
+- VINDEX3 3.0 is still a candidate and its byte-level ABI is not frozen (§21). If it freezes before this is decided, the
+  change may need a new generation.
 - QLM's target architecture is moving towards the typed working graph. FR exercises none of it, so success on FR says
   little about V5 to V8.
 - `del1-nr7-em`, the delivery candidate, has no acquired capabilities and depends on a Python scorer. It is not a V7
