@@ -72,3 +72,31 @@ session's two provisional transformations.
 
 E2 and E3 proceed if E1 passes and E4 finds no operation whose meaning must change. Otherwise the cause is investigated
 first. All experiments stop at 15:56.
+
+## Amendment 1 (2026-12-12, 10:58), written before the stretch target was implemented or run
+
+E1 and E3 have passed on FR and F3 (`results/`). The stretch target has what neither model has: value tables, a second
+head, contextual values from a first pass, and story memory across sentences (counts, two sparse tables, a class-wise
+redistribution, a sentence-opening term). From reading native's source, the **prediction** is that it needs exactly three
+additions and no model-specific operation:
+
+| addition | why |
+|---|---|
+| `group` (sum or max by integer key) | counts, sparse-table products, class-wise log-sum-exp |
+| `clear` (a region back to its initial value) | a sentence ends inside the stream; the story continues |
+| an entry that accepts one given input id | END is executed differently from a word; every body stays straight-line |
+
+If anything else is needed, it is reported as a failed prediction. Programs that do not use the additions must keep
+their ids (FR, F3, GPT-2, Mamba2), which is also a test of additive evolution of the form.
+
+- **Inputs:** `tools/story_inputs.py`, constructed stories only (authored sentences in several orders, random words,
+  repetitions, empty sentences). No evaluation text.
+- **Reference:** native `StorySession` (logits, readout input, corrected log-probabilities) and `Model::run` (routes, reads).
+- **Gates:** G1, G2, G3, G6 (payload and manifest corruptions), G7 unchanged. G1 here includes a conversion: the checkpoint
+  stores integer arrays (classes, table indices) as f64 and tables as row offsets. They become i64 and one row index per
+  entry. The exporter must rebuild the source array from the converted one and match its SHA-256.
+- **G4 does not apply:** native refuses interventions on models with more than one read, so there is no authority.
+- **G5 is partial:** block definitions shared with FR should match the same kernels by id. Story definitions have no public
+  kernel with that boundary and are interpreted. Reported, not gated.
+- **Controls that must fail:** the opening term applied to every position; sentence state not cleared at END; the two
+  heads' routes exchanged; class redistribution left out.
