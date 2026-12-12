@@ -34,8 +34,9 @@ Engine `main` is e955b97. One state each, in the order work passes through them:
 | 19 | collection state on the working graph | outstanding, design awaiting the owner | `collection-state-design.md` in the folder above | four decisions |
 | 20 | cancel or time-limit a long session | outstanding | search and the cycle have it | sessions, scoring, extraction |
 | 21 | a derived model has its own identity | outstanding, rules agreed with delivery (12 December) | – | `BlockModel.with_*` reports its parent's id. Agreed: own id = sha256 of the canonical form of the parent's id and the change (exact numbers, array bytes with dtype and shape); a change that changes nothing keeps the parent's id; a written checkpoint records the in-memory id and the parent's |
-| 22 | composed stages on the common cycle and contracts | outstanding | fixed stage order, private stage state (**transitional**) | one stage at a time, with parity |
+| 22 | composed stages on the common cycle and contracts | outstanding | fixed stage order, private stage state (**transitional**) | one stage at a time, with parity. Mid-training's composer needs a later step to see how much text an earlier result accounts for: weighted edges can store it, nothing reads it |
 | 23 | report why a capability gave no derivation: domain refusals and execution failures counted apart from work-limit stops | outstanding, low priority | only work-limit stops are counted (`refused`) | asked by mid-training, 12 December; after the PR review |
+| 24 | write a copy of a checkpoint with some sections replaced, every other array unchanged by hash, the parent's id recorded | outstanding, part of 17 | – | `write_sections` only adds; needed by the self-contained checkpoint and by mid-training, which wrote a manifest directly on 12 December |
 
 17 to 22 were added on 12 December by the engine session. 17 and 18 come from delivery's gates, 19 from the counting layer, 20 to 22 from the engine's own review.
 Not a requirement yet: a wider readout or a new output table (MR-007). Nothing is built until that research is qualified and reviewed.
