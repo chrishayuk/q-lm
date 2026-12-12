@@ -108,3 +108,18 @@ their ids (FR, F3, GPT-2, Mamba2), which is also a test of additive evolution of
 - `results/` is from the final build. Earlier runs, before the last interpreter changes, gave the same verdicts.
 - The final G6 text for an f32 operand was corrected after its first run: the refusal was right, but my expected message was wrong.
 - The stretch target's f32 control was not run. Its four controls are those of amendment 1.
+
+## Amendment 2 (2026-12-12, time is this commit's), written before implementation
+
+**Target:** the base model of the delivery candidate, `del1-nr7-em` (`cb96be91147a…`), loaded with native's
+`Model::from_checkpoint_base_only`. Beyond the previous target it has a read over the last three sentences (contextual query,
+distance preference, one value map per distance), a rank-32 bilinear interaction block, and a refitted readout.
+**Not covered:** the composition layers of the same checkpoint (exact memory, mixture, slots, spelling, numeric read, read
+policy). Their arrays are listed in the artifact's source record as not exported, with that reason. This is not the delivered system.
+
+- **Prediction: no new operation.** Candidates come from one append region of story words and one of their sentence numbers; `bucket`
+  and `select` choose the window. If an operation has to be added, the prediction failed and the report says so.
+- **Inputs, reference, gates:** as in amendment 1 (`StorySession`; G1, G2, G3, G6, G7). Story-read weights are not compared on their
+  own, because native does not expose the position's query; they are covered through the state and everything after it.
+- **Controls that must fail:** a window of two sentences; the distance maps in reverse order; the interaction block left out; the
+  original readout in place of the refitted one.
