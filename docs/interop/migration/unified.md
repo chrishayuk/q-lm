@@ -40,7 +40,9 @@ What every form must state, so that one can call another:
 - **Invoked** from a dataflow program by one new operation, `invoke`: the capability's id, integer inputs, declared output types, declared bounds.
   It is architecture-neutral: anything callable behind that contract fits.
 
-**The shared contract is proposed, not approved.** The Rust session is drafting it, for the owner to review. What it means here:
+**The shared contract** is drafted by the Rust session and not implemented. The owner has approved its direction: separate program, contract and evidence ids; independent bounds in
+version 1; undefined cases kept out by the bounds; nested calls checked; one implementation of execution and enforcement. Its worked example gives the same id when
+recomputed here from the written rule. What it means here:
 
 - **Three identities, not one:** the program, its execution contract, and the model. My first version put the contract beside the definition without an id of its own. Now
   `invoke` names *both* the program's id and the contract's, and the receipt records the contract actually used. Changing a contract changes its own
@@ -54,7 +56,8 @@ selection can choose. A language model must still produce a distribution after t
 for "( 3 minus 9 ) times 2" the right outcomes are -12 or unknown, never 12. So:
 
 - `invoke` returns the outcome and, only on success, the value. Nothing downstream may read a value without its outcome.
-- On any other outcome the capability **contributes nothing**, and the model's other mechanisms decide. The receipt counts each one, by kind.
+- On any other outcome the capability **contributes nothing**. What may answer instead depends on the declared mode (below). The receipt counts each one, by kind.
+- How a refused route weighs against other answers is a statistical question. It is mid-training's experiment, not part of this form.
 - Another program may be tried only for the *same goal*.
 - An outcome is not a probability. Whether a call was valid, and how confident the model is, stay separate. An integer too large for i64 is a refusal.
 
@@ -82,6 +85,21 @@ Three kinds, never mixed:
 | lossless rewrite | new | new, equivalence recorded | proof or bit-identity over a stated domain |
 | architectural migration | new | new | behaviour kept or improved, on measures fixed beforehand |
 
+A migration declares one of three modes. It is part of the program, so of the model's id:
+
+| mode | when the capability gives no value | what may be claimed |
+|---|---|---|
+| augmentation | the original mechanism was never removed, and answers | nothing about migration |
+| migration with fallback | a *named* fallback runs, as its own branch in the program | partial. The share of calls that fell back is always reported |
+| **full substitution**, the target | the original is gone. Another valid route to the same goal, or decline | migration |
+
+The danger is a fallback nobody declared: a hybrid that quietly uses the old mechanism when the new one refuses. Two guards. In full substitution the original's operands are
+absent, so admission refuses any program that still reads them. Elsewhere the receipt records, for every step, which branch ran and why. Each result reports the neural
+computation still needed, how often the fallback ran, and accuracy **with and without** the steps that fell back.
+
+This needs a branch on an outcome, which the dataflow form does not have. Evaluating both and choosing by weight would not do: the fallback would run every time, and nothing
+would have been saved. How to express it is open, and is decided with `invoke`, not before.
+
 Steps of a substitution, and what already exists:
 
 1. **Name the boundary:** the values a mechanism reads and the values it gives. Definitions already have exactly that. A mechanism spread over parts of several
@@ -92,6 +110,20 @@ Steps of a substitution, and what already exists:
    cannot be claimed while anything still uses them.
 5. **Record lineage:** parent model id, kind, definition replaced, replacement and its source, who chose it and on what evidence, qualification report.
 6. **Reverse:** the parent is untouched and named. Going back is opening it. A smaller child cannot rebuild its parent alone, and must not claim to.
+
+**When are two components exchangeable?** Equal shapes are not enough, for QLM parts or neural ones. What a component would have to declare, for delivery's registry and for VINDEX3
+to agree on, with neither depending on the other:
+
+| declaration | available today |
+|---|---|
+| meaning of its inputs and outputs, not only shapes | types and shapes; meaning only as a definition id |
+| state and operands it needs | derived, for a declared program |
+| its definition, and its dependencies | yes, by id |
+| **what it was fitted against:** the id of the model up to that point | **no field in QLM checkpoints.** Only `sections_base` and source files |
+| numerical class and domain | class in the program; domain by the contract, once approved |
+| evidence | a separate record, by the contract's pattern |
+
+"Fitted against" matters most. It is what a swap breaks while everything still loads.
 
 **Two measures, always both:** behaviour (absolute loss against the original, and the recovered share) and computation really removed (products per token, operands
 and bytes freed, and the neural dependencies that remain). Replacing a function without removing its computation is reported as exactly that.
