@@ -115,3 +115,13 @@ B protocol, N, A, X, S and I, then B again in full. **If N fails, integration st
 - **A3:** admission of hostile declarations (enormous dimensions, deep nesting, definitions that expand exponentially, very many operations) refuses
   with checked arithmetic. It never panics and never allocates what was declared.
 - **X5** gains a test: fail at the last operation of the last layer, retry, and compare bits with a run that never failed.
+
+### Amendment 2 (2026-12-12, 20:40). N has passed; no other gate has run.
+
+- **Digest.** The LARQL session quotes the owner as confirming, for both agents: ordinary containers newly written by LARQL carry an optional
+  `system_graph_sha256` under index version 4; absence is reported as incomplete coverage; a wrong one is refused and never repaired; version 5 must
+  carry it. This closes the open conflict above and changes no gate. This branch still writes nothing new into ordinary containers.
+- **B4** gains the writers of larql 0.5.0: none of them may turn an index 5 container into one that opens.
+- **N**, limit to state beside the result: a miniature of 2 layers and 16 positions says nothing about paths that differ only at longer contexts or
+  larger widths.
+- **Vocabulary.** Ids with no text (`end`) are declared in the index. Every id the program takes is a token or a declared special id, once.
