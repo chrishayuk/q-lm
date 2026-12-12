@@ -1,0 +1,24 @@
+larql base 74cd7e49c after the rebase; 21:37, debug build
+### gpt2 21:37:46
+    Finished `test` profile [unoptimized] target(s) in 2.80s
+     Running tests/declared_program/main.rs (target/debug/deps/declared_program-2ba2cb128eb7f8c0)
+
+running 4 tests
+test gpt2::n1_the_program_is_the_reference_bit_for_bit_at_every_stage ... N1 declared program against stepped reference: Compared { values: 17472, other_bits: 0, largest: 0.0 }
+ok
+test gpt2::n3_both_refuse_a_position_past_the_table_and_keep_their_state ... N3 reference: parse error: position 16 is past the learned position table's 16 rows — the model has no encoding for it
+N3 program: program step failed: step, step 16: position_row: index 16 outside 0..16
+ok
+test gpt2::n4_every_defect_breaks_bit_identity ... N4 KeyAndValueExchanged: Compared { values: 768, other_bits: 768, largest: 0.043381184 }
+N4 PositionOffByOne: Compared { values: 768, other_bits: 768, largest: 0.9963472 }
+N4 NormBiasDropped: Compared { values: 768, other_bits: 768, largest: 0.009913899 }
+N4 NormInF32: Compared { values: 768, other_bits: 294, largest: 5.9604645e-8 }
+N4 ScoreScaleRemoved: Compared { values: 768, other_bits: 672, largest: 0.0005645007 }
+N4 OneSumDescending: Compared { values: 768, other_bits: 141, largest: 2.9802322e-8 }
+ok
+test gpt2::n5_n6_how_far_the_other_executors_are_from_the_stepped_reference ... N5 production stepped against stepped reference: Compared { values: 17472, other_bits: 6807, largest: 5.9604645e-8 }
+N6 reference in batch against stepped reference, last logits: Compared { values: 672, other_bits: 0, largest: 0.0 }
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+

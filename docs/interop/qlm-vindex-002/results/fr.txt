@@ -1,0 +1,58 @@
+53272 KiB container
+checkpoint and 001's artifact unreadable to LARQL from here: confirmed
+== A1
+verified 51f225c911fa7566d8791ed5310827dac9437f4fa69c365510975a1f52040f20
+  program 0dba0198da9e3872 numerics {'order': 'ascending', 'authority': 'native qlm e955b97, Model::run', 'tolerance': '1e-12', 'class': 'empirical'}
+  operands 17 carried ['a_map'] regions ['history', 'occ_post', 'occ_pred'] entries {'begin': None, 'step': 'token below 8526'}
+  definition address f227bc4919db9d6e calls 2
+  definition hmm_filter 9fcfb0b263460be4 calls 1
+  definition log_softmax 6b58fffb78abd01c calls 2
+  definition predict 6adc8c4b14b1be28 calls 2
+  definition project 8a91afabc7c4f595 calls 4
+  definition readout 8a0fa9ee38bd0070 calls 2
+  definition route e8470323fae59811 calls 2
+  definition weighted_read c8bcf270e6a6e169 calls 4
+== X1, against native qlm
+968 positions; every distribution left the session with its own bits
+
+real	0m2.551s
+user	0m2.322s
+sys	0m0.214s
+  logits     positions   968 values   8253168 different choices    0 shape    0 max |diff| 7.11e-15 values with other bits 4398275
+  logp       positions   968 values   8253168 different choices    0 shape    0 max |diff| 1.80e-14 values with other bits 2413527
+  r          positions   968 values     61952 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_idx  positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_w    positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  scores     positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_att      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_occ      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  x          positions   968 values    185856 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  change weight         137 max |diff| 2.49e-14; effect median 0.198, none in 16
+  change slot           137 max |diff| 1.60e-14; effect median 0.177, none in 44
+  change route          137 max |diff| 1.60e-14; effect median 0.563, none in 7
+  change decoder          9 max |diff| 7.11e-15; effect median 0.057, none in 0
+  G2 PASS  G3 PASS  G4 PASS
+  counterfactual answers bit-identical to 001
+== X2, against 001's interpreter
+  X2 PASS: identical bytes
+== again
+  identical bytes
+== continuation
+resumed at 3 positions, every later score bit-identical
+== A2, bytes of every file
+A2 PASS: 39 corruptions, 0 wrong outcomes
+== X4, controls: each must FAIL G2 or G3
+-- current-word-too
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 190
+  G2 FAIL  G3 FAIL
+-- f32-operands
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+-- ties-reversed
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 FAIL  G3 FAIL
+-- uniform-weights
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 210
+  G2 PASS  G3 FAIL
+memrun: vindex-fr peak 0.29 GB of 2, 54 s, exit 0

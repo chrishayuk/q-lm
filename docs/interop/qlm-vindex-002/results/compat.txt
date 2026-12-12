@@ -1,0 +1,10 @@
+base 74cd7e49c; branch research/declared-program rebased on it; 2026-12-12 21:59:21
+234 facts, 106 files, 92 executions; different: 0
+4 refusals on both:
+   hybrid/target/production/batch refused: parse error: layer 0 keeps continuation state beyond softmax attention; a one-shot forward over this stack needs a continuation pro
+   hybrid/target/reference/batch refused: parse error: layer 0 keeps continuation state beyond softmax attention; a one-shot forward over this stack needs a continuation pro
+   kimi-kda-mla/target/production/batch refused: parse error: layer 0 keeps continuation state beyond softmax attention; a one-shot forward over this stack needs a continuation pro
+   kimi-kda-mla/target/reference/batch refused: parse error: layer 0 keeps continuation state beyond softmax attention; a one-shot forward over this stack needs a continuation pro
+control noticed: a changed file in bf16-with-q8/file/candidate.json
+control noticed: a changed logit in bf16-with-q8/target/production/stepped
+B1 B2 PASS
