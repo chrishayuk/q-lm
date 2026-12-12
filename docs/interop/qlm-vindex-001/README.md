@@ -1,9 +1,10 @@
 # QLM-VINDEX-001: can VINDEX3 represent and execute QLM natively?
 
-**Date:** 2026-12-12. **Status:** V0 (audit) and V1 (compatibility matrix) complete, for review. V2 to V4 are proposed, not started.
+**Date:** 2026-12-12. **Status:** the V0 and V1 audit, as written before the experiments. **Results and current
+recommendations are in [`report.md`](report.md).** Corrections since are marked [corrected].
 **Read at:** qlm `e955b97`, larql `origin/main` `c964e417b`, q-lm `a69bbce`. No engine or format was changed.
-**Checked by:** the Rust engine session, three questions answered (12 Dec); its review of §3, §6 and §8 is
-pending. The LARQL session checked the five main VINDEX3 claims against `c964e417b`: all hold, with the wording
+**Checked by:** the Rust engine session, three questions answered (12 Dec); its review of the QLM side of §3, §6 and §8
+is applied below; it did not check the rows on exact memory, slots, spelling, capability addressing and the cycle. The LARQL session checked the five main VINDEX3 claims against `c964e417b`: all hold, with the wording
 corrections now applied.
 **Target:** FR, `ctx100k-ro30000-H1@3+K4@3-coopFR`, checkpoint id `5082d7da…`.
 
@@ -78,13 +79,13 @@ executable row also needs.
 | Embedding lookup | 1 in kind | f64 | `EmbeddingOp` |
 | Bilinear score with distance bands and query-by-band term | 3 | none of the 6 mixers has it; position policies have no band bias | `address.rs:128` |
 | Candidate set that excludes the current word | 3 | spans are Full, Sliding or Windowed; none says "strictly before current" | `address.rs:98`; `graph/policy.rs:217` |
-| Selection and weighting (all / positive / top-k; softmax / damped / unit / uniform) | 3 | declared rule and tie order (score descending, then index) | `attention.rs:103`, `address.rs:196` |
+| Selection and weighting (all / positive / top-k; softmax / damped / unit / uniform) | 3 | declared rule and tie order (score descending, then index); an optional candidate window; damped and unit weighting need a positive selection | `attention.rs:103`, `address.rs:196` |
 | Weighted read; one route reused over a second table | 3 | a route as a named value that several reads consume | `role.rs` (attended role) |
 | HMM occurrence role | 3 + 4 | a normalised multiplicative update; state that starts at `pi`, held in f64, reset per sentence | `hmm.rs:64`; `StateInitialization` has only `Zeros`, the state dtype only `Float32` |
 | Project, centre, scale | 3 | small affine operation | `role.rs` |
 | State as a concatenation | 5 | the plan's carrier is an added residual (or hyper-connection / attention-residual forms) | `execute.rs:195`; `opplan/layer.rs:179` |
 | Linear readout with bias row | 3 | `OutputOp` has no bias | `opplan/layer.rs` |
-| Key-value memory (F2/F3 models) | 3 | nearest-key selection, damped weights, versioned semantics | `memory.rs` |
+| Key-value memory (F2/F3 models) | 3 | nearest-key selection, weights exp(-(d - d0) / tau) normalised (**not** attention's damped rule) [corrected], distance computed as its version says | `memory.rs` |
 | Further heads, contextual values, story read, interaction block | 3 | reads over recorded states of earlier positions; a story-level scope | `heads.rs`, `story/`, `interact.rs` |
 | Exact (Kneser-Ney) memory, mixtures, slots, spans, spelling | 3 + 4 + 5 | sparse keyed tables; per-document mutable memory | `SECTIONS.md` |
 | Token graph | 2 for FR-type models | the array and graph paths are bit-identical, so the graph need not be stored; it is session state | `state.md` |
@@ -155,7 +156,7 @@ models will ever be converted, the coarse operator is the better choice.
 3. **Same kernels (D):** every stage bit-identical to native, on the same machine and build. Not across CPU types: the
    readout product (`matrixmultiply`) picks its kernel by CPU feature. There, gate 4 applies.
 4. **Independent interpreter (B):** every stage and the full log-probabilities within 1e-12 absolute. Probe A measured
-   1.6e-14; 1e-12 is also the (relative) tolerance QLM states for its HMM against the Python reference.
+   1.6e-14; QLM states a *relative* 1e-12 for block values against its Python reference, wider where a value passes through the F2/F3 memory; this gate is absolute [corrected].
 5. **Interventions:** within 1e-11 (measured 2.7e-13).
 6. **f32** may exist later as a separate representation marked approximate. It is never the canonical one.
 7. **Controls in every run:** the wrong-candidate program must fail; the f32 run must fail gate 4.
@@ -193,7 +194,7 @@ kept the layer-stack frame; this would not.
 
 | concern | LARQL | QLM | proposal |
 |---|---|---|---|
-| Execution identity | `ExecutionIdentity`: model, pinned operands, lowering, process arithmetic | checkpoint id and engine revision; no per-run identity, and a model derived in memory has none at all (confirmed by the engine owner) | agree the fields; QLM adopts the idea, not the type |
+| Execution identity | `ExecutionIdentity`: model, pinned operands, lowering, process arithmetic | checkpoint id and engine revision; no per-run identity, and a model derived in memory **keeps the original checkpoint's id**, so two different models can report the same one [corrected: an earlier version said it had none] | agree the fields; QLM adopts the idea, not the type |
 | Dependency and invalidation | source stamp invalidates prepared images | five ordered stages | derive both from declared program edges |
 | Refusal kinds | `larql-execution`: a leaf crate with no LARQL dependencies | named refusals per module | the one plausible shared crate; not now |
 | State lifecycle | declared regions, sealed with provider identity | regions, versions, budgets | agree on scope, initial value, dtype, reset |

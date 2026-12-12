@@ -51,6 +51,7 @@ pub fn check(m: &Manifest) -> R<Report> {
     let mut c = Ck { m, rep: Report::default(), fresh: 0 };
     for (n, r) in &p.regions {
         if r.reset != "sequence" { return Err(format!("region {n}: reset {:?} is not defined", r.reset)); }
+        if r.limit.is_some_and(|l| l == 0 || r.growth == Growth::Fixed) { return Err(format!("region {n}: a limit needs a positive number and a region that grows")); }
         match (&r.growth, &r.init) {
             (Growth::Append, Init::Empty) | (Growth::Fixed, Init::Zeros) => {}
             (Growth::Fixed, Init::Operand(o)) => {

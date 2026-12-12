@@ -100,3 +100,11 @@ their ids (FR, F3, GPT-2, Mamba2), which is also a test of additive evolution of
   kernel with that boundary and are interpreted. Reported, not gated.
 - **Controls that must fail:** the opening term applied to every position; sentence state not cleared at END; the two
   heads' routes exchanged; class redistribution left out.
+
+## Record of deviations (added at the end, 2026-12-12)
+
+- Thread counts for G5 were 1 and 2. A first run asking for 4 was not admitted by the shared resource budget.
+- Added without a frozen gate, and reported as such: continuation, dependency sets, atomic steps, a limit on append regions.
+- `results/` is from the final build. Earlier runs, before the last interpreter changes, gave the same verdicts.
+- The final G6 text for an f32 operand was corrected after its first run: the refusal was right, but my expected message was wrong.
+- The stretch target's f32 control was not run. Its four controls are those of amendment 1.

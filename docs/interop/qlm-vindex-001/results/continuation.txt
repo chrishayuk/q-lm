@@ -1,0 +1,12 @@
+== fr
+resumed at 336 positions, every output bit-identical; largest continuation 4880 bytes
+flipped bit: continuation: does not match its SHA-256
+other artifact: continuation: made by another artifact
+== f3
+resumed at 336 positions, every output bit-identical; largest continuation 752 bytes
+flipped bit: continuation: does not match its SHA-256
+other artifact: continuation: made by another artifact
+== story
+resumed at 183 positions, every output bit-identical; largest continuation 365992 bytes
+flipped bit: continuation: does not match its SHA-256
+other artifact: continuation: made by another artifact

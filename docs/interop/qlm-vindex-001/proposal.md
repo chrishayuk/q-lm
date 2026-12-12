@@ -43,16 +43,24 @@ index v5 ─── graph, new form ─ component ─ DeclaredProgram ───�
 | F64 operands | an operand reader of the new runtime | not a codec: `decode_rows` writes f32, so an F64 codec could only narrow |
 | state regions: dtype, initial value, reset scope | new runtime | not `RecurrentGeometry`, which declares zeros and f32 only |
 | `ProgramRuntime` implementing `LogitsSession` | `larql-inference` | logits narrow to f32 at that trait; the f64 distribution needs its own accessor |
-| a hash of `system_graph.json` in the index | all new containers | today nothing in the index covers the graph; optional field, so additive |
+| a hash of `system_graph.json` in the index | required under index 5; optional in ordinary containers | today nothing in the index covers the graph. See the note below |
+
+**The hash is an exception to C3**, and only because ignoring it loses a check and never changes what is computed. A new
+reader that finds it must verify it; when it is absent, `verify` says "graph not covered". Writing it into ordinary
+containers would make a re-encoded file differ from today's bytes, which conflicts with C2 read strictly. **Recommended:
+only under index 5**, until the owner decides otherwise. (Conditions from the LARQL session.)
 
 ## 4. Surfaces that address layers
 
-The LARQL session expects these to cost more than the executor. The measured picture is better than that for a first
-version, because every surface can refuse, and LQL already has the mechanism.
+The LARQL session expects these to cost more than the executor. A first version can be smaller, because most surfaces can
+refuse and LQL already has the mechanism. The server and CLI are the exception: each needs real work (its review found this).
+
+**Failure rule.** After a failed step, a session is put back as it was or refuses to continue. The experiment puts it back.
 
 | surface | today | first version | full support |
 |---|---|---|---|
-| generation, sampling, streaming | above `LogitsSession` | works | works |
+| generation, sampling, as a library | `generate_session` over `LogitsSession` | works | works |
+| server, and `larql run` | hold a concrete `Vindex3Runtime`, `ResidentModel<B: PlanBackend>` and `KvState`; they do not enter through the trait | a second model variant that prefills through the trait and refuses resume | resume through the continuation id |
 | `inspect`, `plan`, `verify` | graph and payloads | support | support |
 | LQL | `Backend` enum; statements a binding does not serve return a capability refusal (`unsupported`) | a new variant: USE, STATS, INFER; the rest refused | SHOW STAGES, capture and intervene by value path |
 | capture, observe, intervene | layer + site (`SublayerSite`), f32 vectors | refused | by value path: this is native to the program form |

@@ -70,7 +70,9 @@ pub struct Program {
 /// State that survives a step.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Region { pub dtype: DType, pub shape: Vec<usize>, pub growth: Growth, pub init: Init, pub reset: String }
+pub struct Region { pub dtype: DType, pub shape: Vec<usize>, pub growth: Growth, pub init: Init, pub reset: String,
+    /// The most rows an appended region may hold. Appending past it refuses the step.
+    #[serde(default, skip_serializing_if = "Option::is_none")] pub limit: Option<usize> }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]

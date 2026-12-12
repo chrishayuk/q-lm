@@ -1,6 +1,6 @@
-use qlm_portable_experiment::{artifact, check, ir::*, run::Interpret, trace};
+use qlm_portable_experiment::{artifact, check, ir::*, resume, run::{Interpret, Machine}, trace};
 use std::{env, fs, path::Path, process::ExitCode};
-const USAGE: &str = "portable seal MANIFEST | check MANIFEST | inspect DIR | run DIR INPUTS OUT [--no-reset] | changes DIR INPUTS CHANGES OUT";
+const USAGE: &str = "portable seal MANIFEST | check MANIFEST | inspect DIR | run DIR INPUTS OUT [--no-reset] | changes DIR INPUTS CHANGES OUT | resume DIR INPUTS [FOREIGN_DIR]";
 
 fn go(a: &[&str]) -> Result<(), String> {
     let text = |p: &str| fs::read_to_string(p).map_err(|e| format!("{p}: {e}"));
@@ -13,6 +13,12 @@ fn go(a: &[&str]) -> Result<(), String> {
         ["inspect", d] => { let x = artifact::open(Path::new(d))?; show(&x.manifest, &x.report); println!("payloads verified: {} operands, {} words", x.operands.len(), x.words.len()); Ok(()) }
         ["run", d, i, o, rest @ ..] => { let x = artifact::open(Path::new(d))?; trace::run(&x, &inputs(i)?, Path::new(o), &mut Interpret, rest != ["--no-reset"]) }
         ["changes", d, i, c, o] => { let x = artifact::open(Path::new(d))?; let ch: Vec<trace::Change> = serde_json::from_str(&text(c)?).map_err(|e| e.to_string())?; put(o, serde_json::to_string(&trace::counterfactuals(&x, &inputs(i)?, &ch, &mut Interpret)?).unwrap()) }
+        ["resume", d, i, rest @ ..] => {
+            let x = artifact::open(Path::new(d))?; let (n, b) = resume::verify(&x, &inputs(i)?)?; println!("resumed at {n} positions, every output bit-identical; largest continuation {b} bytes");
+            let mut m = Machine::new(&x.manifest, x.operands.clone())?; m.feed(None, &mut Interpret)?; let s = resume::save(&x, &m);
+            let mut bad = s.clone(); let k = bad.len() - 40; bad[k] ^= 1; println!("flipped bit: {}", resume::load(&x, &mut m, &bad).expect_err("must refuse"));
+            for f in rest { let y = artifact::open(Path::new(f))?; let mut o = Machine::new(&y.manifest, y.operands.clone())?; println!("other artifact: {}", resume::load(&y, &mut o, &s).expect_err("must refuse")); } Ok(())
+        }
         _ => Err(USAGE.into()),
     }
 }

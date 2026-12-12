@@ -65,7 +65,10 @@ impl<'a> Machine<'a> {
             (None, None) => {}
             _ => return Err(format!("{entry}: input given and expected do not agree")),
         }
-        self.block(&e.body, &mut s, "", low)?; self.step += 1;
+        // a step that fails leaves the state as it was
+        let before = self.regions.clone();
+        if let Err(x) = self.block(&e.body, &mut s, "", low) { self.regions = before; return Err(x); }
+        self.step += 1;
         Ok(e.returns.iter().map(|r| s[r].clone()).collect())
     }
     fn block(&mut self, body: &[Stmt], s: &mut Scope, path: &str, low: &mut dyn Lower) -> R<()> {
@@ -86,7 +89,9 @@ impl<'a> Machine<'a> {
                 Op::Write { region } => { self.regions.insert(region.clone(), a[0].clone()); vec![] }
                 Op::Clear { region } => { let v = self.initial(region)?; self.regions.insert(region.clone(), v); vec![] }
                 Op::Append { region } => {
-                    let r = Rc::make_mut(self.regions.get_mut(region).expect("admitted")); r.shape[0] += 1;
+                    let limit = self.m.program.regions[region].limit; let r = Rc::make_mut(self.regions.get_mut(region).expect("admitted"));
+                    if limit.is_some_and(|l| r.shape[0] >= l) { return Err(format!("region {region} holds its limit of {} rows", r.shape[0])); }
+                    r.shape[0] += 1;
                     match (&mut r.data, &a[0].data) { (Data::F(x), Data::F(y)) => x.extend(y), (Data::I(x), Data::I(y)) => x.extend(y), _ => return Err("append: another dtype".into()) } vec![]
                 }
                 op => vec![Rc::new(eval(op, &a).map_err(|e| format!("{path}{}: {e}", st.out.join(",")))?)],
