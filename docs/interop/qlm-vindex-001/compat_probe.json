@@ -1,0 +1,198 @@
+{
+ "unedited": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "graph schema 7": {
+  "inspect": [
+   1,
+   "Error: parse error: system_graph.json is schema v7, this build reads v6 \u2014 re-encode the container. Older graphs cannot be upgraded in place: each schema step added a judged semantic fact whose absence is indistinguishable from a d"
+  ],
+  "verify": [
+   1,
+   "Error: parse error: system_graph.json is schema v7, this build reads v6 \u2014 re-encode the container. Older graphs cannot be upgraded in place: each schema step added a judged semantic fact whose absence is indistinguishable from a d"
+  ],
+  "exec": [
+   1,
+   "Error: vindex error: parse error: system_graph.json is schema v7, this build reads v6 \u2014 re-encode the container. Older graphs cannot be upgraded in place: each schema step added a judged semantic fact whose absence is indistinguis"
+  ]
+ },
+ "graph schema 5": {
+  "inspect": [
+   1,
+   "Error: parse error: system_graph.json is schema v5, this build reads v6 \u2014 re-encode the container. Older graphs cannot be upgraded in place: each schema step added a judged semantic fact whose absence is indistinguishable from a d"
+  ],
+  "verify": [
+   1,
+   "Error: parse error: system_graph.json is schema v5, this build reads v6 \u2014 re-encode the container. Older graphs cannot be upgraded in place: each schema step added a judged semantic fact whose absence is indistinguishable from a d"
+  ],
+  "exec": [
+   1,
+   "Error: vindex error: parse error: system_graph.json is schema v5, this build reads v6 \u2014 re-encode the container. Older graphs cannot be upgraded in place: each schema step added a judged semantic fact whose absence is indistinguis"
+  ]
+ },
+ "index version 5": {
+  "inspect": [
+   1,
+   "Error: index.json declares version 5, which this binary does not support; supported: 1-2 (VINDEX2), 3-4 (VINDEX3)"
+  ],
+  "verify": [
+   1,
+   "Error: index.json declares version 5, which this binary does not support; supported: 1-2 (VINDEX2), 3-4 (VINDEX3)"
+  ],
+  "exec": [
+   1,
+   "Error: vindex error: index.json declares version 5, which this binary does not support; supported: 1-2 (VINDEX2), 3-4 (VINDEX3)"
+  ]
+ },
+ "unknown component role": {
+  "inspect": [
+   1,
+   "Error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `primary_text`, `perception`, `drafter` at line 1 column 77"
+  ],
+  "verify": [
+   1,
+   "Error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `primary_text`, `perception`, `drafter` at line 1 column 77"
+  ],
+  "exec": [
+   1,
+   "Error: vindex error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `primary_text`, `perception`, `drafter` at line 1 column 77"
+  ]
+ },
+ "extra component, unknown role": {
+  "inspect": [
+   1,
+   "Error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `primary_text`, `perception`, `drafter` at line 1 column 1058"
+  ],
+  "verify": [
+   1,
+   "Error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `primary_text`, `perception`, `drafter` at line 1 column 1058"
+  ],
+  "exec": [
+   1,
+   "Error: vindex error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `primary_text`, `perception`, `drafter` at line 1 column 1058"
+  ]
+ },
+ "unknown object kind": {
+  "inspect": [
+   1,
+   "Error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `embedding`, `position_embedding`, `decoder_stack`, `final_norm`, `output_head`, `perception_tower`, `perception_adapter`, `feat"
+  ],
+  "verify": [
+   1,
+   "Error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `embedding`, `position_embedding`, `decoder_stack`, `final_norm`, `output_head`, `perception_tower`, `perception_adapter`, `feat"
+  ],
+  "exec": [
+   1,
+   "Error: vindex error: parse error: parse system_graph.json: unknown variant `computational_program`, expected one of `embedding`, `position_embedding`, `decoder_stack`, `final_norm`, `output_head`, `perception_tower`, `perception_a"
+  ]
+ },
+ "unknown field: graph": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "unknown field: component": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "unknown field: object": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "unknown field: execution surface": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "unknown field: index": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "unknown field: index representation": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ },
+ "extra segment, not in the graph": {
+  "inspect": [
+   0,
+   "container coherent"
+  ],
+  "verify": [
+   0,
+   "verified: Declared \u2261 Resolved \u2261 Graph \u2261 Encoded; payloads byte-equal"
+  ],
+  "exec": [
+   0,
+   "logits: 32, argmax 8 (+0.1257)"
+  ]
+ }
+}

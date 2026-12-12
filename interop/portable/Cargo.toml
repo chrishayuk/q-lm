@@ -1,0 +1,16 @@
+[package]
+name = "qlm-portable-experiment"
+description = "Research only (QLM-VINDEX-001): a declared computational program with operands and state, and its reference interpreter. Not a VINDEX3 implementation; no dependency on qlm or larql"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+debug = 1

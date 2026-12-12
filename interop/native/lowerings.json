@@ -1,0 +1,14 @@
+{
+ "06abdacdba317398dcda4b30b747dac0a8474814bbe35bb7d03f3134c235ba9b": "route_softmax",
+ "1f27baf4c7db519d25dabe1bd90136c9520ca6c2cba1c933fd14cb4526e9ccf2": "weighted_read",
+ "2f606940b579ff5fe3a574f835e8a3e8d0aa02dc388000e60c556c55508d99e5": "log_softmax",
+ "4ea401b1adaeffa8b37cb3966f2d7a47170e7f2be23e1be3d35343166f2bde18": "address_by_query",
+ "6551d6c3e975a2b655315c8711d0a1b30088ffeea58fc3891f9e60b4b0b9d6b3": "project",
+ "78b8857a7d981896a264fcce8df67771787b86ac258ed8cf5fc285ac3b3c603c": "readout",
+ "80351ebed98bfd407472519aeb8f6bb7937663298bc5a4b39e9147628072b96c": "address",
+ "869e93c3308b9c5dec5df50b1da7b08cd8c1edf2799d3bd3bc0f4319ef4cc441": "hmm_filter",
+ "878e1b9ac962d12b8f7b8217d61534d2a1416653c54e9f6af4eae78a7df8f2b5": "route_positive_top4_damped",
+ "a0f384400c0750f13f34c76a15c1968c779ce5a6bc7a2eadd9a80b9ad1c97066": "interpret",
+ "acc4bf21ada815a7bcee015d87285d615437066a0bd580d0faef00ffbc8a7d83": "nearest_memory4",
+ "fffe6844b07e473cdde92721fe9d6275985ae4ee606c1cb1529a35ca61e4340a": "interpret"
+}

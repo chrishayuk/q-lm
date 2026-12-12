@@ -1,0 +1,17 @@
+[package]
+name = "qlm-native-lowering-experiment"
+description = "Research only (QLM-VINDEX-001): native qlm reference traces, and the declared program run on public qlm-block kernels"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+qlm-portable-experiment = { path = "../portable" }
+# the audited revision, from the local repository: the working checkout is neither read nor changed
+qlm-block = { git = "file:///Users/christopherhay/chris-source/qlm", rev = "e955b97ae98ab450fd3820645c606a5982d64974" }
+serde_json = "1"
+
+[profile.release]
+debug = 1

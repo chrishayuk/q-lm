@@ -1,0 +1,77 @@
+17 operands; 54445911 bytes
+  "id": "811fe439579b8c4398d54b47930b6d3b60426938adf455030ca2f39fa4108ec3",
+source checkpoint unreadable to the interpreter: confirmed
+native 5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f: 40 sequences, 420 interventions
+== portable interpreter (G2 G3 G4)
+  logits     positions   968 values   8253168 different choices    0 shape    0 max |diff| 7.11e-15 values with other bits 4398275
+  logp       positions   968 values   8253168 different choices    0 shape    0 max |diff| 1.80e-14 values with other bits 2413527
+  r          positions   968 values     61952 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_idx  positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_w    positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  scores     positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_att      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_occ      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  x          positions   968 values    185856 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  change weight         137 max |diff| 2.49e-14; effect median 0.198, none in 16
+  change slot           137 max |diff| 1.60e-14; effect median 0.177, none in 44
+  change route          137 max |diff| 1.60e-14; effect median 0.563, none in 7
+  change decoder          9 max |diff| 7.11e-15; effect median 0.057, none in 0
+  G2 PASS  G3 PASS  G4 PASS
+  G7 PASS: identical bytes
+== numpy interpreter (second implementation)
+  logits     positions   968 values   8253168 different choices    0 shape    0 max |diff| 1.78e-14 values with other bits 5001273
+  logp       positions   968 values   8253168 different choices    0 shape    0 max |diff| 3.27e-13 values with other bits 8090435
+  r          positions   968 values     61952 different choices    0 shape    0 max |diff| 6.11e-16 values with other bits 43806
+  route_idx  positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_w    positions   968 values     18087 different choices    0 shape    0 max |diff| 6.66e-16 values with other bits 14998
+  scores     positions   968 values     18087 different choices    0 shape    0 max |diff| 3.55e-15 values with other bits 9608
+  u_att      positions   968 values    248776 different choices    0 shape    0 max |diff| 8.88e-16 values with other bits 169096
+  u_occ      positions   968 values    248776 different choices    0 shape    0 max |diff| 2.66e-15 values with other bits 206140
+  x          positions   968 values    185856 different choices    0 shape    0 max |diff| 1.67e-15 values with other bits 85838
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+== native kernels, 1 thread(s) (G5)
+kernel calls {"address_by_query": 968, "hmm_filter": 928, "log_softmax": 968, "project": 1936, "readout": 968, "route_softmax": 968, "weighted_read": 1936}; without a kernel {}
+  logits     positions   968 values   8253168 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  logp       positions   968 values   8253168 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  r          positions   968 values     61952 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_idx  positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_w    positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  scores     positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_att      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_occ      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  x          positions   968 values    185856 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS  G5 PASS
+== native kernels, 2 thread(s) (G5)
+kernel calls {"address_by_query": 968, "hmm_filter": 928, "log_softmax": 968, "project": 1936, "readout": 968, "route_softmax": 968, "weighted_read": 1936}; without a kernel {}
+  logits     positions   968 values   8253168 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  logp       positions   968 values   8253168 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  r          positions   968 values     61952 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_idx  positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  route_w    positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  scores     positions   968 values     18087 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_att      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  u_occ      positions   968 values    248776 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  x          positions   968 values    185856 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS  G5 PASS
+== corruptions (G6)
+G6 PASS: 48 corruptions, 0 wrong outcomes
+== controls: each must FAIL G2 or G3
+-- current-word-too
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 190
+  G2 FAIL  G3 FAIL
+-- f32-operands
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+-- ties-reversed
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 FAIL  G3 FAIL
+-- uniform-weights
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 210
+  G2 PASS  G3 FAIL
+-- state not reset
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 148
+  G2 FAIL  G3 FAIL
