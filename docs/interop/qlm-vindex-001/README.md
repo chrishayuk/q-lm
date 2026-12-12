@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-12. **Status:** V0 (audit) and V1 (compatibility matrix) complete, for review. V2 to V4 are proposed, not started.
 **Read at:** qlm `e955b97`, larql `origin/main` `c964e417b`, q-lm `a69bbce`. No engine or format was changed.
+**Checked by:** the Rust engine session, three questions answered (12 Dec); its review of §3, §6 and §8 and the LARQL
+session's review are pending.
 **Target:** FR, `ctx100k-ro30000-H1@3+K4@3-coopFR`, checkpoint id `5082d7da…`.
 
 ## 1. Answer
@@ -89,7 +91,7 @@ executable row also needs.
 | Acquired programs | 5 | a program object kind and an exact executor. As stored bytes they are portable already: canonical JSON, content ids | `qlm_program::capability::json` |
 | Capability addressing | 3 + 5 | as above, plus counted tables | `capability_address/` |
 | Bounded cycle | 5 | dynamic, budgeted control flow; spec §17 rules out a graph interpreter | `cycle.md` |
-| `read_policy` scorer | **6 as stored** | the scorer is a Python callback, not data, so no container can carry it. QLM's fix: store it as data | `PyReadPolicy`; confirmed by the delivery session for `del1-nr7-em` |
+| `read_policy` scorer | **6 as stored** | the policy's name, description and parameters are stored and can travel; the computation that uses them is a Python callback and cannot. Needs a native or data-form policy: wanted by the engine owner, not scheduled | `PyReadPolicy`, the only non-test `ReadPolicy`; confirmed by the engine and delivery sessions |
 | Replay with dependency invalidation | 2 | QLM has five ordered stages; a declared program gives the dependencies directly | `provenance.rs:42`; probe A |
 | Tracing and interventions through LARQL | 3 | sites are attention and FFN carrier writes and heads; need sites named by program value | `exec/observe.rs:210`, `exec/intervene.rs` |
 | LQL on a QLM container | 2, after the above | LQL binds `Vindex3Runtime`, which requires a closed `ComponentOpPlan` | `executor/vindex3.rs:79` |
@@ -144,7 +146,8 @@ models will ever be converted, the coarse operator is the better choice.
 
 1. **Operands:** SHA-256 of every array's payload, source against container. Exact.
 2. **Discrete choices:** candidate sets, selected nodes, their order. Exact.
-3. **Same kernels (D):** every stage bit-identical to native.
+3. **Same kernels (D):** every stage bit-identical to native, on the same machine and build. Not across CPU types: the
+   readout product (`matrixmultiply`) picks its kernel by CPU feature. There, gate 4 applies.
 4. **Independent interpreter (B):** every stage and the full log-probabilities within 1e-12 absolute. Probe A measured
    1.6e-14; 1e-12 is also the (relative) tolerance QLM states for its HMM against the Python reference.
 5. **Interventions:** within 1e-11 (measured 2.7e-13).
@@ -179,7 +182,7 @@ kept the layer-stack frame; this would not.
 
 | concern | LARQL | QLM | proposal |
 |---|---|---|---|
-| Execution identity | `ExecutionIdentity`: model, pinned operands, lowering, process arithmetic | checkpoint id and engine revision; no per-run identity found | agree the fields; QLM adopts the idea, not the type |
+| Execution identity | `ExecutionIdentity`: model, pinned operands, lowering, process arithmetic | checkpoint id and engine revision; no per-run identity, and a model derived in memory has none at all (confirmed by the engine owner) | agree the fields; QLM adopts the idea, not the type |
 | Dependency and invalidation | source stamp invalidates prepared images | five ordered stages | derive both from declared program edges |
 | Refusal kinds | `larql-execution`: a leaf crate with no LARQL dependencies | named refusals per module | the one plausible shared crate; not now |
 | State lifecycle | declared regions, sealed with provider identity | regions, versions, budgets | agree on scope, initial value, dtype, reset |
