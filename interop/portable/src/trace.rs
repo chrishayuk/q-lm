@@ -32,7 +32,7 @@ pub fn run(a: &Artifact, inp: &Inputs, out: &Path, low: &mut dyn Lower, reset: b
     for (s, q) in inp.sequences.iter().enumerate() {
         if reset || s == 0 { mc.reset()?; }
         for t in 0..q.ids.len() {
-            if t == 0 { mc.enter("begin", None, low)?; } else { mc.enter("step", Some(q.ids[t - 1]), low)?; }
+            mc.feed(if t == 0 { None } else { Some(q.ids[t - 1]) }, low)?;
             for (stage, path) in &a.manifest.program.observe { if let Some(v) = mc.seen.get(path) { w.put(s, t, stage, v).map_err(|e| e.to_string())?; } }
         }
     }
@@ -55,7 +55,7 @@ pub fn counterfactuals(a: &Artifact, inp: &Inputs, ch: &[Change], low: &mut dyn 
             value: Rc::new(match (&o.ints, &o.reals) { (Some(i), None) => Tensor::i(vec![i.len()], i.clone()), (None, Some(f)) => Tensor::f(vec![f.len()], f.iter().map(|x| unhex(x)).collect()), _ => return Err("override: ints or reals".into()) }) })).collect::<R<_>>()?;
         let q = &inp.sequences[c.seq].ids; let mut o = Vec::new();
         for t in 0..q.len() {
-            if t == 0 { mc.enter("begin", None, low)?; } else { mc.enter("step", Some(q[t - 1]), low)?; }
+            mc.feed(if t == 0 { None } else { Some(q[t - 1]) }, low)?;
             o.push(hex(mc.seen[logp].fs()?[q[t]]));
         }
         if mc.fired != c.overrides.len() { return Err(format!("{}: {} of {} overrides applied", c.label, mc.fired, c.overrides.len())); }

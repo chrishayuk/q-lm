@@ -29,3 +29,11 @@ fn broadcasting_take_and_refusals() {
     assert!(arith(&m, &Tensor::f(vec![2], vec![0.; 2]), &Op::Add {}).is_err()); assert!(arith(&m, &Tensor::i(vec![3], vec![0; 3]), &Op::Add {}).is_err());
     let i = |v: &[i64]| Tensor::i(vec![v.len()], v.to_vec()); assert_eq!(take(&m, &i(&[2, 0]), 1).unwrap().fs().unwrap(), [3., 1., 6., 4.]); assert!(take(&m, &i(&[2]), 0).is_err()); assert!(take(&m, &i(&[-1]), 0).is_err());
 }
+
+#[test]
+fn grouping_sums_takes_maxima_and_refuses_a_key_out_of_range() {
+    let v = Tensor::f(vec![4], vec![1.0, 2.0, -3.0, 0.5]); let k = Tensor::i(vec![4], vec![2, 0, 2, 0]);
+    assert_eq!(group(&v, &k, Red::Sum, 4).unwrap().fs().unwrap(), &[2.5, 0.0, -2.0, 0.0]);
+    assert_eq!(group(&v, &k, Red::Max, 4).unwrap().fs().unwrap(), &[2.0, f64::NEG_INFINITY, 1.0, f64::NEG_INFINITY]);
+    assert!(group(&v, &k, Red::Sum, 2).is_err()); assert!(group(&v, &Tensor::i(vec![1], vec![0]), Red::Sum, 4).is_err());
+}

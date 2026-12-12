@@ -141,3 +141,10 @@ pub fn concat(v: &[Val]) -> R<Tensor> {
     for t in v { if t.shape.is_empty() || t.shape[1..] != tail[..] { return Err("concat: shapes differ beyond the first axis".into()); } n += t.shape[0]; o.extend_from_slice(t.fs()?); }
     let mut shape = vec![n]; shape.extend(tail); Ok(Tensor::f(shape, o))
 }
+/// Sum or maximum of the values of each key, in ascending order of position.
+pub fn group(v: &Tensor, key: &Tensor, f: Red, size: usize) -> R<Tensor> {
+    let (v, k) = (v.fs()?, key.is()?); if v.len() != k.len() { return Err("as many keys as values are needed".into()); }
+    let mut o = vec![if f == Red::Sum { 0.0 } else { f64::NEG_INFINITY }; size];
+    for (x, &i) in v.iter().zip(k) { let c = usize::try_from(i).ok().and_then(|i| o.get_mut(i)).ok_or_else(|| format!("key {i} outside 0..{size}"))?; *c = if f == Red::Sum { *c + x } else { c.max(*x) }; }
+    Ok(Tensor::f(vec![size], o))
+}

@@ -33,17 +33,23 @@ impl<'a> Machine<'a> {
         s.reset()?; Ok(s)
     }
     pub fn reset(&mut self) -> R<()> {
-        self.step = 0;
-        for (k, r) in &self.m.program.regions {
-            let v = match (&r.init, r.dtype) {
+        self.step = 0; let m = self.m;
+        for k in m.program.regions.keys() { let v = self.initial(k)?; self.regions.insert(k.clone(), v); }
+        Ok(())
+    }
+    fn initial(&self, k: &str) -> R<Val> {
+            let r = &self.m.program.regions[k];
+            Ok(match (&r.init, r.dtype) {
                 (Init::Operand(o), _) => self.operands[o].clone(),
                 (Init::Zeros, DType::F64) => Rc::new(Tensor::f(r.shape.clone(), vec![0.0; t::size(&r.shape)])),
                 (Init::Empty, d) => { let mut sh = vec![0]; sh.extend(&r.shape); Rc::new(Tensor { shape: sh, data: if d == DType::I64 { Data::I(vec![]) } else { Data::F(vec![]) } }) }
                 _ => return Err(format!("region {k}: cannot be initialised")),
-            };
-            self.regions.insert(k.clone(), v);
-        }
-        Ok(())
+            })
+    }
+    /// The next prediction: `begin` before any input, the entry that names this input if there is one, else `step`.
+    pub fn feed(&mut self, input: Option<usize>, low: &mut dyn Lower) -> R<Vec<Val>> {
+        let m = self.m; let e = match input { None => "begin", Some(x) => m.program.entries.iter().find(|(_, e)| e.input.as_ref().and_then(|i| i.only) == Some(x)).map_or("step", |(k, _)| k) };
+        self.enter(e, input, low)
     }
     /// The whole continuation, for saving and restoring.
     pub fn state(&self) -> BTreeMap<String, Val> { self.regions.clone() }
@@ -54,8 +60,8 @@ impl<'a> Machine<'a> {
         let m = self.m; let e = m.program.entries.get(entry).ok_or_else(|| format!("no entry {entry}"))?;
         self.seen.clear(); let mut s = Scope::new();
         match (&e.input, input) {
-            (Some(i), Some(x)) if x < i.below => { s.insert(i.name.clone(), Rc::new(Tensor::i(vec![], vec![x as i64]))); }
-            (Some(i), Some(x)) => return Err(format!("input {} = {x} is not below {}", i.name, i.below)),
+            (Some(i), Some(x)) if x < i.below && i.only.is_none_or(|o| o == x) => { s.insert(i.name.clone(), Rc::new(Tensor::i(vec![], vec![x as i64]))); }
+            (Some(i), Some(x)) => return Err(format!("input {} = {x} is not accepted (below {}, only {:?})", i.name, i.below, i.only)),
             (None, None) => {}
             _ => return Err(format!("{entry}: input given and expected do not agree")),
         }
@@ -78,6 +84,7 @@ impl<'a> Machine<'a> {
                 }
                 Op::Read { region } => vec![self.regions[region].clone()],
                 Op::Write { region } => { self.regions.insert(region.clone(), a[0].clone()); vec![] }
+                Op::Clear { region } => { let v = self.initial(region)?; self.regions.insert(region.clone(), v); vec![] }
                 Op::Append { region } => {
                     let r = Rc::make_mut(self.regions.get_mut(region).expect("admitted")); r.shape[0] += 1;
                     match (&mut r.data, &a[0].data) { (Data::F(x), Data::F(y)) => x.extend(y), (Data::I(x), Data::I(y)) => x.extend(y), _ => return Err("append: another dtype".into()) } vec![]
@@ -112,9 +119,10 @@ fn eval(op: &Op, a: &[Val]) -> R<Tensor> {
         Op::Bucket { edges } => Tensor::i(a[0].shape.clone(), a[0].is()?.iter().map(|x| edges.iter().filter(|e| x > e).count() as i64).collect()),
         Op::Select { count, keep, ties } => t::select(&a[0], *count, *keep, *ties)?,
         Op::Concat {} => t::concat(a)?,
+        Op::Group { func, size } => t::group(&a[0], &a[1], *func, *size)?,
         Op::Length {} => Tensor::i(vec![], vec![a[0].shape[0] as i64]),
         Op::Range {} => { let n = a[0].scalar_i()?; Tensor::i(vec![n.max(0) as usize], (0..n).collect()) }
         Op::Cast { to } => match (&a[0].data, to) { (Data::I(v), DType::F64) => Tensor::f(a[0].shape.clone(), v.iter().map(|&x| x as f64).collect()), (Data::F(_), DType::F64) => (*a[0]).clone(), _ => return Err("this interpreter has no such conversion".into()) },
-        Op::Read { .. } | Op::Write { .. } | Op::Append { .. } | Op::Call { .. } => unreachable!("handled by the block"),
+        Op::Read { .. } | Op::Write { .. } | Op::Append { .. } | Op::Clear { .. } | Op::Call { .. } => unreachable!("handled by the block"),
     })
 }

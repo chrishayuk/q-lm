@@ -89,10 +89,10 @@ pub struct Definition { pub params: Vec<String>, pub body: Vec<Stmt>, pub return
 #[serde(deny_unknown_fields)]
 pub struct Entry { pub input: Option<Input>, pub body: Vec<Stmt>, pub returns: Vec<String> }
 
-/// An integer input below `below`.
+/// An integer input below `below`, or exactly `only` (such an entry is run for that input instead of `step`).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Input { pub name: String, pub below: usize }
+pub struct Input { pub name: String, pub below: usize, #[serde(default, skip_serializing_if = "Option::is_none")] pub only: Option<usize> }
 
 /// `let = op(in)`. Inputs: `@name` an operand, otherwise a value in scope. State operations name their region.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -140,6 +140,8 @@ pub enum Op {
     /// Indices of the kept scores, highest first. `count` absent keeps all.
     Select { #[serde(default, skip_serializing_if = "Option::is_none")] count: Option<usize>, keep: Keep, ties: Ties },
     Concat {},
+    /// Values gathered by an integer key below `size`: their sum (0 for an absent key) or maximum (minus infinity).
+    Group { func: Red, size: usize },
     /// Extent of the first axis.
     Length {},
     /// 0, 1, ..., n - 1.
@@ -149,6 +151,8 @@ pub enum Op {
     Read { region: String },
     Write { region: String },
     Append { region: String },
+    /// The region back to its declared initial value.
+    Clear { region: String },
     Call { def: String, #[serde(rename = "as", default, skip_serializing_if = "Option::is_none")] label: Option<String> },
 }
 

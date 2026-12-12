@@ -73,7 +73,7 @@ session's two provisional transformations.
 E2 and E3 proceed if E1 passes and E4 finds no operation whose meaning must change. Otherwise the cause is investigated
 first. All experiments stop at 15:56.
 
-## Amendment 1 (2026-12-12, 10:58), written before the stretch target was implemented or run
+## Amendment 1 (2026-12-12, committed 10:51), written before the stretch target was implemented or run
 
 E1 and E3 have passed on FR and F3 (`results/`). The stretch target has what neither model has: value tables, a second
 head, contextual values from a first pass, and story memory across sentences (counts, two sparse tables, a class-wise

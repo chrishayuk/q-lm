@@ -38,7 +38,15 @@ pub fn check(m: &Manifest) -> R<Report> {
     if m.numerics.order != "ascending" { return Err(format!("numerics.order {:?} is not defined", m.numerics.order)); }
     let p = &m.program;
     if !p.entries.contains_key("step") { return Err("no step entry".into()); }
-    if let Some(e) = p.entries.keys().find(|k| !["begin", "step"].contains(&k.as_str())) { return Err(format!("entry {e:?} is not defined")); }
+    let mut only = BTreeSet::new();
+    for (k, e) in &p.entries {
+        let special = !["begin", "step"].contains(&k.as_str());
+        match e.input.as_ref().map(|i| (i.only, i.below)) {
+            Some((Some(x), b)) if special => if x >= b || !only.insert(x) { return Err(format!("entry {k}: input {x} is out of range or has two entries")); },
+            Some((None, _)) | None if !special => {}
+            _ => return Err(format!("entry {k:?} is not defined: an entry other than begin and step names the one input it accepts")),
+        }
+    }
     if p.entries.get("begin").is_some_and(|e| e.input.is_some()) { return Err("begin takes no input".into()); }
     let mut c = Ck { m, rep: Report::default(), fresh: 0 };
     for (n, r) in &p.regions {
@@ -60,7 +68,7 @@ pub fn check(m: &Manifest) -> R<Report> {
         c.block(&e.body, &mut s, &format!("{name}:"), true)?;
         outs.push(e.returns.iter().map(|r| s.get(r).cloned().ok_or_else(|| format!("{name} returns {r}, which is not defined"))).collect::<R<Vec<_>>>()?);
     }
-    if outs.windows(2).any(|w| w[0] != w[1]) { return Err("begin and step return different types".into()); }
+    if outs.windows(2).any(|w| w[0] != w[1]) { return Err("the entries return different types".into()); }
     for (stage, path) in &p.observe {
         if !c.rep.values.contains_key(&format!("step:{path}")) { return Err(format!("observe {stage}: no value at {path}")); }
     }
@@ -120,7 +128,7 @@ impl Ck<'_> {
         Ok(())
     }
     fn op(&mut self, op: &Op, a: &[Type], entry: bool) -> R<Option<Type>> {
-        let arity = match op { Op::Const { .. } | Op::Read { .. } => 0, Op::Take { .. } | Op::Contract { .. } | Op::Add {} | Op::Sub {} | Op::Mul {} | Op::Div {} | Op::Max {} | Op::Min {} => 2, Op::Concat {} => a.len().max(1), _ => 1 };
+        let arity = match op { Op::Const { .. } | Op::Read { .. } | Op::Clear { .. } => 0, Op::Group { .. } | Op::Take { .. } | Op::Contract { .. } | Op::Add {} | Op::Sub {} | Op::Mul {} | Op::Div {} | Op::Max {} | Op::Min {} => 2, Op::Concat {} => a.len().max(1), _ => 1 };
         if a.len() != arity { return Err(format!("{} inputs, not {arity}", a.len())); }
         let real = |t: &Type| if t.dtype == DType::I64 { Err("an integer where a real is needed".to_string()) } else { Ok(()) };
         let same = |x: &Type, y: &Type| if x.dtype == y.dtype { Ok(()) } else { Err(format!("{:?} and {:?} mixed: a conversion must be written as a cast", x.dtype, y.dtype)) };
@@ -153,6 +161,10 @@ impl Ck<'_> {
                 for t in a { real(t)?; same(f, t)?; if t.shape.is_empty() || t.shape[1..] != f.shape[1..] { return Err("shapes differ beyond the first axis".into()); } n += known(&t.shape[0])?; }
                 let mut sh = f.shape.clone(); sh[0] = Dim::N(n); ty(f.dtype, sh)
             }
+            Op::Group { size, .. } => {
+                real(&a[0])?; if a[1].dtype != DType::I64 || a[0].shape.len() != 1 || a[0].shape != a[1].shape || *size == 0 { return Err("needs a vector of values, as many integer keys, and a positive size".into()); }
+                fixed(a[0].dtype, &[*size])
+            }
             Op::Length {} => { let d = a[0].shape.first().ok_or("a scalar has no length")?; Type { dtype: DType::I64, shape: vec![], counts: Some(d.clone()) } }
             Op::Range {} => ty(DType::I64, vec![a[0].counts.clone().ok_or("range needs a length")?]),
             Op::Cast { to } => ty(*to, a[0].shape.clone()),
@@ -166,6 +178,7 @@ impl Ck<'_> {
                 if a[0].dtype != r.dtype || a[0].shape != fixed(r.dtype, &r.shape).shape { return Err(format!("region {region} holds another type")); }
                 self.rep.written.insert(region.clone()); return Ok(None);
             }
+            Op::Clear { region } => { self.region(region, entry)?; return Ok(None); }
             Op::Call { .. } => unreachable!("handled by the caller"),
         }))
     }
