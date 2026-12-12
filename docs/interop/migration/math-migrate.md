@@ -72,15 +72,40 @@ LARQL's advice is taken: whether a boundary exists is asked first, because every
 | stage | question | passes if | otherwise |
 |---|---|---|---|
 | M0 baseline | is there something to gain? | held-out accuracy on 5 to 8 digits is above chance and below 0.8 | another size or model |
-| **M1 boundary** | does any one place carry the whole answer? | taking the state of the answer position from a run with other operands, at some layer from L16 to L26, moves the **whole** answer to that run's in at least 90% of cases | **stop: there is nowhere to put a program.** That is a result |
-| M2 cut | can the model's own sum be switched off? | accuracy falls to chance, ordinary text loses at most 0.02 bits, copying a number stays at least 95% | spread over other paths: stop, report |
+| **M1 boundary** | does any place carry the answer as a *number*? | both parts of "M1 in detail" below | **stop: there is nowhere to write a program's result.** That is a result |
+| M2 cut | can the model's own sum be switched off? | from some starting layer, accuracy falls to chance, ordinary text loses at most 0.02 bits, copying a number stays at least 95% | spread over other paths: stop, report |
 | M3 read | are the operands in the state? | every digit of both read before the band, at least 99% on unseen numbers | the reader would be the ceiling |
 | M4 substitute | does the program now do the work? | with the cut on, the answer follows the program, and the controls below hold | |
 | M5 improve | is it better? | above the original on unseen problems, 95% interval above zero, longer numbers reported apart | |
 | M6 remove | what is really gone? | products and operands freed, derived by admission | replaced in function only: say so |
 
-Thresholds are proposals, to be fixed before each stage runs. A passing M1 is not enough by itself: late layers will pass because they already hold the output
-digit. The place must be one where a push on the logits does **not** give the same distribution. The June record compared only the top choice, so this is open.
+Thresholds are proposals, to be fixed before each stage runs, with sample sizes. The June accuracies come from 12 problems a cell (0.917 is 11 of 12), too few to
+place a model above or below 0.8.
+
+### M1 in detail
+
+Corrected after LARQL's review, on two points where the first version was wrong.
+
+1. **One position is not the whole answer.** The model writes one digit at a time, and later digits are computed again from the operands, which are still there.
+   Patching one position could fail where a boundary exists, or pass for the wrong reason. So start with problems whose answer is **one digit**. Only if that passes,
+   go on to longer answers, patching every answer position from the matching step of the donor run, with prompts of equal length. Score each digit and the whole.
+   *Passes if* the answer becomes the donor's in at least 90% of cases at some layer from L16 to L26.
+2. **It must carry the number, not the printed digit.** "Differs from a push on the logits" was too weak: nearly any patch differs somewhere. Instead, take the state from a
+   prompt answered in digits and patch it into one that must answer in **words**, and the reverse. *Passes if* the donor's number comes out in the other
+   format, clearly more often than with two controls: a push on the digit logits, and a donor with another result. The distance from a logit push is still reported.
+   If nothing crosses formats, what follows the band is a digit being printed, and a program's number has nowhere to go.
+   "Which sum is larger" is not used as the second format: the model was near chance on it without any intervention (A12).
+
+One-digit products are few, so for multiplication this first step has little data. Its sample must be settled before it is frozen.
+
+### M2 in detail
+
+- No attention cut was found in the June record (a text search by LARQL, not a check of every script).
+- LARQL cannot express it exactly. The nearest is `docs/v3-intervene-3-source-value.md`: set the stored values to zero at chosen tokens and layers. The attention spent on those tokens
+  is then lost, not redirected. Every later position is affected, not only the answer. It has not been checked on this model. A cut for chosen queries would be a new edit, for
+  LARQL to decide on.
+- **Negative control:** a cut starting at L24 should change nothing. The useful one starts at L20 or earlier.
+- **Confound:** operand information may already have moved to `=` or to the answer position. So the cut is run from several starting layers and the whole curve is reported.
 
 ## The weak point: reading in and writing back
 
