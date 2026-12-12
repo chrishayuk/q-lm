@@ -1,6 +1,7 @@
 # QLM-VINDEX-001: consolidated report
 
-**Window:** 2026-12-12, 09:56 to 15:56. Experiments ended at END_TIME. **For:** the owner's architectural review.
+**Window:** 2026-12-12, 09:56 to 15:56. Experiments ended at 12:52, because the next
+test that could change the recommendation (running a non-QLM model) was outside this window's permission. **For:** the owner's architectural review.
 **Revisions:** qlm `e955b97`, larql `c964e417b` (source) and 0.5.0 (released reader). Neither engine, nor the VINDEX3 format, was changed.
 
 ## Answer
