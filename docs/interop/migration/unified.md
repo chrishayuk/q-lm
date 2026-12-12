@@ -27,7 +27,7 @@ What every form must state, so that one can call another:
 | effects | none possible | none on the caller | stated as "pure", and checked |
 | budget | the caller's, for a step | steps, work, bits, store, all the caller's | a declared upper bound |
 | precision | type of every value, order, class | exact | nothing |
-| refusal | an error that leaves state as it was | an error with a reason, never a value | the six outcomes (section 2) |
+| refusal | an error that leaves state as it was | an error with a reason, never a value | the five outcomes (section 2) |
 | domain | a bound on a step's input | none. Mid-training and the Rust session own the checked form | the shared contract, with its own id |
 
 ## 2. A capability as an object in the container
@@ -49,8 +49,8 @@ What every form must state, so that one can call another:
   typed inputs with independent bounds, negatives included. Relations such as b > 0 come later, so a program that needs one is **unavailable** until then.
 - **No record, no call.** Draft records exist (`qlm-archive/experiments/mid-math/domains/records-draft.json`). They are not used until the form is approved.
 
-**Six outcomes, all declared:** success, outside domain, undefined, exhausted, failed, declined. Only the first carries a value. A language model must still produce a
-distribution after the other five, and there the first version of this design was wrong. It allowed the program to name a *fallback value*. A made-up number would then pass for an answer:
+**Five outcomes of a call:** success, outside domain, undefined, exhausted, failed. Only the first carries a value. **Declined** is not one of them: it is an answer the model's
+selection can choose. A language model must still produce a distribution after the other four, and there the first version of this design was wrong. It allowed the program to name a *fallback value*. A made-up number would then pass for an answer:
 for "( 3 minus 9 ) times 2" the right outcomes are -12 or unknown, never 12. So:
 
 - `invoke` returns the outcome and, only on success, the value. Nothing downstream may read a value without its outcome.
