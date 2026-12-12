@@ -893,6 +893,86 @@
    "logp"
   ]
  },
+ "find_rows": {
+  "params": [
+   "ctx",
+   "key"
+  ],
+  "body": [
+   {
+    "let": [
+     "d"
+    ],
+    "op": "sub",
+    "in": [
+     "ctx",
+     "key"
+    ]
+   },
+   {
+    "let": [
+     "r"
+    ],
+    "op": "cast",
+    "in": [
+     "d"
+    ],
+    "to": "f64"
+   },
+   {
+    "let": [
+     "q"
+    ],
+    "op": "map",
+    "in": [
+     "r"
+    ],
+    "func": "square"
+   },
+   {
+    "let": [
+     "one"
+    ],
+    "op": "const",
+    "dtype": "f64",
+    "value": "1.0"
+   },
+   {
+    "let": [
+     "other"
+    ],
+    "op": "min",
+    "in": [
+     "q",
+     "one"
+    ]
+   },
+   {
+    "let": [
+     "same"
+    ],
+    "op": "sub",
+    "in": [
+     "one",
+     "other"
+    ]
+   },
+   {
+    "let": [
+     "idx"
+    ],
+    "op": "select",
+    "in": [
+     "same"
+    ],
+    "keep": "positive",
+    "ties": "lowest_index"
+   }
+  ],
+  "returns": [
+   "idx"
+  ]
+ },
  "predict_fr": {
   "params": [
    "current",

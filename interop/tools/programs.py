@@ -144,3 +144,6 @@ def candidate(V, K, p, opening, window):
         bd[j:j] = [s("story_words", "read", region="story_words"), s("story_sentences", "read", region="story_sentences"), s("ends", "read", region="ends"), s("sentence", "length", "ends")]
         if n == "step": bd += [s("", "append", "token", region="story_words"), s("", "append", "sentence", region="story_sentences")]
     return P
+
+# every row whose key equals this one, in row order: what a lookup means, whatever runs it
+FIND_ROWS = define("ctx key", [s("d", "sub", "ctx", "key"), s("r", "cast", "d", to="f64"), s("q", "map", "r", func="square"), const("one", "1.0"), s("other", "min", "q", "one"), s("same", "sub", "one", "other"), s("idx", "select", "same", keep="positive", ties="lowest_index")], "idx")

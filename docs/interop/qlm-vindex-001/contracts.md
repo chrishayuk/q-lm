@@ -28,6 +28,9 @@ Rules:
    bit-identical, because native accumulates the contextual value directly into the read.
 5. **Exact or approximate is declared per mechanism.** An approximate one needs its own evidence; it never inherits this one's.
 
+6. **A kernel may need more than the definition says.** Looking up a key by binary search is right only if the keys are sorted, and the
+   definition holds for any keys. So the kernel checks, and refuses. Shown: a kernel claim is (definition id, conditions on operands).
+
 ## 2. Identity
 
 | identity | covers | status |
@@ -35,7 +38,7 @@ Rules:
 | operand | dtype, shape, SHA-256 of the canonical bytes | shown |
 | definition | parameters, body, results; not its name | shown: native kernels attach by this id, and an edited body has none |
 | program | regions, definitions, entries, observed stages | shown |
-| artifact (model) | program, operands, vocabulary, numerical contract, source ids | shown: 48, 41 and 63 corruptions refused, each for its own reason |
+| artifact (model) | program, operands, vocabulary, numerical contract, source ids | shown: 48, 41, 63 and 75 corruptions refused, each for its own reason |
 | execution | artifact, executor build, which kernel ran each definition, threads, machine, interventions | design; matches LARQL's `ExecutionIdentity` |
 | continuation | artifact id, step, every region, checksum | shown: resumed runs bit-identical; altered or foreign continuations refused |
 | derived model | parent artifact id, the change, new id | design. An intervention is **not** a derived model: it belongs to the execution |
@@ -50,7 +53,7 @@ Rules:
 | capability | proposal | evidence |
 |---|---|---|
 | conditional execution | at the entry, by input id; bodies stay straight-line | shown: sentence boundary |
-| dependency invalidation | derive from the program what each operand reaches, through state to a fixed point | shown: 290 (operand, stage) pairs derived as out of reach, none moved when perturbed |
+| dependency invalidation | derive from the program what each operand reaches, through state to a fixed point | shown: 529 (operand, stage) pairs derived as out of reach, none moved when perturbed |
 | counterfactual replay | override a named value at a step; rerun | shown: 390 and 420 interventions within 1e-11 of native. The replay reruns the whole sequence; using the derived dependencies to skip work is design |
 | capability selection | an address over capability ids proposes; `qlm-program` executes; the result enters a region with its provenance | design; exists in `qlm-block` |
 | transactional effects | a step's region writes commit together or not at all | shown for one step: a failed step leaves every region unchanged. Effects over a typed graph are design |

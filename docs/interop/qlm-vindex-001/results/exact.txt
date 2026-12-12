@@ -1,0 +1,64 @@
+16 operands 16703317 integers
+  "id": "71eb66a4242f519c8ccce13cce7c231212b731c8c6ee1a58f060e222826c220d",
+source checkpoint unreadable to the interpreter: confirmed
+native exact memory of del1-nr7-em: 5567772 rows
+== portable interpreter (G2 G3)
+
+real	4m0.085s
+user	3m10.178s
+sys	0m4.603s
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+  G7 PASS: identical bytes
+== numpy interpreter
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 3.11e-15 values with other bits 3389614
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+== the lookup on a binary search, by definition id; the rest interpreted
+kernel calls {"find_in_sorted_keys": 1604}; without a kernel {"5d4f95994e95d354caf15bce8f5188bb27af60bf7b4c4a6e0721ed30b646cc01": 401, "742379a8cefb055e9e2236f5ad4f051851d19fce293c8ccf4c11e926917942ef": 1604}
+
+real	0m8.979s
+user	0m3.749s
+sys	0m0.171s
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS  G5 PASS
+  G2 PASS  G3 PASS  G5 PASS
+== controls: each must FAIL G2 or G3
+-- discount-0.7
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 7.08e-02 values with other bits 3308088
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+-- packed-backwards
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.00e+00 values with other bits 2984107
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape  351 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape  326 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape  265 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 FAIL  G3 FAIL
+-- unknown-is-zero
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 9.91e-01 values with other bits 1159536
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL

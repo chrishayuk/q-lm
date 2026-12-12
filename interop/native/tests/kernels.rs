@@ -62,3 +62,12 @@ fn a_changed_body_has_no_kernel() {
     for s in &mut d.body { if let Op::Select { ties, .. } = &mut s.op { *ties = Ties::HighestIndex; } }
     assert!(Native::new(true).call(&d.id(), &arg).unwrap().unwrap_err().contains("no qualified kernel")); assert!(Native::new(false).call(&d.id(), &arg).is_none());
 }
+#[test]
+fn a_lookup_in_sorted_keys_is_the_scan_and_unsorted_keys_are_refused() {
+    let key = |k: i64| Rc::new(Tensor::i(vec![], vec![k])); let big = 1i64 << 55; let keys = |v: Vec<i64>| Rc::new(Tensor::i(vec![v.len()], v)); let sorted = keys(vec![0, 3, 3, 3, 7, big, big, big + 1]);
+    for k in [0, 3, 4, 7, big - 1, big, big + 1, big + 2, -1] {
+        let arg = [sorted.clone(), key(k)]; let id = defs()["find_rows"].id(); let fast = Native::new(true).call(&id, &arg).unwrap().unwrap();
+        assert_eq!(interpret("find_rows", &arg, &[])[0].is().unwrap(), fast[0].is().unwrap(), "key {k}");
+    }
+    let d = defs().remove("find_rows").unwrap(); assert!(Native::new(true).call(&d.id(), &[keys(vec![3, 0, 3]), key(3)]).unwrap().unwrap_err().contains("not sorted"));
+}

@@ -24,7 +24,7 @@ def block(body, s, path, R, seen):
         elif op in ("write", "append"): R[st["region"]] = a[0] if op == "write" else np.concatenate([R[st["region"]], a[0][None]]); out = []
         else: out = [R[st["region"]] if op == "read" else np.array(st["value"], ty[st["dtype"]]) if op == "const" else np.take(a[0], a[1], st["axis"]) if op == "take" else np.einsum(st["spec"], *a) if op == "contract" else AR[op](*a) if op in AR
                      else FN[st["func"]](a[0]) if op == "map" else (np.sum if st["func"] == "sum" else lambda x, **k: np.max(x, initial=-np.inf, **k))(a[0], axis=-1, keepdims=st.get("keep", False)) if op == "reduce"
-                     else np.searchsorted(st["edges"], a[0], "left") if op == "bucket" else select(a[0], st) if op == "select" else np.concatenate(a) if op == "concat" else group(a[0], a[1], st) if op == "group" else np.int64(len(a[0])) if op == "length" else np.arange(a[0]) if op == "range"
+                     else np.searchsorted(st["edges"], a[0], "left") if op == "bucket" else select(a[0], st) if op == "select" else np.concatenate(a) if op == "concat" else group(a[0], a[1], st) if op == "group" else a[0].astype(ty[st["to"]]) if op == "cast" else np.int64(len(a[0])) if op == "length" else np.arange(a[0]) if op == "range"
                      else a[0].reshape(st["shape"]) if op == "reshape" else a[0].take(range(st["from"], st["to"]), st["axis"]) if op == "slice" else (_ for _ in ()).throw(ValueError(op))]
         for n, v in zip(st["let"] if "let" in st else [], out): s[n] = v; seen[path + n] = v
 def initial(n, r): return np.zeros(r["shape"]) if r["init"] == "zeros" else np.empty([0] + r["shape"], ty[r["dtype"]]) if r["init"] == "empty" else O[r["init"]["operand"]]

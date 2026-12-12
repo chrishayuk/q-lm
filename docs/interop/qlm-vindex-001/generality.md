@@ -1,5 +1,8 @@
 # E4: one vocabulary for five programs
 
+*Later in the window two more programs ran in the same vocabulary with nothing added: the delivery candidate's base model (27 operations) and
+its exact-context memory (17, including the first use of `cast`, and no dense stage at all). The tables below are the original five.*
+
 FR, F3 and the delivery base were **executed** and matched native QLM. GPT-2 small and one Mamba2 layout are
 **descriptions**: they pass static admission (names, shapes, types, state, operand closure) and were never run, so nothing
 here is evidence that their numbers would be right.

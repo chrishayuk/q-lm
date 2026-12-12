@@ -4,7 +4,7 @@ use qlm_block::{memory::Memory, readout::{logsumexp, Readout}, role::{Role, Role
 use qlm_portable_experiment::{run::Lower, tensor::{Tensor, Val, R}};
 use std::{collections::{BTreeMap, HashMap}, rc::Rc};
 
-enum Kernel { Address(Addressing, Relevance), Route(AttentionConfig), Read(Embeddings), Filter(Hmm), Project(Role), Memory(Memory), Readout(Readout), LogSoftmax }
+enum Kernel { Address(Addressing, Relevance), Route(AttentionConfig), Read(Embeddings), Filter(Hmm), Project(Role), Memory(Memory), Readout(Readout), LogSoftmax, Sorted }
 
 pub struct Native { table: BTreeMap<String, String>, cache: HashMap<(String, Vec<usize>), (Kernel, Vec<Val>)>, pub calls: BTreeMap<String, usize>, pub missed: BTreeMap<String, usize>, pub strict: bool }
 
@@ -32,6 +32,8 @@ fn build(kind: &str, a: &[Val]) -> R<(Kernel, &'static [usize])> {
         "nearest_memory4" => (Kernel::Memory(Memory::new(a[1].shape[1], a[2].shape[1], v(&a[1])?, v(&a[2])?, a[3].fs()?[0], 4).v2()), &[1, 2, 3]),
         "readout" => (Kernel::Readout(Readout { din: a[1].shape[0] - 1, v1: a[1].shape[1], w: v(&a[1])? }), &[1]),
         "log_softmax" => (Kernel::LogSoftmax, &[]),
+        // the definition holds for any keys; this kernel only for sorted ones, so it looks before it accepts
+        "find_in_sorted_keys" => { if a[0].is()?.windows(2).any(|w| w[0] > w[1]) { return Err("the keys are not sorted: this kernel does not apply".into()); } (Kernel::Sorted, &[0]) }
         k => return Err(format!("no kernel named {k}")),
     })
 }
@@ -45,6 +47,7 @@ fn apply(k: &Kernel, a: &[Val]) -> R<Vec<Val>> {
         Kernel::Project(r) => vec![real(r.project(a[0].fs()?))],
         Kernel::Memory(m) => { let x = m.activate(a[0].fs()?); let f = m.output(&x); vec![ints(x.keys.into_iter()), real(x.weights), real(f)] }
         Kernel::Readout(r) => vec![real(r.logits(a[0].fs()?, 1))],
+        Kernel::Sorted => { let (c, k) = (a[0].is()?, a[1].scalar_i()?); let i = c.partition_point(|&x| x < k); vec![ints(i..i + c[i..].partition_point(|&x| x == k))] }
         Kernel::LogSoftmax => { let z = a[0].fs()?; let s = logsumexp(z); vec![real(z.iter().map(|x| x - s).collect())] }
     })
 }
@@ -66,5 +69,5 @@ impl Lower for Native {
     }
 }
 fn operand_args(k: &str, n: usize) -> Option<&'static [usize]> {
-    Some(match k { "address" => &[2, 3, 4], "address_by_query" if n == 6 => &[2, 3, 4, 5], "route_softmax" | "route_positive_top4_damped" | "log_softmax" => &[], "weighted_read" => &[0], "hmm_filter" => &[2, 3], "project" | "nearest_memory4" => &[1, 2, 3], "readout" => &[1], _ => return None })
+    Some(match k { "address" => &[2, 3, 4], "address_by_query" if n == 6 => &[2, 3, 4, 5], "route_softmax" | "route_positive_top4_damped" | "log_softmax" => &[], "weighted_read" | "find_in_sorted_keys" => &[0], "hmm_filter" => &[2, 3], "project" | "nearest_memory4" => &[1, 2, 3], "readout" => &[1], _ => return None })
 }
