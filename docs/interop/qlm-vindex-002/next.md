@@ -23,13 +23,16 @@ the context, and a difference in summation order shows there first. Predicted: p
 
 ## 2. Rotary positions and grouped attention
 
-**Predicted: no new operation.** The reasoning, from LARQL's reference arithmetic:
+**Two functions and one operation are added: `map.sin`, `map.cos` and `pow`.** The owner approved them as general mathematics. A table of sines and cosines would
+have given the program a last position that the original does not have. Prediction: nothing else is needed.
 
-- Rotary: `x0 cos - x1 sin` on the two halves of a head. `slice`, `mul`, `sub`, `add` and `concat` say it.
-- The sines and cosines come from a power and two trigonometric functions, which the vocabulary lacks. They depend only on the position, so a table of
-  them is an operand. It is **derived** from the configuration, not read from the checkpoint. The container must say so, with the rule that made it.
-- This costs something real: the table has a last row, so the program has a longest context, where the original has only a recommended one.
-  If that is not acceptable, the alternative is two new functions of `map`, which needs your agreement.
+- Rotary: `x0 cos - x1 sin` on the two halves of a head, with the angle computed as the reference does: the frequency in f64 from `pow`, times the position, then sine
+  and cosine in f64, then a cast to f32.
+- **These functions come from the platform's mathematics library.** So do `exp`, `log` and `tanh`, already in use. Their last bit can differ between machines and
+  compiler versions. Bit-identity is claimed only for the machine and toolchain named in the result. Elsewhere the class is empirical until measured.
+- `pow` needs its error cases stated: a result that is not finite is refused, as elsewhere.
+- A table stays available as a **kernel** for the rotary definition, within a declared bound of positions and with its own check.
+- Existing definitions keep their ids, because none of their operations change. That is tested.
 - Grouped attention: one more index letter in `contract`.
 - RMS norms and the gated block use operations GPT-2 already used. SiLU is written with `exp`, `add` and `div`, in the reference's own order.
 
@@ -68,11 +71,12 @@ Three ways forward:
 | b. call a capability from a program | the capability stays native and is named by its own id. An effect, not a definition. LARQL could not run it without QLM's executor |
 | c. add a bounded loop to the form | the largest change possible to it: a step's cost would depend on values. One architecture needs it today, so it fails your rule for new operations unless argued as a general primitive |
 
-**Proposed test:** a, with `abs_diff` (stored in qlm's `curriculum001-library.json`), over a grid of pairs that includes equal values, both orders, zero and
+**Proposed test of the dataflow form:** a, with `abs_diff` (stored in qlm's `curriculum001-library.json`), over a grid of pairs that includes equal values, both orders, zero and
 the i64 limits. The unrolled program must follow the stored nodes: compare, jump, repeat. Writing it as `max - min` would give the same numbers and be a
 *different mechanism*, so a new definition. Native integers have no largest value and the form's are i64: where they part, the form must refuse.
 
-**Not proposed:** c. I would bring you evidence from a, and from what b would need, before suggesting it.
+**Decided by the owner:** no loops in `larql-program`. b becomes a sibling form: the native program as a content-addressed object, designed in `../migration/unified.md`
+section 2. The unrolled copy is a different definition, and is never reported as the acquired program having migrated.
 
 **Confirmed as the first two programs** (the owner, through the mid-training session): `abs_diff`, then `multiply`, because it loops on a value and is right
 only on part of its inputs. `abs_diff` is way a. `multiply` can be unrolled only for a first input below a stated bound, which is a narrower program with its own

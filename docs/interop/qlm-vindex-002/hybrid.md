@@ -1,6 +1,6 @@
 # The smallest credible hybrid: one explicit address inside a trained transformer
 
-**Status:** design only, 2026-12-12. No code, no run, no schedule. Design coordinated with the LARQL session, which holds that project's
+**Status:** approved in principle, to run after trained GPT-2 parity. Design only until then, 2026-12-12. Design coordinated with the LARQL session, which holds that project's
 mechanistic records and reached the same candidate independently.
 
 ## Three things that must not be confused
@@ -58,6 +58,23 @@ ordinary text with no repeats.
 3. **Specific:** wrong offset and uniform each recover under 0.2. Other heads do worse than zero.
 4. **No harm:** on text with no repeats, the rule costs at most 0.02 bits over base. This is the likeliest failure: these heads may do
    something else there, and the rule then puts all weight on the first position.
+
+5. **Absolute loss** against the original is reported beside the recovered share, for each of the three sets apart. They are never averaged.
+
+### What is really removed
+
+GPT-2 keeps the queries, keys and values of all 12 heads of a layer in one matrix. So the experiment has two steps:
+
+1. **A lossless rewrite:** that matrix is split by head and by role. It must be bit-identical to stage 1 before anything is replaced.
+2. **The replacement.** Admission refuses operands nobody reads, so the freed ones are derived, not claimed.
+
+By the shapes, five heads free 5 x 2 x 64 x 768 = 491,520 weights and 640 biases: **0.4% of the model**. Their projections cost 491,520 products a token of about
+124 million, also 0.4%, plus their score sums, which grow with the context. This experiment is about replacing a mechanism, not about speed, and the report must say so.
+
+Reported for every arm: products a token, operands and bytes freed, and the neural parts still needed by the replaced heads (their values and outputs, the
+embeddings, and every earlier layer that feeds the values).
+
+If the shared rule fails, the failure stands. Rules for single heads would be a new experiment, frozen again.
 
 The thresholds are proposals. They are fixed before the first run on the test sequences, after at most one look at separate development sequences.
 All arms and all five numbers are reported, whatever they are.
