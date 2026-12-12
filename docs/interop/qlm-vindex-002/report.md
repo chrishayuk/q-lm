@@ -20,7 +20,7 @@ written before the gates they affect.
 | B2 execution | pass | 92 executions on the reference and production backends, stepped, resumed and in batch; no bit differs; control noticed |
 | B3 LARQL's suites | @@B3@@ | |
 | B4 old readers | **partial** | no released command accepts the container as a model, changes it, or writes one from it. Several refuse without naming the version (section 2) |
-| B5 new reader | pass | base and branch gave the same text for all 41 commands. Only `larql vindex3 program` opens the form |
+| B5 new reader | pass | base and branch gave the same text for all 42 commands. Only `larql vindex3 program` opens the form |
 | B6 pairings | @@B6@@ | 9 pairings |
 | B7 frozen code | pass | no change in the frozen paths. 8 existing files gain 24 lines and lose none (section 8) |
 | N1 GPT-2 | **pass** | 17,472 values bit-identical: logits, and the state after each attention and layer |
