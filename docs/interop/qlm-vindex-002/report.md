@@ -153,6 +153,9 @@ specification:
 3. A measured speed target. The interpreter is a reference, not something to serve from.
 4. Crate or module, decided with LARQL.
 
+**A known limit:** there are no loops. Most programs QLM acquires repeat a number of times set by an input's value, so they cannot be declared in this
+form, only called from it or, when short, unrolled (`next.md`, stage 4).
+
 **Unsupported, and refused by name or absent:** Metal; quantised operands; the server; shards and remote hydration; adapters and patches; KV engines;
 capabilities and cycles; more than one component; a program beside a layer plan; text encoding beyond whole words; a limit on growing state unless
 the program declares one; top-k, top-p and repetition penalties on f64 scores (there is no field for them, so they cannot be ignored silently).

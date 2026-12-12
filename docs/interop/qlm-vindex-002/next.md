@@ -10,7 +10,7 @@ Costs are estimates from FR's measured rate, about 0.7 billion products a second
 | 2a rotary and grouped attention, miniature | LARQL's `dense_f32_model` (a Llama layout, seeded weights) | the same, on its own container | the same, with every defect failing | seconds |
 | 2b the same, trained | SmolLM2-135M, in the local cache: 9 query heads, 3 key and value heads, 30 layers | the same | the same, 4 prompts of 8 tokens | like stage 1 |
 | 3 composed QLM | delivery's frozen `DEL1N` (`cb96be91...8846c`), one section at a time | native `next_log_probs` of the composed session, not only the parts | choices identical, 1e-12 | section by section |
-| 4 an acquired capability | one program the engine already runs; which one is for mid-training to say | native qlm | exact integers, refusals included | seconds |
+| 4 an acquired capability | `arithmetic.abs_diff`, two nodes, at most 3 steps | native `Library.call` | exact integers, refusals included | seconds |
 
 **Order:** 2a, 1, 2b, 4, 3. The cheap miniature goes first because it can refute the claim in seconds. Stage 3 is the largest and comes last.
 **Stop** a stage at its first unexplained difference. Record it before trying anything else.
@@ -57,7 +57,22 @@ Delivery's `selfcontained/` traces are for checking only, never for fitting or c
 
 ## 4. An acquired capability
 
-Open until mid-training answers. The question that matters: does the program need a loop whose length depends on its input? The form has none. A
-capability with a bounded number of steps fits as one step per input, with regions as its state. One without a bound does not, and the honest result
-would then be "a capability is called from a program, not expressed as one". That is also how QLM treats it: an effect handled by the engine. No
-second capability executor will be built here.
+**A limit is already known, before any run: the form cannot express most acquired programs.** Mid-training reports that the useful ones loop a number of
+times set by an input's *value*. `multiply` adds repeatedly: 6 x 7 and 6 x 20 both take 13 steps. Even `max2` counts upwards. The form has no loop.
+
+Three ways forward:
+
+| way | consequence |
+|---|---|
+| a. unroll a bounded program | only for programs with a small fixed bound. `abs_diff` never exceeds 3 steps |
+| b. call a capability from a program | the capability stays native and is named by its own id. An effect, not a definition. LARQL could not run it without QLM's executor |
+| c. add a bounded loop to the form | the largest change possible to it: a step's cost would depend on values. One architecture needs it today, so it fails your rule for new operations unless argued as a general primitive |
+
+**Proposed test:** a, with `abs_diff` (stored in qlm's `curriculum001-library.json`), over a grid of pairs that includes equal values, both orders, zero and
+the i64 limits. The unrolled program must follow the stored nodes: compare, jump, repeat. Writing it as `max - min` would give the same numbers and be a
+*different mechanism*, so a new definition. Native integers have no largest value and the form's are i64: where they part, the form must refuse.
+
+**Not proposed:** c. I would bring you evidence from a, and from what b would need, before suggesting it.
+
+These programs are right only on the kinds of input they were acquired from: native `multiply(-3, 4)` gives 0. A faithful copy keeps that, and the
+container should state the domain. There is no field for it yet.

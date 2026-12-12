@@ -126,7 +126,7 @@ B protocol, N, A, X, S and I, then B again in full. **If N fails, integration st
   larger widths.
 - **Vocabulary.** Ids with no text (`end`) are declared in the index. Every id the program takes is a token or a declared special id, once.
 
-### Amendment 3 (2026-12-12, 22:40, after your review)
+### Amendment 3 (2026-12-12, 22:26, after the owner's review)
 
 Before they run: the suites, the container tests, the exact memory and the kernel controls. None of these loosens a gate.
 
