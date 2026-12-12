@@ -27,8 +27,8 @@ What every form must state, so that one can call another:
 | effects | none possible | none on the caller | stated as "pure", and checked |
 | budget | the caller's, for a step | steps, work, bits, store, all the caller's | a declared upper bound |
 | precision | type of every value, order, class | exact | nothing |
-| refusal | an error that leaves state as it was | an error with a reason, never a value | what the calling model does next (section 2) |
-| domain | a bound on a step's input | none. Mid-training and the Rust session own the checked form | the shared domain expression |
+| refusal | an error that leaves state as it was | an error with a reason, never a value | the six outcomes (section 2) |
+| domain | a bound on a step's input | none. Mid-training and the Rust session own the checked form | the shared contract, with its own id |
 
 ## 2. A capability as an object in the container
 
@@ -40,14 +40,23 @@ What every form must state, so that one can call another:
 - **Invoked** from a dataflow program by one new operation, `invoke`: the capability's id, integer inputs, declared output types, declared bounds.
   It is architecture-neutral: anything callable behind that contract fits.
 
-**The shared domain form is proposed, not approved** (the Rust session's, for the owner to review). One canonical JSON form, owned by `qlm-program`: inclusive
-bounds for each input, negatives included, and relations between two inputs, or an input and a constant. It is checked at execution, nested programs included, and a
-refusal names the program and the failed condition. It fits this design without change: the container carries that JSON as it is, the adapter enforces
-it, and LARQL does not write its own version. `invoke` would always require a domain, so a program with no record is refused. Draft records exist
-(`qlm-archive/experiments/mid-math/domains/records-draft.json`, `abs_diff` on all pairs in 0..200 and in -40..40). They are not used until the form is approved.
+**The shared contract is proposed, not approved.** The Rust session is drafting it, for the owner to review. What it means here:
 
-**Refusal must be declared, not improvised.** A capability may refuse at run time, and a language model must still produce a distribution. Two choices: the whole
-step is refused, or the program names a fallback value and the receipt counts each use. No silent default. An integer too large for i64 is a refusal.
+- **Three identities, not one:** the program, its execution contract, and the model. My first version put the contract beside the definition without an id of its own. Now
+  `invoke` names *both* the program's id and the contract's, and the receipt records the contract actually used. Changing a contract changes its own
+  id and the model's, never the program's.
+- **Its form:** one canonical JSON, owned by `qlm-program`. The container carries it as it is, the adapter enforces it, and LARQL does not write its own version. Version 1 has
+  typed inputs with independent bounds, negatives included. Relations such as b > 0 come later, so a program that needs one is **unavailable** until then.
+- **No record, no call.** Draft records exist (`qlm-archive/experiments/mid-math/domains/records-draft.json`). They are not used until the form is approved.
+
+**Six outcomes, all declared:** success, outside domain, undefined, exhausted, failed, declined. Only the first carries a value. A language model must still produce a
+distribution after the other five, and there the first version of this design was wrong. It allowed the program to name a *fallback value*. A made-up number would then pass for an answer:
+for "( 3 minus 9 ) times 2" the right outcomes are -12 or unknown, never 12. So:
+
+- `invoke` returns the outcome and, only on success, the value. Nothing downstream may read a value without its outcome.
+- On any other outcome the capability **contributes nothing**, and the model's other mechanisms decide. The receipt counts each one, by kind.
+- Another program may be tried only for the *same goal*.
+- An outcome is not a probability. Whether a call was valid, and how confident the model is, stay separate. An integer too large for i64 is a refusal.
 
 Unrolling `abs_diff` into tensor operations stays useful as a test of the dataflow form. It is a **different definition**, and is never reported as the acquired
 program having migrated.
@@ -59,7 +68,7 @@ It tests composition, and claims nothing about migration.
 - The GPT-2 miniature as it stands, plus one `invoke` of `abs_diff`. Its inputs are the numbers that two earlier tokens stand for, read from a small
   table. Its result selects one row of a second table, which is added to the logits.
 - **Passes if:** (a) with the result row zero, every logit is bit-identical to GPT-2 alone; (b) the capability's answers are native QLM's, in both orders,
-  equal inputs included; (c) a refusal follows the declared path and is counted; (d) the trace shows the call, its id, inputs and steps; (e) a container with the
+  equal inputs included; (c) on each non-success outcome the logits are bit-identical to GPT-2 alone, and the outcome is counted; (d) the trace shows the call, its id, inputs and steps; (e) a container with the
   capability altered, missing, or without an adapter is refused; (f) the model's id changes when the capability does, and GPT-2's definition ids do not.
 - It is **augmentation**: the number is handed over by a table, not by the model's own state.
 
