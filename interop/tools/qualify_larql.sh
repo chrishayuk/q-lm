@@ -18,6 +18,10 @@ import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); print('  counte
 echo "== X2, against 001's interpreter"; bytes "$D/larql" "$Q/portable" && echo "  X2 PASS: identical bytes"
 echo "== again"; iso "$BIN" run "$D/container" "$I" "$D/again" > /dev/null; bytes "$D/larql" "$D/again" && echo "  identical bytes"; rm -r "$D/again"
 [ "$N" = exact ] || { echo "== continuation"; iso "$BIN" resume "$D/container" "$I"; }
+if [ "$N" = exact ]; then
+  echo "== I2 I3, the sorted lookup, chosen by definition id"; time iso "$BIN" run "$D/container" "$I" "$D/fast" --kernels; bytes "$D/larql" "$D/fast" && echo "  identical bytes to interpreting"; rm -r "$D/fast"
+  python3 "$T/unsorted.py" "$Q/artifact" "$D/unsorted"; "$BIN" import "$D/unsorted" "$D/uc"; "$BIN" run "$D/uc" "$I" "$D/ut" --kernels; python3 "$T/compare.py" "$D/larql" "$D/ut" --bits | grep "  p "; rm -r "$D/unsorted" "$D/uc" "$D/ut"
+fi
 echo "== A2, bytes of every file"; python3 "$T/corrupt_container.py" "$BIN" "$D/container" "$D/corrupt" > "$D/corrupt.txt" || true; tail -1 "$D/corrupt.txt"
 echo "== X4, controls: each must FAIL G2 or G3"; mkdir "$D/controls"; python3 "$T/$C" "$Q/artifact" "$D/controls"
 for c in "$D"/controls/*; do "$BIN" import "$c" "$D/ctl"; "$BIN" run "$D/ctl" "$I" "$D/trace" > /dev/null; echo "-- $(basename "$c")"; cmp_ "$Q/native" "$D/trace" | tail -2; rm -r "$D/ctl" "$D/trace"; done; rm -r "$D/controls"
