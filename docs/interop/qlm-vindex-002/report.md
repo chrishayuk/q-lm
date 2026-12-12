@@ -67,9 +67,7 @@ The full table is `results/surfaces.md`. Three findings:
 
 Not tested: the server built from the branch (0.5.0's refuses with the version), Python bindings, the remote hydrator, and publishing for real.
 
-**Digest.** LARQL reports that you decided: ordinary containers newly written carry an optional `system_graph_sha256` under version 4, and version 5
-must carry it. That replaces what you first told me ("the new index version only"). I only have it from that session, so please confirm it. This
-branch requires the digest under version 5 and writes nothing new anywhere else.
+**Digest.** Version 5 must carry the digest of its graph. This branch writes nothing new into ordinary containers.
 
 ## 3. Non-QLM parity
 
@@ -159,8 +157,10 @@ specification:
 capabilities and cycles; more than one component; a program beside a layer plan; text encoding beyond whole words; a limit on growing state unless
 the program declares one; top-k, top-p and repetition penalties on f64 scores (there is no field for them, so they cannot be ignored silently).
 
-## 10. Decisions for you
+## 10. Your decisions, 2026-12-12
 
-1. Confirm the digest decision (section 2).
-2. Accept "keep experimental", or name what would change it.
-3. Whether LARQL should add the five version checks now.
+1. Version 5 stays experimental. No merge and no change to the production specification.
+2. `larql-program` stays a separate leaf crate during the experiment.
+3. Version 5 requires the digest. The optional digest in ordinary containers is LARQL's to qualify, outside this branch (their draft #944).
+4. The missing version checks are LARQL's, as a separate change. They have taken them.
+5. Next: `next.md` (a staged test of generality) and `hybrid.md` (a design only, for the first neural to non-neural substitution).

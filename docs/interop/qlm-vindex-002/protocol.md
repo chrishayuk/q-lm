@@ -125,3 +125,15 @@ B protocol, N, A, X, S and I, then B again in full. **If N fails, integration st
 - **N**, limit to state beside the result: a miniature of 2 layers and 16 positions says nothing about paths that differ only at longer contexts or
   larger widths.
 - **Vocabulary.** Ids with no text (`end`) are declared in the index. Every id the program takes is a token or a declared special id, once.
+
+### Amendment 3 (2026-12-12, 22:40, after your review)
+
+Before they run: the suites, the container tests, the exact memory and the kernel controls. None of these loosens a gate.
+
+- **Version 5 stays experimental.** `larql-program` stays a separate leaf crate during the experiment.
+- **Out of this branch:** the missing version checks and the digest of ordinary containers. LARQL owns both.
+- **I2** gains controls on the sorted lookup: keys out of order, a negative stored key, a negative key asked for, and keys whose difference overflows.
+  In each the kernel must not run, and the result or refusal must be the interpreted definition's.
+- **Continuation** is checked at every position of the longest sequence of 001's inputs. The first run used the shortest, 3 positions.
+- **Reproducibility:** the final FR, F3 and exact-memory runs start from a fresh import, twice, and give the same container and the same trace bytes.
+- **Failures are kept** in `results/failures.md`, each marked as a harness defect, a test defect or an execution defect.
