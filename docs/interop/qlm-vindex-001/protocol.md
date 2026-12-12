@@ -123,3 +123,17 @@ policy). Their arrays are listed in the artifact's source record as not exported
   own, because native does not expose the position's query; they are covered through the state and everything after it.
 - **Controls that must fail:** a window of two sentences; the distance maps in reverse order; the interaction block left out; the
   original readout in place of the refitted one.
+
+## Amendment 3 (2026-12-12, time is this commit's), written before implementation
+
+**Target:** the exact-context memory of `del1-nr7-em`, on its own: an order-5 interpolated Kneser-Ney model, 5.6 million rows, integer
+keys. It has no state vector, no softmax and no dense stage, so it is unlike every program so far. This is the memory alone, not its
+mixture with the base model.
+
+- **Prediction: no new operation**, only `cast` used for the first time. A sorted-key lookup can be *stated* as a comparison with every row.
+  That is slow, and it is the point: the body says what is meant, and a binary search would be a kernel for the same definition.
+  If it can be stated but not run on these tables in reasonable time, that is reported as a limit.
+- **Reference:** native `ExactMemory::dist` and the rows its `tables` give for each context length.
+- **Inputs:** `tools/exact_inputs.py`: the authored stories, two random ones and the empty ones. Each stream starts with no history.
+- **Gates:** G1 (with u64 and u32 as i64, converted exactly), G2 (rows found, at every context length), G3 (the distribution, 1e-12), G7.
+- **Controls that must fail:** key tokens packed in the other order; contexts without rows treated as zero mass; discount 0.7.

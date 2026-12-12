@@ -10,3 +10,7 @@ other artifact: continuation: made by another artifact
 resumed at 183 positions, every output bit-identical; largest continuation 365992 bytes
 flipped bit: continuation: does not match its SHA-256
 other artifact: continuation: made by another artifact
+== candidate
+resumed at 183 positions, every output bit-identical; largest continuation 366336 bytes
+flipped bit: continuation: does not match its SHA-256
+other artifact: continuation: made by another artifact
