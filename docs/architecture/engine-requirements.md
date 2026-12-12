@@ -29,12 +29,13 @@ Engine `main` is e955b97. One state each, in the order work passes through them:
 | 14 | admission of sentences by origin | implemented | #98 (on #97) | a policy, not the weight first asked for; composed stages take no policy; the policy is not recorded with a run |
 | 15 | acquisition over exact rationals | outstanding | – | acquisition evaluates integers without exact division; mid-training backlog |
 | 16 | per-read introspection, streamed features | implemented, in research use | #97 | – |
-| 17 | numeric read scoring in Rust, from checkpoint data | outstanding | policy is Python, registered by name (**transitional**) | a checkpoint cannot load and answer without research files; delivery gate |
+| 17 | numeric read scoring in Rust, from checkpoint data | outstanding | policy is Python, registered by name (**transitional**) | a checkpoint cannot load and answer without research files; delivery gate. Word lists, token pattern and templates must be checkpoint data; mid-training may add features of the tokens beside each number |
 | 18 | a run names its admission policy | outstanding | after #98 | delivery gate |
 | 19 | collection state on the working graph | outstanding, design awaiting the owner | `collection-state-design.md` in the folder above | four decisions |
 | 20 | cancel or time-limit a long session | outstanding | search and the cycle have it | sessions, scoring, extraction |
 | 21 | a derived model has its own identity | outstanding | – | `BlockModel.with_*` reports its parent's id; needs research and delivery to agree |
 | 22 | composed stages on the common cycle and contracts | outstanding | fixed stage order, private stage state (**transitional**) | one stage at a time, with parity |
+| 23 | report why a capability gave no derivation: domain refusals and execution failures counted apart from work-limit stops | outstanding, low priority | only work-limit stops are counted (`refused`) | asked by mid-training, 12 December; after the PR review |
 
 17 to 22 were added on 12 December by the engine session. 17 and 18 come from delivery's gates, 19 from the counting layer, 20 to 22 from the engine's own review.
 Not a requirement yet: a wider readout or a new output table (MR-007). Nothing is built until that research is qualified and reviewed.
