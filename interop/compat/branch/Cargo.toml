@@ -1,0 +1,17 @@
+# The same source against two LARQL checkouts. Never published.
+[package]
+name = "compat-branch"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[workspace]
+[[bin]]
+name = "compat-branch"
+path = "../src/main.rs"
+[dependencies]
+larql-vindex = { path = "../../../../../larql-program/crates/larql-vindex", features = ["test-utils"] }
+larql-models = { path = "../../../../../larql-program/crates/larql-models" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+[profile.dev]
+debug = 0
