@@ -16,10 +16,12 @@ echo "== X1, against native qlm"; time iso "$BIN" run "$D/container" "$I" "$D/la
 if [ -f "$Q/native/changes.json" ]; then iso "$BIN" changes "$D/container" "$I" "$Q/native/changes.json" "$D/answers.json"; cmp_ "$Q/native" "$D/larql" "$D/answers.json"; [ -f "$Q/answers.json" ] && python3 -c "
 import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); print('  counterfactual answers', 'bit-identical to' if a==b else 'DIFFERENT from', '001')" "$D/answers.json" "$Q/answers.json"; else cmp_ "$Q/native" "$D/larql"; fi
 echo "== X2, against 001's interpreter"; bytes "$D/larql" "$Q/portable" && echo "  X2 PASS: identical bytes"
-echo "== again"; iso "$BIN" run "$D/container" "$I" "$D/again" > /dev/null; bytes "$D/larql" "$D/again" && echo "  identical bytes"; rm -r "$D/again"
+echo "== again, from a fresh import"; "$BIN" import "$Q/artifact" "$D/second"; diff -r "$D/container" "$D/second" && echo "  identical container"; KF=; [ "$N" = exact ] && KF=--kernels
+iso "$BIN" run "$D/second" "$I" "$D/again" $KF > /dev/null; bytes "$D/larql" "$D/again" && echo "  identical bytes"; rm -r "$D/again" "$D/second"
 [ "$N" = exact ] || { echo "== continuation"; iso "$BIN" resume "$D/container" "$I"; }
 if [ "$N" = exact ]; then
   echo "== I2 I3, the sorted lookup, chosen by definition id"; time iso "$BIN" run "$D/container" "$I" "$D/fast" --kernels; bytes "$D/larql" "$D/fast" && echo "  identical bytes to interpreting"; rm -r "$D/fast"
+  iso "$BIN" lookup "$D/container"
   python3 "$T/unsorted.py" "$Q/artifact" "$D/unsorted"; "$BIN" import "$D/unsorted" "$D/uc"; "$BIN" run "$D/uc" "$I" "$D/ut" --kernels; python3 "$T/compare.py" "$D/larql" "$D/ut" --bits | grep "  p "; rm -r "$D/unsorted" "$D/uc" "$D/ut"
 fi
 echo "== A2, bytes of every file"; python3 "$T/corrupt_container.py" "$BIN" "$D/container" "$D/corrupt" > "$D/corrupt.txt" || true; tail -1 "$D/corrupt.txt"

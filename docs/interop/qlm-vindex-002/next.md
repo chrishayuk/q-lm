@@ -74,5 +74,28 @@ the i64 limits. The unrolled program must follow the stored nodes: compare, jump
 
 **Not proposed:** c. I would bring you evidence from a, and from what b would need, before suggesting it.
 
-These programs are right only on the kinds of input they were acquired from: native `multiply(-3, 4)` gives 0. A faithful copy keeps that, and the
-container should state the domain. There is no field for it yet.
+**Confirmed as the first two programs** (the owner, through the mid-training session): `abs_diff`, then `multiply`, because it loops on a value and is right
+only on part of its inputs. `abs_diff` is way a. `multiply` can be unrolled only for a first input below a stated bound, which is a narrower program with its own
+identity. In general it needs way b. Native qlm stays the reference, and no second capability executor is built.
+
+### The domain of a capability
+
+Native `multiply(-3, 4)` gives 0. A faithful copy keeps that. The requirement (mid-training's draft, `qlm-archive/experiments/mid-math/DOMAINS.md`) is that each
+acquired program carries input and output types, validated domain, preconditions, evidence, dependencies and resource bounds, checked at every call,
+nested ones included. What the form can say today:
+
+| needed | today |
+|---|---|
+| input types | one integer input for each step, from 0 up to a bound. Two inputs take two steps |
+| output type | yes, derived at admission |
+| dependencies | yes, by transitive definition id |
+| resource bounds | the caller's budget for a step, not a bound the program declares |
+| a bound on a **definition's** parameters | **no** |
+| a relation between inputs, such as b > 0 | **no.** No operation means "refuse unless" |
+| negative inputs | **no**, as a step's input. Only as operands or computed values |
+| evidence | only as free text in `source` |
+
+So a domain cannot be declared or enforced here yet. The parser refuses unknown fields, so adding these later needs a new form name, and an older reader will
+refuse the container rather than ignore the domain. I will not add the fields before something checks them: a recorded domain that nobody enforces
+reads as a guarantee. The natural place is a contract beside each definition, checked by the runtime at every call before a kernel is chosen. Changing a
+domain would leave the definition's id alone and change the model's id.
