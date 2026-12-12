@@ -102,3 +102,16 @@ Metal, quantised operands, the server, shards, adapters, KV engines, capabilitie
 B protocol, N, A, X, S and I, then B again in full. **If N fails, integration stops** and the result goes to the owner.
 
 ## Amendments
+
+### Amendment 1 (2026-12-12, 19:12, before any gate was run; from the LARQL session's review). All of these tighten the gates.
+
+- **B4/B5, known gap.** `vindex verify` and other commands read the index without the generation check. Each is tested with an index 5
+  container, not assumed. Commands that only move or list files (publish, link, cache, list) get their own row: "handles the files without claiming
+  to understand them" passes; "reports it as a valid model" does not. If 0.5.0 reports success, that is a finding about the version number, and
+  the gate stays as it is.
+- **B7.** The diff is against the commit the branch is based on at that moment, and its hash is recorded.
+- **N4** gains a control: one dot product summed in descending order must fail N1. The order of every sum is part of the contract.
+- **N6 (report):** the reference stepped against the reference in batch. They may differ from each other.
+- **A3:** admission of hostile declarations (enormous dimensions, deep nesting, definitions that expand exponentially, very many operations) refuses
+  with checked arithmetic. It never panics and never allocates what was declared.
+- **X5** gains a test: fail at the last operation of the last layer, retry, and compare bits with a run that never failed.
