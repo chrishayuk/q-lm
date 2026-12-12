@@ -1,6 +1,7 @@
 # NEURAL-MATH-MIGRATE-001: replace neural arithmetic by an acquired program
 
-**Status:** design only, 2026-12-12. No target model is chosen, and no mechanism has been located.
+**Status:** design only, 2026-12-12. Nothing run. It builds on LARQL's June record in `chris-experiments/arithmetic_mechanism/` (A0 to A14), quoted here and not
+rerun by me.
 **Question.** Can arithmetic that a trained model performs inside itself be switched off, and done instead by a program QLM acquired independently, so that the
 model becomes more accurate and the old mechanism is no longer used?
 
@@ -15,6 +16,36 @@ Success is being **right**, not agreeing with the original. Where the original i
 | **substitution** | the model's own state at the boundary | **disabled** | back into that state |
 | migration | the same | **removed**, and its operands with it | the same |
 
+## What is already known
+
+Gemma 3 4B, addition, one token for each digit. All from the June record.
+
+| finding | strength | consequence |
+|---|---|---|
+| Each operand digit is held as a mod-10 wheel at its own token. Rotating the units wheel changes the answer as if the operand had changed (0.77, 0.87 and 0.61 of cases at L0, L8, L16; magnitude and random controls 0.00) | causal (A2c, A2e) | operands can be read from the model's state |
+| Place comes from the token's position | causal (A2d) | a reader needs the positions too |
+| Swapping a whole operand at its tokens changes the answer up to L20, and no longer at L24. All output digits settle together | causal, n=20 (A4e) | the sum is formed, and the operands stop mattering, inside one band |
+| No small set of neurons is necessary | causal (A2b) | **there is no component to swap for an adder** |
+| No usable form of the *sum* was found (R2 at most 0.41, transport at most 0.01) | a method null, not proof of absence (A2e) | what to write back is unknown |
+| The operation cannot be told apart from the forming answer across wordings | probe (A7) | the choice to add is not readable early |
+| Accuracy on plain sums: 0.917 at 2 digits, 0.167 at 8, 0.00 at 16 and 24 | n=12 each (A10) | there is room to improve from about 8 digits |
+| Writing the right digit at L30 gives 0.92 at 24 digits. A push on the output logits did the same as the L30 write on additions | A9, A9b, A10 | **that route is already built, and it is a calculator beside the model** |
+
+The last row sets the bar. Any result a push on the logits could reproduce is augmentation, however deep the layer it was written at. A9b found that writing the digit
+at L16, L20 or L24 while the answer is being produced worked just as well, so *depth alone proves nothing*.
+
+## The target this suggests: replace a band, not a component
+
+> Operand digits at their tokens -> **[ formation of the sum, about L20 to L24 ]** -> the answer position
+
+- **Read:** the digits from their wheels at the operand tokens, before the band.
+- **Disable:** cut the attention from the answer positions to the operand tokens inside and after the band. The model then cannot use its operands there. This is a
+  cut in *routing*, so it needs no component to be the adder. My proposal, untested.
+- **Compute:** the acquired program.
+- **Write:** at the end of the band, at the answer position.
+
+Two things could end it. The cut may not remove arithmetic, because the operands travelled by another path. Or it may remove copying and fluency too.
+
 ## Which acquired programs are good enough
 
 From qlm's library of 42. This limits the claim, so it comes first.
@@ -27,20 +58,25 @@ From qlm's library of 42. This limits the claim, so it comes first.
 | `arithmetic.quotient`, `remainder` | yes, with loops, by their form | domains not recorded |
 
 So addition is the easiest to find in a neural model, and the weakest evidence for "independently *acquired*". The claim should rest on **multiplication** on
-non-negative inputs, with addition as the rehearsal. No program is used outside a recorded, tested domain; those records do not exist yet (mid-training, Rust session).
+non-negative inputs, with addition as the rehearsal. **But the causal evidence above is for addition only.** I found none for multiplication. So either multiplication
+is located first, or QLM acquires an addition built from smaller steps. The second is mid-training's to judge, on its own grounds and not for this experiment's sake. No program is used outside a recorded, tested domain; those records do not exist yet (mid-training, Rust session).
 
 ## Stages and gates
 
-| stage | passes if | stops if |
-|---|---|---|
-| M0 a task worth replacing | on the chosen model, held-out accuracy is well above chance and well below 1 | near 1: nothing to gain. Near chance: nothing to replace |
-| M1 locate | disabling a named set of components costs arithmetic at least 3 times more, in bits, than it costs ordinary text | no such set. Then arithmetic is spread out, and that is the result |
-| M2 decode | both operands and the operation are read from the state **before** the located set with at least 99% accuracy on unseen pairs | below 99%: the reader would set the ceiling, not the program |
-| M3 substitute | with the set disabled, the program's result written back drives the answer | see controls |
-| M4 improve | accuracy on unseen problems above the original, 95% interval above zero; larger operands reported apart; ordinary text within 0.02 bits | |
-| M5 remove | operands freed, derived by admission, above zero; products per token fall | replaced in function only: report it so |
+LARQL's advice is taken: whether a boundary exists is asked first, because everything else depends on it.
 
-Thresholds are proposals, to be fixed before each stage runs.
+| stage | question | passes if | otherwise |
+|---|---|---|---|
+| M0 baseline | is there something to gain? | held-out accuracy on 5 to 8 digits is above chance and below 0.8 | another size or model |
+| **M1 boundary** | does any one place carry the whole answer? | taking the state of the answer position from a run with other operands, at some layer from L16 to L26, moves the **whole** answer to that run's in at least 90% of cases | **stop: there is nowhere to put a program.** That is a result |
+| M2 cut | can the model's own sum be switched off? | accuracy falls to chance, ordinary text loses at most 0.02 bits, copying a number stays at least 95% | spread over other paths: stop, report |
+| M3 read | are the operands in the state? | every digit of both read before the band, at least 99% on unseen numbers | the reader would be the ceiling |
+| M4 substitute | does the program now do the work? | with the cut on, the answer follows the program, and the controls below hold | |
+| M5 improve | is it better? | above the original on unseen problems, 95% interval above zero, longer numbers reported apart | |
+| M6 remove | what is really gone? | products and operands freed, derived by admission | replaced in function only: say so |
+
+Thresholds are proposals, to be fixed before each stage runs. A passing M1 is not enough by itself: late layers will pass because they already hold the output
+digit. The place must be one where a push on the logits does **not** give the same distribution. The June record compared only the top choice, so this is open.
 
 ## The weak point: reading in and writing back
 
@@ -64,17 +100,19 @@ Blocks are shared. The same weights that help with a sum also serve other words,
 operand**. Full removal needs components used only for arithmetic, which a general model may not have. A likely honest end for a first experiment: M4 reached, M5
 partly, with the remaining neural dependencies listed.
 
-## Choosing the first target
+## First target and first step
 
-| candidate | for | against |
-|---|---|---|
-| a small general model already here (SmolLM2-135M, Qwen3-0.6B) | the real question | arithmetic may be weak, or spread out |
-| an arithmetic-trained model already here (`v11-tinystories-115m-mathonly-ckpts`, by its name) | the mechanism may be strong and local | a constructed setting. I have not opened it |
-| a tiny transformer trained for the purpose | easiest to understand | proves least, and is model training, which this workstream does not do |
+**Gemma 3 4B, addition**, because it is the only model with this evidence. It is larger than I would like. The smaller models on this machine (Gemma 3 270M and 1B,
+Qwen3-0.6B) have no recorded arithmetic baseline, and the located layers would not carry over: the 12B run already showed the band moves with the model (A14).
 
-**Smallest credible first step: M0 and M1 only, on one existing model, with two-operand problems whose answer is one token.** It needs no new format, no capability
-object and no program. LARQL's existing interventions may be enough. It decides whether the rest is possible.
+**Smallest credible step: M0 and M1 only.** Two-operand sums, one model, forward passes, no training, no new format and no program. It decides whether the rest is
+possible. It is a LARQL mechanistic experiment, so it belongs there and needs your agreement to run.
 
-**Open, with owners:** what LARQL has already located (asked); domains of the acquired programs (mid-training, Rust session).
+| open | owner |
+|---|---|
+| does a boundary exist (M1) | LARQL |
+| recorded domains for the acquired programs | mid-training, Rust session |
+| an addition that is acquired and not supplied | mid-training |
+| the capability object and `invoke` (`unified.md` section 2) | this workstream, after 002 |
 
-Published work on arithmetic inside language models exists and should be read before M1 is frozen. I have not checked it, and nothing above relies on it.
+The June plans cite published work on this question. I have not read it, and nothing above relies on it.
