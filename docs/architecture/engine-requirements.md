@@ -3,6 +3,45 @@
 The single list of engine changes the research tracks need. The convergence owner implements them in the engine
 (`chrishayuk/qlm`); the research tracks add requirements here instead of building competing mechanisms.
 
+## State of every requirement, 12 December 2026
+Engine `main` is e955b97. One state each, in the order work passes through them:
+- **merged**: on `main`. All of these were in the tree of PR #93, which passed every qualification check that day (38 of 38, one timing waived).
+- **implemented**: built and tested in an open pull request; not on `main`. Qualification is recorded per commit in `qlm-archive/experiments/engine-readiness-2026-12-12/`.
+- **outstanding**: agreed or asked for, not built. **Parked**: deliberately not being built.
+- **transitional** is marked beside a state when the mechanism works but must move to a common contract.
+
+| # | requirement | state | where | still missing |
+|---|---|---|---|---|
+| 1 | line-level prompt encoding (END inside dialogue) | parked | – | delivery measured DEL1 0.024 bits a word worse without the marks; no one needs it today |
+| 2 | engine and numpy story read differ | merged | `with_story_params(opening=)` | – |
+| 3 | acquisition and library merge in-process | merged | #71 | – |
+| 4 | execution-mode accounting in Python | merged | #72 | – |
+| 5 | row t predicts token t | not a build item | – | a rule for any later port |
+| 6 | dense node features | merged | #73 | learning the maps was never in scope |
+| 7 | `Graph.add` returns the node | merged | #76 | – |
+| 8 | research loads the engine from `main` | done (research side) | `v6/qexp.py` | – |
+| 9 | per-step execution records | merged | #79 | the inner steps of nested calls |
+| 10 | tracing programs that read memory | merged | #85 | – |
+| 11a, 11b | operand reuse; constant operands | merged | #86 | – |
+| 11c | bounded cycle driver | merged; **transitional** around it | #88 | the composed session's stages do not run on it |
+| 12 | promote a cycle template to a capability | merged | #89 | formal verification (functional test only) |
+| 13 | readout input per position | merged | #91 | it also computes the logits, which a caller may not need |
+| 14 | admission of sentences by origin | implemented | #98 (on #97) | a policy, not the weight first asked for; composed stages take no policy; the policy is not recorded with a run |
+| 15 | acquisition over exact rationals | outstanding | – | acquisition evaluates integers without exact division; mid-training backlog |
+| 16 | per-read introspection, streamed features | implemented, in research use | #97 | – |
+| 17 | numeric read scoring in Rust, from checkpoint data | outstanding | policy is Python, registered by name (**transitional**) | a checkpoint cannot load and answer without research files; delivery gate |
+| 18 | a run names its admission policy | outstanding | after #98 | delivery gate |
+| 19 | collection state on the working graph | outstanding, design awaiting the owner | `collection-state-design.md` in the folder above | four decisions |
+| 20 | cancel or time-limit a long session | outstanding | search and the cycle have it | sessions, scoring, extraction |
+| 21 | a derived model has its own identity | outstanding | – | `BlockModel.with_*` reports its parent's id; needs research and delivery to agree |
+| 22 | composed stages on the common cycle and contracts | outstanding | fixed stage order, private stage state (**transitional**) | one stage at a time, with parity |
+
+17 to 22 were added on 12 December by the engine session. 17 and 18 come from delivery's gates, 19 from the counting layer, 20 to 22 from the engine's own review.
+Not a requirement yet: a wider readout or a new output table (MR-007). Nothing is built until that research is qualified and reviewed.
+
+## The requests as filed
+Status cells below are as written at the time; the table above is current.
+
 | # | date | from | requirement | status |
 |---|---|---|---|---|
 | 1 | 2026-12-08 | pre-training (ARCH, qlm-d8) | Prompt encoding inserts END inside a single dialogue line (`" can i play ? " she asked .` gets END after the closing quote); training lines never contain it. Encoding must be line-level: one line is one sequence. Affects generation and benchmark prompts wherever a line is encoded (`v6/engine_candidate.py` words/encode; check the engine `TextLayer` path too). | open |
