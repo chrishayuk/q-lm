@@ -1,0 +1,18 @@
+{"ir": "spike-0", "model": "FR", "numeric": "f64",
+ "source_checkpoint": "5082d7da21961f26a1e4b428e41c25d43b674ed61ccea67f45a0e0076f56f81f",
+ "reset": "sentence",
+ "state": {"occ": {"species": "recurrent", "op": "hmm_filter", "init": "h1_pi", "trans": "h1_a", "emit": "h1_e",
+                   "regions": ["pred[257]", "post[257]"], "post_at_start": "zeros"}},
+ "ops": [
+  {"out": "e_cur", "op": "lookup", "table": "ein", "key": "current"},
+  {"out": "scores", "op": "bilinear_score", "keys": "eq1", "m": "m", "band_bias": "bb", "band_query": "qb",
+   "bands": [1, 3, 7], "candidates": "strictly_before_current"},
+  {"out": "route", "op": "select_weigh", "scores": "scores", "selection": "all", "weighting": "softmax", "temp": 1.0,
+   "order": "score_desc_then_index"},
+  {"out": "r", "op": "weighted_read", "route": "route", "table": "ein"},
+  {"out": "u1", "op": "state_read", "state": "occ", "region": "post"},
+  {"out": "g1", "op": "project_centre_scale", "in": "u1", "p": "h1_p", "mu": "h1_mu", "scale": "h1_scl"},
+  {"out": "u2", "op": "weighted_read", "route": "route", "table": "k4_table"},
+  {"out": "g2", "op": "project_centre_scale", "in": "u2", "p": "k4_p", "mu": "k4_mu", "scale": "k4_scl"},
+  {"out": "x", "op": "concat", "in": ["e_cur", "r", "g1", "g2"]},
+  {"out": "logits", "op": "affine", "in": "x", "w": "w", "bias": "last_row"}]}

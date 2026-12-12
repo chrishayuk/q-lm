@@ -1,0 +1,61 @@
+larql 0.5.0
+## FR plan: blocking findings
+{'package': 'larql-vindex', 'package_version': '0.5.0', 'semantics_version': 25} {'representable': 8, 'mismatched': 0, 'unrepresented': 37, 'interfaces': 0, 'blocking': 37}
+- architecture_family | `qlm` matches no registered family, so detection resolves to the generic architecture and serves Llama-shaped defaults for norm placement, QK norm, em
+- layer_census | no registered family and no declared per-layer topology: 0 layer(s) would resolve to softmax/full by default, which is a fabrication, not a resolution
+- qlm.arm | declared by the checkpoint, read by nothing in any registered parser
+- qlm.attention.selection | declared by the checkpoint, read by nothing in any registered parser
+- qlm.attention.temp | declared by the checkpoint, read by nothing in any registered parser
+- qlm.attention.weighting | declared by the checkpoint, read by nothing in any registered parser
+- qlm.bands | declared by the checkpoint, read by nothing in any registered parser
+- qlm.d | declared by the checkpoint, read by nothing in any registered parser
+- qlm.dq | declared by the checkpoint, read by nothing in any registered parser
+- qlm.embed.path | declared by the checkpoint, read by nothing in any registered parser
+- qlm.embed.sha256 | declared by the checkpoint, read by nothing in any registered parser
+- qlm.fit_att | declared by the checkpoint, read by nothing in any registered parser
+- qlm.kmem | declared by the checkpoint, read by nothing in any registered parser
+- qlm.ml_sents | declared by the checkpoint, read by nothing in any registered parser
+- qlm.readout | declared by the checkpoint, read by nothing in any registered parser
+- qlm.roles | declared by the checkpoint, read by nothing in any registered parser
+- qlm.soft | declared by the checkpoint, read by nothing in any registered parser
+- qlm.top | declared by the checkpoint, read by nothing in any registered parser
+- qlm.use_att | declared by the checkpoint, read by nothing in any registered parser
+- qlm.use_ffn | declared by the checkpoint, read by nothing in any registered parser
+- a_map | no placement rule owns this group — judge it before conversion
+- bb | no placement rule owns this group — judge it before conversion
+- ein | no placement rule owns this group — judge it before conversion
+- eq1 | no placement rule owns this group — judge it before conversion
+- h1_a | no placement rule owns this group — judge it before conversion
+- h1_e | no placement rule owns this group — judge it before conversion
+- h1_mu | no placement rule owns this group — judge it before conversion
+- h1_p | no placement rule owns this group — judge it before conversion
+- h1_pi | no placement rule owns this group — judge it before conversion
+- h1_scl | no placement rule owns this group — judge it before conversion
+- k4_mu | no placement rule owns this group — judge it before conversion
+- k4_p | no placement rule owns this group — judge it before conversion
+- k4_scl | no placement rule owns this group — judge it before conversion
+- k4_table | no placement rule owns this group — judge it before conversion
+- m | no placement rule owns this group — judge it before conversion
+- qb | no placement rule owns this group — judge it before conversion
+- w | no placement rule owns this group — judge it before conversion
+## FR encode
+Error: parse error: refusing to encode an inadmissible plan: 37 blocking finding(s); run `larql vindex3 plan` for the itemised reasons
+## ll32
+encoded 4 representation(s), 0.01 MB payload → ll32.vindex3
+verified: Declared ≡ Resolved ≡ Graph ≡ Encoded; payloads byte-equal
+engine: vindex3-reference-f32
+layers: 1  seq: 3  hidden: 16
+logits: 32, argmax 8 (+0.1257)
+## ll64
+encoded 4 representation(s), 0.03 MB payload → ll64.vindex3
+verified: Declared ≡ Resolved ≡ Graph ≡ Encoded; payloads byte-equal
+Error: parse error: 9 planned operand(s) have no admissible realization
+  operand `weight` (embed, requires row-random access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.self_attn.q_proj.weight` (project/attention, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.self_attn.k_proj.weight` (project/attention, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.self_attn.v_proj.weight` (project/attention, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.self_attn.o_proj.weight` (project/attention, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.mlp.gate_proj.weight` (project/ffn, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.mlp.up_proj.weight` (project/ffn, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `0.mlp.down_proj.weight` (project/ffn, requires sequential access) stored as `F64`: unregistered representation; no realization to consider
+  operand `weight` (output-head, requires sequential access) stored as `F64`: unregistered representation; no realization to consider

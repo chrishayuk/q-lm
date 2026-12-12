@@ -1,0 +1,5 @@
+engine e955b97ae98ab450fd3820645c606a5982d64974 sentences 12 oov-dropped []
+f64 | positions 261, route-order mismatches 0, top1 mismatches 0 | {'score': '3.55e-15', 'weight': '6.11e-16', 'u_occ': '1.55e-15', 'u_att': '5.00e-16', 'state': '1.78e-15', 'logit': '1.24e-14', 'logp': '1.60e-14', 'prob': '1.89e-15'}
+f32 | positions 261, route-order mismatches 0, top1 mismatches 0 | {'score': '1.12e-06', 'weight': '2.23e-07', 'u_occ': '2.61e-07', 'u_att': '1.42e-07', 'state': '3.17e-07', 'logit': '8.19e-06', 'logp': '1.18e-05', 'prob': '1.39e-06'}
+CONTROL f64, current word also a candidate | positions 261, route-order mismatches 249, top1 mismatches 36 | {'score': '0.00e+00', 'weight': '0.00e+00', 'u_occ': '1.55e-15', 'u_att': '9.87e-01', 'state': '1.82e+00', 'logit': '7.32e+00', 'logp': '9.57e+00', 'prob': '8.52e-01'}
+interventions 147 max |program - native replay| 2.66e-13 median/max effect 0.396/5.753
