@@ -232,6 +232,7 @@ name = "qlm-native-lowering-experiment"
 version = "0.0.0"
 dependencies = [
  "qlm-block",
+ "qlm-format",
  "qlm-portable-experiment",
  "serde_json",
 ]

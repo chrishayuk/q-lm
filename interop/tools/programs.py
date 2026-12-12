@@ -114,3 +114,33 @@ def story(V, K, p, opening):
                 const("current", V + 1, "i64"), s("history", "read", region="history"), s("post", "read", region="occ_post"), s("earlier", "read", region="earlier"), s("within", "read", region="within"),
                 call("logits first", "block", "current", "history", "post", "earlier", *arg), cor("within", "l"), call("logp", "opening", "l", "@story_opening")]}},
         "observe": {"logp": "logp", "trigger": "trigger", "cache": "cache", "signed": "signed", **{k: f"block/{k}" for k in "scores route_idx route_w r x logits".split()}}}
+
+def candidate(V, K, p, opening, window):
+    """`story` with a read over recent sentences, an interaction block and a refitted readout. Built from it, so what is new is only what is below."""
+    P = story(V, K, p, opening); D = P["definitions"]; E = P["entries"]; A = 128
+    extra = "story_words story_sentences sentence story_read_q story_read_k story_read_query_bias story_read_bias story_read_value_maps story_read_values interaction_mu interaction_sd interaction_p interaction_r interaction_o"
+    D["recent_read"] = define("query words sentences now ein q k query_bias bias maps values", [
+        s("distance", "sub", "now", "sentences"), s("zone", "bucket", "distance", edges=[0, window]),  # 0: this sentence, 1: in the window, 2: older
+        const("no", "0.0"), const("yes", "1.0"), s("no1", "reshape", "no", shape=[1]), s("yes1", "reshape", "yes", shape=[1]), s("table", "concat", "no1", "yes1", "no1"),
+        s("inside", "take", "table", "zone", axis=0), s("idx", "select", "inside", keep="positive", ties="lowest_index"),  # equal scores: oldest first
+        s("w_", "take", "words", "idx", axis=0), s("d", "take", "distance", "idx", axis=0), const("first", "1", "i64"), s("di", "sub", "d", "first"),
+        s("e", "take", "ein", "w_", axis=0), s("key", "contract", "e", "k", spec="nd,dr->nr"), s("qr", "contract", "query", "q", spec="i,ir->r"), s("lexical", "contract", "key", "qr", spec="nr,r->n"),
+        s("by_query", "contract", "query", "query_bias", spec="i,iw->w"), s("preference", "add", "bias", "by_query"), s("near", "take", "preference", "di", axis=0), s("scores", "add", "lexical", "near"),
+        s("top", "reduce", "scores", func="max", keep=True), s("c", "sub", "scores", "top"), s("x", "map", "c", func="exp"), s("z", "reduce", "x", func="sum", keep=True), s("w", "div", "x", "z"),
+        s("rows", "take", "values", "w_", axis=0), s("v", "contract", "w", "rows", spec="n,nd->nd"), s("plain", "contract", "w", "rows", spec="n,nd->d"),
+        s("map", "take", "maps", "di", axis=0), s("mapped", "contract", "v", "map", spec="nd,nde->e"), s("out", "add", "plain", "mapped")], "out")
+    D["interact"] = define("x mu sd p r o", [s("c", "sub", "x", "mu"), s("z", "div", "c", "sd"), s("a", "contract", "z", "p", spec="i,ij->j"), s("b", "contract", "z", "r", spec="i,ij->j"), s("ab", "mul", "a", "b"), s("add", "contract", "ab", "o", spec="i,ij->j"),
+        s("head", "slice", "x", axis=0, **{"from": 0, "to": A}), s("tail", "slice", "x", axis=0, **{"from": A, "to": 192}), s("changed", "add", "head", "add"), s("out", "concat", "changed", "tail")], "out")
+    b = D["block"]; b["params"] += extra.split(); body = b["body"]; i = next(i for i, x in enumerate(body) if x["let"] == ["r"])
+    body[i]["let"] = ["own"]; body[i + 1:i + 2] = [call("recent", "recent_read", "first", "story_words", "story_sentences", "sentence", "ein", "story_read_q", "story_read_k", "story_read_query_bias", "story_read_bias", "story_read_value_maps", "story_read_values"),
+        s("read", "add", "own", "recent"), s("x0", "concat", "e", "read", "g1", "g2"), call("x", "interact", "x0", "interaction_mu", "interaction_sd", "interaction_p", "interaction_r", "interaction_o"), s("r", "slice", "x", axis=0, **{"from": 64, "to": 128})]
+    grow = lambda: {"dtype": "i64", "shape": [], "growth": "append", "init": "empty", "reset": "sequence"}
+    P["regions"] |= {"story_words": grow(), "story_sentences": grow(), "ends": grow()}
+    more = ["story_words", "story_sentences", "sentence"] + ["@" + o for o in extra.split()[3:]]
+    for n, e in E.items():
+        bd = e["body"]
+        if n == "sentence_end": bd.insert(0, s("", "append", "token", region="ends"))
+        j = next(i for i, x in enumerate(bd) if x.get("def") == "block"); bd[j]["in"] = ["@readout_refit_w" if a == "@w" else a for a in bd[j]["in"]] + more
+        bd[j:j] = [s("story_words", "read", region="story_words"), s("story_sentences", "read", region="story_sentences"), s("ends", "read", region="ends"), s("sentence", "length", "ends")]
+        if n == "step": bd += [s("", "append", "token", region="story_words"), s("", "append", "sentence", region="story_sentences")]
+    return P
