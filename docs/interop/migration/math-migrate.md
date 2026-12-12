@@ -58,8 +58,12 @@ From qlm's library of 42. This limits the claim, so it comes first.
 | `arithmetic.quotient`, `remainder` | yes, with loops, by their form | domains not recorded |
 
 So addition is the easiest to find in a neural model, and the weakest evidence for "independently *acquired*". The claim should rest on **multiplication** on
-non-negative inputs, with addition as the rehearsal. **But the causal evidence above is for addition only.** I found none for multiplication. So either multiplication
-is located first, or QLM acquires an addition built from smaller steps. The second is mid-training's to judge, on its own grounds and not for this experiment's sake. No program is used outside a recorded, tested domain; those records do not exist yet (mid-training, Rust session).
+non-negative inputs, with addition as the rehearsal. **But the causal evidence above is for addition only.** I found none for multiplication. Mid-training has
+answered: addition is a supplied primitive of the engine by the owner's decision, so QLM learns to *call* it and will not acquire it from smaller steps. Therefore:
+
+- An addition experiment is a **rehearsal with a supplied operation**. It can show that substitution works. It cannot show an *acquired* capability replacing a neural one.
+- The full claim needs **multiplication located in the neural model first**, starting again from M0.
+- No program has a recorded domain today. Multiplication is first in mid-training's order. No program is used outside a recorded, tested domain; those records do not exist yet (mid-training, Rust session).
 
 ## Stages and gates
 
@@ -105,14 +109,14 @@ partly, with the remaining neural dependencies listed.
 **Gemma 3 4B, addition**, because it is the only model with this evidence. It is larger than I would like. The smaller models on this machine (Gemma 3 270M and 1B,
 Qwen3-0.6B) have no recorded arithmetic baseline, and the located layers would not carry over: the 12B run already showed the band moves with the model (A14).
 
-**Smallest credible step: M0 and M1 only.** Two-operand sums, one model, forward passes, no training, no new format and no program. It decides whether the rest is
+**Smallest credible step: M0 and M1 only, for addition and multiplication side by side.** Two operands, one model, forward passes, no training, no new format and no program. It decides whether the rest is
 possible. It is a LARQL mechanistic experiment, so it belongs there and needs your agreement to run.
 
 | open | owner |
 |---|---|
 | does a boundary exist (M1) | LARQL |
 | recorded domains for the acquired programs | mid-training, Rust session |
-| an addition that is acquired and not supplied | mid-training |
+| where a neural model multiplies | LARQL |
 | the capability object and `invoke` (`unified.md` section 2) | this workstream, after 002 |
 
 The June plans cite published work on this question. I have not read it, and nothing above relies on it.
