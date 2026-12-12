@@ -40,6 +40,12 @@ What every form must state, so that one can call another:
 - **Invoked** from a dataflow program by one new operation, `invoke`: the capability's id, integer inputs, declared output types, declared bounds.
   It is architecture-neutral: anything callable behind that contract fits.
 
+**The shared domain form is proposed, not approved** (the Rust session's, for the owner to review). One canonical JSON form, owned by `qlm-program`: inclusive
+bounds for each input, negatives included, and relations between two inputs, or an input and a constant. It is checked at execution, nested programs included, and a
+refusal names the program and the failed condition. It fits this design without change: the container carries that JSON as it is, the adapter enforces
+it, and LARQL does not write its own version. `invoke` would always require a domain, so a program with no record is refused. Draft records exist
+(`qlm-archive/experiments/mid-math/domains/records-draft.json`, `abs_diff` on all pairs in 0..200 and in -40..40). They are not used until the form is approved.
+
 **Refusal must be declared, not improvised.** A capability may refuse at run time, and a language model must still produce a distribution. Two choices: the whole
 step is refused, or the program names a fallback value and the receipt counts each use. No silent default. An integer too large for i64 is a refusal.
 
