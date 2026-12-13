@@ -2,10 +2,10 @@
 
 **Question.** Can one additive VINDEX3 form execute both a transformer and QLM through LARQL, without changing anything that exists?
 
-**Answer.** Yes, for what was tested. A GPT-2 miniature and two QLM models (FR, F3) run from the same kind of container, through the same
+**Answer.** Yes, for what was tested. A GPT-2 miniature, two QLM models (FR, F3) and the delivery model's exact memory run from the same kind of container, through the same
 small runtime, with the same vocabulary of operations. GPT-2 is bit-identical to LARQL's own reference. FR and F3 are within 3e-14 of native
 QLM at every observed stage and byte-identical to 001's interpreter. Ordinary containers and their execution did not change.
-@@EXACT_LINE@@
+QLM's exact memory, 5.6 million rows, is bit-identical to native.
 
 **Recommendation.** Do not widen the production specification yet. Keep version 5 reserved and experimental. Section 9 gives the conditions.
 
@@ -27,14 +27,14 @@ written before the gates it affects.
 | N3 N4 | pass | 17th position refused by both; all 6 defects fail, including one sum taken in descending order (141 of 768 values, at most 3e-8) |
 | N5 N6 | report | production differs from the reference in 6,807 values, at most 6e-8. Reference batch and stepped: same bits |
 | A1 | pass | FR opened, described and verified by LARQL with the checkpoint and 001's artifact made unreadable |
-| A2 | pass | 39 corruptions of FR and 32 of F3 refused, each for its own reason |
+| A2 | pass | 39 corruptions of FR, 32 of F3 and 39 of the exact memory refused, each for its own reason |
 | A3 | pass | enormous shapes, nesting, exponential definitions, long programs: refused, no panic, nothing declared is allocated |
 | X1 | pass | FR, F3: 968 positions each, every choice identical; largest difference 1.8e-14 and 2.8e-14; 420 and 390 counterfactuals within 2.8e-13 (bound 1e-11) |
 | X2 | pass | the same bytes as 001's interpreter, and the same counterfactual answers |
-| X3 exact memory | @@X3@@ | |
-| X4 | pass | 4 controls each for FR and F3, all fail as they must |
+| X3 exact memory | pass | 401 positions, 3,418,926 probabilities and every row found: **bit-identical to native**. Imported twice: same container, same bytes |
+| X4 | pass | 4 controls each for FR and F3, 3 for the exact memory, all fail as they must |
 | X5 | pass | a failure at the last statement, at a region's limit, or part way through a prompt leaves the state as it was; the retry has the same bits |
-| I1 I2 I3 | pass on miniatures; @@I2@@ | ids are transitive; each of the conditions stops a kernel; the receipt says what ran |
+| I1 I2 I3 | pass | ids are transitive; each of the conditions stops a kernel; the receipt says what ran |
 | S1 S2 S3 | pass | section 5 |
 
 **The order was kept.** N passed (19:58) before any container code existed.
@@ -104,7 +104,11 @@ definition forces interpretation.
 **A gap found in 001's kernel.** Its sorted lookup checked that keys are sorted. The definition also subtracts keys, and refuses an overflow, which the
 kernel would have answered. The conditions were "sorted", and needed to be "sorted, and not negative". No result of 001 is affected: its keys are
 packed token ids. The lesson is that conditions must cover what the definition refuses, not only what it returns.
-@@KERNEL@@
+
+Measured through LARQL: the kernel answered all 1,604 lookups, the output bytes are those of interpreting, and the run took 4.7 s instead of 75 s (single runs on a shared
+machine). With two rows of one table exchanged, it stood aside for that table only (401 lookups) and served the other three (1,203), and every bit was still right. On 12 small
+tables it ran on the 7 where it is valid, and not on the 5 where it is not: unsorted, reversed, negative stored key, negative asked key, overflowing difference. Each time
+the answer, or the refusal, was the definition's.
 
 A different mechanism that does the same job is not a kernel. It is a new definition, so a new model id, with its origin recorded.
 

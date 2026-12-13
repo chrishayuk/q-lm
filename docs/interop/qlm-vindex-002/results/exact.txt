@@ -1,0 +1,132 @@
+130592 KiB container
+checkpoint and 001's artifact unreadable to LARQL from here: confirmed
+== A1
+verified a4ce91a5d15ba4408dca7fc264acf37c4ea663c3aab46c8ae70d2f2ed9ff9cfa
+  program 55b1d52167ac2959 numerics {'order': 'ascending', 'authority': 'native qlm e955b97, ExactMemory::dist', 'tolerance': '1e-12', 'class': 'empirical'}
+  operands 16 carried ['ctx_1'] regions ['last1', 'last2', 'last3', 'last4'] entries {'begin': None, 'step': 'token below 8526'}
+  definition find 974eadcef3d90ff9 calls 8
+  definition interpolate 8ce7f70d1bfd9844 calls 8
+  definition predict 37fd7473bbdbd037 calls 2
+  definition unigram 36e1dd616988a467 calls 2
+== X1, against native qlm
+401 positions; every distribution left the session with its own bits
+     1604 find: Interpreted("no kernel")
+     1604 interpolate: Interpreted("no kernel")
+      401 predict: Interpreted("a value inside it is named")
+      401 unigram: Interpreted("no kernel")
+
+real	1m15.386s
+user	1m8.200s
+sys	0m0.473s
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows1      positions   401 values    396417 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows2      positions   401 values    128914 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows3      positions   401 values     34452 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  rows4      positions   401 values      9570 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+== X2, against 001's interpreter
+  X2 PASS: identical bytes
+== again, from a fresh import
+  identical container
+  identical bytes
+== I2 I3, the sorted lookup, chosen by definition id
+401 positions; every distribution left the session with its own bits
+     1604 find: Kernel("sorted-lookup/1")
+     1604 interpolate: Interpreted("no kernel")
+      401 predict: Interpreted("a value inside it is named")
+      401 unigram: Interpreted("no kernel")
+
+real	0m4.689s
+user	0m3.940s
+sys	0m0.164s
+  identical bytes to interpreting
+  several rows: [1, 2, 3] {Kernel("sorted-lookup/1"): 1}
+  first and last: [2] {Kernel("sorted-lookup/1"): 1}
+  absent, inside: [] {Kernel("sorted-lookup/1"): 1}
+  absent, above: [] {Kernel("sorted-lookup/1"): 1}
+  an empty table: [] {Kernel("sorted-lookup/1"): 1}
+  next to 2^53: [1] {Kernel("sorted-lookup/1"): 1}
+  the largest key: [1] {Kernel("sorted-lookup/1"): 1}
+  keys out of order: [0, 2] {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+  keys in reverse: [0] {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+  a negative stored key: [1] {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+  a negative key asked for: [] {Interpreted("sorted-lookup/1: a negative key"): 1}
+  a difference that overflows: refused: program step failed: step, step 0: another name/d: integer overflow {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+lookup controls PASS: 12 tables, always the definition's own answer
+exchanged rows 126265 126266 keys 4165 4166
+401 positions; every distribution left the session with its own bits
+      401 find: Interpreted("sorted-lookup/1: its keys are not sorted from 0 up")
+     1203 find: Kernel("sorted-lookup/1")
+     1604 interpolate: Interpreted("no kernel")
+      401 predict: Interpreted("a value inside it is named")
+      401 unigram: Interpreted("no kernel")
+  p          positions   401 values   3418926 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
+== A2, bytes of every file
+Traceback (most recent call last):
+  File "/Users/christopherhay/chris-source/esoteric/q-lm-vindex/interop/tools/corrupt_container.py", line 30, in <module>
+    case("operand nobody reads", "neither read", lambda d: d["operands"].update(ghost={"dtype": "f64", "shape": [1]})); case("f32 operand under an f64 computation", "cast", lambda d: next(o for k, o in sorted(d["operands"].items()) if o["dtype"] == "f64" and k not in d["carried"]).update(dtype="f32"))
+                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopherhay/chris-source/esoteric/q-lm-vindex/interop/tools/corrupt_container.py", line 10, in case
+    if graph: G = copy.deepcopy(G0); graph(G["components"][0]["declaration"]); g = json.dumps(G).encode()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopherhay/chris-source/esoteric/q-lm-vindex/interop/tools/corrupt_container.py", line 30, in <lambda>
+    case("operand nobody reads", "neither read", lambda d: d["operands"].update(ghost={"dtype": "f64", "shape": [1]})); case("f32 operand under an f64 computation", "cast", lambda d: next(o for k, o in sorted(d["operands"].items()) if o["dtype"] == "f64" and k not in d["carried"]).update(dtype="f32"))
+                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+ok   operand nobody reads -> Error: Parse("program container: program refused: operand ghost is neither read nor listed as carried")
+== X4, controls: each must FAIL G2 or G3
+-- discount-0.7
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+-- packed-backwards
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 FAIL  G3 FAIL
+-- unknown-is-zero
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+memrun: vindex-run-exact peak 0.50 GB of 3, 649 s, exit 0
+
+######## the A2 section above stopped on a harness defect. Run again alone, 00:49, corrected script:
+ok   unchanged -> admitted
+ok   flipped bit in count_1 -> Error: Parse("program container: segments/operands.bin hashes 7a54da3f8a5827a948ff86c271d1e5b1aab8c45b5ffbbc9e5b8bfb0483efd687, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in count_2 -> Error: Parse("program container: segments/operands.bin hashes a3ed83a2a2f077483ffbe0740c2d3eb36f30319e156a2b7a36bce2e7a13dccb3, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in count_3 -> Error: Parse("program container: segments/operands.bin hashes 51f36efb124a691c69c0e502d3b971d54543b80c7eccde1a78caa2ebc1b80b41, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in count_4 -> Error: Parse("program container: segments/operands.bin hashes b14030a9ca291c2704d53f45df8bbdcf6da284a167557a68a972cdac8c5f278c, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in count_5 -> Error: Parse("program container: segments/operands.bin hashes 183ab883fc4577c68a7f61c20792c91acac4f7a23281bfa818ebadfc5810503d, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in ctx_1 -> Error: Parse("program container: segments/operands.bin hashes 7c619ead75a128b0cc564cbfa48a779fd6a964ba7c80420592f4882fe5534887, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in ctx_2 -> Error: Parse("program container: segments/operands.bin hashes a8166c26578eb0a852152b55cb063993e3016d8250172b633b280268c16cf973, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in ctx_3 -> Error: Parse("program container: segments/operands.bin hashes af8c0d49080102c7ca5880276c0ef7a2f4c9310ba957bda97d7d19fba8b2336e, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in ctx_4 -> Error: Parse("program container: segments/operands.bin hashes a4447dae6f892791732ed496ff91f2163c4badc55c54b4d2ead6bae08b6ba008, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in ctx_5 -> Error: Parse("program container: segments/operands.bin hashes 72df1e32487cea305ddda0230fe83e891b295af021bd1a80ba3182b10088a440, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in next_1 -> Error: Parse("program container: segments/operands.bin hashes 1e9e87225e4481f5af2ad55398402e5fce5d831f174bdc8ffb60f94fcaab1b34, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in next_2 -> Error: Parse("program container: segments/operands.bin hashes 7807efbefab4bc0275c846c8077ba25125c665a98bef271266d0117a838808f8, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in next_3 -> Error: Parse("program container: segments/operands.bin hashes 4ab838291bfd7dc192e3055095ccdf25fafe401ef4d0629a5f94ec702affaf77, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in next_4 -> Error: Parse("program container: segments/operands.bin hashes cef6edb25ec310f6dc491aedea1efc990b26f64a1a539bc80358954ae8e8d526, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in next_5 -> Error: Parse("program container: segments/operands.bin hashes 624ad459e2e55357b6d12aafee7e4e909f5e178c2f99377a25d76d805825e67c, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in no_token -> Error: Parse("program container: segments/operands.bin hashes 0a14cf44958c42c4bb1f4e58e87e7575e9fb2e9e20c876b5a47e197296e11521, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   flipped bit in the segment header -> Error: Parse("program container: segments/operands.bin hashes 70cce99225741546b3684e13650e90e611db8ab4077c9e742f7e814110e58550, the index says \"ad268034b232e8cd19858976eda7259c41bfad8550b036a8f2bd65d
+ok   edited vocabulary -> Error: Parse("program container: vocabulary.txt hashes c63b73a5788b9194f769f146efe4c4afeb7bb5e2e5d37ffac512ed32e0447d75, the index says \"04c64ac6abfa9e3e8cf3f7dfeddc2e9d31c13451d990cf6ea16a363ed9cafb
+ok   edited graph -> Error: Parse("program container: system_graph.json hashes c859e07eb921356bd848ee3cb179735ace9c1909950cb8cdf4b96de555d20538, the index says \"44fa18f636d252eb2b422b1486f5bc804bc1c143a756be74fd5766200f1
+ok   missing segment -> Error: Io(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+ok   no graph digest -> Error: Parse("program container: index.json: missing field `system_graph_sha256` at line 1 column 551")
+ok   index version 4 -> Error: Parse("program container: index.json declares version Some(4); a declared program has version 5")
+ok   unknown index field -> Error: Parse("program container: index.json: unknown field `hint`, expected one of `version`, `form`, `model`, `system_graph`, `system_graph_sha256`, `segments`, `vocabulary` at line 1 column 649")
+ok   end id removed -> Error: Parse("program container: 8525 tokens and special ids {} are not the ids below 8526, once each")
+ok   unknown field: program -> Error: Parse("program container: system graph: unknown field `hint`, expected one of `regions`, `definitions`, `entries`, `observe` at line 1 column 10162")
+ok   unknown field: region -> Error: Parse("program container: system graph: unknown field `hint`, expected one of `dtype`, `shape`, `growth`, `init`, `reset`, `limit` at line 1 column 4453")
+ok   unknown field: operation -> Error: Parse("program container: system graph: unknown field `hint`, there are no fields at line 1 column 4908")
+ok   unknown operation -> Error: Parse("program container: system graph: unknown variant `fblock`, expected one of `const`, `take`, `slice`, `reshape`, `contract`, `add`, `sub`, `mul`, `div`, `max`, `min`, `map`, `reduce`, `bu
+ok   unknown entry -> Error: Parse("program container: program refused: entry \"extra\" is not defined: an entry other than begin and step names the one input it accepts")
+ok   unknown reset rule -> Error: Parse("program container: program refused: region last1: reset \"story\" is not defined")
+ok   undeclared operand used -> Error: Parse("program container: program refused: begin: statement 4 (call): operand count_1 is not declared")
+ok   unused definition -> Error: Parse("program container: program refused: definition ghost is never called")
+ok   observed stage that does not exist -> Error: Parse("program container: program refused: observe ghost: no value at nowhere/ghost")
+ok   operand nobody reads -> Error: Parse("program container: program refused: operand ghost is neither read nor listed as carried")
+ok   integer counts declared f64 -> Error: Parse("program container: operand count_1 is stored as I64 [8526], declared as F64 [8526]")
+ok   integer keys declared f64 -> Error: Parse("program container: program refused: begin: statement 4 (call): begin:predict/ statement 1 (call): begin:predict/find1/ statement 0 (sub): F64 and I64 mixed: a conversion must be written 
+ok   definition that calls itself -> Error: Parse("program container: program refused: definitions call each other in a cycle: [\"find\"] -> find")
+ok   enormous operand -> Error: Parse("program container: program limit: operand count_1 declares shape [1099511627776, 1099511627776], more than 67108864 elements")
+ok   exact, with a tolerance -> Error: Parse("program container: program refused: numerics.class is exact, but a tolerance is declared")
+A2 PASS: 39 corruptions, 0 wrong outcomes
+memrun: vindex-corrupt-exact peak 0.39 GB of 2, 56 s, exit 0

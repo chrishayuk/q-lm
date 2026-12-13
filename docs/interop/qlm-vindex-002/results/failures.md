@@ -12,3 +12,5 @@
 | by reading | 001's sorted lookup did not check for negative keys | **condition defect** in 001 | both checked; no result of 001 is affected |
 | 23:03 to 23:29 | my tests were reported as running, and were only queued: they asked for 6 threads and never got them | **reporting defect**, mine | asked for 2 threads; the status of a job is now read, not assumed |
 | 23:29 | two launches failed before anything started: the shell took a command and its path as one name | launcher defect | a wrapper script, proved on a small job first. **Nothing had been compiled or tested** |
+| 00:40 | the corruption check stopped part way on the exact memory: it looked for an f64 table and that model has only integers. **The script ignored it and ended in success** | harness defect, twice | the script now fails if the check does not pass; FR's and F3's had run to the end |
+| 00:46 | my replacement case was refused for another reason than the one intended: counts are converted to f64 anyway, so calling them f64 breaks nothing | test defect | two cases: counts (refused by the stored type) and keys (refused by the program) |
