@@ -238,3 +238,9 @@ Decodability alone justifies nothing (the owner's rule). MIX-0 uses a table, not
 4. **The scope of `total_steps`:** one budget per machine step, the token (recommended), or per session.
 5. **MIX-0's neural part:** synthetic weights first (recommended, cheapest, no claims), then GPT-2's miniature. Or GPT-2's miniature directly.
 6. **The receipt fields in 2.7:** whether to ask the engine to include items 1 to 4 in PR 2's receipt, or to have the adapter add them.
+
+## 7. Owner rulings after the window (relayed by Delivery, about 11:20, 13 Dec)
+
+- **Mixture weights become explicit operands,** not constants inside a definition. Independently acquired components are then composed and inspected without parameters hard-coded into execution. This also settles the A4-id finding from 003: a weight refit will change data, not a definition's id. Not yet implemented: `compose_exact.py`'s MIX definition still holds k, w and floor as constants.
+- **`write_at` is approved in principle** as a generic indexed write with exact validation, refusal and atomicity. Its contract is to be agreed with the engine agent.
+- Decisions 1 to 6 above are still open.

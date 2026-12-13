@@ -4,6 +4,7 @@
 - Implemented on the experimental branch `research/vindex-003` (larql-program). Not merged, not in any specification.
 - Version 5 stays experimental.
 - The owner allowed a generic primitive at about 07:47 on 13 Dec ("Do not introduce a QLM-specific slots operator").
+- **Owner ruling, relayed by Delivery at about 11:20 on 13 Dec:** approved in principle as a generic indexed write, with exact validation, refusal and atomicity semantics. The contract is to be agreed with the engine agent before anything goes further. Still experimental; no specification change.
 
 ## Why
 
