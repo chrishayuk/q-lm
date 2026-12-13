@@ -73,3 +73,24 @@ Method: source reading of the diff from 3f8d0ac, the amendment and the tests. No
 - **V5, VINDEX3 unaffected: PASS.** The diff touches only crates/qlm-block; nothing in larql, the VINDEX3 format or codec, or VINDEX's qualified ports.
 
 **Result: FAIL on V4 alone.** It turns to PASS once the settlement's pre-check covers dense values and nodes and a mid-settlement refusal test shows no state change. The other debts the amendment lists (trace records without raw policy scores, the graph-write list kinds) are outside V1–V5.
+
+## Re-review: 0bc9342 (amendment 2), 13 Dec ~21:25, against frozen V1–V5
+
+The diff from ca5c4e7 touches only crates/qlm-block (numeric_step.rs, session.rs, tests). This is a source reading; the engine's full gate is still running, and this result assumes it passes.
+
+- **V4: PASS, with a named limit.**
+  - `settle` now writes only:
+    - attributes: `numeric.answered` and `numeric.continues` are Boolean attributes, and attributes carry no budget;
+    - edge removals;
+    - edges whose room `room_for` has already checked. The continuation weight is the weight of the `numeric.offer` edge.
+  - No dense value is written outside a region. The read checks room for its one dense mark and its offer edge before it derives. The edges of a saying on an earlier Token are checked before the push changes anything (`NumericStep::room`). The id is checked again after a read made by a push; this is the part-way case the new test found and fixed.
+  - `a_push_is_refused_whole_or_accepted_whole` walks every level of dense room for three paths: answer word, sign word plus magnitude, and the word after a spelled value. It runs in both read-first and push-only modes and asserts each id is either refused with the dump unchanged, or accepted whole, with the session never broken. Expiry, at the answer word and the sign-word paths, is inside that loop.
+  - **Named limit, accepted for V4:** the pushes inside a spelled word (SPELL, its characters and EOW) are outside the forced loop, because #124's open-vocabulary contract asks for the spelled word's room once, at SPELL.
+    - The numeric settlement at EOW is the same `settle` function, and the same structural argument holds there: every budgeted write is checked first, and the only dense write (the posterior row) is inside the spelling region.
+    - What is untested is the spelling step's own room, which is #124's contract, not this step's settlement.
+    - **Follow-up, not a merge condition:** a forced-refusal case at EOW once spelling's room contract is revisited.
+- **V2: PASS, hardened.** The dump now covers every attribute and every dense row of every declared type (multi-value rows by bits) and every edge with its weight bits. `lazy_and_eager_reads_leave_the_same_graph` is kept.
+- **V1, V3: PASS**, unchanged: expiry still cuts candidate edges to the asked Result, removes the offer edge, and marks `status/expired`, never `rejected`.
+- **V5: PASS.** Nothing outside qlm-block.
+
+**Result: PASS on V1–V5** for 0bc9342 (tree 63728b38), assuming the engine's full gate passes.
