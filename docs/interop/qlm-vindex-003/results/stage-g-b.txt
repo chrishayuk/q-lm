@@ -1,0 +1,31 @@
+# stage G-b, 2026-12-13. same program, harness and native as G; inputs interop/slot_inputs.json
+native composition cut at slots, array path: 8 streams, k_base "0.7" w "0.3" floor "1e-30" prefix [8525]
+native composition cut at mask_evidence, array path: 8 streams, k_base "0.7" w "0.3" floor "1e-30" prefix [8525]
+Gb-x (native F against native G on the probes):
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 2.41e+01 values with other bits 571242
+### import: exit 0 at 09:25:19
+== G1
+### run: exit 0 at 09:26:23
+191 positions; every distribution left the session with its own bits
+real 63.94
+user 48.89
+sys 0.98
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 3.55e-14 values with other bits 886597
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+### compare-G1: exit 0 at 09:26:24
+== G3 controls: each must fail G1
+-- refuse (run exit 0)
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 3.55e-14 values with other bits 886597
+  G2 PASS  G3 PASS
+-- no_reverse (run exit 0)
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 9.18e+00 values with other bits 908745
+  G2 PASS  G3 FAIL
+-- no_hop (run exit 0)
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 9.18e+00 values with other bits 886605
+  G2 PASS  G3 FAIL
+-- no_cond (run exit 0)
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 7.21e-01 values with other bits 886599
+  G2 PASS  G3 FAIL
+### end, first failure exit 0
+memrun: vindex-stageGb peak 0.85 GB of 8, 403 s, exit 0

@@ -1,0 +1,32 @@
+# stage G, 2026-12-13. larql 19cd553ed (write_at), harness dp3 built 09:04; q-lm-vindex 95487e6; native composed_reference ... slots (e955b97)
+### import: exit 0 at 09:09:08
+== G1
+### run: exit 0 at 09:11:18
+401 positions; every distribution left the session with its own bits
+real 129.99
+user 99.28
+sys 1.18
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 values with other bits 1763759
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+### compare-G1: exit 0 at 09:11:19
+== G2
+  identical container
+  identical output bytes
+### G2: exit 0 at 09:13:40
+== G3 controls: each must fail G1
+-- refuse (run exit 1)
+Error: Parse("program session: program step failed: sentence_end, step 17: write_at: write_at: row 425148 of region g_val named twice")
+-- no_reverse (run exit 0)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 6.74e+00 values with other bits 1779829
+  G2 PASS  G3 FAIL
+-- no_hop (run exit 0)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 6.76e+00 values with other bits 1763765
+  G2 PASS  G3 FAIL
+-- no_cond (run exit 0)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 values with other bits 1763759
+  G2 PASS  G3 PASS
+### end, first failure exit 0
+memrun: vindex-stageG peak 0.84 GB of 8, 701 s, exit 0
+
+native F vs native G (exact_inputs): 682,080 of 3,418,926 values move, up to 1.40e+01; native array and graph paths: same bits

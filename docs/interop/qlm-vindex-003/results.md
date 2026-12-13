@@ -171,3 +171,45 @@ Checkpoint `f5887d41`. Record: `results/stage-ef-a4.txt`. The artifacts stayed i
 - weights as operands: the same function with other data.
 
 That is a design question for the owner. It is recorded here, not changed after the fact. The mask weights are already constants too.
+
+# Stage G (slots, 3c): result
+
+**G1 and G2 passed. G3 was not met: control (d) did not fail.** 2026-12-13, 09:20. Record: `results/stage-g.txt`.
+DEL1N cut at its slots. Stage F's program plus the slot memory, its rules and its learned read, against native `ComposedSession` with `[exact_log_linear, mask_evidence, slots]` at e955b97.
+
+| gate | result |
+|---|---|
+| G0 | larql-program's tests pass on 19cd553ed, with `write_at`'s 6 among them |
+| G1 | **pass**: 401 positions, 3,418,926 log-probabilities, every choice identical, largest difference 4.3e-14. The slot stage moves 682,080 native values, by up to 14.0 |
+| G2 | **pass**: imported twice, the same container and the same output bytes |
+| G3 | (a) `refuse`: the step is refused ("row 425148 of region g_val named twice") — fails as required. (b) no reverse links: up to 6.74 — fails. (c) no second hop: up to 6.76 — fails. **(d) condition ignored: 4.3e-14, so it does NOT fail.** |
+
+**Why (d) did not fail.** The 401 positions hold no "?" and no ":". The condition path and the label rules never ran, so a program without them cannot be told apart on these inputs. G3 stays not met. Stage G-b was frozen afterwards with probe inputs that run them.
+
+Time: 130 s interpreted on 2 threads; peak 0.84 GB.
+**Qualification covers the final distribution only.** The slot memory's contents are not compared, because native records only the composed scores.
+
+**Admission defects on the way, fixed before any gate ran** (`../qlm-vindex-002/results/failures.md`):
+- `concat` refuses a runtime-length vector, so the sentinel past the span was replaced by a clipped lookahead, and "element or default" by a scratch region written with `write_at`;
+- a definition called twice in one entry needs a label;
+- a definition that is never called is refused, so the no-hop control replaces `g_weights` instead of adding a second one.
+
+# Stage G-b: result
+
+**Gb1 passed. Gb3 was not met: control (a) did not fail.** 09:31. Record: `results/stage-g-b.txt`.
+These are 8 authored probe streams, 191 positions, with 5 ":", 9 "?" and 8 pronouns. The program is unchanged.
+
+| gate | result |
+|---|---|
+| Gb1 | **pass**: 191 positions, 1,628,466 values, every choice identical, largest difference 3.6e-14 |
+| Gb3 | (b) no reverse links: 9.18 — fails as required. (c) no second hop: 9.18 — fails. **(d) condition ignored: 0.72 — fails as required; the condition path now runs and matches native.** **(a) `refuse`: 3.6e-14, so it does NOT fail.** No probe span writes two values of one class, so `last` and `refuse` agree. |
+| Gb-x | native's slot stage moves the probes by up to 24.1 (571,242 values) |
+
+**G and G-b together.** Every mechanism the controls test is shown by a failing control on at least one of the two input sets:
+- same-class overwrite (G (a));
+- reverse links (G (b), G-b (b));
+- second hop (G (c), G-b (c));
+- the condition (G-b (d)).
+
+Neither set does it alone, and neither gate is called passed. **No new operation beyond `write_at`.**
+Not covered: spelling (3d), the numeric read, and slot memory contents.
