@@ -16,3 +16,8 @@ The program is unchanged and only the data differs, so stages E and F's controls
 | A4-id | the A4 programs' structure is the same as DEL1N's, with different operand payloads and therefore different model ids |
 
 Harness: a copy of last night's `dp3` (`dp3-night`, built on 0559fabdf/ec3d3a4f4), so this check does not depend on the rebase.
+
+## Addendum: A4 at 3c (frozen 09:32, before it runs)
+The same method with the slot stage (`compose_exact.py ... slots` at q-lm-vindex 95487e6, harness dp3 at larql 19cd553ed). It runs on both input sets.
+**A4-G1:** every position has the same choice, and every log-probability is within 1e-12 of native (`composed_reference ... array slots` on A4), on `exact_inputs.json` and on `slot_inputs.json`.
+Controls are not rerun, because the program is stage G's. The artifacts stay in the scratchpad and are deleted afterwards.
