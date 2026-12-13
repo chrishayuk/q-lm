@@ -95,3 +95,4 @@ The diff from ca5c4e7 touches only crates/qlm-block (numeric_step.rs, session.rs
 
 **Result: PASS on V1–V5** for 0bc9342 (tree 63728b38), assuming the engine's full gate passes.
 - **Carry-over to 1a0211e (tree 154d6ce6):** one test-only commit on 0bc9342 (+66 lines in tests/cases/numeric_offer.rs), adding `no_reader_of_committed_state_returns_an_offered_or_expired_result`. No source changes, so the PASS on V1–V5 carries over. The new test strengthens V3: no reader conflates expired or offered with committed.
+- **Carry-over to facd2a9 (tree 667ee446):** one commit on 1a0211e that changes qlm-cli/src/run.rs only. `qlm run` now prints only the reads from the answer's first word on. This is a reporting filter: it restores main's printed output after lazy = eager made the prompt's reads appear. The graph, the session's traces and qlm-block are unchanged, so the PASS on V1–V5 carries over.
