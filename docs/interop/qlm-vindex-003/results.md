@@ -155,3 +155,19 @@ Stopped at 04:59 by the timebox: there was not enough time left to do it careful
 - **Learned read.** Count tables give λ(k), P(class | k, c) and the post-read continuation. The mix is linear (floored at 1e-300 in the log domain), not log-linear.
 
 Estimate: the largest stage so far, possibly one new operation; to be frozen in daylight. 3d (spelling) is unread.
+
+# E and F on DEL3-A4: result (2026-12-13 08:00)
+
+Checkpoint `f5887d41`. Record: `results/stage-ef-a4.txt`. The artifacts stayed in the scratchpad and were deleted.
+
+| gate | result |
+|---|---|
+| A4-E1 | **pass**: 401 positions, 3,418,926 values, every choice identical, largest difference 2.1e-14 |
+| A4-F1 | **pass**: the same, 2.1e-14 |
+| A4-id | **not met as worded.** The model ids differ (`a4a903cd…` against stage E's `2aafe8cc…`). The programs are *not* identical in structure: the `mix` definition differs in its two constants (k_base 0.65 / w 0.35 against 0.7 / 0.3). Every other definition is identical. |
+
+**Why A4-id was not met.** The prediction behind it was wrong: `compose_exact.py` writes the mixture weights as constants in a definition, not as operands. A retrained weight therefore changes a definition id, not only a payload. Either reading may be right:
+- weights as constants: the mix with its weights is a different function;
+- weights as operands: the same function with other data.
+
+That is a design question for the owner. It is recorded here, not changed after the fact. The mask weights are already constants too.

@@ -1,0 +1,14 @@
+# E and F on DEL3-A4, 2026-12-13. harness dp3-night; native composed_reference (e955b97)
+native composition cut at exact_log_linear, array path: 13 streams, k_base "0.65" w "0.35" floor "1e-30" prefix [8525]
+native composition cut at mask_evidence, array path: 13 streams, k_base "0.65" w "0.35" floor "1e-30" prefix [8525]
+== A4 3a: model id   "id": "a4a903cd169c2d01cfe7b16194fd0d60d3fdbaf6b39253e57e5ac0738ee61164",
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 values with other bits 1697472
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+== A4 3b: model id   "id": "26fae5ae4e8438a4967f404d0834da8238d575a70bdd991552891184156aa61b",
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 values with other bits 1714449
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+A4-id 3a same program structure: ['definitions'] | ids differ: True
+job exit 0 at 08:00:17
+mix definition differs: const k 0.65 vs 0.7, const w 0.35 vs 0.3; every other definition identical
