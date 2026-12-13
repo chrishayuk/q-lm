@@ -217,3 +217,15 @@ Not covered: spelling (3d), the numeric read, and slot memory contents.
 # DEL3-A4 at 3c: result (09:35)
 **A4-G1 passed on both input sets.** On `exact_inputs` (401 positions) and `slot_inputs` (191), every choice is identical and the largest difference is 2.1e-14. Artifacts were deleted.
 DEL3-A4 is therefore portable to its slot stage, as DEL1N is. The A4-id note from 3a/3b still applies.
+
+## Stage H: fitted parameters as operands (13 Dec, 12:20-12:36; harness at 19cd553ed by amendment 1)
+
+| gate | result |
+|---|---|
+| H1 | **pass.** DEL1N within 4.26e-14 at 3a, 3b and 3c on exact_inputs, and 3.55e-14 at 3c on slot_inputs. DEL3-A4 within 2.13e-14 everywhere. 0 choices differ |
+| H2 | **not met as worded.** The `program` sections are not equal as JSON: in DEL1N's entries, state statements omit an empty `"let"`, and in DEL3-A4's they write `"let": []`. DEL1N's base artifact was exported by last night's `export.py`, A4's by today's. The two parse to the same statement (`let` defaults to empty and is not serialised when empty), so the canonical program and its id are the same. Outside the gate: dropping empty `let`, the programs are equal at all three cuts, and the `definitions` are equal as JSON. Operand payloads and system graphs differ. The fitted scalars that differ (mix.k, mix.w; at 3b and 3c also m.g_seen, m.g_unseen) are all among the differing operands. The slot settings are equal in the two checkpoints |
+| H3 | **pass.** product (3a) 13.3, g_exchanged (3b) 1.95, no_hop (3c) 6.76: each fails H1, so the operands are read |
+
+**What it shows:** with parameters as operands, a refit (DEL1N → DEL3-A4) changes data only. Every definition id is unchanged. The A4-id finding of this morning is resolved for the definitions.
+**What it does not show:** slot failure semantics and native state; slots stay partial.
+**Record:** `results/stage-h.txt`. **Lesson:** compare programs in their parsed, canonical form, not as source JSON. Future identity gates will be worded that way, from the next frozen stage on.

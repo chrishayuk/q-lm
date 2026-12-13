@@ -1,0 +1,40 @@
+== H1 d1 3a exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 
+  G2 PASS  G3 PASS
+== H1 d1 3b exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 
+  G2 PASS  G3 PASS
+== H1 d1 3c exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 
+  G2 PASS  G3 PASS
+== H1 d1 3c slot_inputs
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 3.55e-14 
+  G2 PASS  G3 PASS
+== H1 a4 3a exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== H1 a4 3b exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== H1 a4 3c exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== H1 a4 3c slot_inputs
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== H2
+  3a: program equal False ['entries']; operand payloads differ True; system graphs differ True; differing operands 16, fitted scalars among them ['mix.k', 'mix.w']
+  3b: program equal False ['entries']; operand payloads differ True; system graphs differ True; differing operands 18, fitted scalars among them ['m.g_seen', 'm.g_unseen', 'mix.k', 'mix.w']
+  3c: program equal False ['entries']; operand payloads differ True; system graphs differ True; differing operands 20, fitted scalars among them ['m.g_seen', 'm.g_unseen', 'mix.k', 'mix.w']
+### H2: exit 1 at 12:32:41
+== H3 controls, DEL1N on exact_inputs: each must fail H1
+-- product (3a, run exit 0)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.33e+01 
+  G2 PASS  G3 FAIL
+-- g_exchanged (3b, run exit 0)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.95e+00 
+  G2 PASS  G3 FAIL
+-- no_hop (3c, run exit 0)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 6.76e+00 
+  G2 PASS  G3 FAIL
+### end, first failure exit 1
