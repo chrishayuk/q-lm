@@ -40,3 +40,6 @@ Not covered: spelling (3d) and the numeric read.
 
 **Predictions:** G0 and G1 pass. If G1 fails, the likely places are the rules' edge cases (the label lookahead, pronouns before any subject) and the summation order of the class totals.
 **Bounds:** 2 threads, 6 GB, 30 minutes for each job. The window ends 09:50. If G1 has not run by 09:35, stop and record the state.
+
+## Amendment 1 (08:26, before any stage G result)
+The owner extended the window to 10:15; Delivery relayed it at about 08:18. The stop time moves from 09:35 to 10:00. Gates, controls and bounds per job are unchanged.
