@@ -1,0 +1,42 @@
+# stage C, research/vindex-003 + smollm.rs (committed after), 2026-12-13
+
+running 1 test
+test smollm::smollm_stage_c ...   encode: 1.2 s
+shape: vocab 49152 width 576 layers 30 heads 9 over 3 head 64 inner 1536 eps 9.999999747378752e-6 offset 0.0 theta 100000.0 scale 0.125
+  reference, 8 tokens: 0.8 s
+  program, 8 tokens: 1.0 s
+  reference, 8 tokens: 0.8 s
+  program, 8 tokens: 1.0 s
+  reference, 8 tokens: 0.8 s
+  program, 8 tokens: 1.0 s
+  reference, 8 tokens: 0.8 s
+  program, 8 tokens: 1.0 s
+  reference, 128 tokens: 10.6 s
+  program, 128 tokens: 13.7 s
+C1: Compared { values: 13393920, other_bits: 0, largest: 0.0 }
+C3 KeysOnlyRotated: Compared { values: 669696, other_bits: 585984, largest: 174.49945 }
+C3 NeighbouringPairs: Compared { values: 669696, other_bits: 585984, largest: 131.27878 }
+C3 PositionOffByOne: Compared { values: 669696, other_bits: 570943, largest: 0.0006713867 }
+C3 FrequenciesInF32: Compared { values: 669696, other_bits: 530608, largest: 0.0010986328 }
+C3 WrongGroup: Compared { values: 669696, other_bits: 669696, largest: 20492.184 }
+C3 MeanSubtracted: Compared { values: 669696, other_bits: 669695, largest: 248.29199 }
+C3 GateAndUpExchanged: Compared { values: 669696, other_bits: 665088, largest: 3849.3748 }
+C3 SineNegated: Compared { values: 669696, other_bits: 585984, largest: 197.8974 }
+C4 resumed at 64 of 128: Compared { values: 5357568, other_bits: 0, largest: 0.0 }
+C5 matvec: same id
+C5 rotate: same id
+C5 softmax: same id
+C5 silu_gate: same id
+C5 rms_norm: different id
+C5 attend: different id
+  reference, 512 tokens: 43.1 s
+  program, 512 tokens: 57.8 s
+C2 512 positions: Compared { values: 42860544, other_bits: 0, largest: 0.0 }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 169.67s
+
+memrun: vindex-stageC peak 0.96 GB of 4, 171 s, exit 0
+
+[exited with code 0]
+# scratch container (TMPDIR) removed by the test on exit: confirmed empty

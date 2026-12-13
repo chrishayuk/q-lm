@@ -52,3 +52,30 @@ read from the plan. LARQL branch `research/vindex-003`, commit `caad4d100`. Reco
 **What this adds to 002.** Trained values, real cancellation, 12 heads, 50,257 tokens and the whole 1,024-token context did not separate the program from the reference by
 one bit. The miniature's caveat "nothing about trained weights or long contexts" no longer applies to GPT-2. It still applies to every other family. Stage C (SmolLM2-135M)
 is next, with its own criteria, frozen before it runs.
+
+# Stage C: result
+
+**Passed, every gate, 2026-12-13 04:43.** Trained SmolLM2-135M (snapshot `93efa2f0…`), stage A's program with no change but extents and constants read from the plan:
+30 layers, width 576, 9 query heads over 3 key and value heads, rotary base 100,000, output head shared with the embedding. One run, 171 s, peak 0.96 GB of the 4
+declared. Record: `results/stage-c.txt`.
+
+| gate | result |
+|---|---|
+| C1 | four prompts of 8 and one of 128: 13,393,920 values bit-identical |
+| C2 | 512 positions: 42,860,544 values bit-identical |
+| C3 | all 8 defects noticed. The two expected to be small: position off by one changes 570,943 of 669,696 values (at most 6.7e-4); frequencies in f32, 530,608 (at most 1.1e-3) |
+| C4 | saved at 64 of 128, resumed: 5,357,568 values bit-identical |
+| C5 | `matvec`, `rotate`, `softmax`, `silu_gate`: stage A's ids. `rms_norm`, `attend`: other ids, as predicted |
+
+**Predictions.** All held. No operation added, no program text changed.
+
+**Not tested, as stated beforehand:** writing the program as a container (the form has no BF16 type; the operands are BF16 widened to f32 by LARQL's store, exactly).
+
+## The three stages together
+
+One vocabulary, with `sin`, `cos` and `pow` added once, now runs GPT-2 (learned positions, LayerNorm, GELU) and a Llama layout (rotary positions, grouped attention,
+RMS norms, gated SiLU), seeded and trained, bit for bit against LARQL's reference: 1,024 positions of GPT-2 small and 512 of SmolLM2-135M. Four definitions
+(`matvec`/`project`, `softmax`, `rotate`, the activations) keep one id across sizes, so a kernel written for one serves every model that uses it.
+
+What this does not show: other families (experts, sliding windows, softcapping, QK norms, state-space layers), quantised storage, speed (the interpreter takes about
+1.3 times the reference's time), other machines (the trigonometry is the platform's).
