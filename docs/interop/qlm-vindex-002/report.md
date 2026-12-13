@@ -172,3 +172,8 @@ the program declares one; top-k, top-p and repetition penalties on f64 scores (t
 3. Version 5 requires the digest. The optional digest in ordinary containers is LARQL's to qualify, outside this branch (their draft #944).
 4. The missing version checks are LARQL's, as a separate change. They have taken them.
 5. Next: `next.md` (a staged test of generality) and `hybrid.md` (a design only, for the first neural to non-neural substitution).
+6. `next.md` and `hybrid.md` are approved in principle, in order: a Llama-style miniature, trained GPT-2 small, SmolLM2-135M, the acquired `abs_diff`,
+   then composed QLM sections. Criteria are frozen before each run. General numeric operations may be added; operations for one model family may not.
+7. No general loops in `larql-program`. An acquired capability is a sibling form, invoked by a program, and there is no second capability executor.
+   The contract between them is approved and is built in QLM first. Nothing of it is implemented here.
+8. The hybrid experiment follows trained GPT-2 parity. Replacing neural arithmetic is a design only (`../migration/`).
