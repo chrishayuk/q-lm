@@ -1,0 +1,63 @@
+### 0559fabdf + uncommitted stage A, 04:22:33
+N3 reference: parse error: position 16 is past the learned position table's 16 rows — the model has no encoding for it
+N3 program: program step failed: step, step 16: position_row: index 16 outside 0..16
+test gpt2::n3_both_refuse_a_position_past_the_table_and_keep_their_state ... ok
+N4 KeyAndValueExchanged: Compared { values: 768, other_bits: 768, largest: 0.043381184 }
+N4 PositionOffByOne: Compared { values: 768, other_bits: 768, largest: 0.9963472 }
+N4 NormBiasDropped: Compared { values: 768, other_bits: 768, largest: 0.009913899 }
+N4 NormInF32: Compared { values: 768, other_bits: 294, largest: 5.9604645e-8 }
+N4 ScoreScaleRemoved: Compared { values: 768, other_bits: 672, largest: 0.0005645007 }
+N4 OneSumDescending: Compared { values: 768, other_bits: 141, largest: 2.9802322e-8 }
+test gpt2::n4_every_defect_breaks_bit_identity ... ok
+N1 declared program against stepped reference: Compared { values: 17472, other_bits: 0, largest: 0.0 }
+test gpt2::n1_the_program_is_the_reference_bit_for_bit_at_every_stage ... ok
+A1 12 positions: Compared { values: 4608, other_bits: 0, largest: 0.0 }
+test llama::a1_twelve_positions_are_the_reference_bit_for_bit ... ok
+N5 production stepped against stepped reference: Compared { values: 17472, other_bits: 6807, largest: 5.9604645e-8 }
+N6 reference in batch against stepped reference, last logits: Compared { values: 672, other_bits: 0, largest: 0.0 }
+test gpt2::n5_n6_how_far_the_other_executors_are_from_the_stepped_reference ... ok
+A3 KeysOnlyRotated: Compared { values: 4608, other_bits: 4224, largest: 0.029827714 }
+A3 NeighbouringPairs: Compared { values: 4608, other_bits: 4224, largest: 0.021918356 }
+A3 PositionOffByOne: Compared { values: 4608, other_bits: 3183, largest: 2.2351742e-7 }
+A3 FrequenciesInF32: Compared { values: 4608, other_bits: 906, largest: 2.3841858e-7 }
+A3 WrongGroup: Compared { values: 4608, other_bits: 4608, largest: 0.7621969 }
+A3 MeanSubtracted: Compared { values: 4608, other_bits: 4608, largest: 0.25589353 }
+A3 GateAndUpExchanged: Compared { values: 4608, other_bits: 3840, largest: 0.09159686 }
+A3 SineNegated: Compared { values: 4608, other_bits: 4224, largest: 0.02012518 }
+test llama::a3_every_defect_breaks_bit_identity ... ok
+A4 pow(i64, i64): program refused: step: statement 5 (pow): an integer where a real is needed
+A4 pow(f64, f32): program refused: step: statement 5 (pow): F64 and F32 mixed: a conversion must be written as a cast
+A4 pow(i64, f64): program refused: step: statement 5 (pow): an integer where a real is needed
+A4 10^400 in f64: program step failed: step, step 0: z: pow gave a value that is not finite
+test llama::a4_pow_is_refused_on_integers_and_mixed_types_and_a_non_finite_result_keeps_the_state ... ok
+A2 1, 2 and 200 positions: Compared { values: 77952, other_bits: 0, largest: 0.0 }
+test llama::a2_positions_zero_and_one_and_a_run_of_two_hundred ... ok
+A5 resumed at 100 of 200: Compared { values: 38400, other_bits: 0, largest: 0.0 }
+test llama::a5_resumed_at_position_one_hundred_gives_the_same_bits ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s
+test same_bits_tells_zeros_and_types_apart ... ok
+test integers_past_two_to_the_53_stay_exact_until_a_cast_says_otherwise ... ok
+test a_sum_accumulates_in_the_type_of_its_inputs_in_ascending_order ... ok
+test selection_order_ties_and_filters ... ok
+test narrowing_rounds_to_nearest_and_widening_is_exact ... ok
+test grouping_and_taking_refuse_keys_out_of_range ... ok
+test functions_concat_bucket_and_slice ... ok
+test integer_overflow_is_refused_in_every_operation ... ok
+test sine_cosine_and_power_are_the_platforms_and_refuse_what_is_not_finite ... ok
+test contraction_names_its_axes_and_refuses_what_it_cannot_mean ... ok
+test the_row_by_row_contraction_is_the_general_one_bit_for_bit ... ok
+test types_never_mix_and_reals_never_become_integers ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+memrun: vindex-stageA-final peak 2.08 GB of 8, 15 s, exit 0
+job exit 0 at 04:22:48
+A0 ### A0 at 0559fabdf, dirty 8
+A0 fr: container identical to 002's
+A0 fr: output bytes identical to 002's
+A0 f3: container identical to 002's
+A0 f3: output bytes identical to 002's
+A0 exact: container identical to 002's
+A0 exact: output bytes identical to 002's
+A0 ### end 04:18:24
+A0 job exit 0 at 04:18:24
+A0 
+A0 [exited with code 0]
