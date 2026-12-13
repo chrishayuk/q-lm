@@ -1,0 +1,13 @@
+  several rows: [1, 2, 3] {Kernel("sorted-lookup/1"): 1}
+  first and last: [2] {Kernel("sorted-lookup/1"): 1}
+  absent, inside: [] {Kernel("sorted-lookup/1"): 1}
+  absent, above: [] {Kernel("sorted-lookup/1"): 1}
+  an empty table: [] {Kernel("sorted-lookup/1"): 1}
+  next to 2^53: [1] {Kernel("sorted-lookup/1"): 1}
+  the largest key: [1] {Kernel("sorted-lookup/1"): 1}
+  keys out of order: [0, 2] {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+  keys in reverse: [0] {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+  a negative stored key: [1] {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+  a negative key asked for: [] {Interpreted("sorted-lookup/1: a negative key"): 1}
+  a difference that overflows: refused: program step failed: step, step 0: another name/d: integer overflow {Interpreted("sorted-lookup/1: its keys are not sorted from 0 up"): 1}
+lookup controls PASS: 12 tables, always the definition's own answer

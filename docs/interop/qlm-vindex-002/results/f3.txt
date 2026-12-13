@@ -13,10 +13,17 @@ verified 3eac73136f27a29643ce351fb8e0ce7ff0f084d88dac3a9d85bac5ad6ddb0846
   definition weighted_read c8bcf270e6a6e169 calls 2
 == X1, against native qlm
 968 positions; every distribution left the session with its own bits
+      968 address: Interpreted("no kernel")
+      968 log_softmax: Interpreted("no kernel")
+      968 nearest_memory: Interpreted("no kernel")
+      968 predict: Interpreted("a value inside it is named")
+      968 readout: Interpreted("no kernel")
+      968 route: Interpreted("no kernel")
+      968 weighted_read: Interpreted("no kernel")
 
-real	0m2.611s
-user	0m2.441s
-sys	0m0.154s
+real	0m3.496s
+user	0m3.122s
+sys	0m0.204s
   f          positions   968 values     61952 different choices    0 shape    0 max |diff| 0.00e+00 values with other bits 0
   logits     positions   968 values   8253168 different choices    0 shape    0 max |diff| 1.42e-14 values with other bits 2186130
   logp       positions   968 values   8253168 different choices    0 shape    0 max |diff| 2.84e-14 values with other bits 3261136
@@ -38,10 +45,11 @@ sys	0m0.154s
   counterfactual answers bit-identical to 001
 == X2, against 001's interpreter
   X2 PASS: identical bytes
-== again
+== again, from a fresh import
+  identical container
   identical bytes
 == continuation
-resumed at 3 positions, every later score bit-identical
+resumed at 82 positions, every later score bit-identical
 == A2, bytes of every file
 A2 PASS: 32 corruptions, 0 wrong outcomes
 == X4, controls: each must FAIL G2 or G3
@@ -57,4 +65,4 @@ A2 PASS: 32 corruptions, 0 wrong outcomes
 -- uniform-weights
   stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 762
   G2 FAIL  G3 FAIL
-memrun: vindex-f3 peak 0.28 GB of 2, 57 s, exit 0
+memrun: vindex-run-f3 peak 0.09 GB of 2, 92 s, exit 0

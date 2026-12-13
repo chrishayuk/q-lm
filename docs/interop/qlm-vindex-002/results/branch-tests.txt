@@ -1,0 +1,52 @@
+### runtime 00:01:29
+    Finished `test` profile [unoptimized] target(s) in 0.45s
+     Running unittests src/lib.rs (target/debug/deps/larql_program-28203dfeb595ea93)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/hostile.rs (target/debug/deps/hostile-273cd9e0f1c562ed)
+running 7 tests
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/identity.rs (target/debug/deps/identity-b8fd63c9c496ed67)
+running 4 tests
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/numbers.rs (target/debug/deps/numbers-b26566a97c167525)
+running 11 tests
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/runtime.rs (target/debug/deps/runtime-58f4377f542879fe)
+running 8 tests
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+   Doc-tests larql_program
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+### container 00:01:30
+    Finished `test` profile [unoptimized] target(s) in 1m 05s
+     Running unittests src/lib.rs (target/debug/deps/larql_vindex-7826864d74a85658)
+running 57 tests
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 5774 filtered out; finished in 0.63s
+### gpt2 00:02:40
+    Finished `test` profile [unoptimized] target(s) in 3.09s
+     Running tests/declared_program/main.rs (target/debug/deps/declared_program-2ba2cb128eb7f8c0)
+running 4 tests
+test gpt2::n1_the_program_is_the_reference_bit_for_bit_at_every_stage ... N1 declared program against stepped reference: Compared { values: 17472, other_bits: 0, largest: 0.0 }
+ok
+test gpt2::n3_both_refuse_a_position_past_the_table_and_keep_their_state ... N3 reference: parse error: position 16 is past the learned position table's 16 rows — the model has no encoding for it
+N3 program: program step failed: step, step 16: position_row: index 16 outside 0..16
+ok
+test gpt2::n4_every_defect_breaks_bit_identity ... N4 KeyAndValueExchanged: Compared { values: 768, other_bits: 768, largest: 0.043381184 }
+N4 PositionOffByOne: Compared { values: 768, other_bits: 768, largest: 0.9963472 }
+N4 NormBiasDropped: Compared { values: 768, other_bits: 768, largest: 0.009913899 }
+N4 NormInF32: Compared { values: 768, other_bits: 294, largest: 5.9604645e-8 }
+N4 ScoreScaleRemoved: Compared { values: 768, other_bits: 672, largest: 0.0005645007 }
+N4 OneSumDescending: Compared { values: 768, other_bits: 141, largest: 2.9802322e-8 }
+ok
+test gpt2::n5_n6_how_far_the_other_executors_are_from_the_stepped_reference ... N5 production stepped against stepped reference: Compared { values: 17472, other_bits: 6807, largest: 5.9604645e-8 }
+N6 reference in batch against stepped reference, last logits: Compared { values: 672, other_bits: 0, largest: 0.0 }
+ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.34s
+### session 00:02:48
+    Finished `test` profile [unoptimized] target(s) in 54.57s
+     Running unittests src/lib.rs (target/debug/deps/larql_inference-24eaced8b931e11d)
+running 11 tests
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1732 filtered out; finished in 0.13s
+### end 00:03:45
+memrun: vindex-tests peak 3.46 GB of 6, 137 s, exit 0
