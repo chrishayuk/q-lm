@@ -27,3 +27,10 @@ Below, each difference is something that is lost, refused or unverifiable today,
 - fitted parameters as operands;
 - transformer attention, rotary and grouped attention;
 - the bit order of reductions where the native order is stated.
+
+## Dense log-valued rows (engine notice, 13 Dec evening; engine/copy-read, not merged)
+
+- **Engine:** qlm-wgraph `declare_dense_log(name, width)`, for R28's copy read, which stores the full next-word distribution as a row. Entries may be −∞; NaN and +∞ are refused. It can be stored and read but not summed (`read_dense` refuses it), and bilinear addressing refuses non-finite scores. A type is either log-valued or ordinary; `declare_dense` is unchanged.
+- **Declared side:** f64 tensors and regions already hold −∞ (group max over an empty group, `select` keep=finite). Values are representable.
+- **Gap:** there is no log-valued kind. A declared sum over such a row gives −∞ instead of a refusal. That is semantic, not numerical, and belongs to the typed-working-graph row (N2). Nothing is added now.
+- **Suggested shared case** (not blocking): a stored −∞ row read back bit for bit, plus the refused sum.
