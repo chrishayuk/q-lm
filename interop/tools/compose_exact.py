@@ -1,10 +1,11 @@
 """QLM-VINDEX-003 stage E: 001's candidate (the base) and 002's exact memory as one program, mixed as the engine's exact stage mixes them.
-usage: compose_exact.py BASE_ARTIFACT EXACT_ARTIFACT CHECKPOINT OUT_DIR [CONTROL]
-CONTROL: exchanged (k_base and w exchanged), no_prefix (the history starts empty), product (k_base = 1). The settings are the checkpoint's own."""
+usage: compose_exact.py BASE_ARTIFACT EXACT_ARTIFACT CHECKPOINT OUT_DIR [mask] [CONTROL]
+CONTROL: exchanged (k_base and w exchanged), no_prefix (the history starts empty), product (k_base = 1); with mask (stage F, 3b):
+g_exchanged, always (active from the start), unseen ("pushed" ignored). The settings are the checkpoint's own."""
 import hashlib, json, os, shutil, sys
 from programs import s, call, const, define
 
-BASE, EXACT, CK, OUT = sys.argv[1:5]; CONTROL = sys.argv[5] if len(sys.argv) > 5 else None
+BASE, EXACT, CK, OUT = sys.argv[1:5]; MASK = "mask" in sys.argv[5:]; CONTROL = next((a for a in sys.argv[5:] if a != "mask"), None)
 h = lambda b: hashlib.sha256(b).hexdigest()
 b, x = (json.load(open(f"{d}/manifest.json")) for d in (BASE, EXACT))
 raw = open(f"{CK}/manifest.json", "rb").read(); man = json.loads(raw)
@@ -52,14 +53,39 @@ for name, e in bp["entries"].items():
     entries[name] = {"input": e["input"], "returns": e["returns"] + ["q"], "body": body}
 observe = {("base_logp" if k == "logp" else k): v for k, v in bp["observe"].items()} | {"exact_p": X("p"), "logp": "q"}
 prog = {"regions": bp["regions"] | xreg, "definitions": bp["definitions"] | xdefs | {"mix": MIX}, "entries": entries, "observe": observe}
+mops, msrc = {}, {}
+if MASK:  # stage F: the checkpoint's mask term, after the exact stage
+    term = man["config"]["mixture"]["mask_terms"]; assert len(term) == 1; term = term[0]; END = b["vocabulary"]["end"]; assert term["after_end"] == END
+    gu, gs = term["g_unseen"], term["g_seen"]
+    if CONTROL == "g_exchanged": gu, gs = gs, gu
+    ma = man["arrays"]["mixture_mask_0"]; mb = open(f"{CK}/{ma['file']}", "rb").read(); assert h(mb) == ma["sha256"]; mk = np.load(f"{CK}/{ma['file']}")
+    mi = mk.astype("<i8"); assert set(np.unique(mi)) <= {0, 1} and (mi.astype(mk.dtype) == mk).all() and len(mi) == END + 1
+    mops["m.mask"] = {"dtype": "i64", "shape": [len(mi)], "payload": put(mi.tobytes())}; msrc["mixture_mask_0"] = {"npy_sha256": ma["sha256"], "operand": "m.mask", "conversion": "u1 as i64"}
+    prog["definitions"]["mask_term"] = define("lp seen mask", [s("mf", "cast", "mask", to="f64"), const("one", "1.0"), const("gu", gu), const("gs", gs), s("ns", "sub", "one", "seen"),
+        s("a1", "mul", "mf", "ns"), s("t1", "mul", "a1", "gu"), s("a2", "mul", "mf", "seen"), s("t2", "mul", "a2", "gs"), s("terms", "add", "t1", "t2"), s("out", "add", "lp", "terms"),
+        s("top", "reduce", "out", func="max", keep=True), s("d", "sub", "out", "top"), s("e", "map", "d", func="exp"), s("sum", "reduce", "e", func="sum", keep=True),
+        s("l", "map", "sum", func="log"), s("lz", "add", "top", "l"), s("r", "sub", "out", "lz")], "r")
+    prog["regions"]["m_seen"] = {"dtype": "f64", "shape": [len(mi)], "growth": "fixed", "init": "zeros", "reset": "sequence"}
+    for name, e in prog["entries"].items():
+        if e["input"] is None: e["body"] += [s("m_now", "read", region="m_seen")]
+        else: e["body"] += [s("m_old", "read", region="m_seen"), const("m_one", "1.0"), s("m_ones", "reshape", "m_one", shape=[1]), s("m_tok", "reshape", "token", shape=[1]),
+                            s("m_hot", "group", "m_ones", "m_tok", func="sum", size=len(mi)), s("m_now", "max", "m_old", "m_hot"), s("", "write", "m_now", region="m_seen")]
+        seen = "m_now"
+        if CONTROL == "unseen": e["body"] += [s("m_none", "sub", "m_now", "m_now")]; seen = "m_none"
+        e["body"] += [call("m_r", "mask_term", "q", seen, "@m.mask"), const("m_1", "1.0")]
+        if CONTROL == "always": e["body"] += [const("m_active", "1.0")]
+        else: e["body"] += [const("m_end", END, "i64"), s("m_active", "take", "m_now", "m_end", axis=0)]
+        e["body"] += [s("m_not", "sub", "m_1", "m_active"), s("m_p1", "mul", "m_active", "m_r"), s("m_p2", "mul", "m_not", "q"), s("f", "add", "m_p1", "m_p2")]
+        e["returns"] = e["returns"] + ["f"]
+    prog["observe"] |= {"exact_logp": "q", "logp": "f"}
 
 for d in (BASE, EXACT):
     for f in os.listdir(f"{d}/payloads"): shutil.copyfile(f"{d}/payloads/{f}", f"{OUT}/payloads/{f}")
 M = {"format": b["format"], "notice": b["notice"],
      "source": {"format": man["format"], "checkpoint_id": man["checkpoint_id"], "manifest_sha256": h(raw), "base": b["source"], "exact": x["source"],
-                "scope": "DEL1N cut at its exact stage: the base and the exact memory, log-linear; not the mask, slots, spelling or numeric read",
-                "settings": {"k_base": k_base, "w": w, "floor": floor, "prefix": prefix, "control": CONTROL}},
+                "scope": ("DEL1N cut at its mask evidence: base, exact memory, mask term; not slots, spelling or numeric read" if MASK else "DEL1N cut at its exact stage: the base and the exact memory, log-linear; not the mask, slots, spelling or numeric read"),
+                "settings": {"k_base": k_base, "w": w, "floor": floor, "prefix": prefix, "control": CONTROL} | ({"mask": {"g_unseen": gu, "g_seen": gs, "after_end": END}, "arrays": msrc} if MASK else {})},
      "numerics": {**b["numerics"], "authority": "native qlm e955b97, ComposedSession cut at exact_log_linear"},
-     "vocabulary": b["vocabulary"], "operands": b["operands"] | xops, "carried": b["carried"] | {"x." + k: v for k, v in x["carried"].items()}, "program": prog}
+     "vocabulary": b["vocabulary"], "operands": b["operands"] | xops | mops, "carried": b["carried"] | {"x." + k: v for k, v in x["carried"].items()}, "program": prog}
 json.dump(M, open(f"{OUT}/manifest.json", "w"), indent=1)
 print(len(M["operands"]), "operands,", len(prog["definitions"]), "definitions,", "settings", M["source"]["settings"])

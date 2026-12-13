@@ -1,0 +1,30 @@
+# stage F, 2026-12-13. native: composed_reference ... array mask (e955b97); program: tools/compose_exact.py ... mask; harness dp3 (ec3d3a4f4)
+native array against graph path with the mask: 0 values with other bits
+native stage E against stage F: the mask changes 2,421,384 of 3,418,926 values, up to 1.77
+62 operands, 22 definitions, settings {'k_base': '0.7', 'w': '0.3', 'floor': '1e-30', 'prefix': [8525], 'control': None, 'mask': {'g_unseen': '-1.7703531018843903', 'g_seen': '0.11915560374863188', 'after_end': 8525}, 'arrays': {'mixture_mask_0': {'npy_sha256': '9589c6a93c13eee6190606dc2833c4771ec4e6f154dee51baa9841d3b90aa89a', 'operand': 'm.mask', 'conversion': 'u1 as i64'}}}
+verified 9913b2abfd98ea72ff3b752263cbf045623225bf136fadb075dd9f834aed8636
+== F1 (interpreted)
+
+real	0m30.867s
+user	0m30.637s
+sys	0m0.217s
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 values with other bits 1768672
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 PASS
+== F2
+  identical container
+  identical output bytes
+== F3 controls: each must fail F1
+-- g_exchanged
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.95e+00 values with other bits 2869821
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+-- always
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.77e+00 values with other bits 2317777
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+-- unseen
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.89e+00 values with other bits 2136053
+  stages on one side only []; records on one side only 0; non-finite records 0; top-1 differences 0
+  G2 PASS  G3 FAIL
+job exit 0 at 04:57:00

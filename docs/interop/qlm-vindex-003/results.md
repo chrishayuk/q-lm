@@ -125,3 +125,19 @@ refused at admission.
 
 **This is not DEL1N.** It is DEL1N cut at 3a. The mask (3b), slots (3c), spelling (3d) and the numeric read are not represented. 3c and 3d are the real tests of the form
 for QLM (`next.md`).
+
+# Stage F: result
+
+**Passed, every gate, 2026-12-13 04:57.** DEL1N cut at its mask evidence (3b): stage E's program plus the checkpoint's mask term (its array `mixture_mask_0`
+as an i64 operand, its two weights, active once the end token has been pushed), against native `ComposedSession` with `[exact_log_linear, mask_evidence]`.
+Record: `results/stage-f.txt`.
+
+| gate | result |
+|---|---|
+| F1 | 401 positions, 3,418,926 log-probabilities: every choice identical, largest difference 4.3e-14 |
+| F2 | imported twice: the same container and the same output bytes |
+| F3 | all three controls fail: weights exchanged (up to 1.95), active from the start (1.77), "pushed" ignored (1.89) |
+
+The term matters on these inputs: it changes 2,421,384 of the 3,418,926 native values, by up to 1.77. Native's read paths agree to the bit.
+**No new operation.** "Pushed" is a region updated with `group` and `max`. The branch on activity is `a * x + (1 - a) * y`, which is exact for `a` in {0, 1}.
+It is still not DEL1N: slots (3c), spelling (3d) and the numeric read are not represented.
