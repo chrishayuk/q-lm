@@ -213,3 +213,7 @@ These are 8 authored probe streams, 191 positions, with 5 ":", 9 "?" and 8 prono
 
 Neither set does it alone, and neither gate is called passed. **No new operation beyond `write_at`.**
 Not covered: spelling (3d), the numeric read, and slot memory contents.
+
+# DEL3-A4 at 3c: result (09:35)
+**A4-G1 passed on both input sets.** On `exact_inputs` (401 positions) and `slot_inputs` (191), every choice is identical and the largest difference is 2.1e-14. Artifacts were deleted.
+DEL3-A4 is therefore portable to its slot stage, as DEL1N is. The A4-id note from 3a/3b still applies.
