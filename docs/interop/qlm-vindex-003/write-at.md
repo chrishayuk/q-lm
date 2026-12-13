@@ -57,3 +57,14 @@ It is not a loop and not a general scatter-reduce. A reducing write (sum or max 
 - Whether a `first` policy or a reducing write is wanted.
 - Whether kernels may take `write_at` over. None does now.
 - How a production specification would state it.
+
+## Contract discussion with the engine agent (13 Dec, about 11:30; not yet agreed, no change made)
+
+The engine agent says the semantics match qlm-wgraph's check-then-write and the slot store's latest-write-wins. Points, with what the experimental code does today:
+- **a. Order:** rows are written **in the order given** (tensor `write_rows` iterates the index list), so with unsorted duplicates the last one listed wins. A message of mine said "index order"; that was wrong, the write-up was right.
+- **b. Cost:** the code charges region size + values on **every** `write_at` (`spend(held_len + values.len())`), not only on the first change in a step as the table above says. Proposed contract: logical cost = rows × row size; the region copy is reported only as executed cost. This needs a code change and a rerun of the program tests.
+- **c. Refusal causes:** the code refuses with a generic step error and a message. Proposed: explicit outcomes using R25 names: index out of range or shape mismatch → outside domain; duplicate under `refuse` → its own named cause; budget → exhausted.
+- **d. Atomicity across regions:** the machine clones all regions at entry and restores them on any refusal (`run.rs`, the `before` snapshot), so a refusal anywhere in a step undoes every earlier write in that step. **Implemented, but only tested for one region**; a two-region test (the second write refuses, the first is undone) is to be added.
+- No `first` or reducing variant now. Receipt per write: region id, rows named, distinct rows changed, policy, logical cost, refusal cause; no values.
+
+**Engine finding:** at main 15facb9 the engine's `SlotMemory::commit` is not atomic on refusal (it advances the clock, then writes slot by slot). Stage G and G-b parity is unaffected: every native commit in those runs succeeded, and the refuse control ran only on the declared side. Until the engine is corrected, a refused commit must not be a parity case (or must be marked expected-different).
