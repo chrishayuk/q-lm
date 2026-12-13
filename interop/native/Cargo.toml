@@ -10,8 +10,8 @@ publish = false
 [dependencies]
 qlm-portable-experiment = { path = "../portable" }
 # the audited revision, from the local repository: the working checkout is neither read nor changed
-qlm-block = { git = "file:///Users/christopherhay/chris-source/qlm", rev = "e955b97ae98ab450fd3820645c606a5982d64974" }
-qlm-format = { git = "file:///Users/christopherhay/chris-source/qlm", rev = "e955b97ae98ab450fd3820645c606a5982d64974" }
+qlm-block = { git = "https://github.com/chrishayuk/qlm.git", rev = "e955b97ae98ab450fd3820645c606a5982d64974" }
+qlm-format = { git = "https://github.com/chrishayuk/qlm.git", rev = "e955b97ae98ab450fd3820645c606a5982d64974" }
 serde_json = "1"
 
 [profile.release]

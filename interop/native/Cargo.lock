@@ -194,7 +194,7 @@ dependencies = [
 [[package]]
 name = "qlm-alu"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "num-bigint",
  "num-integer",
@@ -205,7 +205,7 @@ dependencies = [
 [[package]]
 name = "qlm-block"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "matrixmultiply",
  "num-traits",
@@ -221,7 +221,7 @@ dependencies = [
 [[package]]
 name = "qlm-format"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "serde_json",
  "sha2",
@@ -249,7 +249,7 @@ dependencies = [
 [[package]]
 name = "qlm-program"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "qlm-alu",
  "qlm-step",
@@ -261,7 +261,7 @@ dependencies = [
 [[package]]
 name = "qlm-step"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "qlm-alu",
  "qlm-store",
@@ -270,7 +270,7 @@ dependencies = [
 [[package]]
 name = "qlm-store"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "qlm-alu",
 ]
@@ -278,7 +278,7 @@ dependencies = [
 [[package]]
 name = "qlm-wgraph"
 version = "0.2.2"
-source = "git+file:///Users/christopherhay/chris-source/qlm?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
+source = "git+https://github.com/chrishayuk/qlm.git?rev=e955b97ae98ab450fd3820645c606a5982d64974#e955b97ae98ab450fd3820645c606a5982d64974"
 dependencies = [
  "indexmap",
  "qlm-alu",
