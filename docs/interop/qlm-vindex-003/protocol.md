@@ -1,6 +1,6 @@
 # QLM-VINDEX-003, stage A: rotary positions and grouped attention, in miniature
 
-**Frozen 2026-12-13, 00:30, before any of it is implemented.** It starts only when QLM-VINDEX-002's outstanding gates have closed. Approved in principle by the owner
+**Frozen 2026-12-13, 00:15, before any of it is implemented.** It starts only when QLM-VINDEX-002's outstanding gates have closed. Approved in principle by the owner
 (second and third reviews, 2026-12-12): this model first, `sin`, `cos` and `pow` allowed as general mathematics, criteria frozen before execution.
 
 **Question.** Can a Llama-style model be declared in the same form, with only those three additions, and match LARQL's reference bit for bit?
