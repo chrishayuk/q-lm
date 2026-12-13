@@ -41,3 +41,8 @@ a different kind: it is a different mechanism with the same values, and the gate
 
 **Stated beforehand.** Passing shows that this one acquired program, bounded at three steps, can be carried by the form with exact integers and its refusals. It says
 nothing about programs whose step count depends on a value (`multiply`), which the form cannot express.
+
+## Amendment 1, 04:45, before anything was implemented or run
+
+Checking the controls by hand before writing them: `max - min` answers some pairs where native computes a value outside i64 (for example a = -2^62, b = 2^31: native's
+`r2 = r0 + r1` is -2^63 - 2^31), so it fails D2, not D1. **D4 now reads: each control fails D1 or D2.** Nothing else changes.
