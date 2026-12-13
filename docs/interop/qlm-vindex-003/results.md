@@ -27,3 +27,28 @@
 The builder is 422 lines and its gates 370, beside 412 for GPT-2's builder. The runtime grew by 72 lines and its tests by 36.
 
 **Next:** stage B (trained GPT-2 small), criteria frozen in `stage-b.md` before this result.
+
+# Stage B: result
+
+**Passed, every gate, 2026-12-13 04:34.** Trained GPT-2 small (`gpt2.vindex3`, revision `607a30d7…`), the miniature's program with no change but extents and constants
+read from the plan. LARQL branch `research/vindex-003`, commit `caad4d100`. Record: `results/stage-b.txt`. One run, 293 s, peak 2.85 GB of the 4 declared.
+
+| gate | result |
+|---|---|
+| — | the four segment digests match the container's index, checked first |
+| B1 | the 13-token prompt, four of 8 and one of 128: 11,883,197 values (logits, after each attention and layer) bit-identical |
+| B2 | 1,024 positions, the whole table: 70,337,536 values bit-identical. Both refuse the 1,025th, and the program's state is unchanged by the refusal |
+| B3 | all six defects noticed on the prompt. The smallest: one sum taken in descending order changes 810,694 of 892,957 values, at most 1.2e-3; the norm in f32, 830,238, at most 2.4e-3 |
+| B4 | saved at 64 of 128, resumed in a new machine: 4,396,096 values bit-identical |
+| B5 (amendment 1) | written as a declared-program container (488 MB, 2.3 s); its 196 operands read back with their source's bytes; the prompt's logits from the container alone bit-identical; `larql vindex3 program verify` and `inspect` accept it in a sandbox that cannot read `gpt2.vindex3`; ordinary `larql vindex3 inspect` refuses it by version. Deleted afterwards |
+| B6 | `project`, `softmax`, `gelu`: the same ids as in the miniature. `layer_norm`, `attend`: other ids, as predicted (a width and a scale are written inside them) |
+
+**Predictions.** All held. No operation was added and no program text changed.
+
+**Time, single runs on a shared machine, not a measurement of speed.** 1,025 tokens: reference 90 s, interpreter 127 s. 128 tokens: 10.9 s and 13.5 s.
+
+**Reported but not run:** the production backend's distance from the reference, and how often it changes the greedy choice. The generator through the command line (amendment 1).
+
+**What this adds to 002.** Trained values, real cancellation, 12 heads, 50,257 tokens and the whole 1,024-token context did not separate the program from the reference by
+one bit. The miniature's caveat "nothing about trained weights or long contexts" no longer applies to GPT-2. It still applies to every other family. Stage C (SmolLM2-135M)
+is next, with its own criteria, frozen before it runs.

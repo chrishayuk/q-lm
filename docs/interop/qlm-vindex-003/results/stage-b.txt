@@ -1,0 +1,53 @@
+# stage B, f3cc16f77 + gpt2_small.rs (committed after), 2026-12-13
+target.decoder_stack@F32 segment digest matches
+target.embedding@F32 segment digest matches
+target.final_norm@F32 segment digest matches
+target.position_embedding@F32 segment digest matches
+
+running 1 test
+test gpt2_small::gpt2_small_stage_b ... shape: vocab 50257 positions 1024 width 768 layers 12 heads 12 inner 3072 eps 9.999999747378752e-6 scale 0.125
+  B1 reference, 13 tokens: 1.3 s
+  B1 program, 13 tokens: 1.4 s
+  B1 reference, 8 tokens: 0.9 s
+  B1 program, 8 tokens: 0.9 s
+  B1 reference, 8 tokens: 0.9 s
+  B1 program, 8 tokens: 0.9 s
+  B1 reference, 8 tokens: 0.9 s
+  B1 program, 8 tokens: 0.9 s
+  B1 reference, 8 tokens: 0.9 s
+  B1 program, 8 tokens: 0.9 s
+  B1 reference, 128 tokens: 10.9 s
+  B1 program, 128 tokens: 13.5 s
+B1: Compared { values: 11883197, other_bits: 0, largest: 0.0 }
+B3 KeyAndValueExchanged: Compared { values: 892957, other_bits: 892957, largest: 1438.7263 }
+B3 PositionOffByOne: Compared { values: 892957, other_bits: 892957, largest: 3041.85 }
+B3 NormBiasDropped: Compared { values: 892957, other_bits: 892957, largest: 723.416 }
+B3 NormInF32: Compared { values: 892957, other_bits: 830238, largest: 0.0024414063 }
+B3 ScoreScaleRemoved: Compared { values: 892957, other_bits: 824268, largest: 158.16383 }
+B3 OneSumDescending: Compared { values: 892957, other_bits: 810694, largest: 0.0012207031 }
+B4 resumed at 64 of 128: Compared { values: 4396096, other_bits: 0, largest: 0.0 }
+  B5 write: 2.3 s
+B5 196 operands read back with their source's bytes: true
+B5 logits from the container: Compared { values: 653341, other_bits: 0, largest: 0.0 }
+B6 project: same id
+B6 softmax: same id
+B6 gelu: same id
+B6 layer_norm: different id
+B6 attend: different id
+  B2 reference, 1,025 tokens: 90.2 s
+  B2 program, 1,025 tokens: 127.0 s
+B2 1,024 positions: Compared { values: 70337536, other_bits: 0, largest: 0.0 }
+B2 reference refused: Some("parse error: position 1024 is past the learned position table's 1024 rows — the model has no encoding for it")
+B2 program refused: Some(Step("step, step 1024: position_row: index 1024 outside 0..1024"))
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 292.64s
+
+memrun: vindex-stageB peak 2.85 GB of 4, 293 s, exit 0
+
+[exited with code 0]
+# B5 in a sandbox that cannot read gpt2.vindex3 (debug larql at 0559fabdf)
+verified: model 19eee77f1d1dcd89c0033fd01c530fb898a197698b9edab1258637506293c3d7
+inspect: program 4f9904bdf2f1a7d9 operands 196 definitions attend gelu layer_norm project softmax
+ordinary vindex3 inspect: Error: index.json declares version 5, which this binary does not support
+container 488 MB, deleted after
