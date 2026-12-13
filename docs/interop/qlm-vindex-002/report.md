@@ -9,8 +9,8 @@ QLM at every observed stage and byte-identical to 001's interpreter. Ordinary co
 
 **Recommendation.** Do not widen the production specification yet. Keep version 5 reserved and experimental. Section 9 gives the conditions.
 
-Nothing is merged or pushed. LARQL branch `research/declared-program`, on `74cd7e49c`. Protocol: `protocol.md`, with 2 amendments, both
-written before the gates they affect.
+Nothing is merged or pushed. LARQL branch `research/declared-program`, on `74cd7e49c`. Protocol: `protocol.md`, with 3 amendments, each
+written before the gates it affects.
 
 ## 1. Results against the protocol
 
@@ -21,7 +21,7 @@ written before the gates they affect.
 | B3 LARQL's suites | @@B3@@ | |
 | B4 old readers | **partial** | no released command accepts the container as a model, changes it, or writes one from it. Several refuse without naming the version (section 2) |
 | B5 new reader | pass | base and branch gave the same text for all 42 commands. Only `larql vindex3 program` opens the form |
-| B6 pairings | @@B6@@ | 9 pairings |
+| B6 pairings | pass | 9 pairings of index and graph versions, each refused or opened as declared |
 | B7 frozen code | pass | no change in the frozen paths. 8 existing files gain 24 lines and lose none (section 8) |
 | N1 GPT-2 | **pass** | 17,472 values bit-identical: logits, and the state after each attention and layer |
 | N3 N4 | pass | 17th position refused by both; all 6 defects fail, including one sum taken in descending order (141 of 768 values, at most 3e-8) |
@@ -79,7 +79,8 @@ those casts is one of the controls, and it fails. One global precision field cou
 
 `declared_program import` carried the program and every operand byte over unchanged: 17 operands, one of them (`a_map`) carried and unread, 8
 definitions, 3 regions. There is no FR operator, no layer and no residual stream in it. 968 positions take 2.5 s on one thread.
-A continuation names the model by the digest of its index, and another model refuses it.
+A continuation names the model by the digest of its index, and another model refuses it. Saved and resumed at each of the 82 positions of the longest
+sequence, FR and F3 gave the same bits for every later score. Imported a second time, each gave the same container and the same output bytes.
 
 ## 5. Precision at the session
 

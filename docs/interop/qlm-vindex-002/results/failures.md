@@ -10,3 +10,5 @@
 | 21:43 | exact memory: the harness asked for a result called `logp`, and the program returns `p` | harness defect | the harness takes the program's last result. **No value was computed, so X3 has no result from that run** |
 | 21:42 | the continuation check used the shortest sequence | weak test | now the longest |
 | by reading | 001's sorted lookup did not check for negative keys | **condition defect** in 001 | both checked; no result of 001 is affected |
+| 23:03 to 23:29 | my tests were reported as running, and were only queued: they asked for 6 threads and never got them | **reporting defect**, mine | asked for 2 threads; the status of a job is now read, not assumed |
+| 23:29 | two launches failed before anything started: the shell took a command and its path as one name | launcher defect | a wrapper script, proved on a small job first. **Nothing had been compiled or tested** |
