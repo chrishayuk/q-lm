@@ -109,6 +109,7 @@ Each object is a sibling content-addressed object of version 5, alongside the de
 - The model id covers all three by digest.
 - Changing a bound changes the contract id and the model id, never the program id.
 - Altered bytes give an id mismatch and the container is refused at open.
+- **A library** (not part of this proposal yet) would be one more sibling object. It would hold the engine's library record byte for byte (`id` = hash of the sorted entry ids, plus `derived_from`; QLM-CUM `REGISTRY-LIBRARY-PROPOSAL.md`). Its id would be recomputed at open and refused on a mismatch, so the container never gives a library a second id. Untested.
 
 ### 2.6 Budget, determinism, replay
 
