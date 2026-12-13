@@ -79,3 +79,25 @@ RMS norms, gated SiLU), seeded and trained, bit for bit against LARQL's referenc
 
 What this does not show: other families (experts, sliding windows, softcapping, QK norms, state-space layers), quantised storage, speed (the interpreter takes about
 1.3 times the reference's time), other machines (the trigonometry is the platform's).
+
+# Stage D: result
+
+**Passed, every gate, 2026-12-13 04:47.** `arithmetic.abs_diff`, unrolled from its stored nodes (program id `ea4bea6d…`), against native qlm `9b21fdd` on the frozen
+grid of 1,937 pairs. Record: `results/stage-d.txt`; native's results: `interop/abs_diff/native.json`, made by `native.py` before the program existed.
+
+| gate | result |
+|---|---|
+| D1 | 1,866 pairs where every value native computes fits in i64: all 1,866 exactly native's result |
+| D2 | 71 pairs where one does not: all refused, the state unchanged. 54 of them native refuses too (its result passes 64 bits); in 17, native answers and the form cannot, because native's intermediate `r2 = r0 + r1` passes i64 while its result does not |
+| D3 | the reading of the nodes agrees with native wherever native answers; the third pass is never reached |
+| D4 | all three controls fail. Guard dropped: 913 wrong. Comparison as "below or equal": 57 wrong (the equal pairs loop again and are refused). `max - min`: every value right, but it answers the 17 pairs above, so it fails D2 |
+
+**The `max - min` control is the point of the stage.** On every value both give, it equals the acquired program. Only what is refused tells them apart. A check
+of values alone would have called it the same program.
+
+**Two test defects before the first valid run** (`results/failures.md`): the entry was named `step`, then the form required a `step` entry beside `begin`. Each time
+every pair was refused at admission and no arithmetic ran. Those runs are not results.
+
+**What it shows, and what not.** A bounded acquired program can be carried exactly, refusals included, in the form as it is. The cost: every node is computed whatever
+the path (guards make that safe), the step count is not the native one (native: 1 or 3 steps; here, all of it every time), and "refuse unless" is written as an index
+out of range. A program whose step count depends on a value (`multiply`) still cannot be expressed.

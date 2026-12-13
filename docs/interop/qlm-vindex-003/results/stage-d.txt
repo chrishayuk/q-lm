@@ -1,0 +1,16 @@
+# stage D, larql-program tests/abs_diff.rs; native: interop/abs_diff/native.py -> native.json
+# runs 1 and 2 refused every pair at admission (entry named step, then no step entry): test defects, no arithmetic ran, not results
+    Finished `test` profile [unoptimized] target(s) in 0.49s
+     Running tests/abs_diff.rs (target/debug/deps/abs_diff-614a8d5c5ab6551c)
+running 1 test
+native engine "9b21fdd480669990f8f7bd048cfa7e8e4066c517"
+D3: reading agrees with native wherever native answers: true; third pass reached: 0
+native steps per pair: {1: 970, 3: 913}; the unrolled program always runs both nodes' arithmetic
+D1: 1866 right, 0 wrong of 1866. D2: 71 refused as required, 0 answered of 71
+D4 MaxMinusMin: D1 1866 right 0 wrong; D2 54 refused 17 answered
+D4 GuardDropped: D1 953 right 913 wrong; D2 71 refused 0 answered
+D4 BelowOrEqual: D1 1809 right 57 wrong; D2 71 refused 0 answered
+program id ea4bea6d6269fb645d6d95d07c7fbefc1e4098fc6eb27e78d21f04162095aec6
+test abs_diff_stage_d ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.80s
+job exit 0 at 04:46:57
