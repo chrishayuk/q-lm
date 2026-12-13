@@ -94,3 +94,4 @@ The diff from ca5c4e7 touches only crates/qlm-block (numeric_step.rs, session.rs
 - **V5: PASS.** Nothing outside qlm-block.
 
 **Result: PASS on V1–V5** for 0bc9342 (tree 63728b38), assuming the engine's full gate passes.
+- **Carry-over to 1a0211e (tree 154d6ce6):** one test-only commit on 0bc9342 (+66 lines in tests/cases/numeric_offer.rs), adding `no_reader_of_committed_state_returns_an_offered_or_expired_result`. No source changes, so the PASS on V1–V5 carries over. The new test strengthens V3: no reader conflates expired or offered with committed.
