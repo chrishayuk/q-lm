@@ -38,3 +38,15 @@ Section 1 keeps "a push-only prompt of ordinary words makes no read and writes n
 ## Summary for Delivery
 
 (a) is the portable choice. Request: expired offers are absent edges in the fixtures' dumps. Raise: observation-dependent laziness; preferably state the graph for read-at-every-position. VINDEX3 is not affected.
+
+## Interoperability review: a merge gate (owner, about 20:45, via Delivery). Criteria frozen before seeing the amended contract or the PR.
+
+Pass requires all of the following, checked against the amended contract and the PR diff by source reading:
+
+- **V1, no active leftover offers.** After expiry, no `offered` edge from the Goal to an expired Result remains, at any weight. The fixtures' graph dumps show it absent, and a test asserts it.
+- **V2, one authoritative graph.** Lazy (push-only) and eager (read-then-push) execution give equivalent authoritative graph state. Either they are identical, or the contract lists the exact non-authoritative differences and they are excluded from the authoritative dump by rule, not case by case. A test compares the graph dumps of both modes on the same documents, including SPELL and sign-word documents.
+- **V3, expiry distinct from rejection.** An offer that expires is marked differently from a Result the selector rejected: a distinct status, relation or attribute. A test or fixture tells them apart, and no reader conflates them.
+- **V4, graph-native and portable.** Growing nodes with status overwrite, and expiry as one atomic settlement (a refused settlement leaves no state, tested). Nothing is kept in a private store outside the graph for what the contract moves onto it (section 3). No new mechanism that the declared typed-graph model could not express: nodes with kinds and attributes, typed edges, append plus overwrite.
+- **V5, VINDEX3 unaffected.** No change to the larql repository, the VINDEX3 format or codec, or VINDEX's qualified ports.
+
+Anything outside these (arithmetic parity, SVAMP and bAbI) belongs to the engine's gates and Delivery's verification, not this review.
