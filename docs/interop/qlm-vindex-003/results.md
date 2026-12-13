@@ -229,3 +229,13 @@ DEL3-A4 is therefore portable to its slot stage, as DEL1N is. The A4-id note fro
 **What it shows:** with parameters as operands, a refit (DEL1N → DEL3-A4) changes data only. Every definition id is unchanged. The A4-id finding of this morning is resolved for the definitions.
 **What it does not show:** slot failure semantics and native state; slots stay partial.
 **Record:** `results/stage-h.txt`. **Lesson:** compare programs in their parsed, canonical form, not as source JSON. Future identity gates will be worded that way, from the next frozen stage on.
+
+## Stage A5: DEL3-A5 through 3a-3c (13 Dec, 12:37-12:50; harness at 19cd553ed by amendment 1)
+
+| gate | result |
+|---|---|
+| A5-1 | **pass.** Same choice as native at every position, worst difference 2.84e-14, at 3a, 3b and 3c on exact_inputs and at 3c on slot_inputs |
+| A5-2 | **pass.** A5's `program` equals DEL3-A4's as JSON at every cut (both exported by today's export.py): no new code |
+| A5-3 | **pass.** The 13 operands that differ are all exact-memory data: x.count_1-5, x.ctx_2-5, x.next_2-5 (the counts rebuilt with 527 more answer pairs) |
+
+DEL3-A5, the latest frozen delivery model, ports through 3a-3c with no new code. 3c stays partial (failure semantics and native state unqualified). Record: `results/stage-a5.txt`.

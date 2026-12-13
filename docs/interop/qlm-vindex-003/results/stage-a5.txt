@@ -1,0 +1,17 @@
+== A5-1 3a exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== A5-1 3b exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== A5-1 3c exact_inputs
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.13e-14 
+  G2 PASS  G3 PASS
+== A5-1 3c slot_inputs
+  logp       positions   191 values   1628466 different choices    0 shape    0 max |diff| 2.84e-14 
+  G2 PASS  G3 PASS
+== A5-2 and A5-3
+  3a: A5-2 program equal to A4's True; A5-3 13 operands differ, all exact-memory data True: ['x.count_1', 'x.count_2', 'x.count_3', 'x.count_4', 'x.count_5', 'x.ctx_2', 'x.ctx_3', 'x.ctx_4', 'x.ctx_5', 'x.next_2', 'x.next_3', 'x.next_4', 'x.next_5']
+  3b: A5-2 program equal to A4's True; A5-3 13 operands differ, all exact-memory data True: ['x.count_1', 'x.count_2', 'x.count_3', 'x.count_4', 'x.count_5', 'x.ctx_2', 'x.ctx_3', 'x.ctx_4', 'x.ctx_5', 'x.next_2', 'x.next_3', 'x.next_4', 'x.next_5']
+  3c: A5-2 program equal to A4's True; A5-3 13 operands differ, all exact-memory data True: ['x.count_1', 'x.count_2', 'x.count_3', 'x.count_4', 'x.count_5', 'x.ctx_2', 'x.ctx_3', 'x.ctx_4', 'x.ctx_5', 'x.next_2', 'x.next_3', 'x.next_4', 'x.next_5']
+### end, first failure exit 0
