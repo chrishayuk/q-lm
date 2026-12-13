@@ -31,3 +31,10 @@ Approved by the owner about 11:25 (decisions-2026-12-13.md). Version 5 stays exp
 - **MIX-0's frozen gates X1-X5 and its controls:** they need the adapter.
 - **Container storage of program and contract objects, and open-time verification (2.5):** next.
 - **Native mixed execution:** not shown until the adapter runs the real executor.
+
+## MIX-0 against the native executor: status, 13 Dec 15:10
+
+- The engine's execution-contract stack #110–#114 is on qlm main at 24a39b0. That includes #111, checked execution, and #113, the shared conformance fixtures.
+- **Open:** the engine says checked execution does not yet cover the invoke and cycle paths. X1–X5 wait for that.
+- Asked the engine whether main has a public entry point that runs one acquired program by (program id, contract id), with typed integer arguments and a step limit, and returns the outcome and the native receipt. That is the call the host adapter needs. Answer pending; nothing will be built around it in the meantime.
+- Until then MIX-0 qualifies the plumbing only (recorded-receipt double, larql 757368477).
