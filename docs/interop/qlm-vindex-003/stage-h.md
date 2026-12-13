@@ -22,3 +22,5 @@ The controls become operand edits: exchanged (k ↔ w), product (k = 1), g_excha
 **Not claimed:** H says nothing about slot failure semantics or native state, which stay unqualified (slots remains partial). G3 and Gb3 stand as reported.
 **Bounds:** through memrun; 2 threads, 10 GB, 60 minutes for each job.
 **Predictions:** H1 and H3 pass. H2 passes if nothing else in the program depends on the checkpoint; if it fails, the differing keys name what still does.
+
+**Amendment 1 (12:20, before any gate ran):** the harness is `declared_program` built at 19cd553ed (scratch `dp3`), not 66b878b3a. The 66b878b3a build waited about 40 minutes for the shared build slot without being admitted. The two differ only in `write_at`'s cost accounting and the names of its refusals, and neither enters any gate here: no gate depends on a budget refusal or an error name. Gates, inputs and tolerances are unchanged.

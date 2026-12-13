@@ -12,3 +12,5 @@
 **Run after stage H** (it needs stage H's A4 artifacts and its composer). If stage H fails, A5 is not run until the cause is known.
 **Not claimed:** slots stays partial (failure semantics and native state unqualified). Reading the checkpoint with the e955b97 reader is assumed; a read error is recorded, not worked around.
 **Bounds:** through memrun; 2 threads, 10 GB, 60 minutes.
+
+**Amendment 1 (12:20, before any gate ran):** the harness is `declared_program` built at 19cd553ed (scratch `dp3`), not 66b878b3a. The 66b878b3a build waited about 40 minutes for the shared build slot without being admitted. The two differ only in `write_at`'s cost accounting and the names of its refusals, and neither enters any gate here: no gate depends on a budget refusal or an error name. Gates, inputs and tolerances are unchanged.
