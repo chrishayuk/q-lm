@@ -50,3 +50,26 @@ Pass requires all of the following, checked against the amended contract and the
 - **V5, VINDEX3 unaffected.** No change to the larql repository, the VINDEX3 format or codec, or VINDEX's qualified ports.
 
 Anything outside these (arithmetic parity, SVAMP and bAbI) belongs to the engine's gates and Delivery's verification, not this review.
+
+## Review result: engine/stage-numeric ca5c4e7 and amendment 1 (13 Dec ~21:05), against frozen V1–V5
+
+Method: source reading of the diff from 3f8d0ac, the amendment and the tests. Nothing was run; the engine's full gate is running separately.
+
+- **V1, no active leftover offers: PASS.** In `expire`, every candidate is marked expired, the Goal's `candidate` edges are removed and only the asked Result's is re-added, and the holder's `numeric.offer` edge is removed. No new `offered` relation exists: an active offer is a `candidate` edge on a Goal held by `numeric.offer`. Tests: `an_offer_lives_through_a_signed_spelled_value_and_then_expires` (no edge reaches an expired Result, numeric_offer.rs:266) and compose_numeric.rs:618.
+- **V2, one authoritative graph: PASS.**
+  - `lazy_and_eager_reads_leave_the_same_graph`: nine documents (plain, spelled, signed, signed-spelled, not offered, two questions), three modes (push-only, read every position, read three times). It compares graph dumps, policy-call counts, traces, words and the next distribution, and checks there are no open regions.
+  - The one exclusion is stated as a rule: the pending position's read exists only if asked for.
+  - **Note (not a fail):** the test's `dump` covers named attributes and one-value rows. It omits multi-value rows (`spell.key`, `spell.word.<n>`, the copy rows) and unnamed attributes. Every numeric fact is covered. Suggested hardening: enumerate every type in `g.types`.
+- **V3, expiry distinct from rejection: PASS.** `status/expired` is a separate Boolean attribute (quantity/graph.rs:226–238), and the read never writes `rejected`. Tests assert committed ≠ expired (compose_numeric.rs:605) and that neither expired nor rejected marks appear where they must not (numeric_offer.rs:224, 256).
+- **V4, graph-native and atomic: FAIL (one sub-point).**
+  - Met: nodes only grow, status is overwritten, a refused read leaves nothing (it runs in a region), the budget refusal is named and tested, there is no private store for the section 3 facts (the session keeps the policy, a trace report and a diagnostic count), and everything is kinds, attributes, rows and edges.
+  - **Not met: "expiry as one atomic settlement (a refused settlement leaves no state, tested)".**
+    - `settle` calls `g.room_for(0, &edges)` first. That checks new nodes and edges only (qlm-wgraph state.rs:202), not dense values or attributes.
+    - It then writes `set_dense`, `write_said`, `remove_edges`, `add_edge` and the expiry's `set_attr` in turn. A dense-budget refusal part-way can leave a partial settlement on the document graph.
+    - No test forces a refusal mid-settlement. The amendment records this as open.
+  - **Minimal remedy, without the graph-write list's new kinds** (which are not needed for this gate):
+    - extend the pre-check to cover the dense values (and any nodes `write_said` adds) that the settlement will write;
+    - add one test whose budget refuses part-way, asserting the graph dump is unchanged and the session is intact.
+- **V5, VINDEX3 unaffected: PASS.** The diff touches only crates/qlm-block; nothing in larql, the VINDEX3 format or codec, or VINDEX's qualified ports.
+
+**Result: FAIL on V4 alone.** It turns to PASS once the settlement's pre-check covers dense values and nodes and a mid-settlement refusal test shows no state change. The other debts the amendment lists (trace records without raw policy scores, the graph-write list kinds) are outside V1–V5.
