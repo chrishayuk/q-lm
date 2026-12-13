@@ -46,3 +46,13 @@ One job at a time, 2 threads, 4 GB, 60 minutes, through the shared runner. If in
 - `exp` and `tanh` come from the platform's mathematics library. The claim is for this machine and toolchain.
 - Random tokens test arithmetic, not language. Nothing here measures quality, and nothing about serving speed follows from it.
 - The container of B5 holds GPT-2's weights. It stays in scratch, is deleted afterwards, and never enters QLM learning.
+
+## Amendment 1, 04:23, before any gate of stage B has run
+
+**B5 cannot run as written.** `larql vindex3 program run` prints chosen words, not scores, and its vocabulary is words separated by spaces, which GPT-2's tokens are not.
+B5 becomes, with nothing else changed:
+- the container is written by `write_program_container` and opened by `ProgramContainer::open`, the code the command uses;
+- every operand read back from the container has the bytes of its source, and input 1, run from the container's own program and operands, gives the logits of B1 bit for bit;
+- `larql vindex3 program verify` and `inspect` accept it in a process that cannot read `gpt2.vindex3` (`sandbox-exec`).
+
+Running the generator through the command line is left out, and is reported as not tested.
