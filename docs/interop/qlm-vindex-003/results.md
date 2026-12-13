@@ -24,6 +24,6 @@
 2. The rotation reads as `x C + swap(x) S`, not as the textbook formula. A reader needs the note above.
 
 **Limits, as stated beforehand.** `sin`, `cos`, `pow` and `exp` are this machine's and this toolchain's (macOS, Rust 1.98). Seeded weights, 2 layers, width 64: nothing about trained models.
-The program is about 640 lines of test code, beside 410 for GPT-2.
+The builder is 422 lines and its gates 370, beside 412 for GPT-2's builder. The runtime grew by 72 lines and its tests by 36.
 
 **Next:** stage B (trained GPT-2 small), criteria frozen in `stage-b.md` before this result.
