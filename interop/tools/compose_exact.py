@@ -87,6 +87,8 @@ if SLOTS:  # stage G: the checkpoint's slot stage, after the mask (3c)
     V_ = b["vocabulary"]["size"] + 1; C_ = man["config"]["slots"]["read"]["n_classes"]
     gdefs, gregs, gops, gsrc, push, apply = slots_program.build(man, arr, put, V_, C_, END)
     ctl = {"refuse": {"conflict": "refuse"}, "no_reverse": {"no_reverse": True}, "no_hop": {"no_hop": True}, "no_cond": {"no_cond": True}, None: {}}[CONTROL]
+    nohop = gdefs.pop("g_weights_nohop")
+    if CONTROL == "no_hop": gdefs["g_weights"] = nohop
     prog["definitions"] |= gdefs; prog["regions"] |= gregs
     for name, e in prog["entries"].items():
         if e["input"] is not None: e["body"] += push(e["input"].get("only") == END, ctl)

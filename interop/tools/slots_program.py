@@ -14,6 +14,11 @@ def anyi(m, out):  # 1 when an integer 0/1 vector holds a 1, as an integer of sh
     return [s(f"{out}_f", "cast", m, to="f64"), s(f"{out}_s", "select", f"{out}_f", count=1, keep="positive", ties="lowest_index"),
             s(f"{out}_n", "length", f"{out}_s"), s(out, "reshape", f"{out}_n", shape=[1])]
 
+def labelled(span, at1, n, label, out):  # 1 where the next token is the label: the lookahead by a clipped take, the last position masked
+    return eqi(at1, n, f"{out}_last") + [s(f"{out}_c", "sub", at1, f"{out}_last")] + eqi(span, label, f"{out}_is") + [
+        s(f"{out}_nx", "take", f"{out}_is", f"{out}_c", axis=0), const(f"{out}_1", 1, "i64"), s(f"{out}_nl", "sub", f"{out}_1", f"{out}_last"),
+        s(out, "mul", f"{out}_nx", f"{out}_nl")]
+
 def find(keys, key, out):  # rows whose key equals key, ascending (the exact memory's equality scan)
     return [s(f"{out}_d", "sub", keys, key), s(f"{out}_r", "cast", f"{out}_d", to="f64"), s(f"{out}_q", "map", f"{out}_r", func="square"),
             s(f"{out}_e", "reduce", f"{out}_q", func="sum"), const(f"{out}_1", "1.0"), s(f"{out}_o", "min", f"{out}_e", f"{out}_1"),
@@ -47,7 +52,7 @@ def build(man, arrays, h_put, V, C, END):
         if (pk[i] == pk[i - 1]).all(): assert pn[i] > pn[i - 1]
     assert pn.max() < V
     op("post_keys", pk, "i64", "slots_post_keys"); op("post_next", pn, "i64", "slots_post_next (u4 as i64)"); op("post_count", pc, "f64", "slots_post_count")
-    op("minus2", np.array([-1, -1]), "i64", "the context key before the start"); op("minus1", np.array([-1]), "i64", "none")
+    op("minus2", np.array([-1, -1]), "i64", "the context key before the start"); op("minus1", np.array([-1]), "i64", "none"); op("minus3", np.array([-1, -1, -1]), "i64", "scratch: none")
     LABEL, QUESTION, REC, RHO = rules["label"], rules["question"], sc["recency"], sc["rho"]
     a_, b_, post_k = rd["a"], rd["b"], rd["post_k"]
 
@@ -55,8 +60,7 @@ def build(man, arrays, h_put, V, C, END):
     # the keys a span addresses (compose/rules.rs focus), as a 0/1 mask over the vocabulary
     defs["g_focus"] = define("span last has addr pron", [
         s("n", "length", "span"), s("at", "range", "n"), const("one_i", 1, "i64"), s("at1", "add", "at", "one_i"),
-        const("m1", -1, "i64"), s("m1v", "reshape", "m1", shape=[1]), s("ext", "concat", "span", "m1v"), s("nxt", "take", "ext", "at1", axis=0),
-        const("label", LABEL, "i64")] + eqi("nxt", "label", "lab") + [
+        const("label", LABEL, "i64")] + labelled("span", "at1", "n", "label", "lab") + [
         s("nl", "sub", "one_i", "lab"), s("nlf", "cast", "nl", to="f64"),
         s("ai", "take", "addr", "span", axis=0), s("af", "cast", "ai", to="f64"), s("hj", "take", "has", "span", axis=0), s("aj", "max", "af", "hj"),
         s("kc", "mul", "nlf", "aj"), s("keyed0", "group", "kc", "span", func="sum", size=V), const("one", "1.0"), s("keyed", "min", "keyed0", "one"),
@@ -123,6 +127,7 @@ def build(man, arrays, h_put, V, C, END):
         "g_last": {"dtype": "i64", "shape": [1], "growth": "fixed", "init": {"operand": "g.minus1"}, "reset": "sequence"},
         "g_cond": {"dtype": "i64", "shape": [1], "growth": "fixed", "init": {"operand": "g.minus1"}, "reset": "sequence"},
         "g_carry": {"dtype": "f64", "shape": [V], "growth": "fixed", "init": "zeros", "reset": "sequence"},
+        "g_tmp": {"dtype": "i64", "shape": [3], "growth": "fixed", "init": {"operand": "g.minus3"}, "reset": "sequence"},
         "g_w": {"dtype": "f64", "shape": [V], "growth": "fixed", "init": "zeros", "reset": "sequence"},
     }
 
@@ -138,26 +143,36 @@ def build(man, arrays, h_put, V, C, END):
             return b + [s("", "append", "token", region="g_span")]
         S = "g_S"
         b += [s(S, "read", region="g_span"), s("g_L", "read", region="g_last"), s("g_clk", "read", region="g_clock"), s("g_tim0", "read", region="g_tim"),
-              call("g_hk0 g_wa0", "g_held", "g_tim0"),
-              call("g_carry_new", "g_focus", S, "g_L", "g_hk0", "@g.addr", "@g.pron"), s("", "write", "g_carry_new", region="g_carry"),
+              call("g_hk0 g_wa0", "g_held", "g_tim0", label="g_held_commit"),
+              call("g_carry_new", "g_focus", S, "g_L", "g_hk0", "@g.addr", "@g.pron", label="g_focus_carry"), s("", "write", "g_carry_new", region="g_carry"),
               s("g_n", "length", S), s("g_at", "range", "g_n"), s("g_at1", "add", "g_at", "g_i1"), const("g_m1", -1, "i64"), s("g_m1v", "reshape", "g_m1", shape=[1]),
-              s("g_ext", "concat", S, "g_m1v"), s("g_nxt", "take", "g_ext", "g_at1", axis=0), const("g_label", LABEL, "i64"), const("g_quest", QUESTION, "i64")]
-        b += eqi("g_nxt", "g_label", "g_labn") + [s("g_nl", "sub", "g_i1", "g_labn")] + eqi(S, "g_label", "g_isl") + eqi(S, "g_quest", "g_isq") + anyi("g_isq", "g_qf")
+              const("g_label", LABEL, "i64"), const("g_quest", QUESTION, "i64")]
+        b += labelled(S, "g_at1", "g_n", "g_label", "g_labn") + [s("g_nl", "sub", "g_i1", "g_labn")] + eqi(S, "g_label", "g_isl") + eqi(S, "g_quest", "g_isq") + anyi("g_isq", "g_qf")
         b += [s("g_nr", "reshape", "g_n", shape=[1]), s("g_nm1", "sub", "g_nr", "g_i1v")] + posi("g_nm1", "g_ne") + [
               s("g_nq", "sub", "g_i1", "g_qf"), s("g_writes", "mul", "g_ne", "g_nq"),
-              # p: after the last label (0 if none)
+              # p: the first position after the last label (0 if none); the token there, the first candidate below and the first token, each or -1,
+              # through the scratch region (cleared to -1, then write_at of the 0 or 1 selected tokens)
               s("g_islf", "cast", "g_isl", to="f64"), s("g_at1f", "cast", "g_at1", to="f64"), s("g_lsc", "mul", "g_islf", "g_at1f"),
-              s("g_ll", "select", "g_lsc", count=1, keep="positive", ties="lowest_index"), s("g_ll1", "add", "g_ll", "g_i1"), const("g_z", 0, "i64"),
-              s("g_zv", "reshape", "g_z", shape=[1]), s("g_lle", "concat", "g_ll1", "g_zv"), s("g_p", "take", "g_lle", "g_zv", axis=0),
-              s("g_wp", "take", "g_ext", "g_p", axis=0)] + posi("g_wp", "g_vp") + [s("g_wps", "mul", "g_wp", "g_vp"),
+              s("g_L1", "reduce", "g_lsc", func="max", keep=True), s("g_dp", "sub", "g_at1f", "g_L1"), const("g_zf", "0.0"), const("g_onef", "1.0"),
+              s("g_dp0", "max", "g_dp", "g_zf"), s("g_after", "min", "g_dp0", "g_onef"),
+              s("g_selp", "select", "g_after", count=1, keep="positive", ties="lowest_index"), const("g_z", 0, "i64"), s("g_zv", "reshape", "g_z", shape=[1]),
+              s("", "clear", region="g_tmp"), s("g_wpv", "take", S, "g_selp", axis=0), s("g_r0", "mul", "g_selp", "g_z"),
+              s("", "write_at", "g_r0", "g_wpv", region="g_tmp", conflict="refuse"),
+              s("g_atf", "cast", "g_at", to="f64"), s("g_atm", "min", "g_atf", "g_onef"), s("g_first", "sub", "g_onef", "g_atm"),
+              s("g_sel0", "select", "g_first", count=1, keep="positive", ties="lowest_index"), s("g_s0v", "take", S, "g_sel0", axis=0),
+              const("g_two", 2, "i64"), s("g_r2a", "mul", "g_sel0", "g_z"), s("g_r2", "add", "g_r2a", "g_two"),
+              s("", "write_at", "g_r2", "g_s0v", region="g_tmp", conflict="refuse")]
+        b += [s("g_tmpa", "read", region="g_tmp"), s("g_wp", "take", "g_tmpa", "g_zv", axis=0)] + posi("g_wp", "g_vp") + [s("g_wps", "mul", "g_wp", "g_vp"),
               s("g_prw0", "take", "@g.pron", "g_wps", axis=0), s("g_prw", "mul", "g_prw0", "g_vp"), s("g_vlw0", "take", "@g.value", "g_wps", axis=0),
               s("g_vlw", "mul", "g_vlw0", "g_vp")] + posi("g_L", "g_hasl") + [
               s("g_tA", "mul", "g_prw", "g_hasl"), s("g_ntA", "sub", "g_i1", "g_tA"), s("g_tB", "mul", "g_ntA", "g_vlw"),
               # otherwise the first unlabelled entity, or pronoun (giving last)
               s("g_aS", "take", "@g.addr", S, axis=0), s("g_pS", "take", "@g.pron", S, axis=0), s("g_pl", "mul", "g_pS", "g_hasl"),
               s("g_or1", "add", "g_aS", "g_pl"), s("g_or2", "mul", "g_aS", "g_pl"), s("g_or", "sub", "g_or1", "g_or2"), s("g_cand", "mul", "g_nl", "g_or"),
-              s("g_candf", "cast", "g_cand", to="f64"), const("g_onef", "1.0"), s("g_onefv", "reshape", "g_onef", shape=[1]), s("g_cande", "concat", "g_candf", "g_onefv"),
-              s("g_jf", "select", "g_cande", count=1, keep="positive", ties="lowest_index"), s("g_sf", "take", "g_ext", "g_jf", axis=0)] + posi("g_sf", "g_found") + [
+              s("g_candf", "cast", "g_cand", to="f64"), s("g_jf", "select", "g_candf", count=1, keep="positive", ties="lowest_index"),
+              s("g_sfv", "take", S, "g_jf", axis=0), s("g_rw1a", "mul", "g_jf", "g_z"), s("g_rw1", "add", "g_rw1a", "g_i1"),
+              s("", "write_at", "g_rw1", "g_sfv", region="g_tmp", conflict="refuse"), s("g_tmpb", "read", region="g_tmp"),
+              s("g_sf", "take", "g_tmpb", "g_i1v", axis=0)] + posi("g_sf", "g_found") + [
               s("g_sfs", "mul", "g_sf", "g_found"), s("g_af0", "take", "@g.addr", "g_sfs", axis=0), s("g_af", "mul", "g_af0", "g_found"),
               s("g_c1", "mul", "g_af", "g_sf"), s("g_naf", "sub", "g_i1", "g_af"), s("g_c2", "mul", "g_naf", "g_L"), s("g_fsub", "add", "g_c1", "g_c2"),
               s("g_ntB", "sub", "g_i1", "g_tB"), s("g_nAB", "mul", "g_ntA", "g_ntB"), s("g_tC", "mul", "g_nAB", "g_found"), s("g_nf", "sub", "g_i1", "g_found"), s("g_tN", "mul", "g_nAB", "g_nf"),
@@ -182,7 +197,7 @@ def build(man, arrays, h_put, V, C, END):
         b += [s("g_l1", "mul", "g_do", "g_subj"), s("g_nd", "sub", "g_i1", "g_do"), s("g_l2", "mul", "g_nd", "g_L"), s("g_Lnew", "add", "g_l1", "g_l2"),
               s("", "write", "g_Lnew", region="g_last"),
               # the condition for the next span: a question's token after its last label (its first token when it ends with the label)
-              s("g_f0", "take", "g_ext", "g_zv", axis=0), s("g_cw1", "mul", "g_vp", "g_wp"), s("g_nvp", "sub", "g_i1", "g_vp"), s("g_cw2", "mul", "g_nvp", "g_f0"),
+              const("g_twoi", 2, "i64"), s("g_twov", "reshape", "g_twoi", shape=[1]), s("g_f0", "take", "g_tmpb", "g_twov", axis=0), s("g_cw1", "mul", "g_vp", "g_wp"), s("g_nvp", "sub", "g_i1", "g_vp"), s("g_cw2", "mul", "g_nvp", "g_f0"),
               s("g_ctok", "add", "g_cw1", "g_cw2"), s("g_cq1", "mul", "g_qf", "g_ctok"), s("g_nqf", "sub", "g_i1", "g_qf"), s("g_cq2", "mul", "g_nqf", "g_m1v"),
               s("g_cnew", "add", "g_cq1", "g_cq2"), s("", "write", "g_cnew", region="g_cond"), s("", "clear", region="g_span")]
         return b
@@ -194,10 +209,7 @@ def build(man, arrays, h_put, V, C, END):
              call("g_hk g_wa", "g_held", "g_tim2"), call("g_fc", "g_focus", "g_span2", "g_last2", "g_hk", "@g.addr", "@g.pron"),
              s("g_fs", "reduce", "g_fc", func="sum", keep=True), const("g_one", "1.0"), s("g_ne2", "min", "g_fs", "g_one"), s("g_carry2", "read", region="g_carry"),
              s("g_nne", "sub", "g_one", "g_ne2"), s("g_cpart", "mul", "g_nne", "g_carry2"), s("g_fe", "add", "g_fc", "g_cpart")]
-        if controls.get("no_hop"):
-            b += [call("g_W", "g_weights_nohop", "g_fe", "g_wa", "g_val2")]
-        else:
-            b += [call("g_W", "g_weights", "g_fe", "g_wa", "g_val2")]
+        b += [call("g_W", "g_weights", "g_fe", "g_wa", "g_val2")]  # the no_hop control replaces the definition (rho 0), see compose_exact.py
         b += [s("", "write", "g_W", region="g_w"), s("g_key", "read", region="g_recent"), s(cond, "read", region="g_cond")]
         if controls.get("no_cond"):
             cond = "@g.minus1"
