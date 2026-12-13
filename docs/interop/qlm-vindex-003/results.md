@@ -101,3 +101,27 @@ every pair was refused at admission and no arithmetic ran. Those runs are not re
 **What it shows, and what not.** A bounded acquired program can be carried exactly, refusals included, in the form as it is. The cost: every node is computed whatever
 the path (guards make that safe), the step count is not the native one (native: 1 or 3 steps; here, all of it every time), and "refuse unless" is written as an index
 out of range. A program whose step count depends on a value (`multiply`) still cannot be expressed.
+
+# Stage E: result
+
+**Passed, every gate, 2026-12-13 04:53.** DEL1N cut at its exact stage: 001's base program and 002's exact memory, merged by `tools/compose_exact.py` with the
+checkpoint's own settings (k_base 0.7, w 0.3, floor 1e-30, prefix [END]), against native `ComposedSession` at `e955b97` with only that stage configured.
+Record: `results/stage-e.txt`.
+
+| gate | result |
+|---|---|
+| E1 | 401 positions, 3,418,926 log-probabilities: every choice identical, largest difference 4.3e-14 (bound 1e-12) |
+| E2 | imported twice: the same container and the same output bytes |
+| E3 | all three controls fail: weights exchanged (up to 12.6), the prefix dropped (2.8), k_base = 1 (13.3) |
+
+Reported: native's array and graph read paths give the same bits. The merged program runs in 30.7 s interpreted on one thread.
+
+**No new operation, no new definition form.** The mix is 15 statements in the engine's order, including `z - (top + ln(sum))` rather than the program library's `log_softmax`
+(`d - ln(sum)`), which rounds differently.
+
+**Defects on the way, fixed before any result was counted** (`../qlm-vindex-002/results/failures.md`): the comparison tool requires the same stages on both sides, and
+the native trace records only the composed scores, so the program's trace was cut to those (`tools/only.py`); the prefix control left its operand unread and was
+refused at admission.
+
+**This is not DEL1N.** It is DEL1N cut at 3a. The mask (3b), slots (3c), spelling (3d) and the numeric read are not represented. 3c and 3d are the real tests of the form
+for QLM (`next.md`).

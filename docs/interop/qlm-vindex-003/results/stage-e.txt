@@ -1,0 +1,23 @@
+# stage E, 2026-12-13. native: interop/native/src/bin/composed_reference.rs at e955b97; program: tools/compose_exact.py; harness dp3 (research/vindex-003 at ec3d3a4f4)
+native array path against graph path: 401 positions, 3,418,926 values, 0 with other bits
+== E1 (interpreted, 30.7 s, 1 thread): the composed scores only, as the native trace records only them (tools/only.py)
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 4.26e-14 values with other bits 1729645
+  top-1 differences 0; G2 PASS  G3 PASS
+== E2
+  identical container
+  identical output bytes
+== E3 controls: each must fail E1
+-- exchanged
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.26e+01 values with other bits 3418926
+  G2 PASS  G3 FAIL
+Error: Parse("program container: program refused: operand x.prefix is neither read nor listed as carried")
+job exit 1 at 04:53:07
+# no_prefix as first built left its operand unread and was refused at admission: a control defect, fixed; then:
+== E3 controls: each must fail E1
+-- no_prefix
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 2.78e+00 values with other bits 1889930
+  G2 PASS  G3 FAIL
+-- product
+  logp       positions   401 values   3418926 different choices    0 shape    0 max |diff| 1.33e+01 values with other bits 3418926
+  G2 PASS  G3 FAIL
+job exit 0 at 04:53:31
