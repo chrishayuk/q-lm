@@ -9,7 +9,7 @@ QLM's exact memory, 5.6 million rows, is bit-identical to native.
 
 **Recommendation.** Do not widen the production specification yet. Keep version 5 reserved and experimental. Section 9 gives the conditions.
 
-Nothing is merged or pushed. LARQL branch `research/declared-program`, on `74cd7e49c`. Protocol: `protocol.md`, with 3 amendments, each
+**Every gate has closed** (2026-12-13, 04:08). Nothing is merged or pushed. LARQL branch `research/declared-program`, head `0559fabdf`, on `74cd7e49c`. Protocol: `protocol.md`, with 3 amendments, each
 written before the gates it affects.
 
 ## 1. Results against the protocol
@@ -18,11 +18,11 @@ written before the gates it affects.
 |---|---|---|
 | B1 container bytes | pass | 106 files from 16 containers, none different; the changed-byte control is noticed |
 | B2 execution | pass | 92 executions on the reference and production backends, stepped, resumed and in batch; no bit differs; control noticed |
-| B3 LARQL's suites | @@B3@@ | |
+| B3 LARQL's suites | pass, after one fix | 5 crates, 13,507 tests, 0 failed (`results/b3.txt`). First run: one `larql-cli` failure, the branch's. It did not regenerate LARQL's list of commands. Regenerated, rerun clean. Lint and formatting pass |
 | B4 old readers | **partial** | no released command accepts the container as a model, changes it, or writes one from it. Several refuse without naming the version (section 2) |
 | B5 new reader | pass | base and branch gave the same text for all 42 commands. Only `larql vindex3 program` opens the form |
 | B6 pairings | pass | 9 pairings of index and graph versions, each refused or opened as declared |
-| B7 frozen code | pass | no change in the frozen paths. 8 existing files gain 24 lines and lose none (section 8) |
+| B7 frozen code | pass | no change in the frozen paths. 8 existing source files gain 24 lines and lose none, and 2 generated files list the new command (section 8) |
 | N1 GPT-2 | **pass** | 17,472 values bit-identical: logits, and the state after each attention and layer |
 | N3 N4 | pass | 17th position refused by both; all 6 defects fail, including one sum taken in descending order (141 of 768 values, at most 3e-8) |
 | N5 N6 | report | production differs from the reference in 6,807 values, at most 6e-8. Reference batch and stepped: same bits |
@@ -137,7 +137,7 @@ faster arithmetic, and that changes bits: those kernels would be *certified* or 
 | `larql-vindex::format::program`: the container | about 730 | about 370 |
 | `larql-inference::program`: session and chooser | about 400 | about 240 |
 | `larql vindex3 program`: three verbs | about 120 | none of its own |
-| existing files | 24 added, 0 removed, in 8 files | none changed |
+| existing files | 24 added, 0 removed, in 8 source files; 1 name in 2 generated files | none changed |
 
 `larql-program` depends on serde, serde_json and sha2. 25 operations, no control flow, no recursion, no gradients. The lasting costs:
 

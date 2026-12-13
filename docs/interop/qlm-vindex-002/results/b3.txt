@@ -1,0 +1,46 @@
+# B3: LARQL's own suites on research/declared-program, 2 threads each, through memrun
+# base 74cd7e49c; LARQL's base runs: ~/chris-models/graph-exec/integ-{lql,server,cli}.log, all passed
+
+### larql-vindex at 566e34069, dirty files 0, 01:42:04
+59 binaries: 6510 passed, 0 failed, 22 ignored
+cargo exit 0, 01:57:16
+memrun: vindex-b3-branch-larql-vindex peak 3.29 GB of 8, 913 s, exit 0
+
+### larql-kv at 566e34069, dirty files 0, 02:02:52
+19 binaries: 1588 passed, 0 failed, 24 ignored
+cargo exit 0, 02:05:46
+memrun: vindex-b3-branch-larql-kv peak 1.46 GB of 8, 175 s, exit 0
+
+### larql-inference at 566e34069, dirty files 0, 02:07:53
+37 binaries: 2068 passed, 0 failed, 39 ignored
+cargo exit 0, 02:13:17
+memrun: vindex-b3-branch-larql-inference peak 1.25 GB of 8, 325 s, exit 0
+
+### larql-lql at 566e34069, dirty files 0, 02:31:56
+61 binaries: 1804 passed, 0 failed, 7 ignored
+cargo exit 0, 02:59:06
+memrun: vindex-b3-branch-larql-lql peak 2.52 GB of 8, 1631 s, exit 0
+
+### larql-cli at 566e34069, dirty files 0, 03:31:27
+test documentation_tests::current_documentation_facts_match_clap ... FAILED
+thread 'documentation_tests::current_documentation_facts_match_clap' (42113340) panicked at crates/larql-cli/src/main.rs:563:9:
+test result: FAILED. 1469 passed; 1 failed; 3 ignored; 0 measured; 0 filtered out; finished in 277.35s
+error: test failed, to rerun pass `-p larql-cli --bin larql`
+error: 1 target failed:
+16 binaries: 1536 passed, 1 failed, 7 ignored
+cargo exit 101, 03:41:50
+memrun: vindex-b3-branch-larql-cli peak 2.90 GB of 8, 623 s, exit 101
+
+# the larql-cli failure above is the branch's (results/failures.md, 03:41); rerun on 0559fabdf:
+### larql-cli at 0559fabdf, dirty files 0, 04:03:26
+16 binaries: 1537 passed, 0 failed, 7 ignored
+cargo exit 0, 04:04:56
+memrun: vindex-b3-branch2-larql-cli peak 1.61 GB of 8, 91 s, exit 0
+
+# lint on 0559fabdf
+fmt exit 0
+clippy exit 0
+memrun: vindex-lint peak 3.46 GB of 8, 117 s, exit 0
+
+# 0559fabdf changes only docs/generated/current-facts.{json,md}. In Rust, only larql-cli and vindex-cli read them (include_str), so the four
+# suites run on 566e34069 stand for 0559fabdf. vindex-cli is not one of the five crates of B3.
