@@ -141,3 +141,17 @@ Record: `results/stage-f.txt`.
 The term matters on these inputs: it changes 2,421,384 of the 3,418,926 native values, by up to 1.77. Native's read paths agree to the bit.
 **No new operation.** "Pushed" is a region updated with `group` and `max`. The branch on activity is `a * x + (1 - a) * y`, which is exact for `a` in {0, 1}.
 It is still not DEL1N: slots (3c), spelling (3d) and the numeric read are not represented.
+
+# Stage 3c (slots): not attempted tonight
+
+Stopped at 04:59 by the timebox: there was not enough time left to do it carefully, so nothing was frozen. What it needs, read from `e955b97` (`slots/`, `compose/rules.rs`), is below. It is an assessment, not a result.
+
+- **Store.** A key-to-slot map holding (value, time). A write overwrites, so for a fixed vocabulary V and C slot classes it fits in two fixed regions, `[V, C]` values and times.
+  A commit writes every value of a span into the subject's slots, plus a reverse link for each addressable value. Two values of one class in a span: the later one wins.
+  **Open question:** can a later-write-wins write into one row be built from existing operations (`group` with `max` over positions, then `take`), or does it need a new
+  indexed-write operation? This decides whether 3c needs a new primitive.
+- **Read.** recency^age (`pow`, added in stage A); a successive read, one more step (an unrolled second pass, like `abs_diff`); weights combined by maximum; focus excluded, and consumed values excluded.
+- **Rules.** The subject and focus come from the composition's rules over the label, question, pronoun and topic tokens (checkpoint `composition.slot_rules`). They are data plus case analysis, and the `bucket`/`take` patterns of stage D express such case analysis.
+- **Learned read.** Count tables give λ(k), P(class | k, c) and the post-read continuation. The mix is linear (floored at 1e-300 in the log domain), not log-linear.
+
+Estimate: the largest stage so far, possibly one new operation; to be frozen in daylight. 3d (spelling) is unread.
