@@ -55,6 +55,10 @@ def build(man, arrays, h_put, V, C, END):
     op("minus2", np.array([-1, -1]), "i64", "the context key before the start"); op("minus1", np.array([-1]), "i64", "none"); op("minus3", np.array([-1, -1, -1]), "i64", "scratch: none")
     LABEL, QUESTION, REC, RHO = rules["label"], rules["question"], sc["recency"], sc["rho"]
     a_, b_, post_k = rd["a"], rd["b"], rd["post_k"]
+    # the settings are operands, passed to the definitions (stage H): a refit or retune changes data only
+    for name, v, origin in (("recency", REC, "config.slots.recency"), ("rho", RHO, "config.slots.rho"), ("a", a_, "config.slots.read.a"),
+                            ("b", b_, "config.slots.read.b"), ("post_k", post_k, "config.slots.read.post_k")):
+        op(name, np.array(float(v)), "f64", origin)
 
     defs = {}
     # the keys a span addresses (compose/rules.rs focus), as a 0/1 mask over the vocabulary
@@ -69,23 +73,23 @@ def build(man, arrays, h_put, V, C, END):
         s("ls", "mul", "last", "hasl"), s("hlf", "cast", "hasl", to="f64"), s("oneh", "group", "hlf", "ls", func="sum", size=V),
         s("pm", "mul", "oneh", "cnt1"), s("f0", "add", "keyed", "pm"), s("focus", "min", "f0", "one")], "focus")
     # what the memory holds (contains) and each held slot's decay within its key
-    defs["g_held"] = define("tim", [
+    defs["g_held"] = define("tim rec", [
         s("tf", "cast", "tim", to="f64"), s("t2", "reshape", "tf", shape=[V, C]), s("tmax", "reduce", "t2", func="max", keep=True),
-        s("age", "sub", "tmax", "t2"), const("rec", REC), s("a", "pow", "rec", "age"), const("one", "1.0"), s("pres", "min", "t2", "one"),
+        s("age", "sub", "tmax", "t2"), s("a", "pow", "rec", "age"), const("one", "1.0"), s("pres", "min", "t2", "one"),
         s("hk", "reduce", "pres", func="max"), s("wa", "mul", "a", "pres")], "hk wa")
     # the read's weights (slots/mod.rs weights): first hop, second hop rho·a·a2 (the max over first-hop entries of one value is W1),
     # combined by maximum, the focus keys removed. Excluding the first key from its own second hop changes nothing: every focus key is removed.
-    defs["g_weights"] = define("fe wa val", [
+    defs["g_weights"] = define("fe wa val rho", [
         s("fe2", "reshape", "fe", shape=[V, 1]), s("w1", "mul", "wa", "fe2"), s("w1f", "reshape", "w1", shape=[V * C]),
         s("g1", "group", "w1f", "val", func="max", size=V), const("zero", "0.0"), s("W1", "max", "g1", "zero"),
-        const("rho", RHO), s("bm", "mul", "rho", "W1"), s("bm2", "reshape", "bm", shape=[V, 1]), s("w2", "mul", "bm2", "wa"),
+        s("bm", "mul", "rho", "W1"), s("bm2", "reshape", "bm", shape=[V, 1]), s("w2", "mul", "bm2", "wa"),
         s("w2f", "reshape", "w2", shape=[V * C]), s("g2", "group", "w2f", "val", func="max", size=V), s("W2", "max", "g2", "zero"),
         s("w", "max", "W1", "W2"), const("one", "1.0"), s("keep", "sub", "one", "fe"), s("W", "mul", "w", "keep")], "W")
     # the learned read (slots/read.rs mix): λ, P(class | key, condition), q = (1 - λ) p + λ p_state, floored at 1e-300
-    defs["g_mix"] = define("lp W key cond nk n hk hit lk lam ck cl cc slot_of", find("nk", "key", "fn") + find("hk", "key", "fh") + find("lk", "key", "fl") + [
+    defs["g_mix"] = define("lp W key cond nk n hk hit lk lam ck cl cc slot_of a b", find("nk", "key", "fn") + find("hk", "key", "fh") + find("lk", "key", "fl") + [
         s("nv", "take", "n", "fn", axis=0), s("nn", "reduce", "nv", func="sum", keep=True), s("hv", "take", "hit", "fh", axis=0), s("hh", "reduce", "hv", func="sum", keep=True),
         s("lv", "take", "lam", "fl", axis=0), s("ll", "reduce", "lv", func="sum", keep=True), s("lc", "length", "fl"), s("lc1", "reshape", "lc", shape=[1]), s("haslam", "cast", "lc1", to="f64"),
-        const("a", a_), const("b", b_), s("ha", "add", "hh", "a"), s("na", "add", "nn", "a"), s("nab", "add", "na", "b"), s("rate", "div", "ha", "nab"),
+        s("ha", "add", "hh", "a"), s("na", "add", "nn", "a"), s("nab", "add", "na", "b"), s("rate", "div", "ha", "nab"),
         const("one", "1.0"), s("nol", "sub", "one", "haslam"), s("l1", "mul", "haslam", "ll"), s("l2", "mul", "nol", "rate"), s("lmb", "add", "l1", "l2"),
         s("k3", "concat", "key", "cond"), const("mi", -1, "i64"), s("mi1", "reshape", "mi", shape=[1]), s("k0", "concat", "key", "mi1")]
         + find("ck", "k3", "fc1") + find("ck", "k0", "fc0") + [
@@ -104,18 +108,16 @@ def build(man, arrays, h_put, V, C, END):
         const("fl3", "1e-300"), s("pf", "max", "p", "fl3"), s("out", "map", "pf", func="log"),
         s("o1", "mul", "act", "out"), s("o2", "mul", "noact", "lp"), s("mixed", "add", "o1", "o2")], "mixed")
     # after a value read from the memory (slots/read.rs post): μ = N / (N + post_k) · (max / N)²
-    defs["g_post"] = define("x rkf rkey pk pn pc", find("pk", "rkey", "fp") + [
+    defs["g_post"] = define("x rkf rkey pk pn pc post_k", find("pk", "rkey", "fp") + [
         s("cv", "take", "pc", "fp", axis=0), s("nx", "take", "pn", "fp", axis=0), s("N", "reduce", "cv", func="sum", keep=True), s("mx0", "reduce", "cv", func="max", keep=True),
         s("hn", "length", "fp"), s("hr", "reshape", "hn", shape=[1]), s("hf", "cast", "hr", to="f64"), const("one", "1.0"), s("hp", "min", "hf", "one"),
         s("ap", "mul", "rkf", "hp"), s("nhp", "sub", "one", "hp"), s("Ns", "add", "N", "nhp"), const("zero", "0.0"), s("mx", "max", "mx0", "zero"),
-        s("pmax", "div", "mx", "Ns"), const("pk_", post_k), s("den", "add", "Ns", "pk_"), s("r", "div", "Ns", "den"), s("p2", "mul", "pmax", "pmax"), s("mu", "mul", "r", "p2"),
+        s("pmax", "div", "mx", "Ns"), s("den", "add", "Ns", "post_k"), s("r", "div", "Ns", "den"), s("p2", "mul", "pmax", "pmax"), s("mu", "mul", "r", "p2"),
         s("cnt", "group", "cv", "nx", func="sum", size=V), s("mc", "mul", "mu", "cnt"), s("add_", "div", "mc", "Ns"),
         s("ex", "map", "x", func="exp"), s("omu", "sub", "one", "mu"), s("pb", "mul", "omu", "ex"), s("p", "add", "pb", "add_"),
         const("fl3", "1e-300"), s("pf", "max", "p", "fl3"), s("post", "map", "pf", func="log"),
         s("o1", "mul", "ap", "post"), s("nap", "sub", "one", "ap"), s("o2", "mul", "nap", "x"), s("y", "add", "o1", "o2")], "y")
 
-    nohop = dict(defs["g_weights"]); nohop["body"] = [dict(x, value="0.0") if x.get("let") == ["rho"] else x for x in defs["g_weights"]["body"]]
-    defs["g_weights_nohop"] = nohop
     regions = {
         "g_val": {"dtype": "i64", "shape": [V * C], "growth": "fixed", "init": "zeros", "reset": "sequence"},
         "g_tim": {"dtype": "i64", "shape": [V * C], "growth": "fixed", "init": "zeros", "reset": "sequence"},
@@ -143,7 +145,7 @@ def build(man, arrays, h_put, V, C, END):
             return b + [s("", "append", "token", region="g_span")]
         S = "g_S"
         b += [s(S, "read", region="g_span"), s("g_L", "read", region="g_last"), s("g_clk", "read", region="g_clock"), s("g_tim0", "read", region="g_tim"),
-              call("g_hk0 g_wa0", "g_held", "g_tim0", label="g_held_commit"),
+              call("g_hk0 g_wa0", "g_held", "g_tim0", "@g.recency", label="g_held_commit"),
               call("g_carry_new", "g_focus", S, "g_L", "g_hk0", "@g.addr", "@g.pron", label="g_focus_carry"), s("", "write", "g_carry_new", region="g_carry"),
               s("g_n", "length", S), s("g_at", "range", "g_n"), s("g_at1", "add", "g_at", "g_i1"), const("g_m1", -1, "i64"), s("g_m1v", "reshape", "g_m1", shape=[1]),
               const("g_label", LABEL, "i64"), const("g_quest", QUESTION, "i64")]
@@ -206,17 +208,17 @@ def build(man, arrays, h_put, V, C, END):
         """SlotStage::apply: the read over the current state, mixed with the distribution below it."""
         cond = "g_condr"
         b = [s("g_span2", "read", region="g_span"), s("g_last2", "read", region="g_last"), s("g_tim2", "read", region="g_tim"), s("g_val2", "read", region="g_val"),
-             call("g_hk g_wa", "g_held", "g_tim2"), call("g_fc", "g_focus", "g_span2", "g_last2", "g_hk", "@g.addr", "@g.pron"),
+             call("g_hk g_wa", "g_held", "g_tim2", "@g.recency"), call("g_fc", "g_focus", "g_span2", "g_last2", "g_hk", "@g.addr", "@g.pron"),
              s("g_fs", "reduce", "g_fc", func="sum", keep=True), const("g_one", "1.0"), s("g_ne2", "min", "g_fs", "g_one"), s("g_carry2", "read", region="g_carry"),
              s("g_nne", "sub", "g_one", "g_ne2"), s("g_cpart", "mul", "g_nne", "g_carry2"), s("g_fe", "add", "g_fc", "g_cpart")]
-        b += [call("g_W", "g_weights", "g_fe", "g_wa", "g_val2")]  # the no_hop control replaces the definition (rho 0), see compose_exact.py
+        b += [call("g_W", "g_weights", "g_fe", "g_wa", "g_val2", "@g.rho")]  # the no_hop control sets the operand g.rho to 0, see compose_exact.py
         b += [s("", "write", "g_W", region="g_w"), s("g_key", "read", region="g_recent"), s(cond, "read", region="g_cond")]
         if controls.get("no_cond"):
             cond = "@g.minus1"
         b += [call("g_mixed", "g_mix", lp, "g_W", "g_key", cond, "@g.n_keys", "@g.n", "@g.hit_keys", "@g.hit", "@g.lam_keys", "@g.lam",
                    "@g.class_keys", "@g.class", "@g.class_count", "@g.slot_of"),
               s("g_rkf2", "read", region="g_rkf"), s("g_rkey2", "read", region="g_rkey"),
-              call("g_out", "g_post", "g_mixed", "g_rkf2", "g_rkey2", "@g.post_keys", "@g.post_next", "@g.post_count")]
+              call("g_out", "g_post", "g_mixed", "g_rkf2", "g_rkey2", "@g.post_keys", "@g.post_next", "@g.post_count", "@g.post_k")]
         return b
 
     return defs, regions, ops, src, push, apply

@@ -39,10 +39,16 @@ xops = {"x." + n: o for n, o in x["operands"].items()}
 os.makedirs(f"{OUT}/payloads")
 def put(data): open(f"{OUT}/payloads/{h(data)}", "wb").write(data); return h(data)
 import numpy as np
+# fitted parameters are operands (stage H): a refit changes data, not the definitions
+pops = {}
+def scalar(name, v, origin):
+    pops[name] = {"dtype": "f64", "shape": [], "payload": put(np.float64(float(v)).tobytes())}; psrc[name] = origin
+psrc = {}
+scalar("mix.k", k_base, "config.mixture.exact.k_base"); scalar("mix.w", w, "config.mixture.exact.w"); scalar("mix.floor", floor, "config.mixture.exact.floor")
 if CONTROL != "no_prefix": xops["x.prefix"] = {"dtype": "i64", "shape": [], "payload": put(np.int64(prefix[0]).tobytes())}
 
 # the mix, in the engine's order: k_base * lp + w * ln(max(p, floor)), then z - (top + ln(sum(exp(z - top))))
-MIX = define("lp p", [const("k", k_base), const("w", w), const("floor", floor), s("a", "mul", "k", "lp"), s("pf", "max", "p", "floor"), s("lg", "map", "pf", func="log"),
+MIX = define("lp p k w floor", [s("a", "mul", "k", "lp"), s("pf", "max", "p", "floor"), s("lg", "map", "pf", func="log"),
     s("bw", "mul", "w", "lg"), s("z", "add", "a", "bw"), s("top", "reduce", "z", func="max", keep=True), s("d", "sub", "z", "top"), s("e", "map", "d", func="exp"),
     s("sum", "reduce", "e", func="sum", keep=True), s("l", "map", "sum", func="log"), s("lz", "add", "top", "l"), s("q", "sub", "z", "lz")], "q")
 
@@ -50,7 +56,7 @@ bp = b["program"]; assert not (set(bp["definitions"]) & set(xdefs)) and not (set
 entries = {}
 for name, e in bp["entries"].items():
     xe = xp["entries"]["begin" if name == "begin" else "step"]
-    body = e["body"] + [rename(st, True) for st in xe["body"]] + [call("q", "mix", "logp", X(xe["returns"][-1]))]
+    body = e["body"] + [rename(st, True) for st in xe["body"]] + [call("q", "mix", "logp", X(xe["returns"][-1]), "@mix.k", "@mix.w", "@mix.floor")]
     entries[name] = {"input": e["input"], "returns": e["returns"] + ["q"], "body": body}
 observe = {("base_logp" if k == "logp" else k): v for k, v in bp["observe"].items()} | {"exact_p": X("p"), "logp": "q"}
 prog = {"regions": bp["regions"] | xreg, "definitions": bp["definitions"] | xdefs | {"mix": MIX}, "entries": entries, "observe": observe}
@@ -62,7 +68,8 @@ if MASK:  # stage F: the checkpoint's mask term, after the exact stage
     ma = man["arrays"]["mixture_mask_0"]; mb = open(f"{CK}/{ma['file']}", "rb").read(); assert h(mb) == ma["sha256"]; mk = np.load(f"{CK}/{ma['file']}")
     mi = mk.astype("<i8"); assert set(np.unique(mi)) <= {0, 1} and (mi.astype(mk.dtype) == mk).all() and len(mi) == END + 1
     mops["m.mask"] = {"dtype": "i64", "shape": [len(mi)], "payload": put(mi.tobytes())}; msrc["mixture_mask_0"] = {"npy_sha256": ma["sha256"], "operand": "m.mask", "conversion": "u1 as i64"}
-    prog["definitions"]["mask_term"] = define("lp seen mask", [s("mf", "cast", "mask", to="f64"), const("one", "1.0"), const("gu", gu), const("gs", gs), s("ns", "sub", "one", "seen"),
+    scalar("m.g_unseen", gu, "config.mixture.mask_terms[0].g_unseen"); scalar("m.g_seen", gs, "config.mixture.mask_terms[0].g_seen")
+    prog["definitions"]["mask_term"] = define("lp seen mask gu gs", [s("mf", "cast", "mask", to="f64"), const("one", "1.0"), s("ns", "sub", "one", "seen"),
         s("a1", "mul", "mf", "ns"), s("t1", "mul", "a1", "gu"), s("a2", "mul", "mf", "seen"), s("t2", "mul", "a2", "gs"), s("terms", "add", "t1", "t2"), s("out", "add", "lp", "terms"),
         s("top", "reduce", "out", func="max", keep=True), s("d", "sub", "out", "top"), s("e", "map", "d", func="exp"), s("sum", "reduce", "e", func="sum", keep=True),
         s("l", "map", "sum", func="log"), s("lz", "add", "top", "l"), s("r", "sub", "out", "lz")], "r")
@@ -73,7 +80,7 @@ if MASK:  # stage F: the checkpoint's mask term, after the exact stage
                             s("m_hot", "group", "m_ones", "m_tok", func="sum", size=len(mi)), s("m_now", "max", "m_old", "m_hot"), s("", "write", "m_now", region="m_seen")]
         seen = "m_now"
         if CONTROL == "unseen": e["body"] += [s("m_none", "sub", "m_now", "m_now")]; seen = "m_none"
-        e["body"] += [call("m_r", "mask_term", "q", seen, "@m.mask"), const("m_1", "1.0")]
+        e["body"] += [call("m_r", "mask_term", "q", seen, "@m.mask", "@m.g_unseen", "@m.g_seen"), const("m_1", "1.0")]
         if CONTROL == "always": e["body"] += [const("m_active", "1.0")]
         else: e["body"] += [const("m_end", END, "i64"), s("m_active", "take", "m_now", "m_end", axis=0)]
         e["body"] += [s("m_not", "sub", "m_1", "m_active"), s("m_p1", "mul", "m_active", "m_r"), s("m_p2", "mul", "m_not", "q"), s("f", "add", "m_p1", "m_p2")]
@@ -87,8 +94,7 @@ if SLOTS:  # stage G: the checkpoint's slot stage, after the mask (3c)
     V_ = b["vocabulary"]["size"] + 1; C_ = man["config"]["slots"]["read"]["n_classes"]
     gdefs, gregs, gops, gsrc, push, apply = slots_program.build(man, arr, put, V_, C_, END)
     ctl = {"refuse": {"conflict": "refuse"}, "no_reverse": {"no_reverse": True}, "no_hop": {"no_hop": True}, "no_cond": {"no_cond": True}, None: {}}[CONTROL]
-    nohop = gdefs.pop("g_weights_nohop")
-    if CONTROL == "no_hop": gdefs["g_weights"] = nohop
+    if CONTROL == "no_hop": gops["g.rho"] = {"dtype": "f64", "shape": [], "payload": put(np.float64(0.0).tobytes())}  # an operand edit, the definition unchanged
     prog["definitions"] |= gdefs; prog["regions"] |= gregs
     for name, e in prog["entries"].items():
         if e["input"] is not None: e["body"] += push(e["input"].get("only") == END, ctl)
@@ -100,8 +106,8 @@ for d in (BASE, EXACT):
 M = {"format": b["format"], "notice": b["notice"],
      "source": {"format": man["format"], "checkpoint_id": man["checkpoint_id"], "manifest_sha256": h(raw), "base": b["source"], "exact": x["source"],
                 "scope": ("DEL1N cut at its slots (3c): base, exact memory, mask term, slot memory and its learned read; not spelling or numeric read" if SLOTS else "DEL1N cut at its mask evidence: base, exact memory, mask term; not slots, spelling or numeric read" if MASK else "DEL1N cut at its exact stage: the base and the exact memory, log-linear; not the mask, slots, spelling or numeric read"),
-                "settings": ({"slots": {"config": man["config"]["slots"], "rules": man["config"]["composition"]["slot_rules"], "operands": gsrc}} if SLOTS else {}) | {"k_base": k_base, "w": w, "floor": floor, "prefix": prefix, "control": CONTROL} | ({"mask": {"g_unseen": gu, "g_seen": gs, "after_end": END}, "arrays": msrc} if MASK else {})},
+                "settings": {"parameters": psrc} | ({"slots": {"config": man["config"]["slots"], "rules": man["config"]["composition"]["slot_rules"], "operands": gsrc}} if SLOTS else {}) | {"k_base": k_base, "w": w, "floor": floor, "prefix": prefix, "control": CONTROL} | ({"mask": {"g_unseen": gu, "g_seen": gs, "after_end": END}, "arrays": msrc} if MASK else {})},
      "numerics": {**b["numerics"], "authority": "native qlm e955b97, ComposedSession cut at exact_log_linear"},
-     "vocabulary": b["vocabulary"], "operands": b["operands"] | xops | mops | gops, "carried": b["carried"] | {"x." + k: v for k, v in x["carried"].items()}, "program": prog}
+     "vocabulary": b["vocabulary"], "operands": b["operands"] | xops | mops | gops | pops, "carried": b["carried"] | {"x." + k: v for k, v in x["carried"].items()}, "program": prog}
 json.dump(M, open(f"{OUT}/manifest.json", "w"), indent=1)
 print(len(M["operands"]), "operands,", len(prog["definitions"]), "definitions,", "settings", M["source"]["settings"])
