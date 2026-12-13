@@ -5,7 +5,8 @@ g_exchanged, always (active from the start), unseen ("pushed" ignored). The sett
 import hashlib, json, os, shutil, sys
 from programs import s, call, const, define
 
-BASE, EXACT, CK, OUT = sys.argv[1:5]; MASK = "mask" in sys.argv[5:]; CONTROL = next((a for a in sys.argv[5:] if a != "mask"), None)
+BASE, EXACT, CK, OUT = sys.argv[1:5]; SLOTS = "slots" in sys.argv[5:]; MASK = SLOTS or "mask" in sys.argv[5:]
+CONTROL = next((a for a in sys.argv[5:] if a not in ("mask", "slots")), None)
 h = lambda b: hashlib.sha256(b).hexdigest()
 b, x = (json.load(open(f"{d}/manifest.json")) for d in (BASE, EXACT))
 raw = open(f"{CK}/manifest.json", "rb").read(); man = json.loads(raw)
@@ -78,14 +79,27 @@ if MASK:  # stage F: the checkpoint's mask term, after the exact stage
         e["body"] += [s("m_not", "sub", "m_1", "m_active"), s("m_p1", "mul", "m_active", "m_r"), s("m_p2", "mul", "m_not", "q"), s("f", "add", "m_p1", "m_p2")]
         e["returns"] = e["returns"] + ["f"]
     prog["observe"] |= {"exact_logp": "q", "logp": "f"}
+gops, gsrc = {}, {}
+if SLOTS:  # stage G: the checkpoint's slot stage, after the mask (3c)
+    import slots_program
+    def arr(name):
+        a = man["arrays"][name]; raw_a = open(f"{CK}/{a['file']}", "rb").read(); assert h(raw_a) == a["sha256"], name; return np.load(f"{CK}/{a['file']}")
+    V_ = b["vocabulary"]["size"] + 1; C_ = man["config"]["slots"]["read"]["n_classes"]
+    gdefs, gregs, gops, gsrc, push, apply = slots_program.build(man, arr, put, V_, C_, END)
+    ctl = {"refuse": {"conflict": "refuse"}, "no_reverse": {"no_reverse": True}, "no_hop": {"no_hop": True}, "no_cond": {"no_cond": True}, None: {}}[CONTROL]
+    prog["definitions"] |= gdefs; prog["regions"] |= gregs
+    for name, e in prog["entries"].items():
+        if e["input"] is not None: e["body"] += push(e["input"].get("only") == END, ctl)
+        e["body"] += apply("f", ctl); e["returns"] = e["returns"] + ["g_out"]
+    prog["observe"] |= {"mask_logp": "f", "logp": "g_out"}
 
 for d in (BASE, EXACT):
     for f in os.listdir(f"{d}/payloads"): shutil.copyfile(f"{d}/payloads/{f}", f"{OUT}/payloads/{f}")
 M = {"format": b["format"], "notice": b["notice"],
      "source": {"format": man["format"], "checkpoint_id": man["checkpoint_id"], "manifest_sha256": h(raw), "base": b["source"], "exact": x["source"],
-                "scope": ("DEL1N cut at its mask evidence: base, exact memory, mask term; not slots, spelling or numeric read" if MASK else "DEL1N cut at its exact stage: the base and the exact memory, log-linear; not the mask, slots, spelling or numeric read"),
-                "settings": {"k_base": k_base, "w": w, "floor": floor, "prefix": prefix, "control": CONTROL} | ({"mask": {"g_unseen": gu, "g_seen": gs, "after_end": END}, "arrays": msrc} if MASK else {})},
+                "scope": ("DEL1N cut at its slots (3c): base, exact memory, mask term, slot memory and its learned read; not spelling or numeric read" if SLOTS else "DEL1N cut at its mask evidence: base, exact memory, mask term; not slots, spelling or numeric read" if MASK else "DEL1N cut at its exact stage: the base and the exact memory, log-linear; not the mask, slots, spelling or numeric read"),
+                "settings": ({"slots": {"config": man["config"]["slots"], "rules": man["config"]["composition"]["slot_rules"], "operands": gsrc}} if SLOTS else {}) | {"k_base": k_base, "w": w, "floor": floor, "prefix": prefix, "control": CONTROL} | ({"mask": {"g_unseen": gu, "g_seen": gs, "after_end": END}, "arrays": msrc} if MASK else {})},
      "numerics": {**b["numerics"], "authority": "native qlm e955b97, ComposedSession cut at exact_log_linear"},
-     "vocabulary": b["vocabulary"], "operands": b["operands"] | xops | mops, "carried": b["carried"] | {"x." + k: v for k, v in x["carried"].items()}, "program": prog}
+     "vocabulary": b["vocabulary"], "operands": b["operands"] | xops | mops | gops, "carried": b["carried"] | {"x." + k: v for k, v in x["carried"].items()}, "program": prog}
 json.dump(M, open(f"{OUT}/manifest.json", "w"), indent=1)
 print(len(M["operands"]), "operands,", len(prog["definitions"]), "definitions,", "settings", M["source"]["settings"])
