@@ -216,7 +216,7 @@ def build(man, arrays, h_put, V, C, END):
         if controls.get("no_cond"):
             cond = "@g.minus1"
         b += [call("g_mixed", "g_mix", lp, "g_W", "g_key", cond, "@g.n_keys", "@g.n", "@g.hit_keys", "@g.hit", "@g.lam_keys", "@g.lam",
-                   "@g.class_keys", "@g.class", "@g.class_count", "@g.slot_of"),
+                   "@g.class_keys", "@g.class", "@g.class_count", "@g.slot_of", "@g.a", "@g.b"),
               s("g_rkf2", "read", region="g_rkf"), s("g_rkey2", "read", region="g_rkey"),
               call("g_out", "g_post", "g_mixed", "g_rkf2", "g_rkey2", "@g.post_keys", "@g.post_next", "@g.post_count", "@g.post_k")]
         return b
