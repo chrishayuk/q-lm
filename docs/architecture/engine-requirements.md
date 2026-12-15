@@ -70,3 +70,34 @@ Status cells below are as written at the time; the table above is current.
 Do not clean (pre-training, as of 2026-12-08): `runs/pre/*`, `runs/archk/*`, `runs/explore/bnd005-archk-*.npz`,
 `runs/archd/*`, `runs/explore/archd-*`, and the dv3 lineage files (`bnd005-dv3-ro100k.npz`, `bnd001-PREV@H2xLR.npy`,
 `blk001-norm.npz`, `blk001-INT.npy`, `runs/pre/dv3ro-nostory.json`).
+
+### 36. Several exact memories in one composition, each with its own stage and prefix (pre-training, relayed by delivery, 15 December)
+
+**State: outstanding.** It is tomorrow's first engine item (owner, 15 December 20:20). Numbers 26 to 35 were given in the engine's
+day records (`qlm-archive/experiments/engine-readiness-2026-12-12/`). This list has not been brought up to date with them.
+
+**Need.** Native C12 (NC-030):
+- B2Y's full composed distribution: every stage, spell and numeric_read included, and its own lexical exact memory, mixed log-linear.
+- That distribution mixed linearly (λ .12) with a second exact memory keyed by word class at chosen context offsets.
+- The full request, with the harness definition and parity evidence, is `qlm-archive/experiments/day-2026-12-15/pretrain/REQ-SECOND-EXACT-MEMORY.md`.
+
+**Already there** (engine/exact-class-keys 7b450ee, draft):
+- class keys as model data;
+- the linear exact mix as a composed stage;
+- tables given by count. Smoothing is data: from_tables with raw counts gives absolute discounting. Pre-training measured parity with the harness to 1.1e-16 over 40 histories.
+
+**Missing:**
+1. An ordered list of exact memories in a composition. Each is a section of its own (tables, discount, floor, optional key_classes) with a stage of its own (log-linear or linear, its own parameters). Today a composition holds one.
+2. A prefix per memory. The harness keys a story start as its own id (BOS), while the composition starts every memory's context with `exact_prefix` [END].
+3. The linear class stage may sit LAST, over the full output. Ids the running distribution makes illegal (lp < −690) take no mass from it, and it is renormalised over the rest. The engine states whether its exact_linear stage does exactly this there, or states the difference.
+4. A path that is not transitional: the native build goes through checkpoint sections (`sections_write`), not `qlm.ExactMemory`, whose top-level name is deprecated in favour of `qlm.transitional`.
+5. Zero difference: a checkpoint with one exact memory loads and runs as today, with the same content ids.
+
+**Section 5:**
+- element: the model graph's exact-context memory, a second instance;
+- shared state: the existing exact_memory section, repeated;
+- contracts: ExactMemory, the exact stages, mix linear and log-linear;
+- learning: counting; λ is one statistic fitted on dev;
+- generality: any language. Classes are acquired data, and the offsets are configuration.
+
+**Sizing (engine):** about 4 hours plus a gate.
