@@ -232,3 +232,24 @@ But no cross-revision graph comparison exists either.
 - Usable by replaycheck and by a cross-revision dump comparison in a bar.
 
 **Sizing.** About 60 lines plus tests.
+
+### 44. Promote an acquired program graph with verification and an acquisition record (midtrain, 17 December)
+
+**State:** filed. Sibling of 41; needed before MEAN2 can be named by a checkpoint with provenance.
+**Source:** midtrain 11:55.
+- MEAN2's library entry (cond6-bind/MEAN2-ENTRY.json, capability id 1420fd54beb9…) has no engine promotion or
+  provenance record.
+- `promote_template` (VerifyPlan cases, provenance_json) takes only a CYCLE TEMPLATE.
+- `Library.add` takes no provenance, so `Library.provenance(id)` is None.
+
+**Need.** An acquired ProgramGraph is promoted like a template:
+- its functional verification cases (a VerifyPlan, run by the engine executor under stated work and bit bounds);
+- its acquisition record (request content id, search kind, steps);
+- its declared domain and claim restriction (MEAN2: non-negative integers, the claim restricted to even sums).
+All of it is stored in the capabilities section, so the entry carries provenance as a promoted template does.
+
+**Contract.**
+- One promotion path for templates and program graphs, not two.
+- Verification runs through `qlm_program::exec`. A failed case refuses the promotion, typed.
+- Provenance is content-addressed and reported by `Library.provenance(id)`.
+- Tests cover: a passing promotion, a failing case refused, and provenance round-tripping through the section.
