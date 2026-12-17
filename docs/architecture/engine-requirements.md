@@ -184,3 +184,29 @@ takes a library.
 
 **Note (engine).** Add with it the check that read_policy W's row count equals the read_templates dense block count.
 Today only W's width is checked (sections/read_templates.rs:74-85).
+
+### 42. qlm-synth graph search: four design gaps that make small capabilities unreachable (delivery, 17 December)
+
+**State:** filed. Not scheduled; priority after the S2 and T1.2c slices.
+**Source:** delivery's read-only diagnosis,
+qlm-archive/experiments/mid-math/unify-2026-12-15/cond6-bind/SYNTH-COST-DIAG-delivery.md. A 3-node MEAN2 program graph
+was unreachable in 82 billion steps.
+
+**Need.** Engine-free acquisition (condition 6): the synthesiser must reach small programs within practical budgets,
+without a research-side search.
+
+**Gaps (qlm-synth, as cited):**
+1. **No loop detection.** A candidate that repeats a state is not detected (run.rs:81-112), so each looping candidate
+   runs to the 4,096-step example limit.
+2. **Order.** Back edges are tried before new nodes (search.rs:216-228).
+3. **Restarts.** Every counterexample restarts the search from its first branch (refine.rs:94-101, search.rs:101).
+4. **Spent budget.** A spent budget moves on to more nodes (refine.rs:153) instead of ending the size class.
+
+**Contract (to design).**
+- Each fix stays deterministic and bounded by caller-supplied budgets, with no hidden defaults.
+- Loop detection is exact: a repeated (node, state) is refused, typed, and charged.
+- The enumeration order and the restart policy are declared policy data, not hard-coded.
+- A spent budget ends the size class with a typed Spent.
+- Each fix has a test that a known small program (MEAN2 among them) is found within a stated budget.
+
+**Consumers.** COND6-001 and every later acquisition.
