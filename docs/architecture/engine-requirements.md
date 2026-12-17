@@ -129,3 +129,34 @@ day records (`qlm-archive/experiments/engine-readiness-2026-12-12/`). This list 
 **Needed:** the read's derivation offers every capability at its declared arity (1 included), and reuses an operand where the capability declares it.
 
 **Engine note:** this belongs to T1.2c (one derivation enumerator: the numeric derivation as `run_cycle` Invoke transforms, whose bindings already carry arity and repetition). It should land there, not as a separate path in the Builder.
+
+### 40. read_rows: the numeric read's candidates with their scorer terms, so read_policy can be fitted from engine rows (mid-training, 17 December)
+
+**State: accepted for 18 December** (delivery, 09:3x), built on T1.2c's single enumerator.
+**Sizing (engine):** about 2.5 to 3 hours with its gate.
+
+**Need.** COND6-001 v3 (condition 6, MEAN2) must fit read_policy theta/W for a new capability symbol against the
+engine's own enumeration. Today the only route is a research-side copy of the scorer's features (q-lm-arch
+v6/numop.py). That would be a second implementation, so it is refused.
+
+**Contract.** Extend invoke_rows (compose/numeric_step/rows.rs) so that each candidate of each read also carries its
+TemplateScorer::terms (quantity/scorer/mod.rs:180), rebuilt from the Result tree on the graph:
+- the template buckets (u32, with multiplicity);
+- the dense keys: the (op symbol, role) block index and the sentence or question the embedding is taken from, or the
+  dense vector itself;
+- the op symbol(s) of its derivation tree;
+- its level.
+
+**Parity.** The rebuilt terms reproduce each candidate's score exactly (theta·buckets + Σ W·dense equals the scorer's
+score, bit for bit), on the existing reads and on a capability derivation.
+
+**Limits.** The caller supplies caps on positions and candidates; past them, a typed refusal.
+
+**Not.** No fitting in the engine: the fit stays research-side over these rows (the log-linear marginal likelihood, as
+in numop's train). The CRC-32 collision check (a new key landing in a bucket an existing key occupies) is done
+research-side and reported. It is not an engine item.
+
+**Consumers.** COND6-001 v3's fit, and any later capability-selection fit.
+
+**Note for the recount (delivery).** Today the read's scorer terms are computed and discarded, not kept on the graph.
+That is a condition 5 (traceability) gap as well as condition 6's dependency.
