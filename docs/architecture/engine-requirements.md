@@ -112,6 +112,23 @@ day records (`qlm-archive/experiments/engine-readiness-2026-12-12/`). This list 
 | 37 | 2026-12-17 | mid-training (COND6-001 / BIND-ATTR-001 on DEL4) | **Entity × attribute keyed state.** The slot store keeps one value per (key, slot class); keys are single tokens, and no model-data setting changes key or span granularity (engine, 08:17, from source at 05a4e63: slots/mod.rs:233-239, :317-319; compose/slot_step.rs:191-194, :289-312; compose/rules.rs:89-113). Because a value's class is a property of the value token, "X has a red ball and a blue hat" cannot store (X, ball) → red and (X, hat) → blue. BIND-ATTR-001's m ≥ 2 static cells are unreachable through data alone. LARQL's ranked recommendation 1 (MORNING-REPORT-2026-12-17 §7) is entity × attribute keyed state with order-invariant binding, tested on frozen BIND-ATTR on both sides. **Needed (engine's estimate):** a compound key in SlotView, an attribute rule in SlotRules, slot_step focus handling, slot_edit addressing, read-table keys, and a slot-step/2 semantics bump. It must be general (any attribute class), graph-native and causally editable, with the existing slots as its parity case. | proposed; not for today (outside S2/P1) |
 | 38 | 2026-12-17 | mid-training (COND6-001 Phase 0) | **A bit-identical session fork.** ComposedSession is not Clone, and Python has no fork (engine, 08:17); replay-from-recipe is pub(crate) (compose/reconstruct/replay.rs:170). Evaluations that query one prefix many times recompute the prefix every time: BIND-ATTR on DEL4 costs 0.25 s per row on 1 thread, about 5 h per arm for 73,920 rows, where most rows share a story with 1-8 other queries. **Needed:** session.fork() built on the reconstruction recipe, bit-identical to a session pushed from scratch (parity test), with its own epoch and log. | proposed; not to be built today (delivery, 08:2x) |
 
+**37 RESTATED by the owner (relayed by delivery, 17 December 16:1x): general identity, not entity resolution.**
+"Identity belongs to the graph node, not its name, value or representation." This holds for people, objects,
+quantities, concepts, variables and acquired capabilities alike. Names and values are ATTRIBUTES, used for addressing;
+they are not identity.
+- **Needed:** `LogicalKey::Entity(String)`, and every other identity-by-word or identity-by-value key, are replaced by
+  stamped node identity. Names and values become attributes that the `Address` machinery can key on. Entity ×
+  attribute state follows from that: an attribute is a relation of the node, not a second key string.
+- **Not:** no new resolver component, and no specialised entity-resolution mechanism.
+- **Order** (owner, after DEL4-base-3):
+  1. shared scoring and selection evidence (S2.2e);
+  2. shared addressing (A1-A4);
+  3. eliminate the remaining independent execution paths;
+  4. general identity and attribute semantics (this requirement, as restated);
+  5. capability acquisition through model data alone (COND6).
+- The draft row above is kept as filed; its "compound key in SlotView" design is superseded by node identity with
+  attributes.
+
 **Engine notes.**
 - 37: the source facts it cites were checked at 05a4e63. It is a semantics change (slot-step/2) with today's slots as its parity case, so it goes through a design note first.
 - 38: the reconstruction recipe already replays a session bit for bit (the gate's replaycheck, 340/340 on B2Y), so a fork is that replay, made public, with its own epoch and log. The parity test is fork-then-push against push-from-scratch.
