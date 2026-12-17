@@ -115,3 +115,17 @@ day records (`qlm-archive/experiments/engine-readiness-2026-12-12/`). This list 
 **Engine notes.**
 - 37: the source facts it cites were checked at 05a4e63. It is a semantics change (slot-step/2) with today's slots as its parity case, so it goes through a design note first.
 - 38: the reconstruction recipe already replays a session bit for bit (the gate's replaycheck, 340/340 on B2Y), so a fork is that replay, made public, with its own epoch and log. The parity test is fork-then-push against push-from-scratch.
+
+### 39. The numeric read offers capabilities of any declared arity, with operand reuse where the capability declares it (mid-training, filed at delivery's instruction, 17 December)
+
+**State: proposed, not for 17 December.**
+
+**Gap, from source at 05a4e63:**
+- `DeriveConfig::check` refuses a capability whose arity is not 2 (quantity/derive.rs:64-70), and the read fails rather than skipping it.
+- Level 1 binds ordered record pairs with i != k (:257-262), so no operand is reused.
+- `Bindings::WithRepetition` exists only on the invoke/cycle path (invoke/step.rs:180-191).
+- Consequence: a unary capability such as DOUBLE cannot be acquired and then invoked by the numeric read without an engine change. Mid-training's condition-6 claim is therefore limited to binary capabilities on the numeric read.
+
+**Needed:** the read's derivation offers every capability at its declared arity (1 included), and reuses an operand where the capability declares it.
+
+**Engine note:** this belongs to T1.2c (one derivation enumerator: the numeric derivation as `run_cycle` Invoke transforms, whose bindings already carry arity and repetition). It should land there, not as a separate path in the Builder.
