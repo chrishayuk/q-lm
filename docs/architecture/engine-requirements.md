@@ -211,6 +211,12 @@ without a research-side search.
 
 **Consumers.** COND6-001 and every later acquisition.
 
+**Portfolio note (owner via delivery, 12:3x).** Acquisition is a portfolio of search algorithms: term enumeration,
+graph search, later MCTS, A*, e-graphs and constraint solving. They run under ONE acquisition contract: a request
+becomes a verified ProgramGraph with provenance (req 41/44's promotion path). The strategy is declared, budgeted,
+deterministic plan data. This requirement's declared order and restart policy are shaped so that further strategies
+plug into the same request, plan, result and provenance formats, never bringing their own.
+
 ### 43. A name-keyed canonical form of the working graph (engine, 17 December)
 
 **State:** filed. Noted for later by delivery (12:0x). Prediction parity stays the bar.
