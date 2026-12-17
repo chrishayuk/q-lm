@@ -160,3 +160,27 @@ research-side and reported. It is not an engine item.
 
 **Note for the recount (delivery).** Today the read's scorer terms are computed and discarded, not kept on the graph.
 That is a condition 5 (traceability) gap as well as condition 6's dependency.
+
+### 41. Write a numeric_read config that names capabilities, as model data (mid-training, 17 December)
+
+**State:** filed. The slot is delivery's decision. **Sizing (engine):** about 1 hour with tests.
+
+**Need.** COND6-001 (condition 6) admits an acquired capability (MEAN2) to base-2 with the engine unchanged. The
+numeric read must name it in config.numeric_read.read.capabilities, but no write path accepts that today:
+- compose= parses without a library (numeric_config.rs:128-129, :186-188);
+- numeric_address= keeps the parent's read.
+
+**Contract.** write_sections(..., numeric_read=<the numeric_read config JSON>, capabilities=<Library>, replace=True)
+parses numeric_read with from_json_with, against the library given in the same call (or the parent's library), and
+writes only that config. Every other section is copied under replace. Alternatively, a Composition constructor that
+takes a library.
+
+**Tests.**
+- A round trip: the written config re-loads identical, and a capability named in it is offered by derive.
+- Refusal when the config names an id absent from the library.
+- Parent sections unchanged, byte for byte.
+
+**Consumers.** COND6-001 admission (mid-training), and any capability admission to a delivered model.
+
+**Note (engine).** Add with it the check that read_policy W's row count equals the read_templates dense block count.
+Today only W's width is checked (sections/read_templates.rs:74-85).
