@@ -210,3 +210,25 @@ without a research-side search.
 - Each fix has a test that a known small program (MEAN2 among them) is found within a stated budget.
 
 **Consumers.** COND6-001 and every later acquisition.
+
+### 43. A name-keyed canonical form of the working graph (engine, 17 December)
+
+**State:** filed. Noted for later by delivery (12:0x). Prediction parity stays the bar.
+
+**Need.** Compare the working graphs of two engine revisions (or two models) so that a TypeId renumbering is told apart
+from a semantic change. S2.2's N2 renumbered `numeric.offer`. Today no comparison can see type ids:
+- PyGraph addresses every type by name;
+- the CLI has no graph dump;
+- replaycheck compares a session with its own replay at one revision.
+But no cross-revision graph comparison exists either.
+
+**Contract.**
+- A generic `Graph` canonical form in qlm-wgraph: nodes in order (kind, provenance), each node's edges, attributes
+  and dense rows, all keyed by type NAME and sorted by name.
+- Deterministic, bounded by the graph's own budgets.
+- A test that two graphs differing only in type interning order give the same form, and that any semantic difference
+  changes it.
+- A Python accessor on the composed session.
+- Usable by replaycheck and by a cross-revision dump comparison in a bar.
+
+**Sizing.** About 60 lines plus tests.
