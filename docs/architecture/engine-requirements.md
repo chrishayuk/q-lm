@@ -235,7 +235,8 @@ But no cross-revision graph comparison exists either.
 
 ### 44. Promote an acquired program graph with verification and an acquisition record (midtrain, 17 December)
 
-**State:** filed. Sibling of 41; needed before MEAN2 can be named by a checkpoint with provenance.
+**State:** FOLDED INTO 41 (delivery 12:1x). One generic path: the acquisition record also carries the plan, the
+budgets, the steps used and the verification result. No MEAN2-specific code.
 **Source:** midtrain 11:55.
 - MEAN2's library entry (cond6-bind/MEAN2-ENTRY.json, capability id 1420fd54beb9…) has no engine promotion or
   provenance record.
